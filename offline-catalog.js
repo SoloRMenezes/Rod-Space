@@ -18532,13 +18532,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 58378,
-        "sha256": "0c545ba760dd5e569d69cc3cfbb628d6e4e9a5e2079af3bd91247394cced5dd7"
+        "bytes": 60735,
+        "sha256": "70cf699143ccf579dc1752df7233f71a5e4a1a1267b633cda34a49ecfcfee546"
       },
       {
         "path": "pacman-clean-hud.css",
-        "bytes": 7183,
-        "sha256": "eb6e1b1ed4ddac1c3145285c982aa66ac2b1e4b7a3cbbce4c75b6047a6501aed"
+        "bytes": 7700,
+        "sha256": "b35855ad77985c177cb8e6417b6cfc4c5be6635bffd0ce48858b72546d2fe61e"
       },
       {
         "path": "pacman-minimal-menu.css",
@@ -18556,8 +18556,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 1359162,
-    "version": "e7f86ba50728c03e"
+    "bytes": 1362036,
+    "version": "3dfac6107fc602de"
   },
   "nicos-nextbots": {
     "name": "Nico's Nextbots",

@@ -189,14 +189,15 @@
           <button id="btnKeys" class="btn secondary">KEYBINDS</button>
           <button id="btnCredits" class="btn secondary">CREDITS</button>
         </div>
-        <label id="mapPicker">MAP
-          <select id="mapSelect" aria-label="Choose maze map">
-            <option value="0">Classic</option>
-            <option value="1">Mirror Maze</option>
-            <option value="2">Reverse Run</option>
-            <option value="3">Crossways</option>
-          </select>
-        </label>
+        <section id="mapPicker" aria-label="Choose a maze map">
+          <div class="map-picker-title">CHOOSE A MAP</div>
+          <div class="map-picker-carousel">
+            <button id="mapPrev" class="map-cycle-btn" type="button" aria-label="Previous map">‹</button>
+            <canvas id="mapPreview" width="420" height="300" aria-label="Miniature maze preview"></canvas>
+            <button id="mapNext" class="map-cycle-btn" type="button" aria-label="Next map">›</button>
+          </div>
+          <div id="mapName" role="status" aria-live="polite">Classic</div>
+        </section>
       </div>
     </div>
   </div>
@@ -336,11 +337,50 @@ const MAPS = [
   {name:'Reverse Run', maze:[...CLASSIC_MAZE].reverse()},
   {name:'Crossways', maze:rotateMaze90(CLASSIC_MAZE)}
 ];
-const mapSelect = document.getElementById('mapSelect');
-const selectedMapIndex = Math.max(0, Math.min(MAPS.length - 1,
+const mapPreview = document.getElementById('mapPreview');
+const mapPreviewCtx = mapPreview.getContext('2d');
+const mapName = document.getElementById('mapName');
+const selectedMapIndexFromURL = Math.max(0, Math.min(MAPS.length - 1,
   Number.parseInt(new URLSearchParams(location.search).get('map') || '0', 10) || 0));
-mapSelect.value = String(selectedMapIndex);
-const MAZE = MAPS[selectedMapIndex].maze;
+let selectedMapIndex = selectedMapIndexFromURL;
+const loadedMapIndex = selectedMapIndexFromURL;
+const MAZE = MAPS[loadedMapIndex].maze;
+
+function drawMapPreview() {
+  const maze = MAPS[selectedMapIndex].maze;
+  const width = mapPreview.width, height = mapPreview.height;
+  const tile = Math.min((width - 24) / maze[0].length, (height - 24) / maze.length);
+  const x0 = (width - tile * maze[0].length) / 2;
+  const y0 = (height - tile * maze.length) / 2;
+  mapPreviewCtx.clearRect(0, 0, width, height);
+  mapPreviewCtx.fillStyle = '#050a18';
+  mapPreviewCtx.fillRect(0, 0, width, height);
+  maze.forEach((line, row) => [...line].forEach((cell, col) => {
+    const x = x0 + col * tile, y = y0 + row * tile;
+    if (cell === '#') {
+      mapPreviewCtx.fillStyle = '#29477e';
+      mapPreviewCtx.fillRect(x + tile * .06, y + tile * .06, tile * .88, tile * .88);
+    } else if (cell === '.' || cell === 'o') {
+      mapPreviewCtx.fillStyle = cell === 'o' ? '#a9ccff' : '#f2d86c';
+      mapPreviewCtx.beginPath();
+      mapPreviewCtx.arc(x + tile / 2, y + tile / 2, cell === 'o' ? tile * .23 : tile * .105, 0, Math.PI * 2);
+      mapPreviewCtx.fill();
+    } else if (cell === 'P' || cell === 'G') {
+      mapPreviewCtx.fillStyle = cell === 'P' ? '#ffe45e' : '#ff6585';
+      mapPreviewCtx.beginPath();
+      mapPreviewCtx.arc(x + tile / 2, y + tile / 2, tile * .34, 0, Math.PI * 2);
+      mapPreviewCtx.fill();
+    }
+  }));
+  mapName.textContent = MAPS[selectedMapIndex].name;
+}
+function cycleMap(direction) {
+  selectedMapIndex = (selectedMapIndex + direction + MAPS.length) % MAPS.length;
+  drawMapPreview();
+}
+document.getElementById('mapPrev').addEventListener('click', () => cycleMap(-1));
+document.getElementById('mapNext').addEventListener('click', () => cycleMap(1));
+drawMapPreview();
 
 const rows = MAZE.length;
 const cols = MAZE[0].length;
@@ -786,13 +826,14 @@ sensSlider.addEventListener('input', () => {
 });
 
 /* ========= MENU BUTTONS ========= */
-mapSelect.addEventListener('change',()=>{
-  const url=new URL(location.href);
-  url.searchParams.set('map',mapSelect.value);
-  location.href=url.href;
-});
-
 btnStart.addEventListener('click', () => {
+  if (selectedMapIndex !== loadedMapIndex) {
+    sessionStorage.setItem('pacman-start-after-map-load', '1');
+    const url = new URL(location.href);
+    url.searchParams.set('map', String(selectedMapIndex));
+    location.href = url.href;
+    return;
+  }
   startScreen.style.display = 'none';
   state.playing = true;
   state.paused = false;
@@ -1686,6 +1727,10 @@ function loop(now) {
 
 resetGame(true);
 requestAnimationFrame(loop);
+if (sessionStorage.getItem('pacman-start-after-map-load') === '1') {
+  sessionStorage.removeItem('pacman-start-after-map-load');
+  requestAnimationFrame(() => btnStart.click());
+}
 </script>
 <script src="./mobile-landscape-resize.js"></script>
   <script src="rod-space-app-menu.js"></script>

@@ -85,16 +85,18 @@
 }
 #startScreen .arcade-menu-simple .menu-heading{font-size:clamp(39px,5.4vw,61px)!important}
 #startScreen .arcade-menu-simple .menu-buttons .btn{border-radius:7px!important}
-#mapPicker{
- display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;
- margin:14px auto 0;width:min(340px,100%);color:#bdcdf2;
- font:800 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-align:left;
+#mapPicker{margin:17px auto 0;width:min(460px,96%);color:#bdcdf2;text-align:center}
+.map-picker-title{margin-bottom:9px;font:800 10px/1 system-ui,sans-serif;letter-spacing:.16em}
+.map-picker-carousel{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;gap:11px}
+.map-cycle-btn{
+ min-height:50px!important;padding:0!important;border:1px solid #354b78!important;border-radius:8px!important;
+ background:#101a31!important;color:#c9dcff!important;font:500 35px/1 system-ui,sans-serif!important;
+ transition:background .15s,border-color .15s,transform .15s!important
 }
-#mapSelect{
- width:100%;min-height:42px;padding:0 12px;border:1px solid #354b78;border-radius:7px;
- background:#101a31;color:#f5f7ff;font:700 14px system-ui,sans-serif;
-}
-#mapSelect:focus-visible{outline:2px solid #a9ccff;outline-offset:2px}
+.map-cycle-btn:hover{border-color:#8eb8ff!important;background:#17264a!important}
+.map-cycle-btn:active{transform:scale(.95)!important}
+#mapPreview{display:block;width:100%;aspect-ratio:1.4;height:auto;border:1px solid #354b78;border-radius:9px;background:#050a18;image-rendering:pixelated}
+#mapName{margin-top:9px;color:#f2f6ff;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.06em}
 @media(max-width:600px){
  #arcadeTop{top:9px!important;left:9px!important}
  #mapFrame,#mapFrame.show{left:9px!important;bottom:9px!important;
