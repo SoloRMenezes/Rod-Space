@@ -142,7 +142,7 @@
 </style>
 <link rel="stylesheet" href="./pacman-polish.css?v=2">
 <link rel="stylesheet" href="./pacman-minimal-menu.css?v=1">
-<link rel="stylesheet" href="./pacman-clean-hud.css?v=2">
+<link rel="stylesheet" href="./pacman-clean-hud.css?v=3">
 </head>
 <body>
 <div id="touchControls" hidden>
@@ -189,6 +189,14 @@
           <button id="btnKeys" class="btn secondary">KEYBINDS</button>
           <button id="btnCredits" class="btn secondary">CREDITS</button>
         </div>
+        <label id="mapPicker">MAP
+          <select id="mapSelect" aria-label="Choose maze map">
+            <option value="0">Classic</option>
+            <option value="1">Mirror Maze</option>
+            <option value="2">Reverse Run</option>
+            <option value="3">Crossways</option>
+          </select>
+        </label>
       </div>
     </div>
   </div>
@@ -290,7 +298,7 @@ const TILE = 4;
    P = player spawn
    G = ghost spawn
 */
-const MAZE = [
+const CLASSIC_MAZE = [
 "############################",
 "#............##............#",
 "#.####.#####.##.#####.####.#",
@@ -317,6 +325,22 @@ const MAZE = [
 "#............P.............#",
 "############################",
 ];
+
+function rotateMaze90(maze) {
+  return Array.from({length: maze[0].length}, (_, row) =>
+    Array.from({length: maze.length}, (_, col) => maze[maze.length - 1 - col][row]).join(''));
+}
+const MAPS = [
+  {name:'Classic', maze:CLASSIC_MAZE},
+  {name:'Mirror Maze', maze:CLASSIC_MAZE.map(row=>row.split('').reverse().join(''))},
+  {name:'Reverse Run', maze:[...CLASSIC_MAZE].reverse()},
+  {name:'Crossways', maze:rotateMaze90(CLASSIC_MAZE)}
+];
+const mapSelect = document.getElementById('mapSelect');
+const selectedMapIndex = Math.max(0, Math.min(MAPS.length - 1,
+  Number.parseInt(new URLSearchParams(location.search).get('map') || '0', 10) || 0));
+mapSelect.value = String(selectedMapIndex);
+const MAZE = MAPS[selectedMapIndex].maze;
 
 const rows = MAZE.length;
 const cols = MAZE[0].length;
@@ -762,6 +786,12 @@ sensSlider.addEventListener('input', () => {
 });
 
 /* ========= MENU BUTTONS ========= */
+mapSelect.addEventListener('change',()=>{
+  const url=new URL(location.href);
+  url.searchParams.set('map',mapSelect.value);
+  location.href=url.href;
+});
+
 btnStart.addEventListener('click', () => {
   startScreen.style.display = 'none';
   state.playing = true;

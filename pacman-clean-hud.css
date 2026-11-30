@@ -85,6 +85,16 @@
 }
 #startScreen .arcade-menu-simple .menu-heading{font-size:clamp(39px,5.4vw,61px)!important}
 #startScreen .arcade-menu-simple .menu-buttons .btn{border-radius:7px!important}
+#mapPicker{
+ display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;
+ margin:14px auto 0;width:min(340px,100%);color:#bdcdf2;
+ font:800 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-align:left;
+}
+#mapSelect{
+ width:100%;min-height:42px;padding:0 12px;border:1px solid #354b78;border-radius:7px;
+ background:#101a31;color:#f5f7ff;font:700 14px system-ui,sans-serif;
+}
+#mapSelect:focus-visible{outline:2px solid #a9ccff;outline-offset:2px}
 @media(max-width:600px){
  #arcadeTop{top:9px!important;left:9px!important}
  #mapFrame,#mapFrame.show{left:9px!important;bottom:9px!important;

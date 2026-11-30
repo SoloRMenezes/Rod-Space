@@ -1,7 +1,7 @@
 /* Firebase room discovery and hidden WebRTC signaling for Rod Space party games. */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import {getAuth,signInAnonymously} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,getDocs,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,getDocs,onSnapshot,serverTimestamp,runTransaction} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
 const firebaseConfig={
   apiKey:'AIzaSyChsDKOZclM1DpQFaR8YQyS38y4uqK9Blc',
@@ -33,19 +33,27 @@ async function cleanOwnedRooms(game){
 
 async function watch(game,onRooms,onError=()=>{}){
   await ensureUser();
-  return onSnapshot(collection(db,'rooms'),snapshot=>{
+  let expiryTimer=0,matching=[];
+  const emitRooms=()=>{
+    clearTimeout(expiryTimer);
     const now=Date.now();
-    const rooms=snapshot.docs.map(item=>({id:item.id,...item.data()})).filter(room=>room.game===game&&room.expiresAt>now).sort((a,b)=>b.updatedAt-a.updatedAt);
-    onRooms(rooms);
+    onRooms(matching.filter(room=>room.expiresAt>now));
+    const nextExpiry=Math.min(...matching.filter(room=>room.expiresAt>now).map(room=>room.expiresAt));
+    if(Number.isFinite(nextExpiry))expiryTimer=setTimeout(emitRooms,Math.max(0,nextExpiry-now+50));
+  };
+  const stop=onSnapshot(collection(db,'rooms'),snapshot=>{
+    matching=snapshot.docs.map(item=>({id:item.id,...item.data()})).filter(room=>room.game===game).sort((a,b)=>b.updatedAt-a.updatedAt);
+    emitRooms();
   },onError);
+  return()=>{clearTimeout(expiryTimer);stop()};
 }
 
-async function createHost({game,name,pin='',metadata={},onConnected=()=>{},onStatus=()=>{},onConnectionRequest=async()=>true}){
+async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()=>{},onStatus=()=>{},onConnectionRequest=async()=>true}){
   const user=await ensureUser();
   // A reload can leave the previous advertisement alive until its timeout.
   // Remove this device's older rooms so it appears only once to the game host.
-  await cleanOwnedRooms(game);
-  const roomRef=doc(collection(db,'rooms'));
+  if(!roomId)await cleanOwnedRooms(game);
+  const roomRef=roomId?doc(db,'rooms',roomId):doc(collection(db,'rooms'));
   const pinHash=pin?await hash(`${roomRef.id}:${pin}`):'';
   const lan=PartyLan.host();
   const pending=new Map();
@@ -75,8 +83,19 @@ async function createHost({game,name,pin='',metadata={},onConnected=()=>{},onSta
   lan.send=(peer,type,payload)=>{const relay=relayPeers.get(peer?.meta?.id);if(relay)queueRelay(peer.meta.id,relay.ref,type,payload);else directSend(peer,type,payload)};
   let stopped=false,playerCountOverride=null;
   const currentPlayers=()=>playerCountOverride??(1+lan.guests.filter(guest=>guest.channel?.readyState==='open').length+relayPeers.size);
-  const publish=()=>setDoc(roomRef,{game,name,...metadata,ownerUid:user.uid,locked:!!pin,pinHash,players:1,createdAt:serverTimestamp(),updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE});
-  await publish();
+  const roomData=()=>({game,name,...metadata,ownerUid:user.uid,locked:!!pin,pinHash,players:1,createdAt:serverTimestamp(),updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE});
+  const publish=()=>setDoc(roomRef,roomData());
+  if(roomId){
+    await runTransaction(db,async transaction=>{
+      const existing=await transaction.get(roomRef);
+      if(existing.exists()&&existing.data().expiresAt>Date.now())throw Error('The public room is already active. Joining it now…');
+      transaction.set(roomRef,roomData());
+    });
+    // A crashed host can leave stale signaling requests behind. Clear them
+    // only after this client has atomically claimed the expired public room.
+    const oldPeers=await getDocs(collection(roomRef,'peers'));
+    await Promise.all(oldPeers.docs.map(item=>deleteDoc(item.ref).catch(()=>{})));
+  }else await publish();
   const heartbeat=setInterval(()=>updateDoc(roomRef,{updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE,players:currentPlayers()}).catch(()=>{}),25_000);
   const stopPeers=onSnapshot(collection(roomRef,'peers'),snapshot=>snapshot.docs.forEach(async item=>{
     const data=item.data();

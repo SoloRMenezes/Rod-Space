@@ -18,6 +18,8 @@
         const requestedDevice=new URLSearchParams(location.search).get('device');
         const IS_PHONE=requestedDevice==='phone'||(requestedDevice!=='host'&&(navigator.userAgentData?.mobile||/iPhone|iPod|Android.+Mobile|Windows Phone/i.test(navigator.userAgent)));
         const LAN_GAME_KEY='nicos-nextbots-crossplatform-v1';
+        const PUBLIC_GAME_KEY='nicos-nextbots-public-v1';
+        function activeRoomKey(){return sessionStorage.getItem('nicos-multiplayer-mode')==='public'?PUBLIC_GAME_KEY:LAN_GAME_KEY}
         const MAP_ID=['garage','annex','manhattan','tokyo','training'].includes(requestedMap)?requestedMap:'garage';
         const IS_GARAGE=MAP_ID==='garage',IS_DOCKS=MAP_ID==='annex';
         const MAP_NAMES={garage:'Central Garage',annex:'Container Terminal',manhattan:'Web Weavers — Manhattan',tokyo:'Tokyo Drift — Tokyo',training:'Tokyo Drift — Blank Map'};
@@ -428,7 +430,7 @@ let botReleaseAt=Infinity;
 let invulnerableUntil=0;
 let respawnSpawns=[];
 const MOBILE_RENDERER=window.matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700;
-let netRole='solo',roomSession=null,localPeerId=null,lastNetSend=0,roomsWatching=false,joiningLAN=false,homeSpectating=false;
+let netRole='solo',roomSession=null,localPeerId=null,lastNetSend=0,roomsWatching=false,joiningLAN=false,homeSpectating=false,publicHostTimer=0;
 const lobbyPlayers=new Map();
 const skipVotes=new Set();let skipVoteSent=false,skipVoteCount=0,skipVoteRequired=1;
 const remotePlayers=new Map();
@@ -499,6 +501,7 @@ function wireGuestRoom(session){
         if(sessionStorage.getItem('nicos-session-role')!=='guest')return;
         if(roomSession!==session)return;
         roomSession=null;joiningLAN=false;
+        if(sessionStorage.getItem('nicos-multiplayer-mode')==='public')sessionStorage.setItem('nicos-public-match','1');
         lobbyStatus('Connection interrupted. Reconnecting to the room…');
         // The Firestore watcher from setupRooms stays active and joins the
         // replacement host advertisement once it becomes available.
@@ -1698,13 +1701,13 @@ for (let b = 0; b < botSpawns.length; b++) {
 
         function lobbyStatus(message){document.getElementById('lobby-status').textContent=message||'';}
         function playerName(){return document.getElementById('player-name').value.trim();}
-        async function openHostRoom(button){if(!playerName()){lobbyStatus('Enter a username, or sign in to use your Rod Space account name.');document.getElementById('player-name').focus();return}try{button.disabled=true;lobbyStatus('Opening LAN lobby…');roomSession=await PartyRooms.createHost({game:LAN_GAME_KEY,name:playerName(),metadata:{map:MAP_ID},onStatus:lobbyStatus});sessionStorage.setItem('nicos-session-role','host');netRole='host';wireHostRoom(roomSession);enterWaitingRoom();
+        async function openHostRoom(button){if(!playerName()){lobbyStatus('Enter a username, or sign in to use your Rod Space account name.');document.getElementById('player-name').focus();return}try{button.disabled=true;lobbyStatus(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'Opening the public room…':'Opening LAN lobby…');roomSession=await PartyRooms.createHost({game:activeRoomKey(),name:playerName(),metadata:{map:MAP_ID},roomId:sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'nicos-nextbots-public-v1':'',onStatus:lobbyStatus});sessionStorage.setItem('nicos-session-role','host');netRole='host';wireHostRoom(roomSession);enterWaitingRoom();
                 if(sessionStorage.getItem('nicos-auto-start')==='1'||sessionStorage.getItem('nicos-session-playing')==='1'){
                     sessionStorage.removeItem('nicos-auto-start');
                     roomSession.lan.broadcast('start',{});
                     startGame();
                 }
-            }catch(error){lobbyStatus(error.message);button.disabled=false}}
+            }catch(error){lobbyStatus(error.message);button.disabled=false;if(sessionStorage.getItem('nicos-multiplayer-mode')==='public'&&/already active/i.test(error.message)){sessionStorage.setItem('nicos-public-match','1');setTimeout(setupRooms,250)}}}
         function showMenuPanel(id){
             document.querySelectorAll('.menu-panel').forEach(panel=>panel.classList.toggle('active',panel.id===id));
             document.getElementById('waiting-panel').style.display=id==='waiting-panel'?'block':'none';
@@ -1720,8 +1723,8 @@ for (let b = 0; b < botSpawns.length; b++) {
             renderWaitingPlayers(players);roomSession.lan.broadcast('lobby',{players});
         }
         function enterWaitingRoom(){
-            showMenuPanel('waiting-panel');document.getElementById('waiting-code').textContent='LAN';
-            document.getElementById('room-start').style.display=netRole==='host'?'block':'none';document.getElementById('waiting-message').textContent=netRole==='host'?'Phones on this Wi-Fi join automatically. Start when everyone is here.':'Connected. Waiting for the host to start.';
+            showMenuPanel('waiting-panel');document.getElementById('waiting-code').textContent=sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'ONLINE':'LAN';
+            document.getElementById('room-start').style.display=netRole==='host'?'block':'none';document.getElementById('waiting-message').textContent=netRole==='host'?(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'Public room is open. Keep this page open so players can join.':'LAN lobby is open. Keep this page open so players can join.'):'Connected. Waiting for the host to start.';
             if(netRole==='host'){lobbyPlayers.clear();broadcastLobby()}else{renderWaitingPlayers([{name:roomSession?.room?.name||'Host'},{name:playerName()}]);roomSession.client.send?.('lobby-hello',{name:playerName()})}
             lobbyStatus('');
         }
@@ -1731,25 +1734,40 @@ for (let b = 0; b < botSpawns.length; b++) {
             sessionStorage.removeItem('nicos-auto-start');
             sessionStorage.removeItem('nicos-pending-room');
             sessionStorage.removeItem('nicos-random-game');
+            sessionStorage.removeItem('nicos-public-match');
+            sessionStorage.removeItem('nicos-multiplayer-mode');
             try{await roomSession?.stop?.();roomSession?.client?.close?.()}catch{}
             location.reload();
         }
         async function joinRoom(room,button){
             if(!playerName()){lobbyStatus('Enter a username, or sign in to use your Rod Space account name.');document.getElementById('player-name').focus();return}
-            if(room.map&&room.map!==MAP_ID){sessionStorage.setItem('nicos-pending-room',room.id);const url=new URL(location.href);url.searchParams.set('map',room.map);location.href=url;return}
-            try{button.disabled=true;lobbyStatus('Connecting to the LAN game…');roomSession=await PartyRooms.join(room,{name:playerName(),onStatus:lobbyStatus});sessionStorage.setItem('nicos-session-role','guest');netRole='guest';localPeerId=roomSession.client.meta?.peerId||roomSession.peerRef?.id||null;remotePlayers.get(localPeerId)?.mesh.removeFromParent();remotePlayers.delete(localPeerId);wireGuestRoom(roomSession);sessionStorage.removeItem('nicos-pending-room');enterWaitingRoom()}catch(error){joiningLAN=false;lobbyStatus(error.message);button.disabled=false}
+            if(room.map&&room.map!==MAP_ID){sessionStorage.setItem('nicos-pending-room',room.id);sessionStorage.setItem('nicos-random-game','guest');sessionStorage.setItem('nicos-menu-panel',sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'menu-multi':'menu-lan');const url=new URL(location.href);url.searchParams.set('map',room.map);location.href=url;return}
+            try{button.disabled=true;lobbyStatus(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'Connecting to the public room…':'Connecting to the LAN lobby…');roomSession=await PartyRooms.join(room,{name:playerName(),onStatus:lobbyStatus});sessionStorage.setItem('nicos-session-role','guest');netRole='guest';localPeerId=roomSession.client.meta?.peerId||roomSession.peerRef?.id||null;remotePlayers.get(localPeerId)?.mesh.removeFromParent();remotePlayers.delete(localPeerId);wireGuestRoom(roomSession);sessionStorage.removeItem('nicos-pending-room');sessionStorage.removeItem('nicos-public-match');enterWaitingRoom()}catch(error){joiningLAN=false;lobbyStatus(error.message);button.disabled=false}
         }
         function setupRooms(){
             if(!globalThis.PartyRooms||roomsWatching)return;roomsWatching=true;
-            PartyRooms.watch(LAN_GAME_KEY,rooms=>{
+            PartyRooms.watch(activeRoomKey(),rooms=>{
                 if(roomSession||joiningLAN)return;
+                if(rooms.length){clearTimeout(publicHostTimer);publicHostTimer=0}
                 const pendingRoom=sessionStorage.getItem('nicos-pending-room');
                 const room=(pendingRoom&&rooms.find(entry=>entry.id===pendingRoom))||rooms[0];
-                if(!room){lobbyStatus('Waiting for the PC or iPad to open the LAN lobby…');return}
+                if(!room){
+                    if(sessionStorage.getItem('nicos-public-match')==='1'){
+                        lobbyStatus('No public server is running. Opening one…');
+                        if(!publicHostTimer)publicHostTimer=setTimeout(()=>{
+                            publicHostTimer=0;
+                            if(!roomSession&&!joiningLAN&&sessionStorage.getItem('nicos-public-match')==='1'){
+                                sessionStorage.removeItem('nicos-public-match');
+                                openHostRoom(document.getElementById('online-start'));
+                            }
+                        },1500);
+                    }else lobbyStatus(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'Looking for the public room…':'Looking for a LAN host on this Wi-Fi…');
+                    return;
+                }
                 joiningLAN=true;
                 const hiddenButton={disabled:false};
                 joinRoom(room,hiddenButton);
-            },()=>lobbyStatus('LAN discovery is unavailable. Check the internet connection.'));
+            },()=>lobbyStatus('Room discovery failed. Check your internet connection and try again.'));
         }
 
         function init() {
@@ -1778,7 +1796,8 @@ for (let b = 0; b < botSpawns.length; b++) {
             menuMain.querySelector('.menu-stack').append(disconnectButton);
             setInterval(()=>{disconnectButton.style.display=roomSession&&netRole!=='solo'?'block':'none'},800);
             document.getElementById('open-solo').onclick=()=>showMenuPanel('menu-solo');
-            document.getElementById('open-multi').onclick=()=>showMenuPanel('menu-multi');
+            document.getElementById('open-lan').onclick=()=>showMenuPanel('menu-lan');
+            document.getElementById('open-online').onclick=()=>showMenuPanel('menu-multi');
             document.getElementById('open-menu-settings').onclick=()=>showMenuPanel('menu-settings');
             document.querySelectorAll('.menu-back').forEach(button=>button.onclick=()=>showMenuPanel(button.dataset.target||'menu-main'));
             skipCountdown.onclick=()=>{
@@ -1790,32 +1809,40 @@ for (let b = 0; b < botSpawns.length; b++) {
                 updateSkipButton();
             };
             document.getElementById('solo-start').onclick=()=>queueRandomGame('solo');
-            document.getElementById('lan-start').onclick=()=>queueRandomGame('host');
+            document.getElementById('lan-host').onclick=()=>{sessionStorage.setItem('nicos-multiplayer-mode','lan');queueRandomGame('host')};
+            document.getElementById('lan-join').onclick=()=>{sessionStorage.setItem('nicos-multiplayer-mode','lan');queueRandomGame('guest')};
+            document.getElementById('online-start').onclick=()=>{sessionStorage.setItem('nicos-multiplayer-mode','public');queueRandomGame('public')};
             document.getElementById('room-start').onclick=()=>{if(netRole!=='host'||gameStarted)return;roomSession.lan.broadcast('start',{});startGame()};
             document.getElementById('room-leave').onclick=leaveWaitingRoom;
             const pendingRandomGame=sessionStorage.getItem('nicos-random-game');
             if(pendingRandomGame){
                 sessionStorage.removeItem('nicos-random-game');
-                if(pendingRandomGame==='solo'){netRole='solo';startGame()}
-                else if(pendingRandomGame==='guest'){
+                if(pendingRandomGame==='solo'){sessionStorage.removeItem('nicos-multiplayer-mode');netRole='solo';startGame()}
+                else if(pendingRandomGame==='public'){
+                    sessionStorage.setItem('nicos-multiplayer-mode','public');
+                    sessionStorage.setItem('nicos-public-match','1');
                     showMenuPanel('menu-multi');
                     if(globalThis.PartyRooms)setupRooms();else addEventListener('partyroomsready',setupRooms,{once:true});
+                }
+                else if(pendingRandomGame==='guest'){
+                    showMenuPanel(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'menu-multi':'menu-lan');
+                    if(globalThis.PartyRooms)setupRooms();else addEventListener('partyroomsready',setupRooms,{once:true});
                 }else{
-                    showMenuPanel('menu-multi');
-                    const launchHost=()=>openHostRoom(document.getElementById('lan-start'));
+                    showMenuPanel(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'menu-multi':'menu-lan');
+                    const launchHost=()=>openHostRoom(document.getElementById('lan-host'));
                     if(globalThis.PartyRooms)launchHost();else addEventListener('partyroomsready',launchHost,{once:true});
                 }
             }else if(sessionStorage.getItem('nicos-session-role')==='host'){
-                showMenuPanel('menu-multi');
-                const reconnect=()=>openHostRoom(document.getElementById('lan-start'));
+                showMenuPanel(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'menu-multi':'menu-lan');
+                const reconnect=()=>openHostRoom(document.getElementById('lan-host'));
                 if(globalThis.PartyRooms)reconnect();else addEventListener('partyroomsready',reconnect,{once:true});
             }else if(sessionStorage.getItem('nicos-session-role')==='guest'){
-                showMenuPanel('menu-multi');
+                showMenuPanel(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'menu-multi':'menu-lan');
                 if(globalThis.PartyRooms)setupRooms();else addEventListener('partyroomsready',setupRooms,{once:true});
             }else if(IS_PHONE){
-                showMenuPanel('menu-multi');
-                document.getElementById('lan-message').textContent='Looking for the game on this Wi-Fi. Keep this page open.';
-                document.getElementById('lan-start').style.display='none';
+                sessionStorage.setItem('nicos-multiplayer-mode','lan');
+                showMenuPanel('menu-lan');
+                document.getElementById('lan-host').style.display='none';
                 if(globalThis.PartyRooms)setupRooms();else addEventListener('partyroomsready',setupRooms,{once:true});
             }
         }
