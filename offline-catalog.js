@@ -6385,8 +6385,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 57150,
-        "sha256": "94bb654672f873986e6b4ee1a8e78a2bb463a8af5da86b2b0353515d09dfc36e"
+        "bytes": 61289,
+        "sha256": "e467a85e1e618173c3a43c39b5ce8528c3b1d8d9d4d5fb13792b5f04fe4f2ef9"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -6644,8 +6644,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 366748402,
-    "version": "80f8d8394d3194b5"
+    "bytes": 366752541,
+    "version": "c5d7883fb1d3fec2"
   },
   "double-take": {
     "name": "Double Take",
@@ -12603,8 +12603,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 57150,
-        "sha256": "94bb654672f873986e6b4ee1a8e78a2bb463a8af5da86b2b0353515d09dfc36e"
+        "bytes": 61289,
+        "sha256": "e467a85e1e618173c3a43c39b5ce8528c3b1d8d9d4d5fb13792b5f04fe4f2ef9"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -12862,8 +12862,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 366748402,
-    "version": "275073a3c4fdc836"
+    "bytes": 366752541,
+    "version": "2b10e5176e1dc951"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -18532,8 +18532,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 60735,
-        "sha256": "70cf699143ccf579dc1752df7233f71a5e4a1a1267b633cda34a49ecfcfee546"
+        "bytes": 61289,
+        "sha256": "e467a85e1e618173c3a43c39b5ce8528c3b1d8d9d4d5fb13792b5f04fe4f2ef9"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -18556,8 +18556,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 1362036,
-    "version": "3dfac6107fc602de"
+    "bytes": 1362590,
+    "version": "565cb9170c84414f"
   },
   "nicos-nextbots": {
     "name": "Nico's Nextbots",
@@ -24365,8 +24365,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 57150,
-        "sha256": "94bb654672f873986e6b4ee1a8e78a2bb463a8af5da86b2b0353515d09dfc36e"
+        "bytes": 61289,
+        "sha256": "e467a85e1e618173c3a43c39b5ce8528c3b1d8d9d4d5fb13792b5f04fe4f2ef9"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -24624,8 +24624,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 366748402,
-    "version": "dd546b8dc90945cf"
+    "bytes": 366752541,
+    "version": "e0deaf8678e7cbaf"
   },
   "backrooms": {
     "name": "The Backrooms",
