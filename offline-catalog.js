@@ -6386,7 +6386,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "pac-man-3d.html",
         "bytes": 63152,
-        "sha256": "308a83f5bda11440829d5ac2f0dad4f1da897a26a90e838676bb2a9a0474ed7b"
+        "sha256": "e743b6c66ac96f83ecf1f82cbb7710f537dda297cd19ed6368c7b0e1739a0f30"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -6645,7 +6645,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 366754404,
-    "version": "6ca7fb128094b4aa"
+    "version": "9f4293045f36f288"
   },
   "double-take": {
     "name": "Double Take",
@@ -12604,7 +12604,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "pac-man-3d.html",
         "bytes": 63152,
-        "sha256": "308a83f5bda11440829d5ac2f0dad4f1da897a26a90e838676bb2a9a0474ed7b"
+        "sha256": "e743b6c66ac96f83ecf1f82cbb7710f537dda297cd19ed6368c7b0e1739a0f30"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -12863,7 +12863,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 366754404,
-    "version": "17e0ceca0e97fb4b"
+    "version": "6d2f746675011d4d"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -18533,7 +18533,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "pac-man-3d.html",
         "bytes": 63152,
-        "sha256": "308a83f5bda11440829d5ac2f0dad4f1da897a26a90e838676bb2a9a0474ed7b"
+        "sha256": "e743b6c66ac96f83ecf1f82cbb7710f537dda297cd19ed6368c7b0e1739a0f30"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -18557,7 +18557,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 1364453,
-    "version": "d478480953d0711c"
+    "version": "c749f836b58237a5"
   },
   "nicos-nextbots": {
     "name": "Nico's Nextbots",
@@ -24366,7 +24366,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "pac-man-3d.html",
         "bytes": 63152,
-        "sha256": "308a83f5bda11440829d5ac2f0dad4f1da897a26a90e838676bb2a9a0474ed7b"
+        "sha256": "e743b6c66ac96f83ecf1f82cbb7710f537dda297cd19ed6368c7b0e1739a0f30"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -24625,7 +24625,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 366754404,
-    "version": "471fd754d6119002"
+    "version": "0847440a85eddaf7"
   },
   "backrooms": {
     "name": "The Backrooms",
