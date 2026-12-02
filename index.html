@@ -42,6 +42,7 @@
         scrollbar-width: none;
       }
     </style>
+    <link rel="stylesheet" href="assets/rod-space-shell.css?v=4">
   </head>
   <body class="bg-[#0d1117] text-slate-300 font-sans selection:bg-blue-500/30 selection:text-blue-200 min-h-screen relative overflow-x-hidden">
     
@@ -53,14 +54,14 @@
 
     <!-- Sleek Header Panel -->
     <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0d1117]/90 backdrop-blur-md">
-      <div class="mx-auto flex min-h-16 max-w-7xl items-center justify-between px-3 sm:px-6">
+      <div class="mx-auto flex min-h-16 max-w-screen-2xl items-center justify-between px-3 sm:px-6">
         <div class="flex min-w-0 items-center gap-2 sm:gap-3">
           <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 shadow-md shadow-black/40 sm:h-10 sm:w-10">
             <span class="text-lg font-bold text-white tracking-wider">R</span>
           </div>
           <div class="min-w-0">
             <h1 class="whitespace-nowrap font-display text-base font-bold tracking-tight text-white sm:text-lg">
-              ROD <span class="text-blue-500">SPACE</span>
+              Rod Space
             </h1>
             <p class="hidden text-[9px] text-slate-500 font-mono tracking-widest uppercase sm:block">Active Archive Hub</p>
           </div>
@@ -82,20 +83,22 @@
     </header>
 
     <!-- Main Container -->
-    <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+    <main class="relative z-10 mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 lg:py-12">
       
       <!-- Sleek Hero Section -->
-      <div class="text-center mb-10">
+      <section id="homeHero" class="text-center mb-10">
         <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white uppercase">
           ROD <span class="text-blue-500">SPACE</span>
         </h2>
         <p class="mt-3 text-xs sm:text-sm text-slate-500 max-w-xl mx-auto uppercase tracking-widest leading-relaxed">
           Rodrigo's curated collection of live applications, offline-first party games, retro utilities, and experimental prototypes.
         </p>
-      </div>
+      </section>
+
+      <div id="homeShelves"></div>
 
       <!-- Filters and Controls -->
-      <div class="mb-8 space-y-4">
+      <div id="homeFilters" class="mb-8 space-y-4">
         
         <!-- Main Filter & Sort Strip -->
         <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between bg-[#161b22] border border-slate-800 p-4 rounded-2xl shadow-inner">
@@ -128,7 +131,7 @@
           <div class="flex items-center gap-3">
             <span class="flex items-center gap-1.5 text-xs font-mono text-slate-500 uppercase tracking-wider">
               <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5 text-slate-500"></i>
-              Sort:
+              Sort by:
             </span>
             <select
               id="sortSelect"
@@ -150,7 +153,7 @@
 
       <!-- Project List Container -->
           <p id="offline-status" role="status" aria-live="polite" style="color:#94a3b8;font-size:13px"></p>
-          <button type="button" data-offline-all="rodspace" class="mb-6 rounded-lg border border-blue-500/50 bg-blue-500/10 px-4 py-2.5 text-sm font-semibold text-blue-200 transition hover:bg-blue-500/20 disabled:cursor-default disabled:opacity-60">↓ Download all games</button>
+          <button id="homeDownloadAll" type="button" data-offline-all="rodspace" class="mb-6 rounded-lg border border-blue-500/50 bg-blue-500/10 px-4 py-2.5 text-sm font-semibold text-blue-200 transition hover:bg-blue-500/20 disabled:cursor-default disabled:opacity-60">↓ Download all games</button>
     <style>
       #offline-status:empty { display:none; }
       #offline-status:not(:empty) { position:fixed;left:50%;bottom:24px;z-index:60;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:10px 14px;border:1px solid #334155;border-radius:10px;background:#0f172a;color:#e2e8f0 !important;box-shadow:0 14px 35px rgba(0,0,0,.45);font-weight:600;text-align:center; }
@@ -169,23 +172,12 @@
 
     <!-- Sleek Minimal Footer -->
     <footer class="border-t border-slate-800 bg-[#0d1117] mt-20 py-8">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 opacity-60 text-[11px] font-medium tracking-widest uppercase text-slate-400">
-        <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <span>GH/ROD-SPACE</span>
-          <span class="text-slate-800">|</span>
-          <span>LAST SYNC: 15:38 UTC</span>
-        </div>
-        <div class="flex items-center gap-4">
-          <div class="flex items-center gap-2">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
-            <span>SYSTEM OPERATIONAL</span>
-          </div>
-          <span class="text-slate-800 font-normal">|</span>
-          <span>v7.2-STABLE</span>
-        </div>
+      <div class="mx-auto max-w-screen-2xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <span>Rod Space · Games and creative projects</span>
+        <nav class="flex items-center gap-5" aria-label="Footer navigation">
+          <a href="#about" class="hover:text-slate-200">About</a>
+          <a href="#credits" class="hover:text-slate-200">Credits</a>
+        </nav>
       </div>
     </footer>
 
@@ -827,6 +819,7 @@
 
         return `
           <article
+            data-project-id="${proj.id}"
             class="group relative flex flex-col h-full overflow-hidden rounded-2xl bg-[#161b22] border p-6 transition-all duration-300 shadow-xl cursor-pointer hover:-translate-y-1 ${articleClass}"
             onclick="if (!event.target.closest('button')) { window.location.href = '${proj.url}' }"
           >
@@ -917,15 +910,12 @@
 
         let html = "";
 
-        // Pinned Shelf
         if (pinnedList.length > 0 && activeCategory !== "pinned") {
           html += `
             <div class="space-y-4">
               <div class="flex items-center gap-2 pb-2 border-b border-slate-800/80">
                 <i data-lucide="pin" class="h-4 w-4 text-blue-500"></i>
-                <h3 class="font-display text-xs font-bold tracking-widest text-slate-400 uppercase">
-                  Pinned Projects (${pinnedList.length}/3)
-                </h3>
+                <h3 class="font-display text-xs font-bold tracking-widest text-slate-400 uppercase">Pinned Projects (${pinnedList.length}/3)</h3>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 ${pinnedList.map(p => buildCardHTML(p, true)).join('')}
@@ -934,19 +924,11 @@
           `;
         }
 
-        // Regular Shelf
         if (regularList.length > 0) {
           const showHeader = pinnedList.length > 0 && activeCategory !== "pinned";
           html += `
             <div class="space-y-4">
-              ${showHeader ? `
-                <div class="flex items-center gap-2 pb-2 border-b border-slate-800/80 pt-4">
-                  <i data-lucide="grid" class="h-4 w-4 text-slate-500"></i>
-                  <h3 class="font-display text-xs font-bold tracking-widest text-slate-500 uppercase">
-                    All Experiments
-                  </h3>
-                </div>
-              ` : ''}
+              ${showHeader ? '<div class="flex items-center gap-2 border-b border-slate-800/80 pb-2 pt-4"><i data-lucide="grid" class="h-4 w-4 text-slate-500"></i><h3 class="font-display text-xs font-bold tracking-widest text-slate-500 uppercase">All Experiments</h3></div>' : ''}
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 ${regularList.map(p => buildCardHTML(p, false)).join('')}
               </div>
@@ -963,7 +945,8 @@
       renderCategories();
       render();
     </script>
-  <script src="site-theme.js?v=2"></script>
+  <script src="assets/rod-space-shell.js?v=4"></script>
+  <script src="site-theme.js?v=3"></script>
   <script src="rod-space-app-menu.js"></script>
 </body>
 </html>
