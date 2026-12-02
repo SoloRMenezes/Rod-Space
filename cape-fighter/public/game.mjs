@@ -61,6 +61,11 @@ callsign.value||=localStorage.getItem('cape-name')||t('飞行员')+Math.floor(10
 window.RodSpaceAccounts?.bindNameInput(callsign);
 window.RodSpaceAccounts?.setActiveGame('cape-fighter');
 $('guide').onclick=$('help').onclick=()=>{releaseMouse();reset();$('manual').showModal()};$('closeGuide').onclick=()=>$('manual').close();
+$('manual').addEventListener('click',event=>{
+ if(event.target!==$('manual'))return;
+ const rect=$('manual').getBoundingClientRect();
+ if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)$('manual').close();
+});
 function button(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$(parent).append(b);return b}
 let wb=[],armedLevel=-1;
 function mount(level){
