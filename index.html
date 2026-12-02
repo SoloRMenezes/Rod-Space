@@ -67,12 +67,6 @@
         </div>
 
         <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-          <a
-            href="./party.html"
-            class="group flex items-center gap-1.5 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-2 font-mono text-[11px] font-medium text-emerald-300 transition-colors hover:border-emerald-400/40 hover:text-white sm:px-3.5 sm:py-1.5 sm:text-xs"
-          >
-            <span class="sm:hidden">Party</span><span class="hidden sm:inline">Party Space</span>
-          </a>
           <div class="relative">
             <button id="homeSettingsToggle" type="button" class="flex items-center gap-2 rounded-lg border border-slate-700 bg-[#161b22] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 sm:px-3.5" aria-haspopup="menu" aria-expanded="false" aria-controls="homeSettingsMenu">
               <i data-lucide="settings-2" class="h-4 w-4" aria-hidden="true"></i><span>Settings</span>
@@ -223,7 +217,7 @@
         {id:"pong",name:"Pong",description:"Classic green-court Pong",url:BASE_URL+"arcade.html?game=pong",icon:"🏓",type:"party",pill:"Party",date:"2026-11-17"},
         {id:"snake",name:"Snake Arena",description:"Outgrow rival snakes",url:BASE_URL+"arcade.html?game=snake",icon:"🐍",type:"party",pill:"Party",date:"2026-11-16"},
         {id:"combat",name:"Monster Duel",description:"Choose battle mode",url:BASE_URL+"arcade.html?game=combat",icon:"⚔",type:"party",pill:"Party",date:"2026-11-16"},
-        {id:"cape-fighter",name:"Cape Fighter",description:"Fly together online",url:BASE_URL+"cape-fighter/public/index.html",icon:"✈",type:"party",pill:"Party",date:"2026-12-02",standalone:true},
+        {id:"cape-fighter",name:"Cape Fighter",description:"Fly together online",url:BASE_URL+"cape-fighter/public/index.html",icon:"✈",type:"party",pill:"Party",date:"2026-12-02"},
         {
           id: "maths-book",
           name: "Bookshelf",
@@ -760,7 +754,7 @@
       };
 
       function getFilteredAndSorted() {
-        let items = PROJECTS_DATA.filter(proj => proj.type !== "party" || proj.standalone).filter(proj => !proj.appOnly || window.__rodSpaceMacApp).filter(proj => {
+        let items = PROJECTS_DATA.filter(proj => !proj.appOnly || window.__rodSpaceMacApp).filter(proj => {
           if (window.offlineOnly && !window.offlineDownloads?.has(proj.id)) return false;
           const isFav = favorites.includes(proj.id);
 
