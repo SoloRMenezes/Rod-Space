@@ -6748,8 +6748,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 40831,
-        "sha256": "02028f49630550fd6094167e9d0b95e7438ab23cac92181fa8084fa63e7dbc54"
+        "bytes": 39558,
+        "sha256": "77999430dc2bbc408e49a904e985466b05865b9fcf096f7b49943bf4411fb0c7"
       },
       {
         "path": "invincible-sandbox.html",
@@ -6918,8 +6918,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 943534,
-        "sha256": "f6a03a9f5c6deb99edbfb4f626ff7997c55a709829b849f5e709c1d9dd2b217e"
+        "bytes": 982913,
+        "sha256": "93197cc4af96fbb510a0f8715f83518fe8525f27063eb1e9a97196555f5f7809"
       },
       {
         "path": "offline.js",
@@ -7134,7 +7134,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 6165,
-        "sha256": "452a9498f72bcf7d74b2bd51c419d1bbb3b678f1228ef3d2d64354253999b880"
+        "sha256": "7f43f8cae3aad21ac2205faea5ab134d0b08bf5d9d859c9a510a067c8411a937"
       },
       {
         "path": "the-monthly-grind.html",
@@ -7192,8 +7192,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 384521376,
-    "version": "344df0467979f7e6"
+    "bytes": 384559482,
+    "version": "26a6b526071554bb"
   },
   "double-take": {
     "name": "Double Take",
@@ -13211,8 +13211,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 40831,
-        "sha256": "02028f49630550fd6094167e9d0b95e7438ab23cac92181fa8084fa63e7dbc54"
+        "bytes": 39558,
+        "sha256": "77999430dc2bbc408e49a904e985466b05865b9fcf096f7b49943bf4411fb0c7"
       },
       {
         "path": "invincible-sandbox.html",
@@ -13381,8 +13381,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 943534,
-        "sha256": "f6a03a9f5c6deb99edbfb4f626ff7997c55a709829b849f5e709c1d9dd2b217e"
+        "bytes": 982913,
+        "sha256": "93197cc4af96fbb510a0f8715f83518fe8525f27063eb1e9a97196555f5f7809"
       },
       {
         "path": "offline.js",
@@ -13597,7 +13597,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 6165,
-        "sha256": "452a9498f72bcf7d74b2bd51c419d1bbb3b678f1228ef3d2d64354253999b880"
+        "sha256": "7f43f8cae3aad21ac2205faea5ab134d0b08bf5d9d859c9a510a067c8411a937"
       },
       {
         "path": "the-monthly-grind.html",
@@ -13655,8 +13655,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 384521376,
-    "version": "30d2fa5f9775fd41"
+    "bytes": 384559482,
+    "version": "73da819bbc8997bc"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -25198,8 +25198,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 40831,
-        "sha256": "02028f49630550fd6094167e9d0b95e7438ab23cac92181fa8084fa63e7dbc54"
+        "bytes": 39558,
+        "sha256": "77999430dc2bbc408e49a904e985466b05865b9fcf096f7b49943bf4411fb0c7"
       },
       {
         "path": "invincible-sandbox.html",
@@ -25368,8 +25368,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 943534,
-        "sha256": "f6a03a9f5c6deb99edbfb4f626ff7997c55a709829b849f5e709c1d9dd2b217e"
+        "bytes": 982913,
+        "sha256": "93197cc4af96fbb510a0f8715f83518fe8525f27063eb1e9a97196555f5f7809"
       },
       {
         "path": "offline.js",
@@ -25584,7 +25584,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 6165,
-        "sha256": "452a9498f72bcf7d74b2bd51c419d1bbb3b678f1228ef3d2d64354253999b880"
+        "sha256": "7f43f8cae3aad21ac2205faea5ab134d0b08bf5d9d859c9a510a067c8411a937"
       },
       {
         "path": "the-monthly-grind.html",
@@ -25642,8 +25642,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 384521376,
-    "version": "2737d3878c8ddd4d"
+    "bytes": 384559482,
+    "version": "d968551614f34c67"
   },
   "backrooms": {
     "name": "The Backrooms",
