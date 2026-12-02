@@ -1,0 +1,22 @@
+// Display tier is the key used by the hangar, open mode and flight manual.
+export const fieldGuide=[
+ ,
+ ['海燕的武器分在两翼，机头还藏着一门慢射重炮。','The Storm Petrel carries wing guns and a slow-firing heavy cannon.','贴近后用翼枪修正提前量，对手横过准星的一瞬再切重炮。','Walk the wing guns onto a close contact, then switch to the heavy cannon as it crosses your sight.'],
+ ['风眼是第一架喷气机。单门高速航炮让它能连续修正炮线。','Your first jet trades the heavy cannon for a steady stream of rounds.','先用短点射找准提前量，咬住机尾后再持续扫射。','Find the lead with short bursts and hold the trigger once you settle behind the target.'],
+ ['金翎的双炮成对连发。直翼让短暂的射击窗口也值得利用。','This straight-wing jet fires paired bursts from its twin cannons.','把准星摆到对方转弯的出口，每次交错打一组。','Aim at the exit of the turn and fire a burst as the contact crosses.'],
+ ['银针用三角翼和高速重炮打截击。炮弹快，两发之间有明显间隔。','A delta-wing interceptor with a hard-hitting, high-velocity cannon.','从侧前方做一次高速交会，错过就拉开距离重新进场。','Make a fast crossing pass. Extend and set up another run if the first shot misses.'],
+ ['苍锤是首架配热追踪弹的机型，直线加速快。','The first heat-seeker carrier accelerates well in a straight line.','从尾后缩短锁定时间，发射后用机炮接续追击。','Approach from behind for a quicker lock and follow the missile with cannon fire.'],
+ ['银刃把转管炮、滑翔截击弹和诱饵弹装进一架重型双发机。','A heavy twin-engine fighter with a rotary cannon, glide interceptors and flares.','给滑翔弹留出点火距离；贴近后切转管炮持续压制。','Leave room for the glide missile to ignite. Switch to the rotary cannon as you close.'],
+ ['玄鳐擅长小半径缠斗，近距格斗弹离架后很快就能转向。','Quick steering and a close-range missile suit tight turning fights.','跟进对手的转弯，等目标重新进入前方再发射。','Follow the turn and fire as the target comes back across your nose.'],
+ ['霜翎的长机鼻配双点炮，远程截击弹会打提前量。','A long-nosed interceptor with burst guns and a lead-pursuit missile.','在敌机横穿视野时抢先锁定，保留距离给导弹切入。','Lock crossing contacts early and leave space for the missile to cut across.'],
+ ['夜枭滚转快。双联炮同时开火，速燃弹离架立即强推。','A fast-rolling twin with paired guns and a quick-burning dogfight missile.','滚入目标转弯平面，短窗口放速燃弹，近身用双炮。','Roll into the target’s turn, snap off a missile and finish close with both guns.'],
+ ['回环的侧弧弹沿发射时的倾斜方向绕出机翼。','The closed-wing interceptor sends its interceptor around the side of the banked wing.','先决定从哪边绕，再倾斜发射。对手冲过头时按 Shift 减速回转。','Choose a side, bank and release. Use Shift to brake into the turn on an overshoot.'],
+ ['雪矛的两副重型挂架可以接连发射，打空后一起装填。','Its arrow-shaped airframe carries two heavy racks that reload together.','先放一枚观察对手闪避，再决定第二枚的发射时机。','Launch once, read the dodge and time the second shot.'],
+ ['紫钩的两个叉尖能把脉冲束汇到同一个标记上。','The forked nose brings two pulse beams together on one marked contact.','让目标进入前方标记区就点副武器，汇流冷却时用脉冲炮。','Fire the convergence shot when the marker appears and use the pulse guns between shots.'],
+ ['绯蝠可以在海面上下持续航行，潮汐脉冲在两边都能工作。','An amphibious attacker whose tidal pulse operates on either side of the surface.','压低机头潜航，瞄准靠近水面的敌群，脉冲还能跳到邻机。','Submerge and line up low contacts. The tidal pulse arcs to a nearby second aircraft.'],
+ ['蓝十字的四翼各自投射一条火线，能同时打四架飞机。','Each of its four wings can engage a different forward contact.','让敌群一起进入标记区后齐射；只留一架在前方时四束会汇合。','Gather several markers before firing, or isolate one contact to concentrate all four beams.'],
+ ['铸矛的主炮停火后自动回充，副武器可发射跳弧雷球。','The primary recharges between bursts. Arc spheres jump between aircraft.','瞄准密集机群放出第一枚，按 Shift 双冲并立即备好下一枚。','Launch into a cluster, then use Shift to dash and ready another sphere.'],
+ ['环冠的背部能量环为贯穿炮蓄能。','Dorsal energy rings charge a piercing lance.','轻点右键补刀；长按至满蓄后等两架敌机重叠，松开打穿它们。','Tap RMB for a quick shot, or hold a full charge and release when contacts line up.'],
+ ['赤镰是全机库极速最高的战机。冲入敌阵时有两段赤红气浪，全速直飞可以甩开多数尾追导弹。','The fastest airframe in the hangar sends out two crimson pressure fronts during a rush. At full speed it can outrun most missiles in a tail chase.','接近后对准敌群发动突进，让末段留在敌机身旁；飞过头用 Shift 回身。','Aim the rush so it ends beside the group. Use Shift to reverse if you overshoot.'],
+ ['白蚀的主炮持续供能，双舱起飞时自动放出四十八架无人机，在机身四周组成活动的护卫圈。','The Eclipse has a continuously powered cannon and launches forty-eight drones that unfold into an orbiting escort.','右键让双翼分离为两架攻击机。蜂群自动补位、拦截和出击。观察蓝网的缺口，遇袭时按 Shift 隐身增援。','Press RMB to launch both strike wings. Watch for openings in the blue escort net. Drones intercept, attack and replenish automatically. Press Shift to cloak and call reinforcements.'],
+];

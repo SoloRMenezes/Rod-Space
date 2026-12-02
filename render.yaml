@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: rod-space-cape-fighter
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: cape-fighter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/status
+    autoDeploy: true
