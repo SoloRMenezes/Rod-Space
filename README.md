@@ -32,10 +32,10 @@ Not actively looking for contributors right now, but suggestions and feedback ar
 ## License
 MIT License# Rod-Space
 
-## Arcade games (November 2026)
-Launch games directly from the Rod Space home catalog or **Party Space**; the plain `arcade.html` route returns home. Single-player games: Fast Typing, 2048, Daily Wordle, Minesweeper, Snake Arena (computer-controlled bots), Turn-Based Combat. Local one-device games: Pong, Heads Up, UNO-style Cards, Snakes & Ladders. Platformer and network multiplayer are planned, not yet implemented.
+## Arcade games (December 2026)
+Launch games directly from the Rod Space home catalog or **Party Space**; the plain `arcade.html` route returns home. Single-player games: Fast Typing, 2048, Daily Wordle, Minesweeper, Snake Arena (computer-controlled bots), Turn-Based Combat. Local one-device games: Pong, Heads Up, UNO-style Cards, Snakes & Ladders. Cape Fighter is a browser flight game with public multiplayer.
 
-The games use plain HTML/CSS/JavaScript with no remote dependencies. Records and preferences are stored locally in the browser (not a global leaderboard). Wordle uses a deterministic five-letter word tied to the visitor's **local calendar date**; its day number counts down to December 31 (day 0), and the yearly sequence changes on January 1. Local multiplayer games share a device; there is **no Socket.IO server** or public room-code matchmaking at this stage.
+Most games use plain HTML/CSS/JavaScript and store records and preferences locally in the browser (not a global leaderboard). Cape Fighter is bundled under `cape-fighter/` and uses one Node/WebSocket server on Render for multiplayer from both the website and Mac app. The free server can sleep when idle; its first connection after sleep takes about a minute, and a server restart resets current matches. Wordle uses a deterministic five-letter word tied to the visitor's **local calendar date**; its day number counts down to December 31 (day 0), and the yearly sequence changes on January 1. Other local multiplayer games share one device.
 
 ### Run and test
 ```sh
