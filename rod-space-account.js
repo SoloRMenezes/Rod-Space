@@ -436,7 +436,7 @@
     const homeAccount = document.getElementById("homeAccountAction");
     const header = document.querySelector(".game-topbar, .topbar .shell");
     const homeActions = document.querySelector("header.sticky > div > div.flex.items-center.gap-2");
-    const target = homeActions || header;
+    const target = document.getElementById("rodSpaceAccountMount") || homeActions || header;
     if (homeMenu && homeAccount) {
       homeAccount.onclick = () => {
         homeMenu.classList.add("hidden");

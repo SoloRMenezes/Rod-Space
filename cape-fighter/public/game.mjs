@@ -23,7 +23,7 @@ import {decoyVisual,defenseDisplay} from './decoys.mjs';
 import {setThrust} from './finish.mjs';
 import {flightRecords} from './records.mjs';
 import {connect} from './net.mjs';
-import {bindLanguage, needsLanguageChoice, promptLanguage, t, englishText, feedText, pilotName, rankedPilot} from './language.mjs';
+import {t, englishText, feedText, pilotName, rankedPilot} from './language.mjs';
 import {setupManual, refreshManual} from './manual.mjs';
 import {turnInput, pitchInput, speedInput, mergeAxis, relativeAxis, invertAxis} from './controls.mjs';
 import {startRoll, rollStep} from './roll.mjs';
@@ -42,9 +42,7 @@ const beamMarks=Array.from({length:loadouts[14][1].beamTargets},()=>{
  const mark=document.createElement('i');mark.className='beam-mark';mark.hidden=true;
  $('hud').append(mark);return mark;
 });
-bindLanguage();
 setupManual();
-if (needsLanguageChoice()) promptLanguage();
 let w;try{w=world($('view'))}catch(e){$('note').textContent=t('浏览器未能启用 WebGL，请开启硬件加速后刷新');throw e}
 const {scene,camera,renderer}=w,keys=new Set(),drawn=new Map(),traffic=trafficMarkers(T,$('labels')),traces=new Map(),vec=new T.Vector3(),q=new T.Quaternion(),eu=new T.Euler(0,0,0,'YXZ');
 // Warm the current tier and the next one while the hangar is still on screen,
@@ -60,6 +58,8 @@ let round=null,roundSeenAt=0,roundLeft=0;
 let net=null,state=null,id='',busy=false,playing=false,first=false,weapon=0,mouseFire=false,looking=false,sequence=0,fireTap=false,lastHits=0,lookYaw=0,lookPitch=0,freeMouse=false,wasDead=false,snapAt=0,oldHealth=0,oldTier=0,alertUntil=0,prev=performance.now(),clock=0;
 const callsign=$('name');
 callsign.value||=localStorage.getItem('cape-name')||t('飞行员')+Math.floor(100+Math.random()*900);
+window.RodSpaceAccounts?.bindNameInput(callsign);
+window.RodSpaceAccounts?.setActiveGame('cape-fighter');
 $('guide').onclick=$('help').onclick=()=>{releaseMouse();reset();$('manual').showModal()};$('closeGuide').onclick=()=>$('manual').close();
 function button(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$(parent).append(b);return b}
 let wb=[],armedLevel=-1;
