@@ -5,8 +5,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -15,13 +15,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -31,7 +31,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -45,8 +45,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -54,8 +54,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "714a775a87415b30"
+    "bytes": 323698,
+    "version": "28c666f9b22c8f7c"
   },
   "uno": {
     "name": "UNO-style Cards",
@@ -63,8 +63,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -73,13 +73,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -89,7 +89,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -103,8 +103,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -112,8 +112,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "a0244c8f8e83b560"
+    "bytes": 323698,
+    "version": "8ff3e810873b85e8"
   },
   "ladders": {
     "name": "Snakes & Ladders",
@@ -121,8 +121,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -131,13 +131,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -147,7 +147,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -161,8 +161,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -170,8 +170,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "a2bfb9b2e6fa29be"
+    "bytes": 323698,
+    "version": "955d729d39a3a122"
   },
   "typing": {
     "name": "Fast Typing",
@@ -179,8 +179,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -189,13 +189,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -205,7 +205,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -219,8 +219,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -228,8 +228,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "784dbead9255e244"
+    "bytes": 323698,
+    "version": "2b9ec84a81c2d7bb"
   },
   "2048": {
     "name": "2048",
@@ -237,8 +237,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -247,13 +247,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -263,7 +263,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -277,8 +277,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -286,8 +286,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "f9b3178dc26676ed"
+    "bytes": 323698,
+    "version": "d588d3a18ba1415a"
   },
   "wordle": {
     "name": "Daily Wordle",
@@ -295,8 +295,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -305,13 +305,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -321,7 +321,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -335,8 +335,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -344,8 +344,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "01344581fb109072"
+    "bytes": 323698,
+    "version": "3bb31876eb5452e7"
   },
   "mines": {
     "name": "Minesweeper",
@@ -353,8 +353,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -363,13 +363,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -379,7 +379,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -393,8 +393,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -402,8 +402,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "35e0f6fac88d0ca5"
+    "bytes": 323698,
+    "version": "3438bd6bbb43bf69"
   },
   "pong": {
     "name": "Pong",
@@ -411,8 +411,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -421,13 +421,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -437,7 +437,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -451,8 +451,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -460,8 +460,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "a9898c089b879623"
+    "bytes": 323698,
+    "version": "4f533db4e5d3fa45"
   },
   "snake": {
     "name": "Snake Arena",
@@ -469,8 +469,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -479,13 +479,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -495,7 +495,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -509,8 +509,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -518,8 +518,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "0362024ac87db229"
+    "bytes": 323698,
+    "version": "1ee1e8a1627722d8"
   },
   "combat": {
     "name": "Monster Duel",
@@ -527,8 +527,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "arcade.css",
@@ -537,13 +537,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-puzzles.js",
@@ -553,7 +553,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-party.js",
@@ -567,8 +567,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -576,8 +576,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 323255,
-    "version": "73c14e53e261e847"
+    "bytes": 323698,
+    "version": "270dbfeae3a8d4c2"
   },
   "cape-fighter": {
     "name": "Cape Fighter",
@@ -1049,17 +1049,17 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-init.js",
@@ -1083,8 +1083,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -6919,7 +6919,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 982913,
-        "sha256": "93197cc4af96fbb510a0f8715f83518fe8525f27063eb1e9a97196555f5f7809"
+        "sha256": "8374434ee75c30757e9fd4910f0d340074e2a0ffd2a7616cf244c7ffad145dc1"
       },
       {
         "path": "offline.js",
@@ -7008,8 +7008,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -7134,7 +7134,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 6165,
-        "sha256": "7f43f8cae3aad21ac2205faea5ab134d0b08bf5d9d859c9a510a067c8411a937"
+        "sha256": "cb2c08651410589f689b0838c299a158c0d8e65f607c31677eabdf8a922a714f"
       },
       {
         "path": "the-monthly-grind.html",
@@ -7192,8 +7192,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 384559482,
-    "version": "26a6b526071554bb"
+    "bytes": 384559925,
+    "version": "4727035bb51a2d81"
   },
   "double-take": {
     "name": "Double Take",
@@ -7512,17 +7512,17 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-init.js",
@@ -7546,8 +7546,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -13382,7 +13382,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 982913,
-        "sha256": "93197cc4af96fbb510a0f8715f83518fe8525f27063eb1e9a97196555f5f7809"
+        "sha256": "8374434ee75c30757e9fd4910f0d340074e2a0ffd2a7616cf244c7ffad145dc1"
       },
       {
         "path": "offline.js",
@@ -13471,8 +13471,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -13597,7 +13597,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 6165,
-        "sha256": "7f43f8cae3aad21ac2205faea5ab134d0b08bf5d9d859c9a510a067c8411a937"
+        "sha256": "cb2c08651410589f689b0838c299a158c0d8e65f607c31677eabdf8a922a714f"
       },
       {
         "path": "the-monthly-grind.html",
@@ -13655,8 +13655,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 384559482,
-    "version": "73da819bbc8997bc"
+    "bytes": 384559925,
+    "version": "82895ea67005d731"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -19499,17 +19499,17 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
+        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
       },
       {
         "path": "arcade-core.js",
-        "bytes": 2860,
-        "sha256": "c922dcfa86a37ed3fdeee0e5d11695b042dcaf05b6f86bd568217282d1c1c061"
+        "bytes": 3672,
+        "sha256": "973d40d2fc46b7afbf6afedf7019716ed776a866a1377fb80be8378ab846ae12"
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104084,
-        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
+        "bytes": 103540,
+        "sha256": "132a8cae7e539148c0905203bd9d93bc02262ed381ed9f4543d6645d43541b2a"
       },
       {
         "path": "arcade-init.js",
@@ -19533,8 +19533,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2015,
-        "sha256": "f61fee00cb20f1d77d83196af39a294cd930a15d190e0d972c074297a10dd610"
+        "bytes": 2132,
+        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -25369,7 +25369,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 982913,
-        "sha256": "93197cc4af96fbb510a0f8715f83518fe8525f27063eb1e9a97196555f5f7809"
+        "sha256": "8374434ee75c30757e9fd4910f0d340074e2a0ffd2a7616cf244c7ffad145dc1"
       },
       {
         "path": "offline.js",
@@ -25458,8 +25458,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 43888,
+        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -25584,7 +25584,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 6165,
-        "sha256": "7f43f8cae3aad21ac2205faea5ab134d0b08bf5d9d859c9a510a067c8411a937"
+        "sha256": "cb2c08651410589f689b0838c299a158c0d8e65f607c31677eabdf8a922a714f"
       },
       {
         "path": "the-monthly-grind.html",
@@ -25642,8 +25642,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 384559482,
-    "version": "d968551614f34c67"
+    "bytes": 384559925,
+    "version": "d62d9f1ecad15bea"
   },
   "backrooms": {
     "name": "The Backrooms",

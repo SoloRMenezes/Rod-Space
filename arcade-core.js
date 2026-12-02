@@ -27,11 +27,14 @@ const returnHref=new URL(location.href).searchParams.get("from")==="party"?"part
 const info=catalog.find(game=>game[0]===id);
 if(!info){location.replace(new URL("./",location.href).href);return null}
 window.Arcade.returnHref=returnHref;
+const returnButton=byId("arcade-return"),destination=returnHref==="party.html"?"Party Space":"Rod Space";
+let returnTimer=0;
+const resetReturnButton=()=>{returnButton.setAttribute("aria-pressed","false");returnButton.setAttribute("aria-label",`Activate return button. Click again within 3 seconds to return to ${destination}.`);returnButton.title=`Click twice within 3 seconds to return to ${destination}`;};
+returnButton.addEventListener("click",()=>{if(returnButton.getAttribute("aria-pressed")==="true"){window.clearTimeout(returnTimer);location.href=returnHref;return}returnButton.setAttribute("aria-pressed","true");returnButton.setAttribute("aria-label",`Click again within 3 seconds to return to ${destination}.`);returnButton.title=`Click again within 3 seconds to return to ${destination}`;returnTimer=window.setTimeout(resetReturnButton,3000)});
 document.querySelectorAll('a[href="./"]').forEach(link=>{link.href=returnHref;link.setAttribute("aria-label",returnHref==="party.html"?"Back to Party Space":"Back to Rod Space")});
 
 document.body.dataset.game=id;
 byId("gameTitle").textContent=info[1];
-byId("gameBrandTitle").textContent=info[1];
 byId("gameDescription").textContent=info[2];
 document.title=info[1]+" — Rod Space";
 window.RodSpaceAccounts?.setActiveGame(id);

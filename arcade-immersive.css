@@ -735,38 +735,6 @@ body[data-game="wordle"] .wordle-keyboard button {flex-basis:clamp(42px,7vw,86px
 
 
 /* Distinct identities for the ten arcade games. Cape Fighter and Force Pad use separate pages. */
-body[data-game="pong"] {
-  --deep:#050505; --mid:#111; --glow:#f5f5f5; --glow-rgb:245,245,245;
-  --surface:#111; --tile:#0d0d0d; --line:#777; --text:#f5f5f5; --muted:#aaa; --btn:#ececec;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-}
-body[data-game="pong"]::before {background:linear-gradient(180deg,var(--deep),var(--mid))}
-body[data-game="pong"]::after {
-  display:block; opacity:.07;
-  background-image:repeating-linear-gradient(0deg,rgba(var(--glow-rgb),.45) 0 1px,transparent 1px 5px);
-  background-size:auto;
-}
-body[data-game="pong"] .game-topbar {background:var(--deep);border-bottom-color:#ffffff30}
-body[data-game="pong"] .brand-mark {border-radius:2px;background:#fff;color:#050505;border-color:#fff}
-body[data-game="pong"] .pong-mode-menu,
-body[data-game="pong"] .pong-online-lobby {
-  width:min(460px,100%);padding:clamp(20px,4vw,36px);background:#090909;color:#f5f5f5;
-  border:1px solid #eee;border-radius:4px;text-align:center;box-shadow:none
-}
-body[data-game="pong"] .game-panel .stat {border:1px solid #777;border-radius:2px;background:#080808;font-family:inherit}
-body[data-game="pong"] .game-panel button:not(.mine-cell):not(.uno-card) {
-  border:1px solid #eee;border-radius:3px;background:#ececec;color:#111;box-shadow:none;
-  font-family:inherit;text-transform:uppercase;letter-spacing:.04em
-}
-body[data-game="pong"] .pong-court {
-  background:#050505;border:3px solid #f5f5f5;border-radius:0;box-shadow:0 0 0 8px #111
-}
-html[data-theme="light"] body[data-game="pong"] {
-  --deep:#f2f2f2; --mid:#dedede; --glow:#171717; --glow-rgb:23,23,23;
-  --surface:#fff; --tile:#e5e5e5; --line:#555; --text:#171717; --muted:#4b4b4b; --btn:#171717
-}
-html[data-theme="light"] body[data-game="pong"] .pong-court {filter:invert(1)}
-
 body[data-game="headsup"] {
   --deep:#241342; --mid:#3c1b67; --glow:#e3b8ff; --glow-rgb:220,174,255;
   --surface:#3a1c62; --tile:#51277e; --line:#9b63c7; --text:#fff8ff; --muted:#e0cce9; --btn:#f16a9a
@@ -1041,4 +1009,28 @@ html[data-theme="light"] body[data-game="combat"] .duel-scene {background:radial
   body[data-game="headsup"] .prompt {transform:none;border-width:4px}
   body[data-game="uno"] .uno-table {border-radius:18px;padding:14px;min-height:140px}
   body[data-game="ladders"] .ladders-board {border-width:5px}
+}
+
+
+/* Keep only the small return button above the game. */
+body.game-world .game-topbar {
+  position:fixed;top:0;left:0;z-index:100;width:auto;height:0;min-height:0;
+  display:block;padding:0;border:0;background:transparent;backdrop-filter:none;
+  pointer-events:none;
+}
+body.game-world #arcade-return {
+  position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px);
+  z-index:101;width:42px;height:42px;min-height:42px;padding:0;border-radius:8px;
+  display:grid;place-items:center;pointer-events:auto;cursor:pointer;user-select:none;
+  background:#707783!important;border:1px solid #aeb4bd!important;color:#e5e7eb!important;
+  opacity:.56;box-shadow:none;transition:opacity .15s,background .15s,color .15s,box-shadow .15s;
+  font:900 22px/1 system-ui,sans-serif;
+}
+body.game-world #arcade-return[aria-pressed="true"] {
+  opacity:1;background:var(--glow)!important;border-color:var(--glow)!important;color:#07130b!important;
+  box-shadow:0 0 18px rgba(var(--glow-rgb),.48);
+}
+body.game-world #arcade-return:focus-visible {outline:3px solid #fff;outline-offset:3px}
+body.game-world .game-stage {
+  height:100vh;height:100dvh;padding-top:clamp(56px,8vh,74px);
 }
