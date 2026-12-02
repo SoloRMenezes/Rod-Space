@@ -1,6 +1,6 @@
 // Rod Space's site and bundled Mac app use one public game server. The local
 // V2 development server stays self-contained on port 3000.
-export const BACKEND_ORIGIN = 'https://rod-space-cape-fighter.onrender.com';
+export const BACKEND_ORIGIN = 'https://rod-space-cape-fighter.rodspace.workers.dev';
 
 export function apiUrl(path, pageHref = globalThis.location?.href ?? 'http://localhost:3000/') {
   const page = new URL(pageHref);

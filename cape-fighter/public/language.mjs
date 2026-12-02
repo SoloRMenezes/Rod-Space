@@ -169,6 +169,20 @@ const english = {
 };
 
 const LANGUAGE_KEY = 'cape-language';
+const languageCookie = () => {
+  try { return document.cookie.split('; ').find(item => item.startsWith(LANGUAGE_KEY + '='))?.slice(LANGUAGE_KEY.length + 1) || ''; }
+  catch { return ''; }
+};
+const savedLanguage = () => {
+  let saved = '';
+  try { saved = localStorage.getItem(LANGUAGE_KEY) || ''; } catch {}
+  if (!isLocale(saved)) saved = languageCookie();
+  return isLocale(saved) ? saved : '';
+};
+function saveLanguage(value) {
+  try { localStorage.setItem(LANGUAGE_KEY, value); } catch {}
+  try { document.cookie = `${LANGUAGE_KEY}=${value}; max-age=31536000; path=/; SameSite=Lax`; } catch {}
+}
 // Order matters only for the selector; the prompt lists them in this order too.
 export const LOCALES = ['zh-CN', 'en', 'pt-BR'];
 const isLocale = value => LOCALES.includes(value);
@@ -176,26 +190,27 @@ let locale = 'zh-CN';
 export const language = () => locale;
 
 // True when the player has never chosen a language in this browser.
-export const needsLanguageChoice = () => !isLocale(localStorage.getItem(LANGUAGE_KEY));
+export const needsLanguageChoice = () => !savedLanguage();
 export const storedLocale = () => {
-  const saved = localStorage.getItem(LANGUAGE_KEY);
-  return isLocale(saved) ? saved : 'zh-CN';
+  return savedLanguage() || 'zh-CN';
 };
 
 // Ask once, on the very first visit, and remember the answer.
 export function promptLanguage() {
   const dialog = document.getElementById('languagePrompt');
-  if (!dialog || typeof dialog.showModal !== 'function') return;
+  if (!dialog || typeof dialog.showModal !== 'function') return false;
   dialog.showModal();
   for (const button of dialog.querySelectorAll('[data-locale]')) {
     button.addEventListener('click', () => {
-      localStorage.setItem(LANGUAGE_KEY, button.dataset.locale);
+      saveLanguage(button.dataset.locale);
       const select = document.getElementById('language');
       if (select) select.value = button.dataset.locale;
       dialog.close();
       document.dispatchEvent(new Event('cape-languagechange'));
+      document.documentElement.dataset.languageReady = 'true';
     });
   }
+  return true;
 }
 export const englishText = chinese => Object.hasOwn(english, chinese) ? english[chinese] : chinese;
 export const portugueseText = chinese => Object.hasOwn(portuguese, chinese) ? portuguese[chinese] : null;
@@ -231,9 +246,10 @@ export function bindLanguage() {
   select.value = storedLocale();
   apply();
   select.addEventListener('change', () => {
-    localStorage.setItem(LANGUAGE_KEY, select.value);
+    saveLanguage(select.value);
     apply();
     document.dispatchEvent(new Event('cape-languagechange'));
+    document.documentElement.dataset.languageReady = 'true';
   });
   // The prompt can resolve after this point, so re-read the stored choice.
   document.addEventListener('cape-languagechange', () => {

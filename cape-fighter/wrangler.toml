@@ -1,0 +1,12 @@
+name = "rod-space-cape-fighter"
+main = "cloudflare/worker.mjs"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "GAME_HUB"
+class_name = "CapeAirspaceHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CapeAirspaceHub"]

@@ -1,3 +1,5 @@
 .dnd-session.json
 cape-fighter/node_modules/
 cape-fighter/test-results/
+.wrangler/
+cape-fighter/.wrangler/

@@ -1,0 +1,196 @@
+import { Arena, DT, applyControl, fillBots } from '../public/sim.mjs';
+import { WIRE_VERSION, prepareSnapshot } from '../public/wire.mjs';
+import { RoundClock, advanceRound, joinAllowed } from '../public/round-state.mjs';
+import { MODES, modeById, botFill, humanCapacity, isTeamMode, pickTeam, fieldSize } from '../public/modes.mjs';
+
+const FIXED_ORIGINS = new Set([
+  'https://solormenezes.github.io',
+  'http://127.0.0.1:47322', 'http://localhost:47322',
+  'http://127.0.0.1:47321', 'http://localhost:47321',
+  'http://127.0.0.1:3000', 'http://localhost:3000',
+]);
+const BUILD = 'cloudflare-2026-12-02';
+const ROUND_MS = Number(20 * 60 * 1000);
+const JOIN_MS = Number(60 * 1000);
+
+function allowedOrigin(origin) {
+  if (!origin) return true;
+  try { return origin === new URL(origin).origin && FIXED_ORIGINS.has(origin); }
+  catch { return false; }
+}
+function cors(origin) {
+  return {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+    'access-control-allow-origin': origin || '*',
+    'access-control-allow-methods': 'GET, OPTIONS',
+    'access-control-allow-headers': 'content-type',
+    'vary': 'Origin',
+  };
+}
+function makeStatus(clock, spaces) {
+  return {
+    host: 'cape', build: BUILD, transport: 'websocket', wire: WIRE_VERSION,
+    players: [...spaces.values()].reduce((count, space) => count + space.clients.size, 0),
+    round: clock.state,
+    modes: [...spaces.values()].map(space => ({
+      id: space.mode.id, teamSize: space.mode.teamSize, humans: space.humanCount,
+      capacity: humanCapacity(space.mode), field: fieldSize(space.mode),
+    })),
+  };
+}
+
+class Airspace {
+  constructor(mode) {
+    this.mode = mode;
+    this.arena = new Arena({ mode });
+    this.clients = new Map();
+    this.pending = new Map();
+    this.botSeq = 0;
+    this.balance();
+  }
+  get humans() {
+    const count = { red: 0, blue: 0 };
+    for (const plane of Object.values(this.arena.planes)) if (!plane.bot && plane.team) count[plane.team]++;
+    return count;
+  }
+  get humanCount() { return Object.values(this.arena.planes).filter(plane => !plane.bot).length; }
+  balance() {
+    const want = botFill(this.mode, this.humans);
+    const bots = Object.values(this.arena.planes).filter(plane => plane.bot);
+    if (!isTeamMode(this.mode)) {
+      const extra = want - bots.length;
+      for (let i = 0; i < extra; i++) this.arena.add('b' + this.botSeq++, 'AI ' + (this.botSeq), true, 'cape', 1);
+      for (let i = 0; i < -extra; i++) delete this.arena.planes[bots[i].id];
+      return;
+    }
+    for (const side of ['red', 'blue']) {
+      const have = bots.filter(plane => plane.team === side).length;
+      for (let i = 0; i < want[side] - have; i++) this.arena.add('b' + this.botSeq++, 'AI ' + this.botSeq, true, 'cape', 1, side);
+      if (want[side] < have) for (const plane of bots.filter(p => p.team === side).slice(0, have - want[side])) delete this.arena.planes[plane.id];
+    }
+  }
+  join({ name, base, resumeToken }, clock) {
+    if (typeof resumeToken === 'string' && this.pending.has(resumeToken)) {
+      const entry = this.pending.get(resumeToken);
+      this.pending.delete(resumeToken);
+      this.balance();
+      return entry;
+    }
+    if (!joinAllowed(clock).ok) throw Error('本轮已关闭，下一轮开放时才能加入');
+    if (this.humanCount >= humanCapacity(this.mode)) throw Error('这个模式已经满员，换一个模式或稍后再来');
+    let id = 'p' + this.arena.seq++;
+    while (this.arena.planes[id]) id = 'p' + this.arena.seq++;
+    const team = pickTeam(this.mode, this.humans);
+    if (!this.arena.add(id, String(name || '飞行员').slice(0, 14), false, base || 'cape', 1, team)) throw Error('join failed');
+    this.balance();
+    return { id, token: crypto.randomUUID().replaceAll('-', '').slice(0, 18), team };
+  }
+  attach(id, socket, token, name) { this.clients.set(id, { socket, token, name, lastSeq: 0 }); }
+  detach(id) {
+    const client = this.clients.get(id);
+    if (!client) return;
+    this.clients.delete(id);
+    this.pending.set(client.token, {
+      id,
+      token: client.token,
+      team: this.arena.planes[id]?.team ?? null,
+      expires: Date.now() + 20000,
+    });
+  }
+  input(id, data) {
+    const client = this.clients.get(id), plane = this.arena.planes[id];
+    if (!client || !plane || (Number.isSafeInteger(data.seq) && data.seq <= client.lastSeq)) return;
+    if (Number.isSafeInteger(data.seq)) client.lastSeq = data.seq;
+    applyControl(plane, data);
+  }
+  step(clock) {
+    this.arena.step();
+    const now = Date.now();
+    for (const [token, entry] of this.pending) if (entry.expires < now) {
+      this.pending.delete(token); this.arena.depart(entry.id); this.balance();
+    }
+    const prepare = prepareSnapshot(this.arena.snapshot());
+    for (const [id, { socket }] of this.clients) {
+      if (socket.readyState !== WebSocket.OPEN) continue;
+      try { socket.send(JSON.stringify({ s: { ...prepare(id), round: clock.state } })); }
+      catch { this.detach(id); }
+    }
+  }
+}
+
+export class CapeAirspaceHub {
+  constructor(ctx, env) {
+    this.ctx = ctx;
+    this.clock = new RoundClock({ timing: { roundMs: ROUND_MS, joinMs: JOIN_MS, cycleMs: ROUND_MS + JOIN_MS } });
+    this.lastElapsed = 0;
+    this.spaces = new Map(MODES.map(mode => [mode.id, new Airspace(mode)]));
+    this.timer = null;
+  }
+  startTimer() {
+    if (!this.timer) this.timer = setInterval(() => this.step(), DT * 1000);
+  }
+  stopTimer() {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+  }
+  resetEmpty() {
+    this.stopTimer();
+    this.clock = new RoundClock({ timing: { roundMs: ROUND_MS, joinMs: JOIN_MS, cycleMs: ROUND_MS + JOIN_MS } });
+    this.lastElapsed = 0;
+    for (const [id, mode] of MODES.map(mode => [mode.id, mode])) this.spaces.set(id, new Airspace(mode));
+  }
+  step() {
+    const elapsed = this.clock.elapsed;
+    const reset = advanceRound(this.clock, null, this.lastElapsed, [...this.spaces.values()].map(space => space.arena));
+    this.lastElapsed = elapsed;
+    if (reset) for (const space of this.spaces.values()) for (const { socket } of space.clients.values()) {
+      try { socket.send(JSON.stringify({ round: { reset: true, ...this.clock.state } })); } catch {}
+    }
+    for (const space of this.spaces.values()) space.step(this.clock);
+    if ([...this.spaces.values()].every(space => !space.clients.size && !space.pending.size)) this.resetEmpty();
+  }
+  async fetch(request) {
+    const url = new URL(request.url), origin = request.headers.get('Origin') || '';
+    if (!allowedOrigin(origin)) return Response.json({ error: 'Origin not allowed' }, { status: 403 });
+    if (url.pathname === '/api/status') {
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
+      if (request.method !== 'GET') return Response.json({ error: 'Method not allowed' }, { status: 405, headers: cors(origin) });
+      return Response.json(makeStatus(this.clock, this.spaces), { headers: cors(origin) });
+    }
+    if (url.pathname !== '/api/airspace' || request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return new Response('Not found', { status: 404 });
+    const pair = new WebSocketPair(), client = pair[0], socket = pair[1];
+    socket.accept();
+    let space = this.spaces.get('elim'), id = '', token = '', joined = false;
+    const timeout = setTimeout(() => socket.close(4008, 'join timeout'), 10000);
+    socket.addEventListener('message', event => {
+      let packet;
+      try { packet = JSON.parse(event.data); } catch { socket.close(4001, 'bad packet'); return; }
+      if (!joined) {
+        if (!packet.join && packet.join !== '') return;
+        if (packet.wire !== WIRE_VERSION) { socket.send(JSON.stringify({ err: '空域协议已更新，请刷新游戏' })); socket.close(4002, 'wire mismatch'); return; }
+        space = this.spaces.get(modeById(packet.mode)?.id || 'elim');
+        try {
+          const entry = space.join({ name: packet.join, base: packet.base, resumeToken: packet.resumeToken }, this.clock);
+          id = entry.id; token = entry.token; joined = true; clearTimeout(timeout);
+          space.attach(id, socket, token, packet.join);
+          this.startTimer();
+          socket.send(JSON.stringify({ id, resumeToken: token, resumed: Boolean(packet.resumeToken), team: entry.team ?? null, mode: space.mode.id, round: this.clock.state }));
+        } catch (error) { socket.send(JSON.stringify({ err: error.message, round: this.clock.state, mode: space.mode.id })); socket.close(4004, 'join failed'); }
+        return;
+      }
+      space.input(id, packet);
+    });
+    const detach = () => { clearTimeout(timeout); if (id) space.detach(id); };
+    socket.addEventListener('close', detach);
+    socket.addEventListener('error', detach);
+    return new Response(null, { status: 101, webSocket: client });
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const id = env.GAME_HUB.idFromName('global');
+    return env.GAME_HUB.get(id).fetch(request);
+  },
+};

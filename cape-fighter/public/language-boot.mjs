@@ -1,3 +1,4 @@
 import {bindLanguage, needsLanguageChoice, promptLanguage} from './language.mjs';
 bindLanguage();
-if (needsLanguageChoice()) promptLanguage();
+const choosingLanguage = needsLanguageChoice() && promptLanguage();
+if (!choosingLanguage) document.documentElement.dataset.languageReady = 'true';
