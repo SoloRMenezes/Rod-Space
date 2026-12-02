@@ -15,8 +15,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -31,7 +31,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -45,8 +45,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -54,8 +54,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "163fcf9fb9fbd1e2"
+    "bytes": 323255,
+    "version": "714a775a87415b30"
   },
   "uno": {
     "name": "UNO-style Cards",
@@ -73,8 +73,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -89,7 +89,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -103,8 +103,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -112,8 +112,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "45159842dc24f223"
+    "bytes": 323255,
+    "version": "a0244c8f8e83b560"
   },
   "ladders": {
     "name": "Snakes & Ladders",
@@ -131,8 +131,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -147,7 +147,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -161,8 +161,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -170,8 +170,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "0d7a532e5cd733b3"
+    "bytes": 323255,
+    "version": "a2bfb9b2e6fa29be"
   },
   "typing": {
     "name": "Fast Typing",
@@ -189,8 +189,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -205,7 +205,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -219,8 +219,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -228,8 +228,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "4d8107be7148db0e"
+    "bytes": 323255,
+    "version": "784dbead9255e244"
   },
   "2048": {
     "name": "2048",
@@ -247,8 +247,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -263,7 +263,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -277,8 +277,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -286,8 +286,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "a0b6cdb783a42466"
+    "bytes": 323255,
+    "version": "f9b3178dc26676ed"
   },
   "wordle": {
     "name": "Daily Wordle",
@@ -305,8 +305,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -321,7 +321,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -335,8 +335,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -344,8 +344,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "2e261dea23ad0c95"
+    "bytes": 323255,
+    "version": "01344581fb109072"
   },
   "mines": {
     "name": "Minesweeper",
@@ -363,8 +363,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -379,7 +379,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -393,8 +393,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -402,8 +402,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "711b8801903fcd3e"
+    "bytes": 323255,
+    "version": "35e0f6fac88d0ca5"
   },
   "pong": {
     "name": "Pong",
@@ -421,8 +421,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -437,7 +437,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -451,8 +451,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -460,8 +460,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "4578f85602d9283c"
+    "bytes": 323255,
+    "version": "a9898c089b879623"
   },
   "snake": {
     "name": "Snake Arena",
@@ -479,8 +479,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -495,7 +495,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -509,8 +509,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -518,8 +518,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "9a1fd0a77c15d2e8"
+    "bytes": 323255,
+    "version": "0362024ac87db229"
   },
   "combat": {
     "name": "Monster Duel",
@@ -537,8 +537,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-core.js",
@@ -553,7 +553,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-party.js",
@@ -567,8 +567,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -576,8 +576,311 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 302867,
-    "version": "b772a4a65926e776"
+    "bytes": 323255,
+    "version": "73c14e53e261e847"
+  },
+  "cape-fighter": {
+    "name": "Cape Fighter",
+    "page": "cape-fighter/public/index.html",
+    "files": [
+      {
+        "path": "cape-fighter/public/cover.jpg",
+        "bytes": 219814,
+        "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
+      },
+      {
+        "path": "cape-fighter/public/index.html",
+        "bytes": 20824,
+        "sha256": "0b1690fc51236bbf955d0f0bc5a063e5e102ffebb2d41ee5fcface4cb954da0b"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/1.webp",
+        "bytes": 21484,
+        "sha256": "9b8b7bd6144a50ff4cdd14ffc2d404cb2dcb88fafdf9e941c55ca4717024c7de"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/10.webp",
+        "bytes": 34518,
+        "sha256": "1996f5335fadf7660368ad8db3d9261224bf6788838476491f9efc84eb091d4e"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/11.webp",
+        "bytes": 34592,
+        "sha256": "8694bb9a3d2aed04cbccdec386839260d29b1250ada99ee1df022a03a7fa2652"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/12.webp",
+        "bytes": 36260,
+        "sha256": "8d23c1306c969b5ff3b6cdf232c5bddf278a3dceae52fc0825880dcf6da8e589"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/13.webp",
+        "bytes": 34642,
+        "sha256": "03d48376b033783fdc93470305081e29d3f2a4b63c4af4ad78a41928164652e4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/14.webp",
+        "bytes": 36400,
+        "sha256": "1bc0e2915894043668cff22a99b1c5355cec1d31c63d9e7ac477e47700adc881"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/15.webp",
+        "bytes": 33556,
+        "sha256": "eb69b1d81f019e2aac62f667412b36c5e729b5c31118f3cd411c153c8af47690"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/16.webp",
+        "bytes": 36998,
+        "sha256": "8870b21e20c12f1e1b2a53328f6391ffeb2d5352acbe2edcc8e6c3c07dee0865"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/17.webp",
+        "bytes": 29082,
+        "sha256": "ff82350ae629e975b5095c8dca0c3e4b30e7502040a21bff13c7a4d03a5fc2a1"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/18.webp",
+        "bytes": 50722,
+        "sha256": "c0a96f29086c1ba7436b1ae8118c51c0ab9f10e530d4716956e905a7e06949fa"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/2.webp",
+        "bytes": 20348,
+        "sha256": "57984b34215ac06deca848d33af9fc3aa0032dcdebc06b2ecd00704c619c5bd4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/3.webp",
+        "bytes": 29396,
+        "sha256": "de5c0ed5ee21267747f629f0a388597b880c439f87dd819a2b367abba6c93ba4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/4.webp",
+        "bytes": 21442,
+        "sha256": "601287b46dc1ebf5141143681f68e512090a051f970d3cb9fd17c560c32e60ec"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/5.webp",
+        "bytes": 22484,
+        "sha256": "0dd501487173772871c4afe4a35012a7de2622d543d6686a3689d0f4225a23dd"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/6.webp",
+        "bytes": 20794,
+        "sha256": "cdec57b3b79204f7befad8fa4c665333b6bf546a698caa578dbb38624f8edfba"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/7.webp",
+        "bytes": 20516,
+        "sha256": "85265a01717aefdbda02be89baa54925184563b28e6a3ae72f2204fff4f7495d"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/8.webp",
+        "bytes": 25676,
+        "sha256": "6752c9d8405b2004603f437b70613da83dc9304f3da3dc1b5cdb620f26d40dfd"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/9.webp",
+        "bytes": 24218,
+        "sha256": "8f6ed3e3c53a0bca2e06c2da22887c1085cfb969311220c90c24346efaec9e04"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-01.json",
+        "bytes": 67388,
+        "sha256": "d195a85791269cf806611f520e97cdd61bc531314b2c4a3f797cd14b9de482b9"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-02.json",
+        "bytes": 75481,
+        "sha256": "b24b231a4d8cea44ab7a34296dcf2daf504ca84e20cb7b6da7a851570ec5c455"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-03.json",
+        "bytes": 58452,
+        "sha256": "1934d561f99b94e8c84c0303b9b95f6e22d5dfecaf9210365041acc849a61395"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-04.json",
+        "bytes": 59281,
+        "sha256": "f1475f1ad0b8eaa8c869296d8a6b10ea6afe3d86b69fb5f03a65c3db91542825"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-05.json",
+        "bytes": 77963,
+        "sha256": "81227bd94bd6b76b664a519be2bb02e46460370ee2bf6221b4018abcacbb196d"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-06.json",
+        "bytes": 69423,
+        "sha256": "419fbe2ab227e8374c918716a32955389c445453abc94320257de6e4c2930ecd"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-07.json",
+        "bytes": 91100,
+        "sha256": "1ef522075ec6d0d3985ebe5e2689f0559e7b12c56807f3faa44a226950627415"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-08.json",
+        "bytes": 59585,
+        "sha256": "06c0f27d421354109ba87b1ffb3b6a06b6bf391edf45da806612697c3ec1a409"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-09.json",
+        "bytes": 90899,
+        "sha256": "94d404580dcca42eb4996b11a6c6edbc5dee5f5aa49a51ba630252a6cd8f5743"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-10.json",
+        "bytes": 79560,
+        "sha256": "8d3d2a208cca18e8c25c02d18184ee47779474a1e37477752dfc94564f1c1baf"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-11.json",
+        "bytes": 51885,
+        "sha256": "657075af193977f11e70beeea20ea34fbb07159d008c819c65ef905fbf479b1f"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-12.json",
+        "bytes": 70039,
+        "sha256": "430c1154bca27b5042b5e1a6e46c862715e39532c76b29f3b2d031b7a8a8be05"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-13.json",
+        "bytes": 81664,
+        "sha256": "8031cccd80dc63be405e70b49bbf827aa3366523b7719db0475aa3604b4a4100"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-14.json",
+        "bytes": 87304,
+        "sha256": "a47c30bcc9f6afb1123b05c92625512f41b538392b2e724c2673045ae18f1361"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-15.json",
+        "bytes": 70496,
+        "sha256": "d99e212907de14388bfbcc293edef996c67de372bbf6f583191482bed5d50c6e"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-16.json",
+        "bytes": 93656,
+        "sha256": "a59de47533e59499a86151e9954630c1f104eb8cea1fd8a82f88106480e2e51c"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-17.json",
+        "bytes": 65270,
+        "sha256": "33599ff3716907598163e6f8c068a4afb625220c4444d636cb3d77fbc1c6d5a2"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-18.json",
+        "bytes": 80979,
+        "sha256": "2d5d402ba286a6eedde161ebe6502903c56c50d70ab1cc75db838ea1104a6eb9"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-01.glb",
+        "bytes": 399032,
+        "sha256": "11c04b2e8e2d89094ae8eaae281334d78c4b66b8d833375f0b9eb8a87f7954d7"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-02.glb",
+        "bytes": 409008,
+        "sha256": "880d74fd50ef0783c2a53fc036c92aca7fd40b47163ac812697a07075a9bd5a8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-03.glb",
+        "bytes": 487184,
+        "sha256": "93e7e5ff9be30e5af94bce3ddeb39f41de4367d936c6a87d51db41b57ecf15e5"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-04.glb",
+        "bytes": 476052,
+        "sha256": "1289f1563b45e49d0e5ba344e2c904f4eb57bdd9c8fbd92d7c2d780cfac14ba8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-05.glb",
+        "bytes": 395456,
+        "sha256": "56b0cc11f63e4463539e96abd070c21ab10ed0d990e4821cf9217392e68654c9"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-06.glb",
+        "bytes": 430536,
+        "sha256": "68cad0deb0f997a807db2e099628f6dd56d7b4c30f419efa118c2a87ea079760"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-07.glb",
+        "bytes": 842152,
+        "sha256": "0f8bfc75ac2cf547e9737c199f257b98ac87bdc87d6dc21d62b578cb41c0d01d"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-08.glb",
+        "bytes": 381688,
+        "sha256": "56c7a419651c35ca913f33015687a5ddf1220c5b2bd3e58ea742d67199092bba"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-09.glb",
+        "bytes": 385776,
+        "sha256": "b92f1442aa1ae5b6806d1396a9a492091bf1184484b48030a33c3cadcef58640"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-10.glb",
+        "bytes": 441352,
+        "sha256": "9303e313414426de3ee417f436529dd0560dd0a138163c1a20133d62d60956f2"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-11.glb",
+        "bytes": 488332,
+        "sha256": "c76a1d11d9aefe3d65d7db2e25b7c0a89eb5d922f06cad576b8c6c77bcf02cf0"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-12.glb",
+        "bytes": 425360,
+        "sha256": "67bdea3ba0d0f716dbab83d62067a108a89f1db98bc76f408f49af7bc242efa8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-13.glb",
+        "bytes": 509664,
+        "sha256": "22f00ac850573109d53f3fdbc019394386b0320164c3204b3c2dc5ee37d54cdd"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-14.glb",
+        "bytes": 1042964,
+        "sha256": "abd55d7da46fa42847e4f225fce39a909327f23ab6ed4c525e75a8eb563544e4"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-15.glb",
+        "bytes": 1028660,
+        "sha256": "03cd9eef92f15cbf684453b00d3ce80ecdf80f25d11e60dccf3c14d116e201a3"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-16.glb",
+        "bytes": 996952,
+        "sha256": "710a0178fa3b3bac0e29fcba77f9ae014414277bae93e3355a8fe945f01d6360"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-17.glb",
+        "bytes": 1224472,
+        "sha256": "95d63a587c3101ba4e0e86124245168449c0b47faa9c43d2f92ae778fbc12e0c"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-18.glb",
+        "bytes": 1180012,
+        "sha256": "de6caa01b05ff8ac5370c76d704d5a985f4b22b272d1746cee8f8c0c6e52acb7"
+      },
+      {
+        "path": "cape-fighter/public/rod-space-account.js",
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+      },
+      {
+        "path": "cape-fighter/public/ui.css",
+        "bytes": 34457,
+        "sha256": "ad484b26a170cb85715899de1869b995e349c708d0bbce92704faf2cf824673e"
+      },
+      {
+        "path": "cape-fighter/public/vendor/three.js",
+        "bytes": 670681,
+        "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+      }
+    ],
+    "bytes": 14397811,
+    "version": "510b26e9586cbb11"
   },
   "maths-book": {
     "name": "Bookshelf",
@@ -746,7 +1049,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-core.js",
@@ -755,8 +1058,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-init.js",
@@ -849,14 +1152,24 @@ self.OFFLINE_CATALOG = {
         "sha256": "b73f80d43b1e63cb4104cd572750dbb3cf09a333fae82cc2a178e1133e4fea49"
       },
       {
+        "path": "assets/models/fingerboard-parks/dartford.glb",
+        "bytes": 2102780,
+        "sha256": "8d60d3ba680f87835898fceacee15e5d927abc6fc6c49ef051a36c44eb5289d9"
+      },
+      {
+        "path": "assets/models/fingerboard-parks/finsbury.glb",
+        "bytes": 2032152,
+        "sha256": "b753327a5cef8e6792cf6a9221c3c57e8eb6072a81b7558609fe817bb3673df4"
+      },
+      {
+        "path": "assets/models/fingerboard-parks/gravesend.glb",
+        "bytes": 2529588,
+        "sha256": "ec0153dae471b674e66d5e6f44d244a1703238def12094156626bb8b6582b131"
+      },
+      {
         "path": "assets/models/skateboard-free-model.glb",
         "bytes": 35359456,
         "sha256": "069071dde7b10e22810dc56e4844b3e7947fd7f05a8894361d7fbba4cc99974b"
-      },
-      {
-        "path": "assets/models/two-fingers-solidcraft-park.glb",
-        "bytes": 420112,
-        "sha256": "0105eef217253fbb7898e37ad1086808718033cb02e19db7c09360a02c33d8d5"
       },
       {
         "path": "assets/models/web-weavers-r15.glb",
@@ -1279,29 +1592,314 @@ self.OFFLINE_CATALOG = {
         "sha256": "a3e9a7475ba7a76101f401aabbc7e94b9bea87d48684bc0c41dc462120be9db1"
       },
       {
+        "path": "cape-fighter/package-lock.json",
+        "bytes": 890,
+        "sha256": "0db9650bd0cdd0a54891de380aaa516e4b0b84931125443d833b5d4746ec1094"
+      },
+      {
+        "path": "cape-fighter/package.json",
+        "bytes": 442,
+        "sha256": "c3027faaec84beb65f198e3ce0bb693abd23e5f3bb20fcfb491b3a035fc947c1"
+      },
+      {
+        "path": "cape-fighter/public/cover.jpg",
+        "bytes": 219814,
+        "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
+      },
+      {
+        "path": "cape-fighter/public/index.html",
+        "bytes": 20824,
+        "sha256": "0b1690fc51236bbf955d0f0bc5a063e5e102ffebb2d41ee5fcface4cb954da0b"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/1.webp",
+        "bytes": 21484,
+        "sha256": "9b8b7bd6144a50ff4cdd14ffc2d404cb2dcb88fafdf9e941c55ca4717024c7de"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/10.webp",
+        "bytes": 34518,
+        "sha256": "1996f5335fadf7660368ad8db3d9261224bf6788838476491f9efc84eb091d4e"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/11.webp",
+        "bytes": 34592,
+        "sha256": "8694bb9a3d2aed04cbccdec386839260d29b1250ada99ee1df022a03a7fa2652"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/12.webp",
+        "bytes": 36260,
+        "sha256": "8d23c1306c969b5ff3b6cdf232c5bddf278a3dceae52fc0825880dcf6da8e589"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/13.webp",
+        "bytes": 34642,
+        "sha256": "03d48376b033783fdc93470305081e29d3f2a4b63c4af4ad78a41928164652e4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/14.webp",
+        "bytes": 36400,
+        "sha256": "1bc0e2915894043668cff22a99b1c5355cec1d31c63d9e7ac477e47700adc881"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/15.webp",
+        "bytes": 33556,
+        "sha256": "eb69b1d81f019e2aac62f667412b36c5e729b5c31118f3cd411c153c8af47690"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/16.webp",
+        "bytes": 36998,
+        "sha256": "8870b21e20c12f1e1b2a53328f6391ffeb2d5352acbe2edcc8e6c3c07dee0865"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/17.webp",
+        "bytes": 29082,
+        "sha256": "ff82350ae629e975b5095c8dca0c3e4b30e7502040a21bff13c7a4d03a5fc2a1"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/18.webp",
+        "bytes": 50722,
+        "sha256": "c0a96f29086c1ba7436b1ae8118c51c0ab9f10e530d4716956e905a7e06949fa"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/2.webp",
+        "bytes": 20348,
+        "sha256": "57984b34215ac06deca848d33af9fc3aa0032dcdebc06b2ecd00704c619c5bd4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/3.webp",
+        "bytes": 29396,
+        "sha256": "de5c0ed5ee21267747f629f0a388597b880c439f87dd819a2b367abba6c93ba4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/4.webp",
+        "bytes": 21442,
+        "sha256": "601287b46dc1ebf5141143681f68e512090a051f970d3cb9fd17c560c32e60ec"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/5.webp",
+        "bytes": 22484,
+        "sha256": "0dd501487173772871c4afe4a35012a7de2622d543d6686a3689d0f4225a23dd"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/6.webp",
+        "bytes": 20794,
+        "sha256": "cdec57b3b79204f7befad8fa4c665333b6bf546a698caa578dbb38624f8edfba"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/7.webp",
+        "bytes": 20516,
+        "sha256": "85265a01717aefdbda02be89baa54925184563b28e6a3ae72f2204fff4f7495d"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/8.webp",
+        "bytes": 25676,
+        "sha256": "6752c9d8405b2004603f437b70613da83dc9304f3da3dc1b5cdb620f26d40dfd"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/9.webp",
+        "bytes": 24218,
+        "sha256": "8f6ed3e3c53a0bca2e06c2da22887c1085cfb969311220c90c24346efaec9e04"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-01.json",
+        "bytes": 67388,
+        "sha256": "d195a85791269cf806611f520e97cdd61bc531314b2c4a3f797cd14b9de482b9"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-02.json",
+        "bytes": 75481,
+        "sha256": "b24b231a4d8cea44ab7a34296dcf2daf504ca84e20cb7b6da7a851570ec5c455"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-03.json",
+        "bytes": 58452,
+        "sha256": "1934d561f99b94e8c84c0303b9b95f6e22d5dfecaf9210365041acc849a61395"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-04.json",
+        "bytes": 59281,
+        "sha256": "f1475f1ad0b8eaa8c869296d8a6b10ea6afe3d86b69fb5f03a65c3db91542825"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-05.json",
+        "bytes": 77963,
+        "sha256": "81227bd94bd6b76b664a519be2bb02e46460370ee2bf6221b4018abcacbb196d"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-06.json",
+        "bytes": 69423,
+        "sha256": "419fbe2ab227e8374c918716a32955389c445453abc94320257de6e4c2930ecd"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-07.json",
+        "bytes": 91100,
+        "sha256": "1ef522075ec6d0d3985ebe5e2689f0559e7b12c56807f3faa44a226950627415"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-08.json",
+        "bytes": 59585,
+        "sha256": "06c0f27d421354109ba87b1ffb3b6a06b6bf391edf45da806612697c3ec1a409"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-09.json",
+        "bytes": 90899,
+        "sha256": "94d404580dcca42eb4996b11a6c6edbc5dee5f5aa49a51ba630252a6cd8f5743"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-10.json",
+        "bytes": 79560,
+        "sha256": "8d3d2a208cca18e8c25c02d18184ee47779474a1e37477752dfc94564f1c1baf"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-11.json",
+        "bytes": 51885,
+        "sha256": "657075af193977f11e70beeea20ea34fbb07159d008c819c65ef905fbf479b1f"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-12.json",
+        "bytes": 70039,
+        "sha256": "430c1154bca27b5042b5e1a6e46c862715e39532c76b29f3b2d031b7a8a8be05"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-13.json",
+        "bytes": 81664,
+        "sha256": "8031cccd80dc63be405e70b49bbf827aa3366523b7719db0475aa3604b4a4100"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-14.json",
+        "bytes": 87304,
+        "sha256": "a47c30bcc9f6afb1123b05c92625512f41b538392b2e724c2673045ae18f1361"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-15.json",
+        "bytes": 70496,
+        "sha256": "d99e212907de14388bfbcc293edef996c67de372bbf6f583191482bed5d50c6e"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-16.json",
+        "bytes": 93656,
+        "sha256": "a59de47533e59499a86151e9954630c1f104eb8cea1fd8a82f88106480e2e51c"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-17.json",
+        "bytes": 65270,
+        "sha256": "33599ff3716907598163e6f8c068a4afb625220c4444d636cb3d77fbc1c6d5a2"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-18.json",
+        "bytes": 80979,
+        "sha256": "2d5d402ba286a6eedde161ebe6502903c56c50d70ab1cc75db838ea1104a6eb9"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-01.glb",
+        "bytes": 399032,
+        "sha256": "11c04b2e8e2d89094ae8eaae281334d78c4b66b8d833375f0b9eb8a87f7954d7"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-02.glb",
+        "bytes": 409008,
+        "sha256": "880d74fd50ef0783c2a53fc036c92aca7fd40b47163ac812697a07075a9bd5a8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-03.glb",
+        "bytes": 487184,
+        "sha256": "93e7e5ff9be30e5af94bce3ddeb39f41de4367d936c6a87d51db41b57ecf15e5"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-04.glb",
+        "bytes": 476052,
+        "sha256": "1289f1563b45e49d0e5ba344e2c904f4eb57bdd9c8fbd92d7c2d780cfac14ba8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-05.glb",
+        "bytes": 395456,
+        "sha256": "56b0cc11f63e4463539e96abd070c21ab10ed0d990e4821cf9217392e68654c9"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-06.glb",
+        "bytes": 430536,
+        "sha256": "68cad0deb0f997a807db2e099628f6dd56d7b4c30f419efa118c2a87ea079760"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-07.glb",
+        "bytes": 842152,
+        "sha256": "0f8bfc75ac2cf547e9737c199f257b98ac87bdc87d6dc21d62b578cb41c0d01d"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-08.glb",
+        "bytes": 381688,
+        "sha256": "56c7a419651c35ca913f33015687a5ddf1220c5b2bd3e58ea742d67199092bba"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-09.glb",
+        "bytes": 385776,
+        "sha256": "b92f1442aa1ae5b6806d1396a9a492091bf1184484b48030a33c3cadcef58640"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-10.glb",
+        "bytes": 441352,
+        "sha256": "9303e313414426de3ee417f436529dd0560dd0a138163c1a20133d62d60956f2"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-11.glb",
+        "bytes": 488332,
+        "sha256": "c76a1d11d9aefe3d65d7db2e25b7c0a89eb5d922f06cad576b8c6c77bcf02cf0"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-12.glb",
+        "bytes": 425360,
+        "sha256": "67bdea3ba0d0f716dbab83d62067a108a89f1db98bc76f408f49af7bc242efa8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-13.glb",
+        "bytes": 509664,
+        "sha256": "22f00ac850573109d53f3fdbc019394386b0320164c3204b3c2dc5ee37d54cdd"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-14.glb",
+        "bytes": 1042964,
+        "sha256": "abd55d7da46fa42847e4f225fce39a909327f23ab6ed4c525e75a8eb563544e4"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-15.glb",
+        "bytes": 1028660,
+        "sha256": "03cd9eef92f15cbf684453b00d3ce80ecdf80f25d11e60dccf3c14d116e201a3"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-16.glb",
+        "bytes": 996952,
+        "sha256": "710a0178fa3b3bac0e29fcba77f9ae014414277bae93e3355a8fe945f01d6360"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-17.glb",
+        "bytes": 1224472,
+        "sha256": "95d63a587c3101ba4e0e86124245168449c0b47faa9c43d2f92ae778fbc12e0c"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-18.glb",
+        "bytes": 1180012,
+        "sha256": "de6caa01b05ff8ac5370c76d704d5a985f4b22b272d1746cee8f8c0c6e52acb7"
+      },
+      {
+        "path": "cape-fighter/public/rod-space-account.js",
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+      },
+      {
+        "path": "cape-fighter/public/ui.css",
+        "bytes": 34457,
+        "sha256": "ad484b26a170cb85715899de1869b995e349c708d0bbce92704faf2cf824673e"
+      },
+      {
+        "path": "cape-fighter/public/vendor/three.js",
+        "bytes": 670681,
+        "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+      },
+      {
         "path": "card-wars/app.js",
-        "bytes": 142572,
-        "sha256": "43f3e014bffdc2fb341c4c8ed65682339b7b8884d0afc1e71476fac8c95c11c7"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/candy-castle.png",
-        "bytes": 800208,
-        "sha256": "257f9897b836b53929c89c1aaa5b30c9485d3861d3376539a95938869008ea29"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/guild-hall.jpg",
-        "bytes": 131800,
-        "sha256": "dcba293a3303da4c47f3dded58311558bf82aec71725153776957d59020146f3"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/night-market.jpg",
-        "bytes": 791740,
-        "sha256": "d8130e1d5076f3d3f4ae1953d58b736373c0f62006f8292561e679219495d719"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/sun-temple.jpg",
-        "bytes": 140007,
-        "sha256": "beb02f7c9cfdc32a384120f9901af6682bc2ccd3770550153983d5385ff9d469"
+        "bytes": 136791,
+        "sha256": "5ac34674044c1ad9a06811f8cf21caaf627e047927ab3ae610d1f46dd3cf6f9e"
       },
       {
         "path": "card-wars/assets/card-wars-home.png",
@@ -5969,11 +6567,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "e79c5b47b58801ff63ce05e25a1f86fe650eb04e558672a6b4f0c09aafde538e"
       },
       {
-        "path": "card-wars/assets/store/collectors-pack-front-only.png",
-        "bytes": 90668,
-        "sha256": "c21a23c329b678cad65e5fad94f660456be5af50e7956419647a296255914084"
-      },
-      {
         "path": "card-wars/assets/store/collectors-packs.png",
         "bytes": 597473,
         "sha256": "8c228877cba9f5800eca4f056d24d9540d51853fc1ec9f17619a3ea52509ae07"
@@ -5994,19 +6587,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "f495ecd70c51c9e8b48a95b9c871e9694384da9258e14bc1b37e227da7dfbc76"
       },
       {
-        "path": "card-wars/assets/store/glory-pack-front-only.jpg",
-        "bytes": 587178,
-        "sha256": "d79007c5a76c39b3d9ad6fd45f0c886ba3ea8c6685e19eb3b67e31ebdfb813b6"
-      },
-      {
         "path": "card-wars/assets/store/glory-packs.png",
         "bytes": 209327,
         "sha256": "e42b7768eb2da84dcd5f6c0b0f82ddaa7584173d3f33af7022c677bb671cec55"
-      },
-      {
-        "path": "card-wars/assets/store/hero-pack-front-only.png",
-        "bytes": 215100,
-        "sha256": "2f414d4b411743be2d23532b2a45243fa078aeea80e3d24ba0bf6f17c2e9667e"
       },
       {
         "path": "card-wars/assets/store/hero-pack.png",
@@ -6040,13 +6623,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/index.html",
-        "bytes": 32667,
-        "sha256": "538a2a739c341c2a31164ed44614d45927fcff6979eb776e4ca62526cafe64fc"
+        "bytes": 30677,
+        "sha256": "2b38865688e6961c96c917c6fc061a0f156a458453adca36ee089d4dfdeaaf86"
       },
       {
         "path": "card-wars/styles.css",
-        "bytes": 110882,
-        "sha256": "e7fb998436e098bd0a1c4657ad0f056555b34a6e89cc0c40d624f0bbbe595e60"
+        "bytes": 105059,
+        "sha256": "cf08e1cd7c0b33b345fbe3279786b30d96fffac9fc357eea2c754a19b4c9d1da"
       },
       {
         "path": "card-wars/three-board.js",
@@ -6109,49 +6692,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "bbf23bc71501b738032818ead39e388da2f286fd16edb03d678e5cec11b2ac35"
       },
       {
-        "path": "dt-book.html",
-        "bytes": 44295,
-        "sha256": "70cc2dfece6a152f015e59e825e18989f567aed2e293e7e500cb9f0b788f1f49"
-      },
-      {
-        "path": "dt-ch1-reference.js",
-        "bytes": 8800,
-        "sha256": "dcb6e5c18b83bbceaf101fdbd7990fb2eb66b951fbae615b0028fe1b5398cbb8"
-      },
-      {
-        "path": "dt-content.js",
-        "bytes": 12671,
-        "sha256": "c97afadf92d3e3b39e92074946de1bd82a346cd5c91e336f4ade71b97f315d4c"
-      },
-      {
-        "path": "dt-theory-details.js",
-        "bytes": 17439,
-        "sha256": "f35ea211b130848dc280464f48a3f4afb486e347029eb7b2d15c67a0fd175ccf"
-      },
-      {
-        "path": "dt-topics.js",
-        "bytes": 1459,
-        "sha256": "80168a0351a50cd199f81febf13c8dec6cbbf9f0ef6915cabae79f3f5c728014"
-      },
-      {
         "path": "fidget-roulette.html",
         "bytes": 17591,
         "sha256": "f66d1b72acfbaf1ad5030e660bad13f0cad2aecb84f9ea6a804ea56e641031e2"
       },
       {
         "path": "fingerboard-3d.js",
-        "bytes": 23383,
-        "sha256": "d5b2ae6b7872209d4032736c5885a0988a01ab0d6b02fbce193e94113a553f02"
+        "bytes": 20692,
+        "sha256": "bebea55998a5218e308b623fd62d78dafed9bfee95e2ae7903789812e7d6ddad"
       },
       {
         "path": "fingerboard.html",
-        "bytes": 6846,
-        "sha256": "5558b66597348e8f87d60b96a8e8279c96350abe0017910b7afbf2b1f1242fbc"
-      },
-      {
-        "path": "geometria-descritiva-caderno.html",
-        "bytes": 8562,
-        "sha256": "83dfad081fc7f83a390e1d26249ae317d0826f61cd61afdc694707fb6fbec51b"
+        "bytes": 8344,
+        "sha256": "d124fffa9a11135989a66177b5b9a8d8e5e829b0a0d375e7f1ec2f7931e92062"
       },
       {
         "path": "geometria-descritiva-coordenadas.html",
@@ -6172,11 +6725,6 @@ self.OFFLINE_CATALOG = {
         "path": "geometria-descritiva-pratica.html",
         "bytes": 37455,
         "sha256": "4f616ce3ee6c17114063b83d9113c2c43f7d31ba3c487dfec9c62f44eda1118b"
-      },
-      {
-        "path": "geometria-descritiva-retas.html",
-        "bytes": 38993,
-        "sha256": "54d417051864a5aa6e4fedbaa08b5afdcb68dda4e2a7cc19cf1fd480b4076343"
       },
       {
         "path": "geometria-descritiva.html",
@@ -6200,8 +6748,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39849,
-        "sha256": "f287589d5f91625febaec4c68cb7d5441dd5add46df1c308d489564240a9a15b"
+        "bytes": 40831,
+        "sha256": "02028f49630550fd6094167e9d0b95e7438ab23cac92181fa8084fa63e7dbc54"
       },
       {
         "path": "invincible-sandbox.html",
@@ -6220,8 +6768,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "maths-book.html",
-        "bytes": 62958,
-        "sha256": "dde6563a7704f280c39edb7db09bba2464de0fc46a9c967c4cd7604bb99c839a"
+        "bytes": 62739,
+        "sha256": "35b8e06798921b627e2b93da213457df249728ff9eb771ebe87bb48d7708ac03"
       },
       {
         "path": "maths-content.js",
@@ -6360,18 +6908,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nicos_nextbots.html",
-        "bytes": 5149,
-        "sha256": "4969839dde14f6122cf2129d39fc6ee64cc5b26c5da5c0c6e8f392d62529543c"
+        "bytes": 5569,
+        "sha256": "d00139b473fe01464e1d7dc6a655436e8fbb01fee8cc0526415e0f466270b0e4"
       },
       {
         "path": "nicos_nextbots.js",
-        "bytes": 139358,
-        "sha256": "b3455deda869742328c163ea1f0edc687f11cae265a535c3eb3e06cc7ef4a7b9"
+        "bytes": 142662,
+        "sha256": "16a7819ee3da35e908b685d64d7cd414c0ad663e4faec15b53fba9833b703875"
       },
       {
         "path": "offline-catalog.js",
         "bytes": 943534,
-        "sha256": "2c14ad99d9820e58f4c5b13afd3d2cfdee833c14f68af77f4ba0c2788cca54ec"
+        "sha256": "f6a03a9f5c6deb99edbfb4f626ff7997c55a709829b849f5e709c1d9dd2b217e"
       },
       {
         "path": "offline.js",
@@ -6390,8 +6938,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pacman-clean-hud.css",
-        "bytes": 6720,
-        "sha256": "c415bb6ddc702a98ecd6232d4fdafa6f054edeb764c2090fd0b148f74db9cde6"
+        "bytes": 7700,
+        "sha256": "b35855ad77985c177cb8e6417b6cfc4c5be6635bffd0ce48858b72546d2fe61e"
       },
       {
         "path": "pacman-minimal-menu.css",
@@ -6410,13 +6958,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-rooms.js",
-        "bytes": 9856,
-        "sha256": "c614bbd83b5971d7bd534ef98231bd60fc6dde46af699067be9a7ca5765c3f4b"
+        "bytes": 10942,
+        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
       },
       {
         "path": "party.html",
-        "bytes": 12755,
-        "sha256": "0105a938c233eee4b87a47cac35ba520699862ac13a4fd63ed610a596de7fa21"
+        "bytes": 12942,
+        "sha256": "12ee05f933f859f0ff10f946c60e4c271d10d0b8eda25cb39b3f7428e4dc0b8e"
       },
       {
         "path": "piano.html",
@@ -6460,8 +7008,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -6586,7 +7134,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 6165,
-        "sha256": "bea37530c0d114bbe821ab43b668d0bc0e71f43147641a72a86fccade95e8b83"
+        "sha256": "452a9498f72bcf7d74b2bd51c419d1bbb3b678f1228ef3d2d64354253999b880"
       },
       {
         "path": "the-monthly-grind.html",
@@ -6644,8 +7192,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 366754404,
-    "version": "9f4293045f36f288"
+    "bytes": 384521376,
+    "version": "344df0467979f7e6"
   },
   "double-take": {
     "name": "Double Take",
@@ -6744,8 +7292,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-rooms.js",
-        "bytes": 9856,
-        "sha256": "c614bbd83b5971d7bd534ef98231bd60fc6dde46af699067be9a7ca5765c3f4b"
+        "bytes": 10942,
+        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -6753,8 +7301,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 1099886,
-    "version": "c628da73cfbdc0ca"
+    "bytes": 1100972,
+    "version": "3d96c98a2b0110a6"
   },
   "piano": {
     "name": "Virtual Piano",
@@ -6964,7 +7512,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-core.js",
@@ -6973,8 +7521,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-init.js",
@@ -7067,14 +7615,24 @@ self.OFFLINE_CATALOG = {
         "sha256": "b73f80d43b1e63cb4104cd572750dbb3cf09a333fae82cc2a178e1133e4fea49"
       },
       {
+        "path": "assets/models/fingerboard-parks/dartford.glb",
+        "bytes": 2102780,
+        "sha256": "8d60d3ba680f87835898fceacee15e5d927abc6fc6c49ef051a36c44eb5289d9"
+      },
+      {
+        "path": "assets/models/fingerboard-parks/finsbury.glb",
+        "bytes": 2032152,
+        "sha256": "b753327a5cef8e6792cf6a9221c3c57e8eb6072a81b7558609fe817bb3673df4"
+      },
+      {
+        "path": "assets/models/fingerboard-parks/gravesend.glb",
+        "bytes": 2529588,
+        "sha256": "ec0153dae471b674e66d5e6f44d244a1703238def12094156626bb8b6582b131"
+      },
+      {
         "path": "assets/models/skateboard-free-model.glb",
         "bytes": 35359456,
         "sha256": "069071dde7b10e22810dc56e4844b3e7947fd7f05a8894361d7fbba4cc99974b"
-      },
-      {
-        "path": "assets/models/two-fingers-solidcraft-park.glb",
-        "bytes": 420112,
-        "sha256": "0105eef217253fbb7898e37ad1086808718033cb02e19db7c09360a02c33d8d5"
       },
       {
         "path": "assets/models/web-weavers-r15.glb",
@@ -7497,29 +8055,314 @@ self.OFFLINE_CATALOG = {
         "sha256": "a3e9a7475ba7a76101f401aabbc7e94b9bea87d48684bc0c41dc462120be9db1"
       },
       {
+        "path": "cape-fighter/package-lock.json",
+        "bytes": 890,
+        "sha256": "0db9650bd0cdd0a54891de380aaa516e4b0b84931125443d833b5d4746ec1094"
+      },
+      {
+        "path": "cape-fighter/package.json",
+        "bytes": 442,
+        "sha256": "c3027faaec84beb65f198e3ce0bb693abd23e5f3bb20fcfb491b3a035fc947c1"
+      },
+      {
+        "path": "cape-fighter/public/cover.jpg",
+        "bytes": 219814,
+        "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
+      },
+      {
+        "path": "cape-fighter/public/index.html",
+        "bytes": 20824,
+        "sha256": "0b1690fc51236bbf955d0f0bc5a063e5e102ffebb2d41ee5fcface4cb954da0b"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/1.webp",
+        "bytes": 21484,
+        "sha256": "9b8b7bd6144a50ff4cdd14ffc2d404cb2dcb88fafdf9e941c55ca4717024c7de"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/10.webp",
+        "bytes": 34518,
+        "sha256": "1996f5335fadf7660368ad8db3d9261224bf6788838476491f9efc84eb091d4e"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/11.webp",
+        "bytes": 34592,
+        "sha256": "8694bb9a3d2aed04cbccdec386839260d29b1250ada99ee1df022a03a7fa2652"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/12.webp",
+        "bytes": 36260,
+        "sha256": "8d23c1306c969b5ff3b6cdf232c5bddf278a3dceae52fc0825880dcf6da8e589"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/13.webp",
+        "bytes": 34642,
+        "sha256": "03d48376b033783fdc93470305081e29d3f2a4b63c4af4ad78a41928164652e4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/14.webp",
+        "bytes": 36400,
+        "sha256": "1bc0e2915894043668cff22a99b1c5355cec1d31c63d9e7ac477e47700adc881"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/15.webp",
+        "bytes": 33556,
+        "sha256": "eb69b1d81f019e2aac62f667412b36c5e729b5c31118f3cd411c153c8af47690"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/16.webp",
+        "bytes": 36998,
+        "sha256": "8870b21e20c12f1e1b2a53328f6391ffeb2d5352acbe2edcc8e6c3c07dee0865"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/17.webp",
+        "bytes": 29082,
+        "sha256": "ff82350ae629e975b5095c8dca0c3e4b30e7502040a21bff13c7a4d03a5fc2a1"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/18.webp",
+        "bytes": 50722,
+        "sha256": "c0a96f29086c1ba7436b1ae8118c51c0ab9f10e530d4716956e905a7e06949fa"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/2.webp",
+        "bytes": 20348,
+        "sha256": "57984b34215ac06deca848d33af9fc3aa0032dcdebc06b2ecd00704c619c5bd4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/3.webp",
+        "bytes": 29396,
+        "sha256": "de5c0ed5ee21267747f629f0a388597b880c439f87dd819a2b367abba6c93ba4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/4.webp",
+        "bytes": 21442,
+        "sha256": "601287b46dc1ebf5141143681f68e512090a051f970d3cb9fd17c560c32e60ec"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/5.webp",
+        "bytes": 22484,
+        "sha256": "0dd501487173772871c4afe4a35012a7de2622d543d6686a3689d0f4225a23dd"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/6.webp",
+        "bytes": 20794,
+        "sha256": "cdec57b3b79204f7befad8fa4c665333b6bf546a698caa578dbb38624f8edfba"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/7.webp",
+        "bytes": 20516,
+        "sha256": "85265a01717aefdbda02be89baa54925184563b28e6a3ae72f2204fff4f7495d"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/8.webp",
+        "bytes": 25676,
+        "sha256": "6752c9d8405b2004603f437b70613da83dc9304f3da3dc1b5cdb620f26d40dfd"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/9.webp",
+        "bytes": 24218,
+        "sha256": "8f6ed3e3c53a0bca2e06c2da22887c1085cfb969311220c90c24346efaec9e04"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-01.json",
+        "bytes": 67388,
+        "sha256": "d195a85791269cf806611f520e97cdd61bc531314b2c4a3f797cd14b9de482b9"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-02.json",
+        "bytes": 75481,
+        "sha256": "b24b231a4d8cea44ab7a34296dcf2daf504ca84e20cb7b6da7a851570ec5c455"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-03.json",
+        "bytes": 58452,
+        "sha256": "1934d561f99b94e8c84c0303b9b95f6e22d5dfecaf9210365041acc849a61395"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-04.json",
+        "bytes": 59281,
+        "sha256": "f1475f1ad0b8eaa8c869296d8a6b10ea6afe3d86b69fb5f03a65c3db91542825"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-05.json",
+        "bytes": 77963,
+        "sha256": "81227bd94bd6b76b664a519be2bb02e46460370ee2bf6221b4018abcacbb196d"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-06.json",
+        "bytes": 69423,
+        "sha256": "419fbe2ab227e8374c918716a32955389c445453abc94320257de6e4c2930ecd"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-07.json",
+        "bytes": 91100,
+        "sha256": "1ef522075ec6d0d3985ebe5e2689f0559e7b12c56807f3faa44a226950627415"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-08.json",
+        "bytes": 59585,
+        "sha256": "06c0f27d421354109ba87b1ffb3b6a06b6bf391edf45da806612697c3ec1a409"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-09.json",
+        "bytes": 90899,
+        "sha256": "94d404580dcca42eb4996b11a6c6edbc5dee5f5aa49a51ba630252a6cd8f5743"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-10.json",
+        "bytes": 79560,
+        "sha256": "8d3d2a208cca18e8c25c02d18184ee47779474a1e37477752dfc94564f1c1baf"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-11.json",
+        "bytes": 51885,
+        "sha256": "657075af193977f11e70beeea20ea34fbb07159d008c819c65ef905fbf479b1f"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-12.json",
+        "bytes": 70039,
+        "sha256": "430c1154bca27b5042b5e1a6e46c862715e39532c76b29f3b2d031b7a8a8be05"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-13.json",
+        "bytes": 81664,
+        "sha256": "8031cccd80dc63be405e70b49bbf827aa3366523b7719db0475aa3604b4a4100"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-14.json",
+        "bytes": 87304,
+        "sha256": "a47c30bcc9f6afb1123b05c92625512f41b538392b2e724c2673045ae18f1361"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-15.json",
+        "bytes": 70496,
+        "sha256": "d99e212907de14388bfbcc293edef996c67de372bbf6f583191482bed5d50c6e"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-16.json",
+        "bytes": 93656,
+        "sha256": "a59de47533e59499a86151e9954630c1f104eb8cea1fd8a82f88106480e2e51c"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-17.json",
+        "bytes": 65270,
+        "sha256": "33599ff3716907598163e6f8c068a4afb625220c4444d636cb3d77fbc1c6d5a2"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-18.json",
+        "bytes": 80979,
+        "sha256": "2d5d402ba286a6eedde161ebe6502903c56c50d70ab1cc75db838ea1104a6eb9"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-01.glb",
+        "bytes": 399032,
+        "sha256": "11c04b2e8e2d89094ae8eaae281334d78c4b66b8d833375f0b9eb8a87f7954d7"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-02.glb",
+        "bytes": 409008,
+        "sha256": "880d74fd50ef0783c2a53fc036c92aca7fd40b47163ac812697a07075a9bd5a8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-03.glb",
+        "bytes": 487184,
+        "sha256": "93e7e5ff9be30e5af94bce3ddeb39f41de4367d936c6a87d51db41b57ecf15e5"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-04.glb",
+        "bytes": 476052,
+        "sha256": "1289f1563b45e49d0e5ba344e2c904f4eb57bdd9c8fbd92d7c2d780cfac14ba8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-05.glb",
+        "bytes": 395456,
+        "sha256": "56b0cc11f63e4463539e96abd070c21ab10ed0d990e4821cf9217392e68654c9"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-06.glb",
+        "bytes": 430536,
+        "sha256": "68cad0deb0f997a807db2e099628f6dd56d7b4c30f419efa118c2a87ea079760"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-07.glb",
+        "bytes": 842152,
+        "sha256": "0f8bfc75ac2cf547e9737c199f257b98ac87bdc87d6dc21d62b578cb41c0d01d"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-08.glb",
+        "bytes": 381688,
+        "sha256": "56c7a419651c35ca913f33015687a5ddf1220c5b2bd3e58ea742d67199092bba"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-09.glb",
+        "bytes": 385776,
+        "sha256": "b92f1442aa1ae5b6806d1396a9a492091bf1184484b48030a33c3cadcef58640"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-10.glb",
+        "bytes": 441352,
+        "sha256": "9303e313414426de3ee417f436529dd0560dd0a138163c1a20133d62d60956f2"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-11.glb",
+        "bytes": 488332,
+        "sha256": "c76a1d11d9aefe3d65d7db2e25b7c0a89eb5d922f06cad576b8c6c77bcf02cf0"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-12.glb",
+        "bytes": 425360,
+        "sha256": "67bdea3ba0d0f716dbab83d62067a108a89f1db98bc76f408f49af7bc242efa8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-13.glb",
+        "bytes": 509664,
+        "sha256": "22f00ac850573109d53f3fdbc019394386b0320164c3204b3c2dc5ee37d54cdd"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-14.glb",
+        "bytes": 1042964,
+        "sha256": "abd55d7da46fa42847e4f225fce39a909327f23ab6ed4c525e75a8eb563544e4"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-15.glb",
+        "bytes": 1028660,
+        "sha256": "03cd9eef92f15cbf684453b00d3ce80ecdf80f25d11e60dccf3c14d116e201a3"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-16.glb",
+        "bytes": 996952,
+        "sha256": "710a0178fa3b3bac0e29fcba77f9ae014414277bae93e3355a8fe945f01d6360"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-17.glb",
+        "bytes": 1224472,
+        "sha256": "95d63a587c3101ba4e0e86124245168449c0b47faa9c43d2f92ae778fbc12e0c"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-18.glb",
+        "bytes": 1180012,
+        "sha256": "de6caa01b05ff8ac5370c76d704d5a985f4b22b272d1746cee8f8c0c6e52acb7"
+      },
+      {
+        "path": "cape-fighter/public/rod-space-account.js",
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+      },
+      {
+        "path": "cape-fighter/public/ui.css",
+        "bytes": 34457,
+        "sha256": "ad484b26a170cb85715899de1869b995e349c708d0bbce92704faf2cf824673e"
+      },
+      {
+        "path": "cape-fighter/public/vendor/three.js",
+        "bytes": 670681,
+        "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+      },
+      {
         "path": "card-wars/app.js",
-        "bytes": 142572,
-        "sha256": "43f3e014bffdc2fb341c4c8ed65682339b7b8884d0afc1e71476fac8c95c11c7"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/candy-castle.png",
-        "bytes": 800208,
-        "sha256": "257f9897b836b53929c89c1aaa5b30c9485d3861d3376539a95938869008ea29"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/guild-hall.jpg",
-        "bytes": 131800,
-        "sha256": "dcba293a3303da4c47f3dded58311558bf82aec71725153776957d59020146f3"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/night-market.jpg",
-        "bytes": 791740,
-        "sha256": "d8130e1d5076f3d3f4ae1953d58b736373c0f62006f8292561e679219495d719"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/sun-temple.jpg",
-        "bytes": 140007,
-        "sha256": "beb02f7c9cfdc32a384120f9901af6682bc2ccd3770550153983d5385ff9d469"
+        "bytes": 136791,
+        "sha256": "5ac34674044c1ad9a06811f8cf21caaf627e047927ab3ae610d1f46dd3cf6f9e"
       },
       {
         "path": "card-wars/assets/card-wars-home.png",
@@ -12187,11 +13030,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "e79c5b47b58801ff63ce05e25a1f86fe650eb04e558672a6b4f0c09aafde538e"
       },
       {
-        "path": "card-wars/assets/store/collectors-pack-front-only.png",
-        "bytes": 90668,
-        "sha256": "c21a23c329b678cad65e5fad94f660456be5af50e7956419647a296255914084"
-      },
-      {
         "path": "card-wars/assets/store/collectors-packs.png",
         "bytes": 597473,
         "sha256": "8c228877cba9f5800eca4f056d24d9540d51853fc1ec9f17619a3ea52509ae07"
@@ -12212,19 +13050,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "f495ecd70c51c9e8b48a95b9c871e9694384da9258e14bc1b37e227da7dfbc76"
       },
       {
-        "path": "card-wars/assets/store/glory-pack-front-only.jpg",
-        "bytes": 587178,
-        "sha256": "d79007c5a76c39b3d9ad6fd45f0c886ba3ea8c6685e19eb3b67e31ebdfb813b6"
-      },
-      {
         "path": "card-wars/assets/store/glory-packs.png",
         "bytes": 209327,
         "sha256": "e42b7768eb2da84dcd5f6c0b0f82ddaa7584173d3f33af7022c677bb671cec55"
-      },
-      {
-        "path": "card-wars/assets/store/hero-pack-front-only.png",
-        "bytes": 215100,
-        "sha256": "2f414d4b411743be2d23532b2a45243fa078aeea80e3d24ba0bf6f17c2e9667e"
       },
       {
         "path": "card-wars/assets/store/hero-pack.png",
@@ -12258,13 +13086,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/index.html",
-        "bytes": 32667,
-        "sha256": "538a2a739c341c2a31164ed44614d45927fcff6979eb776e4ca62526cafe64fc"
+        "bytes": 30677,
+        "sha256": "2b38865688e6961c96c917c6fc061a0f156a458453adca36ee089d4dfdeaaf86"
       },
       {
         "path": "card-wars/styles.css",
-        "bytes": 110882,
-        "sha256": "e7fb998436e098bd0a1c4657ad0f056555b34a6e89cc0c40d624f0bbbe595e60"
+        "bytes": 105059,
+        "sha256": "cf08e1cd7c0b33b345fbe3279786b30d96fffac9fc357eea2c754a19b4c9d1da"
       },
       {
         "path": "card-wars/three-board.js",
@@ -12327,49 +13155,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "bbf23bc71501b738032818ead39e388da2f286fd16edb03d678e5cec11b2ac35"
       },
       {
-        "path": "dt-book.html",
-        "bytes": 44295,
-        "sha256": "70cc2dfece6a152f015e59e825e18989f567aed2e293e7e500cb9f0b788f1f49"
-      },
-      {
-        "path": "dt-ch1-reference.js",
-        "bytes": 8800,
-        "sha256": "dcb6e5c18b83bbceaf101fdbd7990fb2eb66b951fbae615b0028fe1b5398cbb8"
-      },
-      {
-        "path": "dt-content.js",
-        "bytes": 12671,
-        "sha256": "c97afadf92d3e3b39e92074946de1bd82a346cd5c91e336f4ade71b97f315d4c"
-      },
-      {
-        "path": "dt-theory-details.js",
-        "bytes": 17439,
-        "sha256": "f35ea211b130848dc280464f48a3f4afb486e347029eb7b2d15c67a0fd175ccf"
-      },
-      {
-        "path": "dt-topics.js",
-        "bytes": 1459,
-        "sha256": "80168a0351a50cd199f81febf13c8dec6cbbf9f0ef6915cabae79f3f5c728014"
-      },
-      {
         "path": "fidget-roulette.html",
         "bytes": 17591,
         "sha256": "f66d1b72acfbaf1ad5030e660bad13f0cad2aecb84f9ea6a804ea56e641031e2"
       },
       {
         "path": "fingerboard-3d.js",
-        "bytes": 23383,
-        "sha256": "d5b2ae6b7872209d4032736c5885a0988a01ab0d6b02fbce193e94113a553f02"
+        "bytes": 20692,
+        "sha256": "bebea55998a5218e308b623fd62d78dafed9bfee95e2ae7903789812e7d6ddad"
       },
       {
         "path": "fingerboard.html",
-        "bytes": 6846,
-        "sha256": "5558b66597348e8f87d60b96a8e8279c96350abe0017910b7afbf2b1f1242fbc"
-      },
-      {
-        "path": "geometria-descritiva-caderno.html",
-        "bytes": 8562,
-        "sha256": "83dfad081fc7f83a390e1d26249ae317d0826f61cd61afdc694707fb6fbec51b"
+        "bytes": 8344,
+        "sha256": "d124fffa9a11135989a66177b5b9a8d8e5e829b0a0d375e7f1ec2f7931e92062"
       },
       {
         "path": "geometria-descritiva-coordenadas.html",
@@ -12390,11 +13188,6 @@ self.OFFLINE_CATALOG = {
         "path": "geometria-descritiva-pratica.html",
         "bytes": 37455,
         "sha256": "4f616ce3ee6c17114063b83d9113c2c43f7d31ba3c487dfec9c62f44eda1118b"
-      },
-      {
-        "path": "geometria-descritiva-retas.html",
-        "bytes": 38993,
-        "sha256": "54d417051864a5aa6e4fedbaa08b5afdcb68dda4e2a7cc19cf1fd480b4076343"
       },
       {
         "path": "geometria-descritiva.html",
@@ -12418,8 +13211,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39849,
-        "sha256": "f287589d5f91625febaec4c68cb7d5441dd5add46df1c308d489564240a9a15b"
+        "bytes": 40831,
+        "sha256": "02028f49630550fd6094167e9d0b95e7438ab23cac92181fa8084fa63e7dbc54"
       },
       {
         "path": "invincible-sandbox.html",
@@ -12438,8 +13231,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "maths-book.html",
-        "bytes": 62958,
-        "sha256": "dde6563a7704f280c39edb7db09bba2464de0fc46a9c967c4cd7604bb99c839a"
+        "bytes": 62739,
+        "sha256": "35b8e06798921b627e2b93da213457df249728ff9eb771ebe87bb48d7708ac03"
       },
       {
         "path": "maths-content.js",
@@ -12578,18 +13371,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nicos_nextbots.html",
-        "bytes": 5149,
-        "sha256": "4969839dde14f6122cf2129d39fc6ee64cc5b26c5da5c0c6e8f392d62529543c"
+        "bytes": 5569,
+        "sha256": "d00139b473fe01464e1d7dc6a655436e8fbb01fee8cc0526415e0f466270b0e4"
       },
       {
         "path": "nicos_nextbots.js",
-        "bytes": 139358,
-        "sha256": "b3455deda869742328c163ea1f0edc687f11cae265a535c3eb3e06cc7ef4a7b9"
+        "bytes": 142662,
+        "sha256": "16a7819ee3da35e908b685d64d7cd414c0ad663e4faec15b53fba9833b703875"
       },
       {
         "path": "offline-catalog.js",
         "bytes": 943534,
-        "sha256": "2c14ad99d9820e58f4c5b13afd3d2cfdee833c14f68af77f4ba0c2788cca54ec"
+        "sha256": "f6a03a9f5c6deb99edbfb4f626ff7997c55a709829b849f5e709c1d9dd2b217e"
       },
       {
         "path": "offline.js",
@@ -12608,8 +13401,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pacman-clean-hud.css",
-        "bytes": 6720,
-        "sha256": "c415bb6ddc702a98ecd6232d4fdafa6f054edeb764c2090fd0b148f74db9cde6"
+        "bytes": 7700,
+        "sha256": "b35855ad77985c177cb8e6417b6cfc4c5be6635bffd0ce48858b72546d2fe61e"
       },
       {
         "path": "pacman-minimal-menu.css",
@@ -12628,13 +13421,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-rooms.js",
-        "bytes": 9856,
-        "sha256": "c614bbd83b5971d7bd534ef98231bd60fc6dde46af699067be9a7ca5765c3f4b"
+        "bytes": 10942,
+        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
       },
       {
         "path": "party.html",
-        "bytes": 12755,
-        "sha256": "0105a938c233eee4b87a47cac35ba520699862ac13a4fd63ed610a596de7fa21"
+        "bytes": 12942,
+        "sha256": "12ee05f933f859f0ff10f946c60e4c271d10d0b8eda25cb39b3f7428e4dc0b8e"
       },
       {
         "path": "piano.html",
@@ -12678,8 +13471,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -12804,7 +13597,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 6165,
-        "sha256": "bea37530c0d114bbe821ab43b668d0bc0e71f43147641a72a86fccade95e8b83"
+        "sha256": "452a9498f72bcf7d74b2bd51c419d1bbb3b678f1228ef3d2d64354253999b880"
       },
       {
         "path": "the-monthly-grind.html",
@@ -12862,8 +13655,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 366754404,
-    "version": "6d2f746675011d4d"
+    "bytes": 384521376,
+    "version": "30d2fa5f9775fd41"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -13085,28 +13878,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "card-wars/app.js",
-        "bytes": 142572,
-        "sha256": "43f3e014bffdc2fb341c4c8ed65682339b7b8884d0afc1e71476fac8c95c11c7"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/candy-castle.png",
-        "bytes": 800208,
-        "sha256": "257f9897b836b53929c89c1aaa5b30c9485d3861d3376539a95938869008ea29"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/guild-hall.jpg",
-        "bytes": 131800,
-        "sha256": "dcba293a3303da4c47f3dded58311558bf82aec71725153776957d59020146f3"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/night-market.jpg",
-        "bytes": 791740,
-        "sha256": "d8130e1d5076f3d3f4ae1953d58b736373c0f62006f8292561e679219495d719"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/sun-temple.jpg",
-        "bytes": 140007,
-        "sha256": "beb02f7c9cfdc32a384120f9901af6682bc2ccd3770550153983d5385ff9d469"
+        "bytes": 136791,
+        "sha256": "5ac34674044c1ad9a06811f8cf21caaf627e047927ab3ae610d1f46dd3cf6f9e"
       },
       {
         "path": "card-wars/assets/card-wars-home.png",
@@ -17774,11 +18547,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "e79c5b47b58801ff63ce05e25a1f86fe650eb04e558672a6b4f0c09aafde538e"
       },
       {
-        "path": "card-wars/assets/store/collectors-pack-front-only.png",
-        "bytes": 90668,
-        "sha256": "c21a23c329b678cad65e5fad94f660456be5af50e7956419647a296255914084"
-      },
-      {
         "path": "card-wars/assets/store/collectors-packs.png",
         "bytes": 597473,
         "sha256": "8c228877cba9f5800eca4f056d24d9540d51853fc1ec9f17619a3ea52509ae07"
@@ -17799,19 +18567,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "f495ecd70c51c9e8b48a95b9c871e9694384da9258e14bc1b37e227da7dfbc76"
       },
       {
-        "path": "card-wars/assets/store/glory-pack-front-only.jpg",
-        "bytes": 587178,
-        "sha256": "d79007c5a76c39b3d9ad6fd45f0c886ba3ea8c6685e19eb3b67e31ebdfb813b6"
-      },
-      {
         "path": "card-wars/assets/store/glory-packs.png",
         "bytes": 209327,
         "sha256": "e42b7768eb2da84dcd5f6c0b0f82ddaa7584173d3f33af7022c677bb671cec55"
-      },
-      {
-        "path": "card-wars/assets/store/hero-pack-front-only.png",
-        "bytes": 215100,
-        "sha256": "2f414d4b411743be2d23532b2a45243fa078aeea80e3d24ba0bf6f17c2e9667e"
       },
       {
         "path": "card-wars/assets/store/hero-pack.png",
@@ -17845,13 +18603,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/index.html",
-        "bytes": 32667,
-        "sha256": "538a2a739c341c2a31164ed44614d45927fcff6979eb776e4ca62526cafe64fc"
+        "bytes": 30677,
+        "sha256": "2b38865688e6961c96c917c6fc061a0f156a458453adca36ee089d4dfdeaaf86"
       },
       {
         "path": "card-wars/styles.css",
-        "bytes": 110882,
-        "sha256": "e7fb998436e098bd0a1c4657ad0f056555b34a6e89cc0c40d624f0bbbe595e60"
+        "bytes": 105059,
+        "sha256": "cf08e1cd7c0b33b345fbe3279786b30d96fffac9fc357eea2c754a19b4c9d1da"
       },
       {
         "path": "card-wars/three-board.js",
@@ -17869,8 +18627,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 167926439,
-    "version": "031e8732b205ef3e"
+    "bytes": 165156144,
+    "version": "c878ebec415e42e9"
   },
   "truth-or-dare": {
     "name": "Truth or Dare",
@@ -18092,6 +18850,21 @@ self.OFFLINE_CATALOG = {
     "page": "fingerboard.html",
     "files": [
       {
+        "path": "assets/models/fingerboard-parks/dartford.glb",
+        "bytes": 2102780,
+        "sha256": "8d60d3ba680f87835898fceacee15e5d927abc6fc6c49ef051a36c44eb5289d9"
+      },
+      {
+        "path": "assets/models/fingerboard-parks/finsbury.glb",
+        "bytes": 2032152,
+        "sha256": "b753327a5cef8e6792cf6a9221c3c57e8eb6072a81b7558609fe817bb3673df4"
+      },
+      {
+        "path": "assets/models/fingerboard-parks/gravesend.glb",
+        "bytes": 2529588,
+        "sha256": "ec0153dae471b674e66d5e6f44d244a1703238def12094156626bb8b6582b131"
+      },
+      {
         "path": "assets/models/skateboard-free-model.glb",
         "bytes": 35359456,
         "sha256": "069071dde7b10e22810dc56e4844b3e7947fd7f05a8894361d7fbba4cc99974b"
@@ -18113,13 +18886,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fingerboard-3d.js",
-        "bytes": 23383,
-        "sha256": "d5b2ae6b7872209d4032736c5885a0988a01ab0d6b02fbce193e94113a553f02"
+        "bytes": 20692,
+        "sha256": "bebea55998a5218e308b623fd62d78dafed9bfee95e2ae7903789812e7d6ddad"
       },
       {
         "path": "fingerboard.html",
-        "bytes": 6846,
-        "sha256": "5558b66597348e8f87d60b96a8e8279c96350abe0017910b7afbf2b1f1242fbc"
+        "bytes": 8344,
+        "sha256": "d124fffa9a11135989a66177b5b9a8d8e5e829b0a0d375e7f1ec2f7931e92062"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -18127,8 +18900,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 36808571,
-    "version": "6880a14ae69cebc0"
+    "bytes": 43471898,
+    "version": "6ec6d1c2fe34fa7a"
   },
   "solos-rng": {
     "name": "Solo's RNG",
@@ -18423,8 +19196,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-rooms.js",
-        "bytes": 9856,
-        "sha256": "c614bbd83b5971d7bd534ef98231bd60fc6dde46af699067be9a7ca5765c3f4b"
+        "bytes": 10942,
+        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -18432,8 +19205,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 132572,
-    "version": "bdb152e88b18df66"
+    "bytes": 133658,
+    "version": "d1292dacefdca30a"
   },
   "planet-architect": {
     "name": "Planet Architect",
@@ -18726,7 +19499,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "arcade-action.js",
         "bytes": 27190,
-        "sha256": "366a057579ed909a38d39dcd2da1b329fb69b84bccc3c3ecfaa9f41df1c8d7fd"
+        "sha256": "ce5097a04fb131cf8ead99873ba771d215a6192b9eb174ab9378d5c0b4f13f70"
       },
       {
         "path": "arcade-core.js",
@@ -18735,8 +19508,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 83747,
-        "sha256": "c10f755e417fdc046d261ce09ba25052e8be7b4ff4bc3ae774c3d780fb80ae94"
+        "bytes": 104084,
+        "sha256": "6b4b48bc896639c184d3c2bdd550f0e64ed355e55f5836806ee4e287fa5ae48f"
       },
       {
         "path": "arcade-init.js",
@@ -18829,14 +19602,24 @@ self.OFFLINE_CATALOG = {
         "sha256": "b73f80d43b1e63cb4104cd572750dbb3cf09a333fae82cc2a178e1133e4fea49"
       },
       {
+        "path": "assets/models/fingerboard-parks/dartford.glb",
+        "bytes": 2102780,
+        "sha256": "8d60d3ba680f87835898fceacee15e5d927abc6fc6c49ef051a36c44eb5289d9"
+      },
+      {
+        "path": "assets/models/fingerboard-parks/finsbury.glb",
+        "bytes": 2032152,
+        "sha256": "b753327a5cef8e6792cf6a9221c3c57e8eb6072a81b7558609fe817bb3673df4"
+      },
+      {
+        "path": "assets/models/fingerboard-parks/gravesend.glb",
+        "bytes": 2529588,
+        "sha256": "ec0153dae471b674e66d5e6f44d244a1703238def12094156626bb8b6582b131"
+      },
+      {
         "path": "assets/models/skateboard-free-model.glb",
         "bytes": 35359456,
         "sha256": "069071dde7b10e22810dc56e4844b3e7947fd7f05a8894361d7fbba4cc99974b"
-      },
-      {
-        "path": "assets/models/two-fingers-solidcraft-park.glb",
-        "bytes": 420112,
-        "sha256": "0105eef217253fbb7898e37ad1086808718033cb02e19db7c09360a02c33d8d5"
       },
       {
         "path": "assets/models/web-weavers-r15.glb",
@@ -19259,29 +20042,314 @@ self.OFFLINE_CATALOG = {
         "sha256": "a3e9a7475ba7a76101f401aabbc7e94b9bea87d48684bc0c41dc462120be9db1"
       },
       {
+        "path": "cape-fighter/package-lock.json",
+        "bytes": 890,
+        "sha256": "0db9650bd0cdd0a54891de380aaa516e4b0b84931125443d833b5d4746ec1094"
+      },
+      {
+        "path": "cape-fighter/package.json",
+        "bytes": 442,
+        "sha256": "c3027faaec84beb65f198e3ce0bb693abd23e5f3bb20fcfb491b3a035fc947c1"
+      },
+      {
+        "path": "cape-fighter/public/cover.jpg",
+        "bytes": 219814,
+        "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
+      },
+      {
+        "path": "cape-fighter/public/index.html",
+        "bytes": 20824,
+        "sha256": "0b1690fc51236bbf955d0f0bc5a063e5e102ffebb2d41ee5fcface4cb954da0b"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/1.webp",
+        "bytes": 21484,
+        "sha256": "9b8b7bd6144a50ff4cdd14ffc2d404cb2dcb88fafdf9e941c55ca4717024c7de"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/10.webp",
+        "bytes": 34518,
+        "sha256": "1996f5335fadf7660368ad8db3d9261224bf6788838476491f9efc84eb091d4e"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/11.webp",
+        "bytes": 34592,
+        "sha256": "8694bb9a3d2aed04cbccdec386839260d29b1250ada99ee1df022a03a7fa2652"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/12.webp",
+        "bytes": 36260,
+        "sha256": "8d23c1306c969b5ff3b6cdf232c5bddf278a3dceae52fc0825880dcf6da8e589"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/13.webp",
+        "bytes": 34642,
+        "sha256": "03d48376b033783fdc93470305081e29d3f2a4b63c4af4ad78a41928164652e4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/14.webp",
+        "bytes": 36400,
+        "sha256": "1bc0e2915894043668cff22a99b1c5355cec1d31c63d9e7ac477e47700adc881"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/15.webp",
+        "bytes": 33556,
+        "sha256": "eb69b1d81f019e2aac62f667412b36c5e729b5c31118f3cd411c153c8af47690"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/16.webp",
+        "bytes": 36998,
+        "sha256": "8870b21e20c12f1e1b2a53328f6391ffeb2d5352acbe2edcc8e6c3c07dee0865"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/17.webp",
+        "bytes": 29082,
+        "sha256": "ff82350ae629e975b5095c8dca0c3e4b30e7502040a21bff13c7a4d03a5fc2a1"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/18.webp",
+        "bytes": 50722,
+        "sha256": "c0a96f29086c1ba7436b1ae8118c51c0ab9f10e530d4716956e905a7e06949fa"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/2.webp",
+        "bytes": 20348,
+        "sha256": "57984b34215ac06deca848d33af9fc3aa0032dcdebc06b2ecd00704c619c5bd4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/3.webp",
+        "bytes": 29396,
+        "sha256": "de5c0ed5ee21267747f629f0a388597b880c439f87dd819a2b367abba6c93ba4"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/4.webp",
+        "bytes": 21442,
+        "sha256": "601287b46dc1ebf5141143681f68e512090a051f970d3cb9fd17c560c32e60ec"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/5.webp",
+        "bytes": 22484,
+        "sha256": "0dd501487173772871c4afe4a35012a7de2622d543d6686a3689d0f4225a23dd"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/6.webp",
+        "bytes": 20794,
+        "sha256": "cdec57b3b79204f7befad8fa4c665333b6bf546a698caa578dbb38624f8edfba"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/7.webp",
+        "bytes": 20516,
+        "sha256": "85265a01717aefdbda02be89baa54925184563b28e6a3ae72f2204fff4f7495d"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/8.webp",
+        "bytes": 25676,
+        "sha256": "6752c9d8405b2004603f437b70613da83dc9304f3da3dc1b5cdb620f26d40dfd"
+      },
+      {
+        "path": "cape-fighter/public/models/catalog/9.webp",
+        "bytes": 24218,
+        "sha256": "8f6ed3e3c53a0bca2e06c2da22887c1085cfb969311220c90c24346efaec9e04"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-01.json",
+        "bytes": 67388,
+        "sha256": "d195a85791269cf806611f520e97cdd61bc531314b2c4a3f797cd14b9de482b9"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-02.json",
+        "bytes": 75481,
+        "sha256": "b24b231a4d8cea44ab7a34296dcf2daf504ca84e20cb7b6da7a851570ec5c455"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-03.json",
+        "bytes": 58452,
+        "sha256": "1934d561f99b94e8c84c0303b9b95f6e22d5dfecaf9210365041acc849a61395"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-04.json",
+        "bytes": 59281,
+        "sha256": "f1475f1ad0b8eaa8c869296d8a6b10ea6afe3d86b69fb5f03a65c3db91542825"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-05.json",
+        "bytes": 77963,
+        "sha256": "81227bd94bd6b76b664a519be2bb02e46460370ee2bf6221b4018abcacbb196d"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-06.json",
+        "bytes": 69423,
+        "sha256": "419fbe2ab227e8374c918716a32955389c445453abc94320257de6e4c2930ecd"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-07.json",
+        "bytes": 91100,
+        "sha256": "1ef522075ec6d0d3985ebe5e2689f0559e7b12c56807f3faa44a226950627415"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-08.json",
+        "bytes": 59585,
+        "sha256": "06c0f27d421354109ba87b1ffb3b6a06b6bf391edf45da806612697c3ec1a409"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-09.json",
+        "bytes": 90899,
+        "sha256": "94d404580dcca42eb4996b11a6c6edbc5dee5f5aa49a51ba630252a6cd8f5743"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-10.json",
+        "bytes": 79560,
+        "sha256": "8d3d2a208cca18e8c25c02d18184ee47779474a1e37477752dfc94564f1c1baf"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-11.json",
+        "bytes": 51885,
+        "sha256": "657075af193977f11e70beeea20ea34fbb07159d008c819c65ef905fbf479b1f"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-12.json",
+        "bytes": 70039,
+        "sha256": "430c1154bca27b5042b5e1a6e46c862715e39532c76b29f3b2d031b7a8a8be05"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-13.json",
+        "bytes": 81664,
+        "sha256": "8031cccd80dc63be405e70b49bbf827aa3366523b7719db0475aa3604b4a4100"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-14.json",
+        "bytes": 87304,
+        "sha256": "a47c30bcc9f6afb1123b05c92625512f41b538392b2e724c2673045ae18f1361"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-15.json",
+        "bytes": 70496,
+        "sha256": "d99e212907de14388bfbcc293edef996c67de372bbf6f583191482bed5d50c6e"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-16.json",
+        "bytes": 93656,
+        "sha256": "a59de47533e59499a86151e9954630c1f104eb8cea1fd8a82f88106480e2e51c"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-17.json",
+        "bytes": 65270,
+        "sha256": "33599ff3716907598163e6f8c068a4afb625220c4444d636cb3d77fbc1c6d5a2"
+      },
+      {
+        "path": "cape-fighter/public/models/far/fighter-level-18.json",
+        "bytes": 80979,
+        "sha256": "2d5d402ba286a6eedde161ebe6502903c56c50d70ab1cc75db838ea1104a6eb9"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-01.glb",
+        "bytes": 399032,
+        "sha256": "11c04b2e8e2d89094ae8eaae281334d78c4b66b8d833375f0b9eb8a87f7954d7"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-02.glb",
+        "bytes": 409008,
+        "sha256": "880d74fd50ef0783c2a53fc036c92aca7fd40b47163ac812697a07075a9bd5a8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-03.glb",
+        "bytes": 487184,
+        "sha256": "93e7e5ff9be30e5af94bce3ddeb39f41de4367d936c6a87d51db41b57ecf15e5"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-04.glb",
+        "bytes": 476052,
+        "sha256": "1289f1563b45e49d0e5ba344e2c904f4eb57bdd9c8fbd92d7c2d780cfac14ba8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-05.glb",
+        "bytes": 395456,
+        "sha256": "56b0cc11f63e4463539e96abd070c21ab10ed0d990e4821cf9217392e68654c9"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-06.glb",
+        "bytes": 430536,
+        "sha256": "68cad0deb0f997a807db2e099628f6dd56d7b4c30f419efa118c2a87ea079760"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-07.glb",
+        "bytes": 842152,
+        "sha256": "0f8bfc75ac2cf547e9737c199f257b98ac87bdc87d6dc21d62b578cb41c0d01d"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-08.glb",
+        "bytes": 381688,
+        "sha256": "56c7a419651c35ca913f33015687a5ddf1220c5b2bd3e58ea742d67199092bba"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-09.glb",
+        "bytes": 385776,
+        "sha256": "b92f1442aa1ae5b6806d1396a9a492091bf1184484b48030a33c3cadcef58640"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-10.glb",
+        "bytes": 441352,
+        "sha256": "9303e313414426de3ee417f436529dd0560dd0a138163c1a20133d62d60956f2"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-11.glb",
+        "bytes": 488332,
+        "sha256": "c76a1d11d9aefe3d65d7db2e25b7c0a89eb5d922f06cad576b8c6c77bcf02cf0"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-12.glb",
+        "bytes": 425360,
+        "sha256": "67bdea3ba0d0f716dbab83d62067a108a89f1db98bc76f408f49af7bc242efa8"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-13.glb",
+        "bytes": 509664,
+        "sha256": "22f00ac850573109d53f3fdbc019394386b0320164c3204b3c2dc5ee37d54cdd"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-14.glb",
+        "bytes": 1042964,
+        "sha256": "abd55d7da46fa42847e4f225fce39a909327f23ab6ed4c525e75a8eb563544e4"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-15.glb",
+        "bytes": 1028660,
+        "sha256": "03cd9eef92f15cbf684453b00d3ce80ecdf80f25d11e60dccf3c14d116e201a3"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-16.glb",
+        "bytes": 996952,
+        "sha256": "710a0178fa3b3bac0e29fcba77f9ae014414277bae93e3355a8fe945f01d6360"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-17.glb",
+        "bytes": 1224472,
+        "sha256": "95d63a587c3101ba4e0e86124245168449c0b47faa9c43d2f92ae778fbc12e0c"
+      },
+      {
+        "path": "cape-fighter/public/models/fighter-level-18.glb",
+        "bytes": 1180012,
+        "sha256": "de6caa01b05ff8ac5370c76d704d5a985f4b22b272d1746cee8f8c0c6e52acb7"
+      },
+      {
+        "path": "cape-fighter/public/rod-space-account.js",
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+      },
+      {
+        "path": "cape-fighter/public/ui.css",
+        "bytes": 34457,
+        "sha256": "ad484b26a170cb85715899de1869b995e349c708d0bbce92704faf2cf824673e"
+      },
+      {
+        "path": "cape-fighter/public/vendor/three.js",
+        "bytes": 670681,
+        "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+      },
+      {
         "path": "card-wars/app.js",
-        "bytes": 142572,
-        "sha256": "43f3e014bffdc2fb341c4c8ed65682339b7b8884d0afc1e71476fac8c95c11c7"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/candy-castle.png",
-        "bytes": 800208,
-        "sha256": "257f9897b836b53929c89c1aaa5b30c9485d3861d3376539a95938869008ea29"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/guild-hall.jpg",
-        "bytes": 131800,
-        "sha256": "dcba293a3303da4c47f3dded58311558bf82aec71725153776957d59020146f3"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/night-market.jpg",
-        "bytes": 791740,
-        "sha256": "d8130e1d5076f3d3f4ae1953d58b736373c0f62006f8292561e679219495d719"
-      },
-      {
-        "path": "card-wars/assets/backgrounds/sun-temple.jpg",
-        "bytes": 140007,
-        "sha256": "beb02f7c9cfdc32a384120f9901af6682bc2ccd3770550153983d5385ff9d469"
+        "bytes": 136791,
+        "sha256": "5ac34674044c1ad9a06811f8cf21caaf627e047927ab3ae610d1f46dd3cf6f9e"
       },
       {
         "path": "card-wars/assets/card-wars-home.png",
@@ -23949,11 +25017,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "e79c5b47b58801ff63ce05e25a1f86fe650eb04e558672a6b4f0c09aafde538e"
       },
       {
-        "path": "card-wars/assets/store/collectors-pack-front-only.png",
-        "bytes": 90668,
-        "sha256": "c21a23c329b678cad65e5fad94f660456be5af50e7956419647a296255914084"
-      },
-      {
         "path": "card-wars/assets/store/collectors-packs.png",
         "bytes": 597473,
         "sha256": "8c228877cba9f5800eca4f056d24d9540d51853fc1ec9f17619a3ea52509ae07"
@@ -23974,19 +25037,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "f495ecd70c51c9e8b48a95b9c871e9694384da9258e14bc1b37e227da7dfbc76"
       },
       {
-        "path": "card-wars/assets/store/glory-pack-front-only.jpg",
-        "bytes": 587178,
-        "sha256": "d79007c5a76c39b3d9ad6fd45f0c886ba3ea8c6685e19eb3b67e31ebdfb813b6"
-      },
-      {
         "path": "card-wars/assets/store/glory-packs.png",
         "bytes": 209327,
         "sha256": "e42b7768eb2da84dcd5f6c0b0f82ddaa7584173d3f33af7022c677bb671cec55"
-      },
-      {
-        "path": "card-wars/assets/store/hero-pack-front-only.png",
-        "bytes": 215100,
-        "sha256": "2f414d4b411743be2d23532b2a45243fa078aeea80e3d24ba0bf6f17c2e9667e"
       },
       {
         "path": "card-wars/assets/store/hero-pack.png",
@@ -24020,13 +25073,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/index.html",
-        "bytes": 32667,
-        "sha256": "538a2a739c341c2a31164ed44614d45927fcff6979eb776e4ca62526cafe64fc"
+        "bytes": 30677,
+        "sha256": "2b38865688e6961c96c917c6fc061a0f156a458453adca36ee089d4dfdeaaf86"
       },
       {
         "path": "card-wars/styles.css",
-        "bytes": 110882,
-        "sha256": "e7fb998436e098bd0a1c4657ad0f056555b34a6e89cc0c40d624f0bbbe595e60"
+        "bytes": 105059,
+        "sha256": "cf08e1cd7c0b33b345fbe3279786b30d96fffac9fc357eea2c754a19b4c9d1da"
       },
       {
         "path": "card-wars/three-board.js",
@@ -24089,49 +25142,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "bbf23bc71501b738032818ead39e388da2f286fd16edb03d678e5cec11b2ac35"
       },
       {
-        "path": "dt-book.html",
-        "bytes": 44295,
-        "sha256": "70cc2dfece6a152f015e59e825e18989f567aed2e293e7e500cb9f0b788f1f49"
-      },
-      {
-        "path": "dt-ch1-reference.js",
-        "bytes": 8800,
-        "sha256": "dcb6e5c18b83bbceaf101fdbd7990fb2eb66b951fbae615b0028fe1b5398cbb8"
-      },
-      {
-        "path": "dt-content.js",
-        "bytes": 12671,
-        "sha256": "c97afadf92d3e3b39e92074946de1bd82a346cd5c91e336f4ade71b97f315d4c"
-      },
-      {
-        "path": "dt-theory-details.js",
-        "bytes": 17439,
-        "sha256": "f35ea211b130848dc280464f48a3f4afb486e347029eb7b2d15c67a0fd175ccf"
-      },
-      {
-        "path": "dt-topics.js",
-        "bytes": 1459,
-        "sha256": "80168a0351a50cd199f81febf13c8dec6cbbf9f0ef6915cabae79f3f5c728014"
-      },
-      {
         "path": "fidget-roulette.html",
         "bytes": 17591,
         "sha256": "f66d1b72acfbaf1ad5030e660bad13f0cad2aecb84f9ea6a804ea56e641031e2"
       },
       {
         "path": "fingerboard-3d.js",
-        "bytes": 23383,
-        "sha256": "d5b2ae6b7872209d4032736c5885a0988a01ab0d6b02fbce193e94113a553f02"
+        "bytes": 20692,
+        "sha256": "bebea55998a5218e308b623fd62d78dafed9bfee95e2ae7903789812e7d6ddad"
       },
       {
         "path": "fingerboard.html",
-        "bytes": 6846,
-        "sha256": "5558b66597348e8f87d60b96a8e8279c96350abe0017910b7afbf2b1f1242fbc"
-      },
-      {
-        "path": "geometria-descritiva-caderno.html",
-        "bytes": 8562,
-        "sha256": "83dfad081fc7f83a390e1d26249ae317d0826f61cd61afdc694707fb6fbec51b"
+        "bytes": 8344,
+        "sha256": "d124fffa9a11135989a66177b5b9a8d8e5e829b0a0d375e7f1ec2f7931e92062"
       },
       {
         "path": "geometria-descritiva-coordenadas.html",
@@ -24152,11 +25175,6 @@ self.OFFLINE_CATALOG = {
         "path": "geometria-descritiva-pratica.html",
         "bytes": 37455,
         "sha256": "4f616ce3ee6c17114063b83d9113c2c43f7d31ba3c487dfec9c62f44eda1118b"
-      },
-      {
-        "path": "geometria-descritiva-retas.html",
-        "bytes": 38993,
-        "sha256": "54d417051864a5aa6e4fedbaa08b5afdcb68dda4e2a7cc19cf1fd480b4076343"
       },
       {
         "path": "geometria-descritiva.html",
@@ -24180,8 +25198,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39849,
-        "sha256": "f287589d5f91625febaec4c68cb7d5441dd5add46df1c308d489564240a9a15b"
+        "bytes": 40831,
+        "sha256": "02028f49630550fd6094167e9d0b95e7438ab23cac92181fa8084fa63e7dbc54"
       },
       {
         "path": "invincible-sandbox.html",
@@ -24200,8 +25218,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "maths-book.html",
-        "bytes": 62958,
-        "sha256": "dde6563a7704f280c39edb7db09bba2464de0fc46a9c967c4cd7604bb99c839a"
+        "bytes": 62739,
+        "sha256": "35b8e06798921b627e2b93da213457df249728ff9eb771ebe87bb48d7708ac03"
       },
       {
         "path": "maths-content.js",
@@ -24340,18 +25358,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nicos_nextbots.html",
-        "bytes": 5149,
-        "sha256": "4969839dde14f6122cf2129d39fc6ee64cc5b26c5da5c0c6e8f392d62529543c"
+        "bytes": 5569,
+        "sha256": "d00139b473fe01464e1d7dc6a655436e8fbb01fee8cc0526415e0f466270b0e4"
       },
       {
         "path": "nicos_nextbots.js",
-        "bytes": 139358,
-        "sha256": "b3455deda869742328c163ea1f0edc687f11cae265a535c3eb3e06cc7ef4a7b9"
+        "bytes": 142662,
+        "sha256": "16a7819ee3da35e908b685d64d7cd414c0ad663e4faec15b53fba9833b703875"
       },
       {
         "path": "offline-catalog.js",
         "bytes": 943534,
-        "sha256": "2c14ad99d9820e58f4c5b13afd3d2cfdee833c14f68af77f4ba0c2788cca54ec"
+        "sha256": "f6a03a9f5c6deb99edbfb4f626ff7997c55a709829b849f5e709c1d9dd2b217e"
       },
       {
         "path": "offline.js",
@@ -24370,8 +25388,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pacman-clean-hud.css",
-        "bytes": 6720,
-        "sha256": "c415bb6ddc702a98ecd6232d4fdafa6f054edeb764c2090fd0b148f74db9cde6"
+        "bytes": 7700,
+        "sha256": "b35855ad77985c177cb8e6417b6cfc4c5be6635bffd0ce48858b72546d2fe61e"
       },
       {
         "path": "pacman-minimal-menu.css",
@@ -24390,13 +25408,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-rooms.js",
-        "bytes": 9856,
-        "sha256": "c614bbd83b5971d7bd534ef98231bd60fc6dde46af699067be9a7ca5765c3f4b"
+        "bytes": 10942,
+        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
       },
       {
         "path": "party.html",
-        "bytes": 12755,
-        "sha256": "0105a938c233eee4b87a47cac35ba520699862ac13a4fd63ed610a596de7fa21"
+        "bytes": 12942,
+        "sha256": "12ee05f933f859f0ff10f946c60e4c271d10d0b8eda25cb39b3f7428e4dc0b8e"
       },
       {
         "path": "piano.html",
@@ -24440,8 +25458,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43779,
-        "sha256": "40dc5cf8c7311874a8b178216b7c77e9176c9be70264e53f9a6a066019147ee6"
+        "bytes": 43830,
+        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -24566,7 +25584,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 6165,
-        "sha256": "bea37530c0d114bbe821ab43b668d0bc0e71f43147641a72a86fccade95e8b83"
+        "sha256": "452a9498f72bcf7d74b2bd51c419d1bbb3b678f1228ef3d2d64354253999b880"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24624,8 +25642,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 366754404,
-    "version": "0847440a85eddaf7"
+    "bytes": 384521376,
+    "version": "2737d3878c8ddd4d"
   },
   "backrooms": {
     "name": "The Backrooms",
