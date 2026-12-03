@@ -903,6 +903,24 @@ html[data-theme="light"] body[data-game="wordle"] {--deep:#f5f5f5;--mid:#ebebeb;
 html[data-theme="light"] body[data-game="wordle"] .game-topbar {background:#f5f5f5;border-bottom-color:#bbb}
 html[data-theme="light"] body[data-game="wordle"] .wordle-board .tile:not(.correct):not(.present):not(.absent) {background:#fff;color:#1b1b1b;border-color:#c5c5c5}
 
+/* Keep the full Wordle board, status and keyboard inside the visible game area. */
+body[data-game="wordle"] .game-stage {padding-top:0;padding-bottom:2px}
+body[data-game="wordle"] .game-panel {gap:2px}
+body[data-game="wordle"] .game-panel>.toolbar {margin-bottom:0}
+body[data-game="wordle"] .game-panel .stat {padding:7px 13px;font-size:12px}
+body[data-game="wordle"] .wordle-board {grid-template-columns:repeat(5,min(8.7dvh,78px,14vw));gap:clamp(2px,.55dvh,6px);margin-bottom:0}
+body[data-game="wordle"] .wordle-board .tile {font-size:clamp(22px,5.2dvh,44px)}
+body[data-game="wordle"] .game-panel .message {min-height:18px;margin:2px 0;font-size:12px}
+body[data-game="wordle"] .wordle-keyboard {width:min(90vw,940px);margin:0 auto;gap:clamp(2px,.3vw,5px)}
+body[data-game="wordle"] .wordle-keyboard .choice-row {gap:clamp(2px,.3vw,5px)}
+body[data-game="wordle"] .wordle-keyboard button {flex-basis:clamp(35px,6.6vw,78px);min-height:clamp(38px,5.6dvh,52px);padding:5px 3px;font-size:clamp(14px,2vw,20px)}
+@media(max-width:640px) {
+  body[data-game="wordle"] .wordle-board {grid-template-columns:repeat(5,min(14vw,7.7dvh,56px));gap:3px}
+  body[data-game="wordle"] .wordle-keyboard {width:100%}
+  body[data-game="wordle"] .wordle-keyboard .choice-row {gap:2px}
+  body[data-game="wordle"] .wordle-keyboard button {flex-basis:clamp(25px,8vw,42px);min-height:clamp(36px,5.8dvh,50px);padding:4px 2px;font-size:clamp(12px,3.5vw,16px)}
+}
+
 body[data-game="mines"] {
   --deep:#008080; --mid:#008080; --glow:#d7e7f7; --glow-rgb:80,140,214;
   --surface:#c0c0c0; --tile:#a8a8a8; --line:#777; --text:#111; --muted:#333; --btn:#c0c0c0;
