@@ -42,7 +42,7 @@
         scrollbar-width: none;
       }
     </style>
-    <link rel="stylesheet" href="assets/rod-space-shell.css?v=6">
+    <link rel="stylesheet" href="assets/rod-space-shell.css?v=7">
   </head>
   <body class="bg-[#0d1117] text-slate-300 font-sans selection:bg-blue-500/30 selection:text-blue-200 min-h-screen relative overflow-x-hidden">
     
@@ -896,30 +896,13 @@
           return;
         }
 
-        const pinnedList = items.filter(p => pinned.includes(p.id));
-        const regularList = items.filter(p => !pinned.includes(p.id));
+        const regularList = items;
 
         let html = "";
 
-        if (pinnedList.length > 0 && activeCategory !== "pinned") {
-          html += `
-            <div class="space-y-4">
-              <div class="flex items-center gap-2 pb-2 border-b border-slate-800/80">
-                <i data-lucide="pin" class="h-4 w-4 text-blue-500"></i>
-                <h3 class="font-display text-xs font-bold tracking-widest text-slate-400 uppercase">Pinned Games (${pinned.length}/4)</h3>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                ${pinnedList.map(p => buildCardHTML(p, true)).join('')}
-              </div>
-            </div>
-          `;
-        }
-
         if (regularList.length > 0) {
-          const showHeader = pinnedList.length > 0 && activeCategory !== "pinned";
           html += `
             <div class="space-y-4">
-              ${showHeader ? '<div class="flex items-center gap-2 border-b border-slate-800/80 pb-2 pt-4"><i data-lucide="grid" class="h-4 w-4 text-slate-500"></i><h3 class="font-display text-xs font-bold tracking-widest text-slate-500 uppercase">All Experiments</h3></div>' : ''}
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
                 ${regularList.map(p => buildCardHTML(p, false)).join('')}
               </div>
@@ -936,7 +919,7 @@
       renderCategories();
       render();
     </script>
-  <script src="assets/rod-space-shell.js?v=5"></script>
+  <script src="assets/rod-space-shell.js?v=6"></script>
   <script src="site-theme.js?v=3"></script>
   <script src="rod-space-app-menu.js"></script>
 </body>

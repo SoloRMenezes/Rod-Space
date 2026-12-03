@@ -129,15 +129,12 @@
         <span class="rs-shelf-card-body"><span class="rs-shelf-name">${project.name}</span><span class="rs-shelf-type">${project.pill || "Game"}</span></span>
       </a>`).join("");
     return `<section class="rs-shelf">
-      <div class="rs-shelf-head"><h2><span aria-hidden="true">${icon}</span>${title}</h2><a href="#library/${title === "Last Played" ? "recent" : "pinned"}">View all <span aria-hidden="true">→</span></a></div>
-      <div class="rs-shelf-games">${items || `<p class="rs-shelf-empty">${emptyText}</p>`}</div>
+      <div class="rs-shelf-head"><h2><span aria-hidden="true">${icon}</span>${title}</h2></div>
+      <div class="rs-shelf-games" tabindex="0" aria-label="${title} games">${items || `<p class="rs-shelf-empty">${emptyText}</p>`}</div>
     </section>`;
   }
   function renderShelves() {
-    const pins = (() => { try { return JSON.parse(localStorage.getItem("rod_space_pins") || "[]"); } catch { return []; } })();
-    const pinnedGames = Array.isArray(pins) ? [...new Set(pins)].map(byId).filter(Boolean).slice(0, 4) : [];
-    shelves.innerHTML = shelf("Last Played", "◷", readRecent().map(byId).filter(Boolean).slice(0, 4), "Games you open will show up here.")
-      + shelf("Pinned", "⌖", pinnedGames, "Pin up to four games from their cards.");
+    shelves.innerHTML = shelf("Last Played", "◷", readRecent().map(byId).filter(Boolean).slice(0, 4), "Games you open will show up here.");
   }
   renderShelves();
 
@@ -154,10 +151,6 @@
     const id = link?.dataset.launchId || card?.dataset.projectId;
     if (id) saveRecent(id);
   }, true);
-  window.addEventListener("storage", event => {
-    if (event.key === "rod_space_pins") renderShelves();
-  });
-
   function pageHeader(kicker, title, description) {
     return `<div class="rs-page-heading"><span class="rs-eyebrow"><span></span>${kicker}</span><h2>${title}</h2><p>${description}</p></div>`;
   }
@@ -310,7 +303,7 @@
   window.refreshOfflineCards = (...args) => { refreshOfflineCards?.(...args); renderLibrary("downloads"); };
   document.addEventListener("keydown", event => { if (event.key === "/" && !/input|textarea/i.test(document.activeElement?.tagName || "")) { location.hash = "#search"; } });
   window.addEventListener("hashchange", route);
-  window.addEventListener("storage", event => { if (["rod_space_favs", "rod_space_pins"].includes(event.key)) { renderShelves(); renderLibrary(); } });
+  window.addEventListener("storage", event => { if (["rod_space_favs", "rod_space_pins"].includes(event.key)) renderLibrary(); });
   window.addEventListener("rodspace-offline-updated", () => renderLibrary("downloads"));
   route();
 })();

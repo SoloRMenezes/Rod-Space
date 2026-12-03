@@ -43,21 +43,19 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 #rs-feature-dots{display:flex;gap:8px}
 #rs-feature-dots button{width:10px;height:7px;border:0;border-radius:8px;background:#ffffff67;cursor:pointer}
 #rs-feature-dots button[aria-current=true]{width:28px;background:#fff}
-.rs-home-shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 30px}
+.rs-home-shelves{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 30px}
 .rs-shelf{min-width:0;padding:16px;border:1px solid var(--rs-line);border-radius:18px;background:linear-gradient(145deg,#17202d,#111823 78%);box-shadow:var(--rs-shadow)}
 .rs-shelf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .rs-shelf-head h2{display:flex;align-items:center;gap:9px;margin:0;font-size:16px;font-weight:780}
 .rs-shelf-head h2>span{color:#dbeafe;font-size:20px}
-.rs-shelf-head>a{color:#d5deeb;font-size:12px;text-decoration:none;white-space:nowrap}
-.rs-shelf-head>a:hover{color:#fff}
-.rs-shelf-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.rs-shelf-game{min-width:0;overflow:hidden;border:1px solid #334155;border-radius:11px;background:#0c1320;color:#e2e8f0;text-decoration:none;transition:border-color .15s,transform .15s,background .15s}
+.rs-shelf-games{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-height:min(360px,44vh);overflow-y:auto;padding:2px;overscroll-behavior-y:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rs-shelf-game{display:flex;align-items:center;min-width:0;min-height:72px;overflow:hidden;border:1px solid #334155;border-radius:11px;background:#0c1320;color:#e2e8f0;text-decoration:none;transition:border-color .15s,transform .15s,background .15s}
 .rs-shelf-game:hover{transform:translateY(-2px);border-color:#64748b;background:#131d2b}
 .rs-shelf-game:focus-visible{outline:2px solid #dbeafe;outline-offset:2px}
-.rs-shelf-art-wrap{display:grid;aspect-ratio:16/9;place-items:center;overflow:hidden;background:#101827}
+.rs-shelf-art-wrap{display:grid;flex:0 0 128px;width:128px;aspect-ratio:16/9;place-items:center;overflow:hidden;background:#101827}
 .rs-shelf-icon{font-size:32px}
 .rs-shelf-art{display:block;width:100%;height:100%;object-fit:cover}
-.rs-shelf-card-body{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:7px 8px}
+.rs-shelf-card-body{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;flex:1;padding:8px 12px}
 .rs-shelf-name{overflow:hidden;font-size:12px;font-weight:720;text-overflow:ellipsis;white-space:nowrap}
 .rs-shelf-type{flex:0 0 auto;padding:2px 6px;border:1px solid #3d4a5d;border-radius:999px;color:#aab8ca;font-size:9px;font-weight:650}
 .rs-shelf-empty{grid-column:1/-1;margin:0;padding:10px 0;color:var(--rs-muted);font-size:12px}
@@ -176,7 +174,10 @@ html.rod-light .rs-filter-chips button.is-current{border-color:#1e293b;backgroun
   .rs-feature-controls>button{top:-78px;width:32px;height:32px}
   .rs-home-shelves{grid-template-columns:1fr;gap:10px;margin-bottom:24px}
   .rs-shelf{padding:13px}
-  .rs-shelf-games{min-height:62px}
+  .rs-shelf-games{max-height:min(250px,34vh);gap:7px}
+  .rs-shelf-game{min-height:62px}
+  .rs-shelf-art-wrap{flex-basis:88px;width:88px}
+  .rs-shelf-card-body{padding:7px 9px}
   .rs-about-layout,.rs-settings-layout,.rs-game-detail{grid-template-columns:1fr}
   .rs-about-art{min-height:185px}
   .rs-about-areas{grid-template-columns:repeat(2,minmax(0,1fr))}
