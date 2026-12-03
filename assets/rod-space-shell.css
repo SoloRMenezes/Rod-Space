@@ -79,6 +79,7 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-about-art:before{content:"";position:absolute;z-index:-1;left:-18%;right:-18%;top:45%;height:115%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 47% 3%,#b8e4ff 0 1%,#3b9bea 5%,#15538d 16%,#061a31 58%,#030811 72%);box-shadow:0 -7px 22px #7bc8ff88}
 .rs-about-art:after{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:49%;height:110%;border-radius:50%;background:repeating-linear-gradient(169deg,transparent 0 11px,#a8d7f41c 12px 16px,transparent 19px 29px);opacity:.5}
 .rs-about-copy>p{margin:0;color:#cbd5e1;font-size:17px;line-height:1.7}
+.rs-about-copy>p+p{margin-top:12px}
 .rs-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
 .rs-stat-row>div{display:grid;gap:3px;padding:15px 10px;border:1px solid var(--rs-line);border-radius:14px;background:var(--rs-panel);text-align:center}
 .rs-stat-row strong{font-size:25px}.rs-stat-row span{color:var(--rs-muted);font-size:12px}
@@ -86,6 +87,14 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-about-areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .rs-about-areas article,.rs-credit-panel,.rs-setting-card{border:1px solid var(--rs-line);border-radius:17px;background:linear-gradient(145deg,#17202d,#101721);box-shadow:var(--rs-shadow)}
 .rs-about-areas article{padding:17px}.rs-about-areas article>span{font-size:22px}.rs-about-areas h3{margin:10px 0 5px;font-size:15px}.rs-about-areas p,.rs-credit-panel>p{margin:0;color:var(--rs-muted);font-size:13px;line-height:1.55}
+.rs-about-process{margin-top:30px;padding:20px;border:1px solid var(--rs-line);border-radius:17px;background:linear-gradient(145deg,#17202d,#101721);box-shadow:var(--rs-shadow)}
+.rs-about-process>h3{margin:0 0 14px;font-size:19px}
+.rs-about-process>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rs-about-process article{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;padding:14px;border:1px solid var(--rs-line);border-radius:13px;background:#ffffff05}
+.rs-about-process article>span{grid-row:span 2;color:#fb6b8d;font-size:12px;font-weight:800;letter-spacing:.08em}
+.rs-about-process article strong{font-size:14px}
+.rs-about-process article p{grid-column:2;margin:0;color:var(--rs-muted);font-size:12px;line-height:1.5}
+.rs-version{display:inline-flex;align-items:center;margin-left:8px;padding:3px 7px;border:1px solid var(--rs-line);border-radius:999px;color:var(--rs-muted);font-size:10px;font-weight:700;letter-spacing:.06em}
 .rs-credit-panel{margin-bottom:14px;padding:18px 20px}
 .rs-credit-panel h3{display:flex;align-items:center;margin:0 0 12px;padding-bottom:11px;border-bottom:1px solid var(--rs-line);font-size:18px}
 .rs-credit-row{display:flex;align-items:center;gap:13px;padding:9px 4px}
@@ -128,9 +137,11 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-game-detail p{color:#cbd5e1;font-size:16px;line-height:1.6}
 html.rod-light{--rs-bg:#f3f6fb;--rs-panel:#fff;--rs-panel-2:#f8fafc;--rs-line:#d8e0ec;--rs-text:#111827;--rs-muted:#536174;--rs-shadow:0 10px 25px #0f172a0c;color-scheme:light}
 html.rod-light body{background:var(--rs-bg)!important;color:var(--rs-text)!important}
-html.rod-light .rs-shelf,html.rod-light .rs-about-areas article,html.rod-light .rs-credit-panel,html.rod-light .rs-setting-card,html.rod-light .rs-settings-nav,html.rod-light .rs-library-row{background:#fff}
+html.rod-light .rs-shelf,html.rod-light .rs-about-areas article,html.rod-light .rs-about-process,html.rod-light .rs-credit-panel,html.rod-light .rs-setting-card,html.rod-light .rs-settings-nav,html.rod-light .rs-library-row{background:#fff}
 html.rod-light .rs-shelf-head h2,html.rod-light .rs-catalog-heading h2,html.rod-light .rs-page-heading h2,html.rod-light .rs-about-areas h3,html.rod-light .rs-credit-panel h3,html.rod-light .rs-setting-title h3,html.rod-light .rs-library-row h3,html.rod-light .rs-empty-state h3,html.rod-light .rs-subheading{color:#111827}
 html.rod-light .rs-shelf-head>a,html.rod-light .rs-settings-nav a,html.rod-light .rs-account-setting-row{color:#334155}
+html.rod-light .rs-about-copy>p,html.rod-light .rs-about-process article strong{color:#334155}
+html.rod-light .rs-about-process article{background:#f8fafc}
 html.rod-light .rs-theme-options button{color:#334155}
 html.rod-light .rs-theme-options button.is-current{background:#eff6ff;color:#1d4ed8}
 html.rod-light .rs-library-tabs button.is-current{background:#111827;color:#fff}
@@ -236,6 +247,7 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
   .rs-featured-copy{width:100%}
   .rs-feature-controls>button{top:-145px}
   .rs-library-download{width:100%}
+  .rs-about-process>div{grid-template-columns:1fr}
 }
 @media(max-width:480px){
   header>div>div:first-child h1{font-size:19px!important}

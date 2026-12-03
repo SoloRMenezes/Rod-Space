@@ -70,7 +70,10 @@
     const featureIcon = document.getElementById("rs-feature-icon");
     featureIcon.innerHTML = project.id === "cape-fighter" ? `<svg class="rs-space-fighter" viewBox="0 0 600 340" role="img" aria-label="A spacecraft flying past a planet"><defs><radialGradient id="rs-planet" cx="35%" cy="30%"><stop stop-color="#b9ecff"/><stop offset=".28" stop-color="#2583d8"/><stop offset=".74" stop-color="#124887"/><stop offset="1" stop-color="#06172d"/></radialGradient><linearGradient id="rs-hull" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f4fbff"/><stop offset=".4" stop-color="#87b5df"/><stop offset="1" stop-color="#254e87"/></linearGradient><linearGradient id="rs-flame"><stop stop-color="#fff5a8"/><stop offset=".35" stop-color="#ff9e38"/><stop offset="1" stop-color="#ff315e" stop-opacity="0"/></linearGradient><filter id="rs-glow"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="#d9efff" opacity=".8"><circle cx="74" cy="57" r="2"/><circle cx="205" cy="37" r="1.7"/><circle cx="390" cy="54" r="2"/><circle cx="445" cy="271" r="1.7"/><circle cx="130" cy="283" r="1.5"/><circle cx="310" cy="300" r="1.2"/></g><circle cx="500" cy="174" r="154" fill="url(#rs-planet)"/><path d="M371 97Q452 53 572 94M365 224Q459 262 594 224" fill="none" stroke="#9bdbff" stroke-opacity=".35" stroke-width="8"/><path d="M397 85Q449 69 502 76M432 264Q500 279 561 258" fill="none" stroke="#d8f4ff" stroke-opacity=".22" stroke-width="12"/><g filter="url(#rs-glow)"><path d="M147 160L247 151L300 130L323 153L422 169L323 187L298 210L247 187L147 178Z" fill="url(#rs-hull)" stroke="#d5efff" stroke-width="2"/><path d="M245 154L285 105L321 154L294 161Z" fill="#78a9dc" stroke="#d5efff" stroke-width="2"/><path d="M245 184L285 231L321 184L294 177Z" fill="#4d7eb8" stroke="#a8d7ff" stroke-width="2"/><path d="M283 155Q303 135 324 155L309 166L283 165Z" fill="#37cfff" stroke="#d6f7ff" stroke-width="2"/><path d="M147 162L85 150L133 169L85 183L147 176Z" fill="url(#rs-flame)"/><path d="M401 169H520M389 184H464" stroke="#ff6147" stroke-width="3" stroke-linecap="round"/></g><circle cx="120" cy="169" r="5" fill="#fff2a1" filter="url(#rs-glow)"/></svg>` : project.icon;
     document.getElementById("rs-feature-title").textContent = project.name;
-    document.getElementById("rs-feature-description").textContent = project.description || "A Rod Space original. Jump in and play.";
+    const featureDescriptions = {
+      "cape-fighter": "A fast-paced arcade shooter where you pilot your ship through waves of enemies, upgrade your gear and aim for the highest score. Team up online, take on the galaxy together and see how long you can survive."
+    };
+    document.getElementById("rs-feature-description").textContent = featureDescriptions[project.id] || project.description || "A Rod Space original. Jump in and play.";
     if (project.id !== "cape-fighter") featureIcon.textContent = project.icon;
     const featureBadges = project.id === "cape-fighter"
       ? ["Singleplayer", "Multiplayer", "Online"]
@@ -158,22 +161,23 @@
     return `<div class="rs-page-heading"><span class="rs-eyebrow"><span></span>${kicker}</span><h2>${title}</h2><p>${description}</p></div>`;
   }
   views.about.innerHTML = `
-    ${pageHeader("THE SPACE", "About Rod Space", "A personal hub for games, tools and creative experiments.")}
+    ${pageHeader("THE SPACE", "About Rod Space", "A place to make games, try ideas and share what works.")}
     <div class="rs-about-layout">
       <div class="rs-about-art" role="img" aria-label="Earth from space"></div>
-      <div class="rs-about-copy"><p>Rod Space is where I bring together the games I create, test and improve. It is a place to try ideas, learn new skills and share interactive experiences.</p>
+      <div class="rs-about-copy"><p>Rod Space is an independent collection by Rodrigo Azancot de Menezes. It brings browser games, useful tools and creative experiments together in one place.</p><p>Some projects begin as quick ideas; others grow through playtesting and repeated improvements. The aim is simple: make things that are fun to try, easy to share and interesting to build.</p>
         <div class="rs-stat-row"><div><strong>${projects.filter(project => project.type !== "tool").length}</strong><span>Games</span></div><div><strong>${projects.filter(project => project.type === "tool").length}</strong><span>Tools</span></div><div><strong>${projects.length}</strong><span>Projects</span></div></div></div>
     </div>
     <h3 class="rs-subheading">What you’ll find here</h3>
     <div class="rs-about-areas">
-      <article><span>🎮</span><h3>Games</h3><p>Original and reimagined games, from arcade challenges to party play.</p></article>
-      <article><span>⚗️</span><h3>Experiments</h3><p>Early builds and ideas made to try something new.</p></article>
-      <article><span>🛠️</span><h3>Tools</h3><p>Small utilities built to make things easier.</p></article>
-      <article><span>☆</span><h3>Personal projects</h3><p>Other interactive ideas and creative work.</p></article>
-    </div>`;
+      <article><span>🎮</span><h3>Games</h3><p>Arcade, puzzle and party games made to play solo or with friends.</p></article>
+      <article><span>⚗️</span><h3>Experiments</h3><p>Prototypes for testing a mechanic, a visual idea or a new way to play.</p></article>
+      <article><span>🛠️</span><h3>Tools</h3><p>Small practical projects designed to make everyday tasks easier.</p></article>
+      <article><span>☆</span><h3>Personal projects</h3><p>Creative work that does not fit neatly into a game or a tool.</p></article>
+    </div>
+    <section class="rs-about-process" aria-labelledby="rs-about-process-title"><h3 id="rs-about-process-title">From idea to something you can play</h3><div><article><span>01</span><strong>Make</strong><p>Start with a question, sketch or small playable idea.</p></article><article><span>02</span><strong>Playtest</strong><p>Try it out, notice what feels good and find what needs work.</p></article><article><span>03</span><strong>Improve</strong><p>Polish the parts that matter and share the next version.</p></article></div></section>`;
   views.credits.innerHTML = `
     ${pageHeader("ACKNOWLEDGEMENTS", "Credits", "People, resources and technologies that make Rod Space possible.")}
-    <div class="rs-credit-panel"><h3>⌘ &nbsp; Development</h3><div class="rs-credit-row"><span class="rs-credit-icon">R</span><div><strong>Rodrigo Azancot de Menezes</strong><p>Developer, game design, art and maintenance</p></div><span class="rs-credit-tag">Creator</span></div><div class="rs-credit-row"><span class="rs-credit-icon">◎</span><div><strong>ChatGPT</strong><p>Development support, ideas and problem solving</p></div><span class="rs-credit-tag">Assistant</span></div></div>
+    <div class="rs-credit-panel"><h3>⌘ &nbsp; Development</h3><div class="rs-credit-row"><span class="rs-credit-icon">R</span><div><strong>Rodrigo Azancot de Menezes</strong><p>Creator · game design, development, art and ongoing maintenance</p></div><span class="rs-credit-tag">Creator</span></div><div class="rs-credit-row"><span class="rs-credit-icon">T</span><div><strong>Tim</strong><p>Created Cape Fighter</p></div><span class="rs-credit-tag">Game creator</span></div><div class="rs-credit-row"><span class="rs-credit-icon">N</span><div><strong>Nuno</strong><p>Early playtesting and feedback</p></div><span class="rs-credit-tag">Playtester</span></div><div class="rs-credit-row"><span class="rs-credit-icon">A</span><div><strong>Alex</strong><p>Early playtesting and feedback</p></div><span class="rs-credit-tag">Playtester</span></div><div class="rs-credit-row"><span class="rs-credit-icon">A</span><div><strong>Alonso</strong><p>Early playtesting and feedback</p></div><span class="rs-credit-tag">Playtester</span></div><div class="rs-credit-row"><span class="rs-credit-icon">◎</span><div><strong>ChatGPT</strong><p>Development support, ideas and problem solving</p></div><span class="rs-credit-tag">Assistant</span></div></div>
     <div class="rs-credit-panel"><h3>▱ &nbsp; Technologies</h3><div class="rs-tech-grid"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Firebase</span><span>GitHub</span><span>Cloudflare</span></div></div>
     <div class="rs-credit-panel"><h3>▧ &nbsp; Assets & resources</h3><p>Game assets, sound and fonts from original creations and credited sources. See individual project credits where applicable.</p></div>`;
 
