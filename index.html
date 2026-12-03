@@ -42,7 +42,7 @@
         scrollbar-width: none;
       }
     </style>
-    <link rel="stylesheet" href="assets/rod-space-shell.css?v=5">
+    <link rel="stylesheet" href="assets/rod-space-shell.css?v=6">
   </head>
   <body class="bg-[#0d1117] text-slate-300 font-sans selection:bg-blue-500/30 selection:text-blue-200 min-h-screen relative overflow-x-hidden">
     
@@ -183,7 +183,7 @@
 
     <script src="rod-space-account.js?v=6"></script>
     <script src="offline-catalog.js?v=17"></script>
-    <script src="offline.js?v=4"></script>
+    <script src="offline.js?v=5"></script>
     <!-- Single file data & rendering engine -->
     <script>
       // HARD SAFETY: prevent external analytics crashes (Amplitude / injected scripts)
@@ -209,7 +209,7 @@
         {id:"pong",name:"Pong",cardImage:BASE_URL+"assets/game-art/pong-cover.jpg",description:"Classic green-court Pong",url:BASE_URL+"arcade.html?game=pong",icon:"🏓",type:"party",pill:"Party",date:"2026-11-17"},
         {id:"snake",name:"Snake Arena",description:"Outgrow rival snakes",url:BASE_URL+"arcade.html?game=snake",icon:"🐍",cardImage:BASE_URL+"assets/game-art/snake-arena.jpg",type:"party",pill:"Party",date:"2026-11-16"},
         {id:"combat",name:"Monster Duel",cardImage:BASE_URL+"assets/game-art/monster-duel-cover.jpg",description:"Choose battle mode",url:BASE_URL+"arcade.html?game=combat",icon:"⚔",type:"party",pill:"Party",date:"2026-11-16"},
-        {id:"cape-fighter",name:"Cape Fighter",description:"Fly together online",url:BASE_URL+"cape-fighter/public/index.html",icon:"✈",cardImage:BASE_URL+"assets/game-art/cape-fighter-cover.jpg",type:"party",pill:"Party",date:"2026-12-02"},
+        {id:"cape-fighter",name:"Cape Fighter",description:"Fly together online",url:BASE_URL+"cape-fighter/public/index.html",icon:"✈",cardImage:BASE_URL+"assets/game-art/cape-fighter-cover.jpg",type:"party",pill:"Party",date:"2026-12-02",cardTags:["Singleplayer","Multiplayer","Online"]},
         {
           id: "maths-book",
           name: "Bookshelf",
@@ -822,40 +822,19 @@
         const isFav = favorites.includes(proj.id);
         const isPin = pinned.includes(proj.id);
 
-        let pillStyles = "";
-        if (proj.pill === "Game") {
-          pillStyles = "bg-rose-500/10 text-rose-400 border border-rose-500/20";
-        } else if (proj.pill === "Tool") {
-          pillStyles = "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20";
-        } else {
-          pillStyles = "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
-        }
-
         const favClass = isFav ? "bg-amber-500/10 border-amber-500/30 text-amber-400" : "bg-[#0d1117] border-slate-800 text-slate-500 hover:text-slate-300";
         const pinClass = isPin ? "bg-blue-500/10 border-blue-500/30 text-blue-400" : "bg-[#0d1117] border-slate-800 text-slate-500 hover:text-slate-300";
 
-        let tagsHTML = "";
-        if (proj.tags && proj.tags.length > 0) {
-          proj.tags.forEach(t => {
-            const tagBg = t === "PC Only" ? "bg-rose-950/30 text-rose-400 border border-rose-500/10" : "bg-amber-950/30 text-amber-400 border border-amber-500/10";
-            tagsHTML += `
-              <span class="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[9px] font-mono font-bold ${tagBg}">
-                <i data-lucide="laptop" class="h-2.5 w-2.5"></i>
-                ${t}
-              </span>
-            `;
-          });
-        }
+        const categoryLabels = {solo: "Singleplayer", party: "Party", tool: "Tools", prototype: "Prototype"};
+        const cardTags = [...new Set([...(proj.cardTags || [categoryLabels[proj.type]]), ...(proj.tags || [])].filter(Boolean))];
+        const tagsHTML = cardTags.map(tag => `
+          <span class="rs-project-tag">${tag === "PC Only" ? '<i data-lucide="laptop"></i>' : ''}${tag}</span>
+        `).join("");
 
-        const launchBtnClass = isPin ? "bg-blue-600 text-white hover:bg-blue-500 shadow-md" : "bg-[#0d1117] text-slate-300 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 hover:text-white";
         const articleClass = isPin
           ? "border-blue-500/30 bg-gradient-to-b from-blue-950/10 to-[#161b22]"
           : "border-slate-800 hover:border-blue-500/30";
-        const iconClass = "bg-[#0d1117] border-slate-800 text-2xl shadow-inner";
         const titleClass = "group-hover:text-blue-400";
-        const playLabel = proj.pill === "Tool" ? "Open" : "Play";
-
-        const formattedDate = new Date(proj.date).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
 
         return `
           <article
@@ -865,7 +844,7 @@
             onclick="if (!event.target.closest('button')) { window.location.href = '${proj.url}' }"
           >
             <div class="rs-project-art" aria-label="${proj.name} artwork">
-              ${proj.cardImage ? `<img src="${proj.cardImage}" alt="" loading="lazy" decoding="async">` : `<span class="rs-project-art-icon" aria-hidden="true">${proj.icon}</span>`}
+              ${proj.cardImage ? `<img src="${proj.cardImage}" alt="" loading="lazy" decoding="async">` : ''}
               <div class="rs-project-art-actions">
                 <button
                   onclick="toggleFavorite('${proj.id}', event)"
@@ -883,45 +862,12 @@
                 ><i data-lucide="pin" class="h-3.5 w-3.5 ${isPin ? 'fill-blue-400' : ''}"></i></button>
               </div>
             </div>
-            <div class="rs-project-card-body flex flex-col flex-1 p-4 sm:p-5">
-            <div class="flex items-center justify-between mb-4">
-              <span class="inline-flex items-center rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${pillStyles}">
-                ${proj.pill}
-              </span>
-            </div>
-
-            <!-- Emojis and details -->
-            <div class="flex items-start gap-4 flex-1">
-              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-transform group-hover:scale-110 duration-300 select-none ${iconClass}">
-                ${proj.icon}
+            <div class="rs-project-card-body flex flex-col flex-1 p-3">
+              <div class="rs-project-title-row">
+                <h4 class="font-display text-sm font-bold text-white tracking-tight transition-colors line-clamp-1 ${titleClass}">${proj.name}</h4>
+                ${window.offlineCardHTML(proj.id)}
               </div>
-              <div class="min-w-0 flex-1">
-                <h4 class="font-display text-base font-semibold text-white tracking-tight transition-colors line-clamp-1 ${titleClass}">
-                  ${proj.name}
-                </h4>
-                <p class="mt-1 text-sm sm:text-base text-slate-400 leading-relaxed whitespace-nowrap overflow-hidden text-ellipsis">
-                  ${proj.description}
-                </p>
-              </div>
-            </div>
-
-            <!-- Tag shelf -->
-            ${tagsHTML ? `<div class="flex flex-wrap gap-1.5 mt-4">${tagsHTML}</div>` : ''}
-
-            ${window.offlineCardHTML(proj.id)}
-            <!-- Launch Action Footer -->
-            <div class="mt-5 pt-4 border-t border-slate-800/60 flex items-center justify-between">
-              <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">
-                ${formattedDate}
-              </span>
-              <a
-                href="${proj.url}"
-                class="inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer transition-all ${launchBtnClass}"
-              >
-                <span>${playLabel}</span>
-                <i data-lucide="chevron-right" class="h-3 w-3 transition-transform group-hover:translate-x-0.5"></i>
-              </a>
-            </div>
+              ${tagsHTML ? `<div class="rs-project-tags">${tagsHTML}</div>` : ''}
             </div>
           </article>
         `;

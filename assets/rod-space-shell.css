@@ -227,6 +227,22 @@ html.rod-light .rs-filter-chips button.is-current{border-color:#1e293b;backgroun
 .rs-project-art-icon{font-size:clamp(38px,5vw,58px);filter:drop-shadow(0 5px 12px #0009)}
 .rs-project-art-actions{position:absolute;inset:10px 10px auto auto;display:flex;gap:6px;opacity:.92}
 .rs-project-art-actions button{display:grid;place-items:center;width:34px;height:34px;background:#080d17c9!important;backdrop-filter:blur(8px)}
+.rs-project-card{min-width:0}
+.rs-project-art{aspect-ratio:16/9;min-height:0}
+.rs-project-card-body{gap:9px!important;padding:10px!important}
+.rs-project-title-row{display:flex;align-items:center;gap:6px;min-width:0}
+.rs-project-title-row h4{min-width:0;flex:1;font-size:13px;line-height:1.25}
+.rs-project-tags{display:flex;flex-wrap:wrap;gap:5px;min-height:19px;align-content:flex-start}
+.rs-project-tag{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 7px;border:1px solid #475569;border-radius:999px;background:#1e293b88;color:#e2e8f0;font:500 10px/1.2 system-ui,sans-serif;white-space:nowrap}
+.rs-project-tag>svg{width:11px;height:11px}
+.rs-card-download{display:grid;place-items:center;flex:none;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:#e2e8f0;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.rs-card-download:hover{border-color:#475569;background:#1e293b;color:#fff}
+.rs-card-download.is-saved{color:#6ee7b7}
+.rs-card-download:disabled{opacity:.5;cursor:default}
+.rs-card-download>svg{width:16px;height:16px}
+html.rod-light .rs-project-tag{border-color:#cbd5e1;background:#f1f5f9;color:#334155}
+html.rod-light .rs-card-download{color:#334155}
+html.rod-light .rs-card-download.is-saved{color:#047857}
 .rs-project-card[data-game="orbit-boss"] .rs-project-art{background:radial-gradient(circle at 52% 50%,#fff5 0 1px,transparent 4px),radial-gradient(circle at 52% 50%,#fb4569 0 13%,#9f1239 20%,#250d1a 36%,transparent 37%),radial-gradient(ellipse at 50% 50%,#411221,#0c101b 67%)}
 .rs-project-card[data-game="pac-man-3d"] .rs-project-art{background:radial-gradient(ellipse at 50% 60%,#facc15 0 12%,transparent 13%),linear-gradient(90deg,transparent 15%,#123c6d 15% 19%,transparent 19% 81%,#123c6d 81% 85%,transparent 85%),linear-gradient(180deg,#07152b,#0d2541 55%,#111827)}
 .rs-project-card[data-game="reaction"] .rs-project-art{background:radial-gradient(circle at center,transparent 0 8%,#00cfff 9% 10%,transparent 11% 22%,#00cfff 23% 24%,transparent 25% 38%,#00cfff 39% 40%,transparent 41%),radial-gradient(circle at center,#07304a,#070f1c 72%)}

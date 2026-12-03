@@ -9,10 +9,6 @@ let offlineProgress = 0;
 let offlineStatusTimer;
 const offlineQueue = new Map();
 
-const offlineSize = bytes => bytes < 1024 * 1024
-  ? `${Math.ceil(bytes / 1024)} KB`
-  : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-
 function sortedOfflineQueue() {
   return [...offlineQueue.values()].sort((a, b) => {
     if (a.action !== b.action) return a.action === 'offload' ? -1 : 1;
@@ -31,10 +27,14 @@ window.offlineCardHTML = id => {
   const queued = queuedIndex >= 0;
   const label = busy
     ? `${offlineBusy.action === 'offload' ? 'Removing' : `Downloading ${offlineProgress}%`}…`
-    : queued ? `Queued #${queuedIndex + 1}` : saved ? '✓ Downloaded' : '↓ Download game';
+    : queued ? `Queued #${queuedIndex + 1}` : saved ? 'Remove offline copy' : 'Download game';
   const disabled = !offlineWorker || busy;
   const hint = queued ? 'Click to remove from the queue' : saved ? 'Remove offline copy' : 'Add to download queue';
-  return `<div style="margin-top:14px;display:flex;gap:8px;align-items:center;font-size:12px;color:#94a3b8"><button type="button" data-offline-id="${id}" ${disabled ? 'disabled' : ''} title="${hint}" style="border:1px solid #475569;border-radius:8px;padding:8px 11px;background:${saved ? '#052e2b' : '#172033'};color:${saved ? '#6ee7b7' : '#e2e8f0'};font-weight:700;cursor:${disabled ? 'default' : 'pointer'};opacity:${disabled ? '.55' : '1'}">${label}</button><span>${offlineSize(saved?.bytes || game.bytes)}</span>${saved && saved.version !== game.version && !queued && !busy ? `<button data-offline-update="${id}">Update</button>` : ''}</div>`;
+  const needsUpdate = saved && saved.version !== game.version && !queued && !busy;
+  const icon = busy ? 'loader-circle' : queued ? 'clock-3' : needsUpdate ? 'refresh-cw' : saved ? 'check' : 'download';
+  const action = needsUpdate ? 'Update game' : label;
+  const actionAttribute = needsUpdate ? `data-offline-update="${id}"` : `data-offline-id="${id}"`;
+  return `<button type="button" class="rs-card-download${saved ? ' is-saved' : ''}${busy ? ' is-busy' : ''}" ${actionAttribute} ${disabled ? 'disabled' : ''} title="${needsUpdate ? action : hint}" aria-label="${action}" aria-pressed="${Boolean(saved)}"><i data-lucide="${icon}" aria-hidden="true"></i></button>`;
 };
 
 function bulkIds(button) {
