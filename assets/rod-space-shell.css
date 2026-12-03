@@ -50,14 +50,17 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-shelf-head h2>span{color:#dbeafe;font-size:20px}
 .rs-shelf-head>a{color:#d5deeb;font-size:12px;text-decoration:none;white-space:nowrap}
 .rs-shelf-head>a:hover{color:#fff}
-.rs-shelf-games{display:flex;gap:9px;min-height:66px;overflow:auto;scrollbar-width:none}
-.rs-shelf-games::-webkit-scrollbar{display:none}
-.rs-shelf-game{position:relative;display:grid;flex:0 0 68px;place-items:center;overflow:hidden;width:68px;height:66px;border:1px solid #465267;border-radius:12px;background:#0c1320;color:white;text-decoration:none}
-.rs-shelf-icon{font-size:30px}
-.rs-shelf-art{width:100%;height:100%;object-fit:cover}
-.rs-shelf-name{position:absolute;inset:auto 0 0;padding:3px 4px;overflow:hidden;background:#050914c9;color:#f8fafc;font-size:9px;text-align:center;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .15s}
-.rs-shelf-game:hover .rs-shelf-name,.rs-shelf-game:focus-visible .rs-shelf-name{opacity:1}
-.rs-shelf-empty{align-self:center;margin:0;color:var(--rs-muted);font-size:12px}
+.rs-shelf-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.rs-shelf-game{min-width:0;overflow:hidden;border:1px solid #334155;border-radius:11px;background:#0c1320;color:#e2e8f0;text-decoration:none;transition:border-color .15s,transform .15s,background .15s}
+.rs-shelf-game:hover{transform:translateY(-2px);border-color:#64748b;background:#131d2b}
+.rs-shelf-game:focus-visible{outline:2px solid #dbeafe;outline-offset:2px}
+.rs-shelf-art-wrap{display:grid;aspect-ratio:16/9;place-items:center;overflow:hidden;background:#101827}
+.rs-shelf-icon{font-size:32px}
+.rs-shelf-art{display:block;width:100%;height:100%;object-fit:cover}
+.rs-shelf-card-body{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:7px 8px}
+.rs-shelf-name{overflow:hidden;font-size:12px;font-weight:720;text-overflow:ellipsis;white-space:nowrap}
+.rs-shelf-type{flex:0 0 auto;padding:2px 6px;border:1px solid #3d4a5d;border-radius:999px;color:#aab8ca;font-size:9px;font-weight:650}
+.rs-shelf-empty{grid-column:1/-1;margin:0;padding:10px 0;color:var(--rs-muted);font-size:12px}
 #homeFilters{margin:0 0 16px;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
 .rs-catalog-heading{margin-bottom:13px}
 .rs-catalog-heading h2{margin:0;color:var(--rs-text);font-size:25px;font-weight:800;letter-spacing:-.03em}
@@ -141,6 +144,8 @@ html.rod-light body{background:var(--rs-bg)!important;color:var(--rs-text)!impor
 html.rod-light .rs-shelf,html.rod-light .rs-about-areas article,html.rod-light .rs-about-process,html.rod-light .rs-credit-panel,html.rod-light .rs-setting-card,html.rod-light .rs-settings-nav,html.rod-light .rs-library-row{background:#fff}
 html.rod-light .rs-shelf-head h2,html.rod-light .rs-catalog-heading h2,html.rod-light .rs-page-heading h2,html.rod-light .rs-about-areas h3,html.rod-light .rs-credit-panel h3,html.rod-light .rs-setting-title h3,html.rod-light .rs-library-row h3,html.rod-light .rs-empty-state h3,html.rod-light .rs-subheading{color:#111827}
 html.rod-light .rs-shelf-head>a,html.rod-light .rs-settings-nav a,html.rod-light .rs-account-setting-row{color:#334155}
+html.rod-light .rs-shelf-game{background:#f8fafc;color:#172033;border-color:#cbd5e1}
+html.rod-light .rs-shelf-type{color:#475569;border-color:#cbd5e1}
 html.rod-light .rs-about-copy>p,html.rod-light .rs-about-process article strong{color:#334155}
 html.rod-light .rs-about-process article{background:#f8fafc}
 html.rod-light .rs-theme-options button{color:#334155}

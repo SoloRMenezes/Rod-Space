@@ -1043,3 +1043,15 @@ body.game-world[data-game="pong"] .game-canvas {width:min(100%,calc((100dvh - 12
 body.game-world[data-game="headsup"] .game-stage {padding-top:0;padding-bottom:4px}
 body.game-world[data-game="headsup"] .game-panel {transform:translateY(-12px);gap:2px}
 body.game-world[data-game="headsup"] .headsup-toolbar {margin-bottom:2px}
+
+/* Snakes & Ladders: keep the toolbar at the top and the full board in view. */
+body.game-world[data-game="ladders"] .game-stage {height:calc(100dvh - 44px);padding:3px 6px 6px}
+body.game-world[data-game="ladders"] .ladders-toolbar {min-height:38px;margin:0 auto;order:-1;padding:0;background:transparent;border:0;border-radius:0}
+body.game-world[data-game="ladders"] .ladders-die {width:58px;height:58px;margin:0 auto 2px}
+body.game-world[data-game="ladders"] .ladders-board {width:min(100%,calc(100dvh - 190px));max-height:calc(100dvh - 190px)}
+@media(max-width:640px) {
+  body.game-world[data-game="ladders"] .game-stage {height:calc(100dvh - 40px);padding:3px}
+  body.game-world[data-game="ladders"] .ladders-toolbar {min-height:34px;gap:3px;flex-wrap:nowrap}
+  body.game-world[data-game="ladders"] .ladders-die {width:48px;height:48px;margin:0 auto 1px}
+  body.game-world[data-game="ladders"] .ladders-board {width:min(100%,calc(100dvh - 165px));max-height:calc(100dvh - 165px);border-width:5px}
+}

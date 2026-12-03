@@ -1,10 +1,10 @@
 importScripts('./offline-catalog.js?v=21');
-const SHELL = 'rod-shell-7813a6790f2a9e6f';
+const SHELL = 'rod-shell-20261203-game-cards';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
 const META = absolute('__offline_metadata__');
-const shellFiles = ['./','index.html','party.html','arcade.html','arcade.css','arcade-immersive.css','arcade-core.js','arcade-puzzles.js','arcade-action.js','arcade-party.js','arcade-init.js','rod-space-account.js','site-theme.js','offline.js','offline-catalog.js','assets/vendor/tailwind.js','assets/vendor/lucide.js','assets/rod-space-shell.css','assets/rod-space-shell.js'];
+const shellFiles = ['./','index.html','party.html','arcade.html','arcade.css','arcade-immersive.css','arcade-core.js','arcade-puzzles.js','arcade-action.js','arcade-party.js','arcade-init.js','rod-space-account.js','site-theme.js','offline.js','offline-catalog.js','assets/vendor/tailwind.js','assets/vendor/lucide.js','assets/rod-space-shell.css','assets/rod-space-shell.js','assets/game-art/uno-table.jpg','assets/game-art/ladders-board.jpg','assets/game-art/typing-game.jpg','assets/game-art/2048-game.jpg','assets/game-art/wordle-game.jpg','assets/game-art/minesweeper-game.jpg','assets/game-art/snake-arena.jpg'];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(SHELL);
   await cache.addAll(shellFiles.map(absolute));

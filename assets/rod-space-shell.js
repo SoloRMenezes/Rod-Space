@@ -125,8 +125,8 @@
   function shelf(title, icon, list, emptyText) {
     const items = list.map(project => `
       <a class="rs-shelf-game" href="${gameUrl(project)}" title="${project.name}" data-launch-id="${project.id}">
-        ${project.cardImage ? `<img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy">` : `<span class="rs-shelf-icon" aria-hidden="true">${project.icon}</span>`}
-        <span class="rs-shelf-name">${project.name}</span>
+        <span class="rs-shelf-art-wrap">${project.cardImage ? `<img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy" decoding="async">` : `<span class="rs-shelf-icon" aria-hidden="true">${project.icon}</span>`}</span>
+        <span class="rs-shelf-card-body"><span class="rs-shelf-name">${project.name}</span><span class="rs-shelf-type">${project.pill || "Game"}</span></span>
       </a>`).join("");
     return `<section class="rs-shelf">
       <div class="rs-shelf-head"><h2><span aria-hidden="true">${icon}</span>${title}</h2><a href="#library/${title === "Last Played" ? "recent" : "pinned"}">View all <span aria-hidden="true">→</span></a></div>
@@ -135,8 +135,9 @@
   }
   function renderShelves() {
     const pins = (() => { try { return JSON.parse(localStorage.getItem("rod_space_pins") || "[]"); } catch { return []; } })();
-    shelves.innerHTML = shelf("Last Played", "◷", readRecent().map(byId), "Games you open will show up here.")
-      + shelf("Pinned", "⌖", pins.slice(0, 4).map(byId).filter(Boolean), "Pin up to four games from their cards.");
+    const pinnedGames = Array.isArray(pins) ? [...new Set(pins)].map(byId).filter(Boolean).slice(0, 4) : [];
+    shelves.innerHTML = shelf("Last Played", "◷", readRecent().map(byId).filter(Boolean).slice(0, 4), "Games you open will show up here.")
+      + shelf("Pinned", "⌖", pinnedGames, "Pin up to four games from their cards.");
   }
   renderShelves();
 
