@@ -1034,3 +1034,12 @@ body.game-world #arcade-return:focus-visible {outline:3px solid #fff;outline-off
 body.game-world .game-stage {
   height:100vh;height:100dvh;padding-top:clamp(56px,8vh,74px);
 }
+
+/* Move tall game layouts into the visible window area. */
+body.game-world[data-game="pong"] .game-stage {padding-top:0}
+body.game-world[data-game="pong"] .game-panel {transform:translateY(-8px)}
+body.game-world[data-game="pong"] .pong-toolbar {margin-bottom:2px}
+body.game-world[data-game="pong"] .game-canvas {width:min(100%,calc((100dvh - 122px)*1.5));max-height:calc(100dvh - 122px)}
+body.game-world[data-game="headsup"] .game-stage {padding-top:0;padding-bottom:4px}
+body.game-world[data-game="headsup"] .game-panel {transform:translateY(-12px);gap:2px}
+body.game-world[data-game="headsup"] .headsup-toolbar {margin-bottom:2px}

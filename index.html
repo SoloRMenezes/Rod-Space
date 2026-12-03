@@ -199,7 +199,7 @@
       });
       const BASE_URL = new URL("./", location.href).href;
       const PROJECTS_DATA = [
-        {id:"headsup",name:"Heads Up",description:"Guess together fast",url:BASE_URL+"arcade.html?game=headsup",icon:"🎭",type:"party",pill:"Party",date:"2026-11-16"},
+        {id:"headsup",name:"Heads Up",description:"Guess together fast",url:BASE_URL+"arcade.html?game=headsup",icon:"🎭",cardImage:BASE_URL+"assets/game-art/headsup-party.jpg",type:"party",pill:"Party",date:"2026-11-16"},
         {id:"uno",name:"UNO-style Cards",description:"",url:BASE_URL+"arcade.html?game=uno",icon:"🃏",type:"party",pill:"Party",date:"2026-11-16"},
         {id:"ladders",name:"Snakes & Ladders",description:"Roll climb win",url:BASE_URL+"arcade.html?game=ladders",icon:"🎲",type:"party",pill:"Party",date:"2026-11-16"},
         {id:"typing",name:"Fast Typing",description:"Typing speed challenge",url:BASE_URL+"arcade.html?game=typing",icon:"⌨",type:"solo",pill:"Game",date:"2026-11-16"},
@@ -209,13 +209,14 @@
         {id:"pong",name:"Pong",description:"Classic green-court Pong",url:BASE_URL+"arcade.html?game=pong",icon:"🏓",type:"party",pill:"Party",date:"2026-11-17"},
         {id:"snake",name:"Snake Arena",description:"Outgrow rival snakes",url:BASE_URL+"arcade.html?game=snake",icon:"🐍",type:"party",pill:"Party",date:"2026-11-16"},
         {id:"combat",name:"Monster Duel",description:"Choose battle mode",url:BASE_URL+"arcade.html?game=combat",icon:"⚔",type:"party",pill:"Party",date:"2026-11-16"},
-        {id:"cape-fighter",name:"Cape Fighter",description:"Fly together online",url:BASE_URL+"cape-fighter/public/index.html",icon:"✈",type:"party",pill:"Party",date:"2026-12-02"},
+        {id:"cape-fighter",name:"Cape Fighter",description:"Fly together online",url:BASE_URL+"cape-fighter/public/index.html",icon:"✈",cardImage:BASE_URL+"cape-fighter/public/cover.jpg",type:"party",pill:"Party",date:"2026-12-02"},
         {
           id: "maths-book",
           name: "Bookshelf",
           description: "Subject book library",
           url: BASE_URL + "maths-book.html",
           icon: "∑",
+          cardImage: BASE_URL + "assets/game-art/bookshelf-board.jpg",
           type: "tool",
           pill: "Study",
           date: "2026-10-18",
@@ -629,12 +630,12 @@
       }
 
       // Drop duplicate or removed project IDs so invisible stale pins do not
-      // consume one of the three visible pin slots.
+      // consume one of the four visible pin slots.
       if (!Array.isArray(favorites)) favorites = [];
       if (!Array.isArray(pinned)) pinned = [];
       const knownProjectIds = new Set(PROJECTS_DATA.map(project => project.id));
       favorites = [...new Set(favorites)].filter(id => knownProjectIds.has(id));
-      pinned = [...new Set(pinned)].filter(id => knownProjectIds.has(id)).slice(0, 3);
+      pinned = [...new Set(pinned)].filter(id => knownProjectIds.has(id)).slice(0, 4);
       localStorage.setItem("rod_space_favs", JSON.stringify(favorites));
       localStorage.setItem("rod_space_pins", JSON.stringify(pinned));
 
@@ -671,8 +672,8 @@
         if (index > -1) {
           pinned.splice(index, 1);
         } else {
-          if (pinned.length >= 3) {
-            showToast("Maximum limit of 3 pinned items reached!");
+          if (pinned.length >= 4) {
+            showToast("You can pin up to 4 games.");
             return;
           }
           pinned.push(id);
@@ -820,30 +821,34 @@
         return `
           <article
             data-project-id="${proj.id}"
-            class="group relative flex flex-col h-full overflow-hidden rounded-2xl bg-[#161b22] border p-6 transition-all duration-300 shadow-xl cursor-pointer hover:-translate-y-1 ${articleClass}"
+            data-game="${proj.id}"
+            class="rs-project-card group relative flex flex-col h-full overflow-hidden rounded-2xl bg-[#161b22] border transition-all duration-300 shadow-xl cursor-pointer hover:-translate-y-1 ${articleClass}"
             onclick="if (!event.target.closest('button')) { window.location.href = '${proj.url}' }"
           >
-            <!-- Top Action Row -->
+            <div class="rs-project-art" aria-label="${proj.name} artwork">
+              ${proj.cardImage ? `<img src="${proj.cardImage}" alt="" loading="lazy" decoding="async">` : `<span class="rs-project-art-icon" aria-hidden="true">${proj.icon}</span>`}
+              <div class="rs-project-art-actions">
+                <button
+                  onclick="toggleFavorite('${proj.id}', event)"
+                  title="${isFav ? 'Remove star' : 'Star this game'}"
+                  aria-label="${isFav ? 'Remove star from' : 'Star'} ${proj.name}"
+                  aria-pressed="${isFav}"
+                  class="p-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${favClass}"
+                ><i data-lucide="star" class="h-3.5 w-3.5 ${isFav ? 'fill-amber-400' : ''}"></i></button>
+                <button
+                  onclick="togglePin('${proj.id}', event)"
+                  title="${isPin ? 'Unpin game' : 'Pin game (up to 4)'}"
+                  aria-label="${isPin ? 'Unpin' : 'Pin'} ${proj.name}"
+                  aria-pressed="${isPin}"
+                  class="p-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${pinClass}"
+                ><i data-lucide="pin" class="h-3.5 w-3.5 ${isPin ? 'fill-blue-400' : ''}"></i></button>
+              </div>
+            </div>
+            <div class="rs-project-card-body flex flex-col flex-1 p-4 sm:p-5">
             <div class="flex items-center justify-between mb-4">
               <span class="inline-flex items-center rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${pillStyles}">
                 ${proj.pill}
               </span>
-              <div class="flex items-center gap-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
-                <button
-                  onclick="toggleFavorite('${proj.id}', event)"
-                  title="${isFav ? 'Remove from Favorites' : 'Mark as Favorite'}"
-                  class="p-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${favClass}"
-                >
-                  <i data-lucide="star" class="h-3.5 w-3.5 ${isFav ? 'fill-amber-400' : ''}"></i>
-                </button>
-                <button
-                  onclick="togglePin('${proj.id}', event)"
-                  title="${isPin ? 'Unpin Project' : 'Pin up to 3 projects'}"
-                  class="p-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${pinClass}"
-                >
-                  <i data-lucide="pin" class="h-3.5 w-3.5 ${isPin ? 'fill-blue-400' : ''}"></i>
-                </button>
-              </div>
             </div>
 
             <!-- Emojis and details -->
@@ -877,6 +882,7 @@
                 <span>${playLabel}</span>
                 <i data-lucide="chevron-right" class="h-3 w-3 transition-transform group-hover:translate-x-0.5"></i>
               </a>
+            </div>
             </div>
           </article>
         `;
@@ -915,9 +921,9 @@
             <div class="space-y-4">
               <div class="flex items-center gap-2 pb-2 border-b border-slate-800/80">
                 <i data-lucide="pin" class="h-4 w-4 text-blue-500"></i>
-                <h3 class="font-display text-xs font-bold tracking-widest text-slate-400 uppercase">Pinned Projects (${pinnedList.length}/3)</h3>
+                <h3 class="font-display text-xs font-bold tracking-widest text-slate-400 uppercase">Pinned Games (${pinned.length}/4)</h3>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 ${pinnedList.map(p => buildCardHTML(p, true)).join('')}
               </div>
             </div>
@@ -929,7 +935,7 @@
           html += `
             <div class="space-y-4">
               ${showHeader ? '<div class="flex items-center gap-2 border-b border-slate-800/80 pb-2 pt-4"><i data-lucide="grid" class="h-4 w-4 text-slate-500"></i><h3 class="font-display text-xs font-bold tracking-widest text-slate-500 uppercase">All Experiments</h3></div>' : ''}
-              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
                 ${regularList.map(p => buildCardHTML(p, false)).join('')}
               </div>
             </div>

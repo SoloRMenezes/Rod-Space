@@ -54,6 +54,7 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-shelf-games::-webkit-scrollbar{display:none}
 .rs-shelf-game{position:relative;display:grid;flex:0 0 68px;place-items:center;overflow:hidden;width:68px;height:66px;border:1px solid #465267;border-radius:12px;background:#0c1320;color:white;text-decoration:none}
 .rs-shelf-icon{font-size:30px}
+.rs-shelf-art{width:100%;height:100%;object-fit:cover}
 .rs-shelf-name{position:absolute;inset:auto 0 0;padding:3px 4px;overflow:hidden;background:#050914c9;color:#f8fafc;font-size:9px;text-align:center;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .15s}
 .rs-shelf-game:hover .rs-shelf-name,.rs-shelf-game:focus-visible .rs-shelf-name{opacity:1}
 .rs-shelf-empty{align-self:center;margin:0;color:var(--rs-muted);font-size:12px}
@@ -213,6 +214,24 @@ html.rod-light .rs-filter-chips button.is-current{border-color:#1e293b;backgroun
   .rs-stat-row strong{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Catalog cards use image slots now; project art can be added without changing card behavior. */
+.rs-project-card{padding:0!important}
+.rs-project-art{position:relative;display:grid;place-items:center;aspect-ratio:16/8.5;min-height:110px;overflow:hidden;border-bottom:1px solid #334155;background:#101827}
+.rs-project-art>img{display:block;width:100%;height:100%;object-fit:cover}
+.rs-project-art-icon{font-size:clamp(38px,5vw,58px);filter:drop-shadow(0 5px 12px #0009)}
+.rs-project-art-actions{position:absolute;inset:10px 10px auto auto;display:flex;gap:6px;opacity:.92}
+.rs-project-art-actions button{display:grid;place-items:center;width:34px;height:34px;background:#080d17c9!important;backdrop-filter:blur(8px)}
+.rs-project-card[data-game="orbit-boss"] .rs-project-art{background:radial-gradient(circle at 52% 50%,#fff5 0 1px,transparent 4px),radial-gradient(circle at 52% 50%,#fb4569 0 13%,#9f1239 20%,#250d1a 36%,transparent 37%),radial-gradient(ellipse at 50% 50%,#411221,#0c101b 67%)}
+.rs-project-card[data-game="pac-man-3d"] .rs-project-art{background:radial-gradient(ellipse at 50% 60%,#facc15 0 12%,transparent 13%),linear-gradient(90deg,transparent 15%,#123c6d 15% 19%,transparent 19% 81%,#123c6d 81% 85%,transparent 85%),linear-gradient(180deg,#07152b,#0d2541 55%,#111827)}
+.rs-project-card[data-game="reaction"] .rs-project-art{background:radial-gradient(circle at center,transparent 0 8%,#00cfff 9% 10%,transparent 11% 22%,#00cfff 23% 24%,transparent 25% 38%,#00cfff 39% 40%,transparent 41%),radial-gradient(circle at center,#07304a,#070f1c 72%)}
+.rs-project-card[data-game="fidget-roulette"] .rs-project-art{background:repeating-conic-gradient(from 22.5deg at 50% 50%,#f0abfcaa 0deg 1deg,transparent 1deg 45deg),radial-gradient(circle,#341144 0 7%,#d946ef 8% 10%,#160c23 11% 30%,#090d18 65%)}
+.rs-project-card[data-game="pong"] .rs-project-art{background:linear-gradient(90deg,transparent 49.5%,#d9f99d 49.5% 50.5%,transparent 50.5%),linear-gradient(0deg,#14532d,#166534)}
+.rs-project-card[data-game="mines"] .rs-project-art{background-color:#087c7c;background-image:linear-gradient(#a8a8a8 1px,transparent 1px),linear-gradient(90deg,#a8a8a8 1px,transparent 1px);background-size:27px 27px}
+.rs-project-card[data-game="wordle"] .rs-project-art{background:radial-gradient(circle at 50% 50%,#22c55e88,transparent 42%),#07130d}
+.rs-project-card[data-game="snake"] .rs-project-art{background:radial-gradient(circle at 35% 50%,#20c997aa,transparent 25%),radial-gradient(circle at 65% 50%,#14b8a6aa,transparent 25%),#061a1b}
+.rs-project-card[data-game="combat"] .rs-project-art{background:radial-gradient(circle at 50% 50%,#f59e0b66,transparent 35%),linear-gradient(120deg,#17130b,#101827)}
+html.rod-light .rs-project-art{border-color:#d8e0ec}
 
 /* Final responsive alignment with the Rod Space desktop and phone references. */
 @media(min-width:761px){
