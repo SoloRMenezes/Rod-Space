@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const projects = PROJECTS_DATA;
+  const projects = PROJECTS_DATA.filter(project => !project.catalogHidden);
   const byId = id => projects.find(project => project.id === id);
   const recentKey = "rod_space_recent_games";
   const main = document.querySelector("main");
