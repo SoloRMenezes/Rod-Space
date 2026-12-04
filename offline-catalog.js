@@ -5,8 +5,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -15,8 +15,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -30,8 +30,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -54,8 +54,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "487b02b9d2ebf8eb"
+    "bytes": 326744,
+    "version": "cacb1739a390b1ed"
   },
   "uno": {
     "name": "UNO-style Cards",
@@ -63,8 +63,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -73,8 +73,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -88,8 +88,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -112,8 +112,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "d2d50b1cb6e9fd78"
+    "bytes": 326744,
+    "version": "ccf7fbe21a7f3a95"
   },
   "ladders": {
     "name": "Snakes & Ladders",
@@ -121,8 +121,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -131,8 +131,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -146,8 +146,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -170,8 +170,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "855bbdfccc96542a"
+    "bytes": 326744,
+    "version": "a48d3bc1418ffa03"
   },
   "typing": {
     "name": "Fast Typing",
@@ -179,8 +179,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -189,8 +189,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -204,8 +204,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -228,8 +228,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "d52d4315bbf57055"
+    "bytes": 326744,
+    "version": "4fd3874795ae6358"
   },
   "2048": {
     "name": "2048",
@@ -237,8 +237,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -247,8 +247,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -262,8 +262,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -286,8 +286,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "a2eca5926a3f9b38"
+    "bytes": 326744,
+    "version": "a34c39a854405420"
   },
   "wordle": {
     "name": "Daily Wordle",
@@ -295,8 +295,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -305,8 +305,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -320,8 +320,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -344,8 +344,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "ed35ade2f742642c"
+    "bytes": 326744,
+    "version": "4fd7eb78b9b48f17"
   },
   "mines": {
     "name": "Minesweeper",
@@ -353,8 +353,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -363,8 +363,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -378,8 +378,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -402,8 +402,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "14b80cf361508731"
+    "bytes": 326744,
+    "version": "bc200e8c17ecb465"
   },
   "pong": {
     "name": "Pong",
@@ -411,8 +411,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -421,8 +421,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -436,8 +436,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -460,8 +460,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "78feb818a5f3508b"
+    "bytes": 326744,
+    "version": "4bc9e7842227f5f3"
   },
   "snake": {
     "name": "Snake Arena",
@@ -469,8 +469,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -479,8 +479,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -494,8 +494,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -518,8 +518,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "d69d2bcf2af578bd"
+    "bytes": 326744,
+    "version": "ab166b81ee2df0b1"
   },
   "combat": {
     "name": "Monster Duel",
@@ -527,8 +527,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "arcade.css",
@@ -537,8 +537,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-core.js",
@@ -552,8 +552,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-party.js",
@@ -576,8 +576,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 324332,
-    "version": "68b9b64a96c29c37"
+    "bytes": 326744,
+    "version": "a7dd27cacbdb2e6c"
   },
   "cape-fighter": {
     "name": "Cape Fighter",
@@ -1048,8 +1048,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-core.js",
@@ -1058,8 +1058,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-init.js",
@@ -1083,8 +1083,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -1152,14 +1152,249 @@ self.OFFLINE_CATALOG = {
         "sha256": "b73f80d43b1e63cb4104cd572750dbb3cf09a333fae82cc2a178e1133e4fea49"
       },
       {
+        "path": "assets/game-art/2048-game.jpg",
+        "bytes": 38592,
+        "sha256": "8cfe4e77a3bd4f2c661b7c6bca399691c6ac746b882a884016a2bfd72b1f43e6"
+      },
+      {
+        "path": "assets/game-art/3d-drift-cover.jpg",
+        "bytes": 236853,
+        "sha256": "854023a89ab6ec8e451517a6e83b548d54e1fd68bb9e31b9ad95b3b17e8a5c69"
+      },
+      {
+        "path": "assets/game-art/backrooms-cover.jpg",
+        "bytes": 128830,
+        "sha256": "84d1d73e928000bfeb9c86bfa0b465eb7c9970e8f623b76fb1f332e73352baaf"
+      },
+      {
+        "path": "assets/game-art/blackjack-cover.jpg",
+        "bytes": 156816,
+        "sha256": "249edafcc62d7b7c764282ea10a0da3e9c07222e6ad612862d159abb87e09f3e"
+      },
+      {
         "path": "assets/game-art/bookshelf-board.jpg",
-        "bytes": 628907,
-        "sha256": "ec24dfe46581e18727b112836672ad3a8b2dfc64bcaa5567b57209843e4ea052"
+        "bytes": 165918,
+        "sha256": "e1fcdd739b08b8b0f6184048c953559392e9045b10d906c673ca41cd21ec037c"
+      },
+      {
+        "path": "assets/game-art/cape-fighter-cover.jpg",
+        "bytes": 219814,
+        "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
+      },
+      {
+        "path": "assets/game-art/card-wars-episode.jpg",
+        "bytes": 171365,
+        "sha256": "871b3e95d524a9b3f7e23546795b9251166d36461b6a9188378de79763b6a662"
+      },
+      {
+        "path": "assets/game-art/cards-against-cover.jpg",
+        "bytes": 239263,
+        "sha256": "0c63661324e62e6ea2bcaa144573f43b1d838cf95c35fcaab0f398451d76e35c"
+      },
+      {
+        "path": "assets/game-art/counter-cover.jpg",
+        "bytes": 79015,
+        "sha256": "8c993f5ebc950e6c51ed52f5cc95e728fa5b7333425f8fde86e5a1c109cd9e29"
+      },
+      {
+        "path": "assets/game-art/darts-cover.jpg",
+        "bytes": 160772,
+        "sha256": "7105cecd0e14ac8c9c02584ed88809edc9164c48272b24fe48579b3eacd07185"
+      },
+      {
+        "path": "assets/game-art/dots-boxes-cover.jpg",
+        "bytes": 89956,
+        "sha256": "d5a750e9bdefe84cac21cb3e8a3f5d870ac48a2921b9a6389a7db1cda90402d5"
+      },
+      {
+        "path": "assets/game-art/double-take-cover.jpg",
+        "bytes": 134894,
+        "sha256": "145f78288a28e927f51660cf506d4b93f02e648627f30bec474670213e48f5f0"
+      },
+      {
+        "path": "assets/game-art/dungeons-and-dragons-cover.jpg",
+        "bytes": 230222,
+        "sha256": "806312640848b7369d21a20712554ff49dc3332f3bcb6bebe5f103250c2c6f73"
+      },
+      {
+        "path": "assets/game-art/fidget-roulette-screenshot.jpg",
+        "bytes": 97436,
+        "sha256": "1cf4bec73fa9025f7bf6e12256df2ccf79f51a000f90c128d61105c585cbd821"
+      },
+      {
+        "path": "assets/game-art/force-pad-cover.jpg",
+        "bytes": 87669,
+        "sha256": "495efff84f3b531fbceb2afa4bd1accd3bbc3c273a4b0c5692470821500ba0bb"
       },
       {
         "path": "assets/game-art/headsup-party.jpg",
-        "bytes": 502915,
-        "sha256": "f2fb3fb0ca09bf63363c7a6eeec854e36f60c770e125ff3304ef1ff33b280c14"
+        "bytes": 181136,
+        "sha256": "7b97f992eb7f46e822b57d95e7464a3d7e624d885ddb3d563f18bf04eea90086"
+      },
+      {
+        "path": "assets/game-art/hood-brawlers-cover.jpg",
+        "bytes": 247225,
+        "sha256": "58ed8de85fa2143b3f59c56b0fa859f8e1a00f7e107a360d9ed8db1d9a46f7f1"
+      },
+      {
+        "path": "assets/game-art/impostor-cover.jpg",
+        "bytes": 105239,
+        "sha256": "0400737e5d07bcc3b22fb4b964ae857ee1ca8d3564283312bcaa0014019b6869"
+      },
+      {
+        "path": "assets/game-art/ladders-board.jpg",
+        "bytes": 81570,
+        "sha256": "52e03ee316f85d87d0f754e42cf36dfd4785ba1736b3ef62efe555e39cd69995"
+      },
+      {
+        "path": "assets/game-art/millionaire-cover.jpg",
+        "bytes": 142137,
+        "sha256": "293fc037f91b77a1efb51803c5484c0a8dcb98661d741573d1830af8e86cd309"
+      },
+      {
+        "path": "assets/game-art/minesweeper-game.jpg",
+        "bytes": 60164,
+        "sha256": "757307d59f4f7acab8c70a969dec11696bc77cb2f1bcf019cdb25402705dc54e"
+      },
+      {
+        "path": "assets/game-art/monster-duel-cover.jpg",
+        "bytes": 222658,
+        "sha256": "3fa9cc8d45feb22cdd843c080a79dc46d0cd1d931b74feb6627dcb64b0afd8c9"
+      },
+      {
+        "path": "assets/game-art/multiplayer-test-cover.jpg",
+        "bytes": 205253,
+        "sha256": "34fce5daebc4bd25b0023b88095f6a88ad327f6b9c8af40a8b250067c4920948"
+      },
+      {
+        "path": "assets/game-art/nextup-cover.jpg",
+        "bytes": 157120,
+        "sha256": "3b941679226bbbfefe96a58b639c6e554f65dd1ded80e6f205e9162cab897adb"
+      },
+      {
+        "path": "assets/game-art/nicos-nextbots-cover.jpg",
+        "bytes": 53983,
+        "sha256": "daa6a3309e791067a47eb9db973cb8c12fcf4dc08446c9a37412970a0dc85944"
+      },
+      {
+        "path": "assets/game-art/orbit-boss-cover.jpg",
+        "bytes": 207326,
+        "sha256": "b493a859b65490e440ff65f2398a3f9023f24a1a2be5146f38e0fa355c883371"
+      },
+      {
+        "path": "assets/game-art/pac-man-3d-screenshot.jpg",
+        "bytes": 45866,
+        "sha256": "8723c4d2ce1deb1d0e2de235ef6cc9c40d013b2f9b25686a45a5843b863789fc"
+      },
+      {
+        "path": "assets/game-art/piano-cover.jpg",
+        "bytes": 95757,
+        "sha256": "3c64bcdd4f898cccdbc161738c1d879c465585f272e8aed96e0bab3e130322f8"
+      },
+      {
+        "path": "assets/game-art/planet-architect-cover.jpg",
+        "bytes": 235169,
+        "sha256": "95515ff942422e2097b39c5ccbeeff0f19ed9c815c448a86966eaac122a7d204"
+      },
+      {
+        "path": "assets/game-art/pong-cover.jpg",
+        "bytes": 106854,
+        "sha256": "1c286652605c3e56315ee83e0013a939f1981f41a7014f722b2ab3d8d652aa5b"
+      },
+      {
+        "path": "assets/game-art/reaction-screenshot.jpg",
+        "bytes": 34548,
+        "sha256": "8442546bea18591f028c41f09217e64c632d587f35143a1968c07abe95241ece"
+      },
+      {
+        "path": "assets/game-art/relic-rush-cover.jpg",
+        "bytes": 233152,
+        "sha256": "97063206785141ea1f83f9f561fc0ae0af8873632a1e6cf151143ba4ad633a67"
+      },
+      {
+        "path": "assets/game-art/shit-spiral-cover.jpg",
+        "bytes": 260564,
+        "sha256": "f35d8cfe915052fd8b6c5507ebf8fdc812abaccc1bc9ee1ea3e11ad387bb5b41"
+      },
+      {
+        "path": "assets/game-art/sidequests-cover.jpg",
+        "bytes": 358541,
+        "sha256": "2454f2d02fefe3967e214d22d52b2dafde52ce6e864398fb68f41b20265a782b"
+      },
+      {
+        "path": "assets/game-art/sling-champ-cover.jpg",
+        "bytes": 216593,
+        "sha256": "9402ce1b966b56002d0b62c5895a939cecbf164666c13fa79d0f827b983bd3cf"
+      },
+      {
+        "path": "assets/game-art/slot-machine-screenshot.jpg",
+        "bytes": 45080,
+        "sha256": "db34d881a947af97f359544997866335330a0ec39b71eca0ca429c6f2b3bbb9b"
+      },
+      {
+        "path": "assets/game-art/snake-arena.jpg",
+        "bytes": 121315,
+        "sha256": "5f5691a38f9d78fbf4c9117a957e0f5efc20d2821a80a51c5c4a8131c753187c"
+      },
+      {
+        "path": "assets/game-art/solos-rng-cover.jpg",
+        "bytes": 206498,
+        "sha256": "9e2e2fbaaa88f928b6fb3d93fdad14a8bc3a6c16c5c3fce2acb81b0bca16006a"
+      },
+      {
+        "path": "assets/game-art/theft-cover.jpg",
+        "bytes": 170009,
+        "sha256": "1ebaafe39749f420bec21bf7b01ea70112f6c4badcf0680be223a50238024c26"
+      },
+      {
+        "path": "assets/game-art/tic-tac-toe-cover.jpg",
+        "bytes": 112828,
+        "sha256": "7184038357688a673cb06c566252e3f1a2beb93ae8d314bb10b44eebb69225b2"
+      },
+      {
+        "path": "assets/game-art/tilt-maze-cover.jpg",
+        "bytes": 154884,
+        "sha256": "6d21aa6955878a39732536742acbc4d569d4120aac40913753a409a2500fccaf"
+      },
+      {
+        "path": "assets/game-art/truth-or-dare-cover.jpg",
+        "bytes": 218205,
+        "sha256": "af9db56c795bbf68f485c256481c5f2a23bfc8b373af6f1d57d6cb977ee56c9b"
+      },
+      {
+        "path": "assets/game-art/two-fingers-cover.jpg",
+        "bytes": 184956,
+        "sha256": "eec832d11f9e6e43a9f9ad3a0e362bd4dd425369c40dfcc55ada094f339f75af"
+      },
+      {
+        "path": "assets/game-art/typing-game.jpg",
+        "bytes": 43609,
+        "sha256": "c1b10272fcab71e29f03f8dc8b897fd9e2c6f39777f7c133aa25d00acc279e17"
+      },
+      {
+        "path": "assets/game-art/uno-table.jpg",
+        "bytes": 73405,
+        "sha256": "af1eedce9ffa55513167b76d9c27a43faec006b005985f37aa418ec50fab13f6"
+      },
+      {
+        "path": "assets/game-art/web-weavers-cover.jpg",
+        "bytes": 721506,
+        "sha256": "46c83d4c444227e862e556a951f0aabb42cc5707568edd4f953d0a53dd8e15aa"
+      },
+      {
+        "path": "assets/game-art/whos-more-likely-cover.jpg",
+        "bytes": 200567,
+        "sha256": "b3c771bdbcbd442407d4c0fd6367f20c8bdefcd12ea2512019923f4aacb36a58"
+      },
+      {
+        "path": "assets/game-art/wordle-game.jpg",
+        "bytes": 48230,
+        "sha256": "88911e61c7ebbf0220b4090e45f0cd2b9e95fa43505687c95680727be8e4a850"
+      },
+      {
+        "path": "assets/game-art/would-you-rather-cover.jpg",
+        "bytes": 241384,
+        "sha256": "47baa85ecb208d9a3f5dfd8cb5cee7782a5fd7e6f0b15746e82072f25cb76747"
       },
       {
         "path": "assets/models/fingerboard-parks/dartford.glb",
@@ -1323,13 +1558,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 27215,
-        "sha256": "699778fba16b818ddaac2892f2e35f361e1395ab4226ffed3967ceaeab96ff01"
+        "bytes": 29185,
+        "sha256": "268093163c8525cc1e8aa456fd375448e29fca664c818554fe7bf0c7b95962a6"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 26612,
-        "sha256": "fc9165770f3146cb38a8410bcd731374e79d84ab9704396638ace515304ba2d8"
+        "bytes": 26385,
+        "sha256": "85a4f5ca35d91554e06b538a27274b2f31f0dd2fa4391ef920119a74a28b2d2d"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -6768,8 +7003,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39788,
-        "sha256": "a9bb2354c096b962bb75f7981bdb2ced5f2b9b8638a9564b25ac278b1a72be40"
+        "bytes": 39330,
+        "sha256": "cb948b513214c5972431047213e0d496ceee970e8d7cfce0abdb219cfde75bd2"
       },
       {
         "path": "invincible-sandbox.html",
@@ -6938,13 +7173,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 982913,
-        "sha256": "06c2857be4b0d2a09e65d9728c972b3d085afce127d1b56f7a2a9c69dcb4d29a"
+        "bytes": 985028,
+        "sha256": "e588f5db33e6c58b92c75be9c5d2a6f5d3e33a27eafeb7d28adb426a73a370b3"
       },
       {
         "path": "offline.js",
-        "bytes": 8815,
-        "sha256": "42dad3648725e57133e47e4aa5079ec42251bdc88cec1eede8b3e938b1f8e2dd"
+        "bytes": 8705,
+        "sha256": "a63948ee8dcc8d67d23bccc99f3c3531ecd5c2089d6e3d24ece5f7596a8254f4"
       },
       {
         "path": "orbit-boss.html",
@@ -7153,8 +7388,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 6217,
-        "sha256": "28817bd62d8026ea5ffd46ca1cfab6b14afccbeb756d09f43732b33255404a50"
+        "bytes": 8154,
+        "sha256": "9fea6f1f8a8defbcd4c3cbae301738c49c14eb0c43619b5e88b27c1a7baaa549"
       },
       {
         "path": "the-monthly-grind.html",
@@ -7212,8 +7447,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 385746902,
-    "version": "a756ae36f7988db9"
+    "bytes": 392653465,
+    "version": "49a5d8fbc1312938"
   },
   "double-take": {
     "name": "Double Take",
@@ -7531,8 +7766,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-core.js",
@@ -7541,8 +7776,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-init.js",
@@ -7566,8 +7801,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -7635,14 +7870,249 @@ self.OFFLINE_CATALOG = {
         "sha256": "b73f80d43b1e63cb4104cd572750dbb3cf09a333fae82cc2a178e1133e4fea49"
       },
       {
+        "path": "assets/game-art/2048-game.jpg",
+        "bytes": 38592,
+        "sha256": "8cfe4e77a3bd4f2c661b7c6bca399691c6ac746b882a884016a2bfd72b1f43e6"
+      },
+      {
+        "path": "assets/game-art/3d-drift-cover.jpg",
+        "bytes": 236853,
+        "sha256": "854023a89ab6ec8e451517a6e83b548d54e1fd68bb9e31b9ad95b3b17e8a5c69"
+      },
+      {
+        "path": "assets/game-art/backrooms-cover.jpg",
+        "bytes": 128830,
+        "sha256": "84d1d73e928000bfeb9c86bfa0b465eb7c9970e8f623b76fb1f332e73352baaf"
+      },
+      {
+        "path": "assets/game-art/blackjack-cover.jpg",
+        "bytes": 156816,
+        "sha256": "249edafcc62d7b7c764282ea10a0da3e9c07222e6ad612862d159abb87e09f3e"
+      },
+      {
         "path": "assets/game-art/bookshelf-board.jpg",
-        "bytes": 628907,
-        "sha256": "ec24dfe46581e18727b112836672ad3a8b2dfc64bcaa5567b57209843e4ea052"
+        "bytes": 165918,
+        "sha256": "e1fcdd739b08b8b0f6184048c953559392e9045b10d906c673ca41cd21ec037c"
+      },
+      {
+        "path": "assets/game-art/cape-fighter-cover.jpg",
+        "bytes": 219814,
+        "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
+      },
+      {
+        "path": "assets/game-art/card-wars-episode.jpg",
+        "bytes": 171365,
+        "sha256": "871b3e95d524a9b3f7e23546795b9251166d36461b6a9188378de79763b6a662"
+      },
+      {
+        "path": "assets/game-art/cards-against-cover.jpg",
+        "bytes": 239263,
+        "sha256": "0c63661324e62e6ea2bcaa144573f43b1d838cf95c35fcaab0f398451d76e35c"
+      },
+      {
+        "path": "assets/game-art/counter-cover.jpg",
+        "bytes": 79015,
+        "sha256": "8c993f5ebc950e6c51ed52f5cc95e728fa5b7333425f8fde86e5a1c109cd9e29"
+      },
+      {
+        "path": "assets/game-art/darts-cover.jpg",
+        "bytes": 160772,
+        "sha256": "7105cecd0e14ac8c9c02584ed88809edc9164c48272b24fe48579b3eacd07185"
+      },
+      {
+        "path": "assets/game-art/dots-boxes-cover.jpg",
+        "bytes": 89956,
+        "sha256": "d5a750e9bdefe84cac21cb3e8a3f5d870ac48a2921b9a6389a7db1cda90402d5"
+      },
+      {
+        "path": "assets/game-art/double-take-cover.jpg",
+        "bytes": 134894,
+        "sha256": "145f78288a28e927f51660cf506d4b93f02e648627f30bec474670213e48f5f0"
+      },
+      {
+        "path": "assets/game-art/dungeons-and-dragons-cover.jpg",
+        "bytes": 230222,
+        "sha256": "806312640848b7369d21a20712554ff49dc3332f3bcb6bebe5f103250c2c6f73"
+      },
+      {
+        "path": "assets/game-art/fidget-roulette-screenshot.jpg",
+        "bytes": 97436,
+        "sha256": "1cf4bec73fa9025f7bf6e12256df2ccf79f51a000f90c128d61105c585cbd821"
+      },
+      {
+        "path": "assets/game-art/force-pad-cover.jpg",
+        "bytes": 87669,
+        "sha256": "495efff84f3b531fbceb2afa4bd1accd3bbc3c273a4b0c5692470821500ba0bb"
       },
       {
         "path": "assets/game-art/headsup-party.jpg",
-        "bytes": 502915,
-        "sha256": "f2fb3fb0ca09bf63363c7a6eeec854e36f60c770e125ff3304ef1ff33b280c14"
+        "bytes": 181136,
+        "sha256": "7b97f992eb7f46e822b57d95e7464a3d7e624d885ddb3d563f18bf04eea90086"
+      },
+      {
+        "path": "assets/game-art/hood-brawlers-cover.jpg",
+        "bytes": 247225,
+        "sha256": "58ed8de85fa2143b3f59c56b0fa859f8e1a00f7e107a360d9ed8db1d9a46f7f1"
+      },
+      {
+        "path": "assets/game-art/impostor-cover.jpg",
+        "bytes": 105239,
+        "sha256": "0400737e5d07bcc3b22fb4b964ae857ee1ca8d3564283312bcaa0014019b6869"
+      },
+      {
+        "path": "assets/game-art/ladders-board.jpg",
+        "bytes": 81570,
+        "sha256": "52e03ee316f85d87d0f754e42cf36dfd4785ba1736b3ef62efe555e39cd69995"
+      },
+      {
+        "path": "assets/game-art/millionaire-cover.jpg",
+        "bytes": 142137,
+        "sha256": "293fc037f91b77a1efb51803c5484c0a8dcb98661d741573d1830af8e86cd309"
+      },
+      {
+        "path": "assets/game-art/minesweeper-game.jpg",
+        "bytes": 60164,
+        "sha256": "757307d59f4f7acab8c70a969dec11696bc77cb2f1bcf019cdb25402705dc54e"
+      },
+      {
+        "path": "assets/game-art/monster-duel-cover.jpg",
+        "bytes": 222658,
+        "sha256": "3fa9cc8d45feb22cdd843c080a79dc46d0cd1d931b74feb6627dcb64b0afd8c9"
+      },
+      {
+        "path": "assets/game-art/multiplayer-test-cover.jpg",
+        "bytes": 205253,
+        "sha256": "34fce5daebc4bd25b0023b88095f6a88ad327f6b9c8af40a8b250067c4920948"
+      },
+      {
+        "path": "assets/game-art/nextup-cover.jpg",
+        "bytes": 157120,
+        "sha256": "3b941679226bbbfefe96a58b639c6e554f65dd1ded80e6f205e9162cab897adb"
+      },
+      {
+        "path": "assets/game-art/nicos-nextbots-cover.jpg",
+        "bytes": 53983,
+        "sha256": "daa6a3309e791067a47eb9db973cb8c12fcf4dc08446c9a37412970a0dc85944"
+      },
+      {
+        "path": "assets/game-art/orbit-boss-cover.jpg",
+        "bytes": 207326,
+        "sha256": "b493a859b65490e440ff65f2398a3f9023f24a1a2be5146f38e0fa355c883371"
+      },
+      {
+        "path": "assets/game-art/pac-man-3d-screenshot.jpg",
+        "bytes": 45866,
+        "sha256": "8723c4d2ce1deb1d0e2de235ef6cc9c40d013b2f9b25686a45a5843b863789fc"
+      },
+      {
+        "path": "assets/game-art/piano-cover.jpg",
+        "bytes": 95757,
+        "sha256": "3c64bcdd4f898cccdbc161738c1d879c465585f272e8aed96e0bab3e130322f8"
+      },
+      {
+        "path": "assets/game-art/planet-architect-cover.jpg",
+        "bytes": 235169,
+        "sha256": "95515ff942422e2097b39c5ccbeeff0f19ed9c815c448a86966eaac122a7d204"
+      },
+      {
+        "path": "assets/game-art/pong-cover.jpg",
+        "bytes": 106854,
+        "sha256": "1c286652605c3e56315ee83e0013a939f1981f41a7014f722b2ab3d8d652aa5b"
+      },
+      {
+        "path": "assets/game-art/reaction-screenshot.jpg",
+        "bytes": 34548,
+        "sha256": "8442546bea18591f028c41f09217e64c632d587f35143a1968c07abe95241ece"
+      },
+      {
+        "path": "assets/game-art/relic-rush-cover.jpg",
+        "bytes": 233152,
+        "sha256": "97063206785141ea1f83f9f561fc0ae0af8873632a1e6cf151143ba4ad633a67"
+      },
+      {
+        "path": "assets/game-art/shit-spiral-cover.jpg",
+        "bytes": 260564,
+        "sha256": "f35d8cfe915052fd8b6c5507ebf8fdc812abaccc1bc9ee1ea3e11ad387bb5b41"
+      },
+      {
+        "path": "assets/game-art/sidequests-cover.jpg",
+        "bytes": 358541,
+        "sha256": "2454f2d02fefe3967e214d22d52b2dafde52ce6e864398fb68f41b20265a782b"
+      },
+      {
+        "path": "assets/game-art/sling-champ-cover.jpg",
+        "bytes": 216593,
+        "sha256": "9402ce1b966b56002d0b62c5895a939cecbf164666c13fa79d0f827b983bd3cf"
+      },
+      {
+        "path": "assets/game-art/slot-machine-screenshot.jpg",
+        "bytes": 45080,
+        "sha256": "db34d881a947af97f359544997866335330a0ec39b71eca0ca429c6f2b3bbb9b"
+      },
+      {
+        "path": "assets/game-art/snake-arena.jpg",
+        "bytes": 121315,
+        "sha256": "5f5691a38f9d78fbf4c9117a957e0f5efc20d2821a80a51c5c4a8131c753187c"
+      },
+      {
+        "path": "assets/game-art/solos-rng-cover.jpg",
+        "bytes": 206498,
+        "sha256": "9e2e2fbaaa88f928b6fb3d93fdad14a8bc3a6c16c5c3fce2acb81b0bca16006a"
+      },
+      {
+        "path": "assets/game-art/theft-cover.jpg",
+        "bytes": 170009,
+        "sha256": "1ebaafe39749f420bec21bf7b01ea70112f6c4badcf0680be223a50238024c26"
+      },
+      {
+        "path": "assets/game-art/tic-tac-toe-cover.jpg",
+        "bytes": 112828,
+        "sha256": "7184038357688a673cb06c566252e3f1a2beb93ae8d314bb10b44eebb69225b2"
+      },
+      {
+        "path": "assets/game-art/tilt-maze-cover.jpg",
+        "bytes": 154884,
+        "sha256": "6d21aa6955878a39732536742acbc4d569d4120aac40913753a409a2500fccaf"
+      },
+      {
+        "path": "assets/game-art/truth-or-dare-cover.jpg",
+        "bytes": 218205,
+        "sha256": "af9db56c795bbf68f485c256481c5f2a23bfc8b373af6f1d57d6cb977ee56c9b"
+      },
+      {
+        "path": "assets/game-art/two-fingers-cover.jpg",
+        "bytes": 184956,
+        "sha256": "eec832d11f9e6e43a9f9ad3a0e362bd4dd425369c40dfcc55ada094f339f75af"
+      },
+      {
+        "path": "assets/game-art/typing-game.jpg",
+        "bytes": 43609,
+        "sha256": "c1b10272fcab71e29f03f8dc8b897fd9e2c6f39777f7c133aa25d00acc279e17"
+      },
+      {
+        "path": "assets/game-art/uno-table.jpg",
+        "bytes": 73405,
+        "sha256": "af1eedce9ffa55513167b76d9c27a43faec006b005985f37aa418ec50fab13f6"
+      },
+      {
+        "path": "assets/game-art/web-weavers-cover.jpg",
+        "bytes": 721506,
+        "sha256": "46c83d4c444227e862e556a951f0aabb42cc5707568edd4f953d0a53dd8e15aa"
+      },
+      {
+        "path": "assets/game-art/whos-more-likely-cover.jpg",
+        "bytes": 200567,
+        "sha256": "b3c771bdbcbd442407d4c0fd6367f20c8bdefcd12ea2512019923f4aacb36a58"
+      },
+      {
+        "path": "assets/game-art/wordle-game.jpg",
+        "bytes": 48230,
+        "sha256": "88911e61c7ebbf0220b4090e45f0cd2b9e95fa43505687c95680727be8e4a850"
+      },
+      {
+        "path": "assets/game-art/would-you-rather-cover.jpg",
+        "bytes": 241384,
+        "sha256": "47baa85ecb208d9a3f5dfd8cb5cee7782a5fd7e6f0b15746e82072f25cb76747"
       },
       {
         "path": "assets/models/fingerboard-parks/dartford.glb",
@@ -7806,13 +8276,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 27215,
-        "sha256": "699778fba16b818ddaac2892f2e35f361e1395ab4226ffed3967ceaeab96ff01"
+        "bytes": 29185,
+        "sha256": "268093163c8525cc1e8aa456fd375448e29fca664c818554fe7bf0c7b95962a6"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 26612,
-        "sha256": "fc9165770f3146cb38a8410bcd731374e79d84ab9704396638ace515304ba2d8"
+        "bytes": 26385,
+        "sha256": "85a4f5ca35d91554e06b538a27274b2f31f0dd2fa4391ef920119a74a28b2d2d"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -13251,8 +13721,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39788,
-        "sha256": "a9bb2354c096b962bb75f7981bdb2ced5f2b9b8638a9564b25ac278b1a72be40"
+        "bytes": 39330,
+        "sha256": "cb948b513214c5972431047213e0d496ceee970e8d7cfce0abdb219cfde75bd2"
       },
       {
         "path": "invincible-sandbox.html",
@@ -13421,13 +13891,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 982913,
-        "sha256": "06c2857be4b0d2a09e65d9728c972b3d085afce127d1b56f7a2a9c69dcb4d29a"
+        "bytes": 985028,
+        "sha256": "e588f5db33e6c58b92c75be9c5d2a6f5d3e33a27eafeb7d28adb426a73a370b3"
       },
       {
         "path": "offline.js",
-        "bytes": 8815,
-        "sha256": "42dad3648725e57133e47e4aa5079ec42251bdc88cec1eede8b3e938b1f8e2dd"
+        "bytes": 8705,
+        "sha256": "a63948ee8dcc8d67d23bccc99f3c3531ecd5c2089d6e3d24ece5f7596a8254f4"
       },
       {
         "path": "orbit-boss.html",
@@ -13636,8 +14106,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 6217,
-        "sha256": "28817bd62d8026ea5ffd46ca1cfab6b14afccbeb756d09f43732b33255404a50"
+        "bytes": 8154,
+        "sha256": "9fea6f1f8a8defbcd4c3cbae301738c49c14eb0c43619b5e88b27c1a7baaa549"
       },
       {
         "path": "the-monthly-grind.html",
@@ -13695,8 +14165,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 385746902,
-    "version": "baf6bce2cc86b8e4"
+    "bytes": 392653465,
+    "version": "6a30ae2ee9e7566a"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -19538,8 +20008,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-action.js",
-        "bytes": 27190,
-        "sha256": "017a33820f306d8448d2f75dd832bc588a778f00bddcce97a999e43c52fd26b6"
+        "bytes": 27163,
+        "sha256": "58f7a64fc7738e62aa03ff29005c1076b013f793d28a217d0b202e0ae80c4898"
       },
       {
         "path": "arcade-core.js",
@@ -19548,8 +20018,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 104174,
-        "sha256": "26e388c79865fad28f1ea7762747ec4ccd5a47a489926e9c68da3a91a66f3ae7"
+        "bytes": 106609,
+        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
       },
       {
         "path": "arcade-init.js",
@@ -19573,8 +20043,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2132,
-        "sha256": "dcd5d9d39f1686563b375c8e997a51060ac10d5a24e2565fc5c4fcee30d36d3e"
+        "bytes": 2136,
+        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -19642,14 +20112,249 @@ self.OFFLINE_CATALOG = {
         "sha256": "b73f80d43b1e63cb4104cd572750dbb3cf09a333fae82cc2a178e1133e4fea49"
       },
       {
+        "path": "assets/game-art/2048-game.jpg",
+        "bytes": 38592,
+        "sha256": "8cfe4e77a3bd4f2c661b7c6bca399691c6ac746b882a884016a2bfd72b1f43e6"
+      },
+      {
+        "path": "assets/game-art/3d-drift-cover.jpg",
+        "bytes": 236853,
+        "sha256": "854023a89ab6ec8e451517a6e83b548d54e1fd68bb9e31b9ad95b3b17e8a5c69"
+      },
+      {
+        "path": "assets/game-art/backrooms-cover.jpg",
+        "bytes": 128830,
+        "sha256": "84d1d73e928000bfeb9c86bfa0b465eb7c9970e8f623b76fb1f332e73352baaf"
+      },
+      {
+        "path": "assets/game-art/blackjack-cover.jpg",
+        "bytes": 156816,
+        "sha256": "249edafcc62d7b7c764282ea10a0da3e9c07222e6ad612862d159abb87e09f3e"
+      },
+      {
         "path": "assets/game-art/bookshelf-board.jpg",
-        "bytes": 628907,
-        "sha256": "ec24dfe46581e18727b112836672ad3a8b2dfc64bcaa5567b57209843e4ea052"
+        "bytes": 165918,
+        "sha256": "e1fcdd739b08b8b0f6184048c953559392e9045b10d906c673ca41cd21ec037c"
+      },
+      {
+        "path": "assets/game-art/cape-fighter-cover.jpg",
+        "bytes": 219814,
+        "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
+      },
+      {
+        "path": "assets/game-art/card-wars-episode.jpg",
+        "bytes": 171365,
+        "sha256": "871b3e95d524a9b3f7e23546795b9251166d36461b6a9188378de79763b6a662"
+      },
+      {
+        "path": "assets/game-art/cards-against-cover.jpg",
+        "bytes": 239263,
+        "sha256": "0c63661324e62e6ea2bcaa144573f43b1d838cf95c35fcaab0f398451d76e35c"
+      },
+      {
+        "path": "assets/game-art/counter-cover.jpg",
+        "bytes": 79015,
+        "sha256": "8c993f5ebc950e6c51ed52f5cc95e728fa5b7333425f8fde86e5a1c109cd9e29"
+      },
+      {
+        "path": "assets/game-art/darts-cover.jpg",
+        "bytes": 160772,
+        "sha256": "7105cecd0e14ac8c9c02584ed88809edc9164c48272b24fe48579b3eacd07185"
+      },
+      {
+        "path": "assets/game-art/dots-boxes-cover.jpg",
+        "bytes": 89956,
+        "sha256": "d5a750e9bdefe84cac21cb3e8a3f5d870ac48a2921b9a6389a7db1cda90402d5"
+      },
+      {
+        "path": "assets/game-art/double-take-cover.jpg",
+        "bytes": 134894,
+        "sha256": "145f78288a28e927f51660cf506d4b93f02e648627f30bec474670213e48f5f0"
+      },
+      {
+        "path": "assets/game-art/dungeons-and-dragons-cover.jpg",
+        "bytes": 230222,
+        "sha256": "806312640848b7369d21a20712554ff49dc3332f3bcb6bebe5f103250c2c6f73"
+      },
+      {
+        "path": "assets/game-art/fidget-roulette-screenshot.jpg",
+        "bytes": 97436,
+        "sha256": "1cf4bec73fa9025f7bf6e12256df2ccf79f51a000f90c128d61105c585cbd821"
+      },
+      {
+        "path": "assets/game-art/force-pad-cover.jpg",
+        "bytes": 87669,
+        "sha256": "495efff84f3b531fbceb2afa4bd1accd3bbc3c273a4b0c5692470821500ba0bb"
       },
       {
         "path": "assets/game-art/headsup-party.jpg",
-        "bytes": 502915,
-        "sha256": "f2fb3fb0ca09bf63363c7a6eeec854e36f60c770e125ff3304ef1ff33b280c14"
+        "bytes": 181136,
+        "sha256": "7b97f992eb7f46e822b57d95e7464a3d7e624d885ddb3d563f18bf04eea90086"
+      },
+      {
+        "path": "assets/game-art/hood-brawlers-cover.jpg",
+        "bytes": 247225,
+        "sha256": "58ed8de85fa2143b3f59c56b0fa859f8e1a00f7e107a360d9ed8db1d9a46f7f1"
+      },
+      {
+        "path": "assets/game-art/impostor-cover.jpg",
+        "bytes": 105239,
+        "sha256": "0400737e5d07bcc3b22fb4b964ae857ee1ca8d3564283312bcaa0014019b6869"
+      },
+      {
+        "path": "assets/game-art/ladders-board.jpg",
+        "bytes": 81570,
+        "sha256": "52e03ee316f85d87d0f754e42cf36dfd4785ba1736b3ef62efe555e39cd69995"
+      },
+      {
+        "path": "assets/game-art/millionaire-cover.jpg",
+        "bytes": 142137,
+        "sha256": "293fc037f91b77a1efb51803c5484c0a8dcb98661d741573d1830af8e86cd309"
+      },
+      {
+        "path": "assets/game-art/minesweeper-game.jpg",
+        "bytes": 60164,
+        "sha256": "757307d59f4f7acab8c70a969dec11696bc77cb2f1bcf019cdb25402705dc54e"
+      },
+      {
+        "path": "assets/game-art/monster-duel-cover.jpg",
+        "bytes": 222658,
+        "sha256": "3fa9cc8d45feb22cdd843c080a79dc46d0cd1d931b74feb6627dcb64b0afd8c9"
+      },
+      {
+        "path": "assets/game-art/multiplayer-test-cover.jpg",
+        "bytes": 205253,
+        "sha256": "34fce5daebc4bd25b0023b88095f6a88ad327f6b9c8af40a8b250067c4920948"
+      },
+      {
+        "path": "assets/game-art/nextup-cover.jpg",
+        "bytes": 157120,
+        "sha256": "3b941679226bbbfefe96a58b639c6e554f65dd1ded80e6f205e9162cab897adb"
+      },
+      {
+        "path": "assets/game-art/nicos-nextbots-cover.jpg",
+        "bytes": 53983,
+        "sha256": "daa6a3309e791067a47eb9db973cb8c12fcf4dc08446c9a37412970a0dc85944"
+      },
+      {
+        "path": "assets/game-art/orbit-boss-cover.jpg",
+        "bytes": 207326,
+        "sha256": "b493a859b65490e440ff65f2398a3f9023f24a1a2be5146f38e0fa355c883371"
+      },
+      {
+        "path": "assets/game-art/pac-man-3d-screenshot.jpg",
+        "bytes": 45866,
+        "sha256": "8723c4d2ce1deb1d0e2de235ef6cc9c40d013b2f9b25686a45a5843b863789fc"
+      },
+      {
+        "path": "assets/game-art/piano-cover.jpg",
+        "bytes": 95757,
+        "sha256": "3c64bcdd4f898cccdbc161738c1d879c465585f272e8aed96e0bab3e130322f8"
+      },
+      {
+        "path": "assets/game-art/planet-architect-cover.jpg",
+        "bytes": 235169,
+        "sha256": "95515ff942422e2097b39c5ccbeeff0f19ed9c815c448a86966eaac122a7d204"
+      },
+      {
+        "path": "assets/game-art/pong-cover.jpg",
+        "bytes": 106854,
+        "sha256": "1c286652605c3e56315ee83e0013a939f1981f41a7014f722b2ab3d8d652aa5b"
+      },
+      {
+        "path": "assets/game-art/reaction-screenshot.jpg",
+        "bytes": 34548,
+        "sha256": "8442546bea18591f028c41f09217e64c632d587f35143a1968c07abe95241ece"
+      },
+      {
+        "path": "assets/game-art/relic-rush-cover.jpg",
+        "bytes": 233152,
+        "sha256": "97063206785141ea1f83f9f561fc0ae0af8873632a1e6cf151143ba4ad633a67"
+      },
+      {
+        "path": "assets/game-art/shit-spiral-cover.jpg",
+        "bytes": 260564,
+        "sha256": "f35d8cfe915052fd8b6c5507ebf8fdc812abaccc1bc9ee1ea3e11ad387bb5b41"
+      },
+      {
+        "path": "assets/game-art/sidequests-cover.jpg",
+        "bytes": 358541,
+        "sha256": "2454f2d02fefe3967e214d22d52b2dafde52ce6e864398fb68f41b20265a782b"
+      },
+      {
+        "path": "assets/game-art/sling-champ-cover.jpg",
+        "bytes": 216593,
+        "sha256": "9402ce1b966b56002d0b62c5895a939cecbf164666c13fa79d0f827b983bd3cf"
+      },
+      {
+        "path": "assets/game-art/slot-machine-screenshot.jpg",
+        "bytes": 45080,
+        "sha256": "db34d881a947af97f359544997866335330a0ec39b71eca0ca429c6f2b3bbb9b"
+      },
+      {
+        "path": "assets/game-art/snake-arena.jpg",
+        "bytes": 121315,
+        "sha256": "5f5691a38f9d78fbf4c9117a957e0f5efc20d2821a80a51c5c4a8131c753187c"
+      },
+      {
+        "path": "assets/game-art/solos-rng-cover.jpg",
+        "bytes": 206498,
+        "sha256": "9e2e2fbaaa88f928b6fb3d93fdad14a8bc3a6c16c5c3fce2acb81b0bca16006a"
+      },
+      {
+        "path": "assets/game-art/theft-cover.jpg",
+        "bytes": 170009,
+        "sha256": "1ebaafe39749f420bec21bf7b01ea70112f6c4badcf0680be223a50238024c26"
+      },
+      {
+        "path": "assets/game-art/tic-tac-toe-cover.jpg",
+        "bytes": 112828,
+        "sha256": "7184038357688a673cb06c566252e3f1a2beb93ae8d314bb10b44eebb69225b2"
+      },
+      {
+        "path": "assets/game-art/tilt-maze-cover.jpg",
+        "bytes": 154884,
+        "sha256": "6d21aa6955878a39732536742acbc4d569d4120aac40913753a409a2500fccaf"
+      },
+      {
+        "path": "assets/game-art/truth-or-dare-cover.jpg",
+        "bytes": 218205,
+        "sha256": "af9db56c795bbf68f485c256481c5f2a23bfc8b373af6f1d57d6cb977ee56c9b"
+      },
+      {
+        "path": "assets/game-art/two-fingers-cover.jpg",
+        "bytes": 184956,
+        "sha256": "eec832d11f9e6e43a9f9ad3a0e362bd4dd425369c40dfcc55ada094f339f75af"
+      },
+      {
+        "path": "assets/game-art/typing-game.jpg",
+        "bytes": 43609,
+        "sha256": "c1b10272fcab71e29f03f8dc8b897fd9e2c6f39777f7c133aa25d00acc279e17"
+      },
+      {
+        "path": "assets/game-art/uno-table.jpg",
+        "bytes": 73405,
+        "sha256": "af1eedce9ffa55513167b76d9c27a43faec006b005985f37aa418ec50fab13f6"
+      },
+      {
+        "path": "assets/game-art/web-weavers-cover.jpg",
+        "bytes": 721506,
+        "sha256": "46c83d4c444227e862e556a951f0aabb42cc5707568edd4f953d0a53dd8e15aa"
+      },
+      {
+        "path": "assets/game-art/whos-more-likely-cover.jpg",
+        "bytes": 200567,
+        "sha256": "b3c771bdbcbd442407d4c0fd6367f20c8bdefcd12ea2512019923f4aacb36a58"
+      },
+      {
+        "path": "assets/game-art/wordle-game.jpg",
+        "bytes": 48230,
+        "sha256": "88911e61c7ebbf0220b4090e45f0cd2b9e95fa43505687c95680727be8e4a850"
+      },
+      {
+        "path": "assets/game-art/would-you-rather-cover.jpg",
+        "bytes": 241384,
+        "sha256": "47baa85ecb208d9a3f5dfd8cb5cee7782a5fd7e6f0b15746e82072f25cb76747"
       },
       {
         "path": "assets/models/fingerboard-parks/dartford.glb",
@@ -19813,13 +20518,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 27215,
-        "sha256": "699778fba16b818ddaac2892f2e35f361e1395ab4226ffed3967ceaeab96ff01"
+        "bytes": 29185,
+        "sha256": "268093163c8525cc1e8aa456fd375448e29fca664c818554fe7bf0c7b95962a6"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 26612,
-        "sha256": "fc9165770f3146cb38a8410bcd731374e79d84ab9704396638ace515304ba2d8"
+        "bytes": 26385,
+        "sha256": "85a4f5ca35d91554e06b538a27274b2f31f0dd2fa4391ef920119a74a28b2d2d"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -25258,8 +25963,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39788,
-        "sha256": "a9bb2354c096b962bb75f7981bdb2ced5f2b9b8638a9564b25ac278b1a72be40"
+        "bytes": 39330,
+        "sha256": "cb948b513214c5972431047213e0d496ceee970e8d7cfce0abdb219cfde75bd2"
       },
       {
         "path": "invincible-sandbox.html",
@@ -25428,13 +26133,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 982913,
-        "sha256": "06c2857be4b0d2a09e65d9728c972b3d085afce127d1b56f7a2a9c69dcb4d29a"
+        "bytes": 985028,
+        "sha256": "e588f5db33e6c58b92c75be9c5d2a6f5d3e33a27eafeb7d28adb426a73a370b3"
       },
       {
         "path": "offline.js",
-        "bytes": 8815,
-        "sha256": "42dad3648725e57133e47e4aa5079ec42251bdc88cec1eede8b3e938b1f8e2dd"
+        "bytes": 8705,
+        "sha256": "a63948ee8dcc8d67d23bccc99f3c3531ecd5c2089d6e3d24ece5f7596a8254f4"
       },
       {
         "path": "orbit-boss.html",
@@ -25643,8 +26348,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 6217,
-        "sha256": "28817bd62d8026ea5ffd46ca1cfab6b14afccbeb756d09f43732b33255404a50"
+        "bytes": 8154,
+        "sha256": "9fea6f1f8a8defbcd4c3cbae301738c49c14eb0c43619b5e88b27c1a7baaa549"
       },
       {
         "path": "the-monthly-grind.html",
@@ -25702,8 +26407,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 385746902,
-    "version": "c0327fc7bcf856d5"
+    "bytes": 392653465,
+    "version": "4a7f33d43456de28"
   },
   "backrooms": {
     "name": "The Backrooms",
