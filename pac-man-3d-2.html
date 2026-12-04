@@ -162,7 +162,7 @@
       <h3>Keybinds</h3>
       <table style="width:100%; text-align:left; margin-top:10px; margin-bottom:18px; font-size:15px; border-spacing: 0 10px;">
         <tr><td style="padding-right:20px;"><span class="kbd">WASD</span></td><td>Move</td></tr>
-        <tr><td style="padding-right:20px;"><span class="kbd">Mouse</span></td><td>Look</td></tr>
+        <tr><td style="padding-right:20px;"><span class="kbd">Mouse / Arrows</span></td><td>Look (arrows while Shift‑locked)</td></tr>
         <tr><td style="padding-right:20px;"><span class="kbd">Space</span></td><td>Hold minimap</td></tr>
         <tr><td style="padding-right:20px;"><span class="kbd">P</span></td><td>Pause</td></tr>
         <tr><td style="padding-right:20px;"><span class="kbd">R</span></td><td>Reset</td></tr>
@@ -559,6 +559,7 @@ window.addEventListener('resize', () => {
 
 document.addEventListener('keydown', e => {
   keys[e.code] = true;
+  if (e.code.startsWith('Arrow')) e.preventDefault();
 
   if (e.code === 'KeyP') {
     if (state.playing) {
@@ -1470,6 +1471,13 @@ function loop(now) {
 });
 
   if (state.playing && !state.paused) {
+    if (pointerLocked) {
+      const turn = 1.8 * dt;
+      if (keys['ArrowLeft']) yaw += turn;
+      if (keys['ArrowRight']) yaw -= turn;
+      if (keys['ArrowUp']) pitch = Math.min(Math.PI / 2 - 0.2, pitch + turn);
+      if (keys['ArrowDown']) pitch = Math.max(-Math.PI / 2 + 0.2, pitch - turn);
+    }
     movePlayer(dt);
     ghosts.forEach(g => { ghostAI(g); moveGhost(g, dt); });
     eat();
