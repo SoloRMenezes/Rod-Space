@@ -49,7 +49,7 @@ node --test tests/*.cjs
 The native macOS application serves a bundled copy of this directory from `Rod Space.app/Contents/Resources/rod-space/`. When publishing new web content, synchronise the updated files into that bundle too. macOS-specific input handling is provided by the existing launcher; adding these web games does not require a new native executable. Restart or reload the app to see new files.
 
 ### Site publication and offline mode
-The website consists of static files suitable for GitHub Pages. Run `python3 scripts/build-offline-catalog.py` after changes to game assets to recalculate verified download hashes and update the service-worker shell version. The arcade shell is pre-cached for offline use. The download index and native bundle are separate; do not assume a GitHub push updates the installed Mac app automatically.
+The website is published from this static directory to Firebase Hosting (`rod-space-rooms-2026`). Run `python3 scripts/build-offline-catalog.py` after changes to game assets, then `firebase deploy --only hosting --project rod-space-rooms-2026`. The script recalculates verified download hashes and updates the service-worker shell version. The arcade shell is pre-cached for offline use. The native app uses a separate bundled copy; synchronise changed files there and reload the app after publishing.
 
 The site has Open Graph and description metadata, a robots.txt file, keyboard controls and accessible labels. Optional analytics would require a configured service and user-consent decisions; none is enabled.
 

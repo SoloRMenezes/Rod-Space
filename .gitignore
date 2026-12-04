@@ -1,4 +1,5 @@
 .dnd-session.json
+.firebase/
 cape-fighter/node_modules/
 cape-fighter/test-results/
 .wrangler/

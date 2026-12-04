@@ -1258,8 +1258,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/monster-duel-cover.jpg",
-        "bytes": 222658,
-        "sha256": "3fa9cc8d45feb22cdd843c080a79dc46d0cd1d931b74feb6627dcb64b0afd8c9"
+        "bytes": 248326,
+        "sha256": "d3b37e41c230ca0e39d1426d45cd72475687def0c591abf8c3f353e3bc5bbc11"
       },
       {
         "path": "assets/game-art/multiplayer-test-cover.jpg",
@@ -1278,8 +1278,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/orbit-boss-cover.jpg",
-        "bytes": 207326,
-        "sha256": "b493a859b65490e440ff65f2398a3f9023f24a1a2be5146f38e0fa355c883371"
+        "bytes": 80143,
+        "sha256": "633435f0ae2257746657430f277a392d31a32fa445434ce7ffe9bbfc46bb4934"
       },
       {
         "path": "assets/game-art/pac-man-3d-screenshot.jpg",
@@ -1298,8 +1298,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/pong-cover.jpg",
-        "bytes": 106854,
-        "sha256": "1c286652605c3e56315ee83e0013a939f1981f41a7014f722b2ab3d8d652aa5b"
+        "bytes": 77057,
+        "sha256": "9e0cde57e722d8916c8317ccbacf51e130afe33af1ef292eb4483796c0c8d6ca"
       },
       {
         "path": "assets/game-art/reaction-screenshot.jpg",
@@ -7003,8 +7003,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39330,
-        "sha256": "cb948b513214c5972431047213e0d496ceee970e8d7cfce0abdb219cfde75bd2"
+        "bytes": 39374,
+        "sha256": "61b5c9261f25b33cadd09cff79ea567dd1ff736fc5dc896e75bb11ad80b6aa70"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7173,8 +7173,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 985028,
-        "sha256": "e588f5db33e6c58b92c75be9c5d2a6f5d3e33a27eafeb7d28adb426a73a370b3"
+        "bytes": 1010831,
+        "sha256": "72b18f9e8e7232eda156b914bdf99f11d2ba9150e65055e8b2e1d5615fa450c4"
       },
       {
         "path": "offline.js",
@@ -7388,8 +7388,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 8154,
-        "sha256": "9fea6f1f8a8defbcd4c3cbae301738c49c14eb0c43619b5e88b27c1a7baaa549"
+        "bytes": 8188,
+        "sha256": "1af500cca28e82f8afdf3270938213212df29f072bd3f78db5d2c00257e869c4"
       },
       {
         "path": "the-monthly-grind.html",
@@ -7447,8 +7447,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 392653465,
-    "version": "49a5d8fbc1312938"
+    "bytes": 392548034,
+    "version": "633ebe9c6636ef69"
   },
   "double-take": {
     "name": "Double Take",
@@ -7976,8 +7976,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/monster-duel-cover.jpg",
-        "bytes": 222658,
-        "sha256": "3fa9cc8d45feb22cdd843c080a79dc46d0cd1d931b74feb6627dcb64b0afd8c9"
+        "bytes": 248326,
+        "sha256": "d3b37e41c230ca0e39d1426d45cd72475687def0c591abf8c3f353e3bc5bbc11"
       },
       {
         "path": "assets/game-art/multiplayer-test-cover.jpg",
@@ -7996,8 +7996,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/orbit-boss-cover.jpg",
-        "bytes": 207326,
-        "sha256": "b493a859b65490e440ff65f2398a3f9023f24a1a2be5146f38e0fa355c883371"
+        "bytes": 80143,
+        "sha256": "633435f0ae2257746657430f277a392d31a32fa445434ce7ffe9bbfc46bb4934"
       },
       {
         "path": "assets/game-art/pac-man-3d-screenshot.jpg",
@@ -8016,8 +8016,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/pong-cover.jpg",
-        "bytes": 106854,
-        "sha256": "1c286652605c3e56315ee83e0013a939f1981f41a7014f722b2ab3d8d652aa5b"
+        "bytes": 77057,
+        "sha256": "9e0cde57e722d8916c8317ccbacf51e130afe33af1ef292eb4483796c0c8d6ca"
       },
       {
         "path": "assets/game-art/reaction-screenshot.jpg",
@@ -13721,8 +13721,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39330,
-        "sha256": "cb948b513214c5972431047213e0d496ceee970e8d7cfce0abdb219cfde75bd2"
+        "bytes": 39374,
+        "sha256": "61b5c9261f25b33cadd09cff79ea567dd1ff736fc5dc896e75bb11ad80b6aa70"
       },
       {
         "path": "invincible-sandbox.html",
@@ -13891,8 +13891,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 985028,
-        "sha256": "e588f5db33e6c58b92c75be9c5d2a6f5d3e33a27eafeb7d28adb426a73a370b3"
+        "bytes": 1010831,
+        "sha256": "72b18f9e8e7232eda156b914bdf99f11d2ba9150e65055e8b2e1d5615fa450c4"
       },
       {
         "path": "offline.js",
@@ -14106,8 +14106,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 8154,
-        "sha256": "9fea6f1f8a8defbcd4c3cbae301738c49c14eb0c43619b5e88b27c1a7baaa549"
+        "bytes": 8188,
+        "sha256": "1af500cca28e82f8afdf3270938213212df29f072bd3f78db5d2c00257e869c4"
       },
       {
         "path": "the-monthly-grind.html",
@@ -14165,8 +14165,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 392653465,
-    "version": "6a30ae2ee9e7566a"
+    "bytes": 392548034,
+    "version": "dfc46e439fc40ab6"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -20218,8 +20218,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/monster-duel-cover.jpg",
-        "bytes": 222658,
-        "sha256": "3fa9cc8d45feb22cdd843c080a79dc46d0cd1d931b74feb6627dcb64b0afd8c9"
+        "bytes": 248326,
+        "sha256": "d3b37e41c230ca0e39d1426d45cd72475687def0c591abf8c3f353e3bc5bbc11"
       },
       {
         "path": "assets/game-art/multiplayer-test-cover.jpg",
@@ -20238,8 +20238,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/orbit-boss-cover.jpg",
-        "bytes": 207326,
-        "sha256": "b493a859b65490e440ff65f2398a3f9023f24a1a2be5146f38e0fa355c883371"
+        "bytes": 80143,
+        "sha256": "633435f0ae2257746657430f277a392d31a32fa445434ce7ffe9bbfc46bb4934"
       },
       {
         "path": "assets/game-art/pac-man-3d-screenshot.jpg",
@@ -20258,8 +20258,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/pong-cover.jpg",
-        "bytes": 106854,
-        "sha256": "1c286652605c3e56315ee83e0013a939f1981f41a7014f722b2ab3d8d652aa5b"
+        "bytes": 77057,
+        "sha256": "9e0cde57e722d8916c8317ccbacf51e130afe33af1ef292eb4483796c0c8d6ca"
       },
       {
         "path": "assets/game-art/reaction-screenshot.jpg",
@@ -25963,8 +25963,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39330,
-        "sha256": "cb948b513214c5972431047213e0d496ceee970e8d7cfce0abdb219cfde75bd2"
+        "bytes": 39374,
+        "sha256": "61b5c9261f25b33cadd09cff79ea567dd1ff736fc5dc896e75bb11ad80b6aa70"
       },
       {
         "path": "invincible-sandbox.html",
@@ -26133,8 +26133,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 985028,
-        "sha256": "e588f5db33e6c58b92c75be9c5d2a6f5d3e33a27eafeb7d28adb426a73a370b3"
+        "bytes": 1010831,
+        "sha256": "72b18f9e8e7232eda156b914bdf99f11d2ba9150e65055e8b2e1d5615fa450c4"
       },
       {
         "path": "offline.js",
@@ -26348,8 +26348,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 8154,
-        "sha256": "9fea6f1f8a8defbcd4c3cbae301738c49c14eb0c43619b5e88b27c1a7baaa549"
+        "bytes": 8188,
+        "sha256": "1af500cca28e82f8afdf3270938213212df29f072bd3f78db5d2c00257e869c4"
       },
       {
         "path": "the-monthly-grind.html",
@@ -26407,8 +26407,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
       }
     ],
-    "bytes": 392653465,
-    "version": "4a7f33d43456de28"
+    "bytes": 392548034,
+    "version": "97b72324e1a8fafd"
   },
   "backrooms": {
     "name": "The Backrooms",
