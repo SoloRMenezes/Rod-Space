@@ -659,6 +659,14 @@ function applyLookDelta(dx,dy){
   yaw-=dx*lookRate;
   pitch=THREE.MathUtils.clamp(pitch-dy*lookRate,-1.52,1.52);
 }
+function updateKeyboardLook(dt){
+  if(!gameActive||paused||!shiftLocked)return;
+  const turnRate=1.5*dt;
+  if(keys.ArrowLeft)yaw+=turnRate;
+  if(keys.ArrowRight)yaw-=turnRate;
+  if(keys.ArrowUp)pitch=THREE.MathUtils.clamp(pitch+turnRate,-1.52,1.52);
+  if(keys.ArrowDown)pitch=THREE.MathUtils.clamp(pitch-turnRate,-1.52,1.52);
+}
 window.__rodSpaceNativeMouse={move:applyLookDelta};
 
 function aimScreenPoint(){
@@ -5263,6 +5271,7 @@ function tick(){
     updateProjectiles(dt);
   }
   updateSpeedLines(dt);
+  updateKeyboardLook(dt);
   updateCamera(dt);
   if(cameraShakeT>0){
     cameraShakeT=Math.max(0,cameraShakeT-dt);

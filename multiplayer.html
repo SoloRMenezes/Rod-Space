@@ -158,7 +158,7 @@
                     <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-700 flex justify-between items-center">
                         <div>
                             <div class="font-medium">Shiftlock</div>
-                            <div class="text-sm text-gray-400">Press Shift to lock the mouse and turn with the camera</div>
+                            <div class="text-sm text-gray-400">Press Shift to lock the mouse and turn with the camera · arrows also turn</div>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" id="toggle-shiftlock" class="sr-only peer">
@@ -874,6 +874,7 @@
             if(e.code==='Escape') {if(homeOpen) startGame(false);else toggleMenu();return;}
             if (isMenuOpen || homeOpen || !playing) return;
             if(e.code==='Tab') {e.preventDefault();clearInputs();setShiftLock(false);return;}
+            if(e.code.startsWith('Arrow')&&GameState.preferences.shiftlock) {e.preventDefault();cameraRig.rotation.order='YXZ';const turn=.06;if(e.code==='ArrowLeft')cameraRig.rotation.y+=turn;else if(e.code==='ArrowRight')cameraRig.rotation.y-=turn;else if(e.code==='ArrowUp')cameraRig.rotation.x=Math.min(1.2,cameraRig.rotation.x+turn);else if(e.code==='ArrowDown')cameraRig.rotation.x=Math.max(-1.2,cameraRig.rotation.x-turn);return;}
             if(e.code==='ArrowLeft'||e.code==='ArrowRight') {e.preventDefault();if(!e.repeat) visitLevel(activeLevel+(e.code==='ArrowLeft'?-1:1));return;}
             if(['KeyW','KeyA','KeyS','KeyD','Space'].includes(e.code)) started=true;
             if (['Space','KeyR'].includes(e.code)) e.preventDefault();
