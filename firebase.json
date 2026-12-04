@@ -7,6 +7,10 @@
     "ignore": [
       "firebase.json",
       "**/.*",
+      ".git/**",
+      ".firebase/**",
+      "**/.git/**",
+      "**/.firebase/**",
       "**/node_modules/**"
     ]
   }
