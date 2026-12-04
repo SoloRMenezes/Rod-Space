@@ -6,6 +6,25 @@ const runParams=new URLSearchParams(location.search);
 const forced=runParams.has('seed')?Number(runParams.get('seed'))>>>0:null;
 let rootSeed=forced===null?((Date.now() ^ (Math.random()*0xffffffff))>>>0):forced;
 let activeLevel=0;
+const settings={lookSensitivity:1,muteAudio:false,reducedEffects:false};
+try{Object.assign(settings,JSON.parse(localStorage.getItem('rodSpaceBackroomsSettings')||'{}'));}catch{}
+settings.lookSensitivity=Math.min(1.6,Math.max(.55,Number(settings.lookSensitivity)||1));
+function applySettings(){
+ document.documentElement.classList.toggle('br-reduced-effects',!!settings.reducedEffects);
+}
+function setSettings(next){
+ Object.assign(settings,next);
+ settings.lookSensitivity=Math.min(1.6,Math.max(.55,Number(settings.lookSensitivity)||1));
+ settings.muteAudio=!!settings.muteAudio;settings.reducedEffects=!!settings.reducedEffects;
+ try{localStorage.setItem('rodSpaceBackroomsSettings',JSON.stringify(settings));}catch{}
+ applySettings();
+}
+applySettings();
+let exitTarget=null;
+function setExitTarget(position){
+ if(position&&Number.isFinite(position.x)&&Number.isFinite(position.z))
+  exitTarget=position;
+}
 function hash(x,z,salt=0){
  let n=(Math.imul(x|0,374761393)^Math.imul(z|0,668265263)^
         Math.imul((salt|0)+activeLevel,2246822519)^rootSeed)>>>0;
@@ -133,19 +152,43 @@ function status(text){
  el.textContent=text;
  el.classList.toggle('visible',!!text);
 }
-function updateZone(pos,level,visited=0){
+function exitCue(pos,heading=0){
+ if(!exitTarget)return '';
+ const dx=exitTarget.x-pos.x,dz=exitTarget.z-pos.z;
+ const distance=Math.hypot(dx,dz);
+ if(distance<3)return 'EXIT SIGNAL HERE';
+ const angle=Math.atan2(dx,-dz)+heading;
+ const sectors=['↑','↗','→','↘','↓','↙','←','↖'];
+ const arrow=sectors[((Math.round(angle/(Math.PI/4))%8)+8)%8];
+ const step=distance>100?36:distance>45?18:6;
+ return 'EXIT SIGNAL '+arrow+' · ~'+Math.max(step,Math.round(distance/step)*step)+'M';
+}
+function updateZone(pos,level,visited=0,heading=0){
  const el=document.getElementById('br-zone');
  if(!el||!pos)return;
- const nx=Math.floor(pos.x/40),nz=Math.floor(pos.z/40);
+ const chunkSize=level===0?36:level===1?40:40;
+ const nx=Math.floor(pos.x/chunkSize),nz=Math.floor(pos.z/chunkSize);
  const style=roomType(nx,nz,level);
  el.textContent='RUN '+rootSeed+' · '+style.toUpperCase()+' · '+nx+','+nz;
  if((level===0||level===1) && visited>0){
    const elapsed=typeof window.brGameElapsed==='number'?window.brGameElapsed:0;
    const pending=Math.max(0,95-elapsed);
-   document.getElementById('br-state').textContent=
-     'EXPLORED '+Math.min(16,visited)+'/16 SECTORS'+
-     (pending>0?' · SIGNAL IN '+Math.ceil(pending)+'S':' · FIND THE OPEN DOOR')+
-     ' · C CROUCH · F LIGHT';
+   let objective='EXPLORED '+Math.min(16,visited)+'/16 SECTORS';
+   if(pending>0)objective+=' · SIGNAL IN '+Math.ceil(pending)+'S';
+   else if(visited<16)objective+=' · SEARCHING';
+   else if(exitTarget){
+     objective=exitCue(pos,heading);
+   }else{
+     const tileSize=level===0?6:8;
+     const gx=Math.floor((pos.x+chunkSize/2)/tileSize),gz=Math.floor((pos.z+chunkSize/2)/tileSize);
+     const inPassage=cell(gx,gz,level).feature==='main-corridor';
+     objective+=inPassage?' · FOLLOW THIS PASSAGE':' · SEEK MAIN PASSAGES';
+   }
+   const state=document.getElementById('br-state');
+   if(state)state.textContent=objective+' · C CROUCH · F LIGHT';
+ }else if(exitTarget){
+   const state=document.getElementById('br-state');
+   if(state)state.textContent=exitCue(pos,heading)+' · FOLLOW THE SIGNAL';
  }
 }
 // Per-chunk geometry is disposable; shared materials and textures stay alive.
@@ -198,7 +241,7 @@ function createEntityVisual(level){
 function director(scene,camera,level,onDamage,blocked=null){
  const names={0:'THE SURVEYOR',1:'THE HOUND',2:'PIPE CRAWLER',7:'THE DROWNED',10:'FIELD MIMIC'};
  const g=createEntityVisual(level);g.visible=false;scene.add(g);
- let time=0,phase=0,age=0,cooldown=18,threat=false;
+ let time=0,phase=0,age=0,cooldown=18,threat=false,threatBand=0;
  const sight=new THREE.Vector3(),tmp=new THREE.Vector3();
  function spawn(){
   const a=hash(Math.floor(time),Math.floor(camera.position.z),73)*Math.PI*2;
@@ -210,7 +253,7 @@ function director(scene,camera,level,onDamage,blocked=null){
     if(level===2)g.position.x=camera.position.x+(hash(Math.floor(time),0,3)-.5)*1.5;
     if(!blocked||!blocked(g.position))break;
   }
-  g.visible=true;threat=true;age=0;
+  g.visible=true;threat=true;age=0;threatBand=0;
   status('SIGNAL DETECTED · '+names[level]);
  }
  function update(dt,noise=0,crouched=false){
@@ -224,11 +267,16 @@ function director(scene,camera,level,onDamage,blocked=null){
   look.y=0;look.normalize();
   const visibleToPlayer=look.dot(tmp.clone().negate())>.83&&dist<18;
   let speed=1.4;
-  if(level===0){speed=visibleToPlayer?.05:2.1;g.position.y=Math.sin(time*1.6)*.15;}
+  if(level===0){speed=visibleToPlayer?.05:crouched?1.35:2.1;g.position.y=Math.sin(time*1.6)*.15;}
   if(level===1){speed=crouched?1.4:noise>0.6?4.0:2.45;}
-  if(level===2){speed=3.8+Math.sin(time*6)*.8;}
-  if(level===7){speed=2.1;g.position.y=-.8+Math.sin(time*3)*.38;}
+  if(level===2){speed=crouched?2.4:noise>0.6?4.7:3.3+Math.sin(time*6)*.6;}
+  if(level===7){speed=noise>0.6?3.4:1.5;g.position.y=-.8+Math.sin(time*3)*.38;}
   if(level===10){speed=noise>0.3?3.1:1.65;}
+  const band=dist<6?2:dist<12?1:0;
+  if(band!==threatBand){
+   threatBand=band;
+   status((band===2?'DANGER CLOSE · ':band===1?'SIGNAL NEAR · ':'SIGNAL DETECTED · ')+names[level]);
+  }
   const step=tmp.clone().multiplyScalar(speed*dt);
   const target=g.position.clone().add(step);
   if(!blocked||!blocked(target))g.position.copy(target);
@@ -244,12 +292,12 @@ function director(scene,camera,level,onDamage,blocked=null){
   if(dist<1.6){
     if(typeof onDamage==='function')onDamage(level===7?24:level===2?20:16);
     status('CONTACT · '+names[level]);
-    g.visible=false;threat=false;cooldown=22+hash(Math.floor(time),level,5)*22;
+    g.visible=false;threat=false;threatBand=0;cooldown=22+hash(Math.floor(time),level,5)*22;
   }else if(age>(level===0?22:level===10?33:28)){
-    g.visible=false;threat=false;cooldown=18+hash(Math.floor(time),level,3)*15;status('');
+    g.visible=false;threat=false;threatBand=0;cooldown=18+hash(Math.floor(time),level,3)*15;status('');
   } else if(!threat){status('');}
  }
  return {entity:g,update,spawn,level,name:names[level]};
 }
-window.BackroomsUpgrade={seedFor,hash,cell,roomType,addProp,disposeChunk,markRun,status,updateZone,director,get seed(){return rootSeed},setSeed(n){rootSeed=n>>>0}};
+window.BackroomsUpgrade={seedFor,hash,cell,roomType,addProp,disposeChunk,markRun,status,updateZone,director,setExitTarget,setSettings,settings,get seed(){return rootSeed},setSeed(n){rootSeed=n>>>0}};
 })();

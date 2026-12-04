@@ -187,6 +187,7 @@
             group.position.set(x, -0.5, z);
             scene.add(group);
             exits.push(group);
+            BackroomsUpgrade.setExitTarget(group.position);
         }
 
         function generateChunk(cx, cz) {
@@ -299,8 +300,8 @@
             document.addEventListener('mouseup',()=>{dragLook=false;});
             document.addEventListener('mousemove',e=>{
               if(!gameActive||document.pointerLockElement||!dragLook)return;
-              yaw-=(e.clientX-lastX)*.002;
-              pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch-(e.clientY-lastY)*.002));
+              yaw-=(e.clientX-lastX)*.002*BackroomsUpgrade.settings.lookSensitivity;
+              pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch-(e.clientY-lastY)*.002*BackroomsUpgrade.settings.lookSensitivity));
               lastX=e.clientX;lastY=e.clientY;
             });
             document.addEventListener('keydown',e=>{
@@ -312,8 +313,8 @@
 
             document.addEventListener('mousemove', (e) => {
                 if (!gameActive || exiting || !document.pointerLockElement) return;
-                yaw -= e.movementX * 0.0016;
-                pitch -= e.movementY * 0.0016;
+                yaw -= e.movementX * 0.0016 * BackroomsUpgrade.settings.lookSensitivity;
+                pitch -= e.movementY * 0.0016 * BackroomsUpgrade.settings.lookSensitivity;
                 pitch = Math.max(-Math.PI/2, Math.min(Math.PI/2, pitch));
             });
 
@@ -372,7 +373,7 @@
                 });
 
                 brDirector.update(delta,keys.w||keys.s||keys.a||keys.d?1:0,false);
-                BackroomsUpgrade.updateZone(camera.position,7);
+                BackroomsUpgrade.updateZone(camera.position,7,0,yaw);
                 sanity-=delta*.08;
                 document.getElementById('sanity-bar').style.width = Math.max(0, sanity) + '%';
                 const elapsed = Math.floor((Date.now() - startTime) / 1000);

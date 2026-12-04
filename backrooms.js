@@ -8,6 +8,7 @@ let camera, scene, renderer, clock, audioCtx;
         let gameActive = false;
         let brDirector=null;
         let crouching=false;
+        let quietTime=0;
 
         let glitchTimer = 0;
         let isGlitching = false;
@@ -15,6 +16,7 @@ let camera, scene, renderer, clock, audioCtx;
 
         // Level Mechanics
         let exitSpawned = false;
+        let exitWorldPosition=null;
 
         // Entity Logic
         let entity = null;
@@ -70,7 +72,7 @@ let camera, scene, renderer, clock, audioCtx;
         }
 
         function playScreech() {
-            if (!audioCtx) return;
+            if (!audioCtx || BackroomsUpgrade.settings.muteAudio) return;
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = 'sawtooth';
@@ -233,16 +235,17 @@ let camera, scene, renderer, clock, audioCtx;
             exitGroup.rotation.y = Math.random() * Math.PI;
             exitGroup.name = "EXIT_PORTAL";
             group.add(exitGroup);
+            exitWorldPosition=new THREE.Vector3(group.position.x+x,1.7,group.position.z+z);
+            BackroomsUpgrade.setExitTarget(exitWorldPosition);
             exitSpawned = true;
             showMessage("THE WAY OUT IS OPEN");
         }
 
-        const visitedChunks=new Set();
+        const visitedSectors=new Set();
         const collectedBottles=new Set();
         function generateChunk(cx,cz){
           const key=cx+','+cz;
           if(chunks.has(key))return;
-          visitedChunks.add(key);
           const group=new THREE.Group();
           group.position.set(cx*CHUNK_SIZE,0,cz*CHUNK_SIZE);
           const floor=new THREE.Mesh(new THREE.PlaneGeometry(CHUNK_SIZE,CHUNK_SIZE),floorMat);
@@ -261,7 +264,7 @@ let camera, scene, renderer, clock, audioCtx;
             else{
               const pick=BackroomsUpgrade.hash(gx,gz,0*17+17);
               const eligibleExit=gameActive&&!exitSpawned&&
-                (Date.now()-startTime)>95000&&visitedChunks.size>=16&&
+                (Date.now()-startTime)>95000&&visitedSectors.size>=16&&
                 Math.abs(cx)+Math.abs(cz)>1;
               if(eligibleExit&&tile.feature==='main-corridor'&&pick<.44){
                 spawnExit(group,posX,posZ);
@@ -315,6 +318,7 @@ let camera, scene, renderer, clock, audioCtx;
         function updateProceduralWorld() {
             const pX = Math.floor(camera.position.x / CHUNK_SIZE);
             const pZ = Math.floor(camera.position.z / CHUNK_SIZE);
+            visitedSectors.add(pX+','+pZ);
             for (let x = -RENDER_DISTANCE; x <= RENDER_DISTANCE; x++) {
                 for (let z = -RENDER_DISTANCE; z <= RENDER_DISTANCE; z++) {
                     generateChunk(pX + x, pZ + z);
@@ -369,8 +373,8 @@ let camera, scene, renderer, clock, audioCtx;
             document.addEventListener('mouseup',()=>{dragLook=false;});
             document.addEventListener('mousemove',e=>{
               if(!gameActive||document.pointerLockElement||!dragLook)return;
-              yaw-=(e.clientX-lastX)*.003;
-              pitch=Math.max(-Math.PI/2.3,Math.min(Math.PI/2.3,pitch-(e.clientY-lastY)*.003));
+              yaw-=(e.clientX-lastX)*.003*BackroomsUpgrade.settings.lookSensitivity;
+              pitch=Math.max(-Math.PI/2.3,Math.min(Math.PI/2.3,pitch-(e.clientY-lastY)*.003*BackroomsUpgrade.settings.lookSensitivity));
               lastX=e.clientX;lastY=e.clientY;
             });
             document.addEventListener('keydown',e=>{
@@ -380,8 +384,8 @@ let camera, scene, renderer, clock, audioCtx;
             });
             document.addEventListener('mousemove', (e) => {
                 if (gameActive && document.pointerLockElement) {
-                    yaw -= e.movementX * 0.0025;
-                    pitch -= e.movementY * 0.0025;
+                    yaw -= e.movementX * 0.0025 * BackroomsUpgrade.settings.lookSensitivity;
+                    pitch -= e.movementY * 0.0025 * BackroomsUpgrade.settings.lookSensitivity;
                     pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
                 }
             });
@@ -415,9 +419,11 @@ let camera, scene, renderer, clock, audioCtx;
                                 prompt.style.display = 'block';
                                 if (keys.e) {
                                     sanity = Math.min(100, sanity + 35);
+                                    stamina = Math.min(100, stamina + 30);
+                                    quietTime = 10;
                                     collectedBottles.add(child.userData.pickupId);
                             chunk.remove(child);
-                                    showMessage("DRANK ALMOND WATER");
+                                    showMessage("WATER RESTORED · QUIET STEPS 10S");
                                     keys.e = false;
                                 }
                             } else if (child.name === "EXIT_PORTAL") {
@@ -441,7 +447,7 @@ let camera, scene, renderer, clock, audioCtx;
             const fade = document.getElementById('fade-out');
             fade.style.opacity = '1';
 
-            if (audioCtx) {
+            if (audioCtx && !BackroomsUpgrade.settings.muteAudio) {
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'sine';
@@ -575,9 +581,10 @@ let camera, scene, renderer, clock, audioCtx;
                     camera.position.y = (crouching?1.2:1.7)+Math.sin(Date.now()*.001)*.012;
                 }
                 camera.quaternion.setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
-                if(brDirector)brDirector.update(delta,keys.shift&&!crouching,crouching);
+                quietTime=Math.max(0,quietTime-delta);
+                if(brDirector)brDirector.update(delta,keys.shift&&!crouching&&stamina>0&&quietTime<=0?1:0,crouching);
                 window.brGameElapsed=(Date.now()-startTime)/1000;
-                BackroomsUpgrade.updateZone(camera.position,0,visitedChunks.size);
+                BackroomsUpgrade.updateZone(camera.position,0,visitedSectors.size,yaw);
                 handleGlitches(delta);
                 updateProceduralWorld();
                 handleInteractions();

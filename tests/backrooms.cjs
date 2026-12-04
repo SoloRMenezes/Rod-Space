@@ -7,12 +7,17 @@ for(const file of files){
   const source=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
   const scripts=[...source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match=>match[1]).filter(Boolean);
   for(const script of scripts)new Function(script);
-  assert.match(source,/addEventListener\('blur'/,`${file} must clear held input when focus is lost`);
-  assert.match(source,/Object\.keys\(keys\)\.forEach/,`${file} must clear held keys when gameplay pauses`);
+  const gameSource=file==='backrooms.html'
+    ?fs.readFileSync(path.join(__dirname,'..','backrooms.js'),'utf8')
+    :source;
+  assert.match(gameSource,/addEventListener\('blur'/,`${file} must clear held input when focus is lost`);
+  assert.match(gameSource,/Object\.keys\(keys\)\.forEach/,`${file} must clear held keys when gameplay pauses`);
 }
 
 for(const file of files.filter(file=>file!=='backrooms-level7.html')){
-  const source=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  const source=file==='backrooms.html'
+    ?fs.readFileSync(path.join(__dirname,'..','backrooms.js'),'utf8')
+    :fs.readFileSync(path.join(__dirname,'..',file),'utf8');
   assert.match(source,/Math\.min\(clock\.getDelta\(\),0\.1\)/,`${file} must clamp resumed frame time`);
 }
 

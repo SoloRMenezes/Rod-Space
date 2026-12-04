@@ -66,6 +66,7 @@
         let brDirector=null;
         let crouching=false;
         let exitTriggered = false;
+        let exitSpawned=false;
         let stepCounter = 0;
         let yaw = 0, pitch = 0;
 
@@ -270,11 +271,13 @@
             items.push({mesh:item,chunkId:cz});
           }
           const elapsed=(Date.now()-startTime)/1000;
-          if(elapsed>105&&cz< -8&&!exitTriggered){
+          if(elapsed>105&&cz< -8&&!exitTriggered&&!exitSpawned){
             const exit=new THREE.Mesh(new THREE.BoxGeometry(width-.5,3.3,.5),
               new THREE.MeshBasicMaterial({color:0x030303}));
             exit.position.set(0,1.7,-CHUNK_SIZE/2);
             exit.name='EXIT_WALL';group.add(exit);
+            exitSpawned=true;
+            BackroomsUpgrade.setExitTarget(new THREE.Vector3(group.position.x,1.7,group.position.z-CHUNK_SIZE/2));
           }
           group.userData.region=['pipe junction','boiler tunnel','flooded segment',
             'service bay','unlit maintenance'][variant];
@@ -338,8 +341,8 @@
             document.addEventListener('mouseup',()=>{dragLook=false;});
             document.addEventListener('mousemove',e=>{
               if(!gameActive||document.pointerLockElement||!dragLook)return;
-              yaw-=(e.clientX-lastX)*.003;
-              pitch=Math.max(-Math.PI/2.3,Math.min(Math.PI/2.3,pitch-(e.clientY-lastY)*.003));
+              yaw-=(e.clientX-lastX)*.003*BackroomsUpgrade.settings.lookSensitivity;
+              pitch=Math.max(-Math.PI/2.3,Math.min(Math.PI/2.3,pitch-(e.clientY-lastY)*.003*BackroomsUpgrade.settings.lookSensitivity));
               lastX=e.clientX;lastY=e.clientY;
             });
             document.addEventListener('keydown',e=>{
@@ -349,8 +352,8 @@
             });
             document.addEventListener('mousemove', (e) => {
                 if (gameActive && document.pointerLockElement) {
-                    yaw -= e.movementX * 0.002;
-                    pitch = Math.max(-Math.PI/2.5, Math.min(Math.PI/2.5, pitch - e.movementY * 0.002));
+                    yaw -= e.movementX * 0.002 * BackroomsUpgrade.settings.lookSensitivity;
+                    pitch = Math.max(-Math.PI/2.5, Math.min(Math.PI/2.5, pitch - e.movementY * 0.002 * BackroomsUpgrade.settings.lookSensitivity));
                 }
             });
             document.addEventListener('keydown', (e) => {
@@ -420,7 +423,7 @@
                 updateProceduralWorld();
                 handleInteractions(delta);
                 brDirector.update(delta,keys.w||keys.s||keys.a||keys.d?1:0,crouching);
-                BackroomsUpgrade.updateZone(camera.position,2);
+                BackroomsUpgrade.updateZone(camera.position,2,0,yaw);
 
                 chunks.forEach((c) => {
                     const lampGroup = c.children.find(child => child instanceof THREE.Group && child.children.some(g => g instanceof THREE.PointLight));

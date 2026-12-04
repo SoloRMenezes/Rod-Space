@@ -1,10 +1,10 @@
 // Shared Backrooms introduction and survival interface.
 (function(){
   const presets={
-    0:['00','THE YELLOW ROOMS','Familiar rooms. Impossible architecture. No clear way back.','ENTER LEVEL 00','Explore unfamiliar rooms','Avoid the Surveyor','Find a marked exit'],
-    1:['01','HABITABLE ZONE','The lights change. The halls are no longer empty.','DESCEND TO LEVEL 01','Explore service routes','Avoid the Hound','Find the way down'],
-    2:['02','PIPE DREAMS','Heat, metal, and a labyrinth of maintenance corridors.','ENTER THE TUNNELS','Navigate shifting pipes','Search for supplies','Find the service gate'],
-    7:['07','THALASSOPHOBIA','The rooms are flooded. Something moves below the surface.','ENTER LEVEL 07','Explore the flooded rooms','Avoid the Drowned','Find the hatch']
+    0:['00','THE YELLOW ROOMS','The Surveyor slows when watched. Stay low to move quietly.','ENTER LEVEL 00','Explore unfamiliar rooms','Avoid the Surveyor','Find a marked exit'],
+    1:['01','HABITABLE ZONE','The Hound follows noise. Crouch or use water to mask your steps.','DESCEND TO LEVEL 01','Explore service routes','Avoid the Hound','Find the way down'],
+    2:['02','PIPE DREAMS','The Pipe Crawler rushes when you move. Crouch or stop to slow it.','ENTER THE TUNNELS','Navigate shifting pipes','Search for supplies','Find the service gate'],
+    7:['07','THALASSOPHOBIA','The Drowned reacts to movement. Stop when it surfaces.','ENTER LEVEL 07','Explore the flooded rooms','Avoid the Drowned','Find the hatch']
   };
   function build(){
     const level=Number(location.pathname.match(/backrooms-level(\d+)\.html/)?.[1]||document.documentElement.dataset.brLevel||0);
@@ -32,12 +32,33 @@
       '<div class="br-controls-title">CONTROLS <span>QUICK REFERENCE</span></div>',
       '<div class="br-hotkeys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span>',
       '<span><kbd>SHIFT</kbd> SPRINT</span><span><kbd>C</kbd> CROUCH</span>',
-      '<span><kbd>F</kbd> LIGHT</span><span><kbd>E</kbd> INTERACT</span></div></aside></div>',
+      '<span><kbd>F</kbd> LIGHT</span><span><kbd>E</kbd> INTERACT</span></div>',
+      '<div class="br-control-note">If pointer lock is unavailable, click and drag to look. Adjust sensitivity below.</div>',
+      '<details class="br-settings"><summary>SETTINGS</summary><div class="br-settings-grid">',
+      '<label>Look sensitivity<select id="br-sensitivity"><option value="0.7">Low</option><option value="1">Normal</option><option value="1.4">High</option></select></label>',
+      '<label><input id="br-mute-audio" type="checkbox"> Mute threat sounds</label>',
+      '<label><input id="br-reduced-effects" type="checkbox"> Reduce visual effects</label>',
+      '</div></details></aside></div>',
       '<footer class="br-menu-footer"><span>ROD SPACE / BACKROOMS SIMULATION</span>',
       '<span>PROCEDURAL ENVIRONMENT · RUN-BASED EXPLORATION</span><span>REV. 02</span></footer>',
       '</main>'
     ].join('');
     panel.classList.add('br-menu-enhanced');
+    const prefs=window.BackroomsUpgrade?.settings||{lookSensitivity:1,muteAudio:false,reducedEffects:false};
+    const sensitivity=document.getElementById('br-sensitivity');
+    const mute=document.getElementById('br-mute-audio');
+    const reduced=document.getElementById('br-reduced-effects');
+    if(sensitivity)sensitivity.value=String(prefs.lookSensitivity);
+    if(mute)mute.checked=!!prefs.muteAudio;
+    if(reduced)reduced.checked=!!prefs.reducedEffects;
+    const save=()=>window.BackroomsUpgrade?.setSettings({
+      lookSensitivity:Number(sensitivity?.value)||1,
+      muteAudio:!!mute?.checked,
+      reducedEffects:!!reduced?.checked
+    });
+    sensitivity?.addEventListener('change',save);
+    mute?.addEventListener('change',save);
+    reduced?.addEventListener('change',save);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});
   else build();

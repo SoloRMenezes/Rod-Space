@@ -53,7 +53,7 @@
         let yaw = 0, pitch = 0;
         const keys = { w: false, a: false, s: false, d: false, e: false };
         let stepCounter = 0;
-        let exitBarn = null, ended = false;
+        let exitBarn = null, ended = false, gameStarted=false, dragLook=false, lastX=0, lastY=0;
         let brDirector=null;
 
         function createWheatTexture() {
@@ -268,7 +268,7 @@
                 scene.add(barn);
                 worldObjects.push(barn);
                 barn.userData.radius=7;
-                if(isExit)exitBarn=barn;
+                if(isExit){exitBarn=barn;BackroomsUpgrade.setExitTarget(exitBarn.position);}
             }
             const exitX=45+BackroomsUpgrade.hash(1,0,7)*55;
             const exitZ=-100+BackroomsUpgrade.hash(0,1,7)*45;
@@ -308,17 +308,29 @@
             document.addEventListener('keydown', (e) => keys[e.key.toLowerCase()] = true);
             document.addEventListener('keyup', (e) => keys[e.key.toLowerCase()] = false);
             document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement)Object.keys(keys).forEach(key=>keys[key]=false)});
+            document.addEventListener('mousedown',e=>{if(gameStarted&&!document.pointerLockElement&&e.button===0){dragLook=true;lastX=e.clientX;lastY=e.clientY;}});
+            document.addEventListener('mouseup',()=>{dragLook=false;});
+            document.addEventListener('mousemove',e=>{
+                if(!gameStarted||document.pointerLockElement||!dragLook)return;
+                yaw-=(e.clientX-lastX)*.0018*BackroomsUpgrade.settings.lookSensitivity;
+                pitch=Math.max(-Math.PI/2.2,Math.min(Math.PI/2.2,pitch-(e.clientY-lastY)*.0018*BackroomsUpgrade.settings.lookSensitivity));
+                lastX=e.clientX;lastY=e.clientY;
+            });
             window.addEventListener('blur',()=>Object.keys(keys).forEach(key=>keys[key]=false));
             document.addEventListener('mousemove', (e) => {
                 if (document.pointerLockElement) {
-                    yaw -= e.movementX * 0.0018;
-                    pitch -= e.movementY * 0.0018;
+                    yaw -= e.movementX * 0.0018 * BackroomsUpgrade.settings.lookSensitivity;
+                    pitch -= e.movementY * 0.0018 * BackroomsUpgrade.settings.lookSensitivity;
                     pitch = Math.max(-Math.PI/2.2, Math.min(Math.PI/2.2, pitch));
                 }
             });
             document.body.addEventListener('click', () => {
                 if(ended){window.location.reload();return;}
-                if (!document.pointerLockElement) document.body.requestPointerLock();
+                gameStarted=true;
+                if(!document.pointerLockElement){
+                    const request=document.body.requestPointerLock?.();
+                    if(request?.catch)request.catch(()=>console.info('Pointer lock unavailable; use click-drag to look'));
+                }
             });
 
             window.addEventListener('resize', onWindowResize);
@@ -351,7 +363,7 @@
             if (keys.a) moveDir.sub(right);
             if (keys.d) moveDir.add(right);
 
-            if (document.pointerLockElement && !ended && moveDir.length() > 0) {
+            if (gameStarted && !ended && moveDir.length() > 0) {
                 const running=!!keys.shift;
                 const step=moveDir.normalize().multiplyScalar(moveSpeed*(running?1.42:1)*delta);
                 const tryX=camera.position.clone();tryX.x+=step.x;
@@ -379,9 +391,9 @@
             });
 
             worldObjects.forEach(obj => wrap(obj, limit + 50));
-            if(document.pointerLockElement&&!ended){
+            if(gameStarted&&!ended){
               brDirector.update(delta,(keys.shift&&moveDir.lengthSq()>0)?1:0,false);
-              BackroomsUpgrade.updateZone(camera.position,10);
+              BackroomsUpgrade.updateZone(camera.position,10,0,yaw);
             }
 
             if(exitBarn&&!ended){
