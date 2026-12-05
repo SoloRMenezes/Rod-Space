@@ -42,7 +42,11 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-feature-controls>button:first-child{left:10px}.rs-feature-controls>button:last-child{right:10px}
 #rs-feature-dots{display:flex;gap:8px}
 #rs-feature-dots button{width:10px;height:7px;border:0;border-radius:8px;background:#ffffff67;cursor:pointer}
-#rs-feature-dots button[aria-current=true]{width:28px;background:#fff}
+#rs-feature-dots button[aria-current=true]{position:relative;width:28px;overflow:hidden;background:#ffffff45}
+#rs-feature-dots button[aria-current=true]::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;transform:scaleX(0);transform-origin:left}
+#homeHero.rs-feature-progressing #rs-feature-dots button[aria-current=true]::before{animation:rsFeatureProgress var(--feature-duration,6500ms) linear forwards}
+#homeHero.rs-feature-paused #rs-feature-dots button[aria-current=true]::before{animation-play-state:paused}
+@keyframes rsFeatureProgress{to{transform:scaleX(1)}}
 .rs-home-shelves{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 30px}
 .rs-shelf{min-width:0;padding:16px;border:1px solid var(--rs-line);border-radius:18px;background:linear-gradient(145deg,#17202d,#111823 78%);box-shadow:var(--rs-shadow)}
 .rs-shelf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}

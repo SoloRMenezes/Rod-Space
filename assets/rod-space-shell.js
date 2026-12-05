@@ -99,11 +99,51 @@
   document.getElementById("rs-feature-prev").addEventListener("click", () => { featureIndex = (featureIndex + featured.length - 1) % featured.length; renderFeature(true); });
   document.getElementById("rs-feature-next").addEventListener("click", () => { featureIndex = (featureIndex + 1) % featured.length; renderFeature(true); });
   renderFeature();
-  window.setInterval(() => {
-    if (document.hidden || hero.matches(":hover, :focus-within")) return;
+  const featureDuration = 6500;
+  let featureTimer = 0;
+  let featureDeadline = 0;
+  let featureRemaining = featureDuration;
+  let featurePaused = false;
+  function scheduleFeature(delay = featureDuration) {
+    clearTimeout(featureTimer);
+    featureRemaining = delay;
+    hero.style.setProperty("--feature-duration", `${delay}ms`);
+    hero.classList.remove("rs-feature-progressing");
+    void hero.offsetWidth;
+    hero.classList.add("rs-feature-progressing");
+    if (document.hidden || hero.matches(":hover, :focus-within")) {
+      featurePaused = true;
+      hero.classList.add("rs-feature-paused");
+      return;
+    }
+    featurePaused = false;
+    hero.classList.remove("rs-feature-paused");
+    featureDeadline = performance.now() + delay;
+    featureTimer = window.setTimeout(advanceFeature, delay);
+  }
+  function advanceFeature() {
     featureIndex = (featureIndex + 1) % featured.length;
     renderFeature(true);
-  }, 6500);
+    scheduleFeature();
+  }
+  function pauseFeature() {
+    if (featurePaused) return;
+    featureRemaining = Math.max(0, featureDeadline - performance.now());
+    clearTimeout(featureTimer);
+    featurePaused = true;
+    hero.classList.add("rs-feature-paused");
+  }
+  function resumeFeature() {
+    if (!featurePaused || document.hidden || hero.matches(":hover, :focus-within")) return;
+    if (featureRemaining <= 50) advanceFeature();
+    else scheduleFeature(featureRemaining);
+  }
+  hero.addEventListener("pointerenter", pauseFeature);
+  hero.addEventListener("pointerleave", resumeFeature);
+  hero.addEventListener("focusin", pauseFeature);
+  hero.addEventListener("focusout", resumeFeature);
+  document.addEventListener("visibilitychange", () => document.hidden ? pauseFeature() : resumeFeature());
+  scheduleFeature();
 
   const categorySelect = document.getElementById("categoryFilter");
   const categoryLabel = categorySelect?.closest("label");
