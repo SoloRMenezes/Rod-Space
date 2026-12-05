@@ -12,9 +12,9 @@ static NSString *siteRoot;
 static NSString *const appBootstrap =
 @"window.__rodSpaceMacApp=true;"
 @"window.addEventListener('keydown',e=>{"
-@"if(!e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.code==='Tab')return;"
+@"if(e.metaKey||e.ctrlKey||e.altKey||e.code==='Tab')return;"
 @"const t=e.target;"
-@"if(t?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t?.tagName)||t?.closest?.('[contenteditable=\"true\"],[role=\"textbox\"]'))return;"
+@"if(t?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t?.tagName)||t?.closest?.('[contenteditable=\"true\"],[role=\"textbox\"],button,a,[role=\"button\"],[role=\"link\"]'))return;"
 @"e.preventDefault();"
 @"},true);"
 @"(()=>{if(window.__rodSpaceMacPointerLockInstalled)return;window.__rodSpaceMacPointerLockInstalled=true;let lockedElement=null;Object.defineProperty(document,'pointerLockElement',{configurable:true,get:()=>lockedElement});Element.prototype.requestPointerLock=function(){lockedElement=this;window.webkit?.messageHandlers?.rodSpaceControls?.postMessage({type:'mouseLock',enabled:true});document.dispatchEvent(new Event('pointerlockchange'));return Promise.resolve()};document.exitPointerLock=function(){if(!lockedElement)return;lockedElement=null;window.webkit?.messageHandlers?.rodSpaceControls?.postMessage({type:'mouseLock',enabled:false});document.dispatchEvent(new Event('pointerlockchange'))};window.__rodSpaceNativePointerInput={move(dx,dy){const handler=window.__rodSpaceNativeMouse;if(handler&&typeof handler.move==='function'){handler.move(dx,dy);return}if(!lockedElement)return;window.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:dx,movementY:dy,clientX:innerWidth/2,clientY:innerHeight/2}))}}})();";
