@@ -350,6 +350,7 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
 
 /* Use the app's image-led hero and visual card shelves across the website. */
 @media(min-width:761px){
+  .rs-featured{min-height:clamp(380px,30vw,620px)}
   .rs-shelf-games{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
