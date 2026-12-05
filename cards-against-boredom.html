@@ -333,6 +333,30 @@
             #game-table { padding: 10px; }
         }
     </style>
+    <style>
+        #start-menu { justify-content:flex-start; padding:clamp(18px,4vh,44px) 16px; }
+        #start-menu .menu-card { max-width:860px; padding:clamp(20px,3vw,34px); border-radius:24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 22px; }
+        #start-menu .menu-card>.text-center,#start-menu .menu-card>#menu-error,#start-menu .menu-card>.action-button { grid-column:1/-1; }
+        #start-menu .menu-card>.text-center { margin-bottom:22px!important; }
+        #start-menu .menu-card>.mb-6,#start-menu .menu-card>.mb-8 { grid-column:1/-1; }
+        #start-menu .input-row { align-items:center; margin-bottom:14px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:#ffffff06; }
+        #start-menu .input-label { font-size:.75rem; letter-spacing:.06em; }
+        #start-menu .pack-grid { gap:8px; padding:10px; }
+        #start-menu .pack-option { border-radius:12px; transition:background .16s,border-color .16s; }
+        #start-menu .pack-option:has(input:checked) { background:#2563eb20; border-color:#60a5fa77; }
+        #start-menu .pack-option:has(#pack-unhinged:checked),#start-menu .pack-option:has(#pack-spicy:checked) { background:#fb71851b; border-color:#fb718566; }
+        #start-menu .action-button { min-height:58px; border-radius:15px; letter-spacing:.08em; }
+        #game-table { max-width:1500px; gap:8px; padding:clamp(10px,2vw,24px); }
+        #scoreboard,#player-hand { border-radius:20px; }
+        #prompt-container { max-width:720px; width:100%; min-height:160px; align-items:center; border-radius:20px; }
+        #prompt-container .card { width:min(100%,420px); min-height:120px; height:auto; }
+        #play-area { min-height:140px; }
+        #player-hand { justify-content:center; gap:clamp(8px,1.5vw,16px); }
+        .card { border-radius:14px; }
+        .card-selected { transform:translateY(-10px) rotate(-1deg)!important; }
+        @media(max-width:620px) { #start-menu .menu-card{grid-template-columns:1fr;padding:20px;} #start-menu .menu-card>*{grid-column:1!important;} #start-menu .menu-card>.text-center{margin-bottom:18px!important;} #start-menu .input-row{margin-bottom:8px;} }
+        @media(prefers-reduced-motion:reduce) { .card,.action-button,.pack-option{transition:none!important;} .card-judging{animation:none;} }
+    </style>
 </head>
 <body>
 

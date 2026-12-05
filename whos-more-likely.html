@@ -61,51 +61,58 @@
             }
         }
     </style>
+    <style>
+        :root { color-scheme: dark; }
+        body { min-height:100svh; justify-content:flex-start; padding:24px clamp(16px,4vw,48px); background:radial-gradient(ellipse at 50% -15%,#29255c 0,transparent 48%),#090d18; }
+        #theme-screen { width:min(100%,1080px); max-width:1080px; padding:clamp(22px,5vh,52px) 0 36px; text-align:left; }
+        .party-heading { margin:0 0 25px; }
+        .party-heading .eyebrow { margin:0 0 9px; color:#a5b4fc; font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+        .party-heading h1 { margin:0; color:#f8fafc; font-size:clamp(34px,5vw,56px); letter-spacing:-.045em; line-height:1.04; }
+        .party-heading .intro { margin:12px 0 0; color:#a6b0c5; font-size:clamp(15px,2vw,18px); }
+        .theme-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+        .theme-box { appearance:none; display:flex; flex-direction:column; position:relative; min-height:146px!important; padding:18px 20px!important; border:1px solid #ffffff20; border-radius:20px!important; box-shadow:0 12px 26px #0003; text-align:left; align-items:flex-start!important; justify-content:center!important; color:#f8fafc; font:inherit; transition:transform .18s ease,border-color .18s ease,filter .18s ease; }
+        .theme-box:hover { transform:translateY(-3px); filter:brightness(1.12); border-color:#ffffff55; }
+        .theme-box:focus-visible { outline:3px solid #c7d2fe; outline-offset:3px; }
+        .theme-box .theme-icon { display:grid; place-items:center; width:38px; height:38px; margin:0 0 11px; border:1px solid #ffffff24; border-radius:12px; background:#ffffff12; font-size:22px; }
+        .theme-box h3 { margin:0; font-size:19px; font-weight:750; }
+        .theme-box .theme-copy { margin:4px 0 0; color:#e2e8f0bd; font-size:13px; line-height:1.35; }
+        .theme-box .adult-tag { position:absolute; top:13px; right:13px; border:1px solid #fda4af66; border-radius:999px; padding:4px 7px; color:#fecdd3; background:#4c17235c; font-size:9px; font-weight:850; letter-spacing:.08em; }
+        .bg-school { background:linear-gradient(145deg,#193c75,#101a35); }
+        .bg-future { background:linear-gradient(145deg,#794012,#311c18); }
+        .bg-silly { background:linear-gradient(145deg,#714a0b,#302417); }
+        .bg-travel { background:linear-gradient(145deg,#075849,#102e31); }
+        .bg-dark { background:linear-gradient(145deg,#40205f,#1c1832); }
+        .bg-freaky { background:linear-gradient(145deg,#512c7f,#241b40); }
+        .bg-freaky-teens { background:linear-gradient(145deg,#842951,#3c1b34); }
+        .bg-weird { background:linear-gradient(145deg,#175542,#142b2b); }
+        #game-screen { width:min(100%,760px); max-width:760px; padding:24px 0 40px; }
+        #question-card { min-height:320px; border-width:1px; border-radius:26px; padding:clamp(28px,6vw,64px); box-shadow:0 24px 70px #0006; }
+        #question-text { font-size:clamp(28px,4.2vw,48px); }
+        #game-screen button { min-height:54px; }
+        @media(max-width:850px) { .theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+        @media(max-width:540px) { body{padding:10px 15px;} #theme-screen{padding:22px 0;} .theme-grid{grid-template-columns:1fr;gap:10px;} .theme-box{min-height:116px!important;padding:15px 16px!important;} #question-card{min-height:240px;border-radius:22px;} }
+        @media(prefers-reduced-motion:reduce) { .theme-box{transition:none;} .animate-slide-up{animation:none;} }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-6">
 
     <!-- Theme Selection Screen -->
     <div id="theme-screen" class="max-w-4xl w-full text-center py-10">
-        <h1 class="text-4xl md:text-5xl font-700 mb-4 text-indigo-400">Who's More Likely To?</h1>
-        <p class="text-slate-400 mb-10 text-lg">Pick a theme and discuss your answers out loud!</p>
+        <header class="party-heading">
+            <p class="eyebrow">Party game · quick picks</p>
+            <h1>Who's More Likely To?</h1>
+            <p class="intro">Pick a theme, read a prompt, then point to your pick.</p>
+        </header>
         
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 animate-slide-up">
-            <div onclick="startCategory('school')" class="theme-box bg-school p-8 rounded-[2rem] shadow-xl flex flex-col items-center justify-center min-h-[180px]">
-                <div class="text-4xl mb-3">📚</div>
-                <h3 class="text-2xl font-700">School Life</h3>
-            </div>
-
-            <div onclick="startCategory('future')" class="theme-box bg-future p-8 rounded-[2rem] shadow-xl flex flex-col items-center justify-center min-h-[180px]">
-                <div class="text-4xl mb-3">🚀</div>
-                <h3 class="text-2xl font-700">The Future</h3>
-            </div>
-
-            <div onclick="startCategory('silly')" class="theme-box bg-silly p-8 rounded-[2rem] shadow-xl flex flex-col items-center justify-center min-h-[180px]">
-                <div class="text-4xl mb-3">😜</div>
-                <h3 class="text-2xl font-700">Silly & Wild</h3>
-            </div>
-
-            <div onclick="startCategory('travel')" class="theme-box bg-travel p-8 rounded-[2rem] shadow-xl flex flex-col items-center justify-center min-h-[180px]">
-                <div class="text-4xl mb-3">🌎</div>
-                <h3 class="text-2xl font-700">Adventure</h3>
-            </div>
-            <div onclick="startCategory('dark')" class="theme-box bg-dark p-8 rounded-[2rem] shadow-xl flex flex-col items-center justify-center min-h-[180px]">
-                <div class="text-4xl mb-3">🕳️</div>
-                <h3 class="text-2xl font-700">Dark</h3>
-            </div>
-
-            <div onclick="startCategory('freaky')" class="theme-box bg-freaky p-8 rounded-[2rem] shadow-xl flex flex-col items-center justify-center min-h-[180px]">
-                <div class="text-4xl mb-3">👻</div>
-                <h3 class="text-2xl font-700">Freaky</h3>
-            </div>
-            <div onclick="startFreakyTeens()" class="theme-box bg-freaky-teens p-8 rounded-[2rem] shadow-xl flex flex-col items-center justify-center min-h-[180px]">
-                <div class="text-4xl mb-3">😈</div>
-                <h3 class="text-2xl font-700">Freaky Teens</h3>
-            </div>
-            <div onclick="startCategory('weirdFantasies')" class="theme-box bg-weird p-8 rounded-[2rem] shadow-xl flex flex-col items-center justify-center min-h-[180px]">
-                <div class="text-4xl mb-3">🌀</div>
-                <h3 class="text-2xl font-700">Weird Fantasies</h3>
-            </div>
+        <div class="theme-grid animate-slide-up">
+            <button type="button" onclick="startCategory('school')" class="theme-box bg-school"><span class="theme-icon">📚</span><h3>School Life</h3><p class="theme-copy">Classmates, teachers and school moments</p></button>
+            <button type="button" onclick="startCategory('future')" class="theme-box bg-future"><span class="theme-icon">🚀</span><h3>The Future</h3><p class="theme-copy">Big plans and ridiculous success</p></button>
+            <button type="button" onclick="startCategory('silly')" class="theme-box bg-silly"><span class="theme-icon">😜</span><h3>Silly &amp; Wild</h3><p class="theme-copy">The group’s most chaotic choices</p></button>
+            <button type="button" onclick="startCategory('travel')" class="theme-box bg-travel"><span class="theme-icon">🌎</span><h3>Adventure</h3><p class="theme-copy">Trips, risks and unexpected detours</p></button>
+            <button type="button" onclick="startCategory('dark')" class="theme-box bg-dark"><span class="theme-icon">🕳️</span><h3>Dark</h3><p class="theme-copy">A little more twisted</p></button>
+            <button type="button" onclick="startCategory('freaky')" class="theme-box bg-freaky"><span class="adult-tag">18+ · CODE</span><span class="theme-icon">👻</span><h3>Freaky</h3><p class="theme-copy">Adult prompts · code required</p></button>
+            <button type="button" onclick="startFreakyTeens()" class="theme-box bg-freaky-teens"><span class="adult-tag">18+ · CODE</span><span class="theme-icon">😈</span><h3>Freaky Teens</h3><p class="theme-copy">Adult prompts · code required</p></button>
+            <button type="button" onclick="startCategory('weirdFantasies')" class="theme-box bg-weird"><span class="theme-icon">🌀</span><h3>Weird Fantasies</h3><p class="theme-copy">Oddly specific, unexpected scenarios</p></button>
         </div>
     </div>
 

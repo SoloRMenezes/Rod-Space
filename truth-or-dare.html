@@ -125,6 +125,8 @@
 
         .cat-item .icon { font-size: 1.75rem; margin-bottom: 8px; }
         .cat-item .label { font-weight: 700; font-size: 0.85rem; }
+        .adult-pack-tag,.deck-hint { margin-top:5px;color:var(--text-muted);font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase; }
+        .adult-pack-tag { color:#e11d48; }
 
         .btn-stack { margin-top: 1rem; display: flex; flex-direction: column; gap: 10px; }
 
@@ -203,6 +205,28 @@
 
         .hidden { display: none !important; }
     </style>
+    <style>
+        body { align-items:flex-start; padding:70px 16px 26px; background:radial-gradient(ellipse at 50% 0%,#4338ca22,transparent 46%),var(--bg-color); }
+        .container { width:min(100%,560px); margin:0 auto; }
+        .main-card { padding:clamp(22px,5vw,38px); border-radius:28px; box-shadow:var(--outer-shadow),var(--inner-shadow); }
+        .theme-toggle { top:-54px; right:0; width:42px; height:42px; border-radius:14px; }
+        h1 { font-size:clamp(30px,5vw,40px); }
+        .subtitle { margin-bottom:22px; }
+        .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+        .cat-item { min-height:108px; justify-content:center; padding:16px 12px; border-radius:17px; background:linear-gradient(145deg,#ffffff12,#ffffff06); box-shadow:0 8px 22px #0f172a10; }
+        .cat-item:hover { transform:translateY(-3px); border-color:#818cf866; }
+        .cat-item:focus-visible,.btn:focus-visible,.theme-toggle:focus-visible { outline:3px solid #818cf8; outline-offset:3px; }
+        .cat-item .icon { display:grid; place-items:center; width:38px; height:38px; margin-bottom:8px; border-radius:12px; background:#6366f11a; }
+        .cat-item .label { font-size:.9rem; }
+        .btn { min-height:54px; border-radius:15px; }
+        .btn-truth { background:linear-gradient(135deg,var(--primary),#818cf8); box-shadow:0 8px 20px #4f46e533; }
+        .btn-dare { background:linear-gradient(135deg,var(--secondary),#fb7185); box-shadow:0 8px 20px #db277733; }
+        .prompt-box { min-height:210px; padding:clamp(22px,5vw,40px); border-radius:22px; background:linear-gradient(145deg,#6366f10d,#ec48990a); }
+        .prompt-content { font-size:clamp(18px,3vw,24px); }
+        .meta { margin-top:22px; }
+        @media(max-width:420px) { body{padding:64px 12px 16px;} .main-card{padding:21px 16px;border-radius:22px;} .category-grid{gap:8px;} .cat-item{min-height:96px;} }
+        @media(prefers-reduced-motion:reduce) { .screen.active{animation:none;} }
+    </style>
 </head>
 <body>
 
@@ -214,8 +238,9 @@
         <div class="main-card">
             <!-- Main Menu -->
             <div id="view-menu" class="screen active">
+                <p style="margin:0 0 8px;color:var(--primary);font-size:.68rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase">Party game</p>
                 <h1>Truth or Dare</h1>
-                <p class="subtitle">Select a category to play</p>
+                <p class="subtitle">Choose a deck, then pick truth or dare.</p>
                 <div class="category-grid" id="category-grid"></div>
                 <div class="meta">
                     <span id="stat-count">0 cards played</span><br>
@@ -896,9 +921,13 @@ function renderCategories() {
     Object.keys(DATABASE).forEach(key => {
         const div = document.createElement('div');
         div.className = 'cat-item';
+        div.setAttribute('role', 'button');
+        div.tabIndex = 0;
+        div.setAttribute('aria-label', key === 'sus' ? '18 plus adult deck, code required' : `${key} deck`);
         div.onclick = () => startCat(key);
+        div.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); startCat(key); } };
         div.innerHTML = `<span class="icon">${CATEGORY_ICONS[key] || '❓'}</span>
-                         <span class="label">${key.charAt(0).toUpperCase() + key.slice(1)}</span>`;
+                         <span class="label">${key.charAt(0).toUpperCase() + key.slice(1)}</span>${key === 'sus' ? '<span class="adult-pack-tag">18+ · CODE</span>' : '<span class="deck-hint">Tap to choose</span>'}`;
         grid.appendChild(div);
     });
 }
