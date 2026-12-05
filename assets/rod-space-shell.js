@@ -68,13 +68,13 @@
     hero.dataset.game = project.id;
     hero.style.setProperty("--feature-art", "none");
     const featureIcon = document.getElementById("rs-feature-icon");
-    featureIcon.innerHTML = project.id === "cape-fighter" ? `<svg class="rs-space-fighter" viewBox="0 0 600 340" role="img" aria-label="A spacecraft flying past a planet"><defs><radialGradient id="rs-planet" cx="35%" cy="30%"><stop stop-color="#b9ecff"/><stop offset=".28" stop-color="#2583d8"/><stop offset=".74" stop-color="#124887"/><stop offset="1" stop-color="#06172d"/></radialGradient><linearGradient id="rs-hull" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f4fbff"/><stop offset=".4" stop-color="#87b5df"/><stop offset="1" stop-color="#254e87"/></linearGradient><linearGradient id="rs-flame"><stop stop-color="#fff5a8"/><stop offset=".35" stop-color="#ff9e38"/><stop offset="1" stop-color="#ff315e" stop-opacity="0"/></linearGradient><filter id="rs-glow"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="#d9efff" opacity=".8"><circle cx="74" cy="57" r="2"/><circle cx="205" cy="37" r="1.7"/><circle cx="390" cy="54" r="2"/><circle cx="445" cy="271" r="1.7"/><circle cx="130" cy="283" r="1.5"/><circle cx="310" cy="300" r="1.2"/></g><circle cx="500" cy="174" r="154" fill="url(#rs-planet)"/><path d="M371 97Q452 53 572 94M365 224Q459 262 594 224" fill="none" stroke="#9bdbff" stroke-opacity=".35" stroke-width="8"/><path d="M397 85Q449 69 502 76M432 264Q500 279 561 258" fill="none" stroke="#d8f4ff" stroke-opacity=".22" stroke-width="12"/><g filter="url(#rs-glow)"><path d="M147 160L247 151L300 130L323 153L422 169L323 187L298 210L247 187L147 178Z" fill="url(#rs-hull)" stroke="#d5efff" stroke-width="2"/><path d="M245 154L285 105L321 154L294 161Z" fill="#78a9dc" stroke="#d5efff" stroke-width="2"/><path d="M245 184L285 231L321 184L294 177Z" fill="#4d7eb8" stroke="#a8d7ff" stroke-width="2"/><path d="M283 155Q303 135 324 155L309 166L283 165Z" fill="#37cfff" stroke="#d6f7ff" stroke-width="2"/><path d="M147 162L85 150L133 169L85 183L147 176Z" fill="url(#rs-flame)"/><path d="M401 169H520M389 184H464" stroke="#ff6147" stroke-width="3" stroke-linecap="round"/></g><circle cx="120" cy="169" r="5" fill="#fff2a1" filter="url(#rs-glow)"/></svg>` : project.icon;
+    featureIcon.innerHTML = project.cardImage ? `<img class="rs-feature-image" src="${project.cardImage}" alt="" decoding="async">` : "";
+    if (!project.cardImage) featureIcon.textContent = project.icon;
     document.getElementById("rs-feature-title").textContent = project.name;
     const featureDescriptions = {
       "cape-fighter": "A fast-paced arcade shooter where you pilot your ship through waves of enemies, upgrade your gear and aim for the highest score. Team up online, take on the galaxy together and see how long you can survive."
     };
     document.getElementById("rs-feature-description").textContent = featureDescriptions[project.id] || project.description || "A Rod Space original. Jump in and play.";
-    if (project.id !== "cape-fighter") featureIcon.textContent = project.icon;
     const featureBadges = project.id === "cape-fighter"
       ? ["Singleplayer", "Multiplayer", "Online"]
       : [project.pill || "Game"];
@@ -134,9 +134,14 @@
     </section>`;
   }
   function renderShelves() {
-    shelves.innerHTML = shelf("Last Played", "◷", readRecent().map(byId).filter(Boolean).slice(0, 4), "Games you open will show up here.");
+    const pinnedGames = pinned.map(byId).filter(Boolean);
+    shelves.innerHTML = shelf("Pinned Games", "⊙", pinnedGames, "Pin games to keep them here.")
+      + shelf("Last Played", "◷", readRecent().map(byId).filter(Boolean).slice(0, 4), "Games you open will show up here.");
   }
   renderShelves();
+  document.addEventListener("click", event => {
+    if (event.target.closest('button[aria-label^="Pin "],button[aria-label^="Unpin "]')) requestAnimationFrame(renderShelves);
+  }, true);
 
   hero.insertAdjacentElement("afterend", shelves);
   

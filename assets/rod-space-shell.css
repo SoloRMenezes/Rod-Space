@@ -346,3 +346,45 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
   .rs-shelf-type{font-size:10px}
   .rs-shelf-empty{min-width:100%}
 }
+
+
+/* Use the app's image-led hero and visual card shelves across the website. */
+@media(min-width:761px){
+  .rs-shelf-games{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    max-height:none;
+    overflow:visible;
+    gap:10px;
+  }
+  .rs-shelf-game{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+  .rs-shelf-art-wrap{flex:0 0 auto;width:100%;aspect-ratio:16/9}
+  .rs-shelf-card-body{align-items:flex-start;flex-direction:column;justify-content:center;gap:6px;min-height:58px;padding:9px 10px 11px}
+  .rs-shelf-name{max-width:100%;font-size:13px}
+  .rs-shelf-type{font-size:10px}
+}
+.rs-feature-image{display:block;width:100%;height:100%;max-width:none;object-fit:cover;filter:none}
+.rs-feature-visual span:has(.rs-feature-image){filter:none}
+@media(max-width:760px){
+  .rs-featured{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;min-height:0}
+  .rs-feature-visual{position:relative;grid-row:1;inset:auto;right:auto;top:auto;left:auto;width:100%;height:auto;aspect-ratio:16/9;transform:none}
+  .rs-feature-visual span{width:100%;height:100%}
+  .rs-featured-copy{grid-row:2;width:100%;padding:17px 18px 56px}
+  .rs-featured h2{font-size:30px}
+  .rs-featured p{font-size:14px}
+  .rs-featured:before{background-position:center}
+  .rs-feature-controls{inset:0;bottom:auto;display:block;pointer-events:none}
+  .rs-feature-controls>button{top:calc((100vw - 28px)*.28125);transform:translateY(-50%);pointer-events:auto}
+  .rs-feature-controls>button:first-child{left:10px}
+  .rs-feature-controls>button:last-child{right:10px}
+  #rs-feature-dots{position:absolute;top:calc((100vw - 28px)*.5625 - 16px);left:50%;transform:translateX(-50%)}
+  .rs-home-shelves{grid-template-columns:1fr;gap:12px}
+  .rs-shelf{padding:14px}
+  .rs-shelf-games{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap:10px;padding:2px 2px 8px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .rs-shelf-game{display:flex;flex:0 0 clamp(184px,62vw,232px);flex-direction:column;align-items:stretch;min-height:0;scroll-snap-align:start}
+  .rs-shelf-art-wrap{flex:0 0 auto;width:100%;aspect-ratio:16/9}
+  .rs-shelf-card-body{flex:1;align-items:flex-start;flex-direction:column;justify-content:center;gap:6px;min-height:56px;padding:9px 10px 11px}
+  .rs-shelf-name{max-width:100%;font-size:13px}
+  .rs-shelf-type{font-size:10px}
+  .rs-shelf-empty{min-width:100%}
+}
