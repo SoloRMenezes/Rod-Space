@@ -69,7 +69,6 @@
         #home .space-y-3>* { margin-top:0!important; min-height:88px; border:1px solid #ffffff1b; border-left-width:3px; border-radius:18px; background:linear-gradient(145deg,#17233a,#111827); }
         #home .space-y-3>button:hover { background:linear-gradient(145deg,#202d48,#151c2d); border-color:#818cf866; }
         #home button[onclick*="18plus"] { grid-column:1/-1; min-height:68px; background:linear-gradient(110deg,#3b1725,#171421); }
-        #home button[onclick*="18plus"] span:first-child::after { content:" · MATURE PROMPTS"; color:#fda4af; font-size:10px; letter-spacing:.08em; }
         #home>button:last-child { align-self:center; padding:8px 12px; border-radius:999px; background:#ffffff08; }
         #game { gap:0; }
         #game .flex.items-center.justify-between { min-height:46px; }
@@ -103,27 +102,26 @@
         <div class="space-y-3">
             <button onclick="startGame('social')" class="w-full py-4 px-6 rounded-2xl glass border-l-4 border-l-indigo-500 text-left flex items-center justify-between group active:scale-95 transition-all">
                 <span class="font-bold text-lg">Social Nightmares</span>
-                <span id="badge-social" class="text-indigo-400 text-[10px] font-black italic">200 COMBOS</span>
+
             </button>
             <button onclick="startGame('powers')" class="w-full py-4 px-6 rounded-2xl glass border-l-4 border-l-purple-500 text-left flex items-center justify-between group active:scale-95 transition-all">
                 <span class="font-bold text-lg">Useless Powers</span>
-                <span id="badge-powers" class="text-purple-400 text-[10px] font-black italic">200 COMBOS</span>
+
             </button>
             <button onclick="startGame('struggles')" class="w-full py-4 px-6 rounded-2xl glass border-l-4 border-l-pink-500 text-left flex items-center justify-between group active:scale-95 transition-all">
                 <span class="font-bold text-lg">Daily Pain</span>
-                <span id="badge-struggles" class="text-pink-400 text-[10px] font-black italic">200 COMBOS</span>
+
             </button>
             <button onclick="startGame('firsttime')" class="w-full py-4 px-6 rounded-2xl glass border-l-4 border-l-green-500 text-left flex items-center justify-between group active:scale-95 transition-all">
                 <span class="font-bold text-lg">First Time</span>
-                <span id="badge-firsttime" class="text-green-400 text-[10px] font-black italic">200 COMBOS</span>
+
             </button>
             <button onclick="startGame('18plus')" class="w-full py-4 px-6 rounded-2xl glass border-l-4 border-l-red-500 text-left flex items-center justify-between group active:scale-95 transition-all">
                 <span class="font-bold text-lg">16+</span>
-                <span id="badge-18plus" class="text-red-400 text-[10px] font-black italic">0 / 19900 PAIRS</span>
+
             </button>
         </div>
         
-        <button onclick="clearHistory()" class="text-slate-600 text-[9px] uppercase tracking-widest font-bold hover:text-slate-400 transition-colors">Reset All Combinations</button>
     </div>
 
     <!-- GAME SCREEN -->

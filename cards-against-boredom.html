@@ -363,9 +363,7 @@
 <div id="start-menu">
     <div class="menu-card">
         <div class="text-center mb-8">
-            <p class="text-[10px] font-black uppercase tracking-[0.28em] text-blue-300 mb-2">Party Deck</p>
             <h1 class="text-4xl md:text-5xl text-white logo-font leading-tight">Cards Against Boredom</h1>
-            <p class="text-xs text-gray-400 mt-3 font-bold uppercase tracking-wider">Sharper table, faster turns, meaner bot answers.</p>
         </div>
         
         <div class="mb-6">
@@ -398,11 +396,11 @@
                 <span class="text-sm font-bold">Main Pack (PG-13)</span>
               </label>
               <label class="pack-option">
-                <input type="checkbox" id="pack-unhinged" class="w-5 h-5 accent-red-500">
+                <input type="checkbox" id="pack-unhinged" onchange="guardMaturePack(this)" class="w-5 h-5 accent-red-500">
                 <span class="text-sm font-bold text-red-400">Unhinged Pack (16+)</span>
               </label>
               <label class="pack-option">
-                <input type="checkbox" id="pack-spicy" class="w-5 h-5 accent-pink-500">
+                <input type="checkbox" id="pack-spicy" onchange="guardMaturePack(this)" class="w-5 h-5 accent-pink-500">
                 <span class="text-sm font-bold text-pink-400">Spicy Pack (16+)</span>
               </label>
               <label class="pack-option">
@@ -976,6 +974,12 @@
             namesRow.classList.remove('hidden');
             input.disabled = false;
         }
+    }
+
+    async function guardMaturePack(input) {
+        if (!input.checked) return;
+        const unlocked = await window.RodPasswordGate?.promptForAdultContent?.("3112");
+        if (!unlocked) input.checked = false;
     }
 
     setMode(gameMode);

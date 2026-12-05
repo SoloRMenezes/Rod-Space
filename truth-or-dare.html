@@ -239,20 +239,13 @@
         <div class="main-card">
             <!-- Main Menu -->
             <div id="view-menu" class="screen active">
-                <p style="margin:0 0 8px;color:var(--primary);font-size:.68rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase">Party game</p>
                 <h1>Truth or Dare</h1>
-                <p class="subtitle">Choose a deck, then pick truth or dare.</p>
                 <div class="category-grid" id="category-grid"></div>
-                <div class="meta">
-                    <span id="stat-count">0 cards played</span><br>
-                    <span class="reset-btn" onclick="askReset()">Reset Data</span>
-                </div>
             </div>
 
             <!-- Selection View -->
             <div id="view-choice" class="screen">
                 <h2 id="view-cat-title" style="margin-bottom:0">Category</h2>
-                <p class="subtitle">Pick your side</p>
                 <div class="btn-stack">
                     <button class="btn btn-truth" onclick="revealTask('truth')">Truth</button>
                     <button class="btn btn-dare" onclick="revealTask('dare')">Dare</button>
@@ -873,7 +866,8 @@ function goHome() { navigate('menu'); }
 function updateUI() {
     let total = 0;
     Object.values(usedCards).forEach(arr => { if (Array.isArray(arr)) total += arr.length; });
-    document.getElementById('stat-count').innerText = `${total} cards played`;
+    const statCount = document.getElementById('stat-count');
+    if (statCount) statCount.innerText = `${total} cards played`;
 }
 
 function askReset() { document.getElementById('modal-wrap').classList.add('show'); }
