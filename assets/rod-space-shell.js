@@ -62,9 +62,14 @@
     </div>`;
   const featured = ["cape-fighter", "orbit-boss", "pac-man-3d", "fidget-roulette"].map(byId).filter(Boolean);
   let featureIndex = Math.max(0, featured.findIndex(project => project.id === "cape-fighter"));
-  function renderFeature() {
+  function renderFeature(animate = false) {
     const project = featured[featureIndex];
     if (!project) return;
+    if (animate) {
+      hero.classList.remove("rs-feature-changing");
+      void hero.offsetWidth;
+      hero.classList.add("rs-feature-changing");
+    }
     hero.dataset.game = project.id;
     hero.style.setProperty("--feature-art", "none");
     const featureIcon = document.getElementById("rs-feature-icon");
@@ -89,11 +94,16 @@
   }
   hero.addEventListener("click", event => {
     const button = event.target.closest("[data-feature-index]");
-    if (button) { featureIndex = Number(button.dataset.featureIndex); renderFeature(); }
+    if (button) { featureIndex = Number(button.dataset.featureIndex); renderFeature(true); }
   });
-  document.getElementById("rs-feature-prev").addEventListener("click", () => { featureIndex = (featureIndex + featured.length - 1) % featured.length; renderFeature(); });
-  document.getElementById("rs-feature-next").addEventListener("click", () => { featureIndex = (featureIndex + 1) % featured.length; renderFeature(); });
+  document.getElementById("rs-feature-prev").addEventListener("click", () => { featureIndex = (featureIndex + featured.length - 1) % featured.length; renderFeature(true); });
+  document.getElementById("rs-feature-next").addEventListener("click", () => { featureIndex = (featureIndex + 1) % featured.length; renderFeature(true); });
   renderFeature();
+  window.setInterval(() => {
+    if (document.hidden || hero.matches(":hover, :focus-within")) return;
+    featureIndex = (featureIndex + 1) % featured.length;
+    renderFeature(true);
+  }, 6500);
 
   const categorySelect = document.getElementById("categoryFilter");
   const categoryLabel = categorySelect?.closest("label");
