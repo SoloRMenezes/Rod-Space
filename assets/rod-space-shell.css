@@ -303,3 +303,46 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
   #rs-feature-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)}
 }
 @media(max-width:760px){body[data-rs-view="search"] .rs-catalog-heading{display:none}}
+
+
+/* Mobile home shelves follow the app's visual game-card layout. */
+@media(max-width:760px){
+  .rs-home-shelves{grid-template-columns:minmax(0,1fr);gap:12px}
+  .rs-shelf{padding:14px}
+  .rs-shelf-games{
+    display:flex;
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:hidden;
+    gap:10px;
+    padding:2px 2px 8px;
+    scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;
+  }
+  .rs-shelf-game{
+    display:flex;
+    flex:0 0 clamp(184px,62vw,232px);
+    flex-direction:column;
+    align-items:stretch;
+    min-height:0;
+    scroll-snap-align:start;
+  }
+  .rs-shelf-art-wrap{
+    flex:0 0 auto;
+    width:100%;
+    aspect-ratio:16/9;
+  }
+  .rs-shelf-card-body{
+    flex:1;
+    align-items:flex-start;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+    min-height:56px;
+    padding:9px 10px 11px;
+  }
+  .rs-shelf-name{max-width:100%;font-size:13px}
+  .rs-shelf-type{font-size:10px}
+  .rs-shelf-empty{min-width:100%}
+}
