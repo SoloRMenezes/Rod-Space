@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Would You Rather</title>
-    <script src="assets/password-gate.js?v=adult-pack-gate-1" defer data-title="18+ Would You Rather"></script>
     <script src="./assets/vendor/tailwind.js"></script>
     <style>
         
@@ -69,7 +68,7 @@
         #home .space-y-3>* { margin-top:0!important; min-height:88px; border:1px solid #ffffff1b; border-left-width:3px; border-radius:18px; background:linear-gradient(145deg,#17233a,#111827); }
         #home .space-y-3>button:hover { background:linear-gradient(145deg,#202d48,#151c2d); border-color:#818cf866; }
         #home button[onclick*="18plus"] { grid-column:1/-1; min-height:68px; background:linear-gradient(110deg,#3b1725,#171421); }
-        #home button[onclick*="18plus"] span:first-child::after { content:" · CODE REQUIRED"; color:#fda4af; font-size:10px; letter-spacing:.08em; }
+        #home button[onclick*="18plus"] span:first-child::after { content:" · MATURE PROMPTS"; color:#fda4af; font-size:10px; letter-spacing:.08em; }
         #home>button:last-child { align-self:center; padding:8px 12px; border-radius:999px; background:#ffffff08; }
         #game { gap:0; }
         #game .flex.items-center.justify-between { min-height:46px; }
@@ -118,7 +117,7 @@
                 <span id="badge-firsttime" class="text-green-400 text-[10px] font-black italic">200 COMBOS</span>
             </button>
             <button onclick="startGame('18plus')" class="w-full py-4 px-6 rounded-2xl glass border-l-4 border-l-red-500 text-left flex items-center justify-between group active:scale-95 transition-all">
-                <span class="font-bold text-lg">18+</span>
+                <span class="font-bold text-lg">16+</span>
                 <span id="badge-18plus" class="text-red-400 text-[10px] font-black italic">0 / 19900 PAIRS</span>
             </button>
         </div>
@@ -492,7 +491,7 @@
                 ]
             },
             "18plus": {
-                "name": "18+",
+                "name": "16+",
                 "options": [
                     "Lose your virginity in a romantic candlelit bedroom with someone you love",
                     "Lose your virginity in a risky public place where you might get caught",
@@ -546,11 +545,7 @@
         const saved = localStorage.getItem('wyr_combos_history');
         if (saved) seenComboKeys = JSON.parse(saved);
 
-        async function startGame(id) {
-            if (id === '18plus') {
-                if (!(await window.RodPasswordGate?.promptForAdultContent?.("67676767"))) return;
-            }
-
+        function startGame(id) {
             currentCatId = id;
             if (!seenComboKeys[id]) seenComboKeys[id] = [];
 

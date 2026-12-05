@@ -838,13 +838,6 @@ function navigate(id) {
 }
 
 function startCat(key) {
-    if (key === 'sus') {
-        const code = prompt('Enter code to access this category:');
-        if (code !== '67676767') {
-            alert('Incorrect code. Access denied.');
-            return;
-        }
-    }
     currentCatKey = key;
     document.getElementById('view-cat-title').innerText = key.charAt(0).toUpperCase() + key.slice(1);
     navigate('choice');
@@ -923,11 +916,11 @@ function renderCategories() {
         div.className = 'cat-item';
         div.setAttribute('role', 'button');
         div.tabIndex = 0;
-        div.setAttribute('aria-label', key === 'sus' ? '18 plus adult deck, code required' : `${key} deck`);
+        div.setAttribute('aria-label', key === 'sus' ? '16 plus mature deck' : `${key} deck`);
         div.onclick = () => startCat(key);
         div.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); startCat(key); } };
         div.innerHTML = `<span class="icon">${CATEGORY_ICONS[key] || '❓'}</span>
-                         <span class="label">${key.charAt(0).toUpperCase() + key.slice(1)}</span>${key === 'sus' ? '<span class="adult-pack-tag">18+ · CODE</span>' : '<span class="deck-hint">Tap to choose</span>'}`;
+                         <span class="label">${key.charAt(0).toUpperCase() + key.slice(1)}</span>${key === 'sus' ? '<span class="adult-pack-tag">16+ · MATURE</span>' : '<span class="deck-hint">Tap to choose</span>'}`;
         grid.appendChild(div);
     });
 }

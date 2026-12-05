@@ -110,8 +110,8 @@
             <button type="button" onclick="startCategory('silly')" class="theme-box bg-silly"><span class="theme-icon">😜</span><h3>Silly &amp; Wild</h3><p class="theme-copy">The group’s most chaotic choices</p></button>
             <button type="button" onclick="startCategory('travel')" class="theme-box bg-travel"><span class="theme-icon">🌎</span><h3>Adventure</h3><p class="theme-copy">Trips, risks and unexpected detours</p></button>
             <button type="button" onclick="startCategory('dark')" class="theme-box bg-dark"><span class="theme-icon">🕳️</span><h3>Dark</h3><p class="theme-copy">A little more twisted</p></button>
-            <button type="button" onclick="startCategory('freaky')" class="theme-box bg-freaky"><span class="adult-tag">18+ · CODE</span><span class="theme-icon">👻</span><h3>Freaky</h3><p class="theme-copy">Adult prompts · code required</p></button>
-            <button type="button" onclick="startFreakyTeens()" class="theme-box bg-freaky-teens"><span class="adult-tag">18+ · CODE</span><span class="theme-icon">😈</span><h3>Freaky Teens</h3><p class="theme-copy">Adult prompts · code required</p></button>
+            <button type="button" onclick="startCategory('freaky')" class="theme-box bg-freaky"><span class="adult-tag">16+ · MATURE</span><span class="theme-icon">👻</span><h3>Freaky</h3><p class="theme-copy">Mature prompts</p></button>
+            <button type="button" onclick="startFreakyTeens()" class="theme-box bg-freaky-teens"><span class="adult-tag">16+ · MATURE</span><span class="theme-icon">😈</span><h3>Freaky Teens</h3><p class="theme-copy">Mature prompts</p></button>
             <button type="button" onclick="startCategory('weirdFantasies')" class="theme-box bg-weird"><span class="theme-icon">🌀</span><h3>Weird Fantasies</h3><p class="theme-copy">Oddly specific, unexpected scenarios</p></button>
         </div>
     </div>
@@ -715,14 +715,6 @@
         }
 
         function startCategory(cat) {
-            // Password requirement for 'freaky' category
-            if (cat === 'freaky') {
-                const password = prompt("This category is locked. Please enter the password:");
-                if (password !== '67676767') {
-                    alert('Incorrect password.');
-                    return;
-                }
-            }
             currentCategoryName = cat;
             currentQuestions = shuffle([...categories[cat]]);
             currentIndex = 0;
@@ -783,12 +775,6 @@
         }
     // Add startFreakyTeens function for the Freaky Teens category
     function startFreakyTeens() {
-        // Password requirement for 'Freaky Teens' category
-        const password = prompt("This category is locked. Please enter the password:");
-        if (password !== '67676767') {
-            alert('Incorrect password.');
-            return;
-        }
         currentCategoryName = 'Freaky Teens';
         currentQuestions = shuffle([...nuclearFreakyTeenQuestions]);
         currentIndex = 0;

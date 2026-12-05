@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cards Against Boredom</title>
-    <script src="assets/password-gate.js?v=adult-pack-gate-1" defer data-title="18+ card packs"></script>
     <script src="./assets/vendor/tailwind.js"></script>
     <style>
 
@@ -399,11 +398,11 @@
               </label>
               <label class="pack-option">
                 <input type="checkbox" id="pack-unhinged" class="w-5 h-5 accent-red-500">
-                <span class="text-sm font-bold text-red-400">Unhinged Pack (18+)</span>
+                <span class="text-sm font-bold text-red-400">Unhinged Pack (16+)</span>
               </label>
               <label class="pack-option">
                 <input type="checkbox" id="pack-spicy" class="w-5 h-5 accent-pink-500">
-                <span class="text-sm font-bold text-pink-400">Spicy Pack (18+)</span>
+                <span class="text-sm font-bold text-pink-400">Spicy Pack (16+)</span>
               </label>
               <label class="pack-option">
                 <input type="checkbox" id="pack-holiday" class="w-5 h-5 accent-green-500">
@@ -980,7 +979,7 @@
 
     setMode(gameMode);
 
-    async function validateAndStart() {
+    function validateAndStart() {
         const pCount = parseInt(document.getElementById('player-input').value);
         const rCount = parseInt(document.getElementById('rounds-input').value);
         if ((gameMode === 'multi' && (pCount < 3 || pCount > 12)) || rCount < 1 || rCount > 10) {
@@ -1001,8 +1000,6 @@
           document.getElementById('menu-error').classList.remove('hidden');
           return;
         }
-
-        if ((useUnhinged || useSpicy) && !(await window.RodPasswordGate?.promptForAdultContent?.())) return;
 
         maxRoundsLimit = rCount;
         if (gameMode === 'single') {

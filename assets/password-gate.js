@@ -1,7 +1,7 @@
 (function () {
   const script = document.currentScript;
   const password = script?.dataset?.password;
-  const title = script?.dataset?.title || "18+ content";
+  const title = script?.dataset?.title || "16+ content";
   const storageKey = `rodSpacePasswordGate:${location.pathname}`;
 
   function storageGet(key) {
@@ -134,7 +134,7 @@
       <form class="rod-password-gate__panel">
         <p class="rod-password-gate__eyebrow">Content lock</p>
         <h1 id="rod-password-gate-title" class="rod-password-gate__title">${title}</h1>
-        <p class="rod-password-gate__copy">This section is for adults. Enter the password to continue.</p>
+        <p class="rod-password-gate__copy">This section contains mature prompts and is rated 16+. Enter the code to continue.</p>
         <input class="rod-password-gate__input" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" aria-label="Password" />
         <button class="rod-password-gate__button" type="submit">Enter</button>
         <p class="rod-password-gate__error" aria-live="polite"></p>
