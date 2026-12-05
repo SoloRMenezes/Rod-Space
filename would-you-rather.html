@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Would You Rather</title>
-    <script>document.documentElement.classList.add('rod-password-locked');</script>
-    <style>html.rod-password-locked body{visibility:hidden}html.rod-password-locked #rod-password-gate{visibility:visible}</style>
-    <script src="assets/password-gate.js?v=page-dock-2" defer data-password="3112" data-title="Would You Rather"></script>
+    <script src="assets/password-gate.js?v=adult-pack-gate-1" defer data-title="18+ Would You Rather"></script>
     <script src="./assets/vendor/tailwind.js"></script>
     <style>
         
@@ -518,13 +516,9 @@
         const saved = localStorage.getItem('wyr_combos_history');
         if (saved) seenComboKeys = JSON.parse(saved);
 
-        function startGame(id) {
+        async function startGame(id) {
             if (id === '18plus') {
-                const pass = prompt("Enter password to access 18+ category:");
-                if (pass !== "67676767") {
-                    alert("Incorrect password. Access denied.");
-                    return;
-                }
+                if (!(await window.RodPasswordGate?.promptForAdultContent?.("67676767"))) return;
             }
 
             currentCatId = id;

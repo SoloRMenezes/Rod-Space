@@ -1,7 +1,7 @@
 (function () {
   const script = document.currentScript;
-  const password = script?.dataset?.password || "3112";
-  const title = script?.dataset?.title || "16+ content";
+  const password = script?.dataset?.password;
+  const title = script?.dataset?.title || "18+ content";
   const storageKey = `rodSpacePasswordGate:${location.pathname}`;
 
   function storageGet(key) {
@@ -18,13 +18,6 @@
     } catch (err) {
       /* Private/restricted browser modes can block storage. */
     }
-  }
-
-  function unlock() {
-    storageSet(storageKey, "unlocked");
-    document.documentElement.classList.remove("rod-password-locked");
-    document.body?.classList.remove("rod-password-locked-body");
-    document.getElementById("rod-password-gate")?.remove();
   }
 
   function installStyles() {
@@ -141,43 +134,71 @@
       <form class="rod-password-gate__panel">
         <p class="rod-password-gate__eyebrow">Content lock</p>
         <h1 id="rod-password-gate-title" class="rod-password-gate__title">${title}</h1>
-        <p class="rod-password-gate__copy">This game can include mature prompts, swearing, or 16+ reading content. Enter the password to continue.</p>
+        <p class="rod-password-gate__copy">This section is for adults. Enter the password to continue.</p>
         <input class="rod-password-gate__input" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" aria-label="Password" />
         <button class="rod-password-gate__button" type="submit">Enter</button>
         <p class="rod-password-gate__error" aria-live="polite"></p>
       </form>
     `;
 
-    const form = gate.querySelector("form");
-    const input = gate.querySelector("input");
-    const error = gate.querySelector(".rod-password-gate__error");
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      if (input.value === password) {
-        unlock();
-        return;
-      }
-      input.value = "";
-      error.textContent = "Wrong password.";
-      input.focus();
-    });
-
     document.body.appendChild(gate);
+    const input = gate.querySelector("input");
     input.focus({ preventScroll: true });
   }
 
+  function promptForAdultContent(expectedPassword = "3112") {
+    installStyles();
+    const adultStorageKey = `${storageKey}:adult`;
+    if (storageGet(adultStorageKey) === "unlocked") return Promise.resolve(true);
+    return new Promise(resolve => {
+      const gate = buildGate();
+      const form = gate.querySelector("form");
+      const input = gate.querySelector("input");
+      const error = gate.querySelector(".rod-password-gate__error");
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (input.value === expectedPassword) {
+          storageSet(adultStorageKey, "unlocked");
+          gate.remove(); resolve(true);
+        }
+        else { input.value = ""; error.textContent = "Wrong password."; input.focus(); }
+      });
+      const cancel = document.createElement("button");
+      cancel.type = "button"; cancel.className = "rod-password-gate__button";
+      cancel.textContent = "Cancel"; cancel.style.background = "#334155";
+      cancel.addEventListener("click", () => { gate.remove(); resolve(false); });
+      form.appendChild(cancel);
+    });
+  }
+
   function init() {
+    if (!password) return;
     if (storageGet(storageKey) === "unlocked") {
-      unlock();
+      document.documentElement.classList.remove("rod-password-locked");
+      document.body.classList.remove("rod-password-locked-body");
       return;
     }
 
     installStyles();
     document.documentElement.classList.add("rod-password-locked");
     document.body.classList.add("rod-password-locked-body");
-    buildGate();
+    const gate = buildGate();
+    const form = gate.querySelector("form");
+    const input = gate.querySelector("input");
+    const error = gate.querySelector(".rod-password-gate__error");
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (input.value === password) {
+        storageSet(storageKey, "unlocked");
+        document.documentElement.classList.remove("rod-password-locked");
+        document.body.classList.remove("rod-password-locked-body");
+        gate.remove();
+      } else { input.value = ""; error.textContent = "Wrong password."; input.focus(); }
+    });
   }
 
+  window.RodPasswordGate = { promptForAdultContent };
+  if (!password) return;
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {

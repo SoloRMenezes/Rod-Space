@@ -337,7 +337,7 @@ let camera, scene, renderer, clock, audioCtx;
         function setupControls() {
             const inst=document.getElementById('instructions');
             const startBtn=document.getElementById('start-btn');
-            let everLocked=false,dragLook=false,lastX=0,lastY=0;
+            let dragLook=false,lastX=0,lastY=0;
             const launch=()=>{
               // Pointer lock is optional in the macOS app. Starting the game
               // must not depend on whether WebKit grants pointer capture.
@@ -356,15 +356,7 @@ let camera, scene, renderer, clock, audioCtx;
               }catch(err){console.info('Pointer lock unavailable: using drag-to-look');}
             };
             startBtn.addEventListener('click',launch);
-            document.addEventListener('pointerlockchange',()=>{
-              const locked=!!document.pointerLockElement;
-              if(locked){everLocked=true;inst.style.display='none';gameActive=true;}
-              else if(everLocked&&gameActive){
-                gameActive=false;
-                inst.style.display='flex';
-                Object.keys(keys).forEach(k=>keys[k]=false);
-              }
-            });
+            document.addEventListener('pointerlockchange',()=>{ dragLook=false; });
             document.addEventListener('mousedown',e=>{
               if(gameActive&&!document.pointerLockElement&&e.button===0){
                 dragLook=true;lastX=e.clientX;lastY=e.clientY;
@@ -378,8 +370,15 @@ let camera, scene, renderer, clock, audioCtx;
               lastX=e.clientX;lastY=e.clientY;
             });
             document.addEventListener('keydown',e=>{
-              if(e.code==='Escape'&&gameActive&&!document.pointerLockElement){
+              if(e.code==='Escape'&&gameActive){
+                e.preventDefault();
+                if(document.pointerLockElement){document.exitPointerLock?.();return;}
                 gameActive=false;inst.style.display='flex';dragLook=false;
+                Object.keys(keys).forEach(k=>keys[k]=false);
+              }
+              if(e.key.toLowerCase()==='v'&&!e.repeat&&gameActive){
+                if(document.pointerLockElement)document.exitPointerLock?.();
+                else (renderer?.domElement||document.body).requestPointerLock?.()?.catch?.(()=>{});
               }
             });
             document.addEventListener('mousemove', (e) => {
@@ -389,15 +388,25 @@ let camera, scene, renderer, clock, audioCtx;
                     pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
                 }
             });
+            window.__rodSpaceNativeMouse = window.__rodSpaceNativeMouse || {};
+            window.__rodSpaceNativeMouse.move = (dx,dy) => {
+              if(!gameActive)return;
+              yaw -= dx * .0025 * BackroomsUpgrade.settings.lookSensitivity;
+              pitch = Math.max(-Math.PI/2.2,Math.min(Math.PI/2.2,pitch-dy*.0025*BackroomsUpgrade.settings.lookSensitivity));
+            };
             document.addEventListener('keydown', (e) => {
                 const key=e.key.toLowerCase();
                 if(key==='c'&&!e.repeat)crouching=!crouching;
                 if(key==='f'&&!e.repeat&&camera.children[0])
                   camera.children[0].visible=!camera.children[0].visible;
+                if(key==='arrowleft')keys.turnleft=true;
+                if(key==='arrowright')keys.turnright=true;
                 if(keys.hasOwnProperty(key))keys[key]=true;
             });
             document.addEventListener('keyup', (e) => {
                 const key = e.key.toLowerCase();
+                if(key==='arrowleft')keys.turnleft=false;
+                if(key==='arrowright')keys.turnright=false;
                 if (keys.hasOwnProperty(key)) keys[key] = false;
             });
             window.addEventListener('blur',()=>Object.keys(keys).forEach(key=>keys[key]=false));
@@ -559,6 +568,8 @@ let camera, scene, renderer, clock, audioCtx;
             requestAnimationFrame(animate);
             if (gameActive) {
                 const delta = Math.min(clock.getDelta(),0.1);
+                if(keys.turnleft)yaw+=1.8*delta;
+                if(keys.turnright)yaw-=1.8*delta;
                 stateTime+=delta;
                 const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
                 const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
