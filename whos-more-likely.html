@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Who's More Likely To? - Party Edition</title>
+    <script src="assets/password-gate.js?v=mature-section-gate-2" defer data-title="16+ mature prompts"></script>
     <script src="./assets/vendor/tailwind.js"></script>
     <style>
         
@@ -714,7 +715,8 @@
             return array;
         }
 
-        function startCategory(cat) {
+        async function startCategory(cat) {
+            if (cat === 'freaky' && !(await window.RodPasswordGate?.promptForAdultContent?.("67676767"))) return;
             currentCategoryName = cat;
             currentQuestions = shuffle([...categories[cat]]);
             currentIndex = 0;
@@ -774,7 +776,8 @@
             document.body.style.overflow = "auto";
         }
     // Add startFreakyTeens function for the Freaky Teens category
-    function startFreakyTeens() {
+    async function startFreakyTeens() {
+        if (!(await window.RodPasswordGate?.promptForAdultContent?.("67676767"))) return;
         currentCategoryName = 'Freaky Teens';
         currentQuestions = shuffle([...nuclearFreakyTeenQuestions]);
         currentIndex = 0;

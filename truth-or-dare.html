@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Truth or Dare</title>
+    <script src="assets/password-gate.js?v=mature-section-gate-2" defer data-title="16+ mature deck"></script>
     <style>
         :root {
             --bg-color: #f1f5f9;
@@ -837,7 +838,8 @@ function navigate(id) {
     document.getElementById('view-' + id).classList.add('active');
 }
 
-function startCat(key) {
+async function startCat(key) {
+    if (key === 'sus' && !(await window.RodPasswordGate?.promptForAdultContent?.("67676767"))) return;
     currentCatKey = key;
     document.getElementById('view-cat-title').innerText = key.charAt(0).toUpperCase() + key.slice(1);
     navigate('choice');

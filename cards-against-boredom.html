@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cards Against Boredom</title>
+    <script src="assets/password-gate.js?v=mature-section-gate-2" defer data-title="16+ card packs"></script>
     <script src="./assets/vendor/tailwind.js"></script>
     <style>
 
@@ -979,7 +980,7 @@
 
     setMode(gameMode);
 
-    function validateAndStart() {
+    async function validateAndStart() {
         const pCount = parseInt(document.getElementById('player-input').value);
         const rCount = parseInt(document.getElementById('rounds-input').value);
         if ((gameMode === 'multi' && (pCount < 3 || pCount > 12)) || rCount < 1 || rCount > 10) {
@@ -1000,6 +1001,8 @@
           document.getElementById('menu-error').classList.remove('hidden');
           return;
         }
+
+        if ((useUnhinged || useSpicy) && !(await window.RodPasswordGate?.promptForAdultContent?.("3112"))) return;
 
         maxRoundsLimit = rCount;
         if (gameMode === 'single') {

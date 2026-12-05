@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Would You Rather</title>
+    <script src="assets/password-gate.js?v=mature-section-gate-2" defer data-title="16+ content"></script>
     <script src="./assets/vendor/tailwind.js"></script>
     <style>
         
@@ -545,7 +546,8 @@
         const saved = localStorage.getItem('wyr_combos_history');
         if (saved) seenComboKeys = JSON.parse(saved);
 
-        function startGame(id) {
+        async function startGame(id) {
+            if (id === '18plus' && !(await window.RodPasswordGate?.promptForAdultContent?.("67676767"))) return;
             currentCatId = id;
             if (!seenComboKeys[id]) seenComboKeys[id] = [];
 
