@@ -1661,10 +1661,9 @@ function applyR15Bone(name,rot,amount){
   bone.quaternion.slerp(target,amount);
 }
 
-// Blender's R15 export is mirrored on the X axis: the bones named "Left"
-// render on the player's right side. Keep gameplay poses in camera/player
-// space and translate them only at the model boundary. This also guarantees
-// that the arm reaching for a Q/E web is the arm the strand visibly leaves.
+// In the rendered third-person view the imported GLB is mirrored relative to
+// gameplay input. Route gameplay-side poses and web strands through the
+// corresponding opposite-side rig joints.
 const r15VisualBone={
   leftUpperArm:'RightUpperArm', rightUpperArm:'LeftUpperArm',
   leftLowerArm:'RightLowerArm', rightLowerArm:'LeftLowerArm',
@@ -1681,33 +1680,7 @@ function applyR15VisualBone(name,rot,amount){
   applyR15Bone(name,{x:-(rot.x||0),y:-(rot.y||0),z:-(rot.z||0)},amount);
 }
 
-// Add gameplay-specific accents over the active GLB clip. The mixer keeps its
-// walk/run/climb cycle while these offsets make each action read clearly.
-function layerR15Bone(name,rot,amount=1){
-  const bone=r15Bone(name);
-  if(!bone)return;
-  const parentOffset=new THREE.Quaternion().setFromEuler(new THREE.Euler(
-    (rot.x||0)*amount,(rot.y||0)*amount,(rot.z||0)*amount,'XYZ'
-  ));
-  // Convert the gameplay-space pose into this bone's bind-pose coordinates.
-  // The R15 arms start in a T pose, so applying the same Euler axes directly
-  // twisted the shoulders instead of moving the arms through space.
-  const bind=r15Rest[name];
-  const offset=bind?bind.clone().invert().multiply(parentOffset).multiply(bind):parentOffset;
-  bone.quaternion.multiply(offset);
-}
-
-function layerR15VisualBone(name,rot,amount=1){
-  const actualName=r15VisualBone[name]||name;
-  // layerR15Bone converts player-space rotations through each bone's bind
-  // frame. A special shoulder yaw remap makes a sleeve spin in place.
-  layerR15Bone(actualName,rot,amount);
-}
-
-function layerR15PlayerPose(pose,amount=0.82){
-  // The R15 source clips were exported in a T-pose and several keep the arms
-  // nearly horizontal. Treat this gameplay pose as the final joint target so
-  // the clip cannot pull the avatar back toward that bind pose each frame.
+function layerR15PlayerActionPose(pose,amount){
   applyR15Bone('UpperTorso',{x:-pose.torso.x,y:pose.torso.y,z:pose.torso.z},amount);
   applyR15Bone('Head',{x:-pose.head.x,y:pose.head.y,z:pose.head.z},amount*0.7);
   for(const hand of ['left','right']){
@@ -1778,7 +1751,12 @@ new THREE.GLTFLoader().load(
   gltf=>{
     r15AvatarRoot.add(gltf.scene);
     gltf.scene.traverse(node=>{
-      if(node.isBone && !r15Bones[node.name]){
+      // This GLB exports the R15 skeleton as a hierarchy of plain Object3D
+      // transforms with a same-named mesh child, not THREE.Bone/SkinnedMesh
+      // objects. Selecting only node.isBone left every pose/aim lookup empty.
+      // Keep the first non-mesh transform so all gameplay pose code drives the
+      // rig joints that the visible block meshes inherit from.
+      if(!node.isMesh && !node.isSkinnedMesh && !r15Bones[node.name]){
         r15Bones[node.name]=node;
         r15Rest[node.name]=node.quaternion.clone();
       }
@@ -2924,8 +2902,19 @@ function setSwingRope(mesh,start,end){
 function fireWebshot(){
   raycaster.setFromCamera(aimScreenPoint(),camera);
   const dir=raycaster.ray.direction.clone();
-  const origin = player.position.clone().add(new THREE.Vector3(0,1.3,0));
-  P.webshotAimPoint.copy(origin).addScaledVector(dir,24);
+  // Set the aim before measuring the hand. Previously the projectile spawned
+  // from the idle hand position, then the shoulder animated on the next frame,
+  // making the white strand appear to come from a different point.
+  P.webshotAimPoint.copy(player.position).add(new THREE.Vector3(0,1.3,0)).addScaledVector(dir,24);
+  if(r15Ready){
+    applyR15VisualBone(r15VisualBone.rightUpperArm,{x:1.05,y:0,z:-0.12},1);
+    applyR15VisualBone(r15VisualBone.rightLowerArm,{x:-0.12,y:0,z:0},1);
+    player.updateMatrixWorld(true);
+  }
+  const origin = r15Ready
+    ? visibleWebHandWorld('right',player)
+    : player.position.clone().add(new THREE.Vector3(0,1.3,0));
+  origin.addScaledVector(dir,0.12);
   const mesh = new THREE.Mesh(webshotGeo, webshotMat);
   mesh.position.copy(origin);
   const strandGeometry=new THREE.BufferGeometry();
@@ -3651,8 +3640,12 @@ function animatePlayer(dt, moveVec){
   }
   if(P.webshotPoseT>0 && P.state!=='downed' && P.state!=='defeated'){
     const shot=Math.sin(clamp(1-P.webshotPoseT/0.46,0,1)*Math.PI);
-    pose.rightArm.x=-1.5-shot*0.42;pose.rightElbow=0.08;
-    pose.leftArm.x=-0.58;pose.leftElbow=0.3;pose.torso.y=-0.2*shot;
+    // Lift the shooting shoulder out of the relaxed idle pose before aiming;
+    // keeping its idle-down Z rotation made the arm point at the pavement.
+    pose.rightArm.x=1.05+shot*0.3;pose.rightArm.z=-0.12;
+    pose.rightElbow=0.12;
+    pose.leftArm.x=-0.18;pose.leftArm.z=1.28;pose.leftElbow=0.38;
+    pose.torso.y=-0.2*shot;
   }
   if(P.pullPoseT>0 && P.state!=='downed' && P.state!=='defeated'){
     const pull=Math.sin(clamp(1-P.pullPoseT/0.5,0,1)*Math.PI);
@@ -3691,12 +3684,23 @@ function animatePlayer(dt, moveVec){
   if(!r15Ready)return;
   const mixerDriven=tickR15Clips(dt,moveVec,flatSpeed);
   if(mixerDriven){
-    // Keep every authored clip visible, then layer a distinct per-state pose
-    // over it: stride accents, wall grip, jump anticipation, air tuck, recoil,
-    // web reach and recovery all use the same articulated joints.
-    const poseWeight=P.state==='ground'&&!moving?1:P.state==='ground'?1:1;
-    layerR15PlayerPose(pose,poseWeight);
-    if(P.webshotPoseT>0) aimR15ArmToward('right',P.webshotAimPoint,dt);
+    // Let the authored clip own locomotion and traversal joints. Replacing
+    // every joint with the fallback pose here erased the walk/run/jump cycles
+    // even though their clips were playing. The source Idle clip is a T-pose,
+    // so settle only its shoulders/elbows; keep all other clip motion intact.
+    if(P.state==='ground'&&!moving&&r15CurrentClip==='WW_Idle'){
+      applyR15VisualBone(r15VisualBone.leftUpperArm,{x:0,y:0,z:1.55},1);
+      applyR15VisualBone(r15VisualBone.rightUpperArm,{x:0,y:0,z:-1.55},1);
+      applyR15VisualBone(r15VisualBone.leftLowerArm,{x:-0.18,y:0,z:0},1);
+      applyR15VisualBone(r15VisualBone.rightLowerArm,{x:-0.18,y:0,z:0},1);
+    }
+    // Keep cyclic walk/run clips untouched. For traversal and combat, blend
+    // the authored clip with the timed action pose so attacks, jumps and
+    // surface movement read clearly without freezing the clip's motion.
+    const actionPoseWeight=P.state==='swing'?0.68:
+      (P.state==='air'||P.state==='zip'||onWall)?0.55:
+      (P.jumpCharging||P.meleeT>0||P.webshotPoseT>0||P.pullPoseT>0||P.blocking||P.hitReactT>0)?0.7:0;
+    if(actionPoseWeight>0)layerR15PlayerActionPose(pose,actionPoseWeight);
     if(P.state==='zip'&&zipTarget) P.zipAimPoint.copy(zipTarget);
     if(P.state==='zip'||P.zipPoseT>0) aimR15ArmToward('right',P.zipAimPoint,dt);
     if(P.state==='swing'){
@@ -5106,7 +5110,7 @@ function tick(){
     if(P.zipPoseT>0||P.state==='zip')overlays.push('zip');
     if(P.webshotPoseT>0)overlays.push('shot');
     if(P.hitReactT>0)overlays.push('hit');
-    qaBadge.textContent=`${P.state} · ${clip} · ${overlays.join(',')||'none'} · move:${r15QAMovement} speed:${r15QAFlatSpeed.toFixed(1)} land:${P.landPoseT.toFixed(2)}/${r15LandingT.toFixed(2)} · ${qaBadge.dataset.clips} ${qaBadge.dataset.target||''}`;
+    qaBadge.textContent=`${P.state} · ${clip} · rig:${Object.keys(r15Bones).length} · ${overlays.join(',')||'none'} · move:${r15QAMovement} speed:${r15QAFlatSpeed.toFixed(1)} land:${P.landPoseT.toFixed(2)}/${r15LandingT.toFixed(2)} · ${qaBadge.dataset.clips} ${qaBadge.dataset.target||''}`;
   }
 }
 if(new URLSearchParams(location.search).has('qa')){
@@ -5177,7 +5181,10 @@ if(new URLSearchParams(location.search).has('qa')){
       const web=P.activeSwingHand?P.swingWebs[P.activeSwingHand]:null;
       return {state:P.state,phase:P.swingPhase,pos:P.pos.toArray(),vel:P.vel.toArray(),speed:P.vel.length(),
         targetResult:qaBadge.dataset.target||'',ropeLength:web?.length||0,anchorDistance:web?.anchor?P.pos.distanceTo(web.anchor):0,activeHand:P.activeSwingHand,
-        animation:{ready:r15Ready,clip:r15CurrentClip.replace(/^WW_/,''),clipCount:r15Actions.size},
+        animation:{ready:r15Ready,clip:r15CurrentClip.replace(/^WW_/,''),clipCount:r15Actions.size,
+          rigTransformCount:Object.keys(r15Bones).length,
+          leftShoulder:r15Bone(r15VisualBone.leftUpperArm)?.quaternion.toArray()||null,
+          rightShoulder:r15Bone(r15VisualBone.rightUpperArm)?.quaternion.toArray()||null},
         traversal:{jumpCharging:P.jumpCharging,gliding:P.gliding,diving:P.diving,zipPoseT:P.zipPoseT,webshotPoseT:P.webshotPoseT,hitReactT:P.hitReactT}};
     }
   };

@@ -140,16 +140,14 @@ const implementationChecks = [
 const mixerBranchStart=main.indexOf('const mixerDriven=tickR15Clips(dt,moveVec,flatSpeed);');
 const mixerFallbackStart=main.indexOf("\n  applyR15Bone('UpperTorso',{x:-pose.torso.x,y:pose.torso.y,z:pose.torso.z},blend);",mixerBranchStart);
 const mixerBranch=main.slice(mixerBranchStart,mixerFallbackStart);
-implementationChecks.push(['R15 clips are followed by state-specific final poses',mixerBranchStart>=0&&mixerFallbackStart>mixerBranchStart&&/if\(mixerDriven\)[\s\S]*layerR15PlayerPose\(pose,poseWeight\)[\s\S]*return;/.test(mixerBranch)]);
-const poseLayerStart=main.indexOf('function layerR15PlayerPose(pose,amount=0.82)');
-const poseMixerBranch=main.slice(mixerBranchStart,mixerFallbackStart);
-implementationChecks.push(['Procedural animation poses set final joint targets',poseLayerStart>=0&&main.includes("applyR15Bone('UpperTorso'")&&/applyR15VisualBone\(r15VisualBone\[hand\+'UpperArm'\],pose\[hand\+'Arm'\],amount\)/.test(main)]);
+implementationChecks.push(['Authored clips retain locomotion with blended action poses',mixerBranchStart>=0&&mixerFallbackStart>mixerBranchStart&&!mixerBranch.includes('layerR15PlayerPose')&&/P\.state==='ground'&&!moving&&r15CurrentClip==='WW_Idle'/.test(mixerBranch)&&/layerR15PlayerActionPose\(pose,actionPoseWeight\)/.test(mixerBranch)&&/P\.state==='swing'\?0\.68/.test(mixerBranch)]);
+implementationChecks.push(['GLB transform joints register even without THREE.Bone nodes',/if\(!node\.isMesh && !node\.isSkinnedMesh && !r15Bones\[node\.name\]\)/.test(main)&&/r15Bones\[node\.name\]=node/.test(main)]);
+implementationChecks.push(['Gameplay hands map to the mirrored rendered rig hands',/leftUpperArm:'RightUpperArm', rightUpperArm:'LeftUpperArm'/.test(main)&&/leftHand:'RightHand', rightHand:'LeftHand'/.test(main)]);
 implementationChecks.push(['Charged jump visibly compresses the rendered rig',/playerRig\.position\.y=THREE\.MathUtils\.lerp\(playerRig\.position\.y,PLAYER_RIG_GROUND_OFFSET\+pose\.rootY,blend\)/.test(main)&&/pose\.rootY=-0\.18-charge\*0\.45/.test(main)&&/pose\.leftLeg\.x=pose\.rightLeg\.x=0\.72\+charge\*0\.42/.test(main)]);
-implementationChecks.push(['Pose offsets convert through each R15 bind frame',/const bind=r15Rest\[name\]/.test(main)&&/bind\.clone\(\)\.invert\(\)\.multiply\(parentOffset\)\.multiply\(bind\)/.test(main)]);
-implementationChecks.push(['Shoulder stride keeps the forward/back player axis',/function layerR15VisualBone\(name,rot,amount=1\)\{[\s\S]*?layerR15Bone\(actualName,rot,amount\)/.test(main)&&!/upperArm\?\{x:0,y:rot\.x/.test(main)]);
+implementationChecks.push(['web-shot aims before measuring its shooting-hand origin',/P\.webshotAimPoint\.copy\(player\.position\)[\s\S]*visibleWebHandWorld\('right',player\)/.test(main)&&/applyR15VisualBone\(r15VisualBone\.rightUpperArm/.test(main)&&/origin\.addScaledVector\(dir,0\.12\)/.test(main)]);
 implementationChecks.push(['Walk and run have distinct, visible stride amplitudes',/const stride=\(0\.68\+sprint\*0\.45\)/.test(main)&&/pose\.leftArm\.x=step\*stride\*\(0\.34\+sprint\*0\.14\)/.test(main)&&/pose\.leftLeg\.x=otherStep\*stride\*1\.05/.test(main)]);
 implementationChecks.push(['swing attach, pump, hang and release have separate poses', /swingPumping/.test(main) && /Swing_Attach/.test(helper) && /Swing_Pump/.test(helper) && /Swing_Hang/.test(helper) && /Swing_Release/.test(helper)],
-  ['Idle and locomotion lower the R15 T-pose arms',/leftArm:\{x:0,y:0,z:1\.55\},rightArm:\{x:0,y:0,z:-1\.55\}/.test(main)&&/pose\.leftArm\.z=1\.55\+step\*0\.08/.test(main)&&/pose\.rightArm\.z=-1\.55-otherStep\*0\.08/.test(main)]);
+  ['Idle correction does not override walk or run clips',/r15CurrentClip==='WW_Idle'/.test(main)&&!mixerBranch.includes('leftLeg')&&!mixerBranch.includes('rightLeg')]);
 for(const [name, pass] of implementationChecks) {
   assert.ok(pass,`Missing implementation: ${name}`);
   results.push([`Implementation: ${name}`,1,1]);
