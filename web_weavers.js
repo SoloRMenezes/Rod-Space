@@ -30,6 +30,7 @@ const keys = {};
 let listeningFor = null;
 let running = true;       // Ctrl toggles this
 let qaPoseLock = false;
+let qaWallRunPose = false;
 let shiftLocked = false;
 let paused = true;
 let gameActive = false;
@@ -1635,7 +1636,7 @@ function tickR15Clips(dt,moveVec,flatSpeed){
     state,moving:movement,flatSpeed,speed:P.vel.length(),running,
     recovering:P.recoveryRollT>0,chargingJump:P.jumpCharging,
     landing:P.landPoseT>0||r15LandingT>0,
-    autoWallRun:P.wallRunAutoT>0,wallRun:state==='climb'&&(running||P.wallRunAutoT>0),
+    autoWallRun:P.wallRunAutoT>0||qaWallRunPose,wallRun:state==='climb'&&(running||P.wallRunAutoT>0||qaWallRunPose),
     swingEntry:P.swingPhase==='entry',swingAge:P.swingAge,swingSpeed:P.vel.length(),swingPumping:P.swingPumping,
     wallFlip:P.wallFlipT>0.02,swingRelease:P.swingReleaseT>0.05,
     gliding:P.gliding,glideDeploy:r15GlideDeployT>0,glidePitch:P.glidePitch,glideBank:P.glideBank,
@@ -3419,7 +3420,7 @@ function animatePlayer(dt, moveVec){
   const flatSpeed=Math.hypot(P.vel.x,P.vel.z);
   const speed=P.vel.length();
   const onWall=P.state==='climb';
-  const wallRun=onWall && (running || P.wallRunAutoT>0);
+  const wallRun=onWall && (running || P.wallRunAutoT>0 || qaWallRunPose);
   const moving=P.state==='ground' ? flatSpeed>0.8 : onWall ? speed>0.2 : false;
   const gaitSpeed=onWall?speed:flatSpeed;
   animClock+=dt*(moving?clamp(gaitSpeed*0.82,4.2,15):0.8);
@@ -5131,7 +5132,7 @@ function tick(){
     if(P.zipPoseT>0||P.state==='zip')overlays.push('zip');
     if(P.webshotPoseT>0)overlays.push('shot');
     if(P.hitReactT>0)overlays.push('hit');
-    qaBadge.textContent=`${P.state} · ${clip} · rig:${Object.keys(r15Bones).length} · ${overlays.join(',')||'none'} · move:${r15QAMovement} speed:${r15QAFlatSpeed.toFixed(1)} land:${P.landPoseT.toFixed(2)}/${r15LandingT.toFixed(2)} · ${qaBadge.dataset.clips} ${qaBadge.dataset.target||''}`;
+    qaBadge.textContent=`${P.state} · ${clip} · rig:${Object.keys(r15Bones).length} · ${overlays.join(',')||'none'} · move:${r15QAMovement} speed:${r15QAFlatSpeed.toFixed(1)} run:${running?1:0}/${P.wallRunAutoT.toFixed(1)}/${qaWallRunPose?1:0} land:${P.landPoseT.toFixed(2)}/${r15LandingT.toFixed(2)} · ${qaBadge.dataset.clips} ${qaBadge.dataset.target||''}`;
   }
 }
 if(new URLSearchParams(location.search).has('qa')){
@@ -5188,9 +5189,11 @@ if(new URLSearchParams(location.search).has('qa')){
       for(const binding of Object.values(bindings))keys[binding]=false;
       // Fixtures must not inherit run mode from the previous test pose.
       running=false;
+      qaWallRunPose=name==='wallrun';
       const by=buildingMeshes.find(b=>!b.worldOnly&&b.h>24);
       P.pos.copy(PLAYER_SPAWN);P.vel.set(0,0,0);P.state='ground';P.jumpCharging=false;P.jumpChargeT=0;
       P.gliding=false;P.diving=false;P.activeSwingHand=null;P.swingReleaseT=0;P.zipPoseT=0;
+      P.jumpPoseT=0;r15ChargedJumpStrength=0;
       P.wallRunAutoT=0;P.wallRunDirection.set(0,1);P.meleeT=0;P.webshotPoseT=0;
       if(name==='run'){P.vel.set(0,0,13);P.facing=0;running=true;keys[bindings.forward]=true;}
       if(name==='charge'){P.jumpCharging=true;P.jumpChargeT=MAX_JUMP_CHARGE*.85;}
