@@ -125,7 +125,8 @@ html,body{margin:0;padding:0;overflow:hidden;background:#0a0f1e;font-family:Aria
   #healthBarInner{height:100%;width:100%;background:linear-gradient(#ff4d4d,#c0181d);transition:width .15s;}
   #cashDisplay{position:absolute;top:28px;left:310px;padding:7px 12px;color:#146b37;background:#eaffdd;font-size:15px;}
 
-  #abilityBar{position:absolute;top:385px;right:16px;width:190px;display:flex;flex-direction:column;gap:7px;}
+  #abilityBar{position:absolute;top:calc(50% + 50px);right:16px;width:190px;display:flex;flex-direction:column;gap:7px;}
+  @media(max-height:760px){#abilityBar{top:max(12px,min(calc(50% + 50px),calc(100% - 340px)));max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;}}
   .ability{width:190px;height:40px;background:rgba(15,20,31,.88);border:3px solid #111;border-radius:8px;
     display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:5px 10px;
     color:#fff;font-size:13px;box-shadow:3px 3px 0 #111;position:relative;overflow:hidden;text-align:left;}
@@ -161,7 +162,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:#0a0f1e;font-family:Aria
     text-shadow:2px 2px 0 #111;opacity:.85;}
   @media (max-width:600px){
     #lockHint{display:none;}
-    #abilityBar{top:310px;right:10px;width:142px;gap:4px;}
+    #abilityBar{top:max(12px,min(calc(50% + 34px),calc(100% - 280px)));right:10px;width:142px;gap:4px;}
     .ability{width:142px;height:34px;font-size:10px;padding:3px 7px;gap:7px;}
     .ability .key{min-width:40px;font-size:8px;}
     #minimapWrap{transform:scale(.72);transform-origin:top right}
@@ -196,7 +197,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:#0a0f1e;font-family:Aria
   #missionWrap{position:absolute;top:222px;right:16px;width:190px;padding:8px 11px;font-size:11px;line-height:1.35;}
   #missionProgress{height:7px;margin-top:6px;background:#172139;border:2px solid #111;border-radius:5px;overflow:hidden;}
   #missionProgress>span{display:block;height:100%;width:0;background:#35e67a;transition:width .2s;}
-  #shopPanel{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 28px));padding:14px;display:none;pointer-events:all;max-height:calc(100vh - 100px);overflow:auto;}
+  #shopPanel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 28px));padding:14px;display:none;pointer-events:all;max-height:calc(100vh - 40px);overflow:auto;z-index:125;}
   #shopPanel h3{margin:0 0 10px;background:#e8232a;color:#fff;border:3px solid #111;padding:6px 9px;box-shadow:2px 2px 0 #111;}
   .shopItem{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:2px solid rgba(17,17,17,.25);}
   .shopItem small{font-weight:600;opacity:.75;}.shopBuy{min-width:105px;text-align:center}.shopBuy:disabled{opacity:.5;cursor:not-allowed;}
@@ -250,3 +251,36 @@ html,body{margin:0;padding:0;overflow:hidden;background:#0a0f1e;font-family:Aria
 #fullMapInfo{padding:7px 14px;background:#152b44;color:#e7f4ff;
   font:700 13px Arial,sans-serif;flex-shrink:0;
   border-top:2px solid #293b52;min-height:33px}
+
+/* Center the upgrades dialog and keep the full ability stack below the screen midpoint. */
+#shopPanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-height:calc(100vh - 40px);z-index:125}
+#shopPanel #btnCloseShop{width:100%}
+/* Settings use a scrollable two-column layout instead of a narrow, tall strip. */
+body.settings-open #bindPanel.settingsPanel{display:flex!important;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1040px,calc(100vw - 48px));height:min(850px,calc(100vh - 48px));max-height:calc(100vh - 48px);flex-direction:column;overflow:hidden;padding:0;color:#eef4ff;background:linear-gradient(145deg,#111b2c 0%,#172941 55%,#122238 100%);border:1px solid rgba(172,203,255,.25);border-radius:18px;box-shadow:0 28px 90px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.08)}
+.settingsTop{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 30px 18px;border-bottom:1px solid rgba(195,216,255,.15);background:linear-gradient(90deg,rgba(43,83,133,.25),transparent 72%)}
+.settingsEyebrow{display:block;color:#78b9ff;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.settingsTop h2{margin:5px 0 3px;color:#fff;font-size:32px;line-height:1.05;letter-spacing:-.7px}
+.settingsTop p{margin:0;color:#aabbd1;font-size:13px;font-weight:500}
+.settingsClose{width:40px;height:40px;border:1px solid rgba(255,255,255,.18);border-radius:11px;background:rgba(255,255,255,.07);color:#eaf2ff;font-size:24px;line-height:1;cursor:pointer}
+.settingsClose:hover{background:#e94350;border-color:#ff7981}
+.settingsColumns{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 24px 20px;overflow:auto;min-height:0;flex:1;align-items:start}
+.settingsColumn{display:grid;gap:14px;align-content:start;min-width:0}
+.settingsGroup{padding:14px 16px 10px;border:1px solid rgba(178,205,245,.13);border-radius:13px;background:rgba(5,13,25,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.settingsGroup h3{margin:0 0 8px;color:#8dc5ff;font-size:11px;font-weight:900;letter-spacing:1.35px;text-transform:uppercase}
+#bindPanel.settingsPanel .row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:34px;margin:0;padding:5px 0;border-bottom:1px solid rgba(195,216,255,.09);color:#e9f0fa;font-size:12px;font-weight:650}
+#bindPanel.settingsPanel .row:last-child{border-bottom:0}
+#bindPanel.settingsPanel .row small{display:block;margin-top:3px;color:#8295ae;font-size:10px;font-weight:500}
+#bindPanel.settingsPanel .keybtn{min-width:66px;padding:5px 10px;text-align:center;border:1px solid rgba(121,184,255,.43);border-radius:7px;background:linear-gradient(180deg,#245b98,#1a416e);color:#f5faff;font-size:11px;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.22)}
+#bindPanel.settingsPanel .keybtn:hover,#bindPanel.settingsPanel .keybtn.listening{background:#d94b55;border-color:#ff939a}
+#bindPanel.settingsPanel .settingValue{color:#aabbd1;font-size:11px;font-weight:700}
+#bindPanel.settingsPanel .rangeRow>span:last-child{display:flex;align-items:center;gap:9px;min-width:60%}
+#bindPanel.settingsPanel input[type=range]{width:100%;accent-color:#69b5ff}
+#bindPanel.settingsPanel #sensitivityValue,#bindPanel.settingsPanel #renderDistanceValue,#bindPanel.settingsPanel #resolutionValue{min-width:56px;color:#dbeaff;font-size:11px;font-weight:800;text-align:right}
+#bindPanel.settingsPanel .pillTrack{border:1px solid rgba(255,255,255,.23);background:#405168}
+#bindPanel.settingsPanel .pillToggle input:checked+.pillTrack{background:#299870}
+#bindPanel.settingsPanel .advancedControls{display:flex;align-items:center;gap:12px}
+.settingsFooter{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 26px;border-top:1px solid rgba(195,216,255,.15);background:rgba(7,14,25,.65);color:#8fa4bf;font-size:11px}
+#bindPanel.settingsPanel .doneButton{min-width:116px;padding:9px 22px;border:0;border-radius:8px;background:linear-gradient(180deg,#50a8f4,#2774be);color:#fff;font-size:12px;font-weight:900;box-shadow:0 5px 16px rgba(31,113,193,.28);text-transform:uppercase}
+#bindPanel.settingsPanel .doneButton:hover{filter:brightness(1.12)}
+@media(max-width:760px){body.settings-open #bindPanel.settingsPanel{width:calc(100vw - 20px);height:calc(100vh - 20px);max-height:calc(100vh - 20px);border-radius:13px}.settingsTop{padding:17px 18px 14px}.settingsTop h2{font-size:26px}.settingsColumns{grid-template-columns:1fr;padding:12px;gap:11px}.settingsGroup{padding:12px}.settingsFooter{padding:10px 14px}.settingsFooter>span{max-width:62%;line-height:1.35}}
+@media(prefers-reduced-motion:no-preference){body.settings-open #bindPanel.settingsPanel{animation:settingsReveal .2s ease-out both}@keyframes settingsReveal{from{opacity:0;transform:translate(-50%,-48%) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}}

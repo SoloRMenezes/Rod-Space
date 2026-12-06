@@ -1,0 +1,44 @@
+(function(root){
+  'use strict';
+  const add=(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const len=a=>Math.hypot(a[0],a[1],a[2]);
+  const scale=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+  function step(input,dt,config={}){
+    const p=input.position.slice(),v=input.velocity.slice(),anchor=input.anchor;
+    const length=Math.max(1,input.length),gravity=config.gravity??-24;
+    let age=input.age+dt,phase=input.phase;
+    const radialOffset=sub(p,anchor),radialLength=len(radialOffset)||1;
+    const radial=scale(radialOffset,1/radialLength);
+    v[1]+=gravity*dt;
+    let tangent=sub(v,scale(radial,dot(v,radial)));
+    let tangentLength=len(tangent);
+    if(tangentLength>1e-5){
+      tangent=scale(tangent,1/tangentLength);
+      if(input.pump) v.splice(0,3,...add(v,tangent,(config.pumpAcceleration??7)*input.pump*dt));
+    }
+    if(input.steer&&len(input.steer)>1e-5){
+      const steer=sub(input.steer,scale(radial,dot(input.steer,radial)));
+      const steerLength=len(steer);
+      if(steerLength>1e-5)v.splice(0,3,...add(v,scale(steer,1/steerLength),(config.steerAcceleration??4.8)*dt));
+    }
+    const maxSpeed=config.maxSpeed??72,speed=len(v);
+    if(speed>maxSpeed)v.splice(0,3,...scale(v,maxSpeed/speed));
+    const next=add(p,v,dt),nextOffset=sub(next,anchor),nextLength=len(nextOffset);
+    let taut=false;
+    if(nextLength>length){
+      taut=true;
+      const normal=scale(nextOffset,1/nextLength);
+      next.splice(0,3,...add(anchor,normal,length));
+      const outward=dot(v,normal);
+      if(outward>0)v.splice(0,3,...add(v,normal,-outward));
+    }
+    const oldVy=input.velocity[1];
+    if(phase==='entry'&&age>=0.18)phase='descent';
+    else if(phase==='descent'&&oldVy<0&&v[1]>=0)phase='ascent';
+    else if(phase==='ascent'&&v[1]<-0.4)phase='descent';
+    return {position:next,velocity:v,phase,age,taut,speed:len(v)};
+  }
+  root.WebWeaversSwing=Object.freeze({step});
+})(typeof window!=='undefined'?window:globalThis);

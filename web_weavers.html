@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>WEB WEAVERS — Manhattan Patrol</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./web_weavers.css?v=10">
+<link rel="stylesheet" href="./web_weavers.css?v=11">
 </head>
 <body>
 
@@ -116,36 +116,53 @@
     <div id="debugList"></div>
   </div>
 
-  <div id="bindPanel" class="comicPanel">
-    <h3>CONTROLS (click a key to rebind)</h3>
-    <div class="row"><span>Move / climb (auto vs. walls)</span><span>WASD</span></div>
-    <div class="row"><span>Full city map (drag / scroll to zoom)</span><span>M</span></div>
-    <div class="row"><span>Look</span><span>Mouse</span></div>
-    <div class="row"><span>Mouse sensitivity</span><span><input id="sensitivitySlider" type="range" min="50" max="180" value="100"><span id="sensitivityValue">100%</span></span></div>
-    <div class="row"><span>Render distance</span><span><input id="renderDistanceSlider" type="range" min="220" max="5600" step="20" value="520"><span id="renderDistanceValue">520</span></span></div>
-    <div class="row"><span>Resolution</span><span><input id="resolutionSlider" type="range" min="60" max="100" step="5" value="100"><span id="resolutionValue">100%</span></span></div>
-    <div class="row"><span>Animated water</span><span><label class="pillToggle" aria-label="Animated water"><input id="waterToggle" type="checkbox" checked><span class="pillTrack"></span></label></span></div>
-    <div class="row"><span>Sound effects</span><span><label class="pillToggle" aria-label="Sound effects"><input id="soundToggle" type="checkbox" checked><span class="pillTrack"></span></label></span></div>
-    <div class="row"><span>Zoom in / first person</span><span class="keybtn" data-action="zoomIn">I</span></div>
-    <div class="row"><span>Zoom out</span><span class="keybtn" data-action="zoomOut">O</span></div>
-    <div class="row"><span>Hold to drag camera</span><span>Right Mouse</span></div>
-    <div class="row"><span>Toggle shift-lock</span><span class="keybtn" data-action="shiftLock">V</span></div>
-    <div class="row"><span>Turn camera while shift-locked</span><span>← ↑ ↓ →</span></div>
-    <div class="row"><span>Toggle sprint</span><span class="keybtn" data-action="toggleRun">CTRL</span></div>
-    <div class="row"><span>Jump (hold to charge)</span><span class="keybtn" data-action="jump">SPACE</span></div>
-    <div class="row"><span>Swing</span><span class="keybtn" data-action="traversal">SHIFT</span></div>
-    <div class="row"><span>Zip to target</span><span class="keybtn" data-action="zip">E</span></div>
-    <div class="row"><span>Web-shot</span><span class="keybtn" data-action="webshot">X</span></div>
-    <div class="row"><span>Web-pull</span><span class="keybtn" data-action="pull">R</span></div>
-    <div class="row"><span>Dive in mid-air</span><span class="keybtn" data-action="dive">C</span></div>
-    <div class="row"><span>Melee (also Left Mouse)</span><span class="keybtn" data-action="melee">Q</span></div>
-    <div class="row"><span>Parry</span><span class="keybtn" data-action="block">F</span></div>
-    <div class="row"><span>Debug overlay</span><span><label class="pillToggle" aria-label="Debug overlay"><input id="debugToggle" type="checkbox"><span class="pillTrack"></span></label> <span class="keybtn" data-action="debug">`</span></span></div>
-    <div class="row"><span>Main menu / pause</span><span>ESC</span></div>
-    <div class="btn" id="btnCloseBind" style="margin-top:6px;text-align:center;">CLOSE</div>
+  <div id="bindPanel" class="comicPanel settingsPanel" role="dialog" aria-label="Game settings" aria-modal="true">
+    <header class="settingsTop"><div><span class="settingsEyebrow">WEB WEAVERS / PREFERENCES</span><h2>Settings</h2><p>Make the city and controls feel right for you.</p></div><button class="settingsClose" id="btnCloseBindTop" type="button" aria-label="Close settings">×</button></header>
+    <div class="settingsColumns">
+      <div class="settingsColumn">
+        <section class="settingsGroup"><h3>Movement</h3>
+          <div class="row"><span>Move forward</span><span class="keybtn" data-action="forward">W</span></div>
+          <div class="row"><span>Move backward</span><span class="keybtn" data-action="back">S</span></div>
+          <div class="row"><span>Move left</span><span class="keybtn" data-action="left">A</span></div>
+          <div class="row"><span>Move right</span><span class="keybtn" data-action="right">D</span></div>
+          <div class="row"><span>Look around</span><span class="settingValue">Mouse</span></div>
+          <div class="row"><span>Drag camera</span><span class="settingValue">Right mouse</span></div>
+          <div class="row"><span>Shift-lock camera</span><span class="keybtn" data-action="shiftLock">V</span></div>
+          <div class="row"><span>Turn while shift-locked</span><span class="settingValue">Arrow keys</span></div>
+          <div class="row"><span>City map <small>Drag to pan · scroll to zoom</small></span><span class="settingValue">M</span></div>
+          <div class="row"><span>Zoom in / first person</span><span class="keybtn" data-action="zoomIn">I</span></div>
+          <div class="row"><span>Zoom out</span><span class="keybtn" data-action="zoomOut">O</span></div>
+        </section>
+        <section class="settingsGroup"><h3>Traversal & combat</h3>
+          <div class="row"><span>Sprint</span><span class="keybtn" data-action="toggleRun">CTRL</span></div>
+          <div class="row"><span>Jump <small>Hold to charge</small></span><span class="keybtn" data-action="jump">SPACE</span></div>
+          <div class="row"><span>Swing</span><span class="keybtn" data-action="traversal">SHIFT</span></div>
+          <div class="row"><span>Zip to target</span><span class="keybtn" data-action="zip">E</span></div>
+          <div class="row"><span>Web-shot</span><span class="keybtn" data-action="webshot">X</span></div>
+          <div class="row"><span>Web-pull</span><span class="keybtn" data-action="pull">R</span></div>
+          <div class="row"><span>Dive in mid-air</span><span class="keybtn" data-action="dive">C</span></div>
+          <div class="row"><span>Melee <small>Also left mouse</small></span><span class="keybtn" data-action="melee">Q</span></div>
+          <div class="row"><span>Parry</span><span class="keybtn" data-action="block">F</span></div>
+        </section>
+      </div>
+      <div class="settingsColumn">
+        <section class="settingsGroup"><h3>Display & performance</h3>
+          <div class="row rangeRow"><span>Mouse sensitivity</span><span><input id="sensitivitySlider" type="range" min="50" max="180" value="100"><span id="sensitivityValue">100%</span></span></div>
+          <div class="row rangeRow"><span>Render distance</span><span><input id="renderDistanceSlider" type="range" min="220" max="5600" step="20" value="520"><span id="renderDistanceValue">520</span></span></div>
+          <div class="row rangeRow"><span>Resolution scale</span><span><input id="resolutionSlider" type="range" min="60" max="100" step="5" value="100"><span id="resolutionValue">100%</span></span></div>
+        </section>
+        <section class="settingsGroup"><h3>World</h3><div class="row"><span>Animated water</span><label class="pillToggle" aria-label="Animated water"><input id="waterToggle" type="checkbox" checked><span class="pillTrack"></span></label></div></section>
+        <section class="settingsGroup"><h3>Audio</h3><div class="row"><span>Sound effects</span><label class="pillToggle" aria-label="Sound effects"><input id="soundToggle" type="checkbox" checked><span class="pillTrack"></span></label></div></section>
+        <section class="settingsGroup"><h3>Advanced</h3>
+          <div class="row"><span>Debug overlay</span><span class="advancedControls"><label class="pillToggle" aria-label="Debug overlay"><input id="debugToggle" type="checkbox"><span class="pillTrack"></span></label><span class="keybtn" data-action="debug">`</span></span></div>
+          <div class="row"><span>Main menu / pause</span><span class="settingValue">ESC</span></div>
+        </section>
+      </div>
+    </div>
+    <footer class="settingsFooter"><span>Click any blue key to rebind · Changes save automatically</span><button class="btn doneButton" id="btnCloseBind" type="button">Done</button></footer>
   </div>
 
-  <div id="shopPanel" class="comicPanel">
+  <div id="shopPanel" class="comicPanel" role="dialog" aria-label="Upgrades">
     <h3>WEB-WEAVER UPGRADES</h3>
     <div class="shopItem"><div><b>Health</b><br><small>+15 maximum health</small></div><button class="btn shopBuy" data-upgrade="health"></button></div>
     <div class="shopItem"><div><b>Power</b><br><small>+12% attack damage</small></div><button class="btn shopBuy" data-upgrade="damage"></button></div>
@@ -159,7 +176,9 @@
 
 <script src="./assets/vendor/offline-25023b521d77.js"></script>
 <script src="./assets/vendor/GLTFLoader-r128.js"></script>
-<script src="./web_weavers.js?v=44"></script>
+<script src="./web_weavers_animation.js?v=2"></script>
+<script src="./web_weavers_swing.js?v=1"></script>
+<script src="./web_weavers.js?v=64"></script>
 <script src="./mobile-landscape-resize.js"></script>
   <script src="rod-space-app-menu.js"></script>
 </body>

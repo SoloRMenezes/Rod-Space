@@ -22,6 +22,8 @@ const bindings = {
   block:'KeyF', toggleRun:'ControlLeft', shiftLock:'KeyV', menu:'Escape',
   zoomIn:'KeyI', zoomOut:'KeyO', debug:'Backquote'
 };
+const ANIMATION_API=window.WebWeaversAnimation;
+const SWING_API=window.WebWeaversSwing;
 const defaultBindings = {...bindings};
 const SETTINGS_KEY = 'webSlingerPrototypeSettings';
 const keys = {};
@@ -265,7 +267,7 @@ function saveSettings(){
   writeSavedSettings({bindings, running, debugOn, mouseSensitivity, cameraDistance, renderDistance, traversalHoldDelay, combinedTraversal, resolutionScale, animatedWater, soundEnabled});
 }
 function syncBindingLabels(){
-  ['shiftLock','toggleRun','jump','traversal','zip','webshot','pull','dive','melee','block','zoomIn','zoomOut','debug']
+  ['forward','back','left','right','shiftLock','toggleRun','jump','traversal','zip','webshot','pull','dive','melee','block','zoomIn','zoomOut','debug']
     .forEach(a=>{
       const el = document.querySelector(`.keybtn[data-action="${a}"]`);
       if(el) el.textContent = prettyKey(bindings[a]);
@@ -283,13 +285,17 @@ document.querySelectorAll('.keybtn').forEach(btn=>{
   });
 });
 document.getElementById('btnControls').onclick = ()=>{
-  document.getElementById('bindPanel').style.display =
-    document.getElementById('bindPanel').style.display==='block' ? 'none' : 'block';
+  const panel=document.getElementById('bindPanel');
+  const open=panel.style.display!=='block';
+  panel.style.display=open?'block':'none';
+  document.body.classList.toggle('settings-open',open);
 };
-document.getElementById('btnCloseBind').onclick = ()=>{
+const closeSettings=()=>{
   document.getElementById('bindPanel').style.display='none';
   document.body.classList.remove('settings-open');
 };
+document.getElementById('btnCloseBind').onclick=closeSettings;
+document.getElementById('btnCloseBindTop').onclick=closeSettings;
 function syncSensitivityUI(){
   const slider = document.getElementById('sensitivitySlider');
   const label = document.getElementById('sensitivityValue');
@@ -578,30 +584,12 @@ function resetDefeatedPlayer(){
   P.recoveryLaunchPending=false;
   P.recoveryVelocity.set(0,0,0);
   P.peakY=P.pos.y;
-  P.swingWebs.left.anchor=null;
-  P.swingWebs.right.anchor=null;
-  P.swingWebs.left.physicsPivot=null;
-  P.swingWebs.right.physicsPivot=null;
-  P.swingWebs.left.auto=false;
-  P.swingWebs.right.auto=false;
-  P.swingWebs.left.fallCatch=false;
-  P.swingWebs.right.fallCatch=false;
+  clearSwingWebs();
   P.activeSwingHand=null;
   P.nextSwingHand='left';
-  P.swingRequireRelease=false;
   P.swingPhase='entry';
-  P.swingPhaseT=0;
-  P.swingAge=0;
-  P.swingHasDescended=false;
-  P.swingClimbedAfterDescent=false;
-  P.swingLastVy=0;
-  P.swingBottomSpeed=0;
-  P.swingPeakRise=0;
-  P.swingTelemetry=null;
-  P.swingGroundPullT=0;
-  P.swingGroundPullAnchor=null;
-  P.swingGroundPullAnchors.left=null;
-  P.swingGroundPullAnchors.right=null;
+  P.swingAge=0;P.swingPumping=false;
+  P.swingTelemetry=null;P.swingPumping=false;
   pullTarget=null;
   combatTarget=null;
   comboChainTarget=null;
@@ -1327,6 +1315,13 @@ const spawnRoof=buildingMeshes
     return Math.hypot(ax,az)-Math.hypot(bx,bz)+.03*(b.h-a.h);
   })[0];
 if(spawnRoof)PLAYER_SPAWN.set((spawnRoof.minX+spawnRoof.maxX)*.5,spawnRoof.h+.08,(spawnRoof.minZ+spawnRoof.maxZ)*.5);
+// Keep animation QA on a broad, unobstructed park surface so the avatar stays
+// in frame while walk, run, and jump poses are inspected in a browser.
+const animationQaParams=new URLSearchParams(location.search);
+if(animationQaParams.has('qa')&&!animationQaParams.has('roof')){
+  PLAYER_SPAWN.set(8,0,15);
+  cameraDistance=Math.max(cameraDistance,10.5);
+}
 
 // Debug mode shows the actual continuous target surface instead of implying
 // that the web can only grab four discrete rooftop corners.
@@ -1596,11 +1591,14 @@ let r15EnemyTemplate=null;
 let r15Mixer=null;
 const r15Actions=new Map();
 let r15CurrentClip='';
+let r15QAMovement=0;
+let r15QAFlatSpeed=0;
 let r15LastState='ground';
 let r15TakeoffT=0;
 let r15LandingT=0;
 let r15GlideDeployT=0;
 let r15WasGliding=false;
+let r15ChargedJumpStrength=0;
 
 function selectR15Clip(name,fade=0.13){
   const next=r15Actions.get('WW_'+name);
@@ -1630,38 +1628,22 @@ function tickR15Clips(dt,moveVec,flatSpeed){
   r15TakeoffT=Math.max(0,r15TakeoffT-dt);
   r15LandingT=Math.max(0,r15LandingT-dt);
   const movement=moveVec.lengthSq()>0.04||flatSpeed>0.9;
-  let clip='Idle';
-  if(state==='ground'){
-    if(P.recoveryRollT>0) clip='Air_Flip';
-    else if(P.jumpCharging) clip='Jump_Takeoff';
-    else if(P.landPoseT>0||r15LandingT>0) clip='Jump_Land';
-    else if(movement) clip=(running||flatSpeed>9)?'Run':'Walk';
-  }else if(state==='climb'){
-    const crawling=moveVec.lengthSq()>0.04||P.wallRunAutoT>0;
-    clip=crawling?(running||P.wallRunAutoT>0?'Wall_Run':'Wall_Crawl'):'Wall_Cling';
-  }else if(state==='swing'){
-    if(P.swingPhase==='entry'&&P.swingAge<0.46) clip='Swing_Attach';
-    else clip=P.vel.length()>14?'Swing_Pump':'Swing_Hang';
-  }else if(state==='zip'){
-    clip='Swing_Hang';
-  }else if(state==='air'){
-    if(P.wallFlipT>0.02) clip='Air_Flip';
-    else if(P.swingReleaseT>0.05) clip='Swing_Release';
-    else if(P.gliding){
-      clip=r15GlideDeployT>0?'Air_Glide_Deploy'
-        :P.glidePitch>0.28?'Air_Glide_Dive'
-        :P.glidePitch<-.24?'Air_Glide_Brake'
-        :P.glideBank>.27?'Air_Glide_Right'
-        :P.glideBank<-.27?'Air_Glide_Left'
-        :'Air_Glide';
-    }
-    else if(P.diving || P.vel.y<-2) clip='Air_Fall';
-    else if(r15TakeoffT>0 || P.jumpPoseT>0.2) clip='Jump_Takeoff';
-    else clip='Jump_Air';
-  }else if(state==='downed'||state==='defeated'){
-    clip='Jump_Land';
-  }
-  selectR15Clip(clip);
+  r15QAMovement=movement?1:0;
+  r15QAFlatSpeed=flatSpeed;
+  const clip=ANIMATION_API.chooseClip({
+    state,moving:movement,flatSpeed,speed:P.vel.length(),running,
+    recovering:P.recoveryRollT>0,chargingJump:P.jumpCharging,
+    landing:P.landPoseT>0||r15LandingT>0,
+    autoWallRun:P.wallRunAutoT>0,wallRun:state==='climb'&&(running||P.wallRunAutoT>0),
+    swingEntry:P.swingPhase==='entry',swingAge:P.swingAge,swingSpeed:P.vel.length(),swingPumping:P.swingPumping,
+    wallFlip:P.wallFlipT>0.02,swingRelease:P.swingReleaseT>0.05,
+    gliding:P.gliding,glideDeploy:r15GlideDeployT>0,glidePitch:P.glidePitch,glideBank:P.glideBank,
+    diving:P.diving,zipExit:P.zipPoseT>0,verticalSpeed:P.vel.y,takeoff:r15TakeoffT>0||P.jumpPoseT>0.2
+  });
+  const fade=ANIMATION_API.transitionDuration(r15CurrentClip,`WW_${clip}`);
+  selectR15Clip(clip,fade);
+  const activeAction=r15Actions.get(r15CurrentClip);
+  if(activeAction) activeAction.setEffectiveTimeScale(ANIMATION_API.playbackRate(clip,P.vel.length(),flatSpeed));
   r15Mixer.update(dt);
   return true;
 }
@@ -1671,8 +1653,11 @@ function r15Bone(name){ return r15Bones[name]||null; }
 function applyR15Bone(name,rot,amount){
   const bone=r15Bone(name), rest=r15Rest[name];
   if(!bone||!rest) return;
+  // Pose angles are authored in player/parent space. Pre-multiplying rotates
+  // around the same axes as the fallback rig instead of twisting each joint
+  // around its Blender-local axes.
   const offset=new THREE.Quaternion().setFromEuler(new THREE.Euler(rot.x||0,rot.y||0,rot.z||0,'XYZ'));
-  const target=rest.clone().multiply(offset);
+  const target=offset.multiply(rest);
   bone.quaternion.slerp(target,amount);
 }
 
@@ -1694,6 +1679,44 @@ function applyR15VisualBone(name,rot,amount){
   // three pose axes at the model boundary so forward strides, punches and web
   // reaches do not animate behind the avatar.
   applyR15Bone(name,{x:-(rot.x||0),y:-(rot.y||0),z:-(rot.z||0)},amount);
+}
+
+// Add gameplay-specific accents over the active GLB clip. The mixer keeps its
+// walk/run/climb cycle while these offsets make each action read clearly.
+function layerR15Bone(name,rot,amount=1){
+  const bone=r15Bone(name);
+  if(!bone)return;
+  const parentOffset=new THREE.Quaternion().setFromEuler(new THREE.Euler(
+    (rot.x||0)*amount,(rot.y||0)*amount,(rot.z||0)*amount,'XYZ'
+  ));
+  // Convert the gameplay-space pose into this bone's bind-pose coordinates.
+  // The R15 arms start in a T pose, so applying the same Euler axes directly
+  // twisted the shoulders instead of moving the arms through space.
+  const bind=r15Rest[name];
+  const offset=bind?bind.clone().invert().multiply(parentOffset).multiply(bind):parentOffset;
+  bone.quaternion.multiply(offset);
+}
+
+function layerR15VisualBone(name,rot,amount=1){
+  const actualName=r15VisualBone[name]||name;
+  // layerR15Bone converts player-space rotations through each bone's bind
+  // frame. A special shoulder yaw remap makes a sleeve spin in place.
+  layerR15Bone(actualName,rot,amount);
+}
+
+function layerR15PlayerPose(pose,amount=0.82){
+  // The R15 source clips were exported in a T-pose and several keep the arms
+  // nearly horizontal. Treat this gameplay pose as the final joint target so
+  // the clip cannot pull the avatar back toward that bind pose each frame.
+  applyR15Bone('UpperTorso',{x:-pose.torso.x,y:pose.torso.y,z:pose.torso.z},amount);
+  applyR15Bone('Head',{x:-pose.head.x,y:pose.head.y,z:pose.head.z},amount*0.7);
+  for(const hand of ['left','right']){
+    applyR15VisualBone(r15VisualBone[hand+'UpperArm'],pose[hand+'Arm'],amount);
+    applyR15VisualBone(r15VisualBone[hand+'LowerArm'],{x:-pose[hand+'Elbow'],y:0,z:0},amount);
+    applyR15VisualBone(r15VisualBone[hand+'UpperLeg'],pose[hand+'Leg'],amount);
+    applyR15VisualBone(r15VisualBone[hand+'LowerLeg'],{x:pose[hand+'Knee'],y:0,z:0},amount);
+    applyR15VisualBone(r15VisualBone[hand+'Foot'],{x:-pose[hand+'Knee']*0.33,y:0,z:0},amount);
+  }
 }
 
 function swingWebObstructed(from,to){
@@ -1732,13 +1755,16 @@ function visibleWebHandWorld(gameHand,fallback){
 const swingArmAim={from:new THREE.Vector3(),to:new THREE.Vector3(),rotation:new THREE.Quaternion()};
 function aimR15SwingArm(hand,dt){
   const anchor=P.swingWebs[hand].anchor;
+  if(anchor) aimR15ArmToward(hand,anchor,dt);
+}
+function aimR15ArmToward(hand,target,dt){
   const shoulder=r15Bone(r15VisualBone[hand+'UpperArm']);
   const wrist=r15Bone(r15VisualBone[hand+'Hand']);
-  if(!anchor || !shoulder || !wrist) return;
+  if(!target || !shoulder || !wrist) return;
   shoulder.updateWorldMatrix(true,true);
   wrist.getWorldPosition(swingArmAim.from);
   shoulder.parent.worldToLocal(swingArmAim.from).sub(shoulder.position);
-  swingArmAim.to.copy(anchor);
+  swingArmAim.to.copy(target);
   shoulder.parent.worldToLocal(swingArmAim.to).sub(shoulder.position);
   if(swingArmAim.from.lengthSq()<1e-6 || swingArmAim.to.lengthSq()<1e-6) return;
   swingArmAim.rotation.setFromUnitVectors(swingArmAim.from.normalize(),swingArmAim.to.normalize());
@@ -1809,28 +1835,16 @@ const P = {
   state: 'ground',         // air | ground | swing | zip | climb | downed | defeated
   hp: 100, maxHp:100,
   swingWebs:{
-    left:{anchor:null,physicsPivot:null,length:0,targetLength:0,retry:0,auto:false,fallCatch:false},
-    right:{anchor:null,physicsPivot:null,length:0,targetLength:0,retry:0,auto:false,fallCatch:false}
+    left:{anchor:null,length:0,retry:0},
+    right:{anchor:null,length:0,retry:0}
   },
   activeSwingHand:null,
   nextSwingHand:'left',
-  swingAssisted:false,
   swingPhase:'entry',
-  swingPhaseT:0,
   swingAge:0,
-  swingHasDescended:false,
-  swingClimbedAfterDescent:false,
-  swingLastVy:0,
-  swingBottomSpeed:0,
-  swingPeakRise:0,
   swingTelemetry:null,
-  swingGroundPullT:0,
-  swingGroundPullAnchor:null,
-  swingGroundPullAnchors:{left:null,right:null},
-  swingLaneCenter:new THREE.Vector3(),
-  swingLaneRight:new THREE.Vector3(1,0,0),
   swingPeakFlat:0,
-  swingRequireRelease:false,
+  swingPumping:false,
   swingReleaseT:0,
   swingReleaseHand:null,
   climbNormal: null,
@@ -1846,9 +1860,14 @@ const P = {
   meleeT:0,
   meleeSide:1,
   jumpPoseT:0,
+  zipPoseT:0,
+  zipAimPoint:new THREE.Vector3(),
   webshotPoseT:0,
+  webshotAimPoint:new THREE.Vector3(),
   pullPoseT:0,
   landPoseT:0,
+  hitReactT:0,
+  hitReactSide:1,
   glideBank:0,
   glidePitch:0,
   invuln:0,
@@ -1878,8 +1897,8 @@ document.querySelectorAll('.shopBuy').forEach(btn=>btn.onclick=()=>{
 const GRAVITY = -30;
 const RUN_SPEED = 13;
 const JUMP_SPEED = 13.5;
-const SWING_MAX_RANGE = 300;
 const SWING_MIN_RANGE = 12;
+const SWING_MAX_RANGE = 300;
 const MIN_SWING_ANCHOR_RISE = 4; // world units above the player's feet, even during a dive
 const ZIP_RANGE = 240;
 const ZIP_SPEED = 72;
@@ -1901,20 +1920,8 @@ const GLIDE_MAX_SPEED = 40;
 const GLIDE_TURN_RATE = 3.25;
 const GLIDE_MAX_SINK = 11;
 const SWING_MAX_SPEED = 72;
-const SWING_RELEASE_MAX_SPEED = 66;
-const SWING_RELEASE_APEX_VY = 4.5;
-const SWING_RELEASE_WINDOW = 3.5;
-const SWING_SHORT_ARC_MAX_AGE = 1.15;
-const SWING_ENTRY_MAX_TIME = 0.55;
-const SWING_MIN_GROUND_CLEARANCE = 2.8;
-const SWING_GROUND_REEL_START = 13;
-const SWING_GROUND_REEL_RATE = 12;
-const SWING_LOOK_TURN_RATE = 1.7;
 const SWING_INPUT_TURN_RATE = 4.8;
 const SWING_FORWARD_ACCEL = 7;
-const SWING_POWERED_SPEED = 58;
-const SWING_ATTACH_REEL_RATE = 9;
-const SWING_GROUND_PULL_TIME = 0.2;
 const MAX_JUMP_CHARGE = 0.85;
 const CHARGED_JUMP_BONUS = 10;
 const DIVE_FORWARD_ACCEL = 13;
@@ -2879,6 +2886,7 @@ function updateEnemies(dt){
 const projectiles = [];
 const webshotGeo = new THREE.SphereGeometry(0.18,8,8);
 const webshotMat = new THREE.MeshBasicMaterial({color:0xdff8ff});
+const webstrandMat = new THREE.LineBasicMaterial({color:0xe9fbff,transparent:true,opacity:.82,depthWrite:false});
 const swingRopeGeo = new THREE.CylinderGeometry(0.075,0.075,1,7);
 const swingRopeMat = new THREE.MeshBasicMaterial({color:0xf4fbff});
 const ropeLine = new THREE.Mesh(swingRopeGeo,swingRopeMat);
@@ -2917,15 +2925,22 @@ function fireWebshot(){
   raycaster.setFromCamera(aimScreenPoint(),camera);
   const dir=raycaster.ray.direction.clone();
   const origin = player.position.clone().add(new THREE.Vector3(0,1.3,0));
+  P.webshotAimPoint.copy(origin).addScaledVector(dir,24);
   const mesh = new THREE.Mesh(webshotGeo, webshotMat);
   mesh.position.copy(origin);
+  const strandGeometry=new THREE.BufferGeometry();
+  strandGeometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));
+  const strand=new THREE.Line(strandGeometry,webstrandMat);
+  strand.frustumCulled=false;
   scene.add(mesh);
-  projectiles.push({pos:origin, dir, life:1.0, mesh});
+  scene.add(strand);
+  projectiles.push({pos:origin, dir, life:1.0, mesh, strand});
 }
 
 function removeProjectile(index){
   const p = projectiles[index];
   if(p.mesh) scene.remove(p.mesh);
+  if(p.strand){scene.remove(p.strand);p.strand.geometry.dispose();}
   projectiles.splice(index,1);
 }
 
@@ -2942,74 +2957,45 @@ let comboChainMode=null;
 
 // A held traversal input chooses the stronger valid side automatically. Traversal
 // webs still require city geometry; enemies remain combat targets only.
+function clearSwingWebs(){
+  for(const side of ['left','right']){P.swingWebs[side].anchor=null;P.swingWebs[side].length=0;}
+}
+
 function trySwing(hand,abilId,chosenOverride=null){
-  if(P.state==='downed' || P.state==='defeated') return;
-  if(P.activeSwingHand || P.cooldowns.swing>0) return false;
-  const chosen=chosenOverride || findAssistedSwingAnchor(hand,null);
-  // Final safeguard: no swing may attach below player height, even if a
-  // previously selected target became invalid while the player was moving.
-  if(!chosen || chosen.point.y<P.pos.y+MIN_SWING_ANCHOR_RISE)return false;
+  if(P.state==='downed'||P.state==='defeated'||P.activeSwingHand||P.cooldowns.swing>0)return false;
+  const chosen=chosenOverride||findAssistedSwingAnchor(hand,null);
+  if(!chosen||chosen.point.y<P.pos.y+MIN_SWING_ANCHOR_RISE)return false;
   const otherHand=hand==='left'?'right':'left';
-  const web=P.swingWebs[hand];
-  if(chosen){
-    if(P.gliding){
-      P.gliding=false;
-      P.wingCooldown=5;
-    }
-    const wasGround = P.state==='ground';
-    const entryGround=heightAt(P.pos.x,P.pos.z,P.pos.y+2);
-    const groundClearance=Math.max(0,P.pos.y-entryGround);
-    const groundPull=wasGround || groundClearance<1.5;
-    P.swingWebs[otherHand].anchor=null;
-    P.swingWebs[otherHand].physicsPivot=null;
-    P.swingWebs[otherHand].auto=false;
-    web.anchor=chosen.point.clone();
-    web.momentumCatch=P.vel.y<-10;
-    web.fallCatch=web.momentumCatch && web.anchor.y<P.pos.y-2;
-    // Swing around the point the strand visibly touches. The previous hidden
-    // corridor pivot made the body move around a different centre than the web.
-    web.physicsPivot=web.anchor.clone();
-    web.length=P.pos.distanceTo(web.physicsPivot);
-    // Retain the native build's limited slack take-up, never a radius snap.
-    web.targetLength=Math.min(web.length,Math.max(chosen.length,web.length-10,SWING_MIN_RANGE));
-    web.auto=false;
-    P.swingGroundPullT=groundPull?SWING_GROUND_PULL_TIME:0;
-    // One input creates one strand, including from the ground. A second fake
-    // startup strand made the launch feel like an assisted slingshot.
-    P.swingGroundPullAnchor=null;
-    P.swingGroundPullAnchors.left=null;
-    P.swingGroundPullAnchors.right=null;
-    P.activeSwingHand=hand;
-    P.swingReleaseHand=null;
-    // Prefer the opposite hand next time. The chooser only honours this when
-    // both sides have a valid anchor, so a blocked side never prevents swinging.
-    P.nextSwingHand=otherHand;
-    P.swingLaneCenter.copy(P.pos);
-    P.swingLaneRight.crossVectors(new THREE.Vector3(0,1,0),cameraForwardFlat()).normalize();
-    P.state='swing';
-    P.swingAssisted=true;
-    P.swingPhaseT=0;
-    P.swingAge=0;
-    giveSwingEntryMomentum(wasGround,groundClearance);
-    P.swingHasDescended=P.vel.y<-1.5;
-    P.swingClimbedAfterDescent=false;
-    P.swingPeakFlat=Math.hypot(P.vel.x,P.vel.z);
-    P.swingLastVy=P.vel.y;
-    P.swingBottomSpeed=0;
-    P.swingPeakRise=Math.max(0,P.vel.y);
-    P.swingPhase=P.swingHasDescended?'descent':'entry';
-    P.swingTelemetry={
-      phase:P.swingPhase,
-      entryVelocity:P.vel.clone(),
-      attachPosition:P.pos.clone(),
-      visualAnchor:web.anchor.clone(),
-      physicsPivot:web.physicsPivot.clone(),
-      samples:[]
-    };
-    pulse(abilId);
-    return true;
+  for(const side of ['left','right']){
+    const web=P.swingWebs[side];
+    web.anchor=null;web.length=0;
   }
-  return false;
+  if(P.gliding){P.gliding=false;P.wingCooldown=5;}
+  const web=P.swingWebs[hand];
+  web.anchor=chosen.point.clone();
+  const distance=P.pos.distanceTo(web.anchor);
+  web.length=THREE.MathUtils.clamp(distance,SWING_MIN_RANGE,SWING_MAX_RANGE);
+
+  P.activeSwingHand=hand;
+  P.nextSwingHand=otherHand;
+  P.swingReleaseHand=null;
+  P.swingAge=0;P.swingPhase='entry';P.swingPumping=false;
+  P.swingPeakFlat=Math.hypot(P.vel.x,P.vel.z);
+  const grounded=P.state==='ground';
+  const radial=P.pos.clone().sub(web.anchor).normalize();
+  if(grounded){
+    const forward=cameraForwardFlat();
+    P.vel.addScaledVector(forward,Math.max(0,12-Math.hypot(P.vel.x,P.vel.z)));
+    P.vel.y=Math.max(P.vel.y,10);
+  }
+  // Correct incoming velocity at attachment so it lies tangent to the new rope.
+  const outward=P.vel.dot(radial);
+  if(outward>0)P.vel.addScaledVector(radial,-outward);
+  P.swingTelemetry={phase:'entry',entryVelocity:P.vel.clone(),attachPosition:P.pos.clone(),
+    visualAnchor:web.anchor.clone(),samples:[]};
+  P.state='swing';
+  pulse(abilId);
+  return true;
 }
 
 function trySmartSwing(){
@@ -3055,140 +3041,59 @@ function cameraForward3D(){
   ).normalize();
 }
 
-function giveSwingEntryMomentum(fromGround=false,groundClearance=Infinity){
-  const forward = cameraForwardFlat();
-  const flatSpeed = Math.hypot(P.vel.x,P.vel.z);
-  // Only street-level starts need launch assistance. Mid-air catches preserve
-  // incoming velocity, including slow motion opposite the camera direction.
-  if(flatSpeed<15 && (fromGround || groundClearance<1.5)){
-    const assist=15-flatSpeed;
-    P.vel.x += forward.x*assist;
-    P.vel.z += forward.z*assist;
+function updateSwingPendulum(dt,move){
+  const hand=P.activeSwingHand;
+  const web=hand&&P.swingWebs[hand];
+  if(!web||!web.anchor){releaseSwing(null,false);return;}
+  const before=P.pos.clone();
+  P.swingPumping=!!keys[bindings.forward]&&!keys[bindings.back];
+  const result=SWING_API.step({
+    position:P.pos.toArray(),velocity:P.vel.toArray(),anchor:web.anchor.toArray(),
+    length:web.length,phase:P.swingPhase,age:P.swingAge,
+    pump:keys[bindings.forward]?1:keys[bindings.back]?-0.72:0,
+    steer:[move.x,0,move.z]
+  },dt,{gravity:GRAVITY,pumpAcceleration:SWING_FORWARD_ACCEL,
+    steerAcceleration:SWING_INPUT_TURN_RATE,maxSpeed:SWING_MAX_SPEED});
+  P.pos.fromArray(result.position);P.vel.fromArray(result.velocity);
+  P.swingAge=result.age;P.swingPhase=result.phase;
+  P.swingPeakFlat=Math.max(P.swingPeakFlat,Math.hypot(P.vel.x,P.vel.z));
+  const wall=resolveWallCollision(P.pos,before);
+  if(wall){
+    P.pos.addScaledVector(wall.normal,.12);
+    const towardWall=P.vel.dot(wall.normal);
+    if(towardWall<0)P.vel.addScaledVector(wall.normal,-towardWall);
   }
-  // A street-level start has no room to descend. Give it only enough clearance
-  // to establish the rope, then let gravity create the normal downward arc.
-  if(fromGround || groundClearance<1.5) P.vel.y=Math.max(P.vel.y,7.5);
-}
-
-function swingConstraint(activeWebs){
-  const web=activeWebs[0];
-  return {anchor:web.physicsPivot||web.anchor,length:web.length};
-}
-
-function steerSwingVelocity(radial,mv,dt){
-  // Steer within the rope's tangent plane. Rotating only X/Z creates
-  // outward velocity that the constraint immediately deletes, braking turns.
-  const radialSpeed=P.vel.dot(radial);
-  const tangent=P.vel.clone().addScaledVector(radial,-radialSpeed);
-  const tangentSpeed=tangent.length();
-  if(tangentSpeed>0.25){
-    const steerIntent=cameraForwardFlat();
-    if(mv.lengthSq()>0.001) steerIntent.multiplyScalar(0.35).addScaledVector(mv,0.9).normalize();
-    steerIntent.addScaledVector(radial,-steerIntent.dot(radial));
-    if(steerIntent.lengthSq()>0.001){
-      steerIntent.normalize();
-      tangent.multiplyScalar(1/tangentSpeed);
-      const angle=Math.atan2(radial.dot(tangent.clone().cross(steerIntent)),
-        THREE.MathUtils.clamp(tangent.dot(steerIntent),-1,1));
-      const turnRate=mv.lengthSq()>0.001?SWING_INPUT_TURN_RATE:SWING_LOOK_TURN_RATE;
-      tangent.applyAxisAngle(radial,angle*(1-Math.exp(-turnRate*dt)));
-      const phasePower=P.swingPhase==='descent'?THREE.MathUtils.clamp(-P.vel.y/18,0,1):0;
-      const pumpedSpeed=keys[bindings.forward] && tangentSpeed<SWING_POWERED_SPEED
-        ? Math.min(SWING_POWERED_SPEED,tangentSpeed+SWING_FORWARD_ACCEL*phasePower*dt)
-        : tangentSpeed;
-      P.vel.copy(tangent).multiplyScalar(pumpedSpeed).addScaledVector(radial,radialSpeed);
-    }
-  }
-}
-
-function enforceSwingConstraint(activeWebs){
-  if(!activeWebs.length) return;
-  const constraint=swingConstraint(activeWebs);
-  const offset=P.pos.clone().sub(constraint.anchor);
-  const distance=offset.length();
-  if(distance<=constraint.length || distance<0.001) return;
-  const radial=offset.multiplyScalar(1/distance);
-  P.pos.copy(constraint.anchor).addScaledVector(radial,constraint.length);
-  const outwardSpeed=P.vel.dot(radial);
-  if(outwardSpeed>0){
-    const catchSpeed=P.vel.length();
-    P.vel.addScaledVector(radial,-outwardSpeed);
-    // On the first taut frame of a high fall, redirect the catch impulse into
-    // the rope tangent instead of deleting it. Later constraint corrections do
-    // not receive this assist, so ordinary pendulum motion cannot gain energy.
-    if(activeWebs[0].momentumCatch && P.swingAge<.16 && P.vel.lengthSq()>.001){
-      P.vel.setLength(Math.min(catchSpeed,SWING_MAX_SPEED));
-    }
-  }
-}
-
-function swingReleaseAssist(age,phase,verticalSpeed,flatSpeed){
-  if(phase!=='ascent' || verticalSpeed<=1 || verticalSpeed>=SWING_RELEASE_APEX_VY+SWING_RELEASE_WINDOW){
-    return {quality:0,hop:0,speedBonus:0};
-  }
-  const quality=THREE.MathUtils.clamp(
-    1-Math.abs(verticalSpeed-SWING_RELEASE_APEX_VY)/SWING_RELEASE_WINDOW,
-    0,1
-  );
-  if(quality<=0) return {quality:0,hop:0,speedBonus:0};
-  const hop=quality*(1.35+Math.min(Math.max(flatSpeed,0),60)*0.025);
-  const shortArc=Math.max(0,1-age/SWING_SHORT_ARC_MAX_AGE);
-  return {quality,hop,speedBonus:quality*shortArc*5.5};
-}
-
-function releaseSwing(hand=null,applyTimingAssist=true){
-  const wallSwing=P.state==='climb' && P.wallRunFromSwing;
-  if(P.state!=='swing' && !wallSwing) return;
-  if(hand && P.activeSwingHand!==hand) return;
-  const flatSpeed=Math.hypot(P.vel.x,P.vel.z);
-  const assist=applyTimingAssist
-    ? swingReleaseAssist(P.swingAge,P.swingPhase,P.vel.y,flatSpeed)
-    : {quality:0,hop:0,speedBonus:0};
-  P.swingReleaseHand=P.activeSwingHand;
-  P.swingWebs.left.anchor=null;
-  P.swingWebs.right.anchor=null;
-  P.swingWebs.left.physicsPivot=null;
-  P.swingWebs.right.physicsPivot=null;
-  P.swingWebs.left.auto=false;
-  P.swingWebs.right.auto=false;
-  P.swingWebs.left.fallCatch=false;
-  P.swingWebs.right.fallCatch=false;
-  P.swingWebs.left.momentumCatch=false;
-  P.swingWebs.right.momentumCatch=false;
-  P.swingGroundPullT=0;
-  P.swingGroundPullAnchor=null;
-  P.swingGroundPullAnchors.left=null;
-  P.swingGroundPullAnchors.right=null;
-  P.activeSwingHand=null;
-  if(wallSwing){
-    P.wallRunFromSwing=false;
-    P.wallRunMomentum=0;
-    P.swingAssisted=false;
-    P.swingPhase='release';
-    P.cooldowns.swing=Math.max(P.cooldowns.swing,0.25);
-    P.swingRequireRelease=true;
+  const floor=heightAt(P.pos.x,P.pos.z,P.pos.y+2);
+  if(P.pos.y<=floor+.45){
+    P.pos.y=floor+.45;web.anchor=null;
+    P.activeSwingHand=null;P.swingReleaseT=0;P.swingPhase='land';
+    P.state='ground';P.vel.y=0;P.landPoseT=.2;P.swingPumping=false;
     return;
   }
-  // Releasing is the skill gate: velocity is never replaced, but a short arc
-  // released late in the ascent earns a small hop and tangential carry.
-  P.state='air';
-  if(assist.speedBonus>0 && flatSpeed>0.001){
-    const boostedFlat=Math.min(SWING_RELEASE_MAX_SPEED,flatSpeed+assist.speedBonus);
-    P.vel.x*=boostedFlat/flatSpeed;
-    P.vel.z*=boostedFlat/flatSpeed;
+  if(P.swingTelemetry){
+    const samples=P.swingTelemetry.samples;
+    samples.push({t:P.swingAge,phase:P.swingPhase,y:P.pos.y,vy:P.vel.y,speed:P.vel.length(),
+      rope:web.length,clearance:P.pos.y-floor});
+    if(samples.length>180)samples.shift();
   }
-  P.vel.y+=assist.hop;
-  P.swingAssisted=false;
-  P.swingPhase='release';
-  P.swingReleaseT=0.35;
-  P.cooldowns.swing=Math.max(P.cooldowns.swing,0.25);
-  P.swingRequireRelease=true;
 }
 
-function setSwingPhase(phase){
-  if(P.swingPhase===phase) return;
-  P.swingPhase=phase;
-  P.swingPhaseT=0;
+function releaseSwing(hand=null){
+  const wallSwing=P.state==='climb'&&P.wallRunFromSwing;
+  if(P.state!=='swing'&&!wallSwing)return;
+  if(hand&&P.activeSwingHand!==hand)return;
+  const activeHand=P.activeSwingHand;
+  for(const side of ['left','right']){
+    const web=P.swingWebs[side];
+    web.anchor=null;web.length=0;
+  }
+  P.swingReleaseHand=activeHand;P.activeSwingHand=null;P.swingPumping=false;P.swingPhase='release';
+  P.cooldowns.swing=Math.max(P.cooldowns.swing,.25);
+  if(wallSwing){
+    P.wallRunFromSwing=false;P.wallRunMomentum=0;
+    return;
+  }
+  P.state='air';P.swingReleaseT=.38;
 }
 
 function limitHorizontalSpeed(maxSpeed){
@@ -3241,6 +3146,8 @@ function tryZip(){
   if(zipDir.lengthSq()>0.001) zipDir.normalize();
   else camera.getWorldDirection(zipDir);
   P.state='zip';
+  P.zipAimPoint.copy(zipTarget);
+  P.zipPoseT=0.28;
   pulse('abSwingRight');
   return true;
 }
@@ -3248,6 +3155,7 @@ function tryZip(){
 function cancelZip(){
   if(P.state!=='zip') return;
   P.state='air';
+  P.zipPoseT=Math.max(P.zipPoseT,0.18);
   zipTarget=null;
   zipDir=null;
   zipEnemyTarget=null;
@@ -3259,12 +3167,7 @@ function beginTraversalWallRun(normal,building,incoming){
   const fromSwing=P.state==='swing' && !!P.activeSwingHand && !!P.swingWebs[P.activeSwingHand].anchor;
   if(P.state==='zip') cancelZip();
   if(!fromSwing){
-    P.swingWebs.left.anchor=null;
-    P.swingWebs.right.anchor=null;
-    P.swingWebs.left.physicsPivot=null;
-    P.swingWebs.right.physicsPivot=null;
-    P.swingWebs.left.fallCatch=false;
-    P.swingWebs.right.fallCatch=false;
+    clearSwingWebs();
     P.activeSwingHand=null;
   }
   zipTarget=null;
@@ -3291,10 +3194,6 @@ function beginTraversalWallRun(normal,building,incoming){
   P.wallRunDirection.copy(wallMotion);
   P.wallRunEntrySpeed=entrySpeed;
   P.wallRunFromSwing=fromSwing;
-  P.swingGroundPullT=0;
-  P.swingGroundPullAnchor=null;
-  P.swingGroundPullAnchors.left=null;
-  P.swingGroundPullAnchors.right=null;
   P.wallRunMomentum=fromSwing?Math.max(entryVelocity.length(),P.swingPeakFlat,entrySpeed):0;
   P.climbVisualAngle=-Math.atan2(wallMotion.x,Math.abs(wallMotion.y));
   P.vel.copy(wallRight).multiplyScalar(wallMotion.x*entrySpeed);
@@ -3318,9 +3217,7 @@ function resumeSwingFromWall(jumpBoost=false){
     P.wallFlipT=0.65;
   }
   P.state='swing';
-  P.swingPhase=P.vel.y<-1?'descent':(P.swingHasDescended?'ascent':'entry');
-  P.swingPhaseT=0;
-  P.swingLastVy=P.vel.y;
+  P.swingPhase=P.vel.y<0?'descent':'ascent';
   P.swingPeakFlat=Math.max(P.swingPeakFlat,Math.hypot(P.vel.x,P.vel.z));
   P.wallDetachT=0.3;
   P.wallRunAutoT=0;
@@ -3347,7 +3244,7 @@ function jumpFromWallEdge(right,direction,speed){
 
 function tryWebshot(){
   if(P.state==='downed' || P.state==='defeated') return;
-  P.webshotPoseT=0.34;
+  P.webshotPoseT=0.46;
   fireWebshot();
   playSfx('web');
   pulse('abWebshot');
@@ -3440,6 +3337,7 @@ function beginComboChain(defeated){
     zipEnemyTarget=best;
     zipTarget=best.mesh.position.clone().add(new THREE.Vector3(0,0.8,0));
     zipDir=zipTarget.clone().sub(P.pos).normalize();
+    P.zipAimPoint.copy(zipTarget);P.zipPoseT=0.28;
     P.state='zip';
   } else {
     comboChainMode='pull';
@@ -3472,6 +3370,8 @@ function damagePlayer(amount, grace=0.65, ignoreInvuln=false){
   if((P.invuln>0 && !ignoreInvuln) || P.state==='downed' || P.state==='defeated') return false;
   P.hp = Math.max(0, P.hp-amount);
   P.lastDamageT=4;
+  P.hitReactT=0.4;
+  P.hitReactSide*=-1;
   P.invuln = grace;
   playSfx('hurt');
   flashDamage();
@@ -3481,17 +3381,8 @@ function damagePlayer(amount, grace=0.65, ignoreInvuln=false){
     P.gliding=false;
     P.pendingFallDamage=0;
     P.recoveryT=0;
-    P.swingWebs.left.anchor=null;
-    P.swingWebs.right.anchor=null;
-    P.swingWebs.left.physicsPivot=null;
-    P.swingWebs.right.physicsPivot=null;
-    P.swingWebs.left.fallCatch=false;
-    P.swingWebs.right.fallCatch=false;
-    P.swingGroundPullT=0;
-    P.swingGroundPullAnchor=null;
-    P.swingGroundPullAnchors.left=null;
-    P.swingGroundPullAnchors.right=null;
-    P.activeSwingHand=null;
+    clearSwingWebs();
+            P.activeSwingHand=null;
     P.vel.set(0,0,0);
     combatTarget=null;
     pullTarget=null;
@@ -3542,7 +3433,9 @@ function animatePlayer(dt, moveVec){
   const step=Math.sin(animClock), otherStep=-step;
   const blend=1-Math.exp(-13*dt);
   const pose={torso:{x:0,y:0,z:0},head:{x:0,y:0,z:0},
-    leftArm:{x:0,y:0,z:-0.08},rightArm:{x:0,y:0,z:0.08},
+    // R15 bind pose has both arms out at shoulder height. Hold a relaxed
+    // downward shoulder rotation as the base pose, then layer each action on it.
+    leftArm:{x:0,y:0,z:1.55},rightArm:{x:0,y:0,z:-1.55},
     leftLeg:{x:0,y:0,z:0},rightLeg:{x:0,y:0,z:0},
     leftElbow:0.18,rightElbow:0.18,leftKnee:0.08,rightKnee:0.08,
     rootY:0,rootZ:0,rootPitch:0,rootRoll:0};
@@ -3563,12 +3456,14 @@ function animatePlayer(dt, moveVec){
       pose.leftKnee=pose.rightKnee=0.85;
     }else if(P.jumpCharging){
       const charge=clamp(P.jumpChargeT/MAX_JUMP_CHARGE,0,1);
-      pose.rootY=-0.12-charge*0.22;
-      pose.torso.x=0.13+charge*0.14;
-      pose.leftArm.x=pose.rightArm.x=-0.35-charge*0.2;
-      pose.leftArm.z=-0.24;pose.rightArm.z=0.24;
-      pose.leftLeg.x=pose.rightLeg.x=0.32+charge*0.22;
-      pose.leftKnee=pose.rightKnee=0.48+charge*0.4;
+      pose.rootY=-0.18-charge*0.45;
+      pose.rootPitch=0.08+charge*0.2;
+      pose.torso.x=0.2+charge*0.3;
+      pose.leftArm.x=pose.rightArm.x=0.15+charge*0.28;
+      pose.leftArm.z=1.2-charge*0.12;pose.rightArm.z=-1.2+charge*0.12;
+      pose.leftElbow=pose.rightElbow=0.42+charge*0.35;
+      pose.leftLeg.x=pose.rightLeg.x=0.72+charge*0.42;
+      pose.leftKnee=pose.rightKnee=0.88+charge*0.55;
     }else if(P.landPoseT>0){
       const impact=clamp(P.landPoseT/0.22,0,1);
       pose.rootY=-0.22*impact;pose.torso.x=0.27*impact;
@@ -3577,52 +3472,53 @@ function animatePlayer(dt, moveVec){
       pose.leftKnee=pose.rightKnee=0.7*impact;
     }else if(moving){
       const sprint=running?1:0;
-      const stride=(0.48+sprint*0.36)*clamp(flatSpeed/(running?12:7),0.55,1.12);
-      pose.rootY=Math.abs(step)*(0.025+sprint*0.045);
-      pose.torso.x=-0.05-sprint*0.16;
+      const stride=(0.68+sprint*0.45)*clamp(flatSpeed/(running?12:7),0.55,1.12);
+      pose.rootY=Math.abs(step)*(0.035+sprint*0.06);
+      pose.rootPitch=-0.08-sprint*0.17;
+      pose.torso.x=-0.07-sprint*0.2;
       pose.torso.y=step*(0.025+sprint*0.07);
       pose.torso.z=step*(0.025+sprint*0.055)-lateral*0.08;
       pose.head.y=-pose.torso.y*0.4;
-      pose.leftArm.x=step*stride*0.72;
-      pose.rightArm.x=otherStep*stride*0.72;
+      pose.leftArm.x=step*stride*(0.34+sprint*0.14);
+      pose.rightArm.x=otherStep*stride*(0.34+sprint*0.14);
+      pose.leftArm.z=1.55+step*0.08;
+      pose.rightArm.z=-1.55-otherStep*0.08;
       pose.leftElbow=0.38+sprint*0.18;
       pose.rightElbow=pose.leftElbow;
-      pose.leftLeg.x=otherStep*stride;
-      pose.rightLeg.x=step*stride;
-      pose.leftKnee=0.1+Math.max(0,step)*0.55;
-      pose.rightKnee=0.1+Math.max(0,otherStep)*0.55;
+      pose.leftLeg.x=otherStep*stride*1.05;
+      pose.rightLeg.x=step*stride*1.05;
+      pose.leftKnee=0.08+Math.max(0,step)*0.68;
+      pose.rightKnee=0.08+Math.max(0,otherStep)*0.68;
       pose.rootRoll=-lateral*0.08-diagonalStrafe*0.09;
       pose.torso.y+=diagonalStrafe*0.11;
       pose.head.y-=diagonalStrafe*0.055;
     }else{
-      pose.rootY=sway*0.012;
-      pose.leftArm.x=pose.rightArm.x=-0.03+sway*0.012;
-      pose.head.x=-sway*0.012;
+      pose.rootY=sway*0.024;
+      pose.leftArm.x=pose.rightArm.x=-0.045+sway*0.03;
+      pose.torso.x=sway*0.022;
+      pose.head.x=-sway*0.025;
     }
   }else if(P.state==='swing'){
     const entry=P.swingPhase==='entry';
-    const fast=clamp((speed-8)/38,0,1);
-    const pull=P.swingGroundPullT>0;
-    pose.rootPitch=-0.08-fast*0.23-vertical*0.2;
-    pose.rootRoll=clamp(-lateral*0.28,-0.28,0.28);
-    pose.torso.x=-0.1-vertical*0.18;
-    pose.torso.z=-lateral*0.28;
-    pose.head.x=0.1+vertical*0.08;
-    pose.leftArm.x=P.swingWebs.left.anchor||pull?-1.05:-0.2;
-    pose.rightArm.x=P.swingWebs.right.anchor||pull?-1.05:-0.2;
-    pose.leftArm.z=P.swingWebs.left.anchor||pull?-0.8:-0.32;
-    pose.rightArm.z=P.swingWebs.right.anchor||pull?0.8:0.32;
-    pose.leftElbow=P.swingWebs.left.anchor||pull?0.1:0.72;
-    pose.rightElbow=P.swingWebs.right.anchor||pull?0.1:0.72;
-    // A long, asymmetric trail reads as velocity; climbing the arc folds the knees.
-    const tuck=clamp((vertical+0.15)*0.75,0,0.8);
-    pose.leftLeg.x=(entry?0.58:0.38)+fast*0.18+tuck*0.3;
-    pose.rightLeg.x=(entry?-0.18:-0.32)+fast*0.12+tuck*0.16;
-    pose.leftLeg.z=-0.25-lateral*0.12;
-    pose.rightLeg.z=0.19-lateral*0.12;
-    pose.leftKnee=0.58+tuck*0.34;
-    pose.rightKnee=0.2+tuck*0.24;
-    pose.torso.y=P.activeSwingHand==='left'?-0.1:0.1;
+    const pumping=P.swingPumping?1:0;
+    const cycle=Math.sin(P.swingAge*(pumping?5.4:2.6));
+    pose.rootPitch=-0.08-vertical*0.22-cycle*pumping*0.12;
+    pose.rootRoll=clamp(-lateral*0.24,-0.24,0.24);
+    pose.torso.x=entry?0.12:-0.12-cycle*pumping*0.14;
+    pose.torso.z=-lateral*0.2;
+    pose.head.x=0.08+vertical*0.06;
+    pose.leftArm.x=-0.72;pose.rightArm.x=-0.72;
+    pose.leftElbow=pose.rightElbow=0.18;
+    const activeLeft=P.activeSwingHand==='left';
+    if(activeLeft){pose.leftArm.z=0;pose.rightArm.z=-0.62;}
+    else{pose.rightArm.z=0;pose.leftArm.z=0.62;}
+    const tuck=clamp(0.35+Math.max(0,vertical)*0.28+pumping*Math.abs(cycle)*0.22,0.2,0.85);
+    pose.leftLeg.x=0.28+cycle*pumping*0.18;
+    pose.rightLeg.x=0.18-cycle*pumping*0.18;
+    pose.leftLeg.z=-0.12;pose.rightLeg.z=0.12;
+    pose.leftKnee=0.38+tuck*0.38;
+    pose.rightKnee=0.3+tuck*0.34;
+    pose.torso.y=activeLeft?-0.12:0.12;
   }else if(P.state==='air'){
     if(P.diving){
       pose.rootPitch=1.13;pose.rootRoll=-lateral*0.12;
@@ -3662,10 +3558,17 @@ function animatePlayer(dt, moveVec){
       pose.torso.x=-0.12;pose.head.x=0.07;
       pose.leftArm.x=-0.25-rise*0.18;
       pose.rightArm.x=-0.12-rise*0.12;
-      pose.leftArm.z=-0.38;pose.rightArm.z=0.34;
+      pose.leftArm.z=-0.28;pose.rightArm.z=0.28;
       pose.leftElbow=0.35;pose.rightElbow=0.42;
       pose.leftLeg.x=0.45;pose.rightLeg.x=-0.04;
       pose.leftKnee=0.72;pose.rightKnee=0.23;
+      if(r15ChargedJumpStrength>0.2){
+        const charge=clamp(r15ChargedJumpStrength,0,1);
+        pose.leftArm.x-=charge*0.22;pose.rightArm.x-=charge*0.18;
+        pose.leftLeg.x+=charge*0.18;pose.rightLeg.x-=charge*0.08;
+        pose.leftKnee+=charge*0.12;pose.rightKnee+=charge*0.08;
+        pose.rootPitch-=charge*0.1;
+      }
     }else{
       const fall=clamp(-P.vel.y/28,0,1);
       const clearance=P.pos.y-heightAt(P.pos.x,P.pos.z,P.pos.y+2);
@@ -3674,7 +3577,7 @@ function animatePlayer(dt, moveVec){
       pose.torso.x=-0.1;pose.head.x=0.13;
       pose.leftArm.x=0.18+fall*0.18;
       pose.rightArm.x=0.12+fall*0.22;
-      pose.leftArm.z=-0.24;pose.rightArm.z=0.24;
+      pose.leftArm.z=-0.45;pose.rightArm.z=0.45;
       pose.leftElbow=0.48+fall*0.18;
       pose.rightElbow=0.48+fall*0.18;
       pose.leftLeg.x=0.05+prepare*0.32;
@@ -3682,7 +3585,7 @@ function animatePlayer(dt, moveVec){
       pose.leftKnee=0.16+prepare*0.72;
       pose.rightKnee=0.2+prepare*0.65;
     }
-  }else if(P.state==='zip'){
+  }else if(P.state==='zip'||P.zipPoseT>0){
     pose.rootPitch=-0.33;pose.rootRoll=-lateral*0.11;
     pose.torso.x=-0.18;pose.head.x=0.12;
     pose.leftArm.x=pose.rightArm.x=-1.1;
@@ -3714,7 +3617,7 @@ function animatePlayer(dt, moveVec){
       pose.torso.x=-0.1;
       pose.leftArm.x=-1.13+step*0.34;
       pose.rightArm.x=-1.13-step*0.34;
-      pose.leftArm.z=-0.42;pose.rightArm.z=0.42;
+      pose.leftArm.z=-1.1;pose.rightArm.z=1.1;
       pose.leftElbow=pose.rightElbow=0.42;
       pose.leftLeg.x=-0.58-step*0.29;
       pose.rightLeg.x=-0.58+step*0.29;
@@ -3725,7 +3628,7 @@ function animatePlayer(dt, moveVec){
       pose.rootY=-0.05+sway*0.01;
       pose.torso.x=-0.1;
       pose.leftArm.x=-1.36;pose.rightArm.x=-1.3;
-      pose.leftArm.z=-0.25;pose.rightArm.z=0.25;
+      pose.leftArm.z=-1.32;pose.rightArm.z=1.32;
       pose.leftElbow=pose.rightElbow=0.55;
       pose.leftLeg.x=0.48;pose.rightLeg.x=0.55;
       pose.leftKnee=pose.rightKnee=0.68;
@@ -3747,9 +3650,9 @@ function animatePlayer(dt, moveVec){
     pose.torso.y=(right?-1:1)*hit*0.22;
   }
   if(P.webshotPoseT>0 && P.state!=='downed' && P.state!=='defeated'){
-    const shot=Math.sin(clamp(1-P.webshotPoseT/0.34,0,1)*Math.PI);
-    pose.rightArm.x=-1.3-shot*0.32;pose.rightElbow=0.14;
-    pose.leftArm.x=-0.42;pose.torso.y=-0.16*shot;
+    const shot=Math.sin(clamp(1-P.webshotPoseT/0.46,0,1)*Math.PI);
+    pose.rightArm.x=-1.5-shot*0.42;pose.rightElbow=0.08;
+    pose.leftArm.x=-0.58;pose.leftElbow=0.3;pose.torso.y=-0.2*shot;
   }
   if(P.pullPoseT>0 && P.state!=='downed' && P.state!=='defeated'){
     const pull=Math.sin(clamp(1-P.pullPoseT/0.5,0,1)*Math.PI);
@@ -3762,9 +3665,19 @@ function animatePlayer(dt, moveVec){
     pose.leftArm.z=-0.18;pose.rightArm.z=0.18;
     pose.leftElbow=pose.rightElbow=1.35;
   }
+  if(P.hitReactT>0 && P.state!=='downed' && P.state!=='defeated' && !P.blocking){
+    const hit=clamp(P.hitReactT/0.4,0,1);
+    pose.rootRoll=P.hitReactSide*0.28*hit;
+    pose.rootPitch=0.12*hit;
+    pose.torso.z=P.hitReactSide*0.34*hit;
+    pose.head.y=-P.hitReactSide*0.18*hit;
+    pose[P.hitReactSide>0?'leftArm':'rightArm'].x=-1.05*hit;
+    pose[P.hitReactSide>0?'leftElbow':'rightElbow']=1.15*hit;
+  }
   // Smooth the root and each joint toward one complete pose. The web shoulder
   // is then aimed at the anchor; the strand starts at that animated hand.
   playerRig.position.z=THREE.MathUtils.lerp(playerRig.position.z,pose.rootZ,blend);
+  playerRig.position.y=THREE.MathUtils.lerp(playerRig.position.y,PLAYER_RIG_GROUND_OFFSET+pose.rootY,blend);
   playerRig.rotation.x=THREE.MathUtils.lerp(playerRig.rotation.x,pose.rootPitch,blend);
   const rollDelta=Math.atan2(Math.sin(pose.rootRoll-playerRig.rotation.z),Math.cos(pose.rootRoll-playerRig.rotation.z));
   playerRig.rotation.z+=rollDelta*blend;
@@ -3776,23 +3689,25 @@ function animatePlayer(dt, moveVec){
   blendPart(legL,basePose.legL,pose.leftLeg,zero,blend);
   blendPart(legR,basePose.legR,pose.rightLeg,zero,blend);
   if(!r15Ready)return;
-  if(tickR15Clips(dt,moveVec,flatSpeed)){
-    // Advanced traversal effects and combat remain procedural overlays so
-    // swinging attaches to the correct hand and combat still responds instantly.
-    const upperBodyOverride=P.meleeT>0||P.webshotPoseT>0||P.pullPoseT>0||P.blocking;
-    if(upperBodyOverride){
-      applyR15Bone('UpperTorso',{x:-pose.torso.x,y:pose.torso.y,z:pose.torso.z},blend);
-      for(const hand of ['left','right']){
-        applyR15VisualBone(r15VisualBone[hand+'UpperArm'],pose[hand+'Arm'],blend);
-        applyR15VisualBone(r15VisualBone[hand+'LowerArm'],{x:-pose[hand+'Elbow'],y:0,z:0},blend);
-      }
-    }
+  const mixerDriven=tickR15Clips(dt,moveVec,flatSpeed);
+  if(mixerDriven){
+    // Keep every authored clip visible, then layer a distinct per-state pose
+    // over it: stride accents, wall grip, jump anticipation, air tuck, recoil,
+    // web reach and recovery all use the same articulated joints.
+    const poseWeight=P.state==='ground'&&!moving?1:P.state==='ground'?1:1;
+    layerR15PlayerPose(pose,poseWeight);
+    if(P.webshotPoseT>0) aimR15ArmToward('right',P.webshotAimPoint,dt);
+    if(P.state==='zip'&&zipTarget) P.zipAimPoint.copy(zipTarget);
+    if(P.state==='zip'||P.zipPoseT>0) aimR15ArmToward('right',P.zipAimPoint,dt);
     if(P.state==='swing'){
       aimR15SwingArm('left',dt);
       aimR15SwingArm('right',dt);
     }
     return;
   }
+  // When the GLB mixer is active, its locomotion and traversal clips own the
+  // R15 joints. Applying the procedural fallback pose here would reset every
+  // animated joint to its rest quaternion on each frame and hide those clips.
   applyR15Bone('UpperTorso',{x:-pose.torso.x,y:pose.torso.y,z:pose.torso.z},blend);
   applyR15Bone('Head',{x:-pose.head.x,y:pose.head.y,z:pose.head.z},blend);
   for(const hand of ['left','right']){
@@ -3818,6 +3733,7 @@ const WALK_SPEED = 6.5;
 
 function launchChargedJump(){
   const charge=THREE.MathUtils.clamp(P.jumpChargeT/MAX_JUMP_CHARGE,0,1);
+  r15ChargedJumpStrength=charge;
   const jumpingFromWall=P.state==='climb';
   const wallNormal=jumpingFromWall&&P.climbNormal?P.climbNormal.clone():null;
   if(jumpingFromWall){
@@ -3936,7 +3852,10 @@ function stepPlayer(dt,visualDt=dt){
   P.wallRunAutoT=Math.max(0,P.wallRunAutoT-dt);
   P.meleeT=Math.max(0,P.meleeT-dt);
   P.jumpPoseT=Math.max(0,P.jumpPoseT-dt);
+  P.zipPoseT=Math.max(0,P.zipPoseT-dt);
   P.webshotPoseT=Math.max(0,P.webshotPoseT-dt);
+  P.hitReactT=Math.max(0,P.hitReactT-dt);
+  if(P.jumpPoseT===0) r15ChargedJumpStrength=0;
   P.pullPoseT=Math.max(0,P.pullPoseT-dt);
   P.landPoseT=Math.max(0,P.landPoseT-dt);
   P.invuln = Math.max(0, P.invuln-dt);
@@ -3965,10 +3884,7 @@ function stepPlayer(dt,visualDt=dt){
   if(P.swingWebs.left.anchor && P.swingWebs.right.anchor){
     const keep=P.activeSwingHand || 'left';
     const discard=keep==='left'?'right':'left';
-    P.swingWebs[discard].anchor=null;
-    P.swingWebs[discard].physicsPivot=null;
-    P.swingWebs[discard].fallCatch=false;
-    P.swingWebs[discard].auto=false;
+    P.swingWebs[discard].anchor=null;P.swingWebs[discard].length=0;
   }
   if(P.activeSwingHand && !P.swingWebs[P.activeSwingHand].anchor) P.activeSwingHand=null;
 
@@ -4100,156 +4016,9 @@ function stepPlayer(dt,visualDt=dt){
   else if(P.state==='swing'){
     progress.swingDistance+=P.vel.length()*dt;
     const missionBucket=Math.floor(progress.swingDistance/25);
-    if(missionBucket!==lastSwingMissionBucket){
-      lastSwingMissionBucket=missionBucket;
-      updateMissionUI();
-    }
+    if(missionBucket!==lastSwingMissionBucket){lastSwingMissionBucket=missionBucket;updateMissionUI();}
     P.swingHistoryT=1;
-    P.swingAge+=dt;
-    P.swingPhaseT+=dt;
-    P.swingPeakFlat=Math.max(P.swingPeakFlat,Math.hypot(P.vel.x,P.vel.z));
-    const previousVy=P.vel.y;
-    P.vel.y += GRAVITY*dt;
-    let activeWebs=[P.swingWebs.left,P.swingWebs.right].filter(web=>web.anchor);
-    if(!activeWebs.length){
-      P.state='air';
-      P.swingAssisted=false;
-    } else {
-    let constraint=swingConstraint(activeWebs);
-    activeWebs.forEach(web=>{
-      if(!web.fallCatch || !web.physicsPivot) return;
-      // A forward rooftop below the player initially creates slack. Take that
-      // slack up without applying force so the first outward part of the fall
-      // immediately becomes a taut, energy-preserving pendulum.
-      const catchDistance=P.pos.distanceTo(web.physicsPivot);
-      if(catchDistance<web.length){
-        web.length=catchDistance;
-        web.targetLength=Math.min(web.targetLength,catchDistance);
-      }
-    });
-    constraint=swingConstraint(activeWebs);
-    const radial=P.pos.clone().sub(constraint.anchor).normalize();
-    const forwardTangent=cameraForwardFlat();
-    forwardTangent.addScaledVector(radial,-forwardTangent.dot(radial));
-
-    // Take up at most the limited attachment slack at the native build's rate.
-    activeWebs.forEach(web=>{
-      if(web.length>web.targetLength) web.length=Math.max(web.targetLength,web.length-SWING_ATTACH_REEL_RATE*dt);
-    });
-    constraint=swingConstraint(activeWebs);
-
-    // One short launch impulse is the only assisted part of a ground start.
-    // Once airborne, gravity plus the rope constraint form an ordinary
-    // pendulum: no lane spring, automatic pumping, lift or continuous reeling.
-    if(P.swingGroundPullT>0){
-      P.swingGroundPullT=Math.max(0,P.swingGroundPullT-dt);
-      P.vel.y+=9*dt;
-      if(forwardTangent.lengthSq()>0.001){
-        P.vel.addScaledVector(forwardTangent.normalize(),5*dt);
-      }
-    }
-
-    if(P.swingPhase==='entry'){
-      if(P.vel.y<-0.75 || (P.swingPhaseT>=SWING_ENTRY_MAX_TIME && P.vel.y<=0.5)){
-        P.swingHasDescended=true;
-        setSwingPhase('descent');
-      }
-    }
-
-    if(P.swingPhase==='descent'){
-      if(P.vel.y<-0.5) P.swingHasDescended=true;
-    } else if(P.swingPhase==='ascent'){
-      P.swingPeakRise=Math.max(P.swingPeakRise,P.vel.y);
-    }
-
-    // A slack strand cannot redirect falling momentum. Use ordinary air input
-    // until the next step reaches the rope radius, then steer along the arc.
-    const nextRopeDistance=P.pos.clone().addScaledVector(P.vel,dt).distanceTo(constraint.anchor);
-    if(nextRopeDistance>=constraint.length-0.05) steerSwingVelocity(radial,mv,dt);
-    else if(mv.lengthSq()>0.001) P.vel.addScaledVector(mv,AIR_CONTROL*dt);
-
-    // As the bottom of the arc approaches a surface, reel the strand in
-    // gradually. The shorter radius pulls the player upward through the rope
-    // constraint and stores height for the following downswing; it does not
-    // inject an artificial upward velocity.
-    const predictedSwingPos=P.pos.clone().addScaledVector(P.vel,dt);
-    const predictedGround=heightAt(predictedSwingPos.x,predictedSwingPos.z,predictedSwingPos.y+2);
-    const predictedClearance=predictedSwingPos.y-predictedGround;
-    if(predictedClearance<SWING_GROUND_REEL_START && constraint.anchor.y>predictedGround+SWING_MIN_GROUND_CLEARANCE+3){
-      const reelDanger=THREE.MathUtils.clamp(
-        (SWING_GROUND_REEL_START-predictedClearance)/(SWING_GROUND_REEL_START-SWING_MIN_GROUND_CLEARANCE),0,1
-      );
-      const reelAmount=SWING_GROUND_REEL_RATE*(0.25+reelDanger*0.75)*dt;
-      activeWebs.forEach(web=>{
-        // Slack carries no tension. Take it up to the predicted position before
-        // applying the bounded safety reel, rather than winding empty rope
-        // while the player slides along the ground under a distant anchor.
-        const distance=predictedSwingPos.distanceTo(web.physicsPivot||web.anchor);
-        web.length=Math.max(SWING_MIN_RANGE,Math.min(web.length,distance)-reelAmount);
-        web.targetLength=Math.min(web.targetLength,web.length);
-      });
-      constraint=swingConstraint(activeWebs);
-    }
-    const beforeSwingMove = P.pos.clone();
-    P.pos.addScaledVector(P.vel, dt);
-    const constrainedWebs=[P.swingWebs.left,P.swingWebs.right].filter(web=>web.anchor);
-    enforceSwingConstraint(constrainedWebs);
-    const swingImpactVelocity=P.vel.clone();
-    const swingWall=resolveWallCollision(P.pos,beforeSwingMove);
-    if(swingWall){
-      if(P.wallDetachT<=0 && mv.dot(swingWall.normal)<-0.35){
-        // Deliberately steering into a facade enters wall movement. The old
-        // strand is released so a later jump can queue a fresh visible catch.
-        releaseSwing(null,false);
-        P.traversalSwingStarted=false;
-        beginTraversalWallRun(swingWall.normal,swingWall.building,swingImpactVelocity);
-      } else {
-        // A glancing hit keeps sliding instead of forcing an unwanted wall run.
-        P.pos.addScaledVector(swingWall.normal,.08);
-      }
-    }
-    // Numerical fallback only. Normal ground avoidance happens by reeling above;
-    // this catches a large frame or a terrain edge without restoring the old
-    // upward bounce.
-    const landingGround=heightAt(P.pos.x,P.pos.z,P.pos.y+2);
-    if(P.state==='swing' && P.pos.y<landingGround+SWING_MIN_GROUND_CLEARANCE){
-      P.pos.y=landingGround+SWING_MIN_GROUND_CLEARANCE;
-      P.vel.y=Math.max(P.vel.y,0);
-      constrainedWebs.forEach(web=>{
-        if(web.physicsPivot)web.length=Math.max(web.length,P.pos.distanceTo(web.physicsPivot));
-      });
-    }
-    if(P.state==='swing'){
-      const currentVy=P.vel.y;
-      if(P.swingPhase==='entry' && currentVy<-0.75){
-        P.swingHasDescended=true;
-        setSwingPhase('descent');
-      }
-      if(P.swingPhase==='descent'){
-        const crossedBottom=P.swingHasDescended && previousVy<-0.35 && currentVy>=-0.35;
-        if(crossedBottom || (P.swingHasDescended && currentVy>0.9)){
-          P.swingBottomSpeed=P.vel.length();
-          P.swingPeakRise=Math.max(0,currentVy);
-          setSwingPhase('ascent');
-        }
-      }
-      if(P.swingPhase==='ascent'){
-        P.swingPeakRise=Math.max(P.swingPeakRise,currentVy);
-        if(currentVy>2.5) P.swingClimbedAfterDescent=true;
-        // Holding the web keeps it attached. Releasing Q/E is the only normal
-        // release, so the player can let go at any point in the arc.
-      }
-      P.swingLastVy=P.vel.y;
-      if(P.swingTelemetry && visualDt>0){
-        P.swingTelemetry.phase=P.swingPhase;
-        const samples=P.swingTelemetry.samples;
-        samples.push({t:P.swingAge,phase:P.swingPhase,y:P.pos.y,vy:P.vel.y,
-          speed:P.vel.length(),flat:Math.hypot(P.vel.x,P.vel.z),rope:constraint.length,
-          clearance:P.pos.y-heightAt(P.pos.x,P.pos.z,P.pos.y+2)});
-        if(samples.length>240) samples.shift();
-      }
-    }
-    }
+    updateSwingPendulum(dt,mv);
   }
   else if(P.state==='zip'){
     if(zipEnemyTarget && zipEnemyTarget.alive){
@@ -4264,6 +4033,7 @@ function stepPlayer(dt,visualDt=dt){
       const completesCombo=comboChainMode==='zip' && comboChainTarget===arrivedEnemy;
       const exitDir = zipDir && zipDir.lengthSq()>0.001 ? zipDir : new THREE.Vector3(Math.sin(P.facing),0,Math.cos(P.facing));
       P.state='air';
+      P.zipPoseT=Math.max(P.zipPoseT,0.18);
       P.vel.copy(exitDir).multiplyScalar(18);
       zipTarget = null;
       zipDir = null;
@@ -4427,11 +4197,12 @@ function stepPlayer(dt,visualDt=dt){
 
     const groundH = heightAt(P.pos.x,P.pos.z, P.pos.y+1.5);
     if(P.pos.y<=groundH){
+      const landedFromAir=WebWeaversAnimation.isLandingTransition(P.state,true);
       const landingVelocity=P.vel.clone();
       const landingSpeed=Math.abs(P.vel.y);
       P.pos.y=groundH; P.vel.y=0;
       P.state='ground'; P.gliding=false;
-      if(landingSpeed>4) P.landPoseT=0.22;
+      if(landedFromAir) P.landPoseT=THREE.MathUtils.clamp(0.12+landingSpeed*0.012,0.12,0.36);
       // Falling is never punished with health loss. A recent swing instead
       // opens a short Space recovery window that preserves travel momentum.
       if(P.swingHistoryT>0 && landingSpeed>5){
@@ -4518,6 +4289,14 @@ function updateProjectiles(dt){
     const travel=WEBSHOT_SPEED*dt;
     p.pos.addScaledVector(p.dir,travel);
     if(p.mesh) p.mesh.position.copy(p.pos);
+    if(p.strand){
+      const start=r15Ready?visibleWebHandWorld('right',player):player.position.clone().add(new THREE.Vector3(0,1.3,0));
+      const vertices=p.strand.geometry.attributes.position;
+      vertices.setXYZ(0,start.x,start.y,start.z);
+      vertices.setXYZ(1,p.pos.x,p.pos.y,p.pos.z);
+      vertices.needsUpdate=true;
+      p.strand.geometry.computeBoundingSphere();
+    }
     let hit=false;
     for(const e of enemies){
       if(!e.alive) continue;
@@ -5285,14 +5064,10 @@ function tick(){
   const leftOrigin=visibleWebHandWorld('left',handL);
   const rightOrigin=visibleWebHandWorld('right',handR);
   const swingWebVisible=P.state==='swing' || (P.state==='climb' && P.wallRunFromSwing);
-  if(swingWebVisible && P.swingGroundPullT>0 && P.swingGroundPullAnchors.left){
-    setSwingRope(ropeLine,leftOrigin,P.swingGroundPullAnchors.left);
-  } else if(swingWebVisible && P.swingWebs.left.anchor){
+  if(swingWebVisible && P.swingWebs.left.anchor){
     setSwingRope(ropeLine,leftOrigin,P.swingWebs.left.anchor);
   } else ropeLine.visible=false;
-  if(swingWebVisible && P.swingGroundPullT>0 && P.swingGroundPullAnchors.right){
-    setSwingRope(ropeLineRight,rightOrigin,P.swingGroundPullAnchors.right);
-  } else if(swingWebVisible && P.swingWebs.right.anchor){
+  if(swingWebVisible && P.swingWebs.right.anchor){
     setSwingRope(ropeLineRight,rightOrigin,P.swingWebs.right.anchor);
   } else ropeLineRight.visible=false;
   if(P.state==='zip' && zipTarget){
@@ -5317,30 +5092,78 @@ function tick(){
   if((hudFrame&1)===0) updateAbilityCooldownUI();
 
   renderer.render(scene, camera);
+  const qaBadge=document.getElementById('wwAnimationQa');
+  if(qaBadge){
+    const clip=r15CurrentClip.replace(/^WW_/, '');
+    const clips=(qaBadge.dataset.clips||'').split('>').filter(Boolean);
+    if(clip&&clips.at(-1)!==clip)clips.push(clip);
+    qaBadge.dataset.clips=clips.slice(-8).join('>');
+    const overlays=[];
+    if(P.jumpCharging)overlays.push('charge');
+    if(P.jumpPoseT>0.08)overlays.push('jump');
+    if(P.gliding)overlays.push('glide');
+    if(P.diving)overlays.push('dive');
+    if(P.zipPoseT>0||P.state==='zip')overlays.push('zip');
+    if(P.webshotPoseT>0)overlays.push('shot');
+    if(P.hitReactT>0)overlays.push('hit');
+    qaBadge.textContent=`${P.state} · ${clip} · ${overlays.join(',')||'none'} · move:${r15QAMovement} speed:${r15QAFlatSpeed.toFixed(1)} land:${P.landPoseT.toFixed(2)}/${r15LandingT.toFixed(2)} · ${qaBadge.dataset.clips} ${qaBadge.dataset.target||''}`;
+  }
 }
 if(new URLSearchParams(location.search).has('qa')){
+  const qaBadge=document.createElement('output');
+  qaBadge.id='wwAnimationQa';
+  qaBadge.setAttribute('aria-label','Animation test status');
+  qaBadge.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;padding:5px 10px;border:1px solid #fff;border-radius:5px;background:#101722;color:#fff;font:700 12px monospace;pointer-events:none';
+  document.body.appendChild(qaBadge);
+  const qaSwingButton=document.createElement('button');
+  qaSwingButton.type='button';qaSwingButton.textContent='TEST SWING';
+  qaSwingButton.setAttribute('aria-label','Start a test swing');
+  qaSwingButton.style.cssText='position:fixed;left:8px;top:8px;z-index:10000;padding:7px 10px;border:2px solid #111;border-radius:6px;background:#fff29a;color:#111;font:700 12px system-ui;cursor:pointer';
+  qaSwingButton.addEventListener('click',()=>window.__webWeaversQA?.syntheticSwing());
+  document.body.appendChild(qaSwingButton);
+  const qaTargetButton=document.createElement('button');
+  qaTargetButton.type='button';qaTargetButton.textContent='TARGET SWING';
+  qaTargetButton.setAttribute('aria-label','Try a real swing target');
+  qaTargetButton.style.cssText='position:fixed;left:8px;top:48px;z-index:10000;padding:7px 10px;border:2px solid #111;border-radius:6px;background:#d7eaff;color:#111;font:700 12px system-ui;cursor:pointer';
+  qaTargetButton.addEventListener('click',()=>{
+    startGame();
+    const targetBuilding=buildingMeshes.filter(b=>!b.worldOnly&&b.h>18)
+      .sort((a,b)=>Math.hypot((a.minX+a.maxX)*.5-P.pos.x,(a.minZ+a.maxZ)*.5-P.pos.z)-
+        Math.hypot((b.minX+b.maxX)*.5-P.pos.x,(b.minZ+b.maxZ)*.5-P.pos.z))[0];
+    if(!targetBuilding){qaBadge.dataset.target='no test building';return;}
+    const centerX=(targetBuilding.minX+targetBuilding.maxX)*.5;
+    const centerZ=(targetBuilding.minZ+targetBuilding.maxZ)*.5;
+    const sideX=targetBuilding.minX-24;
+    P.pos.set(sideX,heightAt(sideX,centerZ,2),centerZ);
+    P.vel.set(0,0,0);P.state='ground';P.gliding=false;P.activeSwingHand=null;
+    P.cooldowns.swing=0;P.facing=Math.atan2(centerX-P.pos.x,centerZ-P.pos.z);
+    yaw=P.facing;pitch=0.12;player.rotation.y=P.facing;
+    updateCamera(1/30);
+    const left=findAssistedSwingAnchor('left',null);
+    const right=findAssistedSwingAnchor('right',null);
+    const chosen=left||right;
+    const hand=left?'left':'right';
+    const attached=chosen&&trySwing(hand,hand==='left'?'abSwingLeft':'abSwingRight',chosen);
+    qaBadge.dataset.target=attached?'real city anchor attached':'no valid city anchor';
+  });
+  document.body.appendChild(qaTargetButton);
   window.__webWeaversQA={
     start:startGame,
     syntheticSwing(){
       startGame();
-      P.pos.copy(PLAYER_SPAWN).add(new THREE.Vector3(0,28,0));
+      P.pos.copy(PLAYER_SPAWN).add(new THREE.Vector3(0,24,0));
       cameraLead.set(0,0,0);
-      P.vel.set(0,-3,-20);
+      P.vel.set(0,-3,20);
       P.state='swing';
       P.activeSwingHand='left';
       const web=P.swingWebs.left;
       web.anchor=P.pos.clone().add(new THREE.Vector3(-8,30,-24));
-      web.physicsPivot=web.anchor.clone();
       web.length=P.pos.distanceTo(web.anchor);
-      web.targetLength=web.length-7;
-      web.fallCatch=false;
-      P.swingAssisted=true;
-      P.swingPhase='descent';
-      P.swingHasDescended=true;
-      P.swingAge=P.swingPhaseT=0;
+
+      P.swingPhase='entry';
+          P.swingAge=0;
       P.swingPeakFlat=Math.hypot(P.vel.x,P.vel.z);
-      P.swingBottomSpeed=0;
-      return this.snapshot();
+          return this.snapshot();
     },
     setInput(code,on){keys[code]=on;},
     release(){releaseSwing(null,true);},
@@ -5353,7 +5176,9 @@ if(new URLSearchParams(location.search).has('qa')){
     snapshot(){
       const web=P.activeSwingHand?P.swingWebs[P.activeSwingHand]:null;
       return {state:P.state,phase:P.swingPhase,pos:P.pos.toArray(),vel:P.vel.toArray(),speed:P.vel.length(),
-        ropeLength:web?.length||0,anchorDistance:web?.anchor?P.pos.distanceTo(web.anchor):0,activeHand:P.activeSwingHand};
+        targetResult:qaBadge.dataset.target||'',ropeLength:web?.length||0,anchorDistance:web?.anchor?P.pos.distanceTo(web.anchor):0,activeHand:P.activeSwingHand,
+        animation:{ready:r15Ready,clip:r15CurrentClip.replace(/^WW_/,''),clipCount:r15Actions.size},
+        traversal:{jumpCharging:P.jumpCharging,gliding:P.gliding,diving:P.diving,zipPoseT:P.zipPoseT,webshotPoseT:P.webshotPoseT,hitReactT:P.hitReactT}};
     }
   };
 }
