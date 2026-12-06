@@ -12,6 +12,9 @@ const shoulders = {
 
 function addArmPoses(geometry, name) {
   const [shoulderX, shoulderY, band] = shoulders[name];
+  const restYaw = { BLINKY: .72, PINKY: .78, INKY: 0, CLYDE: .92 }[name];
+  const forwardPitchAxis = new THREE.Vector3(1, 0, 0);
+  const yawAxis = new THREE.Vector3(0, 1, 0);
   const positions = geometry.attributes.position;
   const normals = geometry.attributes.normal;
   const point = new THREE.Vector3(), normal = new THREE.Vector3();
@@ -25,12 +28,24 @@ function addArmPoses(geometry, name) {
       const side = Math.sign(point.x);
       const outward = THREE.MathUtils.smoothstep(Math.abs(point.x), shoulderX - .035, shoulderX + .065);
       const height = 1 - THREE.MathUtils.smoothstep(Math.abs(point.y - shoulderY), band * .66, band * 1.35);
-      const angle = -side * outward * height * (reaching ? 1.36 : 1.12);
+      const weight = outward * height;
+      const angle = -side * weight * (reaching ? 1.36 : 1.12);
       if (!angle) continue;
       axis.set(0, reaching ? 1 : 0, reaching ? 0 : 1);
       shoulder.set(side * shoulderX, shoulderY, point.z);
-      point.sub(shoulder).applyAxisAngle(axis, angle).add(shoulder);
-      normal.fromBufferAttribute(normals, i).applyAxisAngle(axis, angle);
+      point.sub(shoulder);
+      const restTurn = reaching ? 0 : side * restYaw * weight;
+      point.applyAxisAngle(yawAxis, restTurn).applyAxisAngle(axis, angle);
+      normal.fromBufferAttribute(normals, i).applyAxisAngle(yawAxis, restTurn).applyAxisAngle(axis, angle);
+      if (reaching) {
+        const lift = -1.05 * weight;
+        point.applyAxisAngle(forwardPitchAxis, lift);
+        normal.applyAxisAngle(forwardPitchAxis, lift);
+      } else {
+        point.x += side * .05 * restYaw * weight;
+        point.z -= .085 * restYaw * weight;
+      }
+      point.add(shoulder);
       pose.setXYZ(i, point.x, point.y, point.z);
       shading.setXYZ(i, normal.x, normal.y, normal.z);
     }
