@@ -69,7 +69,11 @@ async function loadForm(name, scared) {
     geometry.translate(-center.x, -center.y, -center.z);
     geometry.scale(1 / height, 1 / height, 1 / height);
     addArmPoses(geometry, name);
-    const mesh = new THREE.Mesh(geometry, part.material);
+    const material = part.material;
+    material.emissive.copy(material.color);
+    material.emissiveMap = material.map;
+    material.emissiveIntensity = .24;
+    const mesh = new THREE.Mesh(geometry, material);
     mesh.castShadow = true;
     form.add(mesh);
   });
