@@ -34,6 +34,7 @@
     if (!byId(id)) return;
     try { localStorage.setItem(recentKey, JSON.stringify([id, ...readRecent().filter(item => item !== id)].slice(0, 4))); }
     catch {}
+    window.RodSpaceAccounts?.saveLibraryState?.("recent", readRecent());
     renderShelves();
   };
   const gameUrl = project => project?.url || "#";
@@ -309,6 +310,13 @@
     const user = window.RodSpaceAccounts?.user;
     const status = document.getElementById("rsSettingsAccountStatus");
     if (status) status.textContent = user ? `Signed in as ${user.displayName || user.email || "Player"}` : "Account: Sign in";
+    if (user && window.RodSpaceAccounts?.ready) {
+      const pinnedState = window.RodSpaceAccounts.getSyncedState?.("pinned", null);
+      const recentState = window.RodSpaceAccounts.getSyncedState?.("recent", null);
+      if (Array.isArray(pinnedState)) localStorage.setItem("rod_space_pins", JSON.stringify(pinnedState.slice(0, 4)));
+      if (Array.isArray(recentState)) localStorage.setItem(recentKey, JSON.stringify(recentState.slice(0, 4)));
+      renderShelves();
+    }
   }
 
   const nav = document.createElement("nav");
@@ -358,7 +366,20 @@
   window.refreshOfflineCards = (...args) => { refreshOfflineCards?.(...args); renderLibrary("downloads"); };
   document.addEventListener("keydown", event => { if (event.key === "/" && !/input|textarea/i.test(document.activeElement?.tagName || "")) { location.hash = "#search"; } });
   window.addEventListener("hashchange", route);
-  window.addEventListener("storage", event => { if (["rod_space_favs", "rod_space_pins"].includes(event.key)) renderLibrary(); });
+  window.addEventListener("storage", event => { if (["rod_space_favs", "rod_space_pins"].includes(event.key)) { renderLibrary(); renderShelves(); } });
+  window.addEventListener("rodspace-library-sync", event => {
+    const key = event.detail?.key;
+    if (key === "pinned" || key === "recent") {
+      const value = window.RodSpaceAccounts?.getSyncedState?.(key, []);
+      if (Array.isArray(value)) localStorage.setItem(key === "pinned" ? "rod_space_pins" : recentKey, JSON.stringify(value.slice(0, 4)));
+      renderShelves(); renderLibrary();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (event.target.closest('button[aria-label^="Pin "],button[aria-label^="Unpin "]')) requestAnimationFrame(() => {
+      try { window.RodSpaceAccounts?.saveLibraryState?.("pinned", JSON.parse(localStorage.getItem("rod_space_pins") || "[]").slice(0, 4)); } catch {}
+    });
+  }, true);
   window.addEventListener("rodspace-offline-updated", () => renderLibrary("downloads"));
   route();
 })();

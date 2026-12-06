@@ -32,6 +32,7 @@
   let lastStatus = "";
   let accountBusy = false;
   let authRevision = 0;
+  let libraryUnsubscribers = [];
   const googleRequest = /^#account=connect-google&uid=([^&]+)$/.exec(globalThis.location?.hash || "");
   let expectedGoogleUid = "";
   try { expectedGoogleUid = googleRequest ? decodeURIComponent(googleRequest[1]) : ""; } catch {}
@@ -82,6 +83,7 @@
       "auth/requires-recent-login": "Confirm your identity again before changing account security.",
       "auth/popup-blocked": "Allow popups for Rod Space, then try again.",
       "auth/popup-closed-by-user": "Google confirmation was cancelled. You can try again.",
+      "auth/account-exists-with-different-credential": "An account already uses this email. Sign in with email, then connect Google in Account settings to keep your saves together.",
       "auth/unverified-email": "Verify your current email before changing it.",
       "auth/unauthorized-domain": "This Rod Space address is not yet enabled for accounts.",
       "permission-denied": "Could not save account data. Please try again."
@@ -124,6 +126,11 @@
       .rs-account-form input{min-width:0;border:1px solid #475569;border-radius:9px;padding:11px 12px;background:#0b1220;color:#fff;font:15px system-ui}
       .rs-account-primary,.rs-account-secondary{border:1px solid #4770a8;border-radius:9px;padding:11px 13px;background:#1d4ed8;color:white;font:750 14px system-ui;cursor:pointer}
       .rs-account-secondary{background:#1f2937;border-color:#475569;color:#e2e8f0}
+      .rs-account-google{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;margin-top:14px;background:#fff;border-color:#cbd5e1;color:#1f2937}
+      .rs-account-google:hover{background:#f1f5f9}
+      .rs-account-google svg{width:18px;height:18px;flex:none}
+      .rs-account-divider{display:flex;align-items:center;gap:12px;margin:14px 0 0;color:#94a3b8;font:600 12px system-ui}
+      .rs-account-divider::before,.rs-account-divider::after{content:"";height:1px;flex:1;background:#334155}
       .rs-account-section{margin-top:20px;padding-top:16px;border-top:1px solid #334155}
       .rs-account-section h3{margin:0 0 8px;font:750 15px system-ui;color:#f8fafc}
       .rs-account-body>.rs-account-status:empty{display:none}
@@ -379,6 +386,8 @@
     const passwordInput = element("input", { name: "password", type: "password", minlength: "6", autocomplete: mode === "create" ? "new-password" : "current-password", required: "" });
     passwordWrap.append(passwordInput);
     const submit = element("button", { class: "rs-account-primary", type: "submit" }, mode === "create" ? "Create account" : "Sign in");
+    const googleButton = element("button", { class: "rs-account-secondary rs-account-google", type: "button" });
+    googleButton.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.88c-.58 2.96-2.27 5.47-4.8 7.16l7.74 6C44.34 38.02 46.98 31.9 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a24 24 0 0 0 0 21.56l7.98-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.82l-7.74-6c-2.13 1.43-4.85 2.27-8.16 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg><span>Continue with Google</span>';
     const status = element("p", { class: "rs-account-status", role: "status" });
     const links = element("div", { class: "rs-account-links" });
     const switchMode = element("button", { class: "rs-account-link", type: "button" }, mode === "create" ? "Already have an account? Sign in" : "New to Rod Space? Create account");
@@ -406,6 +415,18 @@
         modal.render();
       } catch (error) { setStatus(status, messageFor(error)); submit.disabled = false; }
     };
+    googleButton.onclick = async () => {
+      if (googleButton.disabled) return;
+      googleButton.disabled = true;
+      setStatus(status, "", "success");
+      try {
+        const { auth, authSdk } = await firebase;
+        const provider = new authSdk.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        await authSdk.signInWithPopup(auth, provider);
+        modal.hidden = true;
+      } catch (error) { setStatus(status, messageFor(error)); googleButton.disabled = false; }
+    };
     switchMode.onclick = () => { mode = mode === "create" ? "signin" : "create"; modal.render(); };
     reset.onclick = async () => {
       const email = emailInput.value.trim();
@@ -427,7 +448,7 @@
     updatePasswordResetButton(reset);
     if (reset.disabled) startPasswordResetCountdown(reset);
     title.textContent = mode === "create" ? "Create your account" : "Sign in";
-    body.append(form, links, status);
+    body.append(form, element("div", { class: "rs-account-divider", "aria-hidden": "true" }, "or"), googleButton, links, status);
   }
 
   function mountControls() {
@@ -629,6 +650,18 @@
     onChange(fn) { listeners.add(fn); fn({ ...state }); return () => listeners.delete(fn); },
     bindNameInput,
     saveProgress,
+    getSyncedState(key, fallback = null) {
+      try { const raw = localStorage.getItem("rodspace.arcade.library." + key); return raw === null ? fallback : JSON.parse(raw); }
+      catch { return fallback; }
+    },
+    saveLibraryState(key, value) {
+      if (!/^(favorites|pinned|recent)$/.test(String(key))) return;
+      try {
+        localStorage.setItem("rodspace.arcade.library." + key, JSON.stringify(value));
+        localStorage.setItem("rodspace.arcade.sync.library." + key, String(Date.now()));
+      } catch {}
+      saveProgress("library." + key, value);
+    },
     setActiveGame(gameId) { activeGame = gameId || ""; syncSettingsMenu(); if (modal && !modal.hidden && modalView === "stats") modal.render(); if (state.user && activeGame) recordPlay(activeGame); },
     recordHighScore,
     recordWin
@@ -650,18 +683,49 @@
             const snapshot = await dbSdk.getDoc(dbSdk.doc(db, "profiles", state.user.uid));
             if (revision !== authRevision) return;
             if (snapshot.exists()) state.profile = snapshot.data();
-            else if (state.user.displayName) {
-              state.profile = { username: state.user.displayName, gamesPlayed: 0 };
+            else if (state.user.displayName || state.user.email) {
+              const cleanName = String(state.user.displayName || state.user.email.split("@")[0] || "Player").replace(/[^A-Za-z0-9_]/g, "").slice(0, 18);
+              state.profile = { username: cleanName.length >= 3 ? cleanName : "Player", gamesPlayed: 0 };
               await dbSdk.setDoc(dbSdk.doc(db, "profiles", state.user.uid), { ...state.profile, createdAt: dbSdk.serverTimestamp(), updatedAt: dbSdk.serverTimestamp() });
             }
             if (state.profile) {
               const list = await loadStats(state.user.uid);
               syncLocalStats(list);
+              const priorLibraryUid = localStorage.getItem("rodspace.library-owner");
+              if (priorLibraryUid && priorLibraryUid !== state.user.uid) {
+                ["favorites", "pinned", "recent"].forEach(key => {
+                  localStorage.removeItem("rodspace.arcade.library." + key);
+                  localStorage.removeItem("rodspace.arcade.sync.library." + key);
+                });
+              }
+              // Seed first-time account sync from this device's library. Existing
+              // cloud values win on other devices through syncArcadeProgress.
+              const localLibrary = priorLibraryUid && priorLibraryUid !== state.user.uid ? {} : {
+                favorites: localStorage.getItem("rod_space_favs"),
+                pinned: localStorage.getItem("rod_space_pins"),
+                recent: localStorage.getItem("rod_space_recent_games")
+              };
+              Object.entries(localLibrary).forEach(([key, value]) => {
+                const storageKey = "rodspace.arcade.library." + key;
+                if (value !== null && localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, value);
+              });
               await syncArcadeProgress(state.user.uid);
+              localStorage.setItem("rodspace.library-owner", state.user.uid);
+              libraryUnsubscribers.forEach(unsubscribe => unsubscribe());
+              libraryUnsubscribers = ["favorites", "pinned", "recent"].map(key => dbSdk.onSnapshot(
+                dbSdk.doc(db, "profiles", state.user.uid, "saves", "library." + key), snapshot => {
+                  if (!snapshot.exists() || auth.currentUser?.uid !== state.user?.uid) return;
+                  try {
+                    localStorage.setItem("rodspace.arcade.library." + key, snapshot.data().value);
+                    globalThis.dispatchEvent(new CustomEvent("rodspace-library-sync", { detail: { key } }));
+                  } catch {}
+                }
+              ));
               if (activeGame && (userChanged || playedUid !== state.user.uid + ":" + activeGame)) recordPlay(activeGame);
             }
           } catch (error) { state.error = messageFor(error); }
         }
+        else { libraryUnsubscribers.forEach(unsubscribe => unsubscribe()); libraryUnsubscribers = []; }
         if (revision !== authRevision) return;
         state.ready = true;
         resolveReady();

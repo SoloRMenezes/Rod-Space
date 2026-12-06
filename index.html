@@ -181,7 +181,7 @@
       </div>
     </footer>
 
-    <script src="rod-space-account.js?v=6"></script>
+    <script src="rod-space-account.js?v=8"></script>
     <script src="offline-catalog.js?v=17"></script>
     <script src="offline.js?v=5"></script>
     <!-- Single file data & rendering engine -->
@@ -681,6 +681,8 @@
       function saveStates() {
         localStorage.setItem("rod_space_favs", JSON.stringify(favorites));
         localStorage.setItem("rod_space_pins", JSON.stringify(pinned));
+        window.RodSpaceAccounts?.saveLibraryState?.("favorites", favorites);
+        window.RodSpaceAccounts?.saveLibraryState?.("pinned", pinned);
       }
 
       function showToast(message) {
@@ -914,12 +916,22 @@
         lucide.createIcons();
       }
 
+      function applySyncedFavorites() {
+        favorites = window.RodSpaceAccounts?.getSyncedState?.("favorites", favorites) || favorites;
+        if (!Array.isArray(favorites)) favorites = [];
+        favorites = [...new Set(favorites)].filter(id => knownProjectIds.has(id));
+        localStorage.setItem("rod_space_favs", JSON.stringify(favorites));
+        render();
+      }
+      window.RodSpaceAccounts?.onChange?.(state => { if (state.ready && state.user) applySyncedFavorites(); });
+      window.addEventListener("rodspace-library-sync", event => { if (event.detail?.key === "favorites") applySyncedFavorites(); });
+
       // Initial Bootstrap
       window.refreshOfflineCards = () => { if(window.offlineOnly) activeCategory='downloads'; renderCategories(); render(); };
       renderCategories();
       render();
     </script>
-  <script src="assets/rod-space-shell.js?v=9"></script>
+  <script src="assets/rod-space-shell.js?v=10"></script>
   <script src="site-theme.js?v=3"></script>
   <script src="rod-space-app-menu.js"></script>
 </body>
