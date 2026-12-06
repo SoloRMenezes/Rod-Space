@@ -542,10 +542,17 @@
       const remoteTime = remote?.updatedAt?.toMillis?.() || 0;
       if (mergeFirstDeviceLibrary && remote && localRaw !== null && /^library\.(favorites|pinned|recent)$/.test(key)) {
         try {
-          const merged = mergeLibraryValues(key, JSON.parse(localRaw), JSON.parse(remote.value));
+          const localValue = JSON.parse(localRaw);
+          const merged = await dbSdk.runTransaction(db, async transaction => {
+            const ref = dbSdk.doc(db, "profiles", uid, "saves", key);
+            const latest = await transaction.get(ref);
+            const latestValue = latest.exists() ? JSON.parse(latest.data().value) : JSON.parse(remote.value);
+            const value = mergeLibraryValues(key, localValue, latestValue);
+            if (value) transaction.set(ref, { value: JSON.stringify(value), updatedAt: dbSdk.serverTimestamp() });
+            return value;
+          });
           if (merged) {
             const encoded = JSON.stringify(merged);
-            if (encoded !== remote.value) await writeProgress(uid, key, merged);
             localStorage.setItem("rodspace.arcade." + key, encoded);
             localStorage.setItem("rodspace.arcade.sync." + key, String(Date.now()));
             continue;
@@ -713,6 +720,9 @@
               const list = await loadStats(state.user.uid);
               syncLocalStats(list);
               const priorLibraryUid = localStorage.getItem("rodspace.library-owner");
+              const libraryReconciliationKey = "rodspace.library-reconciled." + state.user.uid;
+              const reconcileLibrary = (!priorLibraryUid || priorLibraryUid === state.user.uid)
+                && localStorage.getItem(libraryReconciliationKey) !== "1";
               if (priorLibraryUid && priorLibraryUid !== state.user.uid) {
                 ["favorites", "pinned", "recent"].forEach(key => {
                   localStorage.removeItem("rodspace.arcade.library." + key);
@@ -728,9 +738,10 @@
               };
               Object.entries(localLibrary).forEach(([key, value]) => {
                 const storageKey = "rodspace.arcade.library." + key;
-                if (value !== null && localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, value);
+                if (value !== null && (reconcileLibrary || localStorage.getItem(storageKey) === null)) localStorage.setItem(storageKey, value);
               });
-              await syncArcadeProgress(state.user.uid, { mergeFirstDeviceLibrary: !priorLibraryUid });
+              await syncArcadeProgress(state.user.uid, { mergeFirstDeviceLibrary: reconcileLibrary });
+              if (reconcileLibrary) localStorage.setItem(libraryReconciliationKey, "1");
               localStorage.setItem("rodspace.library-owner", state.user.uid);
               libraryUnsubscribers.forEach(unsubscribe => unsubscribe());
               libraryUnsubscribers = ["favorites", "pinned", "recent"].map(key => dbSdk.onSnapshot(
