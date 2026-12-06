@@ -29,6 +29,7 @@ const SETTINGS_KEY = 'webSlingerPrototypeSettings';
 const keys = {};
 let listeningFor = null;
 let running = true;       // Ctrl toggles this
+let qaPoseLock = false;
 let shiftLocked = false;
 let paused = true;
 let gameActive = false;
@@ -1627,9 +1628,9 @@ function tickR15Clips(dt,moveVec,flatSpeed){
   r15LastState=state;
   r15TakeoffT=Math.max(0,r15TakeoffT-dt);
   r15LandingT=Math.max(0,r15LandingT-dt);
-  const movement=moveVec.lengthSq()>0.04||flatSpeed>0.9;
+  const movement=moveVec.lengthSq()>0.04||flatSpeed>0.9||(state==='climb'&&speed>0.2);
   r15QAMovement=movement?1:0;
-  r15QAFlatSpeed=flatSpeed;
+  r15QAFlatSpeed=state==='climb'?speed:flatSpeed;
   const clip=ANIMATION_API.chooseClip({
     state,moving:movement,flatSpeed,speed:P.vel.length(),running,
     recovering:P.recoveryRollT>0,chargingJump:P.jumpCharging,
@@ -2972,16 +2973,19 @@ function trySwing(hand,abilId,chosenOverride=null){
   P.swingPeakFlat=Math.hypot(P.vel.x,P.vel.z);
   const grounded=P.state==='ground';
   const radial=P.pos.clone().sub(web.anchor).normalize();
+  const incomingVelocity=P.vel.clone();
   if(grounded){
     const forward=cameraForwardFlat();
     P.vel.addScaledVector(forward,Math.max(0,12-Math.hypot(P.vel.x,P.vel.z)));
     P.vel.y=Math.max(P.vel.y,10);
   }
-  // Correct incoming velocity at attachment so it lies tangent to the new rope.
-  const outward=P.vel.dot(radial);
-  if(outward>0)P.vel.addScaledVector(radial,-outward);
+  // A taut line redirects radial motion at attachment. Transfer that impulse
+  // into the rope tangent instead of deleting dive speed when the line catches.
+  const captureVelocity=P.vel.clone();
+  const captureSpeed=captureVelocity.length();
+  P.vel.fromArray(SWING_API.captureMomentum(P.vel.toArray(),radial.toArray(),SWING_MAX_SPEED));
   P.swingTelemetry={phase:'entry',entryVelocity:P.vel.clone(),attachPosition:P.pos.clone(),
-    visualAnchor:web.anchor.clone(),samples:[]};
+    incomingVelocity,captureSpeed,visualAnchor:web.anchor.clone(),samples:[]};
   P.state='swing';
   pulse(abilId);
   return true;
@@ -3446,11 +3450,11 @@ function animatePlayer(dt, moveVec){
     }else if(P.jumpCharging){
       const charge=clamp(P.jumpChargeT/MAX_JUMP_CHARGE,0,1);
       pose.rootY=-0.18-charge*0.45;
-      pose.rootPitch=0.08+charge*0.2;
-      pose.torso.x=0.2+charge*0.3;
-      pose.leftArm.x=pose.rightArm.x=0.15+charge*0.28;
-      pose.leftArm.z=1.2-charge*0.12;pose.rightArm.z=-1.2+charge*0.12;
-      pose.leftElbow=pose.rightElbow=0.42+charge*0.35;
+      pose.rootPitch=0.04+charge*0.28;
+      pose.torso.x=0.16+charge*0.38;
+      pose.leftArm.x=pose.rightArm.x=-0.22-charge*0.72;
+      pose.leftArm.z=1.08-charge*0.72;pose.rightArm.z=-1.08+charge*0.72;
+      pose.leftElbow=pose.rightElbow=0.32+charge*0.4;
       pose.leftLeg.x=pose.rightLeg.x=0.72+charge*0.42;
       pose.leftKnee=pose.rightKnee=0.88+charge*0.55;
     }else if(P.landPoseT>0){
@@ -3468,8 +3472,10 @@ function animatePlayer(dt, moveVec){
       pose.torso.y=step*(0.025+sprint*0.07);
       pose.torso.z=step*(0.025+sprint*0.055)-lateral*0.08;
       pose.head.y=-pose.torso.y*0.4;
-      pose.leftArm.x=step*stride*(0.34+sprint*0.14);
-      pose.rightArm.x=otherStep*stride*(0.34+sprint*0.14);
+      // The imported avatar's shoulder forward axis is opposite the gameplay
+      // rig, so swap the shoulder phase to keep hands moving with the stride.
+      pose.leftArm.x=-step*stride*(0.42+sprint*0.18);
+      pose.rightArm.x=-otherStep*stride*(0.42+sprint*0.18);
       pose.leftArm.z=1.55+step*0.08;
       pose.rightArm.z=-1.55-otherStep*0.08;
       pose.leftElbow=0.38+sprint*0.18;
@@ -3521,11 +3527,14 @@ function animatePlayer(dt, moveVec){
       pose.rootPitch=Math.PI/2+P.glidePitch*0.48;
       pose.rootRoll=-P.glideBank*0.6;
       pose.torso.x=-0.08;pose.head.x=0.13;
-      pose.leftArm.x=pose.rightArm.x=0.27;
-      pose.leftArm.z=-0.5;pose.rightArm.z=0.5;
-      pose.leftElbow=pose.rightElbow=0.2;
-      pose.leftLeg.x=-0.08;pose.rightLeg.x=0.08;
-      pose.leftLeg.z=-0.25;pose.rightLeg.z=0.25;
+      // Stable spread-wing silhouette with a slight forward sweep and bank.
+      const bank=clamp(P.glideBank,-1,1);
+      pose.leftArm.x=-0.38+bank*0.22;pose.rightArm.x=-0.38-bank*0.22;
+      pose.leftArm.z=-0.08;pose.rightArm.z=0.08;
+      pose.leftElbow=pose.rightElbow=0.12;
+      pose.leftLeg.x=0.42;pose.rightLeg.x=0.34;
+      pose.leftLeg.z=-0.12;pose.rightLeg.z=0.12;
+      pose.leftKnee=0.32;pose.rightKnee=0.28;
     }else if(P.swingReleaseT>0){
       const fade=clamp(P.swingReleaseT/0.35,0,1);
       const left=P.swingReleaseHand==='left';
@@ -3545,9 +3554,9 @@ function animatePlayer(dt, moveVec){
       const rise=clamp(P.vel.y/20,0,1);
       pose.rootPitch=-0.16-rise*0.1;
       pose.torso.x=-0.12;pose.head.x=0.07;
-      pose.leftArm.x=-0.25-rise*0.18;
-      pose.rightArm.x=-0.12-rise*0.12;
-      pose.leftArm.z=-0.28;pose.rightArm.z=0.28;
+      pose.leftArm.x=-0.42-rise*0.22;
+      pose.rightArm.x=-0.3-rise*0.18;
+      pose.leftArm.z=-0.12;pose.rightArm.z=0.12;
       pose.leftElbow=0.35;pose.rightElbow=0.42;
       pose.leftLeg.x=0.45;pose.rightLeg.x=-0.04;
       pose.leftKnee=0.72;pose.rightKnee=0.23;
@@ -3577,9 +3586,9 @@ function animatePlayer(dt, moveVec){
   }else if(P.state==='zip'||P.zipPoseT>0){
     pose.rootPitch=-0.33;pose.rootRoll=-lateral*0.11;
     pose.torso.x=-0.18;pose.head.x=0.12;
-    pose.leftArm.x=pose.rightArm.x=-1.1;
-    pose.leftArm.z=-0.28;pose.rightArm.z=0.28;
-    pose.leftElbow=pose.rightElbow=0.28;
+    pose.leftArm.x=-0.18;pose.rightArm.x=-1.05;
+    pose.leftArm.z=1.22;pose.rightArm.z=0.18;
+    pose.leftElbow=0.5;pose.rightElbow=0.08;
     pose.leftLeg.x=0.25;pose.rightLeg.x=-0.05;
     pose.leftKnee=0.48;pose.rightKnee=0.32;
   }else if(onWall){
@@ -3595,8 +3604,8 @@ function animatePlayer(dt, moveVec){
       pose.torso.x=-0.16;
       pose.torso.y=cycle*0.045;
       pose.head.x=0.1;
-      pose.leftArm.x=cycle*stride*0.65;
-      pose.rightArm.x=-cycle*stride*0.65;
+      pose.leftArm.x=-cycle*stride*0.78;
+      pose.rightArm.x=cycle*stride*0.78;
       pose.leftElbow=pose.rightElbow=0.52;
       pose.leftLeg.x=-cycle*stride;
       pose.rightLeg.x=cycle*stride;
@@ -3604,15 +3613,18 @@ function animatePlayer(dt, moveVec){
       pose.rightKnee=0.2+Math.max(0,cycle)*0.58;
     }else if(moving){
       pose.torso.x=-0.1;
-      pose.leftArm.x=-1.13+step*0.34;
-      pose.rightArm.x=-1.13-step*0.34;
-      pose.leftArm.z=-1.1;pose.rightArm.z=1.1;
-      pose.leftElbow=pose.rightElbow=0.42;
-      pose.leftLeg.x=-0.58-step*0.29;
-      pose.rightLeg.x=-0.58+step*0.29;
+      // Wall crawl alternates a high reach and a tucked push, instead of
+      // sweeping both arms together like a swim stroke.
+      pose.leftArm.x=-0.62-step*0.72;
+      pose.rightArm.x=-0.62+step*0.72;
+      pose.leftArm.z=-0.72;pose.rightArm.z=0.72;
+      pose.leftElbow=0.24+Math.max(0,step)*0.46;
+      pose.rightElbow=0.24+Math.max(0,-step)*0.46;
+      pose.leftLeg.x=0.26+step*0.38;
+      pose.rightLeg.x=0.26-step*0.38;
       pose.leftLeg.z=-0.25;pose.rightLeg.z=0.25;
-      pose.leftKnee=0.4+Math.max(0,-step)*0.27;
-      pose.rightKnee=0.4+Math.max(0,step)*0.27;
+      pose.leftKnee=0.52+Math.max(0,-step)*0.3;
+      pose.rightKnee=0.52+Math.max(0,step)*0.3;
     }else{
       pose.rootY=-0.05+sway*0.01;
       pose.torso.x=-0.1;
@@ -3684,23 +3696,11 @@ function animatePlayer(dt, moveVec){
   if(!r15Ready)return;
   const mixerDriven=tickR15Clips(dt,moveVec,flatSpeed);
   if(mixerDriven){
-    // Let the authored clip own locomotion and traversal joints. Replacing
-    // every joint with the fallback pose here erased the walk/run/jump cycles
-    // even though their clips were playing. The source Idle clip is a T-pose,
-    // so settle only its shoulders/elbows; keep all other clip motion intact.
-    if(P.state==='ground'&&!moving&&r15CurrentClip==='WW_Idle'){
-      applyR15VisualBone(r15VisualBone.leftUpperArm,{x:0,y:0,z:1.55},1);
-      applyR15VisualBone(r15VisualBone.rightUpperArm,{x:0,y:0,z:-1.55},1);
-      applyR15VisualBone(r15VisualBone.leftLowerArm,{x:-0.18,y:0,z:0},1);
-      applyR15VisualBone(r15VisualBone.rightLowerArm,{x:-0.18,y:0,z:0},1);
-    }
-    // Keep cyclic walk/run clips untouched. For traversal and combat, blend
-    // the authored clip with the timed action pose so attacks, jumps and
-    // surface movement read clearly without freezing the clip's motion.
-    const actionPoseWeight=P.state==='swing'?0.68:
-      (P.state==='air'||P.state==='zip'||onWall)?0.55:
-      (P.jumpCharging||P.meleeT>0||P.webshotPoseT>0||P.pullPoseT>0||P.blocking||P.hitReactT>0)?0.7:0;
-    if(actionPoseWeight>0)layerR15PlayerActionPose(pose,actionPoseWeight);
+    // The exported clips have backward arm phases and swimming-looking wall
+    // strokes. Let the gameplay pose controller own all body joints instead
+    // of layering a partial correction over those clips every frame.
+    for(const action of r15Actions.values())action.setEffectiveWeight(0);
+    layerR15PlayerActionPose(pose,1);
     if(P.state==='zip'&&zipTarget) P.zipAimPoint.copy(zipTarget);
     if(P.state==='zip'||P.zipPoseT>0) aimR15ArmToward('right',P.zipAimPoint,dt);
     if(P.state==='swing'){
@@ -3819,6 +3819,11 @@ document.addEventListener('visibilitychange', ()=>{
 function updatePlayer(dt){
   const elapsed=Math.min(Math.max(dt,0),0.05);
   if(!elapsed || paused) return;
+  if(qaPoseLock && animationQaParams.has('qa')){
+    animatePlayer(elapsed,new THREE.Vector3());
+    updateCamera(elapsed);
+    return;
+  }
   const steps=Math.ceil(elapsed/(1/120));
   const step=elapsed/steps;
   for(let i=0;i<steps;i++) stepPlayer(step,i===steps-1?elapsed:0);
@@ -5151,8 +5156,38 @@ if(new URLSearchParams(location.search).has('qa')){
     qaBadge.dataset.target=attached?'real city anchor attached':'no valid city anchor';
   });
   document.body.appendChild(qaTargetButton);
+  ['run','charge','jump','glide','zip','wallrun','crawl'].forEach((poseName,index)=>{
+    const button=document.createElement('button');
+    button.type='button';button.textContent=poseName.toUpperCase();
+    button.setAttribute('aria-label',`Show ${poseName} pose`);
+    button.style.cssText=`position:fixed;left:8px;top:${88+index*34}px;z-index:10000;padding:5px 8px;border:2px solid #111;border-radius:6px;background:#d7eaff;color:#111;font:700 11px system-ui;cursor:pointer`;
+    button.addEventListener('click',()=>window.__webWeaversQA?.setPose(poseName));
+    document.body.appendChild(button);
+  });
   window.__webWeaversQA={
     start:startGame,
+    setPose(name){
+      startGame();
+      qaPoseLock=true;
+      for(const binding of Object.values(bindings))keys[binding]=false;
+      const by=buildingMeshes.find(b=>!b.worldOnly&&b.h>24);
+      P.pos.copy(PLAYER_SPAWN);P.vel.set(0,0,0);P.state='ground';P.jumpCharging=false;P.jumpChargeT=0;
+      P.gliding=false;P.diving=false;P.activeSwingHand=null;P.swingReleaseT=0;P.zipPoseT=0;
+      P.wallRunAutoT=0;P.wallRunDirection.set(0,1);P.meleeT=0;P.webshotPoseT=0;
+      if(name==='run'){P.vel.set(0,0,13);P.facing=0;running=true;keys[bindings.forward]=true;}
+      if(name==='charge'){P.jumpCharging=true;P.jumpChargeT=MAX_JUMP_CHARGE*.85;}
+      if(name==='jump'){P.state='air';P.vel.set(0,18,0);P.jumpPoseT=.35;r15ChargedJumpStrength=.8;}
+      if(name==='glide'){P.state='air';P.pos.y+=24;P.vel.set(0,-5,18);P.gliding=true;P.glidePitch=0;P.glideBank=0;}
+      if(name==='zip'){P.state='zip';P.vel.set(0,0,36);zipTarget=P.pos.clone().add(new THREE.Vector3(0,0,30));P.zipAimPoint.copy(zipTarget);P.zipPoseT=.3;}
+      if(name==='wallrun'||name==='crawl'){
+        P.state='climb';P.vel.set(0,name==='wallrun'?16:6,0);P.climbNormal.set(0,0,1);P.climbBuilding=by;
+        P.wallRunDirection.set(0,1);P.wallRunAutoT=name==='wallrun'?3:0;running=name==='wallrun';
+      }
+      if(name==='jump')P.pos.y+=8;
+      if(name==='charge'||name==='run')P.pos.y=PLAYER_SPAWN.y;
+      yaw=P.facing;player.rotation.y=P.facing;
+      return this.snapshot();
+    },
     syntheticSwing(){
       startGame();
       P.pos.copy(PLAYER_SPAWN).add(new THREE.Vector3(0,24,0));

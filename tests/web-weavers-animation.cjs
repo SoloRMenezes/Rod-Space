@@ -108,7 +108,17 @@ assert.ok(Math.hypot(...pumped.velocity)>Math.hypot(...passive.velocity),'pumpin
 let steering={...start,steer:[0,0,1]};
 for(let i=0;i<60;i++)steering={...steering,...swing.step(steering,1/120,{gravity:-24,pumpAcceleration:7,steerAcceleration:4.8})};
 assert.ok(steering.position[2]>.1,'steering should move the swing arc sideways');
-results.push(['Pendulum constraint, speed cap, phase, steering and pumping',32,32]);
+const diveVelocity=[12,-28,36],radial=[0.6,0.2,0.77];
+const captured=swing.captureMomentum(diveVelocity,radial,72);
+const radialLength=Math.hypot(...radial),unitRadial=radial.map(value=>value/radialLength);
+const capturedRadial=captured.reduce((sum,value,index)=>sum+value*unitRadial[index],0);
+assert.ok(Math.abs(Math.hypot(...captured)-Math.hypot(...diveVelocity))<1e-8,'swing catch should carry dive speed into the rope tangent');
+assert.ok(Math.abs(capturedRadial)<1e-8,'swing catch should remove radial velocity');
+const headOn=swing.captureMomentum([0,24,0],[0,1,0],72);
+assert.ok(Math.abs(Math.hypot(...headOn)-24)<1e-8,'near-zero tangent catches should retain incoming speed');
+const capped=swing.captureMomentum([0,100,0],[1,0,0],72);
+assert.ok(Math.abs(Math.hypot(...capped)-72)<1e-8,'swing catch should obey traversal speed cap');
+results.push(['Pendulum constraint, speed cap, phase, steering, pumping and dive-momentum capture',35,35]);
 
 const glb = fs.readFileSync(path.join(root, 'assets/models/web-weavers-r15.glb'));
 assert.equal(glb.toString('ascii',0,4),'glTF','R15 asset should be a GLB');
@@ -140,14 +150,19 @@ const implementationChecks = [
 const mixerBranchStart=main.indexOf('const mixerDriven=tickR15Clips(dt,moveVec,flatSpeed);');
 const mixerFallbackStart=main.indexOf("\n  applyR15Bone('UpperTorso',{x:-pose.torso.x,y:pose.torso.y,z:pose.torso.z},blend);",mixerBranchStart);
 const mixerBranch=main.slice(mixerBranchStart,mixerFallbackStart);
-implementationChecks.push(['Authored clips retain locomotion with blended action poses',mixerBranchStart>=0&&mixerFallbackStart>mixerBranchStart&&!mixerBranch.includes('layerR15PlayerPose')&&/P\.state==='ground'&&!moving&&r15CurrentClip==='WW_Idle'/.test(mixerBranch)&&/layerR15PlayerActionPose\(pose,actionPoseWeight\)/.test(mixerBranch)&&/P\.state==='swing'\?0\.68/.test(mixerBranch)]);
+implementationChecks.push(['Procedural animation poses own the rendered rig',mixerBranchStart>=0&&mixerFallbackStart>mixerBranchStart&&/action\.setEffectiveWeight\(0\)/.test(mixerBranch)&&/layerR15PlayerActionPose\(pose,1\)/.test(mixerBranch)]);
 implementationChecks.push(['GLB transform joints register even without THREE.Bone nodes',/if\(!node\.isMesh && !node\.isSkinnedMesh && !r15Bones\[node\.name\]\)/.test(main)&&/r15Bones\[node\.name\]=node/.test(main)]);
 implementationChecks.push(['Gameplay hands map to the mirrored rendered rig hands',/leftUpperArm:'RightUpperArm', rightUpperArm:'LeftUpperArm'/.test(main)&&/leftHand:'RightHand', rightHand:'LeftHand'/.test(main)]);
-implementationChecks.push(['Charged jump visibly compresses the rendered rig',/playerRig\.position\.y=THREE\.MathUtils\.lerp\(playerRig\.position\.y,PLAYER_RIG_GROUND_OFFSET\+pose\.rootY,blend\)/.test(main)&&/pose\.rootY=-0\.18-charge\*0\.45/.test(main)&&/pose\.leftLeg\.x=pose\.rightLeg\.x=0\.72\+charge\*0\.42/.test(main)]);
+implementationChecks.push(['Charged jump visibly compresses the rendered rig',/playerRig\.position\.y=THREE\.MathUtils\.lerp\(playerRig\.position\.y,PLAYER_RIG_GROUND_OFFSET\+pose\.rootY,blend\)/.test(main)&&/pose\.rootY=-0\.18-charge\*0\.45/.test(main)&&/pose\.leftLeg\.x=pose\.rightLeg\.x=0\.72\+charge\*0\.42/.test(main)&&/pose\.leftArm\.x=pose\.rightArm\.x=-0\.22-charge\*0\.72/.test(main)]);
 implementationChecks.push(['web-shot aims before measuring its shooting-hand origin',/P\.webshotAimPoint\.copy\(player\.position\)[\s\S]*visibleWebHandWorld\('right',player\)/.test(main)&&/applyR15VisualBone\(r15VisualBone\.rightUpperArm/.test(main)&&/origin\.addScaledVector\(dir,0\.12\)/.test(main)]);
-implementationChecks.push(['Walk and run have distinct, visible stride amplitudes',/const stride=\(0\.68\+sprint\*0\.45\)/.test(main)&&/pose\.leftArm\.x=step\*stride\*\(0\.34\+sprint\*0\.14\)/.test(main)&&/pose\.leftLeg\.x=otherStep\*stride\*1\.05/.test(main)]);
+implementationChecks.push(['Walk and run have distinct, corrected shoulder phases',/const stride=\(0\.68\+sprint\*0\.45\)/.test(main)&&/pose\.leftArm\.x=-step\*stride\*\(0\.42\+sprint\*0\.18\)/.test(main)&&/pose\.leftLeg\.x=otherStep\*stride\*1\.05/.test(main)]);
+implementationChecks.push(['Glide uses a spread-wing body pose',/Stable spread-wing silhouette/.test(main)&&/pose\.leftArm\.z=-0\.08;pose\.rightArm\.z=0\.08/.test(main)]);
+implementationChecks.push(['Zip targets one leading hand',/pose\.leftArm\.x=-0\.18;pose\.rightArm\.x=-1\.05/.test(main)&&/aimR15ArmToward\('right',P\.zipAimPoint,dt\)/.test(main)]);
+implementationChecks.push(['Wall crawl alternates a high reach and tucked push',/Wall crawl alternates a high reach/.test(main)&&/pose\.leftArm\.x=-0\.62-step\*0\.72/.test(main)]);
+implementationChecks.push(['Wall animation cadence uses vertical travel speed',/state==='climb'&&speed>0\.2/.test(main)&&/r15QAFlatSpeed=state==='climb'\?speed:flatSpeed/.test(main)]);
+implementationChecks.push(['Dive remains on its accepted authored pose',/if\(P\.diving\)\{[\s\S]*?pose\.rootPitch=1\.13[\s\S]*?pose\.leftArm\.x=pose\.rightArm\.x=0\.72/.test(main)]);
 implementationChecks.push(['swing attach, pump, hang and release have separate poses', /swingPumping/.test(main) && /Swing_Attach/.test(helper) && /Swing_Pump/.test(helper) && /Swing_Hang/.test(helper) && /Swing_Release/.test(helper)],
-  ['Idle correction does not override walk or run clips',/r15CurrentClip==='WW_Idle'/.test(main)&&!mixerBranch.includes('leftLeg')&&!mixerBranch.includes('rightLeg')]);
+  ['Idle pose is controlled by the shared procedural rig',/leftArm:\{x:0,y:0,z:1\.55\},rightArm:\{x:0,y:0,z:-1\.55\}/.test(main)&&/layerR15PlayerActionPose\(pose,1\)/.test(mixerBranch)]);
 for(const [name, pass] of implementationChecks) {
   assert.ok(pass,`Missing implementation: ${name}`);
   results.push([`Implementation: ${name}`,1,1]);
