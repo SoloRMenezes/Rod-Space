@@ -137,6 +137,8 @@
               id="sortSelect"
               class="bg-[#0d1117] border border-slate-800 rounded-xl px-3 py-2 text-xs font-sans text-slate-300 focus:border-blue-500/50 focus:outline-none transition-all cursor-pointer"
             >
+              <option value="updated-newest">Newest Update</option>
+              <option value="updated-oldest">Oldest Update</option>
               <option value="newest">Newest Added</option>
               <option value="oldest">Oldest Added</option>
               <option value="az">Alphabetical (A-Z)</option>
@@ -209,7 +211,7 @@
         {id:"pong",name:"Pong",cardImage:BASE_URL+"assets/game-art/pong-cover.jpg?v=20261204",description:"Classic green-court Pong",url:BASE_URL+"arcade.html?game=pong",icon:"🏓",type:"party",pill:"Party",date:"2026-11-17"},
         {id:"snake",name:"Snake Arena",description:"Outgrow rival snakes",url:BASE_URL+"arcade.html?game=snake",icon:"🐍",cardImage:BASE_URL+"assets/game-art/snake-arena.jpg",type:"party",pill:"Party",date:"2026-11-16"},
         {id:"combat",name:"Monster Duel",cardImage:BASE_URL+"assets/game-art/monster-duel-cover.jpg?v=20261204",description:"Choose battle mode",url:BASE_URL+"arcade.html?game=combat",icon:"⚔",type:"party",pill:"Party",date:"2026-11-16"},
-        {id:"cape-fighter",name:"Cape Fighter",description:"Fly together online",url:BASE_URL+"cape-fighter/public/index.html",icon:"✈",cardImage:BASE_URL+"assets/game-art/cape-fighter-gameplay-cover.jpg?v=20261205",type:"party",pill:"Party",date:"2026-12-02",cardTags:["Singleplayer","Multiplayer","Online"]},
+        {id:"cape-fighter",updatedAt:"2026-12-05",name:"Cape Fighter",description:"Fly together online",url:BASE_URL+"cape-fighter/public/index.html",icon:"✈",cardImage:BASE_URL+"assets/game-art/cape-fighter-gameplay-cover.jpg?v=20261205",type:"party",pill:"Party",date:"2026-12-02",cardTags:["Singleplayer","Multiplayer","Online"]},
         {
           id: "maths-book",
           name: "Bookshelf",
@@ -504,6 +506,7 @@
         },
         {
           id: "web_weavers",
+          updatedAt: "2026-12-04",
           name: "Web Weavers",
           cardImage: BASE_URL + "assets/game-art/web-weavers-cover.jpg?v=20261204",
           description: "Dont Crash",
@@ -550,6 +553,7 @@
         },
         {
           id: "pac-man-3d",
+          updatedAt: "2026-12-06",
           name: "Pac-Man 3D",
           cardImage: BASE_URL + "assets/game-art/pac-man-3d-screenshot.jpg",
           description: "First-person Pac-Man.",
@@ -654,7 +658,7 @@
       // Dynamic states
       let searchQuery = "";
       let activeCategory = window.offlineOnly ? "downloads" : "all";
-      let sortBy = "newest";
+      let sortBy = "updated-newest";
 
       // Persistent lists
       let favorites = [];
@@ -811,6 +815,10 @@
         }
 
         items.sort((a, b) => {
+          if (sortBy === "updated-newest" || sortBy === "updated-oldest") {
+            const order = (a.updatedAt || a.date).localeCompare(b.updatedAt || b.date);
+            return sortBy === "updated-oldest" ? order : -order;
+          }
           if (sortBy === "az") return a.name.localeCompare(b.name);
           if (sortBy === "za") return b.name.localeCompare(a.name);
           if (sortBy === "oldest") return new Date(a.date) - new Date(b.date);
