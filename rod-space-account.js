@@ -517,7 +517,13 @@
     });
   }
 
-  async function syncArcadeProgress(uid) {
+  function mergeLibraryValues(key, localValue, remoteValue) {
+    if (!Array.isArray(localValue) || !Array.isArray(remoteValue)) return null;
+    const limit = key === "library.favorites" ? Infinity : 4;
+    return [...new Set([...localValue, ...remoteValue].filter(value => typeof value === "string"))].slice(0, limit);
+  }
+
+  async function syncArcadeProgress(uid, { mergeFirstDeviceLibrary = false } = {}) {
     const { db, dbSdk } = await firebase;
     const saves = await dbSdk.getDocs(dbSdk.collection(db, "profiles", uid, "saves"));
     const remoteByKey = new Map(saves.docs.map(item => [item.id, item.data()]));
@@ -534,8 +540,23 @@
       const localRaw = localStorage.getItem("rodspace.arcade." + key);
       const localTime = Number(localStorage.getItem("rodspace.arcade.sync." + key)) || 0;
       const remoteTime = remote?.updatedAt?.toMillis?.() || 0;
+      if (mergeFirstDeviceLibrary && remote && localRaw !== null && /^library\.(favorites|pinned|recent)$/.test(key)) {
+        try {
+          const merged = mergeLibraryValues(key, JSON.parse(localRaw), JSON.parse(remote.value));
+          if (merged) {
+            const encoded = JSON.stringify(merged);
+            if (encoded !== remote.value) await writeProgress(uid, key, merged);
+            localStorage.setItem("rodspace.arcade." + key, encoded);
+            localStorage.setItem("rodspace.arcade.sync." + key, String(Date.now()));
+            continue;
+          }
+        } catch {}
+      }
       if (localRaw !== null && (!remote || localTime > remoteTime)) {
-        try { await writeProgress(uid, key, JSON.parse(localRaw)); } catch {}
+        try {
+          await writeProgress(uid, key, JSON.parse(localRaw));
+          localStorage.setItem("rodspace.arcade.sync." + key, String(Date.now()));
+        } catch {}
       } else if (remote) {
         try {
           localStorage.setItem("rodspace.arcade." + key, remote.value);
@@ -709,7 +730,7 @@
                 const storageKey = "rodspace.arcade.library." + key;
                 if (value !== null && localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, value);
               });
-              await syncArcadeProgress(state.user.uid);
+              await syncArcadeProgress(state.user.uid, { mergeFirstDeviceLibrary: !priorLibraryUid });
               localStorage.setItem("rodspace.library-owner", state.user.uid);
               libraryUnsubscribers.forEach(unsubscribe => unsubscribe());
               libraryUnsubscribers = ["favorites", "pinned", "recent"].map(key => dbSdk.onSnapshot(
@@ -717,6 +738,8 @@
                   if (!snapshot.exists() || auth.currentUser?.uid !== state.user?.uid) return;
                   try {
                     localStorage.setItem("rodspace.arcade.library." + key, snapshot.data().value);
+                    const syncedAt = snapshot.data().updatedAt?.toMillis?.() || Date.now();
+                    localStorage.setItem("rodspace.arcade.sync.library." + key, String(syncedAt));
                     globalThis.dispatchEvent(new CustomEvent("rodspace-library-sync", { detail: { key } }));
                   } catch {}
                 }
