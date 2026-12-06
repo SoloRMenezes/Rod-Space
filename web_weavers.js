@@ -1628,9 +1628,9 @@ function tickR15Clips(dt,moveVec,flatSpeed){
   r15LastState=state;
   r15TakeoffT=Math.max(0,r15TakeoffT-dt);
   r15LandingT=Math.max(0,r15LandingT-dt);
-  const movement=moveVec.lengthSq()>0.04||flatSpeed>0.9||(state==='climb'&&speed>0.2);
+  const movement=moveVec.lengthSq()>0.04||flatSpeed>0.9||(state==='climb'&&P.vel.length()>0.2);
   r15QAMovement=movement?1:0;
-  r15QAFlatSpeed=state==='climb'?speed:flatSpeed;
+  r15QAFlatSpeed=state==='climb'?P.vel.length():flatSpeed;
   const clip=ANIMATION_API.chooseClip({
     state,moving:movement,flatSpeed,speed:P.vel.length(),running,
     recovering:P.recoveryRollT>0,chargingJump:P.jumpCharging,
@@ -3449,14 +3449,19 @@ function animatePlayer(dt, moveVec){
       pose.leftKnee=pose.rightKnee=0.85;
     }else if(P.jumpCharging){
       const charge=clamp(P.jumpChargeT/MAX_JUMP_CHARGE,0,1);
-      pose.rootY=-0.18-charge*0.45;
-      pose.rootPitch=0.04+charge*0.28;
-      pose.torso.x=0.16+charge*0.38;
-      pose.leftArm.x=pose.rightArm.x=-0.22-charge*0.72;
-      pose.leftArm.z=1.08-charge*0.72;pose.rightArm.z=-1.08+charge*0.72;
-      pose.leftElbow=pose.rightElbow=0.32+charge*0.4;
-      pose.leftLeg.x=pose.rightLeg.x=0.72+charge*0.42;
-      pose.leftKnee=pose.rightKnee=0.88+charge*0.55;
+      pose.rootY=-0.2-charge*0.52;
+      pose.rootPitch=0.1+charge*0.2;
+      pose.torso.x=0.22+charge*0.24;
+      // Load the legs and draw the arms back into a clear launch wind-up.
+      // A subtle side bias avoids the old symmetric swimming/crouch silhouette.
+      pose.leftArm.x=0.12+charge*0.5;
+      pose.rightArm.x=0.28+charge*0.38;
+      pose.leftArm.z=1.52;pose.rightArm.z=-1.52;
+      pose.leftElbow=0.5+charge*0.38;pose.rightElbow=0.44+charge*0.32;
+      pose.leftLeg.x=0.46+charge*0.26;
+      pose.rightLeg.x=0.52+charge*0.22;
+      pose.leftKnee=0.84+charge*0.34;
+      pose.rightKnee=0.9+charge*0.3;
     }else if(P.landPoseT>0){
       const impact=clamp(P.landPoseT/0.22,0,1);
       pose.rootY=-0.22*impact;pose.torso.x=0.27*impact;
@@ -3472,14 +3477,16 @@ function animatePlayer(dt, moveVec){
       pose.torso.y=step*(0.025+sprint*0.07);
       pose.torso.z=step*(0.025+sprint*0.055)-lateral*0.08;
       pose.head.y=-pose.torso.y*0.4;
-      // The imported avatar's shoulder forward axis is opposite the gameplay
-      // rig, so swap the shoulder phase to keep hands moving with the stride.
-      pose.leftArm.x=-step*stride*(0.42+sprint*0.18);
-      pose.rightArm.x=-otherStep*stride*(0.42+sprint*0.18);
+      // Arms counter-swing the opposite leg. The earlier phase copied each
+      // leg's direction, which made the avatar look like it was running
+      // backwards even though the feet moved forward.
+      const armDrive=step*stride*(0.78+sprint*0.38);
+      pose.leftArm.x=-armDrive;
+      pose.rightArm.x=armDrive;
       pose.leftArm.z=1.55+step*0.08;
       pose.rightArm.z=-1.55-otherStep*0.08;
-      pose.leftElbow=0.38+sprint*0.18;
-      pose.rightElbow=pose.leftElbow;
+      pose.leftElbow=0.2+sprint*0.12;
+      pose.rightElbow=0.2+sprint*0.12;
       pose.leftLeg.x=otherStep*stride*1.05;
       pose.rightLeg.x=step*stride*1.05;
       pose.leftKnee=0.08+Math.max(0,step)*0.68;
@@ -3489,7 +3496,12 @@ function animatePlayer(dt, moveVec){
       pose.head.y-=diagonalStrafe*0.055;
     }else{
       pose.rootY=sway*0.024;
-      pose.leftArm.x=pose.rightArm.x=-0.045+sway*0.03;
+      // Slight asymmetry keeps the neutral pose relaxed instead of frozen in
+      // the imported mannequin bind pose.
+      pose.leftArm.x=-0.06+sway*0.035;
+      pose.rightArm.x=0.025-sway*0.025;
+      pose.leftArm.z=1.48;pose.rightArm.z=-1.5;
+      pose.leftElbow=0.12;pose.rightElbow=0.16;
       pose.torso.x=sway*0.022;
       pose.head.x=-sway*0.025;
     }
@@ -3601,30 +3613,34 @@ function animatePlayer(dt, moveVec){
     if(wallRun && moving){
       const stride=verticalRun?0.78:0.68;
       const cycle=step*(verticalRun?(Math.sign(P.wallRunDirection.y)||1):1);
-      pose.torso.x=-0.16;
-      pose.torso.y=cycle*0.045;
-      pose.head.x=0.1;
-      pose.leftArm.x=-cycle*stride*0.78;
-      pose.rightArm.x=cycle*stride*0.78;
-      pose.leftElbow=pose.rightElbow=0.52;
+      pose.torso.x=-0.22;
+      pose.torso.y=cycle*0.07;
+      pose.head.x=0.08;
+      pose.leftArm.x=cycle*stride*0.92;
+      pose.rightArm.x=-cycle*stride*0.92;
+      pose.leftArm.z=1.36;pose.rightArm.z=-1.36;
+      pose.leftElbow=pose.rightElbow=0.22;
       pose.leftLeg.x=-cycle*stride;
       pose.rightLeg.x=cycle*stride;
       pose.leftKnee=0.2+Math.max(0,-cycle)*0.58;
       pose.rightKnee=0.2+Math.max(0,cycle)*0.58;
     }else if(moving){
       pose.torso.x=-0.1;
-      // Wall crawl alternates a high reach and a tucked push, instead of
-      // sweeping both arms together like a swim stroke.
-      pose.leftArm.x=-0.62-step*0.72;
-      pose.rightArm.x=-0.62+step*0.72;
-      pose.leftArm.z=-0.72;pose.rightArm.z=0.72;
-      pose.leftElbow=0.24+Math.max(0,step)*0.46;
-      pose.rightElbow=0.24+Math.max(0,-step)*0.46;
-      pose.leftLeg.x=0.26+step*0.38;
-      pose.rightLeg.x=0.26-step*0.38;
-      pose.leftLeg.z=-0.25;pose.rightLeg.z=0.25;
-      pose.leftKnee=0.52+Math.max(0,-step)*0.3;
-      pose.rightKnee=0.52+Math.max(0,step)*0.3;
+      // Crawl like a climber: one hand reaches while the other braces, then
+      // they trade. Keep the legs tucked and planted so the stroke cannot
+      // read as a four-limb swimming cycle.
+      const reachLeft=step>=0;
+      pose.leftArm.x=reachLeft?-1.0:0.18;
+      pose.rightArm.x=reachLeft?0.18:-1.0;
+      pose.leftArm.z=reachLeft?-0.95:-0.25;
+      pose.rightArm.z=reachLeft?0.25:0.95;
+      pose.leftElbow=reachLeft?0.12:0.92;
+      pose.rightElbow=reachLeft?0.92:0.12;
+      pose.leftLeg.x=0.42+(reachLeft?0.08:-0.08);
+      pose.rightLeg.x=0.42+(reachLeft?-0.08:0.08);
+      pose.leftLeg.z=-0.16;pose.rightLeg.z=0.16;
+      pose.leftKnee=0.68+(reachLeft?0.12:0);
+      pose.rightKnee=0.68+(reachLeft?0:0.12);
     }else{
       pose.rootY=-0.05+sway*0.01;
       pose.torso.x=-0.1;
@@ -5170,6 +5186,8 @@ if(new URLSearchParams(location.search).has('qa')){
       startGame();
       qaPoseLock=true;
       for(const binding of Object.values(bindings))keys[binding]=false;
+      // Fixtures must not inherit run mode from the previous test pose.
+      running=false;
       const by=buildingMeshes.find(b=>!b.worldOnly&&b.h>24);
       P.pos.copy(PLAYER_SPAWN);P.vel.set(0,0,0);P.state='ground';P.jumpCharging=false;P.jumpChargeT=0;
       P.gliding=false;P.diving=false;P.activeSwingHand=null;P.swingReleaseT=0;P.zipPoseT=0;
