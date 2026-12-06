@@ -155,6 +155,7 @@
     <span>LVL <strong id="levelNumber">01</strong></span>
     <span id="pelletRemaining" hidden aria-hidden="true">0</span>
   </div>
+  <output id="powerStatus" hidden style="position:fixed;top:56px;left:16px;z-index:10;background:#09101eeb;padding:6px 10px;border-radius:5px;font:700 14px system-ui;pointer-events:none"></output>
   <div id="ghostThreatBanner" role="status" aria-live="polite"></div>
   <div id="livesHUD" aria-label="Lives remaining">
     <div id="livesHearts" role="img" aria-label="3 lives remaining"></div>
@@ -538,7 +539,7 @@ function buildWorld() {
 
       if (ch === '.' || ch === 'o') {
         const geom = ch === 'o' ? powerGeom : pelletGeom;
-        const pellet = new THREE.Mesh(geom, pelletMat);
+        const pellet = new THREE.Mesh(geom, ch === 'o' ? pelletMat.clone() : pelletMat);
         pellet.position.set(x, 1, z);
         pellet.castShadow = false;
         pellet.receiveShadow = false;
@@ -648,12 +649,49 @@ const state = {
   score:   0,
   level:   1,
   lives:   3,
-  fright:  0,
+  power: null,
+  powerTime: 0,
+  get fright() { return this.power === 'eat' ? this.powerTime : 0; },
   mode:    'scatter',
   modeTime:0
 };
 
+const powers = {
+  eat: {label: 'Eat ghosts', color: '#ffcb45', seconds: 25},
+  freeze: {label: 'Ghosts frozen', color: '#55dfff', seconds: 18},
+  invisible: {label: 'Invisible', color: '#bd8bff', seconds: 24},
+  slow: {label: 'Ghosts slowed', color: '#55ed93', seconds: 24},
+  sprint: {label: 'Speed boost', color: '#ff8754', seconds: 22}
+};
+const powerHud = document.getElementById('powerStatus');
+function updatePowerHud() {
+  const power = powers[state.power];
+  powerHud.hidden = !power;
+  const text = power ? power.label + ' · ' + Math.ceil(state.powerTime) + 's' : '';
+  if (powerHud.textContent !== text) powerHud.textContent = text;
+  if (power) powerHud.style.color = power.color;
+}
+function setPower(key) {
+  state.power = key;
+  state.powerTime = powers[key]?.seconds || 0;
+  if (key === 'invisible' || key === 'eat' || key === 'freeze') resetGhostAlert();
+  for (const g of ghosts) {
+    if (!g.eyes) setGhostAppearance(g, key === 'eat' ? 0x3333ff : g.color);
+  }
+  updatePowerHud();
+}
 function resetPellets() {
+  let bag = [];
+  for (const pellet of pellets) {
+    if (!pellet.power) continue;
+    if (!bag.length) bag = Object.keys(powers);
+    const index = Math.floor(Math.random() * bag.length);
+    pellet.effect = bag.splice(index, 1)[0];
+    const color = powers[pellet.effect].color;
+    pellet.mesh.material.color.set(color);
+    pellet.mesh.material.emissive.set(color);
+    pellet.mesh.material.emissiveIntensity = .55;
+  }
   pellets.forEach(p => {
     p.eaten = false;
     p.mesh.visible = true;
@@ -661,6 +699,7 @@ function resetPellets() {
 }
 
 function resetPlayerAndGhosts() {
+  setPower(null);
   resetGhostAlert();
   playerPos.copy(playerSpawn);
   yaw = Math.PI;
@@ -681,7 +720,6 @@ function resetGame(full = true) {
     state.level = 1;
     state.lives = 3;
   }
-  state.fright = 0;
   state.mode = 'scatter';
   state.modeTime = 0;
   updateHUD();
@@ -951,7 +989,7 @@ function canMoveTo(x, z) {
 }
 
 function movePlayer(dt) {
-  const speed = 7;
+  const speed = state.power === 'sprint' ? 10.5 : 7;
   let mx = touchMove.x, mz = touchMove.z;
   const turnSpeed = 2.7;
   if (keys['ArrowLeft']) yaw += turnSpeed * dt;
@@ -1030,7 +1068,7 @@ function resetGhostAlert(){
 function updateGhostAlert(dt){
   const playerCell=worldToCell(playerPos.x,playerPos.z);
   let spotter=null;
-  if(state.fright<=0){
+  if(state.fright<=0 && state.power !== 'invisible' && state.power !== 'freeze'){
     for(const g of ghosts){
       if(g.eyes)continue;
       const a=worldToCell(g.mesh.position.x,g.mesh.position.z);
@@ -1097,7 +1135,7 @@ function ghostAI(g,dt){
       const distance=Math.abs(candidate.row-here.row)+Math.abs(candidate.col-here.col);
       if(distance>=3&&distance<=15)candidates.push(candidate);
     }
-    if(Math.random()<.35){
+    if(state.power !== 'invisible' && Math.random()<.35){
       const nearPlayer=candidates
         .slice().sort((a,b)=>(
           Math.abs(a.row-player.row)+Math.abs(a.col-player.col))-
@@ -1176,7 +1214,8 @@ function moveGhost(g, dt) {
   if(dist<.025)return;
   dir.normalize();
   // Do not overshoot and bounce back around the target at high speed.
-  const step=Math.min(speed*dt,dist);
+  const movementScale = state.power === 'slow' && !g.eyes ? .45 : 1;
+  const step=Math.min(speed*dt*movementScale,dist);
 
   const nextX = g.mesh.position.x + dir.x * step;
   const nextZ = g.mesh.position.z + dir.z * step;
@@ -1330,13 +1369,7 @@ function eat() {
       p.mesh.visible = false;
       state.score -= 1; // reduce remaining pellet count
 
-      if (p.power) {
-        resetGhostAlert();
-        state.fright = 8;
-        ghosts.forEach(g => {
-          if (!g.eyes) setGhostAppearance(g,0x3333ff);
-        });
-      }
+      if (p.power) setPower(p.effect);
 
       updateHUD();
     }
@@ -1349,6 +1382,7 @@ function eat() {
 }
 
 function checkDeaths() {
+  if (state.power === 'invisible' || state.power === 'freeze') return;
   for (const g of ghosts) {
     const dx = playerPos.x - g.mesh.position.x;
     const dz = playerPos.z - g.mesh.position.z;
@@ -1377,7 +1411,6 @@ function checkDeaths() {
 
 function nextLevel() {
   state.level += 1;
-  state.fright = 0;
   state.mode = 'scatter';
   state.modeTime = 0;
   resetPellets();
@@ -1607,7 +1640,8 @@ function drawMap() {
     const dc = p.col - (pCell.col - VIEW);
     const x = (dc + 0.5) * cw;
     const y = (dr + 0.5) * ch;
-    const rad = 3; // pellets same size as player
+    mapCtx.fillStyle = p.power ? powers[p.effect].color : '#ffe9a6';
+    const rad = p.power ? 4 : 3;
     mapCtx.beginPath();
     mapCtx.arc(x, y, rad, 0, Math.PI * 2);
     mapCtx.fill();
@@ -1739,6 +1773,7 @@ function loop(now) {
     movePlayer(dt);
     updateGhostAlert(dt);
     ghosts.forEach(g=>{
+      if (state.power === 'freeze' && !g.eyes) return;
       g.patrolClock=Math.max(0,(g.patrolClock||0)-dt);
       ghostAI(g,dt);moveGhost(g,dt);
     });
@@ -1746,13 +1781,12 @@ function loop(now) {
     checkDeaths();
 
     state.modeTime += dt;
-    if (state.fright > 0) {
-      state.fright -= dt;
-      if (state.fright <= 0) {
-        state.fright = 0;
-        ghosts.forEach(g => { if (!g.eyes) setGhostAppearance(g,g.color); });
-      }
-    } else if (state.mode === 'scatter' && state.modeTime > 7) {
+    if (state.power) {
+      state.powerTime -= dt;
+      if (state.powerTime <= 0) setPower(null);
+      else updatePowerHud();
+    }
+    if (!state.fright && state.mode === 'scatter' && state.modeTime > 7) {
       state.mode = 'chase';
       state.modeTime = 0;
     } else if (state.mode === 'chase' && state.modeTime > 20) {
@@ -1763,7 +1797,7 @@ function loop(now) {
 
   // Ghost hover animation
   ghosts.forEach(g => {
-    animateGhost(g, state.paused ? 0 : dt, state.fright > 0, state.playing && ghostAlert.active);
+    animateGhost(g, state.paused || (state.power === 'freeze' && !g.eyes) ? 0 : dt, state.fright > 0, state.playing && ghostAlert.active);
   });
 
   // Rotate entire ghost toward its movement direction
