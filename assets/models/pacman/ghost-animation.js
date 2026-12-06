@@ -72,7 +72,18 @@ async function loadForm(name, scared) {
     const material = part.material;
     material.emissive.copy(material.color);
     material.emissiveMap = material.map;
-    material.emissiveIntensity = .24;
+    material.emissiveIntensity = .70;
+    material.onBeforeCompile = shader => {
+      // Lift baked shadows and give saturated blue enough luminance against the maze walls.
+      shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', `
+        #ifdef USE_EMISSIVEMAP
+          vec3 pigment = texture2D(emissiveMap, vEmissiveMapUv).rgb;
+          vec3 glow = pow(pigment, vec3(0.65));
+          float peak = max(glow.r, max(glow.g, glow.b));
+          totalEmissiveRadiance *= mix(glow, vec3(peak), 0.14);
+        #endif
+      `);
+    };
     const mesh = new THREE.Mesh(geometry, material);
     mesh.castShadow = true;
     form.add(mesh);
