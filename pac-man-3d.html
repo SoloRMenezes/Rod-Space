@@ -186,6 +186,13 @@
         <h1 class="menu-heading">PAC-MAN <span>3D</span></h1>
         <p id="menuSubtitle" class="subtitle">First-person arcade</p>
         <div class="menu-buttons">
+          <label for="difficulty" style="display:flex;align-items:center;justify-content:space-between;gap:12px;color:#cbd6ef;font:600 14px system-ui">Difficulty
+            <select id="difficulty" style="font:inherit;color:#fff;background:#151e30;border:1px solid #485775;border-radius:6px;padding:5px 10px">
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
           <button id="btnStart" class="btn btn-primary">START GAME</button>
           <button id="btnKeys" class="btn secondary">KEYBINDS</button>
           <button id="btnCredits" class="btn secondary">CREDITS</button>
@@ -1163,29 +1170,33 @@ function setPathTarget(g,start,destination){
   g.target.set(dest.x,1.7,dest.z);
 }
 
+const difficultySelect = document.getElementById('difficulty');
+const savedDifficulty = localStorage.getItem('pacman-difficulty');
+if (['easy', 'normal', 'hard'].includes(savedDifficulty)) difficultySelect.value = savedDifficulty;
+difficultySelect.addEventListener('change', () => {
+  localStorage.setItem('pacman-difficulty', difficultySelect.value);
+  for (const ghost of ghosts) ghost.corridorBoost = 0;
+});
+
+function ghostTravelSpeed(g, dt, lineOfSight) {
+  if (g.eyes) return 8.3;
+  if (state.fright > 0) return 3.3;
+  const base = Math.min(g.baseSpeed, 6.55);
+  if (difficultySelect.value === 'easy') return base;
+  if (difficultySelect.value === 'normal') return base + .35;
+  if (ghostAlert.active && lineOfSight) {
+    g.corridorBoost = Math.min(1, (g.corridorBoost || 0) + dt / 9.5);
+  } else {
+    g.corridorBoost = Math.max(0, (g.corridorBoost || 0) - dt / 1.1);
+  }
+  return ghostAlert.active ? Math.min(8.3, base + .07 + g.corridorBoost * 1.78) : base;
+}
+
 function moveGhost(g, dt) {
   const gCell=worldToCell(g.mesh.position.x,g.mesh.position.z);
   const pCell=worldToCell(playerPos.x,playerPos.z);
-  // Speed increases continuously with unobstructed shared corridor sight.
-  // On turns the boost decays smoothly, while the hunt itself continues.
   const lineOfSight=clearCorridor(gCell,pCell);
-  if(!g.eyes&&ghostAlert.active&&state.fright<=0&&lineOfSight){
-    // A sustained unobstructed chase becomes dangerous after ~10-14 sec.
-    // No instant sprinting just because the ghost spotted the player.
-    g.corridorBoost=Math.min(1,(g.corridorBoost||0)+dt/8);
-  }else{
-    // Taking a corner quickly resets the pursuit advantage.
-    g.corridorBoost=Math.max(0,(g.corridorBoost||0)-dt/1.1);
-  }
-  // Roaming ghosts are only slightly slower than the player (7 units/s).
-  // When alerted, their speed grows gradually over a sustained straight.
-  const base=Math.min(g.baseSpeed,6.55);
-  let speed=g.eyes?11:state.fright>0?3.3:
-    ghostAlert.active?base+.07+(g.corridorBoost||0)*1.78:
-    base;
-  // In a long straight, all four ghosts can eventually outrun the player
-  // (player speed 7); cornering restores the opportunity to escape.
-  speed=Math.min(speed,8.3);
+  let speed = ghostTravelSpeed(g, dt, lineOfSight);
   if(g.eyes&&gCell.row===g.spawnCell.row&&gCell.col===g.spawnCell.col){
     g.respawnTimer+=dt;
     if(g.respawnTimer>=3){
