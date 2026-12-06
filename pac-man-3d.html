@@ -243,6 +243,8 @@ This is just a fan‑made project created for myself and close friends, with zer
 <script type="module">
 import * as THREE from './assets/vendor/three160/three.module.js';
 
+import { attachGhostForms, animateGhost } from './assets/models/pacman/ghost-animation.js';
+
 /* ========= DOM ========= */
 const canvas      = document.getElementById('game');
 const mapCanvas   = document.getElementById('map');
@@ -615,6 +617,7 @@ function buildWorld() {
 }
 
 buildWorld();
+ghosts.forEach(attachGhostForms);
 function setGhostAppearance(g,color){
   g.mesh.material.color.setHex(color);
   if(g.skirtMat)g.skirtMat.color.setHex(color);
@@ -1760,8 +1763,7 @@ function loop(now) {
 
   // Ghost hover animation
   ghosts.forEach(g => {
-    const gFloat = Math.sin(now * 0.003 + g.offset) * 0.18;
-    g.mesh.position.y = 1.7 + gFloat;
+    animateGhost(g, state.paused ? 0 : dt, state.fright > 0, state.playing && ghostAlert.active);
   });
 
   // Rotate entire ghost toward its movement direction
