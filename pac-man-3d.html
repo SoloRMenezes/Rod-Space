@@ -149,6 +149,9 @@
 #difficultyPicker h2{margin:0 0 16px;font-size:21px}
 .difficulty-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .difficulty-options button{min-height:54px;background:#18263c;color:#fff;border:1px solid #415573;border-radius:6px;font:650 16px system-ui;cursor:pointer}
+button[data-mode="impossible"]{grid-column:1/-1}
+body.no-minimap #map,body.no-minimap #touchMap{display:none!important}
+body.no-minimap #mapFrame.show{height:auto!important;min-height:0!important}
 .difficulty-options button:is(:hover,:focus-visible){background:#294468;outline:2px solid #a9ccff}
 #difficultyBack{margin-top:14px;color:#cad9ed;background:transparent;border:0;padding:6px;cursor:pointer}
 </style>
@@ -219,6 +222,7 @@
       <button data-mode="normal">Normal</button>
       <button data-mode="hard">Hard</button>
       <button data-mode="nightmare">Nightmare</button>
+      <button data-mode="impossible">Impossible</button>
     </div>
     <button id="difficultyBack">Back</button>
   </dialog>
@@ -699,10 +703,13 @@ function setPower(key) {
   }
   updatePowerHud();
 }
+function powerPelletsDisabled() {
+  return difficulty === 'nightmare' || difficulty === 'impossible';
+}
 function resetPellets() {
   let bag = [];
   for (const pellet of pellets) {
-    if (!pellet.power || difficulty === 'nightmare') continue;
+    if (!pellet.power || powerPelletsDisabled()) continue;
     if (!bag.length) bag = Object.keys(powers);
     const index = Math.floor(Math.random() * bag.length);
     pellet.effect = bag.splice(index, 1)[0];
@@ -712,7 +719,7 @@ function resetPellets() {
     pellet.mesh.material.emissiveIntensity = .55;
   }
   pellets.forEach(p => {
-    p.eaten = p.power && difficulty === 'nightmare';
+    p.eaten = p.power && powerPelletsDisabled();
     p.mesh.visible = !p.eaten;
   });
 }
@@ -812,7 +819,7 @@ function setMinimapVisible(visible) {
   frame.setAttribute('aria-hidden', String(!visible));
 }
 function toggleMinimap() {
-  setMinimapVisible(!mapVisible);
+  if (difficulty !== 'impossible') setMinimapVisible(!mapVisible);
 }
 document.getElementById('touchMap').addEventListener('click', toggleMinimap);
 document.getElementById('touchPause').addEventListener('click', () => {
@@ -952,7 +959,7 @@ sensSlider.addEventListener('input', () => {
 /* ========= MENU BUTTONS ========= */
 const difficultyPicker = document.getElementById('difficultyPicker');
 let difficulty = localStorage.getItem('pacman-difficulty');
-if (!['easy', 'normal', 'hard', 'nightmare'].includes(difficulty)) difficulty = 'normal';
+if (!['easy', 'normal', 'hard', 'nightmare', 'impossible'].includes(difficulty)) difficulty = 'normal';
 
 btnStart.addEventListener('click', () => {
   if (state.playing && selectedMapIndex === loadedMapIndex) {
@@ -981,6 +988,9 @@ function enterGame() {
     location.href = url.href;
     return;
   }
+  const impossible = difficulty === 'impossible';
+  document.body.classList.toggle('no-minimap', impossible);
+  scene.fog = impossible ? new THREE.Fog(scene.background, TILE * 1.5, TILE * 5) : null;
   startScreen.style.display = 'none';
   state.playing = true;
   state.paused = false;
@@ -1860,7 +1870,7 @@ function loop(now) {
   if(state.playing&&now-lastGhostHUD>380){
     ghostStatus();lastGhostHUD=now;
   }
-  if (mapVisible && now - lastMapDraw >= 66) {
+  if (difficulty !== 'impossible' && mapVisible && now - lastMapDraw >= 66) {
     drawMap();
     lastMapDraw = now;
   }
