@@ -1,4 +1,4 @@
-import {models} from './sim.mjs';
+import {models} from './sim.mjs?v=20261207-shield';
 import {legacyLevel,TIER_SCHEMA} from './aircraft.mjs';
 import {language,t} from './language.mjs';
 const $=id=>document.getElementById(id),prefix='cape-sortie-';

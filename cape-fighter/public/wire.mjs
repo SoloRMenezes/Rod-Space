@@ -16,13 +16,13 @@ function packPlane(p){
   q(p.x,100),q(p.y,100),q(p.z,100),q(p.yaw,10000),q(p.pitch,10000),q(p.bank,10000),
   q(p.speed,100),q(p.power,1000),p.hp,p.dead,p.activeSlot,p.base,p.progress,p.points,
   p.mods,p.target,p.lock,p.wreck,d&&parts.some(k=>d[k])?parts.map(k=>d[k]):null,
-  h?[parts.indexOf(h.part),h.x,h.y,h.z,h.t]:null,q(p.enginePhase||0,1000),p.sightWeapon??null,p.cloaked?1:0,p.skillUntil??0,p.shield??0,p.volleyIndex??0,p.dive?.phase??null,q(p.sink||0,10),p.chargeArmed?1:0,p.phaseFlashUntil||0,p.rainDrive?1:0,p.waterReady||0,teamCode(p.team)];
+  h?[parts.indexOf(h.part),h.x,h.y,h.z,h.t]:null,q(p.enginePhase||0,1000),p.sightWeapon??null,p.cloaked?1:0,p.skillUntil??0,p.shield??0,p.volleyIndex??0,p.dive?.phase??null,q(p.sink||0,10),p.chargeArmed?1:0,p.phaseFlashUntil||0,p.rainDrive?1:0,p.waterReady||0,teamCode(p.team),p.spawnShield??0];
 }
 function unpackPlane(row){
  if(!Array.isArray(row))return row; // The receiver's exact plane also carries pilot state.
  const [id,name,bot,level,kills,deaths,hits,fired,streak,best,x,y,z,yaw,pitch,bank,speed,power,hp,dead,
-  activeSlot,base,progress,points,mods,target,lock,wreck,d,h,phase,sightWeapon,cloaked,skillUntil,shield,volleyIndex,divePhase,sink,chargeArmed,phaseFlashUntil,rainDrive,waterReady,teamId]=row;
- return {id,name,team:teamId===1?'red':teamId===2?'blue':null,chargeArmed:!!chargeArmed,bot:!!bot,rainDrive:!!rainDrive,waterReady,phaseFlashUntil,level,kills,deaths,hits,fired,streak,best,x:x/100,y:y/100,z:z/100,yaw:yaw/10000,
+  activeSlot,base,progress,points,mods,target,lock,wreck,d,h,phase,sightWeapon,cloaked,skillUntil,shield,volleyIndex,divePhase,sink,chargeArmed,phaseFlashUntil,rainDrive,waterReady,teamId,spawnShield]=row;
+ return {id,name,spawnShield:spawnShield??0,team:teamId===1?'red':teamId===2?'blue':null,chargeArmed:!!chargeArmed,bot:!!bot,rainDrive:!!rainDrive,waterReady,phaseFlashUntil,level,kills,deaths,hits,fired,streak,best,x:x/100,y:y/100,z:z/100,yaw:yaw/10000,
   pitch:pitch/10000,bank:bank/10000,speed:speed/100,power:power/1000,hp,dead,activeSlot,base,progress,points,
   mods,target,lock,wreck,sink:(sink??0)/10,cloaked:Boolean(cloaked),skillUntil,shield,volleyIndex,dive:divePhase?{phase:divePhase}:null,
   damage:{engine:d?.[0]??0,leftWing:d?.[1]??0,rightWing:d?.[2]??0,tail:d?.[3]??0,hull:d?.[4]??0},

@@ -1,5 +1,5 @@
 import {canopyShape,frameDesign,hasPropeller,models,wingStations} from './aircraft.mjs';
-import {energyStyle} from './weapons.mjs';
+import {energyStyle} from './weapons.mjs?v=20261207-shield';
 
 export const DAMAGE_PENALTY=5;
 export const ENGINE_STUTTER_AT=.12;

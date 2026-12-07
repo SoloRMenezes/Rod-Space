@@ -3,7 +3,7 @@ import {fields,fieldPoint,ground,inAirfield,river,roads} from './geography.mjs';
 export const villages=[[-560,165,7,7,35,.12],[320,-720,5,7,32,-.04],[-920,-680,9,6,38,0],[-730,-2580,13,9,41,.06],[-2260,-3280,11,7,36,.38],[-4990,-4390,6,5,45,-.24],[-3740,1240,6,6,38,.19],[-1350,5140,8,5,37,-.14],[4300,-2620,6,5,42,.15],[110,2330,8,5,43,.15]];
 export const rural=[[-1450,530,180,145],[-1750,-850,165,130],[4400,-2700,115,115],[-1800,4400,190,135]];
 export const houses=[],trees=[],bridgeParts=[];
-export const sceneryScale={houseWidth:1.20,houseHeight:1.55,hangarWidth:1.30,hangarDepth:1.25,hangarHeight:1.55,towerWidth:1.30,towerHeight:1.45,tree:1.40};
+export const sceneryScale={houseWidth:1.20,houseHeight:1.55,hangarWidth:1.30,hangarDepth:1.25,hangarHeight:1.55,towerWidth:1.30,towerHeight:1.45,tree:2.25,treeWidth:1.25};
 const cells=new Map(),cellSize=160;
 let highest=0,seed=71343;
 function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
@@ -30,8 +30,8 @@ function grove(x,z,s,pine){
  s*=sceneryScale.tree;
  const y=ground(x,z),h=s*(pine?1.50:1.04);
  trees.push({x,y,z,s,pine});
- solid('wood',x,y+s*.27,z,s*.24,s*.56,s*.24);
- solid('wood',x,y+s*.85,z,s*.90,h,s*.92);
+ solid('wood',x,y+s*.27,z,s*.24*sceneryScale.treeWidth,s*.56,s*.24*sceneryScale.treeWidth);
+ solid('wood',x,y+s*.85,z,s*.90*sceneryScale.treeWidth,h,s*.92*sceneryScale.treeWidth);
 }
 for(const f of fields){
  const port=f.kind==='port';
@@ -57,13 +57,13 @@ for(const [x,z] of [[697,180],[4660,-3100]]){
 house(-5040,6010,46,30,13,.25,true);
 const roadSegments=roads.flatMap(path=>path.slice(1).map((b,i)=>[path[i],b]));
 function treeClear(x,z,y){
- if(y<10||y>1070||inAirfield(x,z))return false;
+ if(y<10||y>1070||inAirfield(x,z)||fields.some(f=>{const dx=x-f.x,dz=z-f.z;return Math.abs(dx*f.cos-dz*f.sin)<355&&Math.abs(dx*f.sin+dz*f.cos)<f.len/2+105}))return false;
  if(villages.some(([a,b,n,m,d])=>Math.abs(a-x)<n*d/2+40&&Math.abs(b-z)<m*d*.6+40))return false;
  if(rural.some(([a,b,w,d])=>Math.abs(a-x)<4*(w+15)&&Math.abs(b-z)<3*(d+18)))return false;
  if(x>-5430&&x<-3070&&z>280&&z<2820)return false;
  return !roadSegments.some(([[ax,az],[bx,bz]])=>{
   const dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1)));
-  return Math.hypot(x-ax-t*dx,z-az-t*dz)<30;
+  return Math.hypot(x-ax-t*dx,z-az-t*dz)<42;
  });
 }
 for(let i=0;i<630;i++){

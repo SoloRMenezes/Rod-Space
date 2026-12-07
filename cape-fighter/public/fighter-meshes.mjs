@@ -136,8 +136,8 @@ function requestAsset(level,player,envMap,lightAircraft){
   const directory='./models/';
   entry={refs:0,used:performance.now()};
   assets.set(key,entry);
-  const segmented=player&&level===18;
-  const path=segmented?'./models/player-18-flat/aircraft.gltf':directory+file;
+  const segmented=false;
+  const path=directory+file;
   entry.ready=loader.loadAsync(new URL(path,import.meta.url).href).then(({scene})=>{
    entry.asset=prepareAsset(scene,envMap,level,lightAircraft,segmented);retireIdleAssets();return entry.asset;
   }).catch(error=>{

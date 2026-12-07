@@ -2,10 +2,10 @@ import * as T from './vendor/three.js';
 import {ground} from './geography.mjs';
 import {CameraImpact,muzzleLight} from './feedback.mjs';
 import {impactScars} from './scars.mjs';
-import {energyStyle,loadouts} from './weapons.mjs';
-import {DAMAGE_CAUTION,severeDamage} from './damage.mjs';
+import {energyStyle,loadouts} from './weapons.mjs?v=20261207-shield';
+import {DAMAGE_CAUTION,severeDamage} from './damage.mjs?v=20261207-shield';
 import {hasPropeller} from './aircraft.mjs';
-import {gunPorts} from './armament.mjs';
+import {gunPorts} from './armament.mjs?v=20261207-shield';
 import {missileStyle} from './missile-styles.mjs';
 
 export function crashEffects(scene){

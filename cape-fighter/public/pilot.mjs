@@ -1,6 +1,6 @@
-import {clamp,flightVelocity,moveAircraft,turnVelocity,HALF,MAX_BANK} from './sim.mjs';
+import {clamp,flightVelocity,moveAircraft,turnVelocity,HALF,MAX_BANK} from './sim.mjs?v=20261207-shield';
 import {wrapAngle} from './aircraft.mjs';
-import {ENGINE_STUTTER_AT} from './damage.mjs';
+import {ENGINE_STUTTER_AT} from './damage.mjs?v=20261207-shield';
 
 export class Pilot{
  reset(p){this.pose={...p};this.bank=p.bank;this.pitch=p.pitch}

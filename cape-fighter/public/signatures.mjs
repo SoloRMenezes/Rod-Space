@@ -1,8 +1,8 @@
 import {stationsPerShell,stationPoint} from './hive-shell.mjs';
-import {attackOrigin,portPosition,rangeMultiplier,weaponBasis} from './armament.mjs';
+import {attackOrigin,portPosition,rangeMultiplier,weaponBasis} from './armament.mjs?v=20261207-shield';
 import {airspaceExit,ground,HALF} from './geography.mjs';
 import {belowSurface} from './water-flight.mjs';
-import {levelProtected,hiveSystem,loadouts,trackQuality,sightPoint,curveToward} from './weapons.mjs';
+import {levelProtected,hiveSystem,loadouts,trackQuality,sightPoint,curveToward} from './weapons.mjs?v=20261207-shield';
 
 const xyz=p=>[p.x,p.y,p.z];
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);

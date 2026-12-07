@@ -1,5 +1,5 @@
 import * as T from './vendor/three.js';
-import {registerFighterVisual,releaseFighterVisual,updateFighterVisual} from './fighter-meshes.mjs';
+import {registerFighterVisual,releaseFighterVisual,updateFighterVisual} from './fighter-meshes.mjs?v=20261207-cover';
 
 export function catalogView(plate,lobby){
  const photo=plate.querySelector('img'),scene=new T.Scene(),camera=new T.PerspectiveCamera(29,1,.1,180);

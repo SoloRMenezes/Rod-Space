@@ -13,6 +13,7 @@ export const MODES = [
     progression: false,
     flatLevel: 2,
     singleLife: true,
+    spawnShield: 10,
   },
   {
     id: 'ffa',
@@ -20,6 +21,7 @@ export const MODES = [
     bots: 24,
     progression: true,
     maxLevel: 5,
+    spawnShield: 10,
     roundMs: 600000,
   },
   {

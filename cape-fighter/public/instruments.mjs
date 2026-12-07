@@ -1,11 +1,11 @@
 import {fieldGuide} from './field-guide.mjs';
 import {hasPropeller,models} from './aircraft.mjs';
 import {avionics,opticNames} from './avionics.mjs';
-import {maxHP,moveAircraft} from './sim.mjs';
-import {loadouts,patternText,roles,weaponNotes,DECOY_LEVEL,DECOY_COUNT} from './weapons.mjs';
+import {maxHP,moveAircraft} from './sim.mjs?v=20261207-shield';
+import {loadouts,patternText,roles,weaponNotes,DECOY_LEVEL,DECOY_COUNT} from './weapons.mjs?v=20261207-shield';
 import {combatSystem,shieldCapacity} from './combat.mjs';
 import {t,englishText} from './language.mjs';
-import {DAMAGE_CAUTION,severeDamage} from './damage.mjs';
+import {DAMAGE_CAUTION,severeDamage} from './damage.mjs?v=20261207-shield';
 
 const parts=[
  ['engine','发动机','动力异常','推力下降'],

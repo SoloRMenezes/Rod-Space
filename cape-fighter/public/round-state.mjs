@@ -1,6 +1,6 @@
 // Round bookkeeping for the shared airspace: who is allowed in, and what happens
 // when a round ends and everybody goes back to tier 1.
-import {resetRound} from './sim.mjs';
+import {resetRound} from './sim.mjs?v=20261207-shield';
 import {describe, phaseAt, roundEnded, JOINING, DEFAULT_TIMING} from './rounds.mjs';
 
 // The per-plane reset lives in sim.mjs next to the other state helpers, so the
@@ -72,8 +72,9 @@ export class ModeMatch {
   const all=Object.values(this.arena.planes);
   let winners;
   if(this.mode.singleLife){const alive=all.filter(p=>!p.dead);winners=alive.length===1?alive:[];}
+  else if(this.mode.teamSize){const {red,blue}=this.arena.teams;winners=red===blue?[]:all.filter(p=>p.team===(red>blue?'red':'blue'));}
   else {const best=Math.max(-1,...all.map(p=>p.kills));winners=all.filter(p=>p.kills===best);}
-  this.result={round:this.previous.round,winners:winners.map(({id,name,kills})=>({id,name,kills}))};
+  this.result={round:this.previous.round,winners:winners.map(({id,name,kills})=>({id,name,kills})),eliminated:this.mode.singleLife?all.filter(p=>p.dead).map(p=>p.id):[]};
   if(early){const next=this.previous.round*this.clock.timing.cycleMs;this.clock.startedAt=this.now()-next;}
   this.reset();
  }

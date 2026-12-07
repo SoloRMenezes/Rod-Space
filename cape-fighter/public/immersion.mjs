@@ -1,5 +1,5 @@
 import * as T from './vendor/three.js';
-import {flightVelocity} from './sim.mjs';
+import {flightVelocity} from './sim.mjs?v=20261207-shield';
 import {ground} from './geography.mjs';
 
 const unit=x=>Math.min(1,Math.max(0,x));

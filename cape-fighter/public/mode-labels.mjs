@@ -1,7 +1,7 @@
 // Names and one-line descriptions for the game modes. Kept apart from modes.mjs
 // because that file is pure rules and runs on the server, while this is display
 // text that the translation layer can reach.
-import {modeById, isTeamMode, describeSize} from './modes.mjs?v=20261207-match';
+import {modeById, isTeamMode, describeSize} from './modes.mjs?v=20261207-shield';
 
 // The Chinese string is the translation key, as everywhere else in this project.
 const LABELS = {

@@ -1,13 +1,34 @@
-import {Arena, DT, applyControl, fillBots} from './sim.mjs?v=20261207-match';
-import {WIRE_VERSION, unpackSnapshot} from './wire.mjs?v=20261207-match';
+import {modeById, isTeamMode, botFill} from './modes.mjs?v=20261207-shield';
+import {ModeMatch} from './round-state.mjs?v=20261207-shield2';
+import {Arena, DT, applyControl, fillBots} from './sim.mjs?v=20261207-shield';
+import {WIRE_VERSION, unpackSnapshot} from './wire.mjs?v=20261207-shield';
 import {apiUrl} from './backend.mjs';
 
 const FLIGHT_KEY = 'cape-active-flight';
 let lastFlight;
 try { lastFlight = JSON.parse(sessionStorage.getItem(FLIGHT_KEY)); } catch {}
 
-export async function connect({name, base, mode = 'elim', duel, practice, open = false, aircraft = 0, signal, onState, onError, onReady, onRound, onReject, onMode}) {
+export function clearFlightResume(){
+ lastFlight=null;try{sessionStorage.removeItem(FLIGHT_KEY)}catch{}
+}
+export async function connect({name, base, mode = 'elim', duel, practice, localBots = false, open = false, aircraft = 0, signal, onState, onError, onReady, onRound, onReject, onMode}) {
   signal?.throwIfAborted();
+  if(localBots){
+    const rules=modeById(mode),arena=new Arena({mode:rules}),id='lead';
+    const team=isTeamMode(rules)?'red':null;
+    const player=arena.add(id,name,false,base,aircraft,team);
+    const fill=botFill(rules,{red:1,blue:0});
+    if(team){for(const side of ['red','blue'])for(let i=0;i<fill[side];i++)arena.add('bot'+side+i,'AI '+side+' '+(i+1),true,base,1,side);}
+    else for(let i=0;i<fill;i++)arena.add('bot'+i,'AI '+(i+1),true,base,1);
+    const match=new ModeMatch(arena);
+    match.clock.startedAt-=match.clock.timing.joinMs;
+    match.previous=match.clock.state;
+    const snapshot=()=>({...arena.snapshot(),round:match.state});
+    onMode?.(rules.id,team);onReady(id);onState(snapshot());
+    let ticks=0;
+    const timer=setInterval(()=>{match.step();if(++ticks%2===0)onState(snapshot());},DT*1000);
+    return {send:input=>applyControl(player,input),stop:()=>clearInterval(timer)};
+  }
   if (practice || open) {
     const arena = new Arena({open});
     const id = 'lead';
@@ -53,7 +74,7 @@ function connectSocket({name, base, wire, mode, duel}, {signal, onReady, onState
   if(duel)url.searchParams.set('duel',duel);
   url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
   const socket = new WebSocket(url);
-  const resumeToken = lastFlight?.name === name && lastFlight.duel===duel && lastFlight.base === base ? lastFlight.token : undefined;
+  const resumeToken = lastFlight?.name === name && lastFlight.mode===mode && lastFlight.duel===duel && lastFlight.base === base ? lastFlight.token : undefined;
   return new Promise((resolve, reject) => {
     let ready = false, stopped = false, timer;
     function stop() {
@@ -107,7 +128,7 @@ function connectSocket({name, base, wire, mode, duel}, {signal, onReady, onState
         ready = true;
         clearTimeout(timer);
         if (typeof packet.resumeToken === 'string') {
-          lastFlight = {name, base, duel, token: packet.resumeToken};
+          lastFlight = {name, base, duel, mode, token: packet.resumeToken};
           try { sessionStorage.setItem(FLIGHT_KEY, JSON.stringify(lastFlight)); } catch {}
         }
         if (packet.round) onRound?.(packet.round);

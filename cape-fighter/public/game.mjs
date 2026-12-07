@@ -1,39 +1,39 @@
-import {MODES, modeById, isTeamMode, describeSize, humanCapacity} from './modes.mjs?v=20261207-match';
-import {modeLabel, modeBlurb, modeTag} from './mode-labels.mjs?v=20261207-match';
-import {catalogView} from './catalog-view.mjs';
+import {MODES, modeById, isTeamMode, describeSize, humanCapacity} from './modes.mjs?v=20261207-shield';
+import {modeLabel, modeBlurb, modeTag} from './mode-labels.mjs?v=20261207-shield';
+import {catalogView} from './catalog-view.mjs?v=20261207-cover';
 import {fieldGuide} from './field-guide.mjs';
-import {T,world,plane,opponent,updateSurfaces,preloadFighter} from './scene.mjs';
-import {clamp,ground,models,availableLevel,maxHP,perks,flightVelocity,engineOutput,damageBankBias} from './sim.mjs?v=20261207-match';
-import {makeCockpit} from './cockpit.mjs';
+import {T,world,plane,opponent,updateSurfaces,preloadFighter} from './scene.mjs?v=20261207-shield';
+import {clamp,ground,models,availableLevel,maxHP,perks,flightVelocity,engineOutput,damageBankBias} from './sim.mjs?v=20261207-shield';
+import {makeCockpit} from './cockpit.mjs?v=20261207-shield';
 import {FlightTimeline} from './timeline.mjs';
 import {setupChart} from './chart.mjs';
-import {Pilot} from './pilot.mjs';
-import {hiveSystem,energyStyle,loadouts,activeLoadout,locksOn,patternText,roles,weaponNotes} from './weapons.mjs';
+import {Pilot} from './pilot.mjs?v=20261207-shield';
+import {hiveSystem,energyStyle,loadouts,activeLoadout,locksOn,patternText,roles,weaponNotes} from './weapons.mjs?v=20261207-shield';
 import {cloakVisible,combatSystem,shieldCapacity} from './combat.mjs';
-import {FlightLoad,edgeMotionBlur} from './immersion.mjs';
-import {crashEffects} from './effects.mjs';
+import {FlightLoad,edgeMotionBlur} from './immersion.mjs?v=20261207-shield';
+import {crashEffects} from './effects.mjs?v=20261207-shield';
 import {SOUND_SPEED,XP_PER_LEVEL,MAX_LEVEL,horizontalHeading,legacyLevel,wrapAngle} from './aircraft.mjs';
 import {airspaceTime,environmentAt} from './environment.mjs';
 import {avionics,opticNames} from './avionics.mjs';
 import {sensorViews} from './sensors.mjs';
-import {faultDisplay,showLoadout,showPerformance,showCatalogData,sketch} from './instruments.mjs';
-import {FlightAudio} from './flight-audio.mjs';
+import {faultDisplay,showLoadout,showPerformance,showCatalogData,sketch} from './instruments.mjs?v=20261207-shield';
+import {FlightAudio} from './flight-audio.mjs?v=20261207-shield';
 import {condensation} from './condensation.mjs';
-import {decoyVisual,defenseDisplay} from './decoys.mjs';
+import {decoyVisual,defenseDisplay} from './decoys.mjs?v=20261207-shield';
 import {setThrust} from './finish.mjs';
-import {flightRecords} from './records.mjs';
-import {connect} from './net.mjs?v=20261207-match';
+import {flightRecords} from './records.mjs?v=20261207-shield';
+import {connect, clearFlightResume} from './net.mjs?v=20261207-shield2';
 import {t, englishText, feedText, pilotName, rankedPilot} from './language.mjs';
 import {setupManual, refreshManual} from './manual.mjs';
 import {turnInput, pitchInput, speedInput, mergeAxis, relativeAxis, invertAxis} from './controls.mjs';
-import {startRoll, rollStep} from './roll.mjs';
+import {startRoll, rollStep, visualBank, swipeRoll} from './roll.mjs?v=20261207-shield';
 import {trafficMarkers} from './traffic.mjs';
 import {hudText, closedText, modeCountdownText, formatCountdown} from './rounds.mjs';
 import {apiUrl} from './backend.mjs';
 import {canopyOverlay} from './canopy.mjs';
-import {combatVisuals} from './combat-visuals.mjs';
+import {combatVisuals} from './combat-visuals.mjs?v=20261207-shield';
 import {phaseAppearance,cloakSweep,updateCloakCurrent,updateRingShield} from './cloak-current.mjs';
-import {releaseFighterVisual,updateFighterVisual,warmFighter} from './fighter-meshes.mjs';
+import {releaseFighterVisual,updateFighterVisual,warmFighter} from './fighter-meshes.mjs?v=20261207-cover';
 import {belowSurface,inWater} from './water-flight.mjs';
 import {seaSurfaceHeight} from './water-impact.mjs';
 import {missileMesh} from './missile-visuals.mjs';
@@ -51,7 +51,7 @@ function warmAircraft(level=1){
  for(const tier of [level,level+1])if(tier>=1&&tier<=MAX_LEVEL)preloadFighter(tier);
 }
 setTimeout(()=>warmAircraft(1),1200);
-let chasePull=0,chaseHeading=null;
+let chasePull=0,chaseHeading=null,displayBank=null,displayLevel=null;
 
 let secondaryRequest=0,secondaryHeld=false;
 let round=null,roundSeenAt=0,roundLeft=0;
@@ -168,7 +168,7 @@ const weatherLabels={clear:'晴朗',cloudy:'多云',rain:'降雨',storm:'海上�
 let selectedOptic='',rollManeuver=null;
 const stickMarker=$('mouseStick'),stickDot=stickMarker.firstElementChild;
 const stickTravel=110,stickDeadZone=.055;
-let stickX=0,stickY=0,padTouched=0;
+let stickX=0,stickY=0,padTouched=0,rollSwipe=null,lastSwipeRoll=-Infinity;
 function stickAxis(position){
  const amount=Math.max(0,(Math.abs(position)-stickDeadZone)/(1-stickDeadZone));
  return Math.sign(position)*amount*(.4+.6*amount);
@@ -177,7 +177,7 @@ function updateStickDot(){
  stickDot.hidden=Math.abs(stickX)<=stickDeadZone&&Math.abs(stickY)<=stickDeadZone;
  stickDot.style.transform='translate('+(stickX*54)+'px, '+(stickY*54)+'px)';
 }
-function centerStick(){stickX=stickY=0;updateStickDot()}
+function centerStick(){stickX=stickY=0;rollSwipe=null;updateStickDot()}
 // Trackpad gestures are relative, so the command eases back to neutral once
 // the player stops swiping. Mouse sticks hold the commanded angle instead.
 function decayTrackpad(dt){
@@ -194,7 +194,7 @@ function decayTrackpad(dt){
 function beginRoll(direction){
  const pose=pilot.pose;
  if(!pose||pose.dead||wasDead)return;
- if(rollManeuver){rollManeuver.direction=direction;return}
+ if(rollManeuver)return;
  rollManeuver=startRoll({base:pose.bank,direction,rate:models[pose.level].rollRate});
  stickX=0;updateStickDot();
 }
@@ -318,6 +318,13 @@ addEventListener('mousemove',e=>{
  if(looking||keys.has('Space')){
   lookYaw=wrapAngle(lookYaw-horizontal*.005);
   lookPitch=clamp(lookPitch-vertical*.005*(invertY.checked?-1:1),-1.1,1.05);
+ }else if(!rollManeuver&&performance.now()-lastSwipeRoll>650){
+  const now=performance.now(),gesture=swipeRoll(rollSwipe,e.movementX,e.movementY,now);
+  rollSwipe=gesture.state;
+  if(gesture.direction){lastSwipeRoll=now;beginRoll(gesture.direction);return;}
+  if(inputDevice.value==='trackpad'){stickY=clamp(stickY+vertical*.0045,-1,1);padTouched=now;}
+  else stickY=clamp(stickY+vertical/stickTravel,-1,1);
+  updateStickDot();
  }else if(inputDevice.value==='trackpad'){
   // Relative swipe: build up a command that recenters on its own, so a short
   // swipe is a brief bank instead of leaving the stick pinned to one side.
@@ -387,7 +394,7 @@ function end(note,translation){
 function showConnectionError(message,retry){
  end(message+(retry?'，正在尝试重连…':''),englishText(message)+(retry?' Reconnecting…':''))
 }
-async function launch(mode,automatic=false,aircraft=1){
+async function launch(mode,automatic=false,aircraft=1,localBots=false){
  if(busy||(automatic&&document.activeElement===callsign))return;
  const run=++flightRun;
  clearTimeout(retryTimer);retryTimer=undefined;
@@ -397,30 +404,29 @@ async function launch(mode,automatic=false,aircraft=1){
  const practice=mode==='practice',open=mode==='open',zone=zones[mode];
  disableEntry(true);showNote(openingNotes[mode]);
  const name=callsign.value.trim()||t('飞行员');
- oldHealth=oldTier=lastWaterIgnition=0;pilot.pose=null;chaseHeading=null;chasePull=lookYaw=lookPitch=sequence=lastHits=secondaryRequest=decoyRequest=reloadRequest=skillRequest=0;wasDead=false;mount(1);select(0);
+ oldHealth=oldTier=lastWaterIgnition=0;pilot.pose=null;chaseHeading=null;displayBank=displayLevel=null;round=null;chasePull=lookYaw=lookPitch=sequence=lastHits=secondaryRequest=decoyRequest=reloadRequest=skillRequest=0;wasDead=false;mount(1);select(0);
  function disconnected(message,allowRetry=true){
   if(run!==flightRun)return;
-  const retry=allowRetry&&(mode==='public'||mode==='duel')&&document.activeElement!==callsign&&!message.includes('已满')&&!message.includes('请刷新')&&retryCount<3;
+  const retry=!localBots&&allowRetry&&(mode==='public'||mode==='duel')&&document.activeElement!==callsign&&!message.includes('已满')&&!message.includes('请刷新')&&retryCount<3;
   showConnectionError(message,retry);
   if(retry)retryTimer=setTimeout(()=>{retryTimer=undefined;launch(mode,true,aircraft)},850*++retryCount)
  }
  try{
-  const connection=await connect({name,mode:mode==='public'?selectedMode:'elim',base:chart.start(),practice,open,aircraft,signal:entry.signal,onMode:(chosen,team)=>{selectedMode=chosen;myTeam=team},
+  const connection=await connect({name,mode:mode==='public'?selectedMode:'elim',base:chart.start(),practice,localBots,open,aircraft,signal:entry.signal,onMode:(chosen,team)=>{selectedMode=chosen;myTeam=team},
   onReady:(pid,resumed)=>{
    if(run!==flightRun)return;
    localStorage.setItem('cape-name',name);
 
-   id=pid;retryCount=0;records.start(name,zone,pid,resumed);playing=true;activeFlight={mode,aircraft};updateCapture();
+   id=pid;retryCount=0;records.start(name,zone,pid,resumed);playing=true;activeFlight={mode,aircraft,localBots};updateCapture();
    $('hud').hidden=false;$('lobby').hidden=true;$('zone').textContent=zoneFor(mode);$('switchAircraft').hidden=!open;
    // Team modes are more fun with a friend, so the invite link is offered there.
-   $('copyDuel').hidden=!(mode==='public'&&isTeamMode(modeById(selectedMode)));
+   $('copyDuel').hidden=!(mode==='public'&&!localBots&&isTeamMode(modeById(selectedMode)));
    alertUntil=performance.now()+4500;
    if(resumed)showMessage('已重连，继续上次飞行','Reconnected · Flight resumed');
-   else if(inputDevice.value==='trackpad')showMessage('滑动触控板操纵 · Q / E 一键翻滚','Swipe to steer · Q / E for a full roll');
-   else showMessage('鼠标偏离中心持续操纵，回中停止 · W/S 抬头低头 · E/Q 加减速','Mouse offset keeps steering · W/S pitch · E/Q speed')
+   else showMessage('快速左右滑动翻滚 · WASD 转向','Quick horizontal swipe to roll · WASD to steer · E/Q speed')
   },onState:s=>{
    if(run!==flightRun)return;
-   if(s.round){applyRound(s.round);delete s.round}
+   if(s.round){if(mode==='public'&&selectedMode==='elim'&&s.round.result?.eliminated?.includes(id)){clearFlightResume();end('已淘汰 · 返回机库','Eliminated · Returned to hangar');return;}applyRound(s.round);delete s.round}
    sync(s);
   },onRound:r=>{if(run===flightRun)applyRound(r)},
   onReject:(message,state)=>{
@@ -447,7 +453,7 @@ fetch(apiUrl('/api/status')).then(r=>r.json()).then(s=>{
 const modeDialog=$('modeDialog'),modeList=$('modeList'),modeNote=$('modeNote');
 let modeSchedule=null,modeScheduleSeenAt=0,modeScheduleTimer;
 function updateModeSchedule(){
- if(!modeDialog.open)return;
+ if(!modeDialog.open||choosingOpponent)return;
  if(!modeSchedule){modeNote.textContent=t('正在读取比赛时间…','Checking match schedule…');return}
  const left=Math.max(0,modeSchedule.msLeft-(performance.now()-modeScheduleSeenAt));
  modeNote.textContent=modeList.querySelector('[data-schedule]')?t('选择模式查看比赛时间','Match times are shown by mode.'):modeCountdownText(modeSchedule,left,t);
@@ -466,7 +472,12 @@ async function loadModeSchedule(){
   if(modeDialog.open)modeNote.textContent=t('比赛时间暂不可用','Match schedule unavailable');
  }
 }
+let choosingOpponent=false;
 function renderModes(){
+ choosingOpponent=false;
+ $('modeTitle').textContent=t('选择游戏模式','Choose a game mode');
+ modeDialog.querySelector('.modeLead').textContent=t('所有模式共用同一片空域，选择计分方式。','Choose how you want to compete.');
+ $('closeMode').textContent=t('返回','Close');
  modeList.replaceChildren(...MODES.map(mode=>{
   const card=document.createElement('button');
   card.type='button';card.className='modeCard';card.dataset.mode=mode.id;
@@ -481,10 +492,21 @@ function renderModes(){
  updateModeSchedule();
 }
 function chooseMode(modeId){
- selectedMode=modeId;
- choosingMode=true;
- modeDialog.close();
- launch('public');
+ selectedMode=modeId;choosingOpponent=true;
+ $('modeTitle').textContent=modeLabel(modeId,t);
+ modeDialog.querySelector('.modeLead').textContent=t('选择对手','Choose your opponents.');
+ $('closeMode').textContent=t('返回','Back');
+ modeNote.textContent='';
+ modeList.replaceChildren(...[
+  [false,t('在线','Online'),t('与其他玩家同场竞技','Join the shared online match.')],
+  [true,t('人机','Bots'),t('与 AI 进行本地比赛','Play locally against AI.')]
+ ].map(([local,title,description])=>{
+  const card=document.createElement('button');card.type='button';card.className='modeCard';
+  const name=document.createElement('b');name.textContent=title;
+  const blurb=document.createElement('span');blurb.textContent=description;card.append(name,blurb);
+  card.onclick=()=>{choosingMode=true;modeDialog.close();launch('public',false,1,local);};
+  return card;
+ }));
 }
 // A card click closes the dialog and launches in the same gesture. The close
 // handler must not then overwrite the note the launch is showing.
@@ -498,10 +520,10 @@ $('join').onclick=()=>{
  clearInterval(modeScheduleTimer);
  modeScheduleTimer=setInterval(updateModeSchedule,1000);
 };
-$('closeMode').onclick=()=>modeDialog.close();
+$('closeMode').onclick=()=>choosingOpponent?renderModes():modeDialog.close();
 modeDialog.addEventListener('close',()=>{clearInterval(modeScheduleTimer);if(choosingMode){choosingMode=false;return}if(!playing)showNote(...hangarPrompt)});
 document.addEventListener('cape-languagechange',()=>{
- if(modeDialog.open)renderModes();
+ if(modeDialog.open){if(choosingOpponent)chooseMode(selectedMode);else renderModes();}
 });
 $('solo').onclick=()=>launch('practice');
 $('copyDuel').onclick=async()=>{
@@ -561,7 +583,7 @@ addEventListener('pageshow',event=>{
  const flight=resumeOnRestore;resumeOnRestore=undefined;
  if(!event.persisted||!flight)return;
  end(...hangarPrompt);
- launch(flight.mode,true,flight.aircraft);
+ launch(flight.mode,true,flight.aircraft,flight.localBots);
 });
 setInterval(()=>{
  if(!playing||!net)return;
@@ -593,13 +615,14 @@ function onlineText(s,humans){
  return humans+' '+t('玩家',humans===1?'player':'players')+'　'+(total-humans)+' AI';
 }
 function sync(s){timeline.push(s);state=s;snapAt=performance.now();let me=s.planes.find(p=>p.id===id);if(!me)return;
+ if(me.dead&&activeFlight?.mode==='public'&&selectedMode==='elim'){clearFlightResume();end('已淘汰 · 返回机库','Eliminated · Returned to hangar');return;}
  const conditions=environmentAt(s.t);
  updateAirConditions(conditions);updateVision(me.level);
  visionButton.disabled=Boolean(me.dead);
  const system=combatSystem(me.level),capacity=shieldCapacity(me.level,maxHP(me)),cloakButton=$('cloakAbility');
  $('shieldLevel').hidden=(!(me.shield>0)&&me.level!==17&&!(me.level===13&&me.rainDrive))||!!me.dead;
  $('shieldLevel').textContent=me.level===13&&me.rainDrive?(me.waterReady>s.t?t('水盾重聚','Water shield forming')+' '+(me.waterReady-s.t).toFixed(1)+' s':t('水盾就绪','Water shield ready')):me.level===17?t('虚化','Phase')+' '+(me.phaseCharges??5)+'/5':capacity?t('护盾','Shield')+' '+Math.ceil(me.shield??0)+' / '+capacity:'';
- $('interference').textContent=me.blackout?t('操纵断电','Controls offline')+' · '+Math.max(0,me.blackout.until-s.t).toFixed(1)+' s':me.phaseJump?t('相位传送','Phase jump')+' · '+Math.max(0,me.phaseJump.at-s.t).toFixed(1)+' s':me.dragged?t('引力场减速','Gravity slowdown'):me.jammedUntil>s.t?t('火控受干扰','Fire control jammed'):'';
+ $('interference').textContent=me.spawnShield>0?t('出生保护','Spawn shield')+' · '+Math.ceil(me.spawnShield)+' s · '+t('武器停用','Weapons disabled'):me.blackout?t('操纵断电','Controls offline')+' · '+Math.max(0,me.blackout.until-s.t).toFixed(1)+' s':me.phaseJump?t('相位传送','Phase jump')+' · '+Math.max(0,me.phaseJump.at-s.t).toFixed(1)+' s':me.dragged?t('引力场减速','Gravity slowdown'):me.jammedUntil>s.t?t('火控受干扰','Fire control jammed'):'';
  cloakButton.hidden=!system||system.passive||!!me.dead;cloakButton.disabled=!!me.blackout||me.chargeArmed||me.skillReady>s.t;
  const maneuver=$('maneuverRead');
  const activeSeconds=Math.max(0,me.skillUntil-s.t);
@@ -709,9 +732,10 @@ function sync(s){timeline.push(s);state=s;snapAt=performance.now();let me=s.plan
  const charging=!!me.quickCharge&&current.pattern==='lance'&&!me.dead;
  $('chargeArc').hidden=!charging;
  if(charging)$('chargeArc').style.setProperty('--charged',clamp(1-(me.chargeUntil-s.t)/current.charge,0,1)*360+'deg');
- const maxTier=me.level===models.length-1;
+ const matchRules=activeFlight?.mode==='public'?modeById(selectedMode):null;
+ const maxTier=me.level>=(matchRules?.maxLevel??matchRules?.flatLevel??MAX_LEVEL);
  const kills=t('击落')+' '+me.kills;
- $('progress').textContent=activeFlight?.mode==='open'||!models[me.level]?.tiers?kills:kills+'　·　'+(maxTier?t('最高机型','Top tier'):t('换机经验','XP')+' '+me.progress+' / '+XP_PER_LEVEL);
+ $('progress').textContent=activeFlight?.mode==='open'||matchRules?.singleLife||!models[me.level]?.tiers?kills:kills+'　·　'+(maxTier?t('最高机型','Top tier'):t('换机经验','XP')+' '+me.progress+' / '+XP_PER_LEVEL);
  const humans=s.planes.filter(a=>!a.bot).length;
  $('online').textContent=onlineText(s,humans);
  updateKillNotice(me);
@@ -896,7 +920,7 @@ function frame(now){requestAnimationFrame(frame);if(playing&&round)updateRoundHu
  // the same pitch sign convention that ArrowUp/ArrowDown already relied on.
  const keyRoll=turnInput(keyed);
  const keyPitch=pitchInput(keyed);
- const roll=mergeAxis(keyRoll,pointerActive?-stickAxis(stickX):0);
+ const roll=keyRoll;
  const pitch=mergeAxis(keyPitch,pointerActive?invertAxis(stickAxis(stickY),invertY.checked):0);
  decayTrackpad(dt);
  if(rollManeuver&&!me.dead){advanceRoll(dt);pilot.steer(null,pitch*dt*model.pitchRate)}
@@ -904,6 +928,9 @@ function frame(now){requestAnimationFrame(frame);if(playing&&round)updateRoundHu
  // Exposed for debugging and for the flight tests; read-only by convention.
  window.capeDebug={pose:pilot.pose,bank:pilot.bank,turn:roll,pitch,rolling:!!rollManeuver,level:me.level};
  const ownPose=pilot.frame(me,input(),age,dt);
+ const specialBank=!!(rollManeuver||me.reversal||ownPose.reversal||me.dead);
+ if(displayLevel!==me.level){displayBank=null;displayLevel=me.level;}
+ displayBank=visualBank(displayBank,ownPose.bank,dt,specialBank);
  const canopyDeath=first&&me.dead&&now<canopySeatUntil;
  const seated=first&&(!me.dead||canopyDeath);
  for(let p of state.planes){
@@ -914,7 +941,7 @@ function frame(now){requestAnimationFrame(frame);if(playing&&round)updateRoundHu
    m=p.id===id?plane(frameLevel,0):opponent(frameLevel,1+p.id.charCodeAt(p.id.length-1)%3);m.userData.level=frameLevel;m.position.set(p.x,p.y,p.z);drawn.set(p.id,m);scene.add(m)
   }
   const pose=p.id===id&&!me.dead?ownPose:timeline.pose(p);
- m.position.set(pose.x,pose.y,pose.z);m.quaternion.setFromEuler(eu.set(pose.pitch,pose.yaw,pose.bank,'YXZ'));m.visible=!p.dead||!p.wreck?.burst&&p.wreck?.stage!=='breakup'&&!(p.wreck?.stage==='impact'&&p.wreck.surface==='land');
+ m.position.set(pose.x,pose.y,pose.z);m.quaternion.setFromEuler(eu.set(pose.pitch,pose.yaw,p.id===id&&!me.dead?displayBank:pose.bank,'YXZ'));m.visible=!p.dead||!p.wreck?.burst&&p.wreck?.stage!=='breakup'&&!(p.wreck?.stage==='impact'&&p.wreck.surface==='land');
  const propellerStep=dt*(p.dead?3:(31+p.power*14)*engineOutput(p));
  if(m.userData.prop)m.userData.prop.rotation.z+=propellerStep;
  if(p.id!==id&&!cloakVisible(p,Math.hypot(p.x-me.x,p.y-me.y,p.z-me.z)))m.visible=false;
@@ -927,7 +954,7 @@ function frame(now){requestAnimationFrame(frame);if(playing&&round)updateRoundHu
   cloakSweep(m,progress);
  }
  updateCloakCurrent(m,frameLevel,m.visible&&skill==='cloak'&&!p.dead&&!ownSeat,clock);
- updateRingShield(m,m.visible&&skill==='shield'&&p.shield>0&&!p.dead&&!ownSeat,clock);
+ updateRingShield(m,m.visible&&(p.spawnShield>0||skill==='shield'&&p.shield>0)&&!p.dead&&!ownSeat,clock);
  for(const glass of m.userData.canopies)glass.visible=p.wreck?.cause!=='pilot'&&(p.id!==id||!seated);
  if(!first||p.id!==id||p.dead)updateSurfaces(m,p,pose,dt);
  setThrust(m,(p.power+1)*engineOutput(p)-1,!p.dead&&!belowSurface(pose),clock,conditions.moonless,skill,p.speed)}
@@ -948,7 +975,7 @@ function frame(now){requestAnimationFrame(frame);if(playing&&round)updateRoundHu
  const pit=own.userData.cockpit;if(pit)pit.group.visible=seated;
  if(own.userData.prop)own.userData.prop.visible=!seated;
  own.userData.exterior.forEach(m=>m.visible=!seated);
- if(seated&&pit.lastRefresh!==state.t){pit.display({...me,level:own.userData.level,bank:ownPose.bank,pitch:ownPose.pitch});pit.lastRefresh=state.t}
+ if(seated&&pit.lastRefresh!==state.t){pit.display({...me,level:own.userData.level,bank:displayBank,pitch:ownPose.pitch});pit.lastRefresh=state.t}
  if(!looking&&!keys.has('Space')){const settle=Math.exp(-dt*12);lookYaw*=settle;lookPitch*=settle}
  const aiming=seated&&own.userData.level>=18&&!me.dead,aimButton=$('aimFocus');
  aimButton.hidden=!aiming;aimButton.setAttribute('aria-pressed',String(aiming&&focusAim));

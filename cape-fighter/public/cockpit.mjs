@@ -1,7 +1,7 @@
-import {T} from './scene.mjs';
-import {condition} from './instruments.mjs';
+import {T} from './scene.mjs?v=20261207-shield';
+import {condition} from './instruments.mjs?v=20261207-shield';
 import {SOUND_SPEED,hasPropeller} from './aircraft.mjs';
-import {models,maxHP} from './sim.mjs';
+import {models,maxHP} from './sim.mjs?v=20261207-shield';
 
 const TAU=Math.PI*2;
 export function makeCockpit(level){

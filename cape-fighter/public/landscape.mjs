@@ -1,4 +1,4 @@
-import {houses,trees,bridgeParts,villages,rural,gardens,sceneryScale} from './map-solids.mjs';
+import {houses,trees,bridgeParts,villages,rural,gardens,sceneryScale} from './map-solids.mjs?v=20261207-cover';
 import * as T from './vendor/three.js';
 import {ground,fields,fieldPoint,coast,river,roads,inAirfield} from './geography.mjs';
 import {sceneryKit} from './scenery.mjs';
@@ -289,9 +289,9 @@ export function buildLandscape(scene,lightTerrain,elevation){
   for(let k=0;k<9;k++){let xx=x+ww*.52,zz=z-dd*.5+k*dd/8;put(leaf,0x789264,xx,ground(xx,zz)+2.1,zz,3.4,3.2,dd*.085)}
  }
  for(const {x,y,z,s,pine} of trees){
-  put(cyl,0x756e52,x,y+s*.22,z,s*.12,s*.6,s*.12);
-  put(pine?tree:leaf,choose([0x627c54,0x698453,0x54765d,0x78915d]),x,y+s*.85,z,s*.58,s*(pine?1.5:.73),s*.61);
-  shade(x,y,z,s,s*.95,s*1.26,0,true);
+  put(cyl,0x756e52,x,y+s*.22,z,s*.12*sceneryScale.treeWidth,s*.6,s*.12*sceneryScale.treeWidth);
+  put(pine?tree:leaf,choose([0x627c54,0x698453,0x54765d,0x78915d]),x,y+s*.85,z,s*.58*sceneryScale.treeWidth,s*(pine?1.5:.73),s*.61*sceneryScale.treeWidth);
+  shade(x,y,z,s*sceneryScale.treeWidth,s*.95*sceneryScale.treeWidth,s*1.26,0,true);
  }
  for(let i=0;i<1450;i++){let z=(random()-.5)*18100,x=coast(z)+random()*100-10,y=ground(x,z);if(y>-6&&y<4){let s=3+random()*10;put(rock,0x9aa398,x,y-.4,z,s,2+random()*4,s*1.4,random()*6)}}
  // Exposed shelves on the cape and both shores of the small bay island.

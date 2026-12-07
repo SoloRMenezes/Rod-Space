@@ -33,3 +33,20 @@ export function rollStep(maneuver, dt, rate) {
 export function wrapBank(bank) {
   return Math.atan2(Math.sin(bank), Math.cos(bank));
 }
+
+// Presentation-only bank smoothing; the authoritative flight pose is untouched.
+// A deliberate, mostly horizontal flick triggers a single full roll.
+export function swipeRoll(previous,dx,dy,now){
+ const stale=!previous||now-previous.last>100||now-previous.start>200;
+ const opposite=previous&&Math.sign(dx)&&Math.sign(previous.x)&&Math.sign(dx)!==Math.sign(previous.x);
+ const s=stale||opposite?{x:0,y:0,start:now,last:now}:{...previous};
+ s.x+=dx;s.y+=Math.abs(dy);s.last=now;
+ const direction=Math.abs(s.x)>=115&&Math.abs(s.x)>s.y*2.2? -Math.sign(s.x):0;
+ return {state:direction?null:s,direction};
+}
+export function visualBank(previous,target,dt,special=false){
+ if(special||!Number.isFinite(previous))return target;
+ const error=wrapBank(target-previous),limit=1.35*Math.max(0,dt);
+ const step=Math.max(-limit,Math.min(limit,error*(-Math.expm1(-6*dt))));
+ return wrapBank(previous+step);
+}

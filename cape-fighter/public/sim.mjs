@@ -1,13 +1,13 @@
 import {duelHalf,duelHeight,duelSpawn} from './duel.mjs';
 import {environmentAt} from './environment.mjs';
 import {stationsPerShell,hiveMesh,hitShellFace} from './hive-shell.mjs';
-import {obstacleHit} from './map-solids.mjs';
-import {beamContacts,launchHive,droneContacts,fireSignature,stepDevices,deviceViews} from './signatures.mjs';
-import {levelProtected,loadouts,activeLoadout,locksOn,sights,sightPoint,towards,DECOY_LEVEL,DECOY_COUNT,DECOY_COOLDOWN} from './weapons.mjs';
-import {attackOrigin,dropSurfaceMissile,floatOnWater,guideMissile,gunVolley,rangeMultiplier,portPosition,missileVolley,updateSurfaceMissile,weaponBasis} from './armament.mjs';
-import {DAMAGE_PENALTY,ENGINE_STUTTER_AT,freshDamage,aircraftIntersection,airframeContact,damageAt} from './damage.mjs';
+import {obstacleHit} from './map-solids.mjs?v=20261207-cover';
+import {beamContacts,launchHive,droneContacts,fireSignature,stepDevices,deviceViews} from './signatures.mjs?v=20261207-shield';
+import {levelProtected,loadouts,activeLoadout,locksOn,sights,sightPoint,towards,DECOY_LEVEL,DECOY_COUNT,DECOY_COOLDOWN} from './weapons.mjs?v=20261207-shield';
+import {attackOrigin,dropSurfaceMissile,floatOnWater,guideMissile,gunVolley,rangeMultiplier,portPosition,missileVolley,updateSurfaceMissile,weaponBasis} from './armament.mjs?v=20261207-shield';
+import {DAMAGE_PENALTY,ENGINE_STUTTER_AT,freshDamage,aircraftIntersection,airframeContact,damageAt} from './damage.mjs?v=20261207-shield';
 import {canopyShape,legacyLevel,MAX_LEVEL,models,killExperience,XP_PER_LEVEL,wrapAngle} from './aircraft.mjs';
-import {sameTeam} from './modes.mjs';
+import {sameTeam} from './modes.mjs?v=20261207-shield';
 import {HALF,airspaceExit,ground,fieldById,spawnAt} from './geography.mjs';
 import {PHASE_CHARGES,cloakVisible,combatSystem,shieldCapacity} from './combat.mjs';
 import {advanceDive,belowSurface,diveControls,inWater} from './water-flight.mjs';
@@ -297,7 +297,7 @@ function botControl(p,traffic,now){
   if(neighbor===self||neighbor.dead)continue;
   const x=neighbor.x-self.x,y=neighbor.y-self.y,z=neighbor.z-self.z;
   const range=Math.hypot(x,y,z),weighted=range*(neighbor.bot?1.28:1)*(p.level>=8?1+Math.min(1,Math.abs(p.level-neighbor.level)*.086):1);
-  if(!levelProtected(p.level,neighbor.level)&&!sameTeam(p,neighbor)&&weighted<targetDistance&&!belowSurface(neighbor)&&cloakVisible(neighbor,range)){target=neighbor;targetDistance=weighted}
+  if(!levelProtected(p.level,neighbor.level)&&!sameTeam(p,neighbor)&&weighted<targetDistance&&!belowSurface(neighbor)&&cloakVisible(neighbor,range)&&!obstacleHit(p,neighbor)){target=neighbor;targetDistance=weighted}
   if(p.level>=7&&range>60&&range<360&&neighbor.target===p.id&&
    (x*self.vx+y*self.vy+z*self.vz)<-range*self.speed*.55)pursuer=neighbor;
   if(range>220+2.6*(self.speed+neighbor.speed))continue;
@@ -377,6 +377,22 @@ function randomAirspace(p,planes){
  }
  return spot;
 }
+export const MATCH_SPAWN_DISTANCE=900;
+export function separatedSpawn(p,planes){
+ const limit=HALF-1000,traffic=Object.values(planes).filter(q=>q!==p&&!q.dead&&Number.isFinite(q.x)&&Number.isFinite(q.z));
+ let best=null,clearance=-1;
+ const consider=(x,z)=>{
+  const distance=traffic.reduce((min,q)=>Math.min(min,Math.hypot(q.x-x,q.z-z)),Infinity);
+  if(distance>clearance){best={x,z};clearance=distance;}
+ };
+ for(let i=0;i<32;i++){consider((Math.random()*2-1)*limit,(Math.random()*2-1)*limit);if(clearance>=MATCH_SPAWN_DISTANCE)break;}
+ if(clearance<MATCH_SPAWN_DISTANCE)for(let x=-limit;x<=limit;x+=900)for(let z=-limit;z<=limit;z+=900)consider(x,z);
+ const {x,z}=best;
+ const yaw=Math.atan2(x,z)+(Math.random()-.5)*.8;
+ const dx=-Math.sin(yaw),dz=-Math.cos(yaw);
+ const y=Math.max(0,ground(x,z),ground(x+dx*800,z+dz*800),ground(x+dx*1600,z+dz*1600))+430+Math.random()*170;
+ return {x,y,z,yaw};
+}
 export class Arena{
  constructor({open=false,duel=false,mode=null}={}){this.duel=duel;this.open=open||duel;this.mode=mode;this.teamSize=mode?.teamSize??0;this.progression=mode?.progression!==false;this.flatLevel=mode?.flatLevel??null;this.seating=0;this.teams={red:0,blue:0};this.planes=Object.create(null);this.shots=[];this.feed=[];this.waterEvents=[];this.decoyEvents=[];this.combatEvents=[];this.wells=[];this.devices=[];this.debris=[];this.waterId=0;this.t=0;this.seq=0;this.id=0}
  add(id,name,bot=false,base="cape",aircraft=1,team=null){
@@ -402,7 +418,8 @@ export class Arena{
  spawn(p,reviving=false){let human=Object.values(this.planes).find(a=>a!==p&&!a.bot&&!a.dead);
  if(p.bot&&!this.open)this.scaleBot(p,true);
  const initial=spawnAt(fieldById(p.base)),i=this.id++;
- if(this.teamSize)Object.assign(p,teamSpawn(p,this.planes,this.id++));
+ if(this.mode?.spawnShield)Object.assign(p,separatedSpawn(p,this.planes));
+ else if(this.teamSize)Object.assign(p,teamSpawn(p,this.planes,this.id++));
  else if(this.duel)Object.assign(p,duelSpawn(this.planes,p));
  else if(reviving||p.bot&&Number(p.id.slice(3))>=8)Object.assign(p,randomAirspace(p,this.planes));
  else if(p.bot&&human){
@@ -413,7 +430,7 @@ export class Arena{
   p.yaw=human.yaw+Math.sin(angle)*.88;
  }
  else{Object.assign(p,initial);p.x+=Math.sin(i*2.4)*32;p.y+=i%5*5}
- p.wreck=null;p.damage=freshDamage();p.enginePhase=0;p.lastHit=null;p.lastHitBy=null;p.lastHitAt=null;p.activeSlot=0;p.target=null;p.lock=0;p.pitch=0;p.bank=0;p.power=0;p.speed=models[p.level].speed;p.hp=maxHP(p);p.cool=1;p.safe=2;p.dead=0;p.avoidUntil=0;resetDefense(p)}
+ p.wreck=null;p.damage=freshDamage();p.enginePhase=0;p.lastHit=null;p.lastHitBy=null;p.lastHitAt=null;p.activeSlot=0;p.target=null;p.lock=0;p.pitch=0;p.bank=0;p.power=0;p.speed=models[p.level].speed;p.hp=maxHP(p);p.cool=1;p.safe=this.mode?.spawnShield??2;p.dead=0;p.avoidUntil=0;resetDefense(p)}
  scaleBot(p,spawning){
   if(this.flatLevel!==null)return;
   const humans=Object.values(this.planes).filter(v=>!v.bot);
@@ -543,6 +560,7 @@ export class Arena{
  strike(p,shooter,contact,damage,bypass=0,source){
   // Team modes have no friendly fire, so a stray round from a teammate is
   // ignored rather than scoring against your own side.
+  if(this.mode?.spawnShield&&(p.safe>0||shooter?.safe>0))return;
   if(shooter&&sameTeam(shooter,p))return;
   if(p.reversal||p.phaseJump||levelProtected(source?.level??shooter?.level,p.level))return;
   damage*=1-.015*(p.mods[4]??0);
@@ -813,7 +831,7 @@ export class Arena{
  }
  this.wells=this.wells.filter(w=>w.until>this.t);
  this.combatEvents=this.combatEvents.filter(e=>this.t-e.t<e.duration);
- for(const p of all)this.tickSystems(p,dt);
+ for(const p of all){if(this.mode?.spawnShield&&p.safe>0)p.deploySkill=false;this.tickSystems(p,dt);}
  while(this.waterEvents.length&&this.t-this.waterEvents[0].t>1)this.waterEvents.shift();
  while(this.decoyEvents.length&&this.t-this.decoyEvents[0].t>1.8)this.decoyEvents.shift();
  this.debris=this.debris.filter(w=>{
@@ -865,7 +883,8 @@ export class Arena{
   if(submerged){p.target=null;p.lock=0;p.burst=null;p.deployDecoy=false}
  }
  if(wasInWater&&!diving&&!p.bot)p.input={...p.input,pitchTarget:p.pitch,pitch:0};
- p.safe-=dt;p.cool=Math.max(-dt,p.cool-dt);
+ p.safe=Math.max(0,p.safe-dt);p.cool=Math.max(-dt,p.cool-dt);
+ if(this.mode?.spawnShield&&p.safe>0){p.target=null;p.lock=0;p.missileSight=null;p.quickRequested=false;p.quickUntil=0;p.burst=null;p.deploySkill=false;continue;}
  if(p.blackout){p.quickRequested=false;p.reloadRequested=false;p.deployDecoy=false;continue}
  if(diving){p.deployDecoy=false;if(!p.quickRequested&&loadouts[p.level][u.weapon]?.pattern!=='tide')continue}
  if(p.bot&&p.threat===3&&p.decoys>0&&!(p.decoyReady>this.t)){
@@ -952,7 +971,7 @@ export class Arena{
   continue
  }
  if(w.kind==='emitter'){p.fired++;this.emit(p,target,w,all,f,this.interceptors(p));continue}
- const eligible=assisted?[target]:!w.assist?all.filter(v=>!levelProtected(p.level,v.level)&&v!==p&&!v.dead&&!v.cloaked&&v.safe<=0):[];
+ const eligible=assisted?[target]:!w.assist?all.filter(v=>!levelProtected(p.level,v.level)&&v!==p&&!v.dead&&!v.cloaked&&v.safe<=0&&!obstacleHit(p,v)):[];
  const rounds=w.kind==='guided'?missileVolley(p,w,basis,target,this.t,nextId):
   gunVolley(p,w,basis,eligible.map(v=>starts.get(v.id)),assisted,this.t,nextId);
  p.fired+=rounds.length;
@@ -997,7 +1016,11 @@ export class Arena{
     return s.life>0
    }
   }
-  if(s.kind==='guided'&&!s.coasting)guideMissile(s,this.planes,forward,this.t,dt);
+  if(s.kind==='guided'&&!s.coasting){
+   const tracked=this.planes[s.track];
+   if(tracked&&obstacleHit(s,tracked)){s.track=null;s.resume=null;}
+   guideMissile(s,this.planes,forward,this.t,dt);
+  }
   const tick=Math.min(dt,Math.max(0,s.life));
   const end={x:s.x+s.v[0]*tick,y:s.y+s.v[1]*tick,z:s.z+s.v[2]*tick};
   // Resolve the first solid surface intersected, independently of player join order.
@@ -1096,7 +1119,7 @@ export class Arena{
   }
  }
  }
- snapshot(){return {t:this.t,mode:this.mode?.id??null,teamSize:this.teamSize,teams:{...this.teams},planes:Object.values(this.planes).map(({input,cool,safe,lastDecoyRequest,deployDecoy,decoyWindow,lastSkillRequest,deploySkill,perkAwards,avoidUntil,avoidTurn,burst,gunHold,lastFireAt,...p})=>({...p,damage:{...p.damage},dive:p.dive?{...p.dive}:null,reversal:p.reversal?{...p.reversal}:null,lastHit:p.lastHit?{...p.lastHit}:null,wreck:p.wreck?{...p.wreck}:null})),shots:this.shots.map(({id,owner,x,y,z,v,kind,type,energy,track,targetLife,lit,tracer,ring,small,stage,flight,lane})=>({id,owner,x,y,z,v:[...v],kind,type,energy,track,targetLife,lit,tracer,ring,small,stage,flight,lane})),devices:deviceViews(this.devices),feed:this.feed,waterEvents:this.waterEvents.slice(),decoyEvents:this.decoyEvents.slice(),combatEvents:this.combatEvents.slice()}}
+ snapshot(){return {t:this.t,mode:this.mode?.id??null,teamSize:this.teamSize,teams:{...this.teams},planes:Object.values(this.planes).map(({input,cool,safe,lastDecoyRequest,deployDecoy,decoyWindow,lastSkillRequest,deploySkill,perkAwards,avoidUntil,avoidTurn,burst,gunHold,lastFireAt,...p})=>({...p,spawnShield:this.mode?.spawnShield?Math.max(0,safe):0,damage:{...p.damage},dive:p.dive?{...p.dive}:null,reversal:p.reversal?{...p.reversal}:null,lastHit:p.lastHit?{...p.lastHit}:null,wreck:p.wreck?{...p.wreck}:null})),shots:this.shots.map(({id,owner,x,y,z,v,kind,type,energy,track,targetLife,lit,tracer,ring,small,stage,flight,lane})=>({id,owner,x,y,z,v:[...v],kind,type,energy,track,targetLife,lit,tracer,ring,small,stage,flight,lane})),devices:deviceViews(this.devices),feed:this.feed,waterEvents:this.waterEvents.slice(),decoyEvents:this.decoyEvents.slice(),combatEvents:this.combatEvents.slice()}}
 }
 function pilotInfo({name,bot,level}){return {name,bot,level}}
 const botNames=['白鸥','海风','赤狐','雨燕','灰鲸','灯芯','信天翁','岩燕','黑潮','流云','夜鸥','远岬','白鲨','长风','银鸥','海雀','山鹰','北辰','星隼','夜航','游隼','青鹭','白帆','猎隼',

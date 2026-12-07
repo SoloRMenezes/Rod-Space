@@ -1,6 +1,6 @@
-import {engineOutput} from './sim.mjs';
+import {engineOutput} from './sim.mjs?v=20261207-shield';
 import {SOUND_SPEED,hasPropeller,models} from './aircraft.mjs';
-import {energyStyle,loadouts} from './weapons.mjs';
+import {energyStyle,loadouts} from './weapons.mjs?v=20261207-shield';
 
 // For a moving listener, detect the outward crossing of another aircraft's wake.
 export class BoomObserver {

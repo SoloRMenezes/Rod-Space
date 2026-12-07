@@ -1,5 +1,5 @@
 import {airspaceExit,ground} from './geography.mjs';
-import {levelProtected,curveToward,gunAim,towards,trackQuality} from './weapons.mjs';
+import {levelProtected,curveToward,gunAim,towards,trackQuality} from './weapons.mjs?v=20261207-shield';
 import {belowSurface} from './water-flight.mjs';
 
 const gunPort=[[.35,.08,4.2]], missilePorts=[[-2.2,-.25,1.1],[2.2,-.25,1.1]];

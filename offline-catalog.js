@@ -915,8 +915,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21074,
-        "sha256": "9457c1abcb2c0eb0165d74aa9757589afa7b294bf0981f7ceab8f819c53a186a"
+        "bytes": 20748,
+        "sha256": "5cbabaed135e06fe81bc26d2bb47d6cf8b2003102d9008f2f947b37fb1b35424"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -1209,8 +1209,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       }
     ],
-    "bytes": 14408097,
-    "version": "c5fb251b0d3828ff"
+    "bytes": 14407771,
+    "version": "981574ca6ad52c41"
   },
   "maths-book": {
     "name": "Bookshelf",

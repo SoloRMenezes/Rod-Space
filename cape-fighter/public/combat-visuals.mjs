@@ -1,7 +1,7 @@
 import {stationsPerShell,hiveMesh} from './hive-shell.mjs';
 import * as T from './vendor/three.js';
-import {hiveFormation,strikeWingPose} from './signatures.mjs';
-import {energyStyle,loadouts} from './weapons.mjs';
+import {hiveFormation,strikeWingPose} from './signatures.mjs?v=20261207-shield';
+import {energyStyle,loadouts} from './weapons.mjs?v=20261207-shield';
 
 export function combatVisuals(scene){
  const active=new Map(),cylinder=new T.CylinderGeometry(1,1,1,8),bubble=new T.SphereGeometry(1,18,12);

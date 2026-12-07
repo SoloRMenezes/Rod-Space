@@ -1,5 +1,6 @@
 // Fictional arcade loadouts. Each entry is the actual room damage per hit.
-import {sameTeam} from './modes.mjs';
+import {sameTeam} from './modes.mjs?v=20261207-shield';
+import {obstacleHit} from './map-solids.mjs?v=20261207-cover';
 function gun(label,damage,delay,speed,life,assistRange=0,lockTime=0){
  return {label,kind:'gun',damage,delay,speed,life,assist:assistRange>0,range:assistRange,lockTime};
 }
@@ -133,7 +134,7 @@ export function sights(p,all,f,w,dt,time=0,track=p){
   const tail=w.flight==='tail'&&(-Math.sin(v.yaw)*dx-Math.cos(v.yaw)*dz)/d>.56;
   const cone=w.assist?(p.bot?.982:.969):w.kind==='emitter'?.913:tail?.900:w.flight==='quick'&&d<620?.885:.933;
   const quality=w.assist?1:trackQuality(p,v);
-  if(dot<1-(1-cone)*(.13+.87*quality))continue;
+  if(dot<1-(1-cone)*(.13+.87*quality)||obstacleHit(p,v))continue;
   if(transfer&&v.id===track.target&&v.deaths===track.sightLife){best=v;rate=(tail?1.55:1)*(.35+.65*quality);break}
   const weight=dot-d*.000012+(v.id===track.target ? .022 : 0);
   if(weight>score){score=weight;best=v;rate=(tail?1.55:1)*(.35+.65*quality)}
