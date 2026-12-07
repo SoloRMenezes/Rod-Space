@@ -1953,24 +1953,9 @@ const { useState, useEffect, useRef } = React;
     // --- MAIN REACT CORE APP ---
     function App() {
       const [screen, setScreen] = useState("start");
-      const [crystals, setCrystals] = useState(0);
-      const [upgrades, setUpgrades] = useState({
-        luck: 0,
-        coinBoost: 0,
-        speed: 0,
-        damage: 0,
-        armor: 0,
-        regen: 0,
-        crit: 0
-      });
-
-      const [cosmetics, setCosmetics] = useState({
-        unlockedSkins: ["vanguard"],
-        unlockedTrails: ["none"],
-        equippedSkin: "vanguard",
-        equippedTrail: "none"
-      });
-
+      const [saveView, setSaveView] = useState({scope:0,ready:false,status:"Connecting to account…",data:RelicRushSaves.blank()});
+      const saveRef = useRef(null);
+      const {crystals, upgrades, cosmetics, highScore, expansionOwned} = saveView.data;
       const [gameActive, setGameActive] = useState(false);
       const [paused, setPaused] = useState(false);
       const [currentLevel, setCurrentLevel] = useState(1);
@@ -1978,8 +1963,6 @@ const { useState, useEffect, useRef } = React;
       const [runCrystals, setRunCrystals] = useState(0);
       const [levelUpChoices, setLevelUpChoices] = useState(null);
       const [isMuted, setIsMuted] = useState(false);
-      const [highScore, setHighScore] = useState({ lvl: 1, kills: 0 });
-      const [expansionOwned,setExpansionOwned]=useState(false);
       useEffect(() => {
         const selector = levelUpChoices ? ".rr-levelup" : paused && screen === "playing" ? ".rr-pause" : null;
         if (!selector) return;
@@ -1998,27 +1981,19 @@ const { useState, useEffect, useRef } = React;
       }, [levelUpChoices,paused,screen]);
 
 
-      // Persistence
       useEffect(() => {
-        const savedCrystals = localStorage.getItem("ss_crystals");
-        if (savedCrystals) setCrystals(parseInt(savedCrystals));
-
-        const savedUpgrades = localStorage.getItem("ss_upgrades");
-        if (savedUpgrades) {
-          try { setUpgrades(JSON.parse(savedUpgrades)); } catch(e){}
-        }
-
-        const savedCosmetics = localStorage.getItem("ss_cosmetics");
-        if (savedCosmetics) {
-          try { setCosmetics(JSON.parse(savedCosmetics)); } catch(e){}
-        }
-
-        const savedHighScore = localStorage.getItem("ss_high_score");
-        if (savedHighScore) {
-          try { setHighScore(JSON.parse(savedHighScore)); } catch(e){}
-        }
-        setExpansionOwned(localStorage.getItem("ss_expansion")==="1");
+        let previousScope = 0;
+        const store = RelicRushSaves.connect({upgrades:shopItems,items:[...skinsList,...trailsList],expansionCost:EXPANSION_COST}, next => {
+          if (previousScope !== next.scope) {
+            previousScope = next.scope;
+            setGameActive(false); setPaused(false); setLevelUpChoices(null); setScreen("start");
+          }
+          setSaveView(next);
+        });
+        saveRef.current = store;
+        return () => {store.dispose(); saveRef.current = null;};
       }, []);
+      const updateSave = op => saveRef.current?.dispatch(saveView.scope,op);
 
       useEffect(() => { sfx.setMute(isMuted); }, [isMuted]);
 
@@ -2042,6 +2017,7 @@ const { useState, useEffect, useRef } = React;
       };
 
       const handleStartGame = () => {
+        if (!saveView.ready) return;
         sfx.playSpecial();
         setCurrentLevel(1);
         setCurrentKills(0);
@@ -2053,6 +2029,7 @@ const { useState, useEffect, useRef } = React;
       };
 
       const handleOpenShop = () => {
+        if (!saveView.ready) return;
         sfx.playCoin();
         setScreen("shop");
       };
@@ -2063,101 +2040,17 @@ const { useState, useEffect, useRef } = React;
       };
 
       const handleResetProgress = () => {
-        const shouldReset = window.confirm("Reset all Relic Rush coins, upgrades, cosmetics and records?");
-        if (!shouldReset) return;
-
-        ["ss_crystals", "ss_upgrades", "ss_cosmetics", "ss_high_score", "ss_expansion"].forEach((key) => {
-          localStorage.removeItem(key);
-        });
-        setCrystals(0);
-        setUpgrades({ luck: 0, coinBoost: 0, speed: 0, damage: 0, armor: 0, regen: 0, crit: 0 });
-        setCosmetics({
-          unlockedSkins: ["vanguard"],
-          unlockedTrails: ["none"],
-          equippedSkin: "vanguard",
-          equippedTrail: "none"
-        });
-        setHighScore({ lvl: 1, kills: 0 });
-        setExpansionOwned(false);
-        sfx.playHit();
+        if (window.confirm("Reset all Relic Rush coins, upgrades, cosmetics and records for this account or guest session?")) updateSave({type:"reset"});
       };
-
-      const handleFrontierClear = (id) => {
-        setCosmetics(prev => {
-          if ((prev.defeatedGuardians || []).includes(id)) return prev;
-          const next = {...prev, defeatedGuardians:[...(prev.defeatedGuardians || []),id]};
-          localStorage.setItem("ss_cosmetics",JSON.stringify(next));
-          return next;
-        });
-      };
-
-      const handleEarnCrystals = (amt) => {
-        setCrystals((prev) => {
-          const next = prev + amt;
-          localStorage.setItem("ss_crystals", next.toString());
-          return next;
-        });
-      };
-
-      const handleBuyUpgrade = (key, cost) => {
-        setCrystals((prev) => {
-          const next = prev - cost;
-          localStorage.setItem("ss_crystals", next.toString());
-          return next;
-        });
-        setUpgrades((prev) => {
-          const next = { ...prev, [key]: (prev[key] || 0) + 1 };
-          localStorage.setItem("ss_upgrades", JSON.stringify(next));
-          return next;
-        });
-      };
-
-      const handleBuyCosmetic = (type, id, cost) => {
-        setCrystals((prev) => {
-          const next = prev - cost;
-          localStorage.setItem("ss_crystals", next.toString());
-          return next;
-        });
-        setCosmetics((prev) => {
-          const updated = { ...prev };
-          if (type === "skin") {
-            updated.unlockedSkins = [...prev.unlockedSkins, id];
-            updated.equippedSkin = id;
-          } else {
-            updated.unlockedTrails = [...prev.unlockedTrails, id];
-            updated.equippedTrail = id;
-          }
-          localStorage.setItem("ss_cosmetics", JSON.stringify(updated));
-          return updated;
-        });
-      };
-      const handleBuyExpansion=()=>{
-        if(expansionOwned||crystals<EXPANSION_COST)return;
-        setCrystals(prev=>{const next=prev-EXPANSION_COST;localStorage.setItem("ss_crystals",String(next));return next;});
-        setExpansionOwned(true);localStorage.setItem("ss_expansion","1");
-        sfx.playSpecial();
-      };
-
-      const handleEquipCosmetic = (type, id) => {
-        setCosmetics((prev) => {
-          const updated = { ...prev };
-          if (type === "skin") {
-            updated.equippedSkin = id;
-          } else {
-            updated.equippedTrail = id;
-          }
-          localStorage.setItem("ss_cosmetics", JSON.stringify(updated));
-          return updated;
-        });
-      };
-
-      const handleGameOver = (finalLevel, finalKills) => {
+      const handleFrontierClear = id => updateSave({type:"clear",id});
+      const handleEarnCrystals = amount => updateSave({type:"earn",amount});
+      const handleBuyUpgrade = (key,cost) => updateSave({type:"upgrade",key,cost});
+      const handleBuyCosmetic = (kind,id,cost) => updateSave({type:"buy",kind,id,cost});
+      const handleBuyExpansion = () => {if(updateSave({type:"expansion"}))sfx.playSpecial();};
+      const handleEquipCosmetic = (kind,id) => updateSave({type:"equip",kind,id});
+      const handleGameOver = (lvl,kills) => {
         setGameActive(false);
-        if (finalKills > highScore.kills || finalLevel > highScore.lvl) {
-          const newScore = { lvl: Math.max(finalLevel, highScore.lvl), kills: Math.max(finalKills, highScore.kills) };
-          setHighScore(newScore);
-          localStorage.setItem("ss_high_score", JSON.stringify(newScore));
-        }
+        updateSave({type:"score",lvl,kills});
         setScreen("gameover");
       };
 
@@ -2199,7 +2092,7 @@ const { useState, useEffect, useRef } = React;
               <header className="rr-menu-header"><span>Survival roguelite</span><div className="rr-menu-tools"><span className="rr-menu-wallet"><Icon name="coins"/><strong>{crystals.toLocaleString()}</strong> crystals</span><button type="button" className="rr-icon-button" aria-label={isMuted?"Unmute sound":"Mute sound"} aria-pressed={isMuted} onClick={toggleMute}><Icon name={isMuted?"volumex":"volume2"}/></button></div></header>
               <div className="rr-menu-body">
                 <div className="rr-menu-copy"><p className="rr-eyebrow">One mech. An endless swarm.</p><h1>RELIC<br/>RUSH<span>.</span></h1><p className="rr-intro">Keep moving. Collect relics. Build a loadout that can survive the next wave.</p>
-                  <div className="rr-menu-actions"><button type="button" className="rr-button rr-primary" onClick={handleStartGame}><Icon name="play"/>Start expedition</button><button type="button" className="rr-button rr-secondary" onClick={handleOpenShop}>Loadout & shop</button></div>
+                  <div className="rr-menu-actions"><button type="button" className="rr-button rr-primary" disabled={!saveView.ready} onClick={handleStartGame}><Icon name="play"/>Start expedition</button><button type="button" className="rr-button rr-secondary" disabled={!saveView.ready} onClick={handleOpenShop}>Loadout & shop</button></div>
                   <p className="rr-controls"><kbd>WASD</kbd><kbd>Arrows</kbd><span>or drag to move · weapons fire automatically</span></p>
                 </div>
                 <div className="rr-briefing"><div className="rr-arena-preview"><img src={"assets/game-art/relic-arena-"+cosmetics.equippedSkin+".png"} alt={getSkinsDisplayTitle(cosmetics.equippedSkin)+" combat arena"} width="796" height="696" fetchPriority="high"/><span className="rr-preview-caption">Your next arena</span></div>
@@ -2208,7 +2101,7 @@ const { useState, useEffect, useRef } = React;
                   <div className="rr-record"><div><span>Best level</span><strong>{highScore.lvl}</strong></div><div><span>Most kills</span><strong>{highScore.kills}</strong></div><div><span>Frontiers</span><strong className="rr-record-text">{expansionOwned?"Owned":"Not owned"}</strong></div></div>
                 </div>
               </div>
-              <footer className="rr-menu-footer"><span>Crystals and upgrades stay with you between runs.</span><details><summary>Progress settings</summary><button type="button" className="rr-danger-button" onClick={handleResetProgress}>Reset all progress</button></details></footer>
+              <footer className="rr-menu-footer"><span>{saveView.status} · Crystals and upgrades stay with you between runs.</span><details><summary>Progress settings</summary><button type="button" className="rr-danger-button" onClick={handleResetProgress}>Reset all progress</button></details></footer>
             </section>}
 
             {/* Persistence Store */}
@@ -2235,6 +2128,7 @@ const { useState, useEffect, useRef } = React;
 
             {/* Vector Sandbox canvas overlay */}
             <GameCanvas
+              key={saveView.scope}
               upgrades={upgrades}
               active={gameActive}
               paused={paused}

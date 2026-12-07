@@ -685,6 +685,7 @@
     ready,
     onChange(fn) { listeners.add(fn); fn({ ...state }); return () => listeners.delete(fn); },
     bindNameInput,
+    gameSaveBackend() { return firebase; },
     saveProgress,
     getSyncedState(key, fallback = null) {
       try { const raw = localStorage.getItem("rodspace.arcade.library." + key); return raw === null ? fallback : JSON.parse(raw); }
