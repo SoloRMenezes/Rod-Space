@@ -390,7 +390,7 @@ body[data-game="uno"] .uno-hand .uno-card {position:relative;display:block;flex:
 body[data-game="uno"] .uno-hand .uno-card:first-child {margin-left:0}
 body[data-game="uno"] .uno-hand .uno-card:hover:not(:disabled),body[data-game="uno"] .uno-hand .uno-card:focus-visible {z-index:30;transform:translateY(-22px) rotate(0) scale(1.06);filter:brightness(1.08);outline:2px solid #fff9;outline-offset:1px}
 body[data-game="uno"] .uno-hand .uno-card.playable {border-color:#ffe17a;box-shadow:0 4px 0 #231719,0 0 0 2px #ffd54a99,0 8px 20px #ffd54a33,0 12px 18px #0005;filter:brightness(1.08)}
-body[data-game="uno"] .uno-hand .uno-card.unplayable {filter:brightness(.7) saturate(.72)}
+body[data-game="uno"] .uno-hand .uno-card.unplayable {filter:brightness(.85) saturate(.85)}
 @keyframes uno-card-held {from{transform:translateY(-18px) rotate(0) scale(1.06)}to{transform:translateY(-28px) rotate(0) scale(1.12)}}
 body[data-game="uno"] .uno-hand .uno-card.card-held:not(:disabled) {z-index:35;filter:brightness(1.08);box-shadow:0 6px 0 #17221b,0 18px 30px #0007;animation:uno-card-held .24s ease-in-out infinite alternate;cursor:grabbing}
 body[data-game="uno"] .uno-hand .uno-card.card-dragging {z-index:40;opacity:1;transform:translateY(-26px) rotate(0) scale(1.1);cursor:grabbing}
@@ -517,7 +517,7 @@ body[data-game="uno"] .uno-draw-pile:disabled {opacity:.7}
 body[data-game="uno"] .uno-deck-back {display:grid;place-items:center;width:78%;height:49%;border:4px solid #fff;border-radius:50%;background:#20191c;color:#ffd84f;font-size:clamp(26px,4vw,48px);font-weight:1000;letter-spacing:-.08em;text-shadow:1px 2px #7b1216;transform:rotate(-18deg)}
 body[data-game="uno"] .uno-discard {position:relative;display:grid;place-items:center;flex:none;width:clamp(110px,min(20vw,28vh),220px);aspect-ratio:.685;min-height:0;padding:0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none}
 body[data-game="uno"] .uno-discard .uno-card {box-sizing:border-box;width:100%!important;height:100%!important;min-width:100%;min-height:100%;border-radius:15px;box-shadow:0 7px 0 #161316,0 16px 26px #0006}
-body[data-game="uno"] .uno-discard .uno-card {display:block!important;aspect-ratio:.685;transform:none!important;transform-origin:center;opacity:1!important;filter:none!important}
+body[data-game="uno"] .uno-discard .uno-card {display:block!important;aspect-ratio:.685;transform:none;transform-origin:top left;opacity:1!important;filter:none!important}
 body[data-game="uno"] .uno-discard .uno-card.wild[data-active-color="red"] {background:#e53935}
 body[data-game="uno"] .uno-discard .uno-card.wild[data-active-color="blue"] {background:#2874dc}
 body[data-game="uno"] .uno-discard .uno-card.wild[data-active-color="green"] {background:#26a85b}
@@ -1073,3 +1073,74 @@ body.game-world[data-game="ladders"] .ladders-board {width:min(100%,calc(100dvh 
   body.game-world[data-game="ladders"] .ladders-die {width:48px;height:48px;margin:0 auto 1px}
   body.game-world[data-game="ladders"] .ladders-board {width:min(100%,calc(100dvh - 165px));max-height:calc(100dvh - 165px);border-width:5px}
 }
+
+body[data-game="uno"] .uno-art {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+body[data-game="uno"] .uno-discard .uno-card {position:absolute;inset:0;transform:none;pointer-events:none}
+body[data-game="uno"] .uno-opponent-card {background:url("assets/uno/card-back.png") center/100% 100%}
+body[data-game="uno"] .uno-opponent-card::after {content:none}
+body[data-game="uno"] .uno-discard [data-active-color] {border-color:var(--active-ring)}
+body[data-game="uno"] [data-active-color="green"] {--active-ring:#26a85b}
+body[data-game="uno"] [data-active-color="red"] {--active-ring:#e53935}
+body[data-game="uno"] [data-active-color="yellow"] {--active-ring:#ffc400}
+body[data-game="uno"] [data-active-color="blue"] {--active-ring:#2874dc}
+
+body[data-game="uno"] .uno-rules {text-align:left;color:#fff4d9;padding:8px 4px;max-height:42vh;overflow:auto}
+.uno-rules summary {cursor:pointer;font-weight:750;padding:5px}
+.uno-rules label {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px}
+.uno-rules select {max-width:57%;font:inherit}
+body[data-game="uno"].uno-in-game .uno-table {
+  border:0;border-radius:12px;overflow:hidden;padding:0;
+  background:radial-gradient(ellipse at 50% 1%,#87b6bd 0,#475d68 18%,transparent 42%),repeating-linear-gradient(90deg,#273541 0 7%,#19252e 7.3% 7.7%,#36444e 8%);
+  box-shadow:inset 0 -7vh 8vh #101823;
+}
+body[data-game="uno"].uno-in-game .uno-table::before {
+  top:55%;width:92%;height:91%;border-radius:42%;border:5px solid #ae8157;
+  background:radial-gradient(ellipse at 50% 35%,#427b78,#254e51 65%,#132e34);
+  box-shadow:inset 0 0 0 3px #739792,0 9px #583c2e,0 18px #3e2e29,0 30px 32px #101822;
+  transform:translate(-50%,-50%) perspective(900px) rotateX(42deg);
+}
+body[data-game="uno"] .uno-table-row {top:8%;gap:clamp(16px,3vw,42px)}
+body[data-game="uno"] .uno-table-row :is(.uno-discard,.uno-draw-pile) {width:clamp(54px,min(12vw,18vh),140px);min-height:0;aspect-ratio:160/232}
+body[data-game="uno"] .uno-opponents {inset:12% 6% 6%}
+.uno-seat-piece {display:block;position:relative;margin:0 auto -6px;width:clamp(28px,4.6vw,56px);height:clamp(21px,3.5vw,40px);border-radius:55% 55% 22% 22%;background:linear-gradient(110deg,hsl(var(--seat-hue) 52% 64%),hsl(var(--seat-hue) 38% 30%));box-shadow:0 6px 6px #0005}
+.uno-seat-piece::before {content:"";position:absolute;width:55%;aspect-ratio:1;bottom:80%;left:22%;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff5ce,#d8b080 60%,#775e4b)}
+.uno-table[data-crowded="true"] .uno-seat-piece {display:none}
+body[data-game="uno"] .uno-table-row {--pile:clamp(48px,min(10vw,15vh),112px);top:4%;display:grid;place-items:center}
+body[data-game="uno"] .uno-table-row .uno-draw-pile {position:absolute;width:calc(var(--pile)*.7);right:calc(50% + var(--pile)*1.12);top:-12%;transform:perspective(700px) rotateX(48deg) rotateZ(-8deg);min-height:0}
+body[data-game="uno"] .uno-table-row .uno-discard {grid-area:1/1;width:var(--pile)}
+.uno-rotation {position:absolute;width:calc(var(--pile)*2.15);height:106%;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c9e6d9' stroke-width='3' opacity='.8'%3E%3Cpath d='M16 70A50 40 0 0 1 98 24m-10-1 11 2-1-11M104 30A50 40 0 0 1 22 76m10 1-11-2 1 11'/%3E%3C/g%3E%3C/svg%3E")}
+.uno-rotation.reversed {transform:translate(-50%,-50%) scaleX(-1)}
+
+body[data-game="uno"] .uno-opponent {
+  transform:translate(-50%,-50%) scale(calc(.94 + var(--depth)*.09));
+}
+body[data-game="uno"] .uno-opponent-cards {
+  transform:translateX(calc(var(--side)*-12px)) perspective(220px) rotateZ(var(--slope)) rotateY(var(--yaw));
+}
+body[data-game="uno"] .uno-seat-piece {
+  transform:translate(calc(var(--side)*66%),calc(var(--side)*var(--side)*42%)) scaleX(calc(1 - var(--side)*var(--side)*.24));
+}
+body[data-game="uno"] .uno-seat-piece::after {
+  content:"";position:absolute;left:calc(45% - var(--side)*20%);bottom:105%;width:18%;height:18%;border-radius:50%;
+  background:#976d4a;box-shadow:0 1px 2px #65492d55;
+}
+@media (max-height:620px) {
+  body[data-game="uno"] .uno-table-row {--pile:clamp(38px,9.5vh,58px);top:15%}
+  body[data-game="uno"] .uno-table-row .uno-discard {width:var(--pile)}
+}
+body[data-game="uno"] .uno-number-setting {display:flex;align-items:center;justify-content:space-between;gap:12px}
+body[data-game="uno"] .uno-number-setting input {width:6.5em;max-width:40%;min-height:44px;margin:0;padding:6px 10px;font-size:16px;text-align:right}
+
+body[data-game="uno"] .uno-table-row .uno-discard .uno-card {transform-origin:top left;transform:translateY(17%) rotateX(48deg);box-shadow:0 3px 0 #181d21,0 6px 9px #0005}
+
+body[data-game="uno"] .uno-call-panel:not([hidden]) {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+body[data-game="uno"] .uno-call-panel button {min-height:44px;background:#a62233;color:white;font-weight:800}
+
+body[data-game="uno"]:not(.uno-in-game) .game-panel {
+  display:block;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding-bottom: max(12px,env(safe-area-inset-bottom));
+}
+body[data-game="uno"] .uno-menu-title {font-size:clamp(28px,5vw,48px)}
+body[data-game="uno"] .uno-rules {max-height:none;overflow:visible}

@@ -5,8 +5,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -15,8 +15,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -35,8 +35,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -45,8 +45,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -54,8 +54,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 326744,
-    "version": "cacb1739a390b1ed"
+    "bytes": 344854,
+    "version": "62af16b13bd338c7"
   },
   "uno": {
     "name": "UNO-style Cards",
@@ -63,8 +63,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -73,8 +73,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -93,8 +93,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -103,17 +103,292 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "assets/uno/card-back.png",
+        "bytes": 2098711,
+        "sha256": "18e8d82527245ffea15c187c7f811ec0ca592ee831115c5fda251f6df9b0390e"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-0.svg",
+        "bytes": 951,
+        "sha256": "f9d73cc62e2451f2fb99fbb253cf6bd3e7b437bf76d1d8c446bf937c112c2889"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-1.svg",
+        "bytes": 951,
+        "sha256": "cf2ffeeab3d55a2a6eb004a879268bff8e8e4c0db4dc51d7700e8c4f12993c3d"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-2.svg",
+        "bytes": 951,
+        "sha256": "6353e569ba143e6f13cfa676a9610552d685b2d1b25683d7f7332432e69870b6"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-3.svg",
+        "bytes": 951,
+        "sha256": "6ba78dedb9295cd9133532f2cacb19db3a121d55d02450078480807c228b072a"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-4.svg",
+        "bytes": 951,
+        "sha256": "40051f850a1cd691d0dc84ca91ab837e039b3327baa058d31165fd5008a18237"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-5.svg",
+        "bytes": 951,
+        "sha256": "e8a241a51f74f9115968cac81e1a6fd6719b9158a07457d8e31e9fce20a6d538"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-6.svg",
+        "bytes": 1012,
+        "sha256": "926edcd2f939324e1ac3017ee6fafe08e7c0d2b86169cfd9257b529c46af72ba"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-7.svg",
+        "bytes": 951,
+        "sha256": "fa33cb5a5782e8f12ef4e129d9f33c93629402d946df8938f488e03dbb97f554"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-8.svg",
+        "bytes": 951,
+        "sha256": "7d7e38d62af756b134294146219b5a0d095caebb2468e13436b1fd87cdf7a1fa"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-9.svg",
+        "bytes": 1012,
+        "sha256": "d430b94ca94db80e5430dfe6f39d4c57640a8705fedce3003ad41bd8b0fcfbdf"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-plus2.svg",
+        "bytes": 1078,
+        "sha256": "71d2751f04fa63e10e3e34472ccb465cb7e9a9f91024581e55bba2cb9c9b0ba1"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-reverse.svg",
+        "bytes": 855,
+        "sha256": "5f055dfa202fb603582592d77dcecbe3be96bfc97b9ff5def864d3a4887c543b"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-skip.svg",
+        "bytes": 973,
+        "sha256": "7613da5bc395b5e1f14f9f1364e8e4c8432b8152f404abee76ab6c4e3db0b5cd"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-0.svg",
+        "bytes": 951,
+        "sha256": "4f088085ec757167cca0aca6e086691087abc477f824fcca8fc2ed1512eb94e0"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-1.svg",
+        "bytes": 951,
+        "sha256": "2ccb8519433850e5bef66341397628464517c75b52bddadc58735aad7b1f8d0a"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-2.svg",
+        "bytes": 951,
+        "sha256": "33f552f772b10b432152ea0a75c04e245f6cbb362fbb0b5a8bcb0282abe27bdb"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-3.svg",
+        "bytes": 951,
+        "sha256": "0f5bf9a5ecc038c4e08653a78e028cc3ceefac89b8b00cc2e2cb7c610c5824e7"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-4.svg",
+        "bytes": 951,
+        "sha256": "097d3f0d95d19f95941f273c2da8c4872f8cecb4bb7eea53a238b75aef63d0dc"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-5.svg",
+        "bytes": 951,
+        "sha256": "262f7614357f7057c6d6855c6dcd962901dd31c38ce34939673fec8caea5e8cb"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-6.svg",
+        "bytes": 1012,
+        "sha256": "e91a1889e0adc5586534fb26fdb58453abd96ac2a344e174a3099cd5d0087785"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-7.svg",
+        "bytes": 951,
+        "sha256": "ad019c98ce187713186df784db9ef71a346cb99862aca344a601ddffe16a1d5d"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-8.svg",
+        "bytes": 951,
+        "sha256": "7ced0d97e4a9121cc50d4c655f66259e9eabe715a4cf2125eee65d42c74df595"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-9.svg",
+        "bytes": 1012,
+        "sha256": "90672b0215d127f7d57c3fe9f7eb7b2a8702588c4a092124e26971cb0e24b28c"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-plus2.svg",
+        "bytes": 1078,
+        "sha256": "cea5614f827c25eefff88ec6f65b92d1e49867684d29bd134624f24459880aaf"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-reverse.svg",
+        "bytes": 855,
+        "sha256": "c02634a240f9558c9429c80186faa783edf76a407b64de6ba6bf931139cdfbf5"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-skip.svg",
+        "bytes": 973,
+        "sha256": "a655999cdf897fc784fc049d1657266c18926767826bc1af4da4e64fcc52de62"
+      },
+      {
+        "path": "assets/uno/faces-vector/plus4.svg",
+        "bytes": 1274,
+        "sha256": "5801f28ea09abb62c410981649ca0172efa295e58e90f7a3b0ce6de875709e69"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-0.svg",
+        "bytes": 951,
+        "sha256": "1b259dda093a680d41fbd12aead7e314c0ead9b68c40bdc63c65a3b5f9d26a54"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-1.svg",
+        "bytes": 951,
+        "sha256": "9642ad23599d39f1db8b88bddb4626e28f0df802a5cf8ce13f1efd803598d5f7"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-2.svg",
+        "bytes": 951,
+        "sha256": "cb0852e9687942de42639c71ba4e64d6619030e7a469d2e3bf35bff655a4f33a"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-3.svg",
+        "bytes": 951,
+        "sha256": "3ef7b24801706ceb96b90202a9ef2dfcc11437fc22a6aba5bb8d5128f8c53cc0"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-4.svg",
+        "bytes": 951,
+        "sha256": "1085438338086908b5f9c353dccea89ea41612276949a91719fca6ffa2a5c5da"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-5.svg",
+        "bytes": 951,
+        "sha256": "2357ee21204f417c2eb408e4b365d3ca6f7900ae6631d5ee4e70bc14b9a919df"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-6.svg",
+        "bytes": 1012,
+        "sha256": "ef1b04e391dc3d6070e3e529662d5cb87a1d9cdb5db8c1c09f6eaa3eea9568e5"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-7.svg",
+        "bytes": 951,
+        "sha256": "d321afef40205811d02da4b234c597109356f8858b13d85ff26144bf68bde1cd"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-8.svg",
+        "bytes": 951,
+        "sha256": "e2f4245730babb9f0569fea0c39e072d7ab8dc3b81bb2a85131ea8edd17e4eb6"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-9.svg",
+        "bytes": 1012,
+        "sha256": "1a1446da59f329b56e11f5914e0a9eb56f609ea55cebef33b2748074d49eb778"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-plus2.svg",
+        "bytes": 1078,
+        "sha256": "fc97b41fdaeccda8263493381960bbc9413ba89b76aae5eae17daf7532a25339"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-reverse.svg",
+        "bytes": 855,
+        "sha256": "acf8d2d7815e2de08b615300996504e33c46db4c2ddd66970ac151c64276748b"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-skip.svg",
+        "bytes": 973,
+        "sha256": "9d4fd1ed98026411985b620bfd6f6443ea592cf0911eaef392c1cbacd18f03c4"
+      },
+      {
+        "path": "assets/uno/faces-vector/wild.svg",
+        "bytes": 1113,
+        "sha256": "49bb656e3f166ff23d524956c44bdb8a5334709ed6755d60944b19520fb4300c"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-0.svg",
+        "bytes": 951,
+        "sha256": "2f469b1d139b72bb29bb966d34a8ad337a1de0db2e9c4d2514ca44dd34dab740"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-1.svg",
+        "bytes": 951,
+        "sha256": "6813317b4b6a16187e4466653ccaf652deed9842bcb216b249a529ceedda3937"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-2.svg",
+        "bytes": 951,
+        "sha256": "341044968077786887012503e6356b37b03ca1f547a6cfdab8d7c4f5362c8d84"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-3.svg",
+        "bytes": 951,
+        "sha256": "3409dbc38553b84c37777ae4bfb48041c3c768fe812cb1e9485d338e70ec2957"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-4.svg",
+        "bytes": 951,
+        "sha256": "251fbd883a804675b1960c0084e884379ec5d4d569bb8279ae1bd31024d4c6b5"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-5.svg",
+        "bytes": 951,
+        "sha256": "ebc6a37b2631427e425e272a4abd84cf461a570c3073c9b901ecace09dac5bfa"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-6.svg",
+        "bytes": 1012,
+        "sha256": "3ae94918b35d4cb152807659e563ee73c53c960093851209cc70def2e0edea0a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-7.svg",
+        "bytes": 951,
+        "sha256": "024babf3f57b37b5104cb86da30a52e03235c8918c3a474f3709a4540b4f32c3"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-8.svg",
+        "bytes": 951,
+        "sha256": "2514a52a28c63a0f35604eb2bb90487ea3778f484ff756f678362a43b97aeb9a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-9.svg",
+        "bytes": 1012,
+        "sha256": "27deb1a5874890d260635c43558269aad294e36d1c5c4726dbfd8827091bfbc2"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-plus2.svg",
+        "bytes": 1078,
+        "sha256": "490e93823aeb354e3d1f669a0f6bc85c05c1b590e3fe264a880f30bdccc0aa4a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-reverse.svg",
+        "bytes": 855,
+        "sha256": "8addf38f5faf03808204d187c8c17712fa667dd48aee4133bd61e0b32b38a31e"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-skip.svg",
+        "bytes": 973,
+        "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       }
     ],
-    "bytes": 326744,
-    "version": "ccf7fbe21a7f3a95"
+    "bytes": 2496104,
+    "version": "6ee91e8744199446"
   },
   "ladders": {
     "name": "Snakes & Ladders",
@@ -121,8 +396,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -131,8 +406,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -151,8 +426,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -161,8 +436,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -170,8 +445,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 326744,
-    "version": "a48d3bc1418ffa03"
+    "bytes": 344854,
+    "version": "502d47c0c3bc11ea"
   },
   "typing": {
     "name": "Fast Typing",
@@ -179,8 +454,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -189,8 +464,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -209,8 +484,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -219,8 +494,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -228,8 +503,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 326744,
-    "version": "4fd3874795ae6358"
+    "bytes": 344854,
+    "version": "adf3b55b66ade6e3"
   },
   "2048": {
     "name": "2048",
@@ -237,8 +512,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -247,8 +522,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -267,8 +542,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -277,8 +552,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -286,8 +561,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 326744,
-    "version": "a34c39a854405420"
+    "bytes": 344854,
+    "version": "10cd3f76fc9c016b"
   },
   "wordle": {
     "name": "Daily Wordle",
@@ -295,8 +570,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -305,8 +580,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -325,8 +600,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -335,8 +610,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -344,8 +619,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 326744,
-    "version": "4fd7eb78b9b48f17"
+    "bytes": 344854,
+    "version": "67151f32e4c53033"
   },
   "mines": {
     "name": "Minesweeper",
@@ -353,8 +628,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -363,8 +638,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -383,8 +658,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -393,8 +668,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -402,8 +677,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 326744,
-    "version": "bc200e8c17ecb465"
+    "bytes": 344854,
+    "version": "c4a2a6cf330fd0ea"
   },
   "pong": {
     "name": "Pong",
@@ -411,8 +686,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -421,8 +696,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -441,8 +716,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -451,8 +726,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -460,8 +735,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 326744,
-    "version": "4bc9e7842227f5f3"
+    "bytes": 344854,
+    "version": "e5a4633a6db6583f"
   },
   "snake": {
     "name": "Snake Arena",
@@ -469,8 +744,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -479,8 +754,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -499,8 +774,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -509,8 +784,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -518,8 +793,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 326744,
-    "version": "ab166b81ee2df0b1"
+    "bytes": 344854,
+    "version": "f2cca8431a863fd7"
   },
   "combat": {
     "name": "Monster Duel",
@@ -527,8 +802,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "arcade.css",
@@ -537,8 +812,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-core.js",
@@ -557,8 +832,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-init.js",
@@ -567,8 +842,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -576,8 +851,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 326744,
-    "version": "a7dd27cacbdb2e6c"
+    "bytes": 344854,
+    "version": "5cd5d2d3afd8fb67"
   },
   "cape-fighter": {
     "name": "Cape Fighter",
@@ -1058,8 +1333,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-init.js",
@@ -1068,8 +1343,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-puzzles.js",
@@ -1083,8 +1358,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -1182,6 +1457,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
       },
       {
+        "path": "assets/game-art/cape-fighter-gameplay-cover.jpg",
+        "bytes": 161271,
+        "sha256": "22787c56c3a7df7ec67553bda71d599c246dead78239fec0cff4b6300ea4cfb1"
+      },
+      {
         "path": "assets/game-art/card-wars-episode.jpg",
         "bytes": 171365,
         "sha256": "871b3e95d524a9b3f7e23546795b9251166d36461b6a9188378de79763b6a662"
@@ -1218,8 +1498,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/fidget-roulette-screenshot.jpg",
-        "bytes": 97436,
-        "sha256": "1cf4bec73fa9025f7bf6e12256df2ccf79f51a000f90c128d61105c585cbd821"
+        "bytes": 50485,
+        "sha256": "b37f4c1ee3dc76108cf9b29039d37a1d528bcb9f53b2ad5c1c9beb72d57c8c03"
       },
       {
         "path": "assets/game-art/force-pad-cover.jpg",
@@ -1273,18 +1553,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/nicos-nextbots-cover.jpg",
-        "bytes": 53983,
-        "sha256": "daa6a3309e791067a47eb9db973cb8c12fcf4dc08446c9a37412970a0dc85944"
+        "bytes": 97498,
+        "sha256": "a04dbb46e66942553a52627fa92c386be40483630865331b574096860be587af"
       },
       {
         "path": "assets/game-art/orbit-boss-cover.jpg",
-        "bytes": 80143,
-        "sha256": "633435f0ae2257746657430f277a392d31a32fa445434ce7ffe9bbfc46bb4934"
+        "bytes": 41491,
+        "sha256": "9f3b9fe6eaa237eea2a4778d4fe2c8412a5ea97e51a69af68aa680c4a085bca5"
       },
       {
         "path": "assets/game-art/pac-man-3d-screenshot.jpg",
         "bytes": 45866,
         "sha256": "8723c4d2ce1deb1d0e2de235ef6cc9c40d013b2f9b25686a45a5843b863789fc"
+      },
+      {
+        "path": "assets/game-art/pac-man-ghost-group.jpg",
+        "bytes": 126679,
+        "sha256": "957b29983cd04aac70fb7d2386a1f58ebd19e57ffae0ff965e6575259f000958"
       },
       {
         "path": "assets/game-art/piano-cover.jpg",
@@ -1303,8 +1588,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/reaction-screenshot.jpg",
-        "bytes": 34548,
-        "sha256": "8442546bea18591f028c41f09217e64c632d587f35143a1968c07abe95241ece"
+        "bytes": 13404,
+        "sha256": "85964ab353407ab91e86804e7ead572b43fc19390b85440d345e6db3913ab8f3"
       },
       {
         "path": "assets/game-art/relic-rush-cover.jpg",
@@ -1373,13 +1658,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/uno-table.jpg",
-        "bytes": 73405,
-        "sha256": "af1eedce9ffa55513167b76d9c27a43faec006b005985f37aa418ec50fab13f6"
+        "bytes": 80040,
+        "sha256": "ecf391968d3000b27f3d91fbe1759e25b2245fb7f3c5245695eb7adde48de506"
       },
       {
         "path": "assets/game-art/web-weavers-cover.jpg",
         "bytes": 721506,
         "sha256": "46c83d4c444227e862e556a951f0aabb42cc5707568edd4f953d0a53dd8e15aa"
+      },
+      {
+        "path": "assets/game-art/web-weavers-gameplay-cover-v2.jpg",
+        "bytes": 360618,
+        "sha256": "1b258e80f7ee2322b1eb2a8a1c11dd85c0aea15e473deef882efdf1c8ff967c4"
       },
       {
         "path": "assets/game-art/whos-more-likely-cover.jpg",
@@ -1410,6 +1700,11 @@ self.OFFLINE_CATALOG = {
         "path": "assets/models/fingerboard-parks/gravesend.glb",
         "bytes": 2529588,
         "sha256": "ec0153dae471b674e66d5e6f44d244a1703238def12094156626bb8b6582b131"
+      },
+      {
+        "path": "assets/models/pacman/ghost-animation.js",
+        "bytes": 5318,
+        "sha256": "fe83fc0b901db87253febd79e6492e5059afc913d776cca64b5813ec909096a6"
       },
       {
         "path": "assets/models/skateboard-free-model.glb",
@@ -1543,8 +1838,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/password-gate.js",
-        "bytes": 5818,
-        "sha256": "91d32bea105a7dab1eac20fc445864ed15a551e640b4927fa085c0d0afd3b6b4"
+        "bytes": 7090,
+        "sha256": "0edf7d74b310704dd2f7a4b4e46e94c4ee9aed52145ffe8710efeb78763fc202"
       },
       {
         "path": "assets/rod-space-home.css",
@@ -1558,13 +1853,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 29185,
-        "sha256": "268093163c8525cc1e8aa456fd375448e29fca664c818554fe7bf0c7b95962a6"
+        "bytes": 33696,
+        "sha256": "c651252a765c8f8e5a15aafe89eeeee8b16554a9d79a889b58ab79b698dff3f7"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 26385,
-        "sha256": "85a4f5ca35d91554e06b538a27274b2f31f0dd2fa4391ef920119a74a28b2d2d"
+        "bytes": 27920,
+        "sha256": "569fb97c3e26df14b6bd2af5d12267c421cef51bd62c92e659b72e5e10422e28"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -1650,6 +1945,281 @@ self.OFFLINE_CATALOG = {
         "path": "assets/tilt-maze/jumpscare-scream.mp3",
         "bytes": 178885,
         "sha256": "68a0ad4a8f147f3a895ed17549132b31294a8185822d3d4d5c240053bef9cf14"
+      },
+      {
+        "path": "assets/uno/card-back.png",
+        "bytes": 2098711,
+        "sha256": "18e8d82527245ffea15c187c7f811ec0ca592ee831115c5fda251f6df9b0390e"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-0.svg",
+        "bytes": 951,
+        "sha256": "f9d73cc62e2451f2fb99fbb253cf6bd3e7b437bf76d1d8c446bf937c112c2889"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-1.svg",
+        "bytes": 951,
+        "sha256": "cf2ffeeab3d55a2a6eb004a879268bff8e8e4c0db4dc51d7700e8c4f12993c3d"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-2.svg",
+        "bytes": 951,
+        "sha256": "6353e569ba143e6f13cfa676a9610552d685b2d1b25683d7f7332432e69870b6"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-3.svg",
+        "bytes": 951,
+        "sha256": "6ba78dedb9295cd9133532f2cacb19db3a121d55d02450078480807c228b072a"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-4.svg",
+        "bytes": 951,
+        "sha256": "40051f850a1cd691d0dc84ca91ab837e039b3327baa058d31165fd5008a18237"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-5.svg",
+        "bytes": 951,
+        "sha256": "e8a241a51f74f9115968cac81e1a6fd6719b9158a07457d8e31e9fce20a6d538"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-6.svg",
+        "bytes": 1012,
+        "sha256": "926edcd2f939324e1ac3017ee6fafe08e7c0d2b86169cfd9257b529c46af72ba"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-7.svg",
+        "bytes": 951,
+        "sha256": "fa33cb5a5782e8f12ef4e129d9f33c93629402d946df8938f488e03dbb97f554"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-8.svg",
+        "bytes": 951,
+        "sha256": "7d7e38d62af756b134294146219b5a0d095caebb2468e13436b1fd87cdf7a1fa"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-9.svg",
+        "bytes": 1012,
+        "sha256": "d430b94ca94db80e5430dfe6f39d4c57640a8705fedce3003ad41bd8b0fcfbdf"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-plus2.svg",
+        "bytes": 1078,
+        "sha256": "71d2751f04fa63e10e3e34472ccb465cb7e9a9f91024581e55bba2cb9c9b0ba1"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-reverse.svg",
+        "bytes": 855,
+        "sha256": "5f055dfa202fb603582592d77dcecbe3be96bfc97b9ff5def864d3a4887c543b"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-skip.svg",
+        "bytes": 973,
+        "sha256": "7613da5bc395b5e1f14f9f1364e8e4c8432b8152f404abee76ab6c4e3db0b5cd"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-0.svg",
+        "bytes": 951,
+        "sha256": "4f088085ec757167cca0aca6e086691087abc477f824fcca8fc2ed1512eb94e0"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-1.svg",
+        "bytes": 951,
+        "sha256": "2ccb8519433850e5bef66341397628464517c75b52bddadc58735aad7b1f8d0a"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-2.svg",
+        "bytes": 951,
+        "sha256": "33f552f772b10b432152ea0a75c04e245f6cbb362fbb0b5a8bcb0282abe27bdb"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-3.svg",
+        "bytes": 951,
+        "sha256": "0f5bf9a5ecc038c4e08653a78e028cc3ceefac89b8b00cc2e2cb7c610c5824e7"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-4.svg",
+        "bytes": 951,
+        "sha256": "097d3f0d95d19f95941f273c2da8c4872f8cecb4bb7eea53a238b75aef63d0dc"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-5.svg",
+        "bytes": 951,
+        "sha256": "262f7614357f7057c6d6855c6dcd962901dd31c38ce34939673fec8caea5e8cb"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-6.svg",
+        "bytes": 1012,
+        "sha256": "e91a1889e0adc5586534fb26fdb58453abd96ac2a344e174a3099cd5d0087785"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-7.svg",
+        "bytes": 951,
+        "sha256": "ad019c98ce187713186df784db9ef71a346cb99862aca344a601ddffe16a1d5d"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-8.svg",
+        "bytes": 951,
+        "sha256": "7ced0d97e4a9121cc50d4c655f66259e9eabe715a4cf2125eee65d42c74df595"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-9.svg",
+        "bytes": 1012,
+        "sha256": "90672b0215d127f7d57c3fe9f7eb7b2a8702588c4a092124e26971cb0e24b28c"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-plus2.svg",
+        "bytes": 1078,
+        "sha256": "cea5614f827c25eefff88ec6f65b92d1e49867684d29bd134624f24459880aaf"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-reverse.svg",
+        "bytes": 855,
+        "sha256": "c02634a240f9558c9429c80186faa783edf76a407b64de6ba6bf931139cdfbf5"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-skip.svg",
+        "bytes": 973,
+        "sha256": "a655999cdf897fc784fc049d1657266c18926767826bc1af4da4e64fcc52de62"
+      },
+      {
+        "path": "assets/uno/faces-vector/plus4.svg",
+        "bytes": 1274,
+        "sha256": "5801f28ea09abb62c410981649ca0172efa295e58e90f7a3b0ce6de875709e69"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-0.svg",
+        "bytes": 951,
+        "sha256": "1b259dda093a680d41fbd12aead7e314c0ead9b68c40bdc63c65a3b5f9d26a54"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-1.svg",
+        "bytes": 951,
+        "sha256": "9642ad23599d39f1db8b88bddb4626e28f0df802a5cf8ce13f1efd803598d5f7"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-2.svg",
+        "bytes": 951,
+        "sha256": "cb0852e9687942de42639c71ba4e64d6619030e7a469d2e3bf35bff655a4f33a"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-3.svg",
+        "bytes": 951,
+        "sha256": "3ef7b24801706ceb96b90202a9ef2dfcc11437fc22a6aba5bb8d5128f8c53cc0"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-4.svg",
+        "bytes": 951,
+        "sha256": "1085438338086908b5f9c353dccea89ea41612276949a91719fca6ffa2a5c5da"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-5.svg",
+        "bytes": 951,
+        "sha256": "2357ee21204f417c2eb408e4b365d3ca6f7900ae6631d5ee4e70bc14b9a919df"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-6.svg",
+        "bytes": 1012,
+        "sha256": "ef1b04e391dc3d6070e3e529662d5cb87a1d9cdb5db8c1c09f6eaa3eea9568e5"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-7.svg",
+        "bytes": 951,
+        "sha256": "d321afef40205811d02da4b234c597109356f8858b13d85ff26144bf68bde1cd"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-8.svg",
+        "bytes": 951,
+        "sha256": "e2f4245730babb9f0569fea0c39e072d7ab8dc3b81bb2a85131ea8edd17e4eb6"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-9.svg",
+        "bytes": 1012,
+        "sha256": "1a1446da59f329b56e11f5914e0a9eb56f609ea55cebef33b2748074d49eb778"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-plus2.svg",
+        "bytes": 1078,
+        "sha256": "fc97b41fdaeccda8263493381960bbc9413ba89b76aae5eae17daf7532a25339"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-reverse.svg",
+        "bytes": 855,
+        "sha256": "acf8d2d7815e2de08b615300996504e33c46db4c2ddd66970ac151c64276748b"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-skip.svg",
+        "bytes": 973,
+        "sha256": "9d4fd1ed98026411985b620bfd6f6443ea592cf0911eaef392c1cbacd18f03c4"
+      },
+      {
+        "path": "assets/uno/faces-vector/wild.svg",
+        "bytes": 1113,
+        "sha256": "49bb656e3f166ff23d524956c44bdb8a5334709ed6755d60944b19520fb4300c"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-0.svg",
+        "bytes": 951,
+        "sha256": "2f469b1d139b72bb29bb966d34a8ad337a1de0db2e9c4d2514ca44dd34dab740"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-1.svg",
+        "bytes": 951,
+        "sha256": "6813317b4b6a16187e4466653ccaf652deed9842bcb216b249a529ceedda3937"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-2.svg",
+        "bytes": 951,
+        "sha256": "341044968077786887012503e6356b37b03ca1f547a6cfdab8d7c4f5362c8d84"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-3.svg",
+        "bytes": 951,
+        "sha256": "3409dbc38553b84c37777ae4bfb48041c3c768fe812cb1e9485d338e70ec2957"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-4.svg",
+        "bytes": 951,
+        "sha256": "251fbd883a804675b1960c0084e884379ec5d4d569bb8279ae1bd31024d4c6b5"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-5.svg",
+        "bytes": 951,
+        "sha256": "ebc6a37b2631427e425e272a4abd84cf461a570c3073c9b901ecace09dac5bfa"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-6.svg",
+        "bytes": 1012,
+        "sha256": "3ae94918b35d4cb152807659e563ee73c53c960093851209cc70def2e0edea0a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-7.svg",
+        "bytes": 951,
+        "sha256": "024babf3f57b37b5104cb86da30a52e03235c8918c3a474f3709a4540b4f32c3"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-8.svg",
+        "bytes": 951,
+        "sha256": "2514a52a28c63a0f35604eb2bb90487ea3778f484ff756f678362a43b97aeb9a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-9.svg",
+        "bytes": 1012,
+        "sha256": "27deb1a5874890d260635c43558269aad294e36d1c5c4726dbfd8827091bfbc2"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-plus2.svg",
+        "bytes": 1078,
+        "sha256": "490e93823aeb354e3d1f669a0f6bc85c05c1b590e3fe264a880f30bdccc0aa4a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-reverse.svg",
+        "bytes": 855,
+        "sha256": "8addf38f5faf03808204d187c8c17712fa667dd48aee4133bd61e0b32b38a31e"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-skip.svg",
+        "bytes": 973,
+        "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       },
       {
         "path": "assets/vendor/GLTFLoader-r128.js",
@@ -1793,23 +2363,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 28551,
-        "sha256": "9866e2ec17e59f5c4a4f7839c514756344797f9e83464bbb0b5c97e892bc734d"
+        "bytes": 29193,
+        "sha256": "f6188202c94c5b18b0c01911decbd917acadcc68d06f139fa71b4b3de3ecf050"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 18341,
-        "sha256": "0bb18613cd5c5364058e99cba53208d2a32621d0f714ea7f708369628700079c"
+        "bytes": 19384,
+        "sha256": "c9b77def146fbd205e1d7f5d8369c116d11ff52db6654e9ccde9919eb9f677a0"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 22592,
-        "sha256": "e5e01643d244496de9bb2346531e1974a2f4d2533996bf4c0c624f38f8a59d17"
+        "bytes": 22960,
+        "sha256": "931273ce2c14346bc8e4884af7432ebe7aaf4708925cc5bfc5c69bc6703e8c18"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 18976,
-        "sha256": "b4e381d2979d729f66d824bba8ca05526806e086a4aef84ebe539d611ca47f3c"
+        "bytes": 19214,
+        "sha256": "fa3d994cebbb8cdfa43efa7a220cda2a1f734280f9b642c022ccb2e5dd50f636"
       },
       {
         "path": "backrooms-polish.css",
@@ -1818,18 +2388,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-ui.js",
-        "bytes": 3639,
-        "sha256": "46e429c933374d0601b36c5dc5ac6fa64389cfe539b08c15b4f4d44711f48076"
+        "bytes": 5059,
+        "sha256": "136e74ff5bbc58344fb13202063bc7bb297cefa067de89340e99773a7b615b59"
       },
       {
         "path": "backrooms-upgrade.css",
-        "bytes": 4027,
-        "sha256": "27f0d299856c36deec563ba49e2642d218b2b926f064096ff5513ac88bb3d6f9"
+        "bytes": 5523,
+        "sha256": "d90d917656f5082591e49c1c14e52f1ce1be6e69ba70a46d207038b070f0087e"
       },
       {
         "path": "backrooms-upgrade.js",
-        "bytes": 12444,
-        "sha256": "64be1eb845e2290267e6d84bc028e2936f4d41141297da1c1aafbad62cadaddd"
+        "bytes": 14836,
+        "sha256": "e2583f4437615152deb5027812b5819facfe96c4213a214c5c8d26d382ee5239"
       },
       {
         "path": "backrooms.css",
@@ -1838,13 +2408,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.html",
-        "bytes": 2011,
-        "sha256": "47fc8424e4fce846d14cccabb160b86ee50e6be75052face48575bd738d10253"
+        "bytes": 2131,
+        "sha256": "74dc09f6e7ecdbc7327d4a6a8ec6ca1b586a719db4b27445573bc84a5723b2d4"
       },
       {
         "path": "backrooms.js",
-        "bytes": 27538,
-        "sha256": "a3e9a7475ba7a76101f401aabbc7e94b9bea87d48684bc0c41dc462120be9db1"
+        "bytes": 29031,
+        "sha256": "e50281404c3de7b964ae84124e9e36d2e33b5ad0d6d0eb332eebc59c00dc5375"
       },
       {
         "path": "cape-fighter/package-lock.json",
@@ -6893,8 +7463,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 52319,
-        "sha256": "571f149e37e1ff8fdd52aa8946664a6e64384448f846c2ac0f3219b35ec28125"
+        "bytes": 54590,
+        "sha256": "7a0dd2629b4b15e1c9781612c77a7543306552f534076c83ea56216672e21690"
       },
       {
         "path": "counter.html",
@@ -7003,8 +7573,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39374,
-        "sha256": "61b5c9261f25b33cadd09cff79ea567dd1ff736fc5dc896e75bb11ad80b6aa70"
+        "bytes": 40719,
+        "sha256": "571dde08b31f530abdf7972ce348bf477b6738e32468d6ca3388ae55ae8da9dd"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7133,8 +7703,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "multiplayer.html",
-        "bytes": 76867,
-        "sha256": "ffca622b0bfba20410e88d742ab661f5bafa84016f02e0866b4016aa7cfce088"
+        "bytes": 77325,
+        "sha256": "32e432b7e48ad1d52971f8782d70c9eccee52d9a684a8ba740218bbaea8cd249"
       },
       {
         "path": "nextup/app.js",
@@ -7173,8 +7743,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1010831,
-        "sha256": "72b18f9e8e7232eda156b914bdf99f11d2ba9150e65055e8b2e1d5615fa450c4"
+        "bytes": 1010828,
+        "sha256": "7459102c2f5bff00d8bcee1029634edb24f221ac25404ed327ad0fec32493737"
       },
       {
         "path": "offline.js",
@@ -7188,8 +7758,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 63152,
-        "sha256": "e743b6c66ac96f83ecf1f82cbb7710f537dda297cd19ed6368c7b0e1739a0f30"
+        "bytes": 67502,
+        "sha256": "f05deee949f67326e29509dbf9420e47be644c61d5b5c51cac530c60bf1c7b20"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -7263,8 +7833,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -7389,7 +7959,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 8188,
-        "sha256": "1af500cca28e82f8afdf3270938213212df29f072bd3f78db5d2c00257e869c4"
+        "sha256": "eb48ce1e2f27b305abbd5f0fb8ff67cf4fbaa77fa2d2a03c2c219d6e4d0a0a6f"
       },
       {
         "path": "the-monthly-grind.html",
@@ -7418,37 +7988,47 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 48313,
-        "sha256": "8864e1821d3c9913cbde14a4f6c9b38fe8a969ea58bb06daf185e8b6c60439fc"
+        "bytes": 50313,
+        "sha256": "6052cbe04bb577891102e2fad5b116de48dea3283b2cc2c33e1b25d9051c0605"
       },
       {
         "path": "web_weavers.css",
-        "bytes": 15634,
-        "sha256": "847686cec043d0f6beb61f6213b95e8a7f0d94d5d5b0d7443af5cff631abadc2"
+        "bytes": 20733,
+        "sha256": "d26c892f88e8c4764589fb53b7be5721a7fbadce95e7ae546e0a17260444fc92"
       },
       {
         "path": "web_weavers.html",
-        "bytes": 9566,
-        "sha256": "ecb4ee911123380eb491af18669e34446c3170aea78301cc0518a8e970e60f37"
+        "bytes": 11438,
+        "sha256": "268e151288bdfece1fea3470a31475eb31b882c6a02deb182b76fb942d9d204e"
       },
       {
         "path": "web_weavers.js",
-        "bytes": 221420,
-        "sha256": "b6d80d19e208d9ac86dedb89e0e1c08d66ea98afef04c19e571cc0fc28d8f33b"
+        "bytes": 220919,
+        "sha256": "c6aa66e2a7b1077d93aa9395316b7a5953c855e561ec41e5a74dc24101b9288f"
+      },
+      {
+        "path": "web_weavers_animation.js",
+        "bytes": 3666,
+        "sha256": "b6ba28ba8b1a7cfae8f8276d8a868ad04d50eca12a1246eec2a7d4e0ecc7bfec"
+      },
+      {
+        "path": "web_weavers_swing.js",
+        "bytes": 2666,
+        "sha256": "b8a85535f96e6f7f455cd0a6c798af9d2a8e719285da8feb045e13016986fc48"
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 43696,
-        "sha256": "4306c382f4273d9659ae5e2684ac8e2cd5618974e0d5cb1e679a69e83ddf648c"
+        "bytes": 45439,
+        "sha256": "ed580c714dafaa941f28424cd5db619dff37b172b3e4c002aa8a0ad60ebd11be"
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 40418,
-        "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
+        "bytes": 41849,
+        "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
       }
     ],
-    "bytes": 392548034,
-    "version": "633ebe9c6636ef69"
+    "bytes": 395357610,
+    "version": "0535ee9ce1984882"
   },
   "double-take": {
     "name": "Double Take",
@@ -7776,8 +8356,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-init.js",
@@ -7786,8 +8366,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-puzzles.js",
@@ -7801,8 +8381,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -7900,6 +8480,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
       },
       {
+        "path": "assets/game-art/cape-fighter-gameplay-cover.jpg",
+        "bytes": 161271,
+        "sha256": "22787c56c3a7df7ec67553bda71d599c246dead78239fec0cff4b6300ea4cfb1"
+      },
+      {
         "path": "assets/game-art/card-wars-episode.jpg",
         "bytes": 171365,
         "sha256": "871b3e95d524a9b3f7e23546795b9251166d36461b6a9188378de79763b6a662"
@@ -7936,8 +8521,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/fidget-roulette-screenshot.jpg",
-        "bytes": 97436,
-        "sha256": "1cf4bec73fa9025f7bf6e12256df2ccf79f51a000f90c128d61105c585cbd821"
+        "bytes": 50485,
+        "sha256": "b37f4c1ee3dc76108cf9b29039d37a1d528bcb9f53b2ad5c1c9beb72d57c8c03"
       },
       {
         "path": "assets/game-art/force-pad-cover.jpg",
@@ -7991,18 +8576,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/nicos-nextbots-cover.jpg",
-        "bytes": 53983,
-        "sha256": "daa6a3309e791067a47eb9db973cb8c12fcf4dc08446c9a37412970a0dc85944"
+        "bytes": 97498,
+        "sha256": "a04dbb46e66942553a52627fa92c386be40483630865331b574096860be587af"
       },
       {
         "path": "assets/game-art/orbit-boss-cover.jpg",
-        "bytes": 80143,
-        "sha256": "633435f0ae2257746657430f277a392d31a32fa445434ce7ffe9bbfc46bb4934"
+        "bytes": 41491,
+        "sha256": "9f3b9fe6eaa237eea2a4778d4fe2c8412a5ea97e51a69af68aa680c4a085bca5"
       },
       {
         "path": "assets/game-art/pac-man-3d-screenshot.jpg",
         "bytes": 45866,
         "sha256": "8723c4d2ce1deb1d0e2de235ef6cc9c40d013b2f9b25686a45a5843b863789fc"
+      },
+      {
+        "path": "assets/game-art/pac-man-ghost-group.jpg",
+        "bytes": 126679,
+        "sha256": "957b29983cd04aac70fb7d2386a1f58ebd19e57ffae0ff965e6575259f000958"
       },
       {
         "path": "assets/game-art/piano-cover.jpg",
@@ -8021,8 +8611,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/reaction-screenshot.jpg",
-        "bytes": 34548,
-        "sha256": "8442546bea18591f028c41f09217e64c632d587f35143a1968c07abe95241ece"
+        "bytes": 13404,
+        "sha256": "85964ab353407ab91e86804e7ead572b43fc19390b85440d345e6db3913ab8f3"
       },
       {
         "path": "assets/game-art/relic-rush-cover.jpg",
@@ -8091,13 +8681,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/uno-table.jpg",
-        "bytes": 73405,
-        "sha256": "af1eedce9ffa55513167b76d9c27a43faec006b005985f37aa418ec50fab13f6"
+        "bytes": 80040,
+        "sha256": "ecf391968d3000b27f3d91fbe1759e25b2245fb7f3c5245695eb7adde48de506"
       },
       {
         "path": "assets/game-art/web-weavers-cover.jpg",
         "bytes": 721506,
         "sha256": "46c83d4c444227e862e556a951f0aabb42cc5707568edd4f953d0a53dd8e15aa"
+      },
+      {
+        "path": "assets/game-art/web-weavers-gameplay-cover-v2.jpg",
+        "bytes": 360618,
+        "sha256": "1b258e80f7ee2322b1eb2a8a1c11dd85c0aea15e473deef882efdf1c8ff967c4"
       },
       {
         "path": "assets/game-art/whos-more-likely-cover.jpg",
@@ -8128,6 +8723,11 @@ self.OFFLINE_CATALOG = {
         "path": "assets/models/fingerboard-parks/gravesend.glb",
         "bytes": 2529588,
         "sha256": "ec0153dae471b674e66d5e6f44d244a1703238def12094156626bb8b6582b131"
+      },
+      {
+        "path": "assets/models/pacman/ghost-animation.js",
+        "bytes": 5318,
+        "sha256": "fe83fc0b901db87253febd79e6492e5059afc913d776cca64b5813ec909096a6"
       },
       {
         "path": "assets/models/skateboard-free-model.glb",
@@ -8261,8 +8861,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/password-gate.js",
-        "bytes": 5818,
-        "sha256": "91d32bea105a7dab1eac20fc445864ed15a551e640b4927fa085c0d0afd3b6b4"
+        "bytes": 7090,
+        "sha256": "0edf7d74b310704dd2f7a4b4e46e94c4ee9aed52145ffe8710efeb78763fc202"
       },
       {
         "path": "assets/rod-space-home.css",
@@ -8276,13 +8876,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 29185,
-        "sha256": "268093163c8525cc1e8aa456fd375448e29fca664c818554fe7bf0c7b95962a6"
+        "bytes": 33696,
+        "sha256": "c651252a765c8f8e5a15aafe89eeeee8b16554a9d79a889b58ab79b698dff3f7"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 26385,
-        "sha256": "85a4f5ca35d91554e06b538a27274b2f31f0dd2fa4391ef920119a74a28b2d2d"
+        "bytes": 27920,
+        "sha256": "569fb97c3e26df14b6bd2af5d12267c421cef51bd62c92e659b72e5e10422e28"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -8368,6 +8968,281 @@ self.OFFLINE_CATALOG = {
         "path": "assets/tilt-maze/jumpscare-scream.mp3",
         "bytes": 178885,
         "sha256": "68a0ad4a8f147f3a895ed17549132b31294a8185822d3d4d5c240053bef9cf14"
+      },
+      {
+        "path": "assets/uno/card-back.png",
+        "bytes": 2098711,
+        "sha256": "18e8d82527245ffea15c187c7f811ec0ca592ee831115c5fda251f6df9b0390e"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-0.svg",
+        "bytes": 951,
+        "sha256": "f9d73cc62e2451f2fb99fbb253cf6bd3e7b437bf76d1d8c446bf937c112c2889"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-1.svg",
+        "bytes": 951,
+        "sha256": "cf2ffeeab3d55a2a6eb004a879268bff8e8e4c0db4dc51d7700e8c4f12993c3d"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-2.svg",
+        "bytes": 951,
+        "sha256": "6353e569ba143e6f13cfa676a9610552d685b2d1b25683d7f7332432e69870b6"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-3.svg",
+        "bytes": 951,
+        "sha256": "6ba78dedb9295cd9133532f2cacb19db3a121d55d02450078480807c228b072a"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-4.svg",
+        "bytes": 951,
+        "sha256": "40051f850a1cd691d0dc84ca91ab837e039b3327baa058d31165fd5008a18237"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-5.svg",
+        "bytes": 951,
+        "sha256": "e8a241a51f74f9115968cac81e1a6fd6719b9158a07457d8e31e9fce20a6d538"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-6.svg",
+        "bytes": 1012,
+        "sha256": "926edcd2f939324e1ac3017ee6fafe08e7c0d2b86169cfd9257b529c46af72ba"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-7.svg",
+        "bytes": 951,
+        "sha256": "fa33cb5a5782e8f12ef4e129d9f33c93629402d946df8938f488e03dbb97f554"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-8.svg",
+        "bytes": 951,
+        "sha256": "7d7e38d62af756b134294146219b5a0d095caebb2468e13436b1fd87cdf7a1fa"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-9.svg",
+        "bytes": 1012,
+        "sha256": "d430b94ca94db80e5430dfe6f39d4c57640a8705fedce3003ad41bd8b0fcfbdf"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-plus2.svg",
+        "bytes": 1078,
+        "sha256": "71d2751f04fa63e10e3e34472ccb465cb7e9a9f91024581e55bba2cb9c9b0ba1"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-reverse.svg",
+        "bytes": 855,
+        "sha256": "5f055dfa202fb603582592d77dcecbe3be96bfc97b9ff5def864d3a4887c543b"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-skip.svg",
+        "bytes": 973,
+        "sha256": "7613da5bc395b5e1f14f9f1364e8e4c8432b8152f404abee76ab6c4e3db0b5cd"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-0.svg",
+        "bytes": 951,
+        "sha256": "4f088085ec757167cca0aca6e086691087abc477f824fcca8fc2ed1512eb94e0"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-1.svg",
+        "bytes": 951,
+        "sha256": "2ccb8519433850e5bef66341397628464517c75b52bddadc58735aad7b1f8d0a"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-2.svg",
+        "bytes": 951,
+        "sha256": "33f552f772b10b432152ea0a75c04e245f6cbb362fbb0b5a8bcb0282abe27bdb"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-3.svg",
+        "bytes": 951,
+        "sha256": "0f5bf9a5ecc038c4e08653a78e028cc3ceefac89b8b00cc2e2cb7c610c5824e7"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-4.svg",
+        "bytes": 951,
+        "sha256": "097d3f0d95d19f95941f273c2da8c4872f8cecb4bb7eea53a238b75aef63d0dc"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-5.svg",
+        "bytes": 951,
+        "sha256": "262f7614357f7057c6d6855c6dcd962901dd31c38ce34939673fec8caea5e8cb"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-6.svg",
+        "bytes": 1012,
+        "sha256": "e91a1889e0adc5586534fb26fdb58453abd96ac2a344e174a3099cd5d0087785"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-7.svg",
+        "bytes": 951,
+        "sha256": "ad019c98ce187713186df784db9ef71a346cb99862aca344a601ddffe16a1d5d"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-8.svg",
+        "bytes": 951,
+        "sha256": "7ced0d97e4a9121cc50d4c655f66259e9eabe715a4cf2125eee65d42c74df595"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-9.svg",
+        "bytes": 1012,
+        "sha256": "90672b0215d127f7d57c3fe9f7eb7b2a8702588c4a092124e26971cb0e24b28c"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-plus2.svg",
+        "bytes": 1078,
+        "sha256": "cea5614f827c25eefff88ec6f65b92d1e49867684d29bd134624f24459880aaf"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-reverse.svg",
+        "bytes": 855,
+        "sha256": "c02634a240f9558c9429c80186faa783edf76a407b64de6ba6bf931139cdfbf5"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-skip.svg",
+        "bytes": 973,
+        "sha256": "a655999cdf897fc784fc049d1657266c18926767826bc1af4da4e64fcc52de62"
+      },
+      {
+        "path": "assets/uno/faces-vector/plus4.svg",
+        "bytes": 1274,
+        "sha256": "5801f28ea09abb62c410981649ca0172efa295e58e90f7a3b0ce6de875709e69"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-0.svg",
+        "bytes": 951,
+        "sha256": "1b259dda093a680d41fbd12aead7e314c0ead9b68c40bdc63c65a3b5f9d26a54"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-1.svg",
+        "bytes": 951,
+        "sha256": "9642ad23599d39f1db8b88bddb4626e28f0df802a5cf8ce13f1efd803598d5f7"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-2.svg",
+        "bytes": 951,
+        "sha256": "cb0852e9687942de42639c71ba4e64d6619030e7a469d2e3bf35bff655a4f33a"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-3.svg",
+        "bytes": 951,
+        "sha256": "3ef7b24801706ceb96b90202a9ef2dfcc11437fc22a6aba5bb8d5128f8c53cc0"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-4.svg",
+        "bytes": 951,
+        "sha256": "1085438338086908b5f9c353dccea89ea41612276949a91719fca6ffa2a5c5da"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-5.svg",
+        "bytes": 951,
+        "sha256": "2357ee21204f417c2eb408e4b365d3ca6f7900ae6631d5ee4e70bc14b9a919df"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-6.svg",
+        "bytes": 1012,
+        "sha256": "ef1b04e391dc3d6070e3e529662d5cb87a1d9cdb5db8c1c09f6eaa3eea9568e5"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-7.svg",
+        "bytes": 951,
+        "sha256": "d321afef40205811d02da4b234c597109356f8858b13d85ff26144bf68bde1cd"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-8.svg",
+        "bytes": 951,
+        "sha256": "e2f4245730babb9f0569fea0c39e072d7ab8dc3b81bb2a85131ea8edd17e4eb6"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-9.svg",
+        "bytes": 1012,
+        "sha256": "1a1446da59f329b56e11f5914e0a9eb56f609ea55cebef33b2748074d49eb778"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-plus2.svg",
+        "bytes": 1078,
+        "sha256": "fc97b41fdaeccda8263493381960bbc9413ba89b76aae5eae17daf7532a25339"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-reverse.svg",
+        "bytes": 855,
+        "sha256": "acf8d2d7815e2de08b615300996504e33c46db4c2ddd66970ac151c64276748b"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-skip.svg",
+        "bytes": 973,
+        "sha256": "9d4fd1ed98026411985b620bfd6f6443ea592cf0911eaef392c1cbacd18f03c4"
+      },
+      {
+        "path": "assets/uno/faces-vector/wild.svg",
+        "bytes": 1113,
+        "sha256": "49bb656e3f166ff23d524956c44bdb8a5334709ed6755d60944b19520fb4300c"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-0.svg",
+        "bytes": 951,
+        "sha256": "2f469b1d139b72bb29bb966d34a8ad337a1de0db2e9c4d2514ca44dd34dab740"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-1.svg",
+        "bytes": 951,
+        "sha256": "6813317b4b6a16187e4466653ccaf652deed9842bcb216b249a529ceedda3937"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-2.svg",
+        "bytes": 951,
+        "sha256": "341044968077786887012503e6356b37b03ca1f547a6cfdab8d7c4f5362c8d84"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-3.svg",
+        "bytes": 951,
+        "sha256": "3409dbc38553b84c37777ae4bfb48041c3c768fe812cb1e9485d338e70ec2957"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-4.svg",
+        "bytes": 951,
+        "sha256": "251fbd883a804675b1960c0084e884379ec5d4d569bb8279ae1bd31024d4c6b5"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-5.svg",
+        "bytes": 951,
+        "sha256": "ebc6a37b2631427e425e272a4abd84cf461a570c3073c9b901ecace09dac5bfa"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-6.svg",
+        "bytes": 1012,
+        "sha256": "3ae94918b35d4cb152807659e563ee73c53c960093851209cc70def2e0edea0a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-7.svg",
+        "bytes": 951,
+        "sha256": "024babf3f57b37b5104cb86da30a52e03235c8918c3a474f3709a4540b4f32c3"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-8.svg",
+        "bytes": 951,
+        "sha256": "2514a52a28c63a0f35604eb2bb90487ea3778f484ff756f678362a43b97aeb9a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-9.svg",
+        "bytes": 1012,
+        "sha256": "27deb1a5874890d260635c43558269aad294e36d1c5c4726dbfd8827091bfbc2"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-plus2.svg",
+        "bytes": 1078,
+        "sha256": "490e93823aeb354e3d1f669a0f6bc85c05c1b590e3fe264a880f30bdccc0aa4a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-reverse.svg",
+        "bytes": 855,
+        "sha256": "8addf38f5faf03808204d187c8c17712fa667dd48aee4133bd61e0b32b38a31e"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-skip.svg",
+        "bytes": 973,
+        "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       },
       {
         "path": "assets/vendor/GLTFLoader-r128.js",
@@ -8511,23 +9386,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 28551,
-        "sha256": "9866e2ec17e59f5c4a4f7839c514756344797f9e83464bbb0b5c97e892bc734d"
+        "bytes": 29193,
+        "sha256": "f6188202c94c5b18b0c01911decbd917acadcc68d06f139fa71b4b3de3ecf050"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 18341,
-        "sha256": "0bb18613cd5c5364058e99cba53208d2a32621d0f714ea7f708369628700079c"
+        "bytes": 19384,
+        "sha256": "c9b77def146fbd205e1d7f5d8369c116d11ff52db6654e9ccde9919eb9f677a0"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 22592,
-        "sha256": "e5e01643d244496de9bb2346531e1974a2f4d2533996bf4c0c624f38f8a59d17"
+        "bytes": 22960,
+        "sha256": "931273ce2c14346bc8e4884af7432ebe7aaf4708925cc5bfc5c69bc6703e8c18"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 18976,
-        "sha256": "b4e381d2979d729f66d824bba8ca05526806e086a4aef84ebe539d611ca47f3c"
+        "bytes": 19214,
+        "sha256": "fa3d994cebbb8cdfa43efa7a220cda2a1f734280f9b642c022ccb2e5dd50f636"
       },
       {
         "path": "backrooms-polish.css",
@@ -8536,18 +9411,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-ui.js",
-        "bytes": 3639,
-        "sha256": "46e429c933374d0601b36c5dc5ac6fa64389cfe539b08c15b4f4d44711f48076"
+        "bytes": 5059,
+        "sha256": "136e74ff5bbc58344fb13202063bc7bb297cefa067de89340e99773a7b615b59"
       },
       {
         "path": "backrooms-upgrade.css",
-        "bytes": 4027,
-        "sha256": "27f0d299856c36deec563ba49e2642d218b2b926f064096ff5513ac88bb3d6f9"
+        "bytes": 5523,
+        "sha256": "d90d917656f5082591e49c1c14e52f1ce1be6e69ba70a46d207038b070f0087e"
       },
       {
         "path": "backrooms-upgrade.js",
-        "bytes": 12444,
-        "sha256": "64be1eb845e2290267e6d84bc028e2936f4d41141297da1c1aafbad62cadaddd"
+        "bytes": 14836,
+        "sha256": "e2583f4437615152deb5027812b5819facfe96c4213a214c5c8d26d382ee5239"
       },
       {
         "path": "backrooms.css",
@@ -8556,13 +9431,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.html",
-        "bytes": 2011,
-        "sha256": "47fc8424e4fce846d14cccabb160b86ee50e6be75052face48575bd738d10253"
+        "bytes": 2131,
+        "sha256": "74dc09f6e7ecdbc7327d4a6a8ec6ca1b586a719db4b27445573bc84a5723b2d4"
       },
       {
         "path": "backrooms.js",
-        "bytes": 27538,
-        "sha256": "a3e9a7475ba7a76101f401aabbc7e94b9bea87d48684bc0c41dc462120be9db1"
+        "bytes": 29031,
+        "sha256": "e50281404c3de7b964ae84124e9e36d2e33b5ad0d6d0eb332eebc59c00dc5375"
       },
       {
         "path": "cape-fighter/package-lock.json",
@@ -13611,8 +14486,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 52319,
-        "sha256": "571f149e37e1ff8fdd52aa8946664a6e64384448f846c2ac0f3219b35ec28125"
+        "bytes": 54590,
+        "sha256": "7a0dd2629b4b15e1c9781612c77a7543306552f534076c83ea56216672e21690"
       },
       {
         "path": "counter.html",
@@ -13721,8 +14596,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39374,
-        "sha256": "61b5c9261f25b33cadd09cff79ea567dd1ff736fc5dc896e75bb11ad80b6aa70"
+        "bytes": 40719,
+        "sha256": "571dde08b31f530abdf7972ce348bf477b6738e32468d6ca3388ae55ae8da9dd"
       },
       {
         "path": "invincible-sandbox.html",
@@ -13851,8 +14726,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "multiplayer.html",
-        "bytes": 76867,
-        "sha256": "ffca622b0bfba20410e88d742ab661f5bafa84016f02e0866b4016aa7cfce088"
+        "bytes": 77325,
+        "sha256": "32e432b7e48ad1d52971f8782d70c9eccee52d9a684a8ba740218bbaea8cd249"
       },
       {
         "path": "nextup/app.js",
@@ -13891,8 +14766,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1010831,
-        "sha256": "72b18f9e8e7232eda156b914bdf99f11d2ba9150e65055e8b2e1d5615fa450c4"
+        "bytes": 1010828,
+        "sha256": "7459102c2f5bff00d8bcee1029634edb24f221ac25404ed327ad0fec32493737"
       },
       {
         "path": "offline.js",
@@ -13906,8 +14781,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 63152,
-        "sha256": "e743b6c66ac96f83ecf1f82cbb7710f537dda297cd19ed6368c7b0e1739a0f30"
+        "bytes": 67502,
+        "sha256": "f05deee949f67326e29509dbf9420e47be644c61d5b5c51cac530c60bf1c7b20"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -13981,8 +14856,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -14107,7 +14982,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 8188,
-        "sha256": "1af500cca28e82f8afdf3270938213212df29f072bd3f78db5d2c00257e869c4"
+        "sha256": "eb48ce1e2f27b305abbd5f0fb8ff67cf4fbaa77fa2d2a03c2c219d6e4d0a0a6f"
       },
       {
         "path": "the-monthly-grind.html",
@@ -14136,37 +15011,47 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 48313,
-        "sha256": "8864e1821d3c9913cbde14a4f6c9b38fe8a969ea58bb06daf185e8b6c60439fc"
+        "bytes": 50313,
+        "sha256": "6052cbe04bb577891102e2fad5b116de48dea3283b2cc2c33e1b25d9051c0605"
       },
       {
         "path": "web_weavers.css",
-        "bytes": 15634,
-        "sha256": "847686cec043d0f6beb61f6213b95e8a7f0d94d5d5b0d7443af5cff631abadc2"
+        "bytes": 20733,
+        "sha256": "d26c892f88e8c4764589fb53b7be5721a7fbadce95e7ae546e0a17260444fc92"
       },
       {
         "path": "web_weavers.html",
-        "bytes": 9566,
-        "sha256": "ecb4ee911123380eb491af18669e34446c3170aea78301cc0518a8e970e60f37"
+        "bytes": 11438,
+        "sha256": "268e151288bdfece1fea3470a31475eb31b882c6a02deb182b76fb942d9d204e"
       },
       {
         "path": "web_weavers.js",
-        "bytes": 221420,
-        "sha256": "b6d80d19e208d9ac86dedb89e0e1c08d66ea98afef04c19e571cc0fc28d8f33b"
+        "bytes": 220919,
+        "sha256": "c6aa66e2a7b1077d93aa9395316b7a5953c855e561ec41e5a74dc24101b9288f"
+      },
+      {
+        "path": "web_weavers_animation.js",
+        "bytes": 3666,
+        "sha256": "b6ba28ba8b1a7cfae8f8276d8a868ad04d50eca12a1246eec2a7d4e0ecc7bfec"
+      },
+      {
+        "path": "web_weavers_swing.js",
+        "bytes": 2666,
+        "sha256": "b8a85535f96e6f7f455cd0a6c798af9d2a8e719285da8feb045e13016986fc48"
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 43696,
-        "sha256": "4306c382f4273d9659ae5e2684ac8e2cd5618974e0d5cb1e679a69e83ddf648c"
+        "bytes": 45439,
+        "sha256": "ed580c714dafaa941f28424cd5db619dff37b172b3e4c002aa8a0ad60ebd11be"
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 40418,
-        "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
+        "bytes": 41849,
+        "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
       }
     ],
-    "bytes": 392548034,
-    "version": "dfc46e439fc40ab6"
+    "bytes": 395357610,
+    "version": "ad8d71c531724b9d"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -14174,8 +15059,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "assets/password-gate.js",
-        "bytes": 5818,
-        "sha256": "91d32bea105a7dab1eac20fc445864ed15a551e640b4927fa085c0d0afd3b6b4"
+        "bytes": 7090,
+        "sha256": "0edf7d74b310704dd2f7a4b4e46e94c4ee9aed52145ffe8710efeb78763fc202"
       },
       {
         "path": "assets/vendor/tailwind.js",
@@ -14189,12 +15074,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 40418,
-        "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
+        "bytes": 41849,
+        "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
       }
     ],
-    "bytes": 458976,
-    "version": "2b7294e8bc92a826"
+    "bytes": 461679,
+    "version": "74b4c4999efc3208"
   },
   "karaoke-night": {
     "name": "Karaoke Night",
@@ -19146,8 +20031,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "assets/password-gate.js",
-        "bytes": 5818,
-        "sha256": "91d32bea105a7dab1eac20fc445864ed15a551e640b4927fa085c0d0afd3b6b4"
+        "bytes": 7090,
+        "sha256": "0edf7d74b310704dd2f7a4b4e46e94c4ee9aed52145ffe8710efeb78763fc202"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -19156,12 +20041,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 48313,
-        "sha256": "8864e1821d3c9913cbde14a4f6c9b38fe8a969ea58bb06daf185e8b6c60439fc"
+        "bytes": 50313,
+        "sha256": "6052cbe04bb577891102e2fad5b116de48dea3283b2cc2c33e1b25d9051c0605"
       }
     ],
-    "bytes": 59592,
-    "version": "fdc410a0b08c1405"
+    "bytes": 62864,
+    "version": "975c4097cfbae609"
   },
   "whos-more-likely": {
     "name": "Who's More Likely To?",
@@ -19169,8 +20054,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "assets/password-gate.js",
-        "bytes": 5818,
-        "sha256": "91d32bea105a7dab1eac20fc445864ed15a551e640b4927fa085c0d0afd3b6b4"
+        "bytes": 7090,
+        "sha256": "0edf7d74b310704dd2f7a4b4e46e94c4ee9aed52145ffe8710efeb78763fc202"
       },
       {
         "path": "assets/vendor/tailwind.js",
@@ -19184,12 +20069,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 43696,
-        "sha256": "4306c382f4273d9659ae5e2684ac8e2cd5618974e0d5cb1e679a69e83ddf648c"
+        "bytes": 45439,
+        "sha256": "ed580c714dafaa941f28424cd5db619dff37b172b3e4c002aa8a0ad60ebd11be"
       }
     ],
-    "bytes": 462254,
-    "version": "ffa97ae82307ba27"
+    "bytes": 465269,
+    "version": "0845194a09dba876"
   },
   "impostor": {
     "name": "Impostor",
@@ -19310,8 +20195,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "assets/password-gate.js",
-        "bytes": 5818,
-        "sha256": "91d32bea105a7dab1eac20fc445864ed15a551e640b4927fa085c0d0afd3b6b4"
+        "bytes": 7090,
+        "sha256": "0edf7d74b310704dd2f7a4b4e46e94c4ee9aed52145ffe8710efeb78763fc202"
       },
       {
         "path": "assets/vendor/tailwind.js",
@@ -19320,8 +20205,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 52319,
-        "sha256": "571f149e37e1ff8fdd52aa8946664a6e64384448f846c2ac0f3219b35ec28125"
+        "bytes": 54590,
+        "sha256": "7a0dd2629b4b15e1c9781612c77a7543306552f534076c83ea56216672e21690"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -19329,8 +20214,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 470877,
-    "version": "982b7f25d57c0057"
+    "bytes": 474420,
+    "version": "48ac973077d5104e"
   },
   "reaction": {
     "name": "Reaction Game",
@@ -19658,22 +20543,32 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "web_weavers.css",
-        "bytes": 15634,
-        "sha256": "847686cec043d0f6beb61f6213b95e8a7f0d94d5d5b0d7443af5cff631abadc2"
+        "bytes": 20733,
+        "sha256": "d26c892f88e8c4764589fb53b7be5721a7fbadce95e7ae546e0a17260444fc92"
       },
       {
         "path": "web_weavers.html",
-        "bytes": 9566,
-        "sha256": "ecb4ee911123380eb491af18669e34446c3170aea78301cc0518a8e970e60f37"
+        "bytes": 11438,
+        "sha256": "268e151288bdfece1fea3470a31475eb31b882c6a02deb182b76fb942d9d204e"
       },
       {
         "path": "web_weavers.js",
-        "bytes": 221420,
-        "sha256": "b6d80d19e208d9ac86dedb89e0e1c08d66ea98afef04c19e571cc0fc28d8f33b"
+        "bytes": 220919,
+        "sha256": "c6aa66e2a7b1077d93aa9395316b7a5953c855e561ec41e5a74dc24101b9288f"
+      },
+      {
+        "path": "web_weavers_animation.js",
+        "bytes": 3666,
+        "sha256": "b6ba28ba8b1a7cfae8f8276d8a868ad04d50eca12a1246eec2a7d4e0ecc7bfec"
+      },
+      {
+        "path": "web_weavers_swing.js",
+        "bytes": 2666,
+        "sha256": "b8a85535f96e6f7f455cd0a6c798af9d2a8e719285da8feb045e13016986fc48"
       }
     ],
-    "bytes": 5914242,
-    "version": "ea699f4e325b7413"
+    "bytes": 5927044,
+    "version": "000ee6821dd5fef6"
   },
   "hood-brawlers": {
     "name": "Hood Brawlers",
@@ -19804,9 +20699,24 @@ self.OFFLINE_CATALOG = {
     "page": "pac-man-3d.html",
     "files": [
       {
+        "path": "assets/models/pacman/ghost-animation.js",
+        "bytes": 5318,
+        "sha256": "fe83fc0b901db87253febd79e6492e5059afc913d776cca64b5813ec909096a6"
+      },
+      {
+        "path": "assets/vendor/three160/loaders/GLTFLoader.js",
+        "bytes": 108535,
+        "sha256": "0fec32c41d0cd912f38ccfcd87b003f83e984c22ed3ac54aaa73d91cc1a418a5"
+      },
+      {
         "path": "assets/vendor/three160/three.module.js",
         "bytes": 1272971,
         "sha256": "505fa5d00047c76ecfc8947c67c82922508b263e76f9b25e64948130e783b0a2"
+      },
+      {
+        "path": "assets/vendor/three160/utils/BufferGeometryUtils.js",
+        "bytes": 31919,
+        "sha256": "6f7a59439dd3f4399b25e9214aef65e5969422ed467083f406272b9b1fcef48c"
       },
       {
         "path": "mobile-landscape-resize.js",
@@ -19815,8 +20725,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 63152,
-        "sha256": "e743b6c66ac96f83ecf1f82cbb7710f537dda297cd19ed6368c7b0e1739a0f30"
+        "bytes": 67502,
+        "sha256": "f05deee949f67326e29509dbf9420e47be644c61d5b5c51cac530c60bf1c7b20"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -19839,8 +20749,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 1364453,
-    "version": "c749f836b58237a5"
+    "bytes": 1514575,
+    "version": "1c3292e84cc006d3"
   },
   "nicos-nextbots": {
     "name": "Nico's Nextbots",
@@ -20018,8 +20928,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 106609,
-        "sha256": "cb71758bc4345a4b1a6c0e5e42b08ec990c493cdb0de2903c53f51c294df651f"
+        "bytes": 111987,
+        "sha256": "4bb748df121f515e3f270a4fbf9a072bf33796f280a34eb411336b73fa6e9602"
       },
       {
         "path": "arcade-init.js",
@@ -20028,8 +20938,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 52720,
-        "sha256": "32fe5dd47a2489140161d4700a1cefb3382ac57f45b53b3c028d15af5da318d9"
+        "bytes": 58343,
+        "sha256": "1231a0a4ccdf6aca8cda23a055d76d9b5c41a62e3528c2771a5948cbe0a21764"
       },
       {
         "path": "arcade-puzzles.js",
@@ -20043,8 +20953,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2136,
-        "sha256": "0a6f767e862c5f2bd247c610791641af5ba6b4b5bf7133ca9ad636dedc8825d2"
+        "bytes": 2172,
+        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -20142,6 +21052,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "c4c9fd9ee7c96adb3fd69eee1022609370d89ec9835a668a911732db9719ef7e"
       },
       {
+        "path": "assets/game-art/cape-fighter-gameplay-cover.jpg",
+        "bytes": 161271,
+        "sha256": "22787c56c3a7df7ec67553bda71d599c246dead78239fec0cff4b6300ea4cfb1"
+      },
+      {
         "path": "assets/game-art/card-wars-episode.jpg",
         "bytes": 171365,
         "sha256": "871b3e95d524a9b3f7e23546795b9251166d36461b6a9188378de79763b6a662"
@@ -20178,8 +21093,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/fidget-roulette-screenshot.jpg",
-        "bytes": 97436,
-        "sha256": "1cf4bec73fa9025f7bf6e12256df2ccf79f51a000f90c128d61105c585cbd821"
+        "bytes": 50485,
+        "sha256": "b37f4c1ee3dc76108cf9b29039d37a1d528bcb9f53b2ad5c1c9beb72d57c8c03"
       },
       {
         "path": "assets/game-art/force-pad-cover.jpg",
@@ -20233,18 +21148,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/nicos-nextbots-cover.jpg",
-        "bytes": 53983,
-        "sha256": "daa6a3309e791067a47eb9db973cb8c12fcf4dc08446c9a37412970a0dc85944"
+        "bytes": 97498,
+        "sha256": "a04dbb46e66942553a52627fa92c386be40483630865331b574096860be587af"
       },
       {
         "path": "assets/game-art/orbit-boss-cover.jpg",
-        "bytes": 80143,
-        "sha256": "633435f0ae2257746657430f277a392d31a32fa445434ce7ffe9bbfc46bb4934"
+        "bytes": 41491,
+        "sha256": "9f3b9fe6eaa237eea2a4778d4fe2c8412a5ea97e51a69af68aa680c4a085bca5"
       },
       {
         "path": "assets/game-art/pac-man-3d-screenshot.jpg",
         "bytes": 45866,
         "sha256": "8723c4d2ce1deb1d0e2de235ef6cc9c40d013b2f9b25686a45a5843b863789fc"
+      },
+      {
+        "path": "assets/game-art/pac-man-ghost-group.jpg",
+        "bytes": 126679,
+        "sha256": "957b29983cd04aac70fb7d2386a1f58ebd19e57ffae0ff965e6575259f000958"
       },
       {
         "path": "assets/game-art/piano-cover.jpg",
@@ -20263,8 +21183,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/reaction-screenshot.jpg",
-        "bytes": 34548,
-        "sha256": "8442546bea18591f028c41f09217e64c632d587f35143a1968c07abe95241ece"
+        "bytes": 13404,
+        "sha256": "85964ab353407ab91e86804e7ead572b43fc19390b85440d345e6db3913ab8f3"
       },
       {
         "path": "assets/game-art/relic-rush-cover.jpg",
@@ -20333,13 +21253,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/uno-table.jpg",
-        "bytes": 73405,
-        "sha256": "af1eedce9ffa55513167b76d9c27a43faec006b005985f37aa418ec50fab13f6"
+        "bytes": 80040,
+        "sha256": "ecf391968d3000b27f3d91fbe1759e25b2245fb7f3c5245695eb7adde48de506"
       },
       {
         "path": "assets/game-art/web-weavers-cover.jpg",
         "bytes": 721506,
         "sha256": "46c83d4c444227e862e556a951f0aabb42cc5707568edd4f953d0a53dd8e15aa"
+      },
+      {
+        "path": "assets/game-art/web-weavers-gameplay-cover-v2.jpg",
+        "bytes": 360618,
+        "sha256": "1b258e80f7ee2322b1eb2a8a1c11dd85c0aea15e473deef882efdf1c8ff967c4"
       },
       {
         "path": "assets/game-art/whos-more-likely-cover.jpg",
@@ -20370,6 +21295,11 @@ self.OFFLINE_CATALOG = {
         "path": "assets/models/fingerboard-parks/gravesend.glb",
         "bytes": 2529588,
         "sha256": "ec0153dae471b674e66d5e6f44d244a1703238def12094156626bb8b6582b131"
+      },
+      {
+        "path": "assets/models/pacman/ghost-animation.js",
+        "bytes": 5318,
+        "sha256": "fe83fc0b901db87253febd79e6492e5059afc913d776cca64b5813ec909096a6"
       },
       {
         "path": "assets/models/skateboard-free-model.glb",
@@ -20503,8 +21433,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/password-gate.js",
-        "bytes": 5818,
-        "sha256": "91d32bea105a7dab1eac20fc445864ed15a551e640b4927fa085c0d0afd3b6b4"
+        "bytes": 7090,
+        "sha256": "0edf7d74b310704dd2f7a4b4e46e94c4ee9aed52145ffe8710efeb78763fc202"
       },
       {
         "path": "assets/rod-space-home.css",
@@ -20518,13 +21448,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 29185,
-        "sha256": "268093163c8525cc1e8aa456fd375448e29fca664c818554fe7bf0c7b95962a6"
+        "bytes": 33696,
+        "sha256": "c651252a765c8f8e5a15aafe89eeeee8b16554a9d79a889b58ab79b698dff3f7"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 26385,
-        "sha256": "85a4f5ca35d91554e06b538a27274b2f31f0dd2fa4391ef920119a74a28b2d2d"
+        "bytes": 27920,
+        "sha256": "569fb97c3e26df14b6bd2af5d12267c421cef51bd62c92e659b72e5e10422e28"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -20610,6 +21540,281 @@ self.OFFLINE_CATALOG = {
         "path": "assets/tilt-maze/jumpscare-scream.mp3",
         "bytes": 178885,
         "sha256": "68a0ad4a8f147f3a895ed17549132b31294a8185822d3d4d5c240053bef9cf14"
+      },
+      {
+        "path": "assets/uno/card-back.png",
+        "bytes": 2098711,
+        "sha256": "18e8d82527245ffea15c187c7f811ec0ca592ee831115c5fda251f6df9b0390e"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-0.svg",
+        "bytes": 951,
+        "sha256": "f9d73cc62e2451f2fb99fbb253cf6bd3e7b437bf76d1d8c446bf937c112c2889"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-1.svg",
+        "bytes": 951,
+        "sha256": "cf2ffeeab3d55a2a6eb004a879268bff8e8e4c0db4dc51d7700e8c4f12993c3d"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-2.svg",
+        "bytes": 951,
+        "sha256": "6353e569ba143e6f13cfa676a9610552d685b2d1b25683d7f7332432e69870b6"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-3.svg",
+        "bytes": 951,
+        "sha256": "6ba78dedb9295cd9133532f2cacb19db3a121d55d02450078480807c228b072a"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-4.svg",
+        "bytes": 951,
+        "sha256": "40051f850a1cd691d0dc84ca91ab837e039b3327baa058d31165fd5008a18237"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-5.svg",
+        "bytes": 951,
+        "sha256": "e8a241a51f74f9115968cac81e1a6fd6719b9158a07457d8e31e9fce20a6d538"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-6.svg",
+        "bytes": 1012,
+        "sha256": "926edcd2f939324e1ac3017ee6fafe08e7c0d2b86169cfd9257b529c46af72ba"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-7.svg",
+        "bytes": 951,
+        "sha256": "fa33cb5a5782e8f12ef4e129d9f33c93629402d946df8938f488e03dbb97f554"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-8.svg",
+        "bytes": 951,
+        "sha256": "7d7e38d62af756b134294146219b5a0d095caebb2468e13436b1fd87cdf7a1fa"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-9.svg",
+        "bytes": 1012,
+        "sha256": "d430b94ca94db80e5430dfe6f39d4c57640a8705fedce3003ad41bd8b0fcfbdf"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-plus2.svg",
+        "bytes": 1078,
+        "sha256": "71d2751f04fa63e10e3e34472ccb465cb7e9a9f91024581e55bba2cb9c9b0ba1"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-reverse.svg",
+        "bytes": 855,
+        "sha256": "5f055dfa202fb603582592d77dcecbe3be96bfc97b9ff5def864d3a4887c543b"
+      },
+      {
+        "path": "assets/uno/faces-vector/blue-skip.svg",
+        "bytes": 973,
+        "sha256": "7613da5bc395b5e1f14f9f1364e8e4c8432b8152f404abee76ab6c4e3db0b5cd"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-0.svg",
+        "bytes": 951,
+        "sha256": "4f088085ec757167cca0aca6e086691087abc477f824fcca8fc2ed1512eb94e0"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-1.svg",
+        "bytes": 951,
+        "sha256": "2ccb8519433850e5bef66341397628464517c75b52bddadc58735aad7b1f8d0a"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-2.svg",
+        "bytes": 951,
+        "sha256": "33f552f772b10b432152ea0a75c04e245f6cbb362fbb0b5a8bcb0282abe27bdb"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-3.svg",
+        "bytes": 951,
+        "sha256": "0f5bf9a5ecc038c4e08653a78e028cc3ceefac89b8b00cc2e2cb7c610c5824e7"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-4.svg",
+        "bytes": 951,
+        "sha256": "097d3f0d95d19f95941f273c2da8c4872f8cecb4bb7eea53a238b75aef63d0dc"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-5.svg",
+        "bytes": 951,
+        "sha256": "262f7614357f7057c6d6855c6dcd962901dd31c38ce34939673fec8caea5e8cb"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-6.svg",
+        "bytes": 1012,
+        "sha256": "e91a1889e0adc5586534fb26fdb58453abd96ac2a344e174a3099cd5d0087785"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-7.svg",
+        "bytes": 951,
+        "sha256": "ad019c98ce187713186df784db9ef71a346cb99862aca344a601ddffe16a1d5d"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-8.svg",
+        "bytes": 951,
+        "sha256": "7ced0d97e4a9121cc50d4c655f66259e9eabe715a4cf2125eee65d42c74df595"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-9.svg",
+        "bytes": 1012,
+        "sha256": "90672b0215d127f7d57c3fe9f7eb7b2a8702588c4a092124e26971cb0e24b28c"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-plus2.svg",
+        "bytes": 1078,
+        "sha256": "cea5614f827c25eefff88ec6f65b92d1e49867684d29bd134624f24459880aaf"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-reverse.svg",
+        "bytes": 855,
+        "sha256": "c02634a240f9558c9429c80186faa783edf76a407b64de6ba6bf931139cdfbf5"
+      },
+      {
+        "path": "assets/uno/faces-vector/green-skip.svg",
+        "bytes": 973,
+        "sha256": "a655999cdf897fc784fc049d1657266c18926767826bc1af4da4e64fcc52de62"
+      },
+      {
+        "path": "assets/uno/faces-vector/plus4.svg",
+        "bytes": 1274,
+        "sha256": "5801f28ea09abb62c410981649ca0172efa295e58e90f7a3b0ce6de875709e69"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-0.svg",
+        "bytes": 951,
+        "sha256": "1b259dda093a680d41fbd12aead7e314c0ead9b68c40bdc63c65a3b5f9d26a54"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-1.svg",
+        "bytes": 951,
+        "sha256": "9642ad23599d39f1db8b88bddb4626e28f0df802a5cf8ce13f1efd803598d5f7"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-2.svg",
+        "bytes": 951,
+        "sha256": "cb0852e9687942de42639c71ba4e64d6619030e7a469d2e3bf35bff655a4f33a"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-3.svg",
+        "bytes": 951,
+        "sha256": "3ef7b24801706ceb96b90202a9ef2dfcc11437fc22a6aba5bb8d5128f8c53cc0"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-4.svg",
+        "bytes": 951,
+        "sha256": "1085438338086908b5f9c353dccea89ea41612276949a91719fca6ffa2a5c5da"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-5.svg",
+        "bytes": 951,
+        "sha256": "2357ee21204f417c2eb408e4b365d3ca6f7900ae6631d5ee4e70bc14b9a919df"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-6.svg",
+        "bytes": 1012,
+        "sha256": "ef1b04e391dc3d6070e3e529662d5cb87a1d9cdb5db8c1c09f6eaa3eea9568e5"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-7.svg",
+        "bytes": 951,
+        "sha256": "d321afef40205811d02da4b234c597109356f8858b13d85ff26144bf68bde1cd"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-8.svg",
+        "bytes": 951,
+        "sha256": "e2f4245730babb9f0569fea0c39e072d7ab8dc3b81bb2a85131ea8edd17e4eb6"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-9.svg",
+        "bytes": 1012,
+        "sha256": "1a1446da59f329b56e11f5914e0a9eb56f609ea55cebef33b2748074d49eb778"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-plus2.svg",
+        "bytes": 1078,
+        "sha256": "fc97b41fdaeccda8263493381960bbc9413ba89b76aae5eae17daf7532a25339"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-reverse.svg",
+        "bytes": 855,
+        "sha256": "acf8d2d7815e2de08b615300996504e33c46db4c2ddd66970ac151c64276748b"
+      },
+      {
+        "path": "assets/uno/faces-vector/red-skip.svg",
+        "bytes": 973,
+        "sha256": "9d4fd1ed98026411985b620bfd6f6443ea592cf0911eaef392c1cbacd18f03c4"
+      },
+      {
+        "path": "assets/uno/faces-vector/wild.svg",
+        "bytes": 1113,
+        "sha256": "49bb656e3f166ff23d524956c44bdb8a5334709ed6755d60944b19520fb4300c"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-0.svg",
+        "bytes": 951,
+        "sha256": "2f469b1d139b72bb29bb966d34a8ad337a1de0db2e9c4d2514ca44dd34dab740"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-1.svg",
+        "bytes": 951,
+        "sha256": "6813317b4b6a16187e4466653ccaf652deed9842bcb216b249a529ceedda3937"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-2.svg",
+        "bytes": 951,
+        "sha256": "341044968077786887012503e6356b37b03ca1f547a6cfdab8d7c4f5362c8d84"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-3.svg",
+        "bytes": 951,
+        "sha256": "3409dbc38553b84c37777ae4bfb48041c3c768fe812cb1e9485d338e70ec2957"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-4.svg",
+        "bytes": 951,
+        "sha256": "251fbd883a804675b1960c0084e884379ec5d4d569bb8279ae1bd31024d4c6b5"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-5.svg",
+        "bytes": 951,
+        "sha256": "ebc6a37b2631427e425e272a4abd84cf461a570c3073c9b901ecace09dac5bfa"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-6.svg",
+        "bytes": 1012,
+        "sha256": "3ae94918b35d4cb152807659e563ee73c53c960093851209cc70def2e0edea0a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-7.svg",
+        "bytes": 951,
+        "sha256": "024babf3f57b37b5104cb86da30a52e03235c8918c3a474f3709a4540b4f32c3"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-8.svg",
+        "bytes": 951,
+        "sha256": "2514a52a28c63a0f35604eb2bb90487ea3778f484ff756f678362a43b97aeb9a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-9.svg",
+        "bytes": 1012,
+        "sha256": "27deb1a5874890d260635c43558269aad294e36d1c5c4726dbfd8827091bfbc2"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-plus2.svg",
+        "bytes": 1078,
+        "sha256": "490e93823aeb354e3d1f669a0f6bc85c05c1b590e3fe264a880f30bdccc0aa4a"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-reverse.svg",
+        "bytes": 855,
+        "sha256": "8addf38f5faf03808204d187c8c17712fa667dd48aee4133bd61e0b32b38a31e"
+      },
+      {
+        "path": "assets/uno/faces-vector/yellow-skip.svg",
+        "bytes": 973,
+        "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       },
       {
         "path": "assets/vendor/GLTFLoader-r128.js",
@@ -20753,23 +21958,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 28551,
-        "sha256": "9866e2ec17e59f5c4a4f7839c514756344797f9e83464bbb0b5c97e892bc734d"
+        "bytes": 29193,
+        "sha256": "f6188202c94c5b18b0c01911decbd917acadcc68d06f139fa71b4b3de3ecf050"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 18341,
-        "sha256": "0bb18613cd5c5364058e99cba53208d2a32621d0f714ea7f708369628700079c"
+        "bytes": 19384,
+        "sha256": "c9b77def146fbd205e1d7f5d8369c116d11ff52db6654e9ccde9919eb9f677a0"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 22592,
-        "sha256": "e5e01643d244496de9bb2346531e1974a2f4d2533996bf4c0c624f38f8a59d17"
+        "bytes": 22960,
+        "sha256": "931273ce2c14346bc8e4884af7432ebe7aaf4708925cc5bfc5c69bc6703e8c18"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 18976,
-        "sha256": "b4e381d2979d729f66d824bba8ca05526806e086a4aef84ebe539d611ca47f3c"
+        "bytes": 19214,
+        "sha256": "fa3d994cebbb8cdfa43efa7a220cda2a1f734280f9b642c022ccb2e5dd50f636"
       },
       {
         "path": "backrooms-polish.css",
@@ -20778,18 +21983,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-ui.js",
-        "bytes": 3639,
-        "sha256": "46e429c933374d0601b36c5dc5ac6fa64389cfe539b08c15b4f4d44711f48076"
+        "bytes": 5059,
+        "sha256": "136e74ff5bbc58344fb13202063bc7bb297cefa067de89340e99773a7b615b59"
       },
       {
         "path": "backrooms-upgrade.css",
-        "bytes": 4027,
-        "sha256": "27f0d299856c36deec563ba49e2642d218b2b926f064096ff5513ac88bb3d6f9"
+        "bytes": 5523,
+        "sha256": "d90d917656f5082591e49c1c14e52f1ce1be6e69ba70a46d207038b070f0087e"
       },
       {
         "path": "backrooms-upgrade.js",
-        "bytes": 12444,
-        "sha256": "64be1eb845e2290267e6d84bc028e2936f4d41141297da1c1aafbad62cadaddd"
+        "bytes": 14836,
+        "sha256": "e2583f4437615152deb5027812b5819facfe96c4213a214c5c8d26d382ee5239"
       },
       {
         "path": "backrooms.css",
@@ -20798,13 +22003,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.html",
-        "bytes": 2011,
-        "sha256": "47fc8424e4fce846d14cccabb160b86ee50e6be75052face48575bd738d10253"
+        "bytes": 2131,
+        "sha256": "74dc09f6e7ecdbc7327d4a6a8ec6ca1b586a719db4b27445573bc84a5723b2d4"
       },
       {
         "path": "backrooms.js",
-        "bytes": 27538,
-        "sha256": "a3e9a7475ba7a76101f401aabbc7e94b9bea87d48684bc0c41dc462120be9db1"
+        "bytes": 29031,
+        "sha256": "e50281404c3de7b964ae84124e9e36d2e33b5ad0d6d0eb332eebc59c00dc5375"
       },
       {
         "path": "cape-fighter/package-lock.json",
@@ -25853,8 +27058,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 52319,
-        "sha256": "571f149e37e1ff8fdd52aa8946664a6e64384448f846c2ac0f3219b35ec28125"
+        "bytes": 54590,
+        "sha256": "7a0dd2629b4b15e1c9781612c77a7543306552f534076c83ea56216672e21690"
       },
       {
         "path": "counter.html",
@@ -25963,8 +27168,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 39374,
-        "sha256": "61b5c9261f25b33cadd09cff79ea567dd1ff736fc5dc896e75bb11ad80b6aa70"
+        "bytes": 40719,
+        "sha256": "571dde08b31f530abdf7972ce348bf477b6738e32468d6ca3388ae55ae8da9dd"
       },
       {
         "path": "invincible-sandbox.html",
@@ -26093,8 +27298,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "multiplayer.html",
-        "bytes": 76867,
-        "sha256": "ffca622b0bfba20410e88d742ab661f5bafa84016f02e0866b4016aa7cfce088"
+        "bytes": 77325,
+        "sha256": "32e432b7e48ad1d52971f8782d70c9eccee52d9a684a8ba740218bbaea8cd249"
       },
       {
         "path": "nextup/app.js",
@@ -26133,8 +27338,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1010831,
-        "sha256": "72b18f9e8e7232eda156b914bdf99f11d2ba9150e65055e8b2e1d5615fa450c4"
+        "bytes": 1010828,
+        "sha256": "7459102c2f5bff00d8bcee1029634edb24f221ac25404ed327ad0fec32493737"
       },
       {
         "path": "offline.js",
@@ -26148,8 +27353,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 63152,
-        "sha256": "e743b6c66ac96f83ecf1f82cbb7710f537dda297cd19ed6368c7b0e1739a0f30"
+        "bytes": 67502,
+        "sha256": "f05deee949f67326e29509dbf9420e47be644c61d5b5c51cac530c60bf1c7b20"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -26223,8 +27428,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 43888,
-        "sha256": "e6a05783ccc189c2950277bf0fb3d048a674a5ba3392855514924b39ec16ac89"
+        "bytes": 50961,
+        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -26349,7 +27554,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 8188,
-        "sha256": "1af500cca28e82f8afdf3270938213212df29f072bd3f78db5d2c00257e869c4"
+        "sha256": "eb48ce1e2f27b305abbd5f0fb8ff67cf4fbaa77fa2d2a03c2c219d6e4d0a0a6f"
       },
       {
         "path": "the-monthly-grind.html",
@@ -26378,37 +27583,47 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 48313,
-        "sha256": "8864e1821d3c9913cbde14a4f6c9b38fe8a969ea58bb06daf185e8b6c60439fc"
+        "bytes": 50313,
+        "sha256": "6052cbe04bb577891102e2fad5b116de48dea3283b2cc2c33e1b25d9051c0605"
       },
       {
         "path": "web_weavers.css",
-        "bytes": 15634,
-        "sha256": "847686cec043d0f6beb61f6213b95e8a7f0d94d5d5b0d7443af5cff631abadc2"
+        "bytes": 20733,
+        "sha256": "d26c892f88e8c4764589fb53b7be5721a7fbadce95e7ae546e0a17260444fc92"
       },
       {
         "path": "web_weavers.html",
-        "bytes": 9566,
-        "sha256": "ecb4ee911123380eb491af18669e34446c3170aea78301cc0518a8e970e60f37"
+        "bytes": 11438,
+        "sha256": "268e151288bdfece1fea3470a31475eb31b882c6a02deb182b76fb942d9d204e"
       },
       {
         "path": "web_weavers.js",
-        "bytes": 221420,
-        "sha256": "b6d80d19e208d9ac86dedb89e0e1c08d66ea98afef04c19e571cc0fc28d8f33b"
+        "bytes": 220919,
+        "sha256": "c6aa66e2a7b1077d93aa9395316b7a5953c855e561ec41e5a74dc24101b9288f"
+      },
+      {
+        "path": "web_weavers_animation.js",
+        "bytes": 3666,
+        "sha256": "b6ba28ba8b1a7cfae8f8276d8a868ad04d50eca12a1246eec2a7d4e0ecc7bfec"
+      },
+      {
+        "path": "web_weavers_swing.js",
+        "bytes": 2666,
+        "sha256": "b8a85535f96e6f7f455cd0a6c798af9d2a8e719285da8feb045e13016986fc48"
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 43696,
-        "sha256": "4306c382f4273d9659ae5e2684ac8e2cd5618974e0d5cb1e679a69e83ddf648c"
+        "bytes": 45439,
+        "sha256": "ed580c714dafaa941f28424cd5db619dff37b172b3e4c002aa8a0ad60ebd11be"
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 40418,
-        "sha256": "e6644bbffe82d9b6fd3d87e09a6bbe159abaa39566f201ef3f7d6ce6261ae1d0"
+        "bytes": 41849,
+        "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
       }
     ],
-    "bytes": 392548034,
-    "version": "97b72324e1a8fafd"
+    "bytes": 395357610,
+    "version": "2c18e5b11405f45d"
   },
   "backrooms": {
     "name": "The Backrooms",
@@ -26421,23 +27636,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 28551,
-        "sha256": "9866e2ec17e59f5c4a4f7839c514756344797f9e83464bbb0b5c97e892bc734d"
+        "bytes": 29193,
+        "sha256": "f6188202c94c5b18b0c01911decbd917acadcc68d06f139fa71b4b3de3ecf050"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 18341,
-        "sha256": "0bb18613cd5c5364058e99cba53208d2a32621d0f714ea7f708369628700079c"
+        "bytes": 19384,
+        "sha256": "c9b77def146fbd205e1d7f5d8369c116d11ff52db6654e9ccde9919eb9f677a0"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 22592,
-        "sha256": "e5e01643d244496de9bb2346531e1974a2f4d2533996bf4c0c624f38f8a59d17"
+        "bytes": 22960,
+        "sha256": "931273ce2c14346bc8e4884af7432ebe7aaf4708925cc5bfc5c69bc6703e8c18"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 18976,
-        "sha256": "b4e381d2979d729f66d824bba8ca05526806e086a4aef84ebe539d611ca47f3c"
+        "bytes": 19214,
+        "sha256": "fa3d994cebbb8cdfa43efa7a220cda2a1f734280f9b642c022ccb2e5dd50f636"
       },
       {
         "path": "backrooms-polish.css",
@@ -26446,18 +27661,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-ui.js",
-        "bytes": 3639,
-        "sha256": "46e429c933374d0601b36c5dc5ac6fa64389cfe539b08c15b4f4d44711f48076"
+        "bytes": 5059,
+        "sha256": "136e74ff5bbc58344fb13202063bc7bb297cefa067de89340e99773a7b615b59"
       },
       {
         "path": "backrooms-upgrade.css",
-        "bytes": 4027,
-        "sha256": "27f0d299856c36deec563ba49e2642d218b2b926f064096ff5513ac88bb3d6f9"
+        "bytes": 5523,
+        "sha256": "d90d917656f5082591e49c1c14e52f1ce1be6e69ba70a46d207038b070f0087e"
       },
       {
         "path": "backrooms-upgrade.js",
-        "bytes": 12444,
-        "sha256": "64be1eb845e2290267e6d84bc028e2936f4d41141297da1c1aafbad62cadaddd"
+        "bytes": 14836,
+        "sha256": "e2583f4437615152deb5027812b5819facfe96c4213a214c5c8d26d382ee5239"
       },
       {
         "path": "backrooms.css",
@@ -26466,13 +27681,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.html",
-        "bytes": 2011,
-        "sha256": "47fc8424e4fce846d14cccabb160b86ee50e6be75052face48575bd738d10253"
+        "bytes": 2131,
+        "sha256": "74dc09f6e7ecdbc7327d4a6a8ec6ca1b586a719db4b27445573bc84a5723b2d4"
       },
       {
         "path": "backrooms.js",
-        "bytes": 27538,
-        "sha256": "a3e9a7475ba7a76101f401aabbc7e94b9bea87d48684bc0c41dc462120be9db1"
+        "bytes": 29031,
+        "sha256": "e50281404c3de7b964ae84124e9e36d2e33b5ad0d6d0eb332eebc59c00dc5375"
       },
       {
         "path": "mobile-landscape-resize.js",
@@ -26485,8 +27700,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 761181,
-    "version": "5c78ded286e92c59"
+    "bytes": 770393,
+    "version": "1478726e908a6963"
   },
   "sling-champ": {
     "name": "Sling Champ",
@@ -26679,8 +27894,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "multiplayer.html",
-        "bytes": 76867,
-        "sha256": "ffca622b0bfba20410e88d742ab661f5bafa84016f02e0866b4016aa7cfce088"
+        "bytes": 77325,
+        "sha256": "32e432b7e48ad1d52971f8782d70c9eccee52d9a684a8ba740218bbaea8cd249"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -26688,7 +27903,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 4069845,
-    "version": "71ffd2af510b434c"
+    "bytes": 4070303,
+    "version": "436b7bad91f05e25"
   }
 };

@@ -44,6 +44,7 @@ for block in source.split('},'):
  if not (root/page).is_file():raise ValueError('Missing game: '+page)
  print("Collecting",page,flush=True)
  files=gather(page)
+ if id=="uno":files += ["assets/uno/card-back.png", *sorted(str(p.relative_to(root)) for p in (root/"assets/uno/faces-vector").glob("*.svg"))]
  result[id]={'name':name,'page':page,'files':[{'path':f,'bytes':(root/f).stat().st_size,'sha256':hashlib.sha256((root/f).read_bytes()).hexdigest()} for f in files]}
  if id in ('nextup','karaoke-night'):result[id]['note']='Online song search and streaming need internet. Local content works offline.'
  result[id]['bytes']=sum(f['bytes'] for f in result[id]['files'])

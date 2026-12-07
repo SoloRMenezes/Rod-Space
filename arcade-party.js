@@ -55,26 +55,82 @@ const COLORS=["red","blue","green","yellow"],labels={red:"Red",blue:"Blue",green
 let mode="solo",screen="menu",maxPlayers=2,hands=[],deck=[],pile=[],seats=[],turn=0,direction=1,activeColor="red",phase="playing",pendingCard=null,winner=-1,log="",lastAction="",lastDrawnCardId=null,localSeat=0,remoteView=null,roomHost=null,roomClient=null,roomWatcher=null,roomName="Player",peerSeats=new Map(),hostPeers=new Map(),lastSeen=new Map(),reservations=new Map(),handOrder=[],activeCardDrag=null,suppressCardClick=false,botTimer=0,idleTimer=0,heartbeatTimer=0,hostLivenessTimer=0,localTurnRevealed=true,lastLocalTurn=0;
 const menu=node("section",{class:"uno-menu"}),lobby=node("section",{class:"uno-lobby"}),center=node("div",{class:"uno-table"}),bar=node("div",{class:"toolbar uno-toolbar"}),status=node("span",{class:"stat uno-turn"}),handArea=node("section",{class:"uno-hand-area"}),controls=node("div",{class:"choice-row uno-controls"}),msg=node("p",{class:"sr-only",role:"status","aria-live":"polite"});
 menu.append(node("h1",{class:"uno-menu-title"},"UNO-STYLE CARDS"),button("Singleplayer",()=>startSolo()),button("LAN",startLan,"secondary"),button("Multiplayer",openLobby,"secondary"));
+const rulesPanel=node("details",{class:"uno-rules"});
+rulesPanel.append(node("summary",{},"Table settings"));
+function setting(label,options,initial){
+  const row=node("label"),select=node("select");
+  for(const [value,text] of options)select.append(node("option",{value},text));
+  select.value=String(initial);
+  row.append(node("span",{},label),select);
+  rulesPanel.append(row);
+  return select;
+}
+function numericSetting(parent,label,initial,min,max){
+  const row=node("label",{class:"uno-number-setting"});
+  const field=node("input",{type:"number",inputmode:"numeric",step:"1",min,max,value:initial});
+  field.addEventListener("focus",()=>field.select());
+  field.addEventListener("blur",()=>numericValue(field));
+  row.append(node("span",{},label),field);
+  parent.append(row);
+  return field;
+}
+function numericValue(field){
+  const typed=field.valueAsNumber;
+  const value=Number.isFinite(typed)?Math.trunc(typed):Number(field.defaultValue);
+  const bounded=Math.min(Number(field.max),Math.max(Number(field.min),value));
+  field.value=String(bounded);
+  return bounded;
+}
+const seatsOption=numericSetting(rulesPanel,"Solo / shared-device seats",4,2,10);
+const handOption=numericSetting(rulesPanel,"Starting hand (cards)",7,1,1000);
+const timerOption=numericSetting(rulesPanel,"Turn seconds (0 = no limit)",10,0,2147483);
+const penaltyOption=numericSetting(rulesPanel,"Counter UNO penalty (cards)",2,2,7);
+let callRace=null,callSerial=0;
+const callPanel=node("div",{class:"uno-call-panel"});
+function resolveCall(seat,action){
+  if(!callRace || action.race!==callRace.id || !seats[seat])return;
+  const target=callRace.seat, defending=seat===target;
+  if(action.kind!==(defending?"uno":"counter"))return;
+  callRace=null;
+  if(!defending)deal(target,rules.penalty);
+  addLog(defending?seats[target].name+" called UNO!":seats[seat].name+" countered "+seats[target].name+"!");
+  afterAction();
+}
+function renderCall(players){
+  callPanel.replaceChildren();
+  callPanel.hidden=!callRace;
+  if(!callRace)return;
+  const {seat,id}=callRace;
+  const shared=mode==="local";
+  callPanel.append(node("strong",{},players[seat].name+" has one card"));
+  for(const kind of ["uno","counter"]){
+    if(!shared && (kind==="uno")!==(localSeat===seat))continue;
+    callPanel.append(button(kind==="uno"?"UNO":"Counter UNO",()=>{
+      const action={kind,race:id};
+      if(shared)resolveCall(kind==="uno"?seat:nextSeat(seat),action);
+      else sendAction(action);
+    }));
+  }
+}
+const actionOption=setting("Action on action",[[0,"Blocked"],[1,"Allow matching plays"]],0);
+menu.append(rulesPanel);
+let rules={hand:7,seconds:10,actions:false};
 const nameInput=node("input",{type:"text",maxlength:"18",placeholder:"Your Rod Space username or choose one","aria-label":"Your player name"});nameInput.value=window.RodSpaceAccounts?.user?window.RodSpaceAccounts.username:"";window.RodSpaceAccounts?.bindNameInput(nameInput);
-let playerCount=2;
-const countDisplay=node("output",{class:"uno-player-count","aria-label":"2 players","aria-live":"polite"},"2"),countControl=node("div",{class:"uno-player-count-control","role":"group","aria-label":"Number of players"});
-function selectedPlayerCount(){return Math.min(16,Math.max(2,Number(countDisplay.textContent)||2))}
-function changePlayerCount(change){playerCount=Math.min(16,Math.max(2,playerCount+change));countDisplay.textContent=String(playerCount);countDisplay.setAttribute("aria-label",playerCount+" players");decreaseCount.disabled=playerCount===2;increaseCount.disabled=playerCount===16}
-function countArrow(direction,label,change){const icon=node("svg",{viewBox:"0 0 24 24",width:"22",height:"22",fill:"none",stroke:"currentColor","stroke-width":"2.5","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true",focusable:"false",html:`<path d="${direction==="left"?"m15 18-6-6 6-6":"m9 18 6-6-6-6"}"></path>`}),control=button("",()=>changePlayerCount(change),"uno-player-count-arrow secondary");control.setAttribute("aria-label",label);control.append(icon);return control}
-const decreaseCount=countArrow("left","Decrease players",-1),increaseCount=countArrow("right","Increase players",1);decreaseCount.disabled=true;countControl.append(decreaseCount,countDisplay,increaseCount);
+const countControl=node("div");
+const roomSeats=numericSetting(countControl,"Room seats",2,2,10);
 const roomStatus=node("p",{class:"message",role:"status"}),roomList=node("div",{class:"uno-rooms","aria-live":"polite"});
 lobby.append(node("h2",{},"Multiplayer"),node("p",{},"Create a room or join a friend’s room. Bots fill empty seats and take over if someone disconnects."),nameInput,countControl,button("Create room",hostRoom),button("Join a room",findRooms,"secondary"),roomList,roomStatus,button("Back",backToMenu,"secondary"));
-bar.append(button("Main menu",backToMenu,"secondary"),status);root.append(menu,lobby,center,bar,handArea,controls,msg);lobby.hidden=true;center.hidden=true;bar.hidden=true;handArea.hidden=true;controls.hidden=true;msg.hidden=true;
+bar.append(button("Main menu",backToMenu,"secondary"),status,callPanel);root.append(menu,lobby,center,bar,handArea,controls,msg);lobby.hidden=true;center.hidden=true;bar.hidden=true;handArea.hidden=true;controls.hidden=true;msg.hidden=true;
 function show(view){menu.hidden=view!=="menu";lobby.hidden=view!=="lobby";center.hidden=view!=="game";bar.hidden=view!=="game";handArea.hidden=view!=="game";controls.hidden=view!=="game";msg.hidden=view!=="game";screen=view;document.body.classList.toggle("uno-in-game",view==="game")}
 function playerKey(){try{let key=localStorage.getItem("rodspace.uno.player-key");if(!key){key=globalThis.crypto?.randomUUID?.()||("uno-"+Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem("rodspace.uno.player-key",key)}return key}catch{return"uno-"+Math.random().toString(36).slice(2)}}
-function buildDeck(){const d=[];COLORS.forEach(color=>{d.push({color,value:"0"});for(let n=1;n<=9;n++)for(let j=0;j<2;j++)d.push({color,value:String(n)});for(const value of ["Skip","Reverse","+2"])for(let j=0;j<2;j++)d.push({color,value})});for(let j=0;j<4;j++){d.push({color:"wild",value:"Wild"});d.push({color:"wild",value:"+4"})}while(d.length<maxPlayers*7+2){const extra=d.length-108;d.push({color:COLORS[extra%COLORS.length],value:String(extra%9+1)})}return shuffle(d).map((card,index)=>({...card,id:"uno-card-"+index}))}
+function buildDeck(){const d=[];COLORS.forEach(color=>{d.push({color,value:"0"});for(let n=1;n<=9;n++)for(let j=0;j<2;j++)d.push({color,value:String(n)});for(const value of ["Skip","Reverse","+2"])for(let j=0;j<2;j++)d.push({color,value})});for(let j=0;j<4;j++){d.push({color:"wild",value:"Wild"});d.push({color:"wild",value:"+4"})}while(d.length<maxPlayers*rules.hand+rules.penalty+2){const extra=d.length-108;d.push({color:COLORS[extra%COLORS.length],value:String(extra%9+1)})}return shuffle(d).map((card,index)=>({...card,id:"uno-card-"+index}))}
 function take(){if(!deck.length&&pile.length>1){const top=pile.pop();deck=shuffle(pile);pile=[top]}return deck.pop()||null}
 function deal(seat,count){for(let i=0;i<count;i++){const c=take();if(c)hands[seat].push(c)}}
-function resetRound(){hands=Array.from({length:maxPlayers},()=>[]);deck=buildDeck();pile=[];for(let i=0;i<maxPlayers;i++)deal(i,7);let first=take();while(first&&(first.color==="wild"||!/^[0-9]$/.test(first.value))){deck.unshift(first);shuffle(deck);first=take()}if(!first)first={color:"red",value:"0"};pile=[first];turn=0;direction=1;activeColor=first.color;phase="playing";pendingCard=null;winner=-1;handOrder=[];lastAction="";lastDrawnCardId=null;log=mode==="solo"?"Your turn. Match the colour or number.":"Room ready — bots cover seats that haven’t joined yet.";remoteView=null;show("game");render();publishState();scheduleBot()}
-function setupMatch(kind,count,name){mode=kind;maxPlayers=count;seats=Array.from({length:count},(_,i)=>({name:i===0?name:kind==="local"?"Player "+(i+1):"Bot "+(i+1),playerKey:i===0?playerKey():null,peerId:null,connected:kind==="local"||i===0,bot:(kind==="solo"||kind==="host")&&i!==0}));localSeat=0;localTurnRevealed=true;lastLocalTurn=0;resetRound()}
-function startSolo(){roomName=nameInput.value.trim()||"Player";setupMatch("solo",2,roomName)}
-function startLan(){roomName=nameInput.value.trim()||"Player";setupMatch("local",2,roomName)}
-function legal(card){const top=pile[pile.length-1],isSpecial=value=>!/^[0-9]$/.test(value);if(!top)return true;if(isSpecial(card.value)&&isSpecial(top.value))return false;return card.color==="wild"||card.color===activeColor||card.value===top.value}
+function resetRound(){callRace=null;hands=Array.from({length:maxPlayers},()=>[]);deck=buildDeck();pile=[];const firstIndex=deck.findIndex(card=>/^\d$/.test(card.value));const [first]=deck.splice(firstIndex,1);for(let i=0;i<maxPlayers;i++)deal(i,rules.hand);pile=[first];turn=0;direction=1;activeColor=first.color;phase="playing";pendingCard=null;winner=-1;handOrder=[];lastAction="";lastDrawnCardId=null;log=mode==="solo"?"Your turn. Match the colour or number.":"Room ready — bots cover seats that haven’t joined yet.";remoteView=null;show("game");render();publishState();scheduleBot()}
+function setupMatch(kind,count,name){rules={penalty:numericValue(penaltyOption),hand:numericValue(handOption),seconds:numericValue(timerOption),actions:actionOption.value==="1"};mode=kind;maxPlayers=count;seats=Array.from({length:count},(_,i)=>({name:i===0?name:kind==="local"?"Player "+(i+1):"Bot "+(i+1),playerKey:i===0?playerKey():null,peerId:null,connected:kind==="local"||i===0,bot:(kind==="solo"||kind==="host")&&i!==0}));localSeat=0;localTurnRevealed=true;lastLocalTurn=0;resetRound()}
+function startSolo(){roomName=nameInput.value.trim()||"Player";setupMatch("solo",numericValue(seatsOption),roomName)}
+function startLan(){roomName=nameInput.value.trim()||"Player";setupMatch("local",numericValue(seatsOption),roomName)}
+function legal(card){const top=pile[pile.length-1],isSpecial=value=>!/^[0-9]$/.test(value);if(!top)return true;if(!rules.actions&&isSpecial(card.value)&&isSpecial(top.value))return false;return card.color==="wild"||card.color===activeColor||card.value===top.value}
 function nextSeat(seat,steps=1){return((seat+direction*steps)%maxPlayers+maxPlayers)%maxPlayers}
 function addLog(text){log=text;lastAction=text}
 function finishTurnAfterCard(seat,card){if(!hands[seat].length){winner=seat;phase="over";addLog(seats[seat].name+" wins the match!");if(seat===localSeat)window.RodSpaceAccounts?.recordWin("uno");return}
@@ -82,56 +138,115 @@ if(card.value==="Reverse"){direction*=-1;if(maxPlayers===2){turn=seat;addLog(sea
 if(card.value==="Skip"){turn=nextSeat(seat,2);addLog(seats[seat].name+" skips the next player.");return}
 if(card.value==="+2"||card.value==="+4"){const target=nextSeat(seat);const amount=card.value==="+2"?2:4;deal(target,amount);turn=nextSeat(target);addLog(seats[seat].name+" plays "+card.value+". "+seats[target].name+" draws "+amount+" and is skipped.");return}
 turn=nextSeat(seat);addLog(seats[seat].name+" plays "+card.value+".")}
-function playCard(seat,cardRef){if(phase!=="playing"||winner>=0||seat!==turn)return;const index=typeof cardRef==="number"?cardRef:hands[seat]?.findIndex(card=>card.id===cardRef);const card=hands[seat]?.[index];if(!card||!legal(card))return;hands[seat].splice(index,1);if(seat===localSeat&&card.id===lastDrawnCardId)lastDrawnCardId=null;pile.push(card);if(card.color==="wild"){pendingCard=card;phase="color";addLog(seats[seat].name+" chooses a colour.")}else{activeColor=card.color;finishTurnAfterCard(seat,card)}afterAction()}
-function chooseColor(seat,color){if(phase!=="color"||seat!==turn||!COLORS.includes(color)||!pendingCard)return;activeColor=color;const card=pendingCard;pendingCard=null;phase="playing";finishTurnAfterCard(seat,card);addLog(seats[seat].name+" changes the colour to "+labels[color]+".");afterAction()}
-function drawAndPass(seat){if(phase!=="playing"||seat!==turn||winner>=0)return;deal(seat,1);const drawn=hands[seat]?.at(-1);if(seat===localSeat)lastDrawnCardId=drawn?.id||null;addLog(seats[seat].name+" draws a card.");turn=nextSeat(seat);afterAction()}
+function playCard(seat,cardRef){if(callRace||phase!=="playing"||winner>=0||seat!==turn)return;const index=typeof cardRef==="number"?cardRef:hands[seat]?.findIndex(card=>card.id===cardRef);const card=hands[seat]?.[index];if(!card||!legal(card))return;hands[seat].splice(index,1);if(hands[seat].length===1)callRace={seat,id:++callSerial};if(seat===localSeat&&card.id===lastDrawnCardId)lastDrawnCardId=null;pile.push(card);if(card.color==="wild"){pendingCard=card;phase="color";addLog(seats[seat].name+" chooses a colour.")}else{activeColor=card.color;finishTurnAfterCard(seat,card)}afterAction()}
+function chooseColor(seat,color){if(callRace||phase!=="color"||seat!==turn||!COLORS.includes(color)||!pendingCard)return;activeColor=color;const card=pendingCard;pendingCard=null;phase="playing";finishTurnAfterCard(seat,card);addLog(seats[seat].name+" changes the colour to "+labels[color]+".");afterAction()}
+function animateFishing(origin,destination,card){
+  if(!origin?.width || !destination?.width || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const back=node("img",{src:"assets/uno/card-back.png",alt:"",draggable:"false"});
+  Object.assign(back.style,{position:"fixed",pointerEvents:"none",zIndex:"9999",borderRadius:"8%",left:origin.left+"px",top:origin.top+"px",width:origin.width+"px",height:origin.height+"px",transformOrigin:"top left"});
+  document.body.append(back);
+  const x=destination.left-origin.left,y=destination.top-origin.top;
+  const sx=destination.width/origin.width,sy=destination.height/origin.height;
+  const flight=back.animate([
+    {transform:"rotate(-8deg)"},
+    {offset:.55,transform:`translate(${x*.55}px,${y*.55-28}px) scale(${(1+sx)/2},${(1+sy)/2}) rotate(-4deg)`},
+    {transform:`translate(${x}px,${y}px) scale(${sx},${sy})`,opacity:0}
+  ],{duration:380,easing:"ease-in-out"});
+  card?.animate([{opacity:0},{offset:.65,opacity:0},{opacity:1}],380);
+  flight.finished.then(()=>back.remove(),()=>back.remove());
+}
+function drawAndPass(seat){if(callRace||phase!=="playing"||seat!==turn||winner>=0)return;const sharedOrigin=mode==="local" && center.querySelector(".uno-draw-pile")?.getBoundingClientRect();
+const sharedTarget=sharedOrigin && handArea.querySelector(".uno-card:last-child")?.getBoundingClientRect();
+const before=hands[seat].length;
+deal(seat,1);
+if(sharedTarget && hands[seat].length>before)animateFishing(sharedOrigin,sharedTarget);
+const drawn=hands[seat]?.at(-1);if(seat===localSeat)lastDrawnCardId=drawn?.id||null;addLog(seats[seat].name+" draws a card.");turn=nextSeat(seat);afterAction()}
 function afterAction(){render();publishState();scheduleBot()}
-function cardSymbol(card){return({Reverse:"↻",Skip:"⊘","+2":"+2","+4":"+4",Wild:"✦"})[card.value]||card.value}
-function compareCards(a,b){const colorOrder={red:0,blue:1,green:2,yellow:3,wild:4},valueOrder=value=>/^\d$/.test(value)?Number(value):({"+2":10,Skip:11,Reverse:12,Wild:13,"+4":14}[value]??15);return(colorOrder[a.color]-colorOrder[b.color])||(valueOrder(a.value)-valueOrder(b.value))||String(a.id).localeCompare(String(b.id))}
+function faceFile(card){
+  const value=({"+2":"plus2","+4":"plus4"})[card.value]||card.value.toLowerCase();
+  return "assets/uno/faces-vector/"+(card.color==="wild"?"":card.color+"-")+value+".svg?v=2";
+}
+function animateDiscard(target,origin,previous){
+  if(!origin || !previous || !target.animate || matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const end=target.getBoundingClientRect();
+  if(!end.width || !end.height)return;
+  target.before(previous);
+  const flight=target.animate([
+    {transform:`translate(${origin.left-end.left}px,${origin.top-end.top}px) scale(${origin.width/end.width},${origin.height/end.height})`},
+    {transform:getComputedStyle(target).transform}
+  ],{duration:320,easing:"cubic-bezier(.22,.7,.25,1)"});
+  flight.finished.then(()=>previous.remove(),()=>previous.remove());
+}
+function compareCards(a,b){const colorOrder={wild:0,blue:1,yellow:2,green:3,red:4},valueOrder=value=>/^\d$/.test(value)?Number(value):({"+2":10,Skip:11,Reverse:12,Wild:13,"+4":14}[value]??15);return(colorOrder[a.color]-colorOrder[b.color])||(valueOrder(a.value)-valueOrder(b.value))||String(a.id).localeCompare(String(b.id))}
 function orderedHand(hand){const byId=new Map(hand.map(card=>[card.id,card]));const ordered=handOrder.map(id=>byId.get(id)).filter(Boolean);const missing=hand.filter(card=>!ordered.includes(card)).sort(compareCards);for(const card of missing){const index=ordered.findIndex(existing=>compareCards(card,existing)<0);if(index<0)ordered.push(card);else ordered.splice(index,0,card)}handOrder=ordered.map(card=>card.id);return ordered}
-function renderOpponents(players){const seatsLayer=node("div",{class:"uno-opponents","aria-label":"Other players"}),counts=remoteView?.counts||hands.map(hand=>hand.length),playerCount=players.length,localIndex=localSeat>=0?localSeat:(remoteView?.seat??0);players.forEach((player,index)=>{if(index===localIndex)return;const relative=(index-localIndex+playerCount)%playerCount,count=Math.max(0,Number(counts[index])||0),arc=playerCount<=4?180:Math.min(280,180+(playerCount-4)*9),angle=playerCount===2?270:(270-arc/2)+(relative-1)*(arc/(playerCount-2)),radians=angle*Math.PI/180,x=50+Math.cos(radians)*39,y=50+Math.sin(radians)*39,seat=node("div",{class:"uno-opponent"+(index===turn?" is-active":""),style:"left:"+x+"%;top:"+y+"%","aria-label":(player.name||"Player "+(index+1))+", "+count+" cards"+(index===turn?", their turn":"")});const fan=node("span",{class:"uno-opponent-cards","aria-hidden":"true"});for(let i=0;i<Math.min(3,count);i++)fan.append(node("span",{class:"uno-opponent-card","style":"--back-angle:"+((i-1)*9)+"deg"}));const name=node("span",{class:"uno-opponent-name"},player.name||"Player "+(index+1)),total=node("strong",{class:"uno-opponent-count"},String(count)),label=node("span",{class:"uno-opponent-label"});label.append(name,total);seat.append(fan,label);seatsLayer.append(seat)});return seatsLayer}
+function renderOpponents(players){const seatsLayer=node("div",{class:"uno-opponents","aria-label":"Other players"}),counts=remoteView?.counts||hands.map(hand=>hand.length),playerCount=players.length,localIndex=localSeat>=0?localSeat:(remoteView?.seat??0);players.forEach((player,index)=>{if(index===localIndex)return;const relative=(index-localIndex+playerCount)%playerCount,count=Math.max(0,Number(counts[index])||0),angle=90+360*relative/playerCount,radians=angle*Math.PI/180,side=Math.cos(radians),depth=Math.sin(radians),x=50+side*41,y=50+depth*35,seat=node("div",{class:"uno-opponent"+(index===turn?" is-active":""),style:"left:"+x+"%;top:"+y+"%;--side:"+side+";--depth:"+depth+";--yaw:"+(-side*53)+"deg;--slope:"+(-side*4)+"deg","aria-label":(player.name||"Player "+(index+1))+", "+count+" cards"+(index===turn?", their turn":"")});const fan=node("span",{class:"uno-opponent-cards","aria-hidden":"true"});for(let i=0;i<Math.min(3,count);i++)fan.append(node("span",{class:"uno-opponent-card","style":"--back-angle:"+((i-1)*3)+"deg"}));const name=node("span",{class:"uno-opponent-name"},player.name||"Player "+(index+1)),total=node("strong",{class:"uno-opponent-count"},String(count)),label=node("span",{class:"uno-opponent-label"});label.append(name,total);const pawn=node("span",{class:"uno-seat-piece","aria-hidden":"true",style:"--seat-hue:"+((index*79+20)%360)});seat.append(pawn,fan,label);seatsLayer.append(seat)});return seatsLayer}
 function startCardDrag(event,cardElement,handPanel){if(event.button!==undefined&&event.button!==0)return;activeCardDrag={pointerId:event.pointerId,element:cardElement,x:event.clientX,y:event.clientY,moved:false,handPanel};if(!cardElement.className.includes("card-held"))cardElement.className+=" card-held";try{cardElement.setPointerCapture(event.pointerId)}catch{}}
 function moveCardDrag(event,handPanel){const drag=activeCardDrag;if(!drag||drag.pointerId!==event.pointerId)return;if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<7)return;drag.moved=true;event.preventDefault?.();if(!drag.element.className.includes("card-dragging"))drag.element.className+=" card-dragging";const cards=[...handPanel.children].filter(card=>card!==drag.element);const target=cards.find(card=>event.clientX<card.getBoundingClientRect().left+card.getBoundingClientRect().width/2);if(target)handPanel.insertBefore(drag.element,target);else handPanel.append(drag.element)}
 function endCardDrag(event,handPanel){const drag=activeCardDrag;if(!drag||drag.pointerId!==event.pointerId)return;if(drag.moved){handOrder=[...handPanel.children].map(card=>card.getAttribute("data-card-id")).filter(Boolean);suppressCardClick=true;setTimeout(()=>{suppressCardClick=false},300)}drag.element.className=drag.element.className.replace(" card-dragging","").replace(" card-held","");activeCardDrag=null}
-function cardElement(card,fn,disabled,handPanel=null){const symbol=cardSymbol(card),isNumber=/^\d$/.test(card.value),actionClass=card.value.toLowerCase().replace(/[^a-z0-9]+/g,"-"),playState=handPanel?(disabled?" unplayable":" playable"):"";const b=button("",()=>{if(!suppressCardClick&&!disabled)fn()},"uno-card "+card.color+" "+(isNumber?"number-card":"action-card action-"+actionClass)+playState);b.setAttribute("aria-label",card.color+" "+card.value);b.setAttribute("aria-disabled",String(disabled));b.setAttribute("data-card-id",card.id||"");const oval=node("span",{class:"uno-card-oval"}),face=node("span",{class:"uno-card-face"},symbol);oval.append(face);b.replaceChildren(node("span",{class:"uno-card-corner corner-top"},symbol),oval,node("span",{class:"uno-card-corner corner-bottom"},symbol));if(handPanel){b.setAttribute("aria-keyshortcuts","Alt+ArrowLeft Alt+ArrowRight");b.addEventListener("pointerdown",event=>startCardDrag(event,b,handPanel));b.addEventListener("keydown",event=>{if(!event.altKey||!["ArrowLeft","ArrowRight"].includes(event.key))return;event.preventDefault();const cards=[...handPanel.children],index=cards.indexOf(b),next=Math.max(0,Math.min(cards.length-1,index+(event.key==="ArrowLeft"?-1:1)));if(next===index)return;handPanel.insertBefore(b,event.key==="ArrowLeft"?cards[next]:cards[next].nextSibling);handOrder=[...handPanel.children].map(item=>item.getAttribute("data-card-id")).filter(Boolean);b.focus()})}return b}
+function cardElement(card,fn,disabled,handPanel=null){const isNumber=/^\d$/.test(card.value),actionClass=card.value.toLowerCase().replace(/[^a-z0-9]+/g,"-"),playState=handPanel?(disabled?" unplayable":" playable"):"";const b=button("",()=>{if(!suppressCardClick&&!disabled)fn()},"uno-card "+card.color+" "+(isNumber?"number-card":"action-card action-"+actionClass)+playState);b.setAttribute("aria-label",card.color+" "+card.value);b.setAttribute("aria-disabled",String(disabled));b.setAttribute("data-card-id",card.id||"");b.append(node("img",{class:"uno-art",src:faceFile(card),alt:"",draggable:"false"}));if(handPanel){b.setAttribute("aria-keyshortcuts","Alt+ArrowLeft Alt+ArrowRight");b.addEventListener("pointerdown",event=>startCardDrag(event,b,handPanel));b.addEventListener("keydown",event=>{if(!event.altKey||!["ArrowLeft","ArrowRight"].includes(event.key))return;event.preventDefault();const cards=[...handPanel.children],index=cards.indexOf(b),next=Math.max(0,Math.min(cards.length-1,index+(event.key==="ArrowLeft"?-1:1)));if(next===index)return;handPanel.insertBefore(b,event.key==="ArrowLeft"?cards[next]:cards[next].nextSibling);handOrder=[...handPanel.children].map(item=>item.getAttribute("data-card-id")).filter(Boolean);b.focus()})}return b}
 function visiblePlayers(){return remoteView?.players||seats.map(s=>({name:s.name,bot:s.bot,connected:s.connected}))}
 function visibleHand(){return remoteView?.hand||hands[localSeat]||[]}
 function render(){
 if(screen!=="game")return;
-if(mode==="local"&&turn!==lastLocalTurn){lastLocalTurn=turn;localSeat=turn;localTurnRevealed=false}
+if(mode==="local"&&!callRace&&turn!==lastLocalTurn){lastLocalTurn=turn;localSeat=turn;localTurnRevealed=false}
 const validColorPhase=phase==="color"&&(mode==="guest"?pile[pile.length-1]?.color==="wild":pendingCard?.color==="wild");
 if(phase==="color"&&!validColorPhase){phase="playing";pendingCard=null}
-const players=visiblePlayers(),isTurn=turn===localSeat,concealed=mode==="local"&&!localTurnRevealed,hand=concealed?[]:orderedHand(visibleHand());
+const players=visiblePlayers(),isTurn=!callRace&&turn===localSeat,concealed=mode==="local"&&!localTurnRevealed,hand=concealed?[]:orderedHand(visibleHand());
+renderCall(players);
 status.textContent=winner>=0?(players[winner]?.name||"Player")+" wins!":(mode==="solo"&&players[turn]?.bot&&lastAction?lastAction+" "+players[turn].name+"’s turn":(players[turn]?.name||"Player "+(turn+1))+"’s turn");
 msg.textContent=winner>=0?log:concealed?"Pass the device to "+players[turn]?.name+".":validColorPhase&&isTurn?"Choose a colour.":isTurn?"Your turn — play a card or draw.":players[turn]?.bot?"Bot is playing…":"Waiting for "+(players[turn]?.name||"player")+"…";
+const oldHand=handArea.querySelector(".uno-hand");
+const oldIds=new Set(oldHand?[...oldHand.children].map(card=>card.dataset.cardId):[]);
+const incoming=oldHand && hand.length>oldIds.size ? hand.find(card=>!oldIds.has(card.id)) : null;
+const fishingOrigin=incoming && center.querySelector(".uno-draw-pile")?.getBoundingClientRect();
+const topId=pile.at(-1)?.id;
+const previous=center.querySelector(".uno-discard .uno-card:last-child");
+const origin=previous && previous.dataset.cardId!==topId
+  ? [...handArea.querySelectorAll(".uno-card")].find(card=>card.dataset.cardId===topId)?.getBoundingClientRect()
+  : null;
 center.replaceChildren();handArea.replaceChildren();controls.replaceChildren();
 const drawPile=button("",()=>sendAction({kind:"draw"}),"uno-draw-pile");drawPile.setAttribute("aria-label","Draw a card");drawPile.disabled=!isTurn||winner>=0||phase!=="playing"||concealed;
-const deckBack=node("span",{class:"uno-deck-back"},"UNO");drawPile.append(deckBack);
-const tableRow=node("div",{class:"uno-table-row"});tableRow.append(drawPile);
-const discard=node("div",{class:"uno-discard","aria-label":"Discard pile"});if(pile.length){const mainCard=cardElement(pile[pile.length-1],()=>{},true);if(mainCard.className.split(" ").includes("wild")&&phase!=="color")mainCard.setAttribute("data-active-color",activeColor);discard.append(mainCard)}tableRow.append(discard);center.append(tableRow,renderOpponents(players));
+const deckBack=node("img",{class:"uno-art",src:"assets/uno/card-back.png",alt:"",draggable:"false"});drawPile.append(deckBack);
+const tableRow=node("div",{class:"uno-table-row"});const rotation=node("span",{class:"uno-rotation"+(direction<0?" reversed":""),role:"img","aria-label":direction<0?"Counterclockwise turn order":"Clockwise turn order"});
+tableRow.append(rotation,drawPile);
+const discard=node("div",{class:"uno-discard","aria-label":"Discard pile"});if(pile.length){const mainCard=cardElement(pile[pile.length-1],()=>{},true);if(mainCard.className.split(" ").includes("wild")&&phase!=="color")mainCard.setAttribute("data-active-color",activeColor);discard.append(mainCard)}tableRow.append(discard);center.dataset.crowded=String(players.length>6);center.append(tableRow,renderOpponents(players));
+if(origin)animateDiscard(discard.lastElementChild,origin,previous);
 if(concealed){const pass=node("div",{class:"uno-pass-screen"});pass.append(node("strong",{},"Pass to "+players[turn]?.name),node("span",{},"Your cards stay hidden until they’re ready."));handArea.append(pass);controls.append(button("Ready "+players[turn]?.name,()=>{localTurnRevealed=true;render()}));return}
 const handPanel=node("div",{class:"card-hand uno-hand","aria-label":"Your cards"});handPanel.addEventListener("pointermove",event=>moveCardDrag(event,handPanel));handPanel.addEventListener("pointerup",event=>endCardDrag(event,handPanel));handPanel.addEventListener("pointercancel",event=>endCardDrag(event,handPanel));const viewport=Math.min(window.innerWidth||1200,920),available=Math.max(260,viewport-32),cardWidth=Math.max(36,Math.min(96,available/(1+Math.max(0,hand.length-1)*.82)));handPanel.style.width="min("+available+"px,100%)";handPanel.style.setProperty("--uno-card-width",cardWidth+"px");hand.forEach((c,i)=>{const drawn=c.id===lastDrawnCardId,card=cardElement(c,()=>sendAction({kind:"play",id:c.id}),!isTurn||winner>=0||phase!=="playing"||!legal(c),handPanel);if(drawn)card.className+=" just-drawn";card.style.setProperty("--hand-index",String(i));card.style.setProperty("--fan-angle",((i-(hand.length-1)/2)*1.2)+"deg");card.style.width=cardWidth+"px";card.style.flexBasis=cardWidth+"px";card.style.height=cardWidth*1.46+"px";card.style.marginLeft=i?-(cardWidth*.18)+"px":"0";handPanel.append(card)});handArea.append(handPanel);
+if(fishingOrigin){
+  const target=[...handPanel.children].find(card=>card.dataset.cardId===incoming.id);
+  if(target)animateFishing(fishingOrigin,target.getBoundingClientRect(),target);
+}
 if(validColorPhase&&isTurn){COLORS.forEach(c=>controls.append(button(labels[c],()=>sendAction({kind:"color",color:c}),"uno-color-choice "+c)));return}
 if(winner>=0){if(mode==="solo"||mode==="local"||localSeat===0)controls.append(button("Play again",restartMatch));}}
-function sendAction(action){if(winner>=0)return;if(mode==="guest"){roomClient?.client.send("uno-action",action);return}if(action.kind==="play")playCard(localSeat,action.id??action.index);else if(action.kind==="draw")drawAndPass(localSeat);else if(action.kind==="color")chooseColor(localSeat,action.color)}
+function sendAction(action){if(winner>=0)return;if(mode==="guest"){roomClient?.client.send("uno-action",action);return}if(action.kind==="uno"||action.kind==="counter")resolveCall(localSeat,action);else if(action.kind==="play")playCard(localSeat,action.id??action.index);else if(action.kind==="draw")drawAndPass(localSeat);else if(action.kind==="color")chooseColor(localSeat,action.color)}
 function chooseBotCard(seat){const hand=hands[seat];const legalCards=hand.map((card,index)=>({card,index})).filter(item=>legal(item.card));if(!legalCards.length){drawAndPass(seat);return}legalCards.sort((a,b)=>{const score=x=>(x.card.color==="wild"?1:0)+(x.card.value==="+4"?8:x.card.value==="+2"?6:x.card.value==="Skip"||x.card.value==="Reverse"?4:0);return score(b)-score(a)});const choice=legalCards[0];playCard(seat,choice.index);if(phase==="color"){const counts=Object.fromEntries(COLORS.map(c=>[c,hands[seat].filter(x=>x.color===c).length]));chooseColor(seat,COLORS.sort((a,b)=>counts[b]-counts[a])[0])}}
-function scheduleBot(){clearTimeout(botTimer);clearTimeout(idleTimer);if(winner>=0||!seats.length||mode==="guest")return;const seat=turn;if(seats[seat]?.bot){botTimer=setTimeout(()=>{if(winner<0&&turn===seat&&seats[seat]?.bot){if(phase==="color")chooseColor(seat,botColor(seat));else chooseBotCard(seat)}},650);return}idleTimer=setTimeout(()=>{if(winner>=0||turn!==seat||seats[seat]?.bot)return;if(phase==="color"){chooseColor(seat,botColor(seat));return}deal(seat,1);addLog(seats[seat].name+" ran out of time, drew a card, and was skipped.");turn=nextSeat(seat);afterAction()},10000)}
+function scheduleBot(){clearTimeout(botTimer);clearTimeout(idleTimer);if(winner>=0||!seats.length||mode==="guest")return;
+if(callRace){
+  const bots=seats.map((player,index)=>player.bot?index:-1).filter(index=>index>=0);
+  if(bots.length){
+    const actor=bots[Math.floor(Math.random()*bots.length)],race=callRace.id;
+    botTimer=setTimeout(()=>resolveCall(actor,{kind:actor===callRace?.seat?"uno":"counter",race}),1300+Math.random()*1600);
+  }
+  return;
+}
+const seat=turn;if(seats[seat]?.bot){botTimer=setTimeout(()=>{if(winner<0&&turn===seat&&seats[seat]?.bot){if(phase==="color")chooseColor(seat,botColor(seat));else chooseBotCard(seat)}},650);return}if(!rules.seconds)return;idleTimer=setTimeout(()=>{if(winner>=0||turn!==seat||seats[seat]?.bot)return;if(phase==="color"){chooseColor(seat,botColor(seat));return}deal(seat,1);addLog(seats[seat].name+" ran out of time, drew a card, and was skipped.");turn=nextSeat(seat);afterAction()},rules.seconds*1000)}
 function botColor(seat){const counts=Object.fromEntries(COLORS.map(c=>[c,hands[seat].filter(x=>x.color===c).length]));return COLORS.sort((a,b)=>counts[b]-counts[a])[0]}
 function restartMatch(){if(mode==="guest"){roomClient?.client.send("uno-rematch",{});return}resetRound()}
-function wireState(seat){return{seat,players:seats.map(s=>({name:s.name,bot:s.bot,connected:s.connected})),turn,activeColor,topCard:pile[pile.length-1]||null,counts:hands.map(h=>h.length),hand:hands[seat]||[],phase,winner,log,deckCount:deck.length,maxPlayers}}
+function wireState(seat){return{seat,rules,callRace,direction,players:seats.map(s=>({name:s.name,bot:s.bot,connected:s.connected})),turn,activeColor,topCard:pile[pile.length-1]||null,counts:hands.map(h=>h.length),hand:hands[seat]||[],phase,winner,log,deckCount:deck.length,maxPlayers}}
 function publishState(){if(mode!=="host"||!roomHost)return;for(const [peerId,peer] of hostPeers){const seat=peerSeats.get(peerId);if(seat!==undefined)roomHost.lan.send(peer,"uno-state",wireState(seat))}roomHost.setPlayerCount?.(Math.max(1,seats.filter(s=>s.connected&&!s.bot).length));}
 function sendInitial(peer){roomHost?.lan.send(peer,"uno-ready",{maxPlayers})}
 function attachPeer(peer){const id=peer.meta?.id;if(!id)return;hostPeers.set(id,peer);lastSeen.set(id,Date.now());sendInitial(peer)}
 function handleHello(peer,payload){const id=peer.meta?.id,key=String(payload?.playerKey||"");if(!id)return;reservations.delete(id);let seat=key?seats.findIndex((s,i)=>i>0&&s.playerKey===key&&s.bot&&!s.peerId):-1;if(seat<0)seat=seats.findIndex((s,i)=>i>0&&s.bot&&!s.peerId&&s.playerKey);if(seat<0)seat=seats.findIndex((s,i)=>i>0&&s.bot&&!s.peerId);if(seat<0){roomHost.lan.send(peer,"uno-reject",{message:"This room is full."});return}const s=seats[seat];s.name=String(payload?.name||s.name).slice(0,18);s.playerKey=key||s.playerKey;s.peerId=id;s.connected=true;s.bot=false;hostPeers.set(id,peer);peerSeats.set(id,seat);lastSeen.set(id,Date.now());addLog(s.name+" joined the room.");publishState();render();scheduleBot()}
 function disconnectPeer(id){const seat=peerSeats.get(id);hostPeers.delete(id);peerSeats.delete(id);lastSeen.delete(id);if(seat===undefined)return;const s=seats[seat];if(!s||s.peerId!==id)return;s.peerId=null;s.connected=false;s.bot=true;addLog(s.name+" disconnected. A bot is playing until they rejoin or someone takes the seat.");publishState();render();scheduleBot()}
-function handleHostPacket(event){const peer=event.peer,packet=event.data||{},id=peer?.meta?.id;if(!id)return;lastSeen.set(id,Date.now());if(packet.type==="uno-hello"){handleHello(peer,packet.payload);return}if(packet.type==="uno-heartbeat"){if(!peerSeats.has(id))handleHello(peer,packet.payload);return}const seat=peerSeats.get(id);if(seat===undefined)return;if(packet.type==="uno-action"){const a=packet.payload||{};if(a.kind==="play")playCard(seat,a.id??Number(a.index));else if(a.kind==="draw")drawAndPass(seat);else if(a.kind==="color")chooseColor(seat,a.color)}else if(packet.type==="uno-rematch"&&winner>=0)restartMatch()}
+function handleHostPacket(event){const peer=event.peer,packet=event.data||{},id=peer?.meta?.id;if(!id)return;lastSeen.set(id,Date.now());if(packet.type==="uno-hello"){handleHello(peer,packet.payload);return}if(packet.type==="uno-heartbeat"){if(!peerSeats.has(id))handleHello(peer,packet.payload);return}const seat=peerSeats.get(id);if(seat===undefined)return;if(packet.type==="uno-action"){const a=packet.payload||{};if(a.kind==="uno"||a.kind==="counter")resolveCall(seat,a);else if(a.kind==="play")playCard(seat,a.id??Number(a.index));else if(a.kind==="draw")drawAndPass(seat);else if(a.kind==="color")chooseColor(seat,a.color)}else if(packet.type==="uno-rematch"&&winner>=0)restartMatch()}
 function loadRooms(){if(globalThis.PartyRooms)return Promise.resolve(globalThis.PartyRooms);return new Promise((resolve,reject)=>{let resolved=false;const finish=()=>{resolved=true;resolve(globalThis.PartyRooms)};addEventListener("partyroomsready",finish,{once:true});if(!globalThis.PartyLan){const lan=document.createElement("script");lan.src="party-lan.js";lan.onerror=()=>reject(Error("Could not load the phone connection support."));lan.onload=loadModule;document.head.append(lan)}else loadModule();function loadModule(){if(resolved)return;const mod=document.createElement("script");mod.type="module";mod.src="party-rooms.js";mod.onerror=()=>reject(Error("Online rooms need an internet connection."));document.head.append(mod)}})}
 function multiplayerName(){const name=nameInput.value.trim();if(!name){roomStatus.textContent="Enter a username, or sign in to use your Rod Space account name.";nameInput.focus();return""}return name}
 function openLobby(){roomName=nameInput.value.trim();show("lobby");roomStatus.textContent="Create a room or find one to join."}
-async function hostRoom(){roomName=multiplayerName();if(!roomName)return;const count=selectedPlayerCount();roomStatus.textContent="Creating a room…";try{const rooms=await loadRooms();roomHost=await rooms.createHost({game:"uno",name:roomName,metadata:{maxPlayers:count},onStatus:s=>roomStatus.textContent=s,onConnectionRequest:async request=>{for(const [id,time] of reservations)if(Date.now()-time>35000)reservations.delete(id);const open=seats.filter((seat,i)=>i>0&&seat.bot&&!seat.peerId).length;const accepted=open>reservations.size;if(accepted)reservations.set(request.id,Date.now());return accepted},onConnected:peer=>attachPeer(peer)});setupMatch("host",count,roomName);roomHost.lan.on("message",handleHostPacket);roomHost.lan.on("open",attachPeer);roomHost.lan.on("close",peer=>disconnectPeer(peer?.meta?.id));hostLivenessTimer=setInterval(()=>{for(const [id,time] of lastSeen)if(Date.now()-time>15000)disconnectPeer(id)},3000);roomStatus.textContent="Room "+roomHost.roomId.slice(0,6)+" is open. Bots cover empty seats.";publishState()}catch(error){roomStatus.textContent="Could not create the room: "+error.message}}
+async function hostRoom(){roomName=multiplayerName();if(!roomName)return;const count=numericValue(roomSeats);roomStatus.textContent="Creating a room…";try{const rooms=await loadRooms();roomHost=await rooms.createHost({game:"uno",name:roomName,metadata:{maxPlayers:count},onStatus:s=>roomStatus.textContent=s,onConnectionRequest:async request=>{for(const [id,time] of reservations)if(Date.now()-time>35000)reservations.delete(id);const open=seats.filter((seat,i)=>i>0&&seat.bot&&!seat.peerId).length;const accepted=open>reservations.size;if(accepted)reservations.set(request.id,Date.now());return accepted},onConnected:peer=>attachPeer(peer)});setupMatch("host",count,roomName);roomHost.lan.on("message",handleHostPacket);roomHost.lan.on("open",attachPeer);roomHost.lan.on("close",peer=>disconnectPeer(peer?.meta?.id));hostLivenessTimer=setInterval(()=>{for(const [id,time] of lastSeen)if(Date.now()-time>15000)disconnectPeer(id)},3000);roomStatus.textContent="Room "+roomHost.roomId.slice(0,6)+" is open. Bots cover empty seats.";publishState()}catch(error){roomStatus.textContent="Could not create the room: "+error.message}}
 async function findRooms(){roomName=multiplayerName();if(!roomName)return;roomList.replaceChildren(node("p",{},"Searching for rooms…"));roomStatus.textContent="";try{const rooms=await loadRooms();roomWatcher?.();roomWatcher=await rooms.watch("uno",list=>{roomList.replaceChildren();const open=list.filter(r=>(r.players||1)<(r.maxPlayers||2));if(!open.length){roomList.append(node("p",{},"No open rooms right now. Create one and invite a friend."));return}open.forEach(room=>roomList.append(button(room.name+" · "+(room.players||1)+"/"+(room.maxPlayers||2)+" players",()=>joinRoom(room))))},error=>roomStatus.textContent="Room search failed: "+error.message)}catch(error){roomStatus.textContent=error.message}}
-async function joinRoom(room){roomName=multiplayerName();if(!roomName)return;roomStatus.textContent="Joining "+room.name+"…";try{const rooms=await loadRooms();roomClient=await rooms.join(room,{name:roomName,onStatus:s=>roomStatus.textContent=s});mode="guest";localSeat=-1;remoteView=null;show("game");roomClient.client.on("message",event=>{const packet=event.data||{};if(packet.type==="uno-state"){remoteView=packet.payload;localSeat=remoteView.seat??localSeat;turn=remoteView.turn;activeColor=remoteView.activeColor;pile=remoteView.topCard?[remoteView.topCard]:[];winner=remoteView.winner;phase=remoteView.phase;log=remoteView.log;render()}else if(packet.type==="uno-reject"){clearInterval(heartbeatTimer);roomClient?.client.close?.();roomClient?.stop?.();roomClient=null;show("lobby");roomStatus.textContent=packet.payload?.message||"Room is full."}});roomClient.client.on("close",()=>{msg.textContent="Connection lost. A bot will keep your seat; return to the room to reconnect."});const hello={playerKey:playerKey(),name:roomName};roomClient.client.send("uno-hello",hello);heartbeatTimer=setInterval(()=>roomClient?.client.send("uno-heartbeat",hello),4000);render()}catch(error){roomStatus.textContent="Could not join: "+error.message}}
-async function backToMenu(){clearTimeout(botTimer);clearTimeout(idleTimer);clearInterval(heartbeatTimer);clearInterval(hostLivenessTimer);roomWatcher?.();roomWatcher=null;if(roomClient){roomClient.client.close?.();roomClient.stop?.();roomClient=null}if(roomHost){await roomHost.stop();roomHost=null}hostPeers.clear();peerSeats.clear();lastSeen.clear();reservations.clear();remoteView=null;hands=[];seats=[];winner=-1;show("menu")}
+async function joinRoom(room){roomName=multiplayerName();if(!roomName)return;roomStatus.textContent="Joining "+room.name+"…";try{const rooms=await loadRooms();roomClient=await rooms.join(room,{name:roomName,onStatus:s=>roomStatus.textContent=s});mode="guest";localSeat=-1;remoteView=null;show("game");roomClient.client.on("message",event=>{const packet=event.data||{};if(packet.type==="uno-state"){remoteView=packet.payload;callRace=remoteView.callRace||null;rules=remoteView.rules||{hand:7,seconds:10,actions:false};direction=remoteView.direction||1;localSeat=remoteView.seat??localSeat;turn=remoteView.turn;activeColor=remoteView.activeColor;pile=remoteView.topCard?[remoteView.topCard]:[];winner=remoteView.winner;phase=remoteView.phase;log=remoteView.log;render()}else if(packet.type==="uno-reject"){clearInterval(heartbeatTimer);roomClient?.client.close?.();roomClient?.stop?.();roomClient=null;show("lobby");roomStatus.textContent=packet.payload?.message||"Room is full."}});roomClient.client.on("close",()=>{msg.textContent="Connection lost. A bot will keep your seat; return to the room to reconnect."});const hello={playerKey:playerKey(),name:roomName};roomClient.client.send("uno-hello",hello);heartbeatTimer=setInterval(()=>roomClient?.client.send("uno-heartbeat",hello),4000);render()}catch(error){roomStatus.textContent="Could not join: "+error.message}}
+async function backToMenu(){callRace=null;clearTimeout(botTimer);clearTimeout(idleTimer);clearInterval(heartbeatTimer);clearInterval(hostLivenessTimer);roomWatcher?.();roomWatcher=null;if(roomClient){roomClient.client.close?.();roomClient.stop?.();roomClient=null}if(roomHost){await roomHost.stop();roomHost=null}hostPeers.clear();peerSeats.clear();lastSeen.clear();reservations.clear();remoteView=null;hands=[];seats=[];winner=-1;show("menu")}
 });
 register("combat",function(root){
 let mode="menu",role="solo",localSeat=0,battle=null,roomHost=null,roomClient=null,roomWatcher=null,hostPeer=null,hostListener=null,hostReserved=false,roomName="Player";
