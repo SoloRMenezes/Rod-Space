@@ -41,7 +41,7 @@
     const add = (host, id) => {
       if (!host || !id) return;
       let label = host.querySelector(":scope > .rs-playtime");
-      if (!label) { label = document.createElement("span"); label.className = "rs-playtime"; host.append(label); }
+      if (!label) { label = document.createElement(host.classList?.contains("rs-feature-visual") ? "output" : "span"); label.className = "rs-playtime"; host.append(label); }
       const value = format(time[id]);
       if (label.textContent !== value) { label.textContent = value; label.setAttribute("aria-label", value + " played"); label.title = "Playtime: " + value; }
     };
@@ -146,7 +146,7 @@
   window.RodSpacePlaytime = {format, totals, refresh};
   if (!isGame) {
     const style = document.createElement("style");
-    style.textContent = ".rs-shelf-art-wrap,.rs-library-icon,.rs-game-detail-art,[data-rod-game]{position:relative}.rs-playtime{position:absolute;right:6px;bottom:6px;z-index:3;pointer-events:none;white-space:nowrap;padding:2px 5px;border-radius:4px;background:rgba(8,12,20,.78);color:#e5e7eb;font:500 10px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:none}.rs-library-icon .rs-playtime{font-size:9px;right:2px;bottom:2px}";
+    style.textContent = ".rs-shelf-art-wrap,.rs-library-icon,.rs-game-detail-art,[data-rod-game]{position:relative}.rs-playtime{position:absolute;right:6px;bottom:6px;z-index:3;pointer-events:none;white-space:nowrap;padding:2px 5px;border-radius:4px;background:rgba(8,12,20,.78);color:#e5e7eb;font:500 10px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:none}.rs-library-icon .rs-playtime{font-size:9px;right:2px;bottom:2px}.rs-feature-visual>.rs-playtime{display:block;width:auto;height:auto;right:12px;bottom:12px;font:500 10px/1.3 system-ui,sans-serif;filter:none;animation:none;transform:none}";
     document.head.append(style);
     let queued = false;
     const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; refresh(); }); } };
