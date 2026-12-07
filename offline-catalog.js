@@ -5,8 +5,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -45,17 +45,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 344854,
-    "version": "62af16b13bd338c7"
+    "bytes": 354667,
+    "version": "3175c1bb1711270b"
   },
   "uno": {
     "name": "UNO-style Cards",
@@ -63,8 +68,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -103,8 +108,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -385,10 +390,15 @@ self.OFFLINE_CATALOG = {
         "path": "assets/uno/faces-vector/yellow-skip.svg",
         "bytes": 973,
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 2496104,
-    "version": "6ee91e8744199446"
+    "bytes": 2505917,
+    "version": "1232f5bfac867d72"
   },
   "ladders": {
     "name": "Snakes & Ladders",
@@ -396,8 +406,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -436,17 +446,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 344854,
-    "version": "502d47c0c3bc11ea"
+    "bytes": 354667,
+    "version": "3175c1bb1711270b"
   },
   "typing": {
     "name": "Fast Typing",
@@ -454,8 +469,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -494,17 +509,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 344854,
-    "version": "adf3b55b66ade6e3"
+    "bytes": 354667,
+    "version": "3175c1bb1711270b"
   },
   "2048": {
     "name": "2048",
@@ -512,8 +532,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -552,17 +572,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 344854,
-    "version": "10cd3f76fc9c016b"
+    "bytes": 354667,
+    "version": "3175c1bb1711270b"
   },
   "wordle": {
     "name": "Daily Wordle",
@@ -570,8 +595,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -610,17 +635,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 344854,
-    "version": "67151f32e4c53033"
+    "bytes": 354667,
+    "version": "3175c1bb1711270b"
   },
   "mines": {
     "name": "Minesweeper",
@@ -628,8 +658,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -668,17 +698,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 344854,
-    "version": "c4a2a6cf330fd0ea"
+    "bytes": 354667,
+    "version": "3175c1bb1711270b"
   },
   "pong": {
     "name": "Pong",
@@ -686,8 +721,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -726,17 +761,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 344854,
-    "version": "e5a4633a6db6583f"
+    "bytes": 354667,
+    "version": "3175c1bb1711270b"
   },
   "snake": {
     "name": "Snake Arena",
@@ -744,8 +784,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -784,17 +824,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 344854,
-    "version": "f2cca8431a863fd7"
+    "bytes": 354667,
+    "version": "3175c1bb1711270b"
   },
   "combat": {
     "name": "Monster Duel",
@@ -802,8 +847,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "arcade.css",
@@ -842,17 +887,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 344854,
-    "version": "5cd5d2d3afd8fb67"
+    "bytes": 354667,
+    "version": "3175c1bb1711270b"
   },
   "cape-fighter": {
     "name": "Cape Fighter",
@@ -865,8 +915,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 20928,
-        "sha256": "3629eeba31d94452ba759ccf544101d32dc4e1991777e23730f3d5757e65d8a3"
+        "bytes": 21016,
+        "sha256": "1b0e64fa305d101d9796d953c267ba16936916d5290fb66063d0a7de6cdbe668"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -1140,8 +1190,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 44385,
+        "sha256": "498b230509273fb616a49bb1d3f1690d30964e012ebdb310ff64acb7aa49baeb"
       },
       {
         "path": "cape-fighter/public/ui.css",
@@ -1152,10 +1202,15 @@ self.OFFLINE_CATALOG = {
         "path": "cape-fighter/public/vendor/three.js",
         "bytes": 670681,
         "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 14397915,
-    "version": "2e20495dc6fc5107"
+    "bytes": 14407719,
+    "version": "f3145a6a0f76f385"
   },
   "maths-book": {
     "name": "Bookshelf",
@@ -1173,8 +1228,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20728,
-        "sha256": "7244f78d096a2d6c44c941c3472549bd557864d9a7997c64b326ecc1551757c6"
+        "bytes": 20817,
+        "sha256": "c6c7c18e8bfc66df32ea821577ed8b8072ea8b291b5e3e32a39a014509aeae8d"
       },
       {
         "path": "3d_drift_racer.js",
@@ -1183,18 +1238,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Blackjack.html",
-        "bytes": 21486,
-        "sha256": "49eea6f541c5f1f650ac4b0b60aaaa5d3ae0b69ece892a186d0c80939b3a5413"
+        "bytes": 21560,
+        "sha256": "defc0e9fbdc6279f61cc858ce79334bf372d3391d203a01ff66270ac012ce8f5"
       },
       {
         "path": "DND.html",
-        "bytes": 735,
-        "sha256": "a8b6ea04614050358bbfac0e5dda4daa28d6750e2397ef99da00833427ebb8bb"
+        "bytes": 820,
+        "sha256": "36f4b4ed34f3963e586971ee500ae31a9fb65085a4c315f5cc5eea55c38394fa"
       },
       {
         "path": "DNDC.html",
-        "bytes": 22362,
-        "sha256": "3ba7d2e91c481b1042a3ca230109e24a59ede8b7977e7a89acdfc40060e2a2a5"
+        "bytes": 22447,
+        "sha256": "5044079b4e13ca4141632aa893ae6f76fc6b51a9912022c291ca99a9509ce4c3"
       },
       {
         "path": "KaraokeApp/Videos/ABBA - Dancing Queen (Karaoke Version) - Sing King (1080p, h264).mp4",
@@ -1273,8 +1328,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "KaraokeApp/index.html",
-        "bytes": 12750,
-        "sha256": "c3a7304441250a6aee410233651d13c30dcb030a36d77a01d0d118f246192db2"
+        "bytes": 12831,
+        "sha256": "a584cadca27906fefe8dc225b84efdae3fca18f99e7a82f5f2134dfcc91fc3ab"
       },
       {
         "path": "KaraokeApp/library.json",
@@ -1318,8 +1373,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Who Wants to be a Millionaire.html",
-        "bytes": 44281,
-        "sha256": "7f49716d4d28ad6d9af3f182da8d5a44053e3d2f9a50a9674ff792d9068faca0"
+        "bytes": 44375,
+        "sha256": "1dadc77eea5d13fd0ba04208df543aff1295b0e0dc9d0188c6e857ff554efda5"
       },
       {
         "path": "arcade-action.js",
@@ -1358,8 +1413,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -2363,23 +2418,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 29193,
-        "sha256": "f6188202c94c5b18b0c01911decbd917acadcc68d06f139fa71b4b3de3ecf050"
+        "bytes": 29267,
+        "sha256": "e45809d038819cb876503c85b9c9a724db8548014a0b3bbe94c209bd85981ad6"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 19384,
-        "sha256": "c9b77def146fbd205e1d7f5d8369c116d11ff52db6654e9ccde9919eb9f677a0"
+        "bytes": 19458,
+        "sha256": "8e16330f937e9cd6ead7f706809f08152502ebbde6f3ac4207032e711976389b"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 22960,
-        "sha256": "931273ce2c14346bc8e4884af7432ebe7aaf4708925cc5bfc5c69bc6703e8c18"
+        "bytes": 23034,
+        "sha256": "bd1b6cca99021e2e3c24b89c007dba325ee71ba23b591bd8212b9b98fcac65af"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 19214,
-        "sha256": "fa3d994cebbb8cdfa43efa7a220cda2a1f734280f9b642c022ccb2e5dd50f636"
+        "bytes": 19288,
+        "sha256": "72f6024dddb39549f476e4ebfba25af20b6d52a7c291a21c5f49b3ff5f92b697"
       },
       {
         "path": "backrooms-polish.css",
@@ -2408,8 +2463,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.html",
-        "bytes": 2131,
-        "sha256": "74dc09f6e7ecdbc7327d4a6a8ec6ca1b586a719db4b27445573bc84a5723b2d4"
+        "bytes": 2205,
+        "sha256": "6f0d41a69619ddc765a82bc2fb193736f57f9156b4edf618c8dec026b0b89931"
       },
       {
         "path": "backrooms.js",
@@ -2433,8 +2488,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 20928,
-        "sha256": "3629eeba31d94452ba759ccf544101d32dc4e1991777e23730f3d5757e65d8a3"
+        "bytes": 21016,
+        "sha256": "1b0e64fa305d101d9796d953c267ba16936916d5290fb66063d0a7de6cdbe668"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -2708,8 +2763,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 44385,
+        "sha256": "498b230509273fb616a49bb1d3f1690d30964e012ebdb310ff64acb7aa49baeb"
       },
       {
         "path": "cape-fighter/public/ui.css",
@@ -7448,8 +7503,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/index.html",
-        "bytes": 30677,
-        "sha256": "2b38865688e6961c96c917c6fc061a0f156a458453adca36ee089d4dfdeaaf86"
+        "bytes": 30754,
+        "sha256": "d1f680461a297e5091c74ff918b4d08a334a92a7460704c44779c2f2c95a5842"
       },
       {
         "path": "card-wars/styles.css",
@@ -7463,18 +7518,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 54590,
-        "sha256": "7a0dd2629b4b15e1c9781612c77a7543306552f534076c83ea56216672e21690"
+        "bytes": 54668,
+        "sha256": "0e3cd2b74044a735e0408aea9cb841f82496a80a1ffd6cdb94c8d8bb99707903"
       },
       {
         "path": "counter.html",
-        "bytes": 11075,
-        "sha256": "d8f2351a99224a93ed7734f1c759aba768201e31e75f826dc179b0a909c0f514"
+        "bytes": 11147,
+        "sha256": "b72d24fc1eed3e8837b393e277b369841ab4330c60197975e7772a7d5b90723f"
       },
       {
         "path": "darts.html",
-        "bytes": 29583,
-        "sha256": "708c30890c2b8847ad153e4234153c58bcec76673abba93c33c9d18cb0bc2dec"
+        "bytes": 29653,
+        "sha256": "aa8d935e5fed64490652fde8abd7b899bc6540e96d2231eacaf9af9a9e09a2c9"
       },
       {
         "path": "disaster-cards.js",
@@ -7493,8 +7548,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "dnd-ai.html",
-        "bytes": 11293,
-        "sha256": "51b7ab5c60444608952c8683cf4f3f54687e6e359dad9010d9beee4e168c8f8f"
+        "bytes": 11378,
+        "sha256": "54cb447f62a119c478e3e3ead09c521de6fa06be2315587070dd4136ac61534e"
       },
       {
         "path": "dnd-game.js",
@@ -7503,13 +7558,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "dots&boxes.html",
-        "bytes": 12293,
-        "sha256": "eb4c5f7da023d97439fbb0e538ccabee48c8fda6521cc37076208a7639a1b97e"
+        "bytes": 12368,
+        "sha256": "67871405045a5ed63aada7b476595e5ee3ca8b901ef03df6a9cc1a8246a46aa5"
       },
       {
         "path": "double-take.html",
-        "bytes": 57599,
-        "sha256": "2740a36ffc18fe43827a9be59d211ac0b44e7edc1992d67fa68243001da269bc"
+        "bytes": 57675,
+        "sha256": "3339ed48dbcef9caf9beb9f455a254fbe6600e675c57ff1c488935e6c9146108"
       },
       {
         "path": "dream-grounds.html",
@@ -7518,8 +7573,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fidget-roulette.html",
-        "bytes": 17591,
-        "sha256": "f66d1b72acfbaf1ad5030e660bad13f0cad2aecb84f9ea6a804ea56e641031e2"
+        "bytes": 17671,
+        "sha256": "e292a360eb1066359382b37bb8f08c79288a000e675b8803ccd9efde30591bf8"
       },
       {
         "path": "fingerboard-3d.js",
@@ -7528,8 +7583,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fingerboard.html",
-        "bytes": 8344,
-        "sha256": "d124fffa9a11135989a66177b5b9a8d8e5e829b0a0d375e7f1ec2f7931e92062"
+        "bytes": 8420,
+        "sha256": "0e136d45f75ee6e6d0e0829259b1c5160c670d658acc57448511d962be07a6ed"
       },
       {
         "path": "geometria-descritiva-coordenadas.html",
@@ -7563,18 +7618,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "hood_brawlers.html",
-        "bytes": 63377,
-        "sha256": "b82cd789efc46d10c20a551b6022480c9e0c5223ac243c877c6e850f87662056"
+        "bytes": 63455,
+        "sha256": "6d078b994f597c908fca34fb01c9cf624c7e82dfd925e4e1fe2785bf0623b0d0"
       },
       {
         "path": "impostor.html",
-        "bytes": 25972,
-        "sha256": "e7f820e462c3dd6831baab8e7364b3ba93e108c81a0171857f4bf2a039e73e6c"
+        "bytes": 26045,
+        "sha256": "e6680e2f91d111e9e0df0cd8634891e6852b95413e0b4bafcb4406dfadfece69"
       },
       {
         "path": "index.html",
-        "bytes": 40719,
-        "sha256": "571dde08b31f530abdf7972ce348bf477b6738e32468d6ca3388ae55ae8da9dd"
+        "bytes": 41041,
+        "sha256": "4947462229816622ea9e2c8679b83108c04a147e5d39240ec619249eeb836d48"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7593,8 +7648,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "maths-book.html",
-        "bytes": 62739,
-        "sha256": "35b8e06798921b627e2b93da213457df249728ff9eb771ebe87bb48d7708ac03"
+        "bytes": 62814,
+        "sha256": "a1c08b7d9a6df7fbc56ad1cc5c844770a63fce91496cb13f7ab569c5c835f54d"
       },
       {
         "path": "maths-content.js",
@@ -7703,8 +7758,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "multiplayer.html",
-        "bytes": 77325,
-        "sha256": "32e432b7e48ad1d52971f8782d70c9eccee52d9a684a8ba740218bbaea8cd249"
+        "bytes": 77406,
+        "sha256": "db109017f58182b4f005335742b43e2650a6e610299084805c06b5e9dbf74cc8"
       },
       {
         "path": "nextup/app.js",
@@ -7713,8 +7768,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nextup/index.html",
-        "bytes": 1030,
-        "sha256": "4f5d6f77f135da2cc1486e2e6031ae3be8d8a415bf8f4b50bc15b4a35e41f285"
+        "bytes": 1104,
+        "sha256": "d462d973ba76b271156d6aadf41a7e89ad571bdc4ea262e2ff169014dd4ab4f1"
       },
       {
         "path": "nextup/style.css",
@@ -7733,8 +7788,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nicos_nextbots.html",
-        "bytes": 5569,
-        "sha256": "d00139b473fe01464e1d7dc6a655436e8fbb01fee8cc0526415e0f466270b0e4"
+        "bytes": 5648,
+        "sha256": "de06a844aab5f094eac2b67d35a7e218df37b8131d6edcb4f92a13d451d6f9f1"
       },
       {
         "path": "nicos_nextbots.js",
@@ -7753,13 +7808,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 20908,
-        "sha256": "dff550e37b838cc66576483d64171b7b7078d7f033112a34533dae280dff7608"
+        "bytes": 20983,
+        "sha256": "54bf77542d7025bef91b07933974f9a1a3e23498ce87e76f4b9e2389f491db6a"
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 67502,
-        "sha256": "f05deee949f67326e29509dbf9420e47be644c61d5b5c51cac530c60bf1c7b20"
+        "bytes": 67577,
+        "sha256": "67e4e1e80aa4ae8e36b269d89a04d39ddb697baa3ff44d77635a25d58a37b54f"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -7788,13 +7843,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party.html",
-        "bytes": 12942,
-        "sha256": "12ee05f933f859f0ff10f946c60e4c271d10d0b8eda25cb39b3f7428e4dc0b8e"
+        "bytes": 13016,
+        "sha256": "6fceec3c72e7055441234a49d14d8977a402e9f51b01a31ffe3610b10a92999d"
       },
       {
         "path": "piano.html",
-        "bytes": 6721,
-        "sha256": "af44e77a42ef2036c24cd2fd06ba25a9564f8808f46885974469bba6494e7bb4"
+        "bytes": 6791,
+        "sha256": "e50ff84d14d363d0097f2a9f97244e73b9741e8dcbe5f1580f1e0f960631191c"
       },
       {
         "path": "planet_architect.css",
@@ -7803,8 +7858,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "planet_architect.html",
-        "bytes": 4384,
-        "sha256": "211725d2ae49d73f848fb65d353371e821babe4f1b07616650b1614fa2cfa526"
+        "bytes": 4465,
+        "sha256": "b6c6f8284451919f397e4d21e22744479d7de66b1a9d7f283cb6ce0c41fd446d"
       },
       {
         "path": "planet_architect.js",
@@ -7813,8 +7868,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "reaction.html",
-        "bytes": 30462,
-        "sha256": "8403d4e7df6b6119270dec295078b6179ecdca6d2beaf8ad328dfe1825b105ee"
+        "bytes": 30535,
+        "sha256": "72a72b96b05e36e791a0617e5a287c339c4a65e0c210ea93441d7da7260c9f24"
       },
       {
         "path": "relic_rush.css",
@@ -7823,8 +7878,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "relic_rush.html",
-        "bytes": 852,
-        "sha256": "6a3ca7e14579532eb45ab80e2eac60a8787fc722e36b16976ceec7ae3dba8d56"
+        "bytes": 959,
+        "sha256": "31e8349f08d13dd9386dcb56b1855cc2467139d394a3e079cb6cae9d250e6ba5"
       },
       {
         "path": "relic_rush.js",
@@ -7833,8 +7888,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -7843,13 +7898,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "shit-spiral.html",
-        "bytes": 12039,
-        "sha256": "34c80f482a8f6e4c0bb8d8df57df35e4ff4da14a93e57220ec0f6194c9562568"
+        "bytes": 12115,
+        "sha256": "d0d5893095e02f4a267e1d47b28da628adaa16b2e88fe08bc688e2f0e14ccd93"
       },
       {
         "path": "sidequests.html",
-        "bytes": 23782,
-        "sha256": "a969c5c2fcf1a6eb40c36975320a87d769dc7528a492b18fe249c4b31486cfcb"
+        "bytes": 23857,
+        "sha256": "1068b99d4a167a770b1c88880dacf5080b0b0a8a0983b335b2fea71af30cb58e"
       },
       {
         "path": "site-theme.js",
@@ -7858,8 +7913,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sling_champ.html",
-        "bytes": 61684,
-        "sha256": "f146630d0a1e4025f43e98c5acd7211543638dbf2f317ae3ec309fdc9bd6a623"
+        "bytes": 61760,
+        "sha256": "7be41d382d478667a9f4bfb8ce4fdc740886d255c067fd63591d89d9fc938702"
       },
       {
         "path": "slot-icons/bar.png",
@@ -7943,8 +7998,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "slot-machine.html",
-        "bytes": 18764,
-        "sha256": "9d5602f4f5834c03072f0263609e410d381ea47c22e09a1db441f897d22877df"
+        "bytes": 18852,
+        "sha256": "da01f3f9d7ac53de8eb9a163f9ecf035dc0a05b70d5318dd282efb7a7c2cab7e"
       },
       {
         "path": "slot-mobile.css",
@@ -7953,8 +8008,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "solos_rng.html",
-        "bytes": 61991,
-        "sha256": "4305f6a7753beac9fd0536f41fc4ff11aa783bbcdb89b97fba8c82fcadd2758d"
+        "bytes": 62065,
+        "sha256": "4bf459d50fd5c0210ea71e5e3c2f092225d80a24923adb51c5cc5231df5ef387"
       },
       {
         "path": "sw.js",
@@ -7968,28 +8023,28 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "theft.html",
-        "bytes": 21514,
-        "sha256": "84a579027bf690bb1217a66e255695d52c2998dc482987399b453623525e9a73"
+        "bytes": 21584,
+        "sha256": "ab3c377b9798b58b30bdd7d7ae28728a7daf001a4d2810d626562fd2a0433401"
       },
       {
         "path": "tic-tac-toe.html",
-        "bytes": 8834,
-        "sha256": "6fc33bd724d4cdd1b7f9c745c329dce424ed4dda812c36bddfbafcbfa254a693"
+        "bytes": 8910,
+        "sha256": "69d7bab4458c405a88e85441f746928e71172cd27a44be945aa33d1ebab9c8ba"
       },
       {
         "path": "tilt_maze_runner.html",
-        "bytes": 25993,
-        "sha256": "3e02c4728f32209b1adb4e0e8dbf4e36e9a7e3c00f29a933348951d9ab3b30f2"
+        "bytes": 26067,
+        "sha256": "c80830d72957c5f273e56f281e41ec3de0d6a1d176e31df8f84d8c2905421015"
       },
       {
         "path": "trackpad-scale.html",
-        "bytes": 3410,
-        "sha256": "06cf952898631cb6029672ad9d240c87ce35a43277c63b6b040928df97b0d7e7"
+        "bytes": 3484,
+        "sha256": "e71b9dbebb0dab454761179ef4747b0db198605dcb0af576451727eef303c1b7"
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 50313,
-        "sha256": "6052cbe04bb577891102e2fad5b116de48dea3283b2cc2c33e1b25d9051c0605"
+        "bytes": 50391,
+        "sha256": "58724d942263d1ecff0962d10651d7afc083e9e83c8d2469cb9be74345a40d9a"
       },
       {
         "path": "web_weavers.css",
@@ -7998,8 +8053,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "web_weavers.html",
-        "bytes": 11438,
-        "sha256": "268e151288bdfece1fea3470a31475eb31b882c6a02deb182b76fb942d9d204e"
+        "bytes": 11514,
+        "sha256": "c370d90c37cb77314a5d2d4d1b1c5e5e496c1d95662f23686e7816fd41a00234"
       },
       {
         "path": "web_weavers.js",
@@ -8018,17 +8073,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 45439,
-        "sha256": "ed580c714dafaa941f28424cd5db619dff37b172b3e4c002aa8a0ad60ebd11be"
+        "bytes": 45520,
+        "sha256": "d66d2a2eabaa8df04a195cb83f3d330ffacaa2e4b3f0ca55372db9d107e84679"
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 41849,
-        "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
+        "bytes": 41930,
+        "sha256": "34661973cf37083fb72d5473b538cc6b79c12df3fe65dee1870ecb506eeb5652"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 395401295,
-    "version": "8e7c9b35ab6fff11"
+    "bytes": 395415654,
+    "version": "3b461d91bc656dd4"
   },
   "double-take": {
     "name": "Double Take",
@@ -8036,17 +8096,22 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "double-take.html",
-        "bytes": 57599,
-        "sha256": "2740a36ffc18fe43827a9be59d211ac0b44e7edc1992d67fa68243001da269bc"
+        "bytes": 57675,
+        "sha256": "3339ed48dbcef9caf9beb9f455a254fbe6600e675c57ff1c488935e6c9146108"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 63060,
-    "version": "989f892a4d9d6e68"
+    "bytes": 72297,
+    "version": "254e2089c5d05ceb"
   },
   "shit-spiral": {
     "name": "Shit Spiral",
@@ -8074,12 +8139,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "shit-spiral.html",
-        "bytes": 12039,
-        "sha256": "34c80f482a8f6e4c0bb8d8df57df35e4ff4da14a93e57220ec0f6194c9562568"
+        "bytes": 12115,
+        "sha256": "d0d5893095e02f4a267e1d47b28da628adaa16b2e88fe08bc688e2f0e14ccd93"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 52255,
-    "version": "2bcd413f20dc3639"
+    "bytes": 61492,
+    "version": "8049fceb375ea5a0"
   },
   "dungeons-and-dragons": {
     "name": "Dungeons And Dragons",
@@ -8087,13 +8157,13 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "DND.html",
-        "bytes": 735,
-        "sha256": "a8b6ea04614050358bbfac0e5dda4daa28d6750e2397ef99da00833427ebb8bb"
+        "bytes": 820,
+        "sha256": "36f4b4ed34f3963e586971ee500ae31a9fb65085a4c315f5cc5eea55c38394fa"
       },
       {
         "path": "DNDC.html",
-        "bytes": 22362,
-        "sha256": "3ba7d2e91c481b1042a3ca230109e24a59ede8b7977e7a89acdfc40060e2a2a5"
+        "bytes": 22447,
+        "sha256": "5044079b4e13ca4141632aa893ae6f76fc6b51a9912022c291ca99a9509ce4c3"
       },
       {
         "path": "assets/dnd/backgrounds/ancient-ruins.webp",
@@ -8112,8 +8182,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "dnd-ai.html",
-        "bytes": 11293,
-        "sha256": "51b7ab5c60444608952c8683cf4f3f54687e6e359dad9010d9beee4e168c8f8f"
+        "bytes": 11378,
+        "sha256": "54cb447f62a119c478e3e3ead09c521de6fa06be2315587070dd4136ac61534e"
       },
       {
         "path": "dnd-game.js",
@@ -8134,10 +8204,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 1100972,
-    "version": "3d96c98a2b0110a6"
+    "bytes": 1110388,
+    "version": "c4b9bc64e2522618"
   },
   "piano": {
     "name": "Virtual Piano",
@@ -8145,17 +8220,22 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "piano.html",
-        "bytes": 6721,
-        "sha256": "af44e77a42ef2036c24cd2fd06ba25a9564f8808f46885974469bba6494e7bb4"
+        "bytes": 6791,
+        "sha256": "e50ff84d14d363d0097f2a9f97244e73b9741e8dcbe5f1580f1e0f960631191c"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 12182,
-    "version": "5b07f966e3c94616"
+    "bytes": 21413,
+    "version": "e5f2188307f8c306"
   },
   "counter": {
     "name": "Counter",
@@ -8168,17 +8248,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "counter.html",
-        "bytes": 11075,
-        "sha256": "d8f2351a99224a93ed7734f1c759aba768201e31e75f826dc179b0a909c0f514"
+        "bytes": 11147,
+        "sha256": "b72d24fc1eed3e8837b393e277b369841ab4330c60197975e7772a7d5b90723f"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 458969,
-    "version": "4ec13f49cfa5c05d"
+    "bytes": 468202,
+    "version": "2d666a72578cc909"
   },
   "force-pad": {
     "name": "Force Pad",
@@ -8196,8 +8281,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20728,
-        "sha256": "7244f78d096a2d6c44c941c3472549bd557864d9a7997c64b326ecc1551757c6"
+        "bytes": 20817,
+        "sha256": "c6c7c18e8bfc66df32ea821577ed8b8072ea8b291b5e3e32a39a014509aeae8d"
       },
       {
         "path": "3d_drift_racer.js",
@@ -8206,18 +8291,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Blackjack.html",
-        "bytes": 21486,
-        "sha256": "49eea6f541c5f1f650ac4b0b60aaaa5d3ae0b69ece892a186d0c80939b3a5413"
+        "bytes": 21560,
+        "sha256": "defc0e9fbdc6279f61cc858ce79334bf372d3391d203a01ff66270ac012ce8f5"
       },
       {
         "path": "DND.html",
-        "bytes": 735,
-        "sha256": "a8b6ea04614050358bbfac0e5dda4daa28d6750e2397ef99da00833427ebb8bb"
+        "bytes": 820,
+        "sha256": "36f4b4ed34f3963e586971ee500ae31a9fb65085a4c315f5cc5eea55c38394fa"
       },
       {
         "path": "DNDC.html",
-        "bytes": 22362,
-        "sha256": "3ba7d2e91c481b1042a3ca230109e24a59ede8b7977e7a89acdfc40060e2a2a5"
+        "bytes": 22447,
+        "sha256": "5044079b4e13ca4141632aa893ae6f76fc6b51a9912022c291ca99a9509ce4c3"
       },
       {
         "path": "KaraokeApp/Videos/ABBA - Dancing Queen (Karaoke Version) - Sing King (1080p, h264).mp4",
@@ -8296,8 +8381,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "KaraokeApp/index.html",
-        "bytes": 12750,
-        "sha256": "c3a7304441250a6aee410233651d13c30dcb030a36d77a01d0d118f246192db2"
+        "bytes": 12831,
+        "sha256": "a584cadca27906fefe8dc225b84efdae3fca18f99e7a82f5f2134dfcc91fc3ab"
       },
       {
         "path": "KaraokeApp/library.json",
@@ -8341,8 +8426,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Who Wants to be a Millionaire.html",
-        "bytes": 44281,
-        "sha256": "7f49716d4d28ad6d9af3f182da8d5a44053e3d2f9a50a9674ff792d9068faca0"
+        "bytes": 44375,
+        "sha256": "1dadc77eea5d13fd0ba04208df543aff1295b0e0dc9d0188c6e857ff554efda5"
       },
       {
         "path": "arcade-action.js",
@@ -8381,8 +8466,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -9386,23 +9471,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 29193,
-        "sha256": "f6188202c94c5b18b0c01911decbd917acadcc68d06f139fa71b4b3de3ecf050"
+        "bytes": 29267,
+        "sha256": "e45809d038819cb876503c85b9c9a724db8548014a0b3bbe94c209bd85981ad6"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 19384,
-        "sha256": "c9b77def146fbd205e1d7f5d8369c116d11ff52db6654e9ccde9919eb9f677a0"
+        "bytes": 19458,
+        "sha256": "8e16330f937e9cd6ead7f706809f08152502ebbde6f3ac4207032e711976389b"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 22960,
-        "sha256": "931273ce2c14346bc8e4884af7432ebe7aaf4708925cc5bfc5c69bc6703e8c18"
+        "bytes": 23034,
+        "sha256": "bd1b6cca99021e2e3c24b89c007dba325ee71ba23b591bd8212b9b98fcac65af"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 19214,
-        "sha256": "fa3d994cebbb8cdfa43efa7a220cda2a1f734280f9b642c022ccb2e5dd50f636"
+        "bytes": 19288,
+        "sha256": "72f6024dddb39549f476e4ebfba25af20b6d52a7c291a21c5f49b3ff5f92b697"
       },
       {
         "path": "backrooms-polish.css",
@@ -9431,8 +9516,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.html",
-        "bytes": 2131,
-        "sha256": "74dc09f6e7ecdbc7327d4a6a8ec6ca1b586a719db4b27445573bc84a5723b2d4"
+        "bytes": 2205,
+        "sha256": "6f0d41a69619ddc765a82bc2fb193736f57f9156b4edf618c8dec026b0b89931"
       },
       {
         "path": "backrooms.js",
@@ -9456,8 +9541,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 20928,
-        "sha256": "3629eeba31d94452ba759ccf544101d32dc4e1991777e23730f3d5757e65d8a3"
+        "bytes": 21016,
+        "sha256": "1b0e64fa305d101d9796d953c267ba16936916d5290fb66063d0a7de6cdbe668"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -9731,8 +9816,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 44385,
+        "sha256": "498b230509273fb616a49bb1d3f1690d30964e012ebdb310ff64acb7aa49baeb"
       },
       {
         "path": "cape-fighter/public/ui.css",
@@ -14471,8 +14556,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/index.html",
-        "bytes": 30677,
-        "sha256": "2b38865688e6961c96c917c6fc061a0f156a458453adca36ee089d4dfdeaaf86"
+        "bytes": 30754,
+        "sha256": "d1f680461a297e5091c74ff918b4d08a334a92a7460704c44779c2f2c95a5842"
       },
       {
         "path": "card-wars/styles.css",
@@ -14486,18 +14571,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 54590,
-        "sha256": "7a0dd2629b4b15e1c9781612c77a7543306552f534076c83ea56216672e21690"
+        "bytes": 54668,
+        "sha256": "0e3cd2b74044a735e0408aea9cb841f82496a80a1ffd6cdb94c8d8bb99707903"
       },
       {
         "path": "counter.html",
-        "bytes": 11075,
-        "sha256": "d8f2351a99224a93ed7734f1c759aba768201e31e75f826dc179b0a909c0f514"
+        "bytes": 11147,
+        "sha256": "b72d24fc1eed3e8837b393e277b369841ab4330c60197975e7772a7d5b90723f"
       },
       {
         "path": "darts.html",
-        "bytes": 29583,
-        "sha256": "708c30890c2b8847ad153e4234153c58bcec76673abba93c33c9d18cb0bc2dec"
+        "bytes": 29653,
+        "sha256": "aa8d935e5fed64490652fde8abd7b899bc6540e96d2231eacaf9af9a9e09a2c9"
       },
       {
         "path": "disaster-cards.js",
@@ -14516,8 +14601,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "dnd-ai.html",
-        "bytes": 11293,
-        "sha256": "51b7ab5c60444608952c8683cf4f3f54687e6e359dad9010d9beee4e168c8f8f"
+        "bytes": 11378,
+        "sha256": "54cb447f62a119c478e3e3ead09c521de6fa06be2315587070dd4136ac61534e"
       },
       {
         "path": "dnd-game.js",
@@ -14526,13 +14611,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "dots&boxes.html",
-        "bytes": 12293,
-        "sha256": "eb4c5f7da023d97439fbb0e538ccabee48c8fda6521cc37076208a7639a1b97e"
+        "bytes": 12368,
+        "sha256": "67871405045a5ed63aada7b476595e5ee3ca8b901ef03df6a9cc1a8246a46aa5"
       },
       {
         "path": "double-take.html",
-        "bytes": 57599,
-        "sha256": "2740a36ffc18fe43827a9be59d211ac0b44e7edc1992d67fa68243001da269bc"
+        "bytes": 57675,
+        "sha256": "3339ed48dbcef9caf9beb9f455a254fbe6600e675c57ff1c488935e6c9146108"
       },
       {
         "path": "dream-grounds.html",
@@ -14541,8 +14626,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fidget-roulette.html",
-        "bytes": 17591,
-        "sha256": "f66d1b72acfbaf1ad5030e660bad13f0cad2aecb84f9ea6a804ea56e641031e2"
+        "bytes": 17671,
+        "sha256": "e292a360eb1066359382b37bb8f08c79288a000e675b8803ccd9efde30591bf8"
       },
       {
         "path": "fingerboard-3d.js",
@@ -14551,8 +14636,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fingerboard.html",
-        "bytes": 8344,
-        "sha256": "d124fffa9a11135989a66177b5b9a8d8e5e829b0a0d375e7f1ec2f7931e92062"
+        "bytes": 8420,
+        "sha256": "0e136d45f75ee6e6d0e0829259b1c5160c670d658acc57448511d962be07a6ed"
       },
       {
         "path": "geometria-descritiva-coordenadas.html",
@@ -14586,18 +14671,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "hood_brawlers.html",
-        "bytes": 63377,
-        "sha256": "b82cd789efc46d10c20a551b6022480c9e0c5223ac243c877c6e850f87662056"
+        "bytes": 63455,
+        "sha256": "6d078b994f597c908fca34fb01c9cf624c7e82dfd925e4e1fe2785bf0623b0d0"
       },
       {
         "path": "impostor.html",
-        "bytes": 25972,
-        "sha256": "e7f820e462c3dd6831baab8e7364b3ba93e108c81a0171857f4bf2a039e73e6c"
+        "bytes": 26045,
+        "sha256": "e6680e2f91d111e9e0df0cd8634891e6852b95413e0b4bafcb4406dfadfece69"
       },
       {
         "path": "index.html",
-        "bytes": 40719,
-        "sha256": "571dde08b31f530abdf7972ce348bf477b6738e32468d6ca3388ae55ae8da9dd"
+        "bytes": 41041,
+        "sha256": "4947462229816622ea9e2c8679b83108c04a147e5d39240ec619249eeb836d48"
       },
       {
         "path": "invincible-sandbox.html",
@@ -14616,8 +14701,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "maths-book.html",
-        "bytes": 62739,
-        "sha256": "35b8e06798921b627e2b93da213457df249728ff9eb771ebe87bb48d7708ac03"
+        "bytes": 62814,
+        "sha256": "a1c08b7d9a6df7fbc56ad1cc5c844770a63fce91496cb13f7ab569c5c835f54d"
       },
       {
         "path": "maths-content.js",
@@ -14726,8 +14811,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "multiplayer.html",
-        "bytes": 77325,
-        "sha256": "32e432b7e48ad1d52971f8782d70c9eccee52d9a684a8ba740218bbaea8cd249"
+        "bytes": 77406,
+        "sha256": "db109017f58182b4f005335742b43e2650a6e610299084805c06b5e9dbf74cc8"
       },
       {
         "path": "nextup/app.js",
@@ -14736,8 +14821,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nextup/index.html",
-        "bytes": 1030,
-        "sha256": "4f5d6f77f135da2cc1486e2e6031ae3be8d8a415bf8f4b50bc15b4a35e41f285"
+        "bytes": 1104,
+        "sha256": "d462d973ba76b271156d6aadf41a7e89ad571bdc4ea262e2ff169014dd4ab4f1"
       },
       {
         "path": "nextup/style.css",
@@ -14756,8 +14841,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nicos_nextbots.html",
-        "bytes": 5569,
-        "sha256": "d00139b473fe01464e1d7dc6a655436e8fbb01fee8cc0526415e0f466270b0e4"
+        "bytes": 5648,
+        "sha256": "de06a844aab5f094eac2b67d35a7e218df37b8131d6edcb4f92a13d451d6f9f1"
       },
       {
         "path": "nicos_nextbots.js",
@@ -14776,13 +14861,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 20908,
-        "sha256": "dff550e37b838cc66576483d64171b7b7078d7f033112a34533dae280dff7608"
+        "bytes": 20983,
+        "sha256": "54bf77542d7025bef91b07933974f9a1a3e23498ce87e76f4b9e2389f491db6a"
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 67502,
-        "sha256": "f05deee949f67326e29509dbf9420e47be644c61d5b5c51cac530c60bf1c7b20"
+        "bytes": 67577,
+        "sha256": "67e4e1e80aa4ae8e36b269d89a04d39ddb697baa3ff44d77635a25d58a37b54f"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -14811,13 +14896,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party.html",
-        "bytes": 12942,
-        "sha256": "12ee05f933f859f0ff10f946c60e4c271d10d0b8eda25cb39b3f7428e4dc0b8e"
+        "bytes": 13016,
+        "sha256": "6fceec3c72e7055441234a49d14d8977a402e9f51b01a31ffe3610b10a92999d"
       },
       {
         "path": "piano.html",
-        "bytes": 6721,
-        "sha256": "af44e77a42ef2036c24cd2fd06ba25a9564f8808f46885974469bba6494e7bb4"
+        "bytes": 6791,
+        "sha256": "e50ff84d14d363d0097f2a9f97244e73b9741e8dcbe5f1580f1e0f960631191c"
       },
       {
         "path": "planet_architect.css",
@@ -14826,8 +14911,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "planet_architect.html",
-        "bytes": 4384,
-        "sha256": "211725d2ae49d73f848fb65d353371e821babe4f1b07616650b1614fa2cfa526"
+        "bytes": 4465,
+        "sha256": "b6c6f8284451919f397e4d21e22744479d7de66b1a9d7f283cb6ce0c41fd446d"
       },
       {
         "path": "planet_architect.js",
@@ -14836,8 +14921,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "reaction.html",
-        "bytes": 30462,
-        "sha256": "8403d4e7df6b6119270dec295078b6179ecdca6d2beaf8ad328dfe1825b105ee"
+        "bytes": 30535,
+        "sha256": "72a72b96b05e36e791a0617e5a287c339c4a65e0c210ea93441d7da7260c9f24"
       },
       {
         "path": "relic_rush.css",
@@ -14846,8 +14931,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "relic_rush.html",
-        "bytes": 852,
-        "sha256": "6a3ca7e14579532eb45ab80e2eac60a8787fc722e36b16976ceec7ae3dba8d56"
+        "bytes": 959,
+        "sha256": "31e8349f08d13dd9386dcb56b1855cc2467139d394a3e079cb6cae9d250e6ba5"
       },
       {
         "path": "relic_rush.js",
@@ -14856,8 +14941,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -14866,13 +14951,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "shit-spiral.html",
-        "bytes": 12039,
-        "sha256": "34c80f482a8f6e4c0bb8d8df57df35e4ff4da14a93e57220ec0f6194c9562568"
+        "bytes": 12115,
+        "sha256": "d0d5893095e02f4a267e1d47b28da628adaa16b2e88fe08bc688e2f0e14ccd93"
       },
       {
         "path": "sidequests.html",
-        "bytes": 23782,
-        "sha256": "a969c5c2fcf1a6eb40c36975320a87d769dc7528a492b18fe249c4b31486cfcb"
+        "bytes": 23857,
+        "sha256": "1068b99d4a167a770b1c88880dacf5080b0b0a8a0983b335b2fea71af30cb58e"
       },
       {
         "path": "site-theme.js",
@@ -14881,8 +14966,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sling_champ.html",
-        "bytes": 61684,
-        "sha256": "f146630d0a1e4025f43e98c5acd7211543638dbf2f317ae3ec309fdc9bd6a623"
+        "bytes": 61760,
+        "sha256": "7be41d382d478667a9f4bfb8ce4fdc740886d255c067fd63591d89d9fc938702"
       },
       {
         "path": "slot-icons/bar.png",
@@ -14966,8 +15051,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "slot-machine.html",
-        "bytes": 18764,
-        "sha256": "9d5602f4f5834c03072f0263609e410d381ea47c22e09a1db441f897d22877df"
+        "bytes": 18852,
+        "sha256": "da01f3f9d7ac53de8eb9a163f9ecf035dc0a05b70d5318dd282efb7a7c2cab7e"
       },
       {
         "path": "slot-mobile.css",
@@ -14976,8 +15061,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "solos_rng.html",
-        "bytes": 61991,
-        "sha256": "4305f6a7753beac9fd0536f41fc4ff11aa783bbcdb89b97fba8c82fcadd2758d"
+        "bytes": 62065,
+        "sha256": "4bf459d50fd5c0210ea71e5e3c2f092225d80a24923adb51c5cc5231df5ef387"
       },
       {
         "path": "sw.js",
@@ -14991,28 +15076,28 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "theft.html",
-        "bytes": 21514,
-        "sha256": "84a579027bf690bb1217a66e255695d52c2998dc482987399b453623525e9a73"
+        "bytes": 21584,
+        "sha256": "ab3c377b9798b58b30bdd7d7ae28728a7daf001a4d2810d626562fd2a0433401"
       },
       {
         "path": "tic-tac-toe.html",
-        "bytes": 8834,
-        "sha256": "6fc33bd724d4cdd1b7f9c745c329dce424ed4dda812c36bddfbafcbfa254a693"
+        "bytes": 8910,
+        "sha256": "69d7bab4458c405a88e85441f746928e71172cd27a44be945aa33d1ebab9c8ba"
       },
       {
         "path": "tilt_maze_runner.html",
-        "bytes": 25993,
-        "sha256": "3e02c4728f32209b1adb4e0e8dbf4e36e9a7e3c00f29a933348951d9ab3b30f2"
+        "bytes": 26067,
+        "sha256": "c80830d72957c5f273e56f281e41ec3de0d6a1d176e31df8f84d8c2905421015"
       },
       {
         "path": "trackpad-scale.html",
-        "bytes": 3410,
-        "sha256": "06cf952898631cb6029672ad9d240c87ce35a43277c63b6b040928df97b0d7e7"
+        "bytes": 3484,
+        "sha256": "e71b9dbebb0dab454761179ef4747b0db198605dcb0af576451727eef303c1b7"
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 50313,
-        "sha256": "6052cbe04bb577891102e2fad5b116de48dea3283b2cc2c33e1b25d9051c0605"
+        "bytes": 50391,
+        "sha256": "58724d942263d1ecff0962d10651d7afc083e9e83c8d2469cb9be74345a40d9a"
       },
       {
         "path": "web_weavers.css",
@@ -15021,8 +15106,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "web_weavers.html",
-        "bytes": 11438,
-        "sha256": "268e151288bdfece1fea3470a31475eb31b882c6a02deb182b76fb942d9d204e"
+        "bytes": 11514,
+        "sha256": "c370d90c37cb77314a5d2d4d1b1c5e5e496c1d95662f23686e7816fd41a00234"
       },
       {
         "path": "web_weavers.js",
@@ -15041,17 +15126,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 45439,
-        "sha256": "ed580c714dafaa941f28424cd5db619dff37b172b3e4c002aa8a0ad60ebd11be"
+        "bytes": 45520,
+        "sha256": "d66d2a2eabaa8df04a195cb83f3d330ffacaa2e4b3f0ca55372db9d107e84679"
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 41849,
-        "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
+        "bytes": 41930,
+        "sha256": "34661973cf37083fb72d5473b538cc6b79c12df3fe65dee1870ecb506eeb5652"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 395401295,
-    "version": "6a68ccab9788ea52"
+    "bytes": 395415654,
+    "version": "3b461d91bc656dd4"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -15074,12 +15164,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 41849,
-        "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
+        "bytes": 41930,
+        "sha256": "34661973cf37083fb72d5473b538cc6b79c12df3fe65dee1870ecb506eeb5652"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 461679,
-    "version": "74b4c4999efc3208"
+    "bytes": 470921,
+    "version": "12de86946913476e"
   },
   "karaoke-night": {
     "name": "Karaoke Night",
@@ -15182,8 +15277,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "KaraokeApp/index.html",
-        "bytes": 12750,
-        "sha256": "c3a7304441250a6aee410233651d13c30dcb030a36d77a01d0d118f246192db2"
+        "bytes": 12831,
+        "sha256": "a584cadca27906fefe8dc225b84efdae3fca18f99e7a82f5f2134dfcc91fc3ab"
       },
       {
         "path": "KaraokeApp/library.json",
@@ -15199,11 +15294,16 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
     "note": "Online song search and streaming need internet. Local content works offline.",
-    "bytes": 156368946,
-    "version": "00e9ee4e8d964419"
+    "bytes": 156378188,
+    "version": "70858e0372155439"
   },
   "nextup": {
     "name": "NextUp",
@@ -15216,8 +15316,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nextup/index.html",
-        "bytes": 1030,
-        "sha256": "4f5d6f77f135da2cc1486e2e6031ae3be8d8a415bf8f4b50bc15b4a35e41f285"
+        "bytes": 1104,
+        "sha256": "d462d973ba76b271156d6aadf41a7e89ad571bdc4ea262e2ff169014dd4ab4f1"
       },
       {
         "path": "nextup/style.css",
@@ -15233,11 +15333,16 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
     "note": "Online song search and streaming need internet. Local content works offline.",
-    "bytes": 95132,
-    "version": "eb14646306bf9d62"
+    "bytes": 104367,
+    "version": "bca46b0c28362978"
   },
   "who-wants-to-be-a-millionaire": {
     "name": "Who Wants to be a Millionaire",
@@ -15245,8 +15350,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "Who Wants to be a Millionaire.html",
-        "bytes": 44281,
-        "sha256": "7f49716d4d28ad6d9af3f182da8d5a44053e3d2f9a50a9674ff792d9068faca0"
+        "bytes": 44375,
+        "sha256": "1dadc77eea5d13fd0ba04208df543aff1295b0e0dc9d0188c6e857ff554efda5"
       },
       {
         "path": "assets/vendor/tailwind.js",
@@ -15262,10 +15367,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 458479,
-    "version": "eea02b510158a7ad"
+    "bytes": 467734,
+    "version": "9800afbef749d47d"
   },
   "card-wars": {
     "name": "Card Wars",
@@ -19998,8 +20108,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/index.html",
-        "bytes": 30677,
-        "sha256": "2b38865688e6961c96c917c6fc061a0f156a458453adca36ee089d4dfdeaaf86"
+        "bytes": 30754,
+        "sha256": "d1f680461a297e5091c74ff918b4d08a334a92a7460704c44779c2f2c95a5842"
       },
       {
         "path": "card-wars/styles.css",
@@ -20020,10 +20130,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 165156144,
-    "version": "c878ebec415e42e9"
+    "bytes": 165165382,
+    "version": "184ed6c9ebbb4822"
   },
   "truth-or-dare": {
     "name": "Truth or Dare",
@@ -20041,12 +20156,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 50313,
-        "sha256": "6052cbe04bb577891102e2fad5b116de48dea3283b2cc2c33e1b25d9051c0605"
+        "bytes": 50391,
+        "sha256": "58724d942263d1ecff0962d10651d7afc083e9e83c8d2469cb9be74345a40d9a"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 62864,
-    "version": "975c4097cfbae609"
+    "bytes": 72103,
+    "version": "3897a633839c26ca"
   },
   "whos-more-likely": {
     "name": "Who's More Likely To?",
@@ -20069,12 +20189,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 45439,
-        "sha256": "ed580c714dafaa941f28424cd5db619dff37b172b3e4c002aa8a0ad60ebd11be"
+        "bytes": 45520,
+        "sha256": "d66d2a2eabaa8df04a195cb83f3d330ffacaa2e4b3f0ca55372db9d107e84679"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 465269,
-    "version": "0845194a09dba876"
+    "bytes": 474511,
+    "version": "87c1791d63fa70ed"
   },
   "impostor": {
     "name": "Impostor",
@@ -20087,17 +20212,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "impostor.html",
-        "bytes": 25972,
-        "sha256": "e7f820e462c3dd6831baab8e7364b3ba93e108c81a0171857f4bf2a039e73e6c"
+        "bytes": 26045,
+        "sha256": "e6680e2f91d111e9e0df0cd8634891e6852b95413e0b4bafcb4406dfadfece69"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 438712,
-    "version": "733273190ba05657"
+    "bytes": 447946,
+    "version": "631774ba0006eb79"
   },
   "sidequests": {
     "name": "Side Quests",
@@ -20110,12 +20240,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sidequests.html",
-        "bytes": 23782,
-        "sha256": "a969c5c2fcf1a6eb40c36975320a87d769dc7528a492b18fe249c4b31486cfcb"
+        "bytes": 23857,
+        "sha256": "1068b99d4a167a770b1c88880dacf5080b0b0a8a0983b335b2fea71af30cb58e"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 29243,
-    "version": "c399bfe3bd002dd3"
+    "bytes": 38479,
+    "version": "d976f4c04bc3ae7e"
   },
   "darts": {
     "name": "Darts",
@@ -20123,17 +20258,22 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "darts.html",
-        "bytes": 29583,
-        "sha256": "708c30890c2b8847ad153e4234153c58bcec76673abba93c33c9d18cb0bc2dec"
+        "bytes": 29653,
+        "sha256": "aa8d935e5fed64490652fde8abd7b899bc6540e96d2231eacaf9af9a9e09a2c9"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 35044,
-    "version": "e63936ac01135fa8"
+    "bytes": 44275,
+    "version": "c47c7bec889e2c2b"
   },
   "tic-tac-toe": {
     "name": "Tic Tac Toe",
@@ -20146,12 +20286,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tic-tac-toe.html",
-        "bytes": 8834,
-        "sha256": "6fc33bd724d4cdd1b7f9c745c329dce424ed4dda812c36bddfbafcbfa254a693"
+        "bytes": 8910,
+        "sha256": "69d7bab4458c405a88e85441f746928e71172cd27a44be945aa33d1ebab9c8ba"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 14295,
-    "version": "e9f1508f09cfaca2"
+    "bytes": 23532,
+    "version": "5a099d5ac44793ca"
   },
   "dots-boxes": {
     "name": "Dots & Boxes",
@@ -20159,17 +20304,22 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "dots&boxes.html",
-        "bytes": 12293,
-        "sha256": "eb4c5f7da023d97439fbb0e538ccabee48c8fda6521cc37076208a7639a1b97e"
+        "bytes": 12368,
+        "sha256": "67871405045a5ed63aada7b476595e5ee3ca8b901ef03df6a9cc1a8246a46aa5"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 17754,
-    "version": "4648ccea198a447d"
+    "bytes": 26990,
+    "version": "34961440c5da816f"
   },
   "theft": {
     "name": "Theft",
@@ -20182,12 +20332,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "theft.html",
-        "bytes": 21514,
-        "sha256": "84a579027bf690bb1217a66e255695d52c2998dc482987399b453623525e9a73"
+        "bytes": 21584,
+        "sha256": "ab3c377b9798b58b30bdd7d7ae28728a7daf001a4d2810d626562fd2a0433401"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 26975,
-    "version": "665b519a8e682363"
+    "bytes": 36206,
+    "version": "fbd2efa8155d6b34"
   },
   "cards-against": {
     "name": "Cards Against Boredom",
@@ -20205,17 +20360,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 54590,
-        "sha256": "7a0dd2629b4b15e1c9781612c77a7543306552f534076c83ea56216672e21690"
+        "bytes": 54668,
+        "sha256": "0e3cd2b74044a735e0408aea9cb841f82496a80a1ffd6cdb94c8d8bb99707903"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 474420,
-    "version": "48ac973077d5104e"
+    "bytes": 483659,
+    "version": "e9ca48de80c70085"
   },
   "reaction": {
     "name": "Reaction Game",
@@ -20228,17 +20388,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "reaction.html",
-        "bytes": 30462,
-        "sha256": "8403d4e7df6b6119270dec295078b6179ecdca6d2beaf8ad328dfe1825b105ee"
+        "bytes": 30535,
+        "sha256": "72a72b96b05e36e791a0617e5a287c339c4a65e0c210ea93441d7da7260c9f24"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 36466,
-    "version": "31cf25188ae43bc2"
+    "bytes": 45700,
+    "version": "896ef24c73b7ee06"
   },
   "two-fingers": {
     "name": "Two Fingers",
@@ -20286,17 +20451,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fingerboard.html",
-        "bytes": 8344,
-        "sha256": "d124fffa9a11135989a66177b5b9a8d8e5e829b0a0d375e7f1ec2f7931e92062"
+        "bytes": 8420,
+        "sha256": "0e136d45f75ee6e6d0e0829259b1c5160c670d658acc57448511d962be07a6ed"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 43471898,
-    "version": "6ec6d1c2fe34fa7a"
+    "bytes": 43481135,
+    "version": "de6e3fa6ecdac3e0"
   },
   "solos-rng": {
     "name": "Solo's RNG",
@@ -20384,12 +20554,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "solos_rng.html",
-        "bytes": 61991,
-        "sha256": "4305f6a7753beac9fd0536f41fc4ff11aa783bbcdb89b97fba8c82fcadd2758d"
+        "bytes": 62065,
+        "sha256": "4bf459d50fd5c0210ea71e5e3c2f092225d80a24923adb51c5cc5231df5ef387"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 3313327,
-    "version": "ce4916ee27620522"
+    "bytes": 3322562,
+    "version": "e6cfc454b28f0009"
   },
   "blackjack": {
     "name": "Black Jack",
@@ -20397,8 +20572,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "Blackjack.html",
-        "bytes": 21486,
-        "sha256": "49eea6f541c5f1f650ac4b0b60aaaa5d3ae0b69ece892a186d0c80939b3a5413"
+        "bytes": 21560,
+        "sha256": "defc0e9fbdc6279f61cc858ce79334bf372d3391d203a01ff66270ac012ce8f5"
       },
       {
         "path": "assets/vendor/tailwind.js",
@@ -20409,10 +20584,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 434226,
-    "version": "084cbd1b336df24a"
+    "bytes": 443461,
+    "version": "fd8e8ba1a89b3357"
   },
   "3d-drift": {
     "name": "Tokyo Drift",
@@ -20430,8 +20610,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20728,
-        "sha256": "7244f78d096a2d6c44c941c3472549bd557864d9a7997c64b326ecc1551757c6"
+        "bytes": 20817,
+        "sha256": "c6c7c18e8bfc66df32ea821577ed8b8072ea8b291b5e3e32a39a014509aeae8d"
       },
       {
         "path": "3d_drift_racer.js",
@@ -20497,10 +20677,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 3232896,
-    "version": "3b964053094041a7"
+    "bytes": 3242146,
+    "version": "8c48148cb6817dfc"
   },
   "web_weavers": {
     "name": "Web Weavers",
@@ -20548,8 +20733,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "web_weavers.html",
-        "bytes": 11438,
-        "sha256": "268e151288bdfece1fea3470a31475eb31b882c6a02deb182b76fb942d9d204e"
+        "bytes": 11514,
+        "sha256": "c370d90c37cb77314a5d2d4d1b1c5e5e496c1d95662f23686e7816fd41a00234"
       },
       {
         "path": "web_weavers.js",
@@ -20565,10 +20750,15 @@ self.OFFLINE_CATALOG = {
         "path": "web_weavers_swing.js",
         "bytes": 2666,
         "sha256": "b8a85535f96e6f7f455cd0a6c798af9d2a8e719285da8feb045e13016986fc48"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 5927044,
-    "version": "000ee6821dd5fef6"
+    "bytes": 5936281,
+    "version": "04b4b2ffbf17ade5"
   },
   "hood-brawlers": {
     "name": "Hood Brawlers",
@@ -20581,8 +20771,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "hood_brawlers.html",
-        "bytes": 63377,
-        "sha256": "b82cd789efc46d10c20a551b6022480c9e0c5223ac243c877c6e850f87662056"
+        "bytes": 63455,
+        "sha256": "6d078b994f597c908fca34fb01c9cf624c7e82dfd925e4e1fe2785bf0623b0d0"
       },
       {
         "path": "mobile-gesture-guard.js",
@@ -20608,10 +20798,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 133658,
-    "version": "d1292dacefdca30a"
+    "bytes": 142897,
+    "version": "36b9f204c7a99a50"
   },
   "planet-architect": {
     "name": "Planet Architect",
@@ -20649,8 +20844,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "planet_architect.html",
-        "bytes": 4384,
-        "sha256": "211725d2ae49d73f848fb65d353371e821babe4f1b07616650b1614fa2cfa526"
+        "bytes": 4465,
+        "sha256": "b6c6f8284451919f397e4d21e22744479d7de66b1a9d7f283cb6ce0c41fd446d"
       },
       {
         "path": "planet_architect.js",
@@ -20661,10 +20856,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 8148615,
-    "version": "5904f904e982aa91"
+    "bytes": 8157857,
+    "version": "f42d291bd1d26a40"
   },
   "orbit-boss": {
     "name": "Orbit Boss",
@@ -20682,17 +20882,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 20908,
-        "sha256": "dff550e37b838cc66576483d64171b7b7078d7f033112a34533dae280dff7608"
+        "bytes": 20983,
+        "sha256": "54bf77542d7025bef91b07933974f9a1a3e23498ce87e76f4b9e2389f491db6a"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 28370,
-    "version": "911759d78d90e9ee"
+    "bytes": 37606,
+    "version": "84e9b2eb4ae447cc"
   },
   "pac-man-3d": {
     "name": "Pac-Man 3D",
@@ -20725,8 +20930,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 67502,
-        "sha256": "f05deee949f67326e29509dbf9420e47be644c61d5b5c51cac530c60bf1c7b20"
+        "bytes": 67577,
+        "sha256": "67e4e1e80aa4ae8e36b269d89a04d39ddb697baa3ff44d77635a25d58a37b54f"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -20747,10 +20952,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 1514575,
-    "version": "1c3292e84cc006d3"
+    "bytes": 1523811,
+    "version": "c9e2c48752daf18f"
   },
   "nicos-nextbots": {
     "name": "Nico's Nextbots",
@@ -20768,8 +20978,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20728,
-        "sha256": "7244f78d096a2d6c44c941c3472549bd557864d9a7997c64b326ecc1551757c6"
+        "bytes": 20817,
+        "sha256": "c6c7c18e8bfc66df32ea821577ed8b8072ea8b291b5e3e32a39a014509aeae8d"
       },
       {
         "path": "3d_drift_racer.js",
@@ -20778,18 +20988,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Blackjack.html",
-        "bytes": 21486,
-        "sha256": "49eea6f541c5f1f650ac4b0b60aaaa5d3ae0b69ece892a186d0c80939b3a5413"
+        "bytes": 21560,
+        "sha256": "defc0e9fbdc6279f61cc858ce79334bf372d3391d203a01ff66270ac012ce8f5"
       },
       {
         "path": "DND.html",
-        "bytes": 735,
-        "sha256": "a8b6ea04614050358bbfac0e5dda4daa28d6750e2397ef99da00833427ebb8bb"
+        "bytes": 820,
+        "sha256": "36f4b4ed34f3963e586971ee500ae31a9fb65085a4c315f5cc5eea55c38394fa"
       },
       {
         "path": "DNDC.html",
-        "bytes": 22362,
-        "sha256": "3ba7d2e91c481b1042a3ca230109e24a59ede8b7977e7a89acdfc40060e2a2a5"
+        "bytes": 22447,
+        "sha256": "5044079b4e13ca4141632aa893ae6f76fc6b51a9912022c291ca99a9509ce4c3"
       },
       {
         "path": "KaraokeApp/Videos/ABBA - Dancing Queen (Karaoke Version) - Sing King (1080p, h264).mp4",
@@ -20868,8 +21078,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "KaraokeApp/index.html",
-        "bytes": 12750,
-        "sha256": "c3a7304441250a6aee410233651d13c30dcb030a36d77a01d0d118f246192db2"
+        "bytes": 12831,
+        "sha256": "a584cadca27906fefe8dc225b84efdae3fca18f99e7a82f5f2134dfcc91fc3ab"
       },
       {
         "path": "KaraokeApp/library.json",
@@ -20913,8 +21123,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Who Wants to be a Millionaire.html",
-        "bytes": 44281,
-        "sha256": "7f49716d4d28ad6d9af3f182da8d5a44053e3d2f9a50a9674ff792d9068faca0"
+        "bytes": 44375,
+        "sha256": "1dadc77eea5d13fd0ba04208df543aff1295b0e0dc9d0188c6e857ff554efda5"
       },
       {
         "path": "arcade-action.js",
@@ -20953,8 +21163,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2172,
-        "sha256": "6a23652cc917a09991cecf61173920e81a4a3c4b3e4f0a27299a3efa9bded794"
+        "bytes": 2269,
+        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
       },
       {
         "path": "assets/chronos/era-0-pre-void.png",
@@ -21958,23 +22168,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 29193,
-        "sha256": "f6188202c94c5b18b0c01911decbd917acadcc68d06f139fa71b4b3de3ecf050"
+        "bytes": 29267,
+        "sha256": "e45809d038819cb876503c85b9c9a724db8548014a0b3bbe94c209bd85981ad6"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 19384,
-        "sha256": "c9b77def146fbd205e1d7f5d8369c116d11ff52db6654e9ccde9919eb9f677a0"
+        "bytes": 19458,
+        "sha256": "8e16330f937e9cd6ead7f706809f08152502ebbde6f3ac4207032e711976389b"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 22960,
-        "sha256": "931273ce2c14346bc8e4884af7432ebe7aaf4708925cc5bfc5c69bc6703e8c18"
+        "bytes": 23034,
+        "sha256": "bd1b6cca99021e2e3c24b89c007dba325ee71ba23b591bd8212b9b98fcac65af"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 19214,
-        "sha256": "fa3d994cebbb8cdfa43efa7a220cda2a1f734280f9b642c022ccb2e5dd50f636"
+        "bytes": 19288,
+        "sha256": "72f6024dddb39549f476e4ebfba25af20b6d52a7c291a21c5f49b3ff5f92b697"
       },
       {
         "path": "backrooms-polish.css",
@@ -22003,8 +22213,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.html",
-        "bytes": 2131,
-        "sha256": "74dc09f6e7ecdbc7327d4a6a8ec6ca1b586a719db4b27445573bc84a5723b2d4"
+        "bytes": 2205,
+        "sha256": "6f0d41a69619ddc765a82bc2fb193736f57f9156b4edf618c8dec026b0b89931"
       },
       {
         "path": "backrooms.js",
@@ -22028,8 +22238,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 20928,
-        "sha256": "3629eeba31d94452ba759ccf544101d32dc4e1991777e23730f3d5757e65d8a3"
+        "bytes": 21016,
+        "sha256": "1b0e64fa305d101d9796d953c267ba16936916d5290fb66063d0a7de6cdbe668"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -22303,8 +22513,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/rod-space-account.js",
-        "bytes": 43830,
-        "sha256": "e6d9ef86225e9258209a7d58346d847aa51e5360db68c33cdc1bf57b17d1154f"
+        "bytes": 44385,
+        "sha256": "498b230509273fb616a49bb1d3f1690d30964e012ebdb310ff64acb7aa49baeb"
       },
       {
         "path": "cape-fighter/public/ui.css",
@@ -27043,8 +27253,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/index.html",
-        "bytes": 30677,
-        "sha256": "2b38865688e6961c96c917c6fc061a0f156a458453adca36ee089d4dfdeaaf86"
+        "bytes": 30754,
+        "sha256": "d1f680461a297e5091c74ff918b4d08a334a92a7460704c44779c2f2c95a5842"
       },
       {
         "path": "card-wars/styles.css",
@@ -27058,18 +27268,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 54590,
-        "sha256": "7a0dd2629b4b15e1c9781612c77a7543306552f534076c83ea56216672e21690"
+        "bytes": 54668,
+        "sha256": "0e3cd2b74044a735e0408aea9cb841f82496a80a1ffd6cdb94c8d8bb99707903"
       },
       {
         "path": "counter.html",
-        "bytes": 11075,
-        "sha256": "d8f2351a99224a93ed7734f1c759aba768201e31e75f826dc179b0a909c0f514"
+        "bytes": 11147,
+        "sha256": "b72d24fc1eed3e8837b393e277b369841ab4330c60197975e7772a7d5b90723f"
       },
       {
         "path": "darts.html",
-        "bytes": 29583,
-        "sha256": "708c30890c2b8847ad153e4234153c58bcec76673abba93c33c9d18cb0bc2dec"
+        "bytes": 29653,
+        "sha256": "aa8d935e5fed64490652fde8abd7b899bc6540e96d2231eacaf9af9a9e09a2c9"
       },
       {
         "path": "disaster-cards.js",
@@ -27088,8 +27298,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "dnd-ai.html",
-        "bytes": 11293,
-        "sha256": "51b7ab5c60444608952c8683cf4f3f54687e6e359dad9010d9beee4e168c8f8f"
+        "bytes": 11378,
+        "sha256": "54cb447f62a119c478e3e3ead09c521de6fa06be2315587070dd4136ac61534e"
       },
       {
         "path": "dnd-game.js",
@@ -27098,13 +27308,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "dots&boxes.html",
-        "bytes": 12293,
-        "sha256": "eb4c5f7da023d97439fbb0e538ccabee48c8fda6521cc37076208a7639a1b97e"
+        "bytes": 12368,
+        "sha256": "67871405045a5ed63aada7b476595e5ee3ca8b901ef03df6a9cc1a8246a46aa5"
       },
       {
         "path": "double-take.html",
-        "bytes": 57599,
-        "sha256": "2740a36ffc18fe43827a9be59d211ac0b44e7edc1992d67fa68243001da269bc"
+        "bytes": 57675,
+        "sha256": "3339ed48dbcef9caf9beb9f455a254fbe6600e675c57ff1c488935e6c9146108"
       },
       {
         "path": "dream-grounds.html",
@@ -27113,8 +27323,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fidget-roulette.html",
-        "bytes": 17591,
-        "sha256": "f66d1b72acfbaf1ad5030e660bad13f0cad2aecb84f9ea6a804ea56e641031e2"
+        "bytes": 17671,
+        "sha256": "e292a360eb1066359382b37bb8f08c79288a000e675b8803ccd9efde30591bf8"
       },
       {
         "path": "fingerboard-3d.js",
@@ -27123,8 +27333,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fingerboard.html",
-        "bytes": 8344,
-        "sha256": "d124fffa9a11135989a66177b5b9a8d8e5e829b0a0d375e7f1ec2f7931e92062"
+        "bytes": 8420,
+        "sha256": "0e136d45f75ee6e6d0e0829259b1c5160c670d658acc57448511d962be07a6ed"
       },
       {
         "path": "geometria-descritiva-coordenadas.html",
@@ -27158,18 +27368,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "hood_brawlers.html",
-        "bytes": 63377,
-        "sha256": "b82cd789efc46d10c20a551b6022480c9e0c5223ac243c877c6e850f87662056"
+        "bytes": 63455,
+        "sha256": "6d078b994f597c908fca34fb01c9cf624c7e82dfd925e4e1fe2785bf0623b0d0"
       },
       {
         "path": "impostor.html",
-        "bytes": 25972,
-        "sha256": "e7f820e462c3dd6831baab8e7364b3ba93e108c81a0171857f4bf2a039e73e6c"
+        "bytes": 26045,
+        "sha256": "e6680e2f91d111e9e0df0cd8634891e6852b95413e0b4bafcb4406dfadfece69"
       },
       {
         "path": "index.html",
-        "bytes": 40719,
-        "sha256": "571dde08b31f530abdf7972ce348bf477b6738e32468d6ca3388ae55ae8da9dd"
+        "bytes": 41041,
+        "sha256": "4947462229816622ea9e2c8679b83108c04a147e5d39240ec619249eeb836d48"
       },
       {
         "path": "invincible-sandbox.html",
@@ -27188,8 +27398,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "maths-book.html",
-        "bytes": 62739,
-        "sha256": "35b8e06798921b627e2b93da213457df249728ff9eb771ebe87bb48d7708ac03"
+        "bytes": 62814,
+        "sha256": "a1c08b7d9a6df7fbc56ad1cc5c844770a63fce91496cb13f7ab569c5c835f54d"
       },
       {
         "path": "maths-content.js",
@@ -27298,8 +27508,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "multiplayer.html",
-        "bytes": 77325,
-        "sha256": "32e432b7e48ad1d52971f8782d70c9eccee52d9a684a8ba740218bbaea8cd249"
+        "bytes": 77406,
+        "sha256": "db109017f58182b4f005335742b43e2650a6e610299084805c06b5e9dbf74cc8"
       },
       {
         "path": "nextup/app.js",
@@ -27308,8 +27518,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nextup/index.html",
-        "bytes": 1030,
-        "sha256": "4f5d6f77f135da2cc1486e2e6031ae3be8d8a415bf8f4b50bc15b4a35e41f285"
+        "bytes": 1104,
+        "sha256": "d462d973ba76b271156d6aadf41a7e89ad571bdc4ea262e2ff169014dd4ab4f1"
       },
       {
         "path": "nextup/style.css",
@@ -27328,8 +27538,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nicos_nextbots.html",
-        "bytes": 5569,
-        "sha256": "d00139b473fe01464e1d7dc6a655436e8fbb01fee8cc0526415e0f466270b0e4"
+        "bytes": 5648,
+        "sha256": "de06a844aab5f094eac2b67d35a7e218df37b8131d6edcb4f92a13d451d6f9f1"
       },
       {
         "path": "nicos_nextbots.js",
@@ -27348,13 +27558,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 20908,
-        "sha256": "dff550e37b838cc66576483d64171b7b7078d7f033112a34533dae280dff7608"
+        "bytes": 20983,
+        "sha256": "54bf77542d7025bef91b07933974f9a1a3e23498ce87e76f4b9e2389f491db6a"
       },
       {
         "path": "pac-man-3d.html",
-        "bytes": 67502,
-        "sha256": "f05deee949f67326e29509dbf9420e47be644c61d5b5c51cac530c60bf1c7b20"
+        "bytes": 67577,
+        "sha256": "67e4e1e80aa4ae8e36b269d89a04d39ddb697baa3ff44d77635a25d58a37b54f"
       },
       {
         "path": "pacman-clean-hud.css",
@@ -27383,13 +27593,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party.html",
-        "bytes": 12942,
-        "sha256": "12ee05f933f859f0ff10f946c60e4c271d10d0b8eda25cb39b3f7428e4dc0b8e"
+        "bytes": 13016,
+        "sha256": "6fceec3c72e7055441234a49d14d8977a402e9f51b01a31ffe3610b10a92999d"
       },
       {
         "path": "piano.html",
-        "bytes": 6721,
-        "sha256": "af44e77a42ef2036c24cd2fd06ba25a9564f8808f46885974469bba6494e7bb4"
+        "bytes": 6791,
+        "sha256": "e50ff84d14d363d0097f2a9f97244e73b9741e8dcbe5f1580f1e0f960631191c"
       },
       {
         "path": "planet_architect.css",
@@ -27398,8 +27608,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "planet_architect.html",
-        "bytes": 4384,
-        "sha256": "211725d2ae49d73f848fb65d353371e821babe4f1b07616650b1614fa2cfa526"
+        "bytes": 4465,
+        "sha256": "b6c6f8284451919f397e4d21e22744479d7de66b1a9d7f283cb6ce0c41fd446d"
       },
       {
         "path": "planet_architect.js",
@@ -27408,8 +27618,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "reaction.html",
-        "bytes": 30462,
-        "sha256": "8403d4e7df6b6119270dec295078b6179ecdca6d2beaf8ad328dfe1825b105ee"
+        "bytes": 30535,
+        "sha256": "72a72b96b05e36e791a0617e5a287c339c4a65e0c210ea93441d7da7260c9f24"
       },
       {
         "path": "relic_rush.css",
@@ -27418,8 +27628,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "relic_rush.html",
-        "bytes": 852,
-        "sha256": "6a3ca7e14579532eb45ab80e2eac60a8787fc722e36b16976ceec7ae3dba8d56"
+        "bytes": 959,
+        "sha256": "31e8349f08d13dd9386dcb56b1855cc2467139d394a3e079cb6cae9d250e6ba5"
       },
       {
         "path": "relic_rush.js",
@@ -27428,8 +27638,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "rod-space-account.js",
-        "bytes": 50961,
-        "sha256": "0422e2decb15b7a46cc4696aa0b4304e85bdafe795ec0cdefe5941b8d1996bb9"
+        "bytes": 51516,
+        "sha256": "4904e28e6a0976460a6be39efb91fa4eb377f7c11806f1ee553668ae08886d5f"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -27438,13 +27648,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "shit-spiral.html",
-        "bytes": 12039,
-        "sha256": "34c80f482a8f6e4c0bb8d8df57df35e4ff4da14a93e57220ec0f6194c9562568"
+        "bytes": 12115,
+        "sha256": "d0d5893095e02f4a267e1d47b28da628adaa16b2e88fe08bc688e2f0e14ccd93"
       },
       {
         "path": "sidequests.html",
-        "bytes": 23782,
-        "sha256": "a969c5c2fcf1a6eb40c36975320a87d769dc7528a492b18fe249c4b31486cfcb"
+        "bytes": 23857,
+        "sha256": "1068b99d4a167a770b1c88880dacf5080b0b0a8a0983b335b2fea71af30cb58e"
       },
       {
         "path": "site-theme.js",
@@ -27453,8 +27663,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sling_champ.html",
-        "bytes": 61684,
-        "sha256": "f146630d0a1e4025f43e98c5acd7211543638dbf2f317ae3ec309fdc9bd6a623"
+        "bytes": 61760,
+        "sha256": "7be41d382d478667a9f4bfb8ce4fdc740886d255c067fd63591d89d9fc938702"
       },
       {
         "path": "slot-icons/bar.png",
@@ -27538,8 +27748,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "slot-machine.html",
-        "bytes": 18764,
-        "sha256": "9d5602f4f5834c03072f0263609e410d381ea47c22e09a1db441f897d22877df"
+        "bytes": 18852,
+        "sha256": "da01f3f9d7ac53de8eb9a163f9ecf035dc0a05b70d5318dd282efb7a7c2cab7e"
       },
       {
         "path": "slot-mobile.css",
@@ -27548,8 +27758,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "solos_rng.html",
-        "bytes": 61991,
-        "sha256": "4305f6a7753beac9fd0536f41fc4ff11aa783bbcdb89b97fba8c82fcadd2758d"
+        "bytes": 62065,
+        "sha256": "4bf459d50fd5c0210ea71e5e3c2f092225d80a24923adb51c5cc5231df5ef387"
       },
       {
         "path": "sw.js",
@@ -27563,28 +27773,28 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "theft.html",
-        "bytes": 21514,
-        "sha256": "84a579027bf690bb1217a66e255695d52c2998dc482987399b453623525e9a73"
+        "bytes": 21584,
+        "sha256": "ab3c377b9798b58b30bdd7d7ae28728a7daf001a4d2810d626562fd2a0433401"
       },
       {
         "path": "tic-tac-toe.html",
-        "bytes": 8834,
-        "sha256": "6fc33bd724d4cdd1b7f9c745c329dce424ed4dda812c36bddfbafcbfa254a693"
+        "bytes": 8910,
+        "sha256": "69d7bab4458c405a88e85441f746928e71172cd27a44be945aa33d1ebab9c8ba"
       },
       {
         "path": "tilt_maze_runner.html",
-        "bytes": 25993,
-        "sha256": "3e02c4728f32209b1adb4e0e8dbf4e36e9a7e3c00f29a933348951d9ab3b30f2"
+        "bytes": 26067,
+        "sha256": "c80830d72957c5f273e56f281e41ec3de0d6a1d176e31df8f84d8c2905421015"
       },
       {
         "path": "trackpad-scale.html",
-        "bytes": 3410,
-        "sha256": "06cf952898631cb6029672ad9d240c87ce35a43277c63b6b040928df97b0d7e7"
+        "bytes": 3484,
+        "sha256": "e71b9dbebb0dab454761179ef4747b0db198605dcb0af576451727eef303c1b7"
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 50313,
-        "sha256": "6052cbe04bb577891102e2fad5b116de48dea3283b2cc2c33e1b25d9051c0605"
+        "bytes": 50391,
+        "sha256": "58724d942263d1ecff0962d10651d7afc083e9e83c8d2469cb9be74345a40d9a"
       },
       {
         "path": "web_weavers.css",
@@ -27593,8 +27803,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "web_weavers.html",
-        "bytes": 11438,
-        "sha256": "268e151288bdfece1fea3470a31475eb31b882c6a02deb182b76fb942d9d204e"
+        "bytes": 11514,
+        "sha256": "c370d90c37cb77314a5d2d4d1b1c5e5e496c1d95662f23686e7816fd41a00234"
       },
       {
         "path": "web_weavers.js",
@@ -27613,17 +27823,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 45439,
-        "sha256": "ed580c714dafaa941f28424cd5db619dff37b172b3e4c002aa8a0ad60ebd11be"
+        "bytes": 45520,
+        "sha256": "d66d2a2eabaa8df04a195cb83f3d330ffacaa2e4b3f0ca55372db9d107e84679"
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 41849,
-        "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
+        "bytes": 41930,
+        "sha256": "34661973cf37083fb72d5473b538cc6b79c12df3fe65dee1870ecb506eeb5652"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 395401295,
-    "version": "1424b16c96200118"
+    "bytes": 395415654,
+    "version": "3b461d91bc656dd4"
   },
   "backrooms": {
     "name": "The Backrooms",
@@ -27636,23 +27851,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 29193,
-        "sha256": "f6188202c94c5b18b0c01911decbd917acadcc68d06f139fa71b4b3de3ecf050"
+        "bytes": 29267,
+        "sha256": "e45809d038819cb876503c85b9c9a724db8548014a0b3bbe94c209bd85981ad6"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 19384,
-        "sha256": "c9b77def146fbd205e1d7f5d8369c116d11ff52db6654e9ccde9919eb9f677a0"
+        "bytes": 19458,
+        "sha256": "8e16330f937e9cd6ead7f706809f08152502ebbde6f3ac4207032e711976389b"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 22960,
-        "sha256": "931273ce2c14346bc8e4884af7432ebe7aaf4708925cc5bfc5c69bc6703e8c18"
+        "bytes": 23034,
+        "sha256": "bd1b6cca99021e2e3c24b89c007dba325ee71ba23b591bd8212b9b98fcac65af"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 19214,
-        "sha256": "fa3d994cebbb8cdfa43efa7a220cda2a1f734280f9b642c022ccb2e5dd50f636"
+        "bytes": 19288,
+        "sha256": "72f6024dddb39549f476e4ebfba25af20b6d52a7c291a21c5f49b3ff5f92b697"
       },
       {
         "path": "backrooms-polish.css",
@@ -27681,8 +27896,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.html",
-        "bytes": 2131,
-        "sha256": "74dc09f6e7ecdbc7327d4a6a8ec6ca1b586a719db4b27445573bc84a5723b2d4"
+        "bytes": 2205,
+        "sha256": "6f0d41a69619ddc765a82bc2fb193736f57f9156b4edf618c8dec026b0b89931"
       },
       {
         "path": "backrooms.js",
@@ -27698,10 +27913,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 770393,
-    "version": "1478726e908a6963"
+    "bytes": 779924,
+    "version": "d28e23965e267e4c"
   },
   "sling-champ": {
     "name": "Sling Champ",
@@ -27724,12 +27944,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sling_champ.html",
-        "bytes": 61684,
-        "sha256": "f146630d0a1e4025f43e98c5acd7211543638dbf2f317ae3ec309fdc9bd6a623"
+        "bytes": 61760,
+        "sha256": "7be41d382d478667a9f4bfb8ce4fdc740886d255c067fd63591d89d9fc938702"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 149410,
-    "version": "af90e4ea601849b8"
+    "bytes": 158647,
+    "version": "bae3a7394e3babab"
   },
   "relic-rush": {
     "name": "Relic Rush",
@@ -27762,8 +27987,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "relic_rush.html",
-        "bytes": 884,
-        "sha256": "99eda3976da24d65741bbaa171eef6e36be39cd99173a9ce007ce7f4d593c2d8"
+        "bytes": 959,
+        "sha256": "31e8349f08d13dd9386dcb56b1855cc2467139d394a3e079cb6cae9d250e6ba5"
       },
       {
         "path": "relic_rush.js",
@@ -27774,10 +27999,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 680706,
-    "version": "9394cd3716a32798"
+    "bytes": 689942,
+    "version": "5e63058d9ec0002d"
   },
   "slot-machine": {
     "name": "Slot Machine",
@@ -27790,17 +28020,22 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "slot-machine.html",
-        "bytes": 18764,
-        "sha256": "9d5602f4f5834c03072f0263609e410d381ea47c22e09a1db441f897d22877df"
+        "bytes": 18852,
+        "sha256": "da01f3f9d7ac53de8eb9a163f9ecf035dc0a05b70d5318dd282efb7a7c2cab7e"
       },
       {
         "path": "slot-mobile.css",
         "bytes": 8742,
         "sha256": "e8c0ae30ad2dde51117c0004373513652a188c98efae8c584229b07033565326"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 32967,
-    "version": "2e7932f4b21c3c3b"
+    "bytes": 42216,
+    "version": "9eaa0bf0170ea6e7"
   },
   "fidget-roulette": {
     "name": "Fidget Roulette",
@@ -27808,17 +28043,22 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "fidget-roulette.html",
-        "bytes": 17591,
-        "sha256": "f66d1b72acfbaf1ad5030e660bad13f0cad2aecb84f9ea6a804ea56e641031e2"
+        "bytes": 17671,
+        "sha256": "e292a360eb1066359382b37bb8f08c79288a000e675b8803ccd9efde30591bf8"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 23052,
-    "version": "dba444377314ed3e"
+    "bytes": 32293,
+    "version": "2e9c2b3fe018b15d"
   },
   "tilt-maze": {
     "name": "Tilt Maze Runner",
@@ -27846,12 +28086,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tilt_maze_runner.html",
-        "bytes": 25993,
-        "sha256": "3e02c4728f32209b1adb4e0e8dbf4e36e9a7e3c00f29a933348951d9ab3b30f2"
+        "bytes": 26067,
+        "sha256": "c80830d72957c5f273e56f281e41ec3de0d6a1d176e31df8f84d8c2905421015"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 1972716,
-    "version": "5301d6510ba53ef8"
+    "bytes": 1981951,
+    "version": "1385f9184e315f56"
   },
   "multiplayer-test": {
     "name": "Parkour",
@@ -27894,16 +28139,21 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "multiplayer.html",
-        "bytes": 77325,
-        "sha256": "32e432b7e48ad1d52971f8782d70c9eccee52d9a684a8ba740218bbaea8cd249"
+        "bytes": 77406,
+        "sha256": "db109017f58182b4f005335742b43e2650a6e610299084805c06b5e9dbf74cc8"
       },
       {
         "path": "rod-space-app-menu.js",
         "bytes": 5461,
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
+      },
+      {
+        "path": "rod-space-playtime.js",
+        "bytes": 9161,
+        "sha256": "cd60ecb09d3cbcf7a2dd77fe3ec58933f1e63068d6665fd79cd8c4582957b6e0"
       }
     ],
-    "bytes": 4070303,
-    "version": "436b7bad91f05e25"
+    "bytes": 4079545,
+    "version": "336de0b4f6d19933"
   }
 };

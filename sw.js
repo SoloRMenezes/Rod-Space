@@ -1,10 +1,10 @@
-importScripts('./offline-catalog.js?v=22');
-const SHELL = 'rod-shell-20261207-relic-full';
+importScripts('./offline-catalog.js?v=23');
+const SHELL = 'rod-shell-playtime-v1';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
 const META = absolute('__offline_metadata__');
-const shellFiles = ['./','index.html','party.html','arcade.html','arcade.css','arcade-immersive.css','arcade-core.js','arcade-puzzles.js','arcade-action.js','arcade-party.js','arcade-init.js','rod-space-account.js','site-theme.js','offline.js','offline-catalog.js','assets/vendor/tailwind.js','assets/vendor/lucide.js','assets/rod-space-shell.css','assets/rod-space-shell.js','assets/game-art/2048-game.jpg','assets/game-art/3d-drift-cover.jpg','assets/game-art/backrooms-cover.jpg','assets/game-art/blackjack-cover.jpg','assets/game-art/bookshelf-board.jpg','assets/game-art/card-wars-episode.jpg','assets/game-art/cards-against-cover.jpg','assets/game-art/counter-cover.jpg','assets/game-art/cape-fighter-cover.jpg','assets/game-art/darts-cover.jpg','assets/game-art/dots-boxes-cover.jpg','assets/game-art/double-take-cover.jpg','assets/game-art/dungeons-and-dragons-cover.jpg','assets/game-art/fidget-roulette-screenshot.jpg','assets/game-art/force-pad-cover.jpg','assets/game-art/headsup-party.jpg','assets/game-art/hood-brawlers-cover.jpg','assets/game-art/impostor-cover.jpg','assets/game-art/ladders-board.jpg','assets/game-art/millionaire-cover.jpg','assets/game-art/minesweeper-game.jpg','assets/game-art/monster-duel-cover.jpg?v=20261204','assets/game-art/multiplayer-test-cover.jpg','assets/game-art/nextup-cover.jpg','assets/game-art/nicos-nextbots-cover.jpg','assets/game-art/orbit-boss-cover.jpg?v=20261204','assets/game-art/pac-man-3d-screenshot.jpg','assets/game-art/piano-cover.jpg','assets/game-art/planet-architect-cover.jpg','assets/game-art/pong-cover.jpg?v=20261204','assets/game-art/reaction-screenshot.jpg','assets/game-art/relic-rush-cover.jpg','assets/game-art/shit-spiral-cover.jpg','assets/game-art/sidequests-cover.jpg','assets/game-art/sling-champ-cover.jpg','assets/game-art/slot-machine-screenshot.jpg','assets/game-art/snake-arena.jpg','assets/game-art/solos-rng-cover.jpg','assets/game-art/theft-cover.jpg','assets/game-art/tic-tac-toe-cover.jpg','assets/game-art/tilt-maze-cover.jpg','assets/game-art/truth-or-dare-cover.jpg','assets/game-art/two-fingers-cover.jpg','assets/game-art/typing-game.jpg','assets/game-art/uno-table.jpg','assets/game-art/web-weavers-cover.jpg?v=20261204','assets/game-art/whos-more-likely-cover.jpg','assets/game-art/wordle-game.jpg','assets/game-art/would-you-rather-cover.jpg'];
+const shellFiles = ['./','index.html','party.html','arcade.html','arcade.css','arcade-immersive.css','arcade-core.js','arcade-puzzles.js','arcade-action.js','arcade-party.js','arcade-init.js','rod-space-account.js','rod-space-playtime.js','site-theme.js','offline.js','offline-catalog.js','assets/vendor/tailwind.js','assets/vendor/lucide.js','assets/rod-space-shell.css','assets/rod-space-shell.js','assets/game-art/2048-game.jpg','assets/game-art/3d-drift-cover.jpg','assets/game-art/backrooms-cover.jpg','assets/game-art/blackjack-cover.jpg','assets/game-art/bookshelf-board.jpg','assets/game-art/card-wars-episode.jpg','assets/game-art/cards-against-cover.jpg','assets/game-art/counter-cover.jpg','assets/game-art/cape-fighter-cover.jpg','assets/game-art/darts-cover.jpg','assets/game-art/dots-boxes-cover.jpg','assets/game-art/double-take-cover.jpg','assets/game-art/dungeons-and-dragons-cover.jpg','assets/game-art/fidget-roulette-screenshot.jpg','assets/game-art/force-pad-cover.jpg','assets/game-art/headsup-party.jpg','assets/game-art/hood-brawlers-cover.jpg','assets/game-art/impostor-cover.jpg','assets/game-art/ladders-board.jpg','assets/game-art/millionaire-cover.jpg','assets/game-art/minesweeper-game.jpg','assets/game-art/monster-duel-cover.jpg?v=20261204','assets/game-art/multiplayer-test-cover.jpg','assets/game-art/nextup-cover.jpg','assets/game-art/nicos-nextbots-cover.jpg','assets/game-art/orbit-boss-cover.jpg?v=20261204','assets/game-art/pac-man-3d-screenshot.jpg','assets/game-art/piano-cover.jpg','assets/game-art/planet-architect-cover.jpg','assets/game-art/pong-cover.jpg?v=20261204','assets/game-art/reaction-screenshot.jpg','assets/game-art/relic-rush-cover.jpg','assets/game-art/shit-spiral-cover.jpg','assets/game-art/sidequests-cover.jpg','assets/game-art/sling-champ-cover.jpg','assets/game-art/slot-machine-screenshot.jpg','assets/game-art/snake-arena.jpg','assets/game-art/solos-rng-cover.jpg','assets/game-art/theft-cover.jpg','assets/game-art/tic-tac-toe-cover.jpg','assets/game-art/tilt-maze-cover.jpg','assets/game-art/truth-or-dare-cover.jpg','assets/game-art/two-fingers-cover.jpg','assets/game-art/typing-game.jpg','assets/game-art/uno-table.jpg','assets/game-art/web-weavers-cover.jpg?v=20261204','assets/game-art/whos-more-likely-cover.jpg','assets/game-art/wordle-game.jpg','assets/game-art/would-you-rather-cover.jpg'];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(SHELL);
   await cache.addAll(shellFiles.map(absolute));
@@ -65,6 +65,19 @@ self.addEventListener('message', e => {
     } catch(error) {port.postMessage({error:error.name==='QuotaExceededError'?'Not enough device storage. Offload a game and try again.':error.message});}
   })());
 });
+async function withPlaytimeTracker(response, url, item) {
+  if (!response.headers.get('content-type')?.includes('html')) return response;
+  const html = await response.text();
+  if (html.includes('rod-space-playtime.js')) return new Response(html, {status: response.status, headers: response.headers});
+  const relative = url.pathname.slice(BASE.pathname.length);
+  const game = relative === 'arcade.html' ? 'arcade' : relative === '' || relative === 'index.html' || relative === 'party.html' ? 'catalog' : item.id;
+  if (!/^[a-zA-Z0-9_-]+$/.test(game || '')) return new Response(html, {status: response.status, headers: response.headers});
+  const tag = '<script defer src="' + absolute('rod-space-playtime.js') + '" data-game="' + game + '"></script>';
+  const updated = /<\/body\s*>/i.test(html) ? html.replace(/<\/body\s*>/i, tag + '$&') : html + tag;
+  const headers = new Headers(response.headers);
+  headers.delete('content-length'); headers.delete('content-encoding');
+  return new Response(updated, {status: response.status, headers});
+}
 self.addEventListener('fetch', e => {
   const url=new URL(e.request.url);
   if(e.request.method!=='GET'||url.origin!==BASE.origin||!url.pathname.startsWith(BASE.pathname)) return;
@@ -95,7 +108,7 @@ self.addEventListener('fetch', e => {
           }
           return new Response(bytes,{headers:hit.headers});
         }
-        return hit;
+        return e.request.mode==='navigate' ? withPlaytimeTracker(hit, url, item) : hit;
       }
     }
     try {return await fetch(e.request);} catch(error) {

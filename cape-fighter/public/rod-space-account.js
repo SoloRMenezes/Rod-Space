@@ -515,7 +515,7 @@
       }
     } catch {}
     for (const key of new Set([...localKeys, ...remoteByKey.keys()])) {
-      if (!/^[a-zA-Z0-9._-]{1,100}$/.test(key) || key.startsWith("sync.")) continue;
+      if (!/^[a-zA-Z0-9._-]{1,100}$/.test(key) || key.startsWith("sync.") || key.startsWith("playtime-v1.")) continue;
       const remote = remoteByKey.get(key);
       const localRaw = localStorage.getItem("rodspace.arcade." + key);
       const localTime = Number(localStorage.getItem("rodspace.arcade.sync." + key)) || 0;
