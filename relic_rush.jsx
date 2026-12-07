@@ -237,7 +237,14 @@ const { useState, useEffect, useRef } = React;
       return <svg className={className} fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>;
     }
 
-    function Shop({ upgrades, crystals, onPurchase, cosmetics, onBuyCosmetic, onEquipCosmetic, expansionOwned, onBuyExpansion, onClose }) {
+    function Wallet({ className, crystals, unlimitedAllowed, unlimited, onToggle, shop=false }) {
+      const content=<><Icon name="coins"/><strong>{unlimited?"∞":crystals.toLocaleString()}</strong>{shop?<span>crystals</span>:" crystals"}</>;
+      const props={className};
+      if(unlimitedAllowed)return <button type="button" {...props} aria-label={unlimited?"Restore normal crystal balance":"Enable unlimited crystals"} aria-pressed={unlimited} onClick={onToggle}>{content}</button>;
+      return shop?<div {...props}>{content}</div>:<span {...props}>{content}</span>;
+    }
+
+    function Shop({ upgrades, crystals, unlimitedAllowed, unlimited, onToggle, onPurchase, cosmetics, onBuyCosmetic, onEquipCosmetic, expansionOwned, onBuyExpansion, onClose }) {
       const [activeTab,setActiveTab]=useState("upgrades");
       function product(item) {
         const skin=item.type==="skin";
@@ -254,7 +261,7 @@ const { useState, useEffect, useRef } = React;
         </button>;
       }
       return <section id="shop-panel" className="rr-shop">
-        <header className="rr-shop-header"><div><p className="rr-eyebrow">Between expeditions</p><h2>Loadout & shop</h2><p>Permanent upgrades. New worlds. Your next run.</p></div><div className="rr-balance"><Icon name="coins"/><strong>{crystals.toLocaleString()}</strong><span>crystals</span></div></header>
+        <header className="rr-shop-header"><div><p className="rr-eyebrow">Between expeditions</p><h2>Loadout & shop</h2><p>Permanent upgrades. New worlds. Your next run.</p></div><Wallet className="rr-balance" crystals={crystals} unlimitedAllowed={unlimitedAllowed} unlimited={unlimited} onToggle={onToggle} shop/></header>
         <div className="rr-shop-tabs" role="tablist" aria-label="Loadout sections">
           <button type="button" role="tab" aria-selected={activeTab==="upgrades"} onClick={()=>setActiveTab("upgrades")}>Upgrades</button>
           <button type="button" role="tab" aria-selected={activeTab==="cosmetics"} onClick={()=>setActiveTab("cosmetics")}>Worlds & trails</button>
@@ -1955,6 +1962,10 @@ const { useState, useEffect, useRef } = React;
       const [screen, setScreen] = useState("start");
       const [saveView, setSaveView] = useState({scope:0,ready:false,status:"Connecting to account…",data:RelicRushSaves.blank()});
       const saveRef = useRef(null);
+      const [unlimitedScope,setUnlimitedScope]=useState(null);
+      const unlimitedAllowed=saveView.ready && saveView.unlimitedAllowed===true;
+      const unlimited=unlimitedAllowed && unlimitedScope===saveView.scope;
+      const toggleUnlimited=()=>{if(unlimitedAllowed)setUnlimitedScope(prev=>prev===saveView.scope?null:saveView.scope);};
       const {crystals, upgrades, cosmetics, highScore, expansionOwned} = saveView.data;
       const [gameActive, setGameActive] = useState(false);
       const [paused, setPaused] = useState(false);
@@ -1986,14 +1997,16 @@ const { useState, useEffect, useRef } = React;
         const store = RelicRushSaves.connect({upgrades:shopItems,items:[...skinsList,...trailsList],expansionCost:EXPANSION_COST}, next => {
           if (previousScope !== next.scope) {
             previousScope = next.scope;
+            setUnlimitedScope(null);
             setGameActive(false); setPaused(false); setLevelUpChoices(null); setScreen("start");
           }
+          if(!next.unlimitedAllowed)setUnlimitedScope(null);
           setSaveView(next);
         });
         saveRef.current = store;
         return () => {store.dispose(); saveRef.current = null;};
       }, []);
-      const updateSave = op => saveRef.current?.dispatch(saveView.scope,op);
+      const updateSave = op => saveRef.current?.dispatch(saveView.scope,{...op,unlimited:unlimited&&["upgrade","buy","expansion"].includes(op.type)});
 
       useEffect(() => { sfx.setMute(isMuted); }, [isMuted]);
 
@@ -2089,7 +2102,7 @@ const { useState, useEffect, useRef } = React;
           <div className="rr-frame">
 
             {screen==="start"&&<section className="rr-menu">
-              <header className="rr-menu-header"><span>Survival roguelite</span><div className="rr-menu-tools"><span className="rr-menu-wallet"><Icon name="coins"/><strong>{crystals.toLocaleString()}</strong> crystals</span><button type="button" className="rr-icon-button" aria-label={isMuted?"Unmute sound":"Mute sound"} aria-pressed={isMuted} onClick={toggleMute}><Icon name={isMuted?"volumex":"volume2"}/></button></div></header>
+              <header className="rr-menu-header"><span>Survival roguelite</span><div className="rr-menu-tools"><Wallet className="rr-menu-wallet" crystals={crystals} unlimitedAllowed={unlimitedAllowed} unlimited={unlimited} onToggle={toggleUnlimited}/><button type="button" className="rr-icon-button" aria-label={isMuted?"Unmute sound":"Mute sound"} aria-pressed={isMuted} onClick={toggleMute}><Icon name={isMuted?"volumex":"volume2"}/></button></div></header>
               <div className="rr-menu-body">
                 <div className="rr-menu-copy"><p className="rr-eyebrow">One mech. An endless swarm.</p><h1>RELIC<br/>RUSH<span>.</span></h1><p className="rr-intro">Keep moving. Collect relics. Build a loadout that can survive the next wave.</p>
                   <div className="rr-menu-actions"><button type="button" className="rr-button rr-primary" disabled={!saveView.ready} onClick={handleStartGame}><Icon name="play"/>Start expedition</button><button type="button" className="rr-button rr-secondary" disabled={!saveView.ready} onClick={handleOpenShop}>Loadout & shop</button></div>
@@ -2108,7 +2121,10 @@ const { useState, useEffect, useRef } = React;
             {screen === "shop" && (
               <Shop
                 upgrades={upgrades}
-                crystals={crystals}
+                crystals={unlimited?Infinity:crystals}
+                unlimitedAllowed={unlimitedAllowed}
+                unlimited={unlimited}
+                onToggle={toggleUnlimited}
                 onPurchase={handleBuyUpgrade}
                 cosmetics={cosmetics}
                 onBuyCosmetic={handleBuyCosmetic}

@@ -1,3 +1,4 @@
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const {
   useState,
   useEffect,
@@ -647,9 +648,35 @@ function Icon({
     d: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
   }));
 }
+function Wallet({
+  className,
+  crystals,
+  unlimitedAllowed,
+  unlimited,
+  onToggle,
+  shop = false
+}) {
+  const content = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icon, {
+    name: "coins"
+  }), /*#__PURE__*/React.createElement("strong", null, unlimited ? "∞" : crystals.toLocaleString()), shop ? /*#__PURE__*/React.createElement("span", null, "crystals") : " crystals");
+  const props = {
+    className
+  };
+  if (unlimitedAllowed) return /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, props, {
+    "aria-label": unlimited ? "Restore normal crystal balance" : "Enable unlimited crystals",
+    "aria-pressed": unlimited,
+    onClick: onToggle
+  }), content);
+  return shop ? /*#__PURE__*/React.createElement("div", props, content) : /*#__PURE__*/React.createElement("span", props, content);
+}
 function Shop({
   upgrades,
   crystals,
+  unlimitedAllowed,
+  unlimited,
+  onToggle,
   onPurchase,
   cosmetics,
   onBuyCosmetic,
@@ -702,11 +729,14 @@ function Shop({
     className: "rr-shop-header"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
     className: "rr-eyebrow"
-  }, "Between expeditions"), /*#__PURE__*/React.createElement("h2", null, "Loadout & shop"), /*#__PURE__*/React.createElement("p", null, "Permanent upgrades. New worlds. Your next run.")), /*#__PURE__*/React.createElement("div", {
-    className: "rr-balance"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: "coins"
-  }), /*#__PURE__*/React.createElement("strong", null, crystals.toLocaleString()), /*#__PURE__*/React.createElement("span", null, "crystals"))), /*#__PURE__*/React.createElement("div", {
+  }, "Between expeditions"), /*#__PURE__*/React.createElement("h2", null, "Loadout & shop"), /*#__PURE__*/React.createElement("p", null, "Permanent upgrades. New worlds. Your next run.")), /*#__PURE__*/React.createElement(Wallet, {
+    className: "rr-balance",
+    crystals: crystals,
+    unlimitedAllowed: unlimitedAllowed,
+    unlimited: unlimited,
+    onToggle: onToggle,
+    shop: true
+  })), /*#__PURE__*/React.createElement("div", {
     className: "rr-shop-tabs",
     role: "tablist",
     "aria-label": "Loadout sections"
@@ -2988,6 +3018,12 @@ function App() {
     data: RelicRushSaves.blank()
   });
   const saveRef = useRef(null);
+  const [unlimitedScope, setUnlimitedScope] = useState(null);
+  const unlimitedAllowed = saveView.ready && saveView.unlimitedAllowed === true;
+  const unlimited = unlimitedAllowed && unlimitedScope === saveView.scope;
+  const toggleUnlimited = () => {
+    if (unlimitedAllowed) setUnlimitedScope(prev => prev === saveView.scope ? null : saveView.scope);
+  };
   const {
     crystals,
     upgrades,
@@ -3037,11 +3073,13 @@ function App() {
     }, next => {
       if (previousScope !== next.scope) {
         previousScope = next.scope;
+        setUnlimitedScope(null);
         setGameActive(false);
         setPaused(false);
         setLevelUpChoices(null);
         setScreen("start");
       }
+      if (!next.unlimitedAllowed) setUnlimitedScope(null);
       setSaveView(next);
     });
     saveRef.current = store;
@@ -3050,7 +3088,10 @@ function App() {
       saveRef.current = null;
     };
   }, []);
-  const updateSave = op => saveRef.current?.dispatch(saveView.scope, op);
+  const updateSave = op => saveRef.current?.dispatch(saveView.scope, {
+    ...op,
+    unlimited: unlimited && ["upgrade", "buy", "expansion"].includes(op.type)
+  });
   useEffect(() => {
     sfx.setMute(isMuted);
   }, [isMuted]);
@@ -3171,11 +3212,13 @@ function App() {
     className: "rr-menu-header"
   }, /*#__PURE__*/React.createElement("span", null, "Survival roguelite"), /*#__PURE__*/React.createElement("div", {
     className: "rr-menu-tools"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "rr-menu-wallet"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    name: "coins"
-  }), /*#__PURE__*/React.createElement("strong", null, crystals.toLocaleString()), " crystals"), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement(Wallet, {
+    className: "rr-menu-wallet",
+    crystals: crystals,
+    unlimitedAllowed: unlimitedAllowed,
+    unlimited: unlimited,
+    onToggle: toggleUnlimited
+  }), /*#__PURE__*/React.createElement("button", {
     type: "button",
     className: "rr-icon-button",
     "aria-label": isMuted ? "Unmute sound" : "Mute sound",
@@ -3239,7 +3282,10 @@ function App() {
     onClick: handleResetProgress
   }, "Reset all progress")))), screen === "shop" && /*#__PURE__*/React.createElement(Shop, {
     upgrades: upgrades,
-    crystals: crystals,
+    crystals: unlimited ? Infinity : crystals,
+    unlimitedAllowed: unlimitedAllowed,
+    unlimited: unlimited,
+    onToggle: toggleUnlimited,
     onPurchase: handleBuyUpgrade,
     cosmetics: cosmetics,
     onBuyCosmetic: handleBuyCosmetic,

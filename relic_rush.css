@@ -104,3 +104,5 @@ button{font:inherit;cursor:pointer}button:disabled{cursor:default}
 .rr-dialog [class*="text-yellow-4"]{color:var(--theme-primary)}.rr-dialog button[class*="bg-yellow-4"]{background:var(--theme-primary);color:#12170c}.rr-dialog [class*="text-slate-4"],.rr-dialog [class*="text-slate-5"]{color:var(--theme-muted)}.font-display{font-family:inherit}
 
 .rr-relic-options{grid-auto-rows:minmax(160px,auto)}.rr-dialog .rr-relic-card{min-height:160px}
+
+button.rr-menu-wallet,button.rr-balance{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}button.rr-menu-wallet:focus-visible,button.rr-balance:focus-visible{outline:2px solid var(--theme-primary);outline-offset:5px;border-radius:4px}
