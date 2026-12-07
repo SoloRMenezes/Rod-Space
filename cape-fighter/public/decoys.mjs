@@ -1,6 +1,6 @@
 import * as T from './vendor/three.js';
 import {DECOY_LEVEL} from './weapons.mjs?v=20261207-shield';
-import {t as text} from './language.mjs';
+import {t as text} from './language.mjs?v=20261207-stall';
 
 const alerts=['','正在被导弹锁定','敌方导弹已锁定','来袭导弹'];
 export function defenseDisplay(onDeploy){

@@ -2,29 +2,29 @@ import {MODES, modeById, isTeamMode, describeSize, humanCapacity} from './modes.
 import {modeLabel, modeBlurb, modeTag} from './mode-labels.mjs?v=20261207-shield';
 import {catalogView} from './catalog-view.mjs?v=20261207-cover';
 import {fieldGuide} from './field-guide.mjs';
-import {T,world,plane,opponent,updateSurfaces,preloadFighter} from './scene.mjs?v=20261207-shield';
-import {clamp,ground,models,availableLevel,maxHP,perks,flightVelocity,engineOutput,damageBankBias} from './sim.mjs?v=20261207-shield';
-import {makeCockpit} from './cockpit.mjs?v=20261207-shield';
+import {T,world,plane,opponent,updateSurfaces,preloadFighter} from './scene.mjs?v=20261207-stall';
+import {clamp,ground,models,availableLevel,maxHP,perks,flightVelocity,engineOutput,damageBankBias} from './sim.mjs?v=20261207-stall';
+import {makeCockpit} from './cockpit.mjs?v=20261207-stall';
 import {FlightTimeline} from './timeline.mjs';
-import {setupChart} from './chart.mjs';
-import {Pilot} from './pilot.mjs?v=20261207-shield';
+import {setupChart} from './chart.mjs?v=20261207-stall';
+import {Pilot} from './pilot.mjs?v=20261207-stall';
 import {hiveSystem,energyStyle,loadouts,activeLoadout,locksOn,patternText,roles,weaponNotes} from './weapons.mjs?v=20261207-shield';
 import {cloakVisible,combatSystem,shieldCapacity} from './combat.mjs';
-import {FlightLoad,edgeMotionBlur} from './immersion.mjs?v=20261207-shield';
+import {FlightLoad,edgeMotionBlur} from './immersion.mjs?v=20261207-stall';
 import {crashEffects} from './effects.mjs?v=20261207-shield';
 import {SOUND_SPEED,XP_PER_LEVEL,MAX_LEVEL,horizontalHeading,legacyLevel,wrapAngle} from './aircraft.mjs';
 import {airspaceTime,environmentAt} from './environment.mjs';
 import {avionics,opticNames} from './avionics.mjs';
 import {sensorViews} from './sensors.mjs';
-import {faultDisplay,showLoadout,showPerformance,showCatalogData,sketch} from './instruments.mjs?v=20261207-shield';
-import {FlightAudio} from './flight-audio.mjs?v=20261207-shield';
+import {faultDisplay,showLoadout,showPerformance,showCatalogData,sketch} from './instruments.mjs?v=20261207-stall';
+import {FlightAudio} from './flight-audio.mjs?v=20261207-stall';
 import {condensation} from './condensation.mjs';
-import {decoyVisual,defenseDisplay} from './decoys.mjs?v=20261207-shield';
+import {decoyVisual,defenseDisplay} from './decoys.mjs?v=20261207-stall';
 import {setThrust} from './finish.mjs';
-import {flightRecords} from './records.mjs?v=20261207-shield';
-import {connect, clearFlightResume} from './net.mjs?v=20261207-shield2';
-import {t, englishText, feedText, pilotName, rankedPilot} from './language.mjs';
-import {setupManual, refreshManual} from './manual.mjs';
+import {flightRecords} from './records.mjs?v=20261207-stall';
+import {connect, clearFlightResume} from './net.mjs?v=20261207-stall';
+import {t, englishText, feedText, pilotName, rankedPilot} from './language.mjs?v=20261207-stall';
+import {setupManual, refreshManual} from './manual.mjs?v=20261207-stall';
 import {turnInput, pitchInput, speedInput, mergeAxis, relativeAxis, invertAxis} from './controls.mjs';
 import {startRoll, rollStep, visualBank, swipeRoll} from './roll.mjs?v=20261207-shield';
 import {trafficMarkers} from './traffic.mjs';
@@ -727,8 +727,8 @@ function sync(s){timeline.push(s);state=s;snapAt=performance.now();let me=s.plan
  $('verticalRead').textContent=(vy>1?'↑ ':vy< -1?'↓ ':'')+Math.round(Math.abs(vy))+' m/s';
  const course=(360-horizontalHeading(me)*180/Math.PI)%360;
  Array.from($('compass').children).forEach((el,i)=>el.textContent=String((Math.round(course)+(i-1)*10+360)%360).padStart(3,'0')+'°');
- $('stallWarn').hidden=!(me.stall>.20);
- $('stallWarn').textContent=me.stall>.62?t('失速下坠','STALL · SINKING'):t('低速失升力','LOW LIFT');
+ $('stallWarn').hidden=!(me.stall>.20||engineOutput(me)===0);
+ $('stallWarn').textContent=me.stall>.62?t('失速下坠','STALL · SINKING'):engineOutput(me)===0?t('发动机关闭','ENGINE OFF'):t('低速失升力','LOW LIFT');
  const charging=!!me.quickCharge&&current.pattern==='lance'&&!me.dead;
  $('chargeArc').hidden=!charging;
  if(charging)$('chargeArc').style.setProperty('--charged',clamp(1-(me.chargeUntil-s.t)/current.charge,0,1)*360+'deg');
@@ -957,7 +957,7 @@ function frame(now){requestAnimationFrame(frame);if(playing&&round)updateRoundHu
  updateRingShield(m,m.visible&&(p.spawnShield>0||skill==='shield'&&p.shield>0)&&!p.dead&&!ownSeat,clock);
  for(const glass of m.userData.canopies)glass.visible=p.wreck?.cause!=='pilot'&&(p.id!==id||!seated);
  if(!first||p.id!==id||p.dead)updateSurfaces(m,p,pose,dt);
- setThrust(m,(p.power+1)*engineOutput(p)-1,!p.dead&&!belowSurface(pose),clock,conditions.moonless,skill,p.speed)}
+ setThrust(m,(p.power+1)*engineOutput(p)-1,!p.dead&&engineOutput(p)>0&&!belowSurface(pose),clock,conditions.moonless,skill,p.speed)}
  for(let [pid,m] of drawn)if(!live.has(pid)){cloakSweep(m,0);releaseFighterVisual(m);scene.remove(m);drawn.delete(pid);traffic.remove(pid)}
  let own=drawn.get(id);
  const modelLoad=$('modelLoad'),loadState=own.userData.modelLoadState;

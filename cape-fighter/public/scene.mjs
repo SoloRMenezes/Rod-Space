@@ -6,7 +6,7 @@ import {atmosphere} from './weather.mjs';
 import {environmentAt} from './environment.mjs';
 import {energyStyle,loadouts} from './weapons.mjs?v=20261207-shield';
 import {buildLandscape} from './landscape.mjs?v=20261207-cover';
-import {models} from './sim.mjs?v=20261207-shield';
+import {models} from './sim.mjs?v=20261207-stall';
 import {wingPaint,fuselagePaint,exhaust} from './finish.mjs';
 import {registerFighterVisual,updateFighterReflections,warmFighter} from './fighter-meshes.mjs?v=20261207-cover';
 export {T};

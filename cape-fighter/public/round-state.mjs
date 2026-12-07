@@ -1,6 +1,6 @@
 // Round bookkeeping for the shared airspace: who is allowed in, and what happens
 // when a round ends and everybody goes back to tier 1.
-import {resetRound} from './sim.mjs?v=20261207-shield';
+import {resetRound} from './sim.mjs?v=20261207-stall';
 import {describe, phaseAt, roundEnded, JOINING, DEFAULT_TIMING} from './rounds.mjs';
 
 // The per-plane reset lives in sim.mjs next to the other state helpers, so the

@@ -1,6 +1,6 @@
 import {ground,HALF,fields,fieldById,sites,roads} from './geography.mjs';
 import {horizontalHeading} from './aircraft.mjs';
-import {t} from './language.mjs';
+import {t} from './language.mjs?v=20261207-stall';
 const $=id=>document.getElementById(id),extent=2*HALF;
 const ratio=v=>(v+HALF)/extent;
 const courses=['北','东北','东','东南','南','西南','西','西北'];

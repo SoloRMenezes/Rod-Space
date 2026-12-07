@@ -1,6 +1,6 @@
 import {modeById, isTeamMode, botFill} from './modes.mjs?v=20261207-shield';
-import {ModeMatch} from './round-state.mjs?v=20261207-shield2';
-import {Arena, DT, applyControl, fillBots} from './sim.mjs?v=20261207-shield';
+import {ModeMatch} from './round-state.mjs?v=20261207-stall';
+import {Arena, DT, applyControl, fillBots} from './sim.mjs?v=20261207-stall';
 import {WIRE_VERSION, unpackSnapshot} from './wire.mjs?v=20261207-shield';
 import {apiUrl} from './backend.mjs';
 

@@ -1,4 +1,4 @@
-import {clamp,flightVelocity,moveAircraft,turnVelocity,HALF,MAX_BANK} from './sim.mjs?v=20261207-shield';
+import {clamp,flightVelocity,moveAircraft,turnVelocity,HALF,MAX_BANK} from './sim.mjs?v=20261207-stall';
 import {wrapAngle} from './aircraft.mjs';
 import {ENGINE_STUTTER_AT} from './damage.mjs?v=20261207-shield';
 
@@ -44,7 +44,7 @@ export class Pilot{
   if(!p||p.dead||server.dead||Math.hypot(server.x-p.x,server.y-p.y,server.z-p.z)>160){
    this.reset(server);return this.pose
   }
-  p.rainDrive=server.rainDrive;p.level=server.level;p.mods=server.mods;p.damage=server.damage;p.dragged=server.dragged;p.boost=Math.max(0,(server.boost??0)-age);
+  p.verticalStall=Boolean(server.verticalStall);p.rainDrive=server.rainDrive;p.level=server.level;p.mods=server.mods;p.damage=server.damage;p.dragged=server.dragged;p.boost=Math.max(0,(server.boost??0)-age);
   p.rushLeft=Math.max(0,(server.rushLeft??0)-age);
   p.handlingLeft=Math.max(0,(server.handlingLeft??0)-age);
   p.brakeLeft=Math.max(0,(server.brakeLeft??0)-age);

@@ -1,6 +1,6 @@
 // Turns the flight manual's reference list into collapsible sections so the
 // dialog opens short. Content is untouched; only presentation changes.
-import {t} from './language.mjs';
+import {t} from './language.mjs?v=20261207-stall';
 
 const SECTIONS = [
   ['basics', '基础操作', 'Basics'],

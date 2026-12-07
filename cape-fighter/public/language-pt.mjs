@@ -454,4 +454,5 @@ export const portuguese = {
   "与其他玩家同场竞技": "Participe da partida com outros jogadores.",
   "人机": "Bots",
   "与 AI 进行本地比赛": "Jogue localmente contra IA.",
+  "发动机关闭": "MOTOR DESLIGADO",
 }

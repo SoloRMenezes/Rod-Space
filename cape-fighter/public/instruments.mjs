@@ -1,10 +1,10 @@
 import {fieldGuide} from './field-guide.mjs';
 import {hasPropeller,models} from './aircraft.mjs';
 import {avionics,opticNames} from './avionics.mjs';
-import {maxHP,moveAircraft} from './sim.mjs?v=20261207-shield';
+import {maxHP,moveAircraft} from './sim.mjs?v=20261207-stall';
 import {loadouts,patternText,roles,weaponNotes,DECOY_LEVEL,DECOY_COUNT} from './weapons.mjs?v=20261207-shield';
 import {combatSystem,shieldCapacity} from './combat.mjs';
-import {t,englishText} from './language.mjs';
+import {t,englishText} from './language.mjs?v=20261207-stall';
 import {DAMAGE_CAUTION,severeDamage} from './damage.mjs?v=20261207-shield';
 
 const parts=[

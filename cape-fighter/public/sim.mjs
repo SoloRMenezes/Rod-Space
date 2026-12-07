@@ -66,7 +66,7 @@ function resetDefense(p){
  p.decoyReady=0;p.decoyWindow=null;p.threat=0;p.deployDecoy=false
  p.hiveNext=null;p.sweepEmptyAt=null;p.handlingLeft=0;p.shieldArmed=false;p.shieldHitAt=-10;p.shield=0;p.skillUntil=0;p.skillReady=0;p.deploySkill=false;
  p.cloaked=false;p.cloakStarts=0;p.boost=0;p.reversal=null;p.rushLeft=0;p.brakeLeft=0;
- p.dive=null;p.stall=0;p.sink=0;
+ p.dive=null;p.stall=0;p.sink=0;p.verticalStall=false;
  p.beamContacts=null;p.burst=null;p.volleyIndex=0;p.gunHold=0;p.floatReady=0;p.specialReady=0;p.rackHalf=false;p.chargeUntil=0;
  p.jammedUntil=0;p.dragged=false;p.chargeArmed=false;p.blackout=null;p.phaseJump=null;p.rainDrive=false;p.waterReady=0;
 }
@@ -197,7 +197,11 @@ export function moveAircraft(p,u,dt){
  if(submerged)u=diveControls(p,u);
  const wingLoss=Math.max(d.leftWing,d.rightWing);
  const stallSpeed=m.speed*(.44+.23*wingLoss+.07*d.hull+.055*Math.abs(Math.sin(p.bank)));
- const loss=submerged?0:clamp((1-p.speed/(stallSpeed*(handling?.stall??1)))*2.7,0,1);
+ const climbAngle=Math.sin(p.pitch);
+ const recovering=Number.isFinite(u.pitchTarget)?Math.sin(u.pitchTarget)<=.30:u.pitch<=0;
+ if(submerged||climbAngle<=.10&&recovering)p.verticalStall=false;
+ else if(climbAngle>=.96&&p.speed<stallSpeed*.90)p.verticalStall=true;
+ const loss=submerged?0:Math.max(p.verticalStall?1:0,clamp((1-p.speed/(stallSpeed*(handling?.stall??1)))*2.7,0,1));
  p.stall=(p.stall??0)+(loss-(p.stall??0))*(-Math.expm1(-dt*(loss>0?2.9:2.1)));
  const authority=1-.92*p.stall;
  // For a human, `u.bank` is the commanded bank angle in radians (Pilot.steer
@@ -211,7 +215,8 @@ export function moveAircraft(p,u,dt){
  p.yaw=wrapAngle(p.yaw+turnVelocity(p,u.turn,turnBank)*(handling?.yaw??1)*(p.brakeLeft>0?1.8:1)*authority*dt*(submerged?.58:1));
  const pitchRate=m.pitchRate*(handling?.pitch??1)*authority*damagedResponse(.46*d.tail+.12*wingLoss);
  const rise=Number.isFinite(u.pitchTarget)?approach(wrapAngle(u.pitchTarget-p.pitch),pitchRate,dt):u.pitch*pitchRate*dt;
- p.pitch=wrapAngle(p.pitch+rise-.60*p.stall*dt*Math.cos(p.pitch));
+ const noseDown=p.verticalStall?Math.sign(Math.cos(p.pitch)||1)*Math.max(.70,Math.abs(Math.cos(p.pitch))):Math.cos(p.pitch);
+ p.pitch=wrapAngle(p.pitch+rise-(p.verticalStall?1.05:.60)*p.stall*dt*noseDown);
  p.bank=wrapAngle(p.bank+dt*p.stall*(d.leftWing-d.rightWing)*.8);
  p.power=p.bot?u.throttle:clamp(p.power+u.throttle*dt*.7,-1,1);
  const wetDrive=p.level===13&&p.rainDrive;
@@ -219,17 +224,25 @@ export function moveAircraft(p,u,dt){
  p.enginePhase=d.engine>=ENGINE_STUTTER_AT?((p.enginePhase??0)+dt*(3.1+2.0*d.engine))%(Math.PI*2):0;
  const climbLoad=submerged?0:clamp((Math.sin(p.pitch)-.85)/.145,0,1);
  const engineFactor=engineOutput(p)*(p.dragged?.61:1);
- const climbDrive=1-climbLoad;
+ const climbDrive=p.verticalStall?0:1-climbLoad;
  const boosted=p.boost>0&&(p.boost>.95||p.boost<.65),braking=p.brakeLeft>0;
  if(braking)p.brakeLeft=Math.max(0,p.brakeLeft-dt);
  if(p.boost>0)p.boost=Math.max(0,p.boost-dt);
  const speed=(submerged?Math.max(66,Math.min(146,cleanSpeed*.30)):braking?m.speed*.60:boosted?Math.max(cleanSpeed+p.speed*.18,m.topSpeed*1.16):cleanSpeed)*(wetDrive?1.18:1)*(1+.012*p.mods[2])*engineFactor*climbDrive*damagedResponse(.075*wingLoss+.045*d.hull);
  const change=(speed-p.speed)*(-Math.expm1(-dt*(submerged?3.2:1.06)));
- p.speed+=clamp(change*(boosted?3.5:1),-m.accel*(braking?3.5:1.28)*dt,m.accel*engineFactor*dt*(boosted?3.4:wetDrive?1.35:1));
- const gravityAssist=p.stall*Math.max(0,-Math.sin(p.pitch))*9.8;
- p.speed+=gravityAssist*dt;
- const sinkTarget=p.stall*(30+.16*m.speed)+(engineFactor===0?10:0);
- p.sink=submerged?0:(p.sink??0)+(sinkTarget-(p.sink??0))*(-Math.expm1(-dt*1.25));
+ const engineOff=engineFactor===0;
+ if(engineOff&&!submerged){
+  // With the motor stopped, momentum is exchanged for height and lost to drag.
+  const drag=.06*p.speed+.0012*p.speed*p.speed;
+  p.speed=Math.max(0,p.speed+(-9.81*Math.sin(p.pitch)-drag)*dt);
+ }else{
+  p.speed+=clamp(change*(boosted?3.5:1),-m.accel*(braking?3.5:1.28)*dt,m.accel*engineFactor*dt*(boosted?3.4:wetDrive?1.35:1));
+  if(!submerged)p.speed=Math.max(0,p.speed+9.81*(p.stall*Math.max(0,-Math.sin(p.pitch))-climbLoad*Math.max(0,Math.sin(p.pitch)))*dt);
+ }
+ const sinkTarget=p.stall*(38+.19*m.speed)+(engineOff?12:0)+(p.verticalStall?16:0);
+ const sink=p.sink??0;
+ // Loss of lift accelerates the fall instead of snapping to a downward speed.
+ p.sink=submerged?0:Math.max(0,sink+clamp((sinkTarget-sink)*(-Math.expm1(-dt*1.5)),-18*dt,9.81*dt));
  const v=flightVelocity(p);p.x+=v[0]*dt;p.y+=v[1]*dt;p.z+=v[2]*dt;
  if(p.rushLeft>0)p.rushLeft=Math.max(0,p.rushLeft-dt);
  if(m.amphibious)advanceDive(p);

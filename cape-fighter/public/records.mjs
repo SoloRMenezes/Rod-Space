@@ -1,6 +1,6 @@
-import {models} from './sim.mjs?v=20261207-shield';
+import {models} from './sim.mjs?v=20261207-stall';
 import {legacyLevel,TIER_SCHEMA} from './aircraft.mjs';
-import {language,t} from './language.mjs';
+import {language,t} from './language.mjs?v=20261207-stall';
 const $=id=>document.getElementById(id),prefix='cape-sortie-';
 const sortieKeys={'公共空域':'cape-public-sortie'};
 export function flightRecords(release){

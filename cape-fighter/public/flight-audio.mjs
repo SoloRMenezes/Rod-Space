@@ -1,4 +1,4 @@
-import {engineOutput} from './sim.mjs?v=20261207-shield';
+import {engineOutput} from './sim.mjs?v=20261207-stall';
 import {SOUND_SPEED,hasPropeller,models} from './aircraft.mjs';
 import {energyStyle,loadouts} from './weapons.mjs?v=20261207-shield';
 
