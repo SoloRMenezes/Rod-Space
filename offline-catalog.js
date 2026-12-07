@@ -27757,18 +27757,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "relic_rush.css",
-        "bytes": 5962,
-        "sha256": "0bde24ef98f760ee4eef5a4b8e68caacbca8991c02f4b7c6eed13bcfc2220893"
+        "bytes": 6607,
+        "sha256": "7d16a5b6236effc0cc44c5f101552902df883ac464808cd0a91a06a43c983da4"
       },
       {
         "path": "relic_rush.html",
-        "bytes": 852,
-        "sha256": "6a3ca7e14579532eb45ab80e2eac60a8787fc722e36b16976ceec7ae3dba8d56"
+        "bytes": 884,
+        "sha256": "99eda3976da24d65741bbaa171eef6e36be39cd99173a9ce007ce7f4d593c2d8"
       },
       {
         "path": "relic_rush.js",
-        "bytes": 116526,
-        "sha256": "13d811b45ee26f2e07b215a274ec121bfaf30d7ce04b4673bcd0a06ec3afb343"
+        "bytes": 116431,
+        "sha256": "981f025155c5743bdcea71a98e494732bea18e63dc76d3c5919007ae445ecbbc"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -27776,8 +27776,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 680124,
-    "version": "cc2ce85476172a31"
+    "bytes": 680706,
+    "version": "9394cd3716a32798"
   },
   "slot-machine": {
     "name": "Slot Machine",

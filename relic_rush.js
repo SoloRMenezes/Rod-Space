@@ -3072,7 +3072,7 @@ function App() {
   return /*#__PURE__*/React.createElement("div", {
     className: `relic-theme theme-${cosmetics.equippedSkin} relative w-screen h-screen flex justify-center items-center bg-[#050508] overflow-hidden select-none font-sans`
   }, /*#__PURE__*/React.createElement("div", {
-    className: "relative w-full h-full max-w-[800px] max-h-[1000px] sm:max-h-[700px] border-0 sm:border-2 border-[#1a1a26] bg-[#0c0c10] overflow-hidden flex flex-col shadow-2xl rounded-none sm:rounded-2xl"
+    className: "relic-window relative w-full h-full bg-[#0c0c10] overflow-hidden flex flex-col"
   }, /*#__PURE__*/React.createElement("div", {
     className: "absolute top-4 left-4 right-4 flex justify-between items-center z-50 pointer-events-auto"
   }, screen === "start" && /*#__PURE__*/React.createElement("button", {
@@ -3082,7 +3082,7 @@ function App() {
     name: isMuted ? "volumex" : "volume2",
     className: "w-5 h-5"
   }))), screen === "start" && /*#__PURE__*/React.createElement("div", {
-    className: "absolute inset-0 z-40 bg-[#07070a] flex flex-col justify-between p-6 md:p-10 select-none"
+    className: "relic-launcher absolute inset-0 z-40 bg-[#07070a] flex flex-col justify-between p-6 md:p-10 select-none"
   }, /*#__PURE__*/React.createElement("div", {
     className: "absolute -top-40 left-1/2 -translate-x-1/2 w-80 h-80 bg-yellow-500/10 blur-[120px] rounded-full pointer-events-none"
   }), /*#__PURE__*/React.createElement("div", {
