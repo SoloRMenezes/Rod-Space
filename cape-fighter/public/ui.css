@@ -275,3 +275,5 @@ html[lang=en] .dispatchTitle p{display:none}html[lang=en] .dispatch h1{letter-sp
 #buildStamp{font-size:10.5px;letter-spacing:.06em;color:#7e9490;opacity:.75;
  padding-left:10px;border-left:1px solid #7e949040;white-space:nowrap}
 #buildStamp:empty{display:none}
+
+.modeCard .modeSchedule{grid-column:1/-1;color:#f0b868;font-size:11px;line-height:1.3}

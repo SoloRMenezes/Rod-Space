@@ -1,7 +1,7 @@
 // Names and one-line descriptions for the game modes. Kept apart from modes.mjs
 // because that file is pure rules and runs on the server, while this is display
 // text that the translation layer can reach.
-import {modeById, isTeamMode, describeSize} from './modes.mjs';
+import {modeById, isTeamMode, describeSize} from './modes.mjs?v=20261207-match';
 
 // The Chinese string is the translation key, as everywhere else in this project.
 const LABELS = {
@@ -9,8 +9,8 @@ const LABELS = {
     zh: '混战淘汰',
     en: 'Eliminations',
     blurb: {
-      zh: '所有人自由交战，击落最多的飞行员领先。机型会随击落升级。',
-      en: 'Everyone for themselves. Most eliminations leads. Your aircraft tiers up as you score.',
+      zh: '所有人驾驶 2 级机型，只有一次生命。最后幸存者获胜。',
+      en: 'Everyone flies the tier 2 aircraft. One life only. Last pilot standing wins.',
     },
   },
   duel: {
@@ -49,8 +49,8 @@ const LABELS = {
     zh: 'FFA 自由混战',
     en: 'FFA',
     blurb: {
-      zh: '全员同一机型，没有等级差距。只算击落，纯拼操作。',
-      en: 'Everyone flies the same aircraft with no tier spread. Eliminations only, pure skill.',
+      zh: '击落可升级至 5 级，允许重生。10 分钟内击落最多者获胜。',
+      en: 'Respawn and progress up to tier 5. Most kills after 10 minutes wins.',
     },
   },
 };
@@ -70,6 +70,6 @@ export function modeTag(mode, say = (zh, en) => en) {
   const target = modeById(mode);
   if (isTeamMode(target)) return describeSize(target);
   return target.id === 'ffa'
-    ? say('24 架 · 无等级', '24 aircraft · no tiers')
-    : say('24 架 · 有等级', '24 aircraft · tiers');
+    ? say('24 架 · 最高 5 级', '24 aircraft · tier 5 max')
+    : say('24 架 · 2 级 · 一条命', '24 aircraft · tier 2 · one life');
 }

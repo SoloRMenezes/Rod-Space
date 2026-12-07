@@ -64,11 +64,13 @@ test('teams only match on the same side, and never without sides', () => {
   assert.equal(opposingTeam('blue'), 'red');
 });
 
-test('free-for-all has no tiers', () => {
+test('FFA has capped progression and eliminations has one life', () => {
   const mode = modeById('ffa');
-  assert.equal(mode.progression, false);
-  assert.equal(mode.flatLevel, 1);
-  assert.equal(modeById('elim').progression, true);
+  assert.equal(mode.progression, true);
+  assert.equal(mode.maxLevel, 5);
+  assert.equal(mode.roundMs, 600000);
+  assert.equal(modeById('elim').flatLevel, 2);
+  assert.equal(modeById('elim').singleLife, true);
 });
 
 test('the join screen can label each mode', () => {

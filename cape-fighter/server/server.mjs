@@ -13,7 +13,7 @@ import {originAllowed} from './origins.mjs';
 
 import {Arena, DT, applyControl, fillBots} from '../public/sim.mjs';
 import {WIRE_VERSION, prepareSnapshot} from '../public/wire.mjs';
-import {RoundClock, advanceRound, joinAllowed} from '../public/round-state.mjs';
+import {RoundClock, advanceRound, joinAllowed, ModeMatch} from '../public/round-state.mjs';
 import {MODES, modeById, botFill, humanCapacity, isTeamMode, pickTeam, fieldSize} from '../public/modes.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../public', import.meta.url)));
@@ -117,7 +117,7 @@ const TICK_MS = DT * 1000;
 const BOT_COUNT = 24;
 // Printed on start and served at /api/status, so it is obvious which copy of
 // the game is actually running when several folders exist on one machine.
-const BUILD = 'modes-2026-12-02';
+const BUILD = 'modes-2026-12-07-match-rules';
 
 // One airspace per game mode. They share the round clock so every mode returns
 // to tier 1 at the same moment, but each has its own pilots, bots and score.
@@ -125,6 +125,7 @@ class Airspace {
   constructor(mode) {
     this.mode = mode;
     this.arena = new Arena({mode});
+    this.match = mode.singleLife||mode.roundMs ? new ModeMatch(this.arena,{joinMs:timing.joinMs,defaultRoundMs:timing.roundMs}) : null;
     this.clients = new Map(); // id -> {socket, name, token, lastSeq}
     this.pending = new Map(); // token -> {name, base, expires, team}
     this.feedVersion = 0;
@@ -150,11 +151,12 @@ class Airspace {
   // Tops the field back up with bots, one seat at a time, so a 10v10 always has
   // twenty aircraft and a 1v1 always has an opponent.
   balance() {
+    if(this.mode.singleLife&&this.match?.state.phase==='flying')return;
     const humans = this.humans;
     const want = botFill(this.mode, humans);
     const bots = Object.values(this.arena.planes).filter(p => p.bot);
     if (!isTeamMode(this.mode)) {
-      const extra = want - bots.length;
+      const extra = Math.max(0,this.mode.bots-this.humanCount) - bots.length;
       for (let i = 0; i < extra; i++) {
         this.arena.add('b' + this.botSeq++, 'AI ' + (this.botSeq), true, 'cape', 1);
       }
@@ -187,7 +189,7 @@ class Airspace {
       return entry;
     }
     // New pilots are only admitted during the join window.
-    const allowed = joinAllowed(clock);
+    const allowed = joinAllowed(this.match?.clock??clock);
     if (!allowed.ok) {
       throw new Error('本轮已关闭，下一轮开放时才能加入');
     }
@@ -232,7 +234,7 @@ class Airspace {
   }
 
   step() {
-    this.arena.step();
+    if(this.match){this.match.step();if(this.match.state.phase==='joining')this.balance();}else this.arena.step();
     const now = Date.now();
     for (const [token, entry] of this.pending) {
       if (entry.expires < now) {
@@ -254,7 +256,7 @@ class Airspace {
       }
       // The countdown is live, so it rides along with the snapshot rather than
       // being a separate timer that could drift.
-      packet.round = clock.state;
+      packet.round = this.match?.state??clock.state;
       socket.send(JSON.stringify({s: packet}), err => {
         if (err) this.detach(id);
       });
@@ -286,10 +288,11 @@ function airspaceFor(modeId) {
 let lastElapsed = 0;
 const driver = setInterval(() => {
   const elapsed = clock.elapsed;
-  const ended = advanceRound(clock, null, lastElapsed, [...airspaces.values()].map(a => a.arena));
+  const ended = advanceRound(clock, null, lastElapsed, [...airspaces.values()].filter(a=>!a.match).map(a => a.arena));
   lastElapsed = elapsed;
   if (ended) {
     for (const airspace of airspaces.values()) {
+      if(airspace.match)continue;
       for (const {socket} of airspace.clients.values()) {
         try {
           socket.send(JSON.stringify({round: {reset: true, ...clock.state}}));
@@ -316,6 +319,7 @@ const status = () => ({
     humans: a.humanCount,
     capacity: humanCapacity(a.mode),
     field: fieldSize(a.mode),
+    round: a.match?.state??clock.state,
   })),
 });
 
@@ -398,10 +402,10 @@ wss.on('connection', (ws, req) => {
           resumed: Boolean(packet.resumeToken),
           team: entry.team ?? null,
           mode: airspace.mode.id,
-          round: clock.state,
+          round: airspace.match?.state??clock.state,
         }));
       } catch (error) {
-        ws.send(JSON.stringify({err: error.message, round: clock.state, mode: airspace.mode.id}));
+        ws.send(JSON.stringify({err: error.message, round: airspace.match?.state??clock.state, mode: airspace.mode.id}));
         ws.close(4004, 'join failed');
       }
       return;

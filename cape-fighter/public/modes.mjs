@@ -8,19 +8,19 @@
 export const MODES = [
   {
     id: 'elim',
-    // Existing public airspace: everybody against everybody, tier progression on.
-    teamSize: 0,
-    bots: 24,
-    progression: true,
-  },
-  {
-    id: 'ffa',
-    // Free-for-all with no tiers: everyone flies the same aircraft and only
-    // eliminations count, so nobody is outclassed by a higher-tier plane.
     teamSize: 0,
     bots: 24,
     progression: false,
-    flatLevel: 1,
+    flatLevel: 2,
+    singleLife: true,
+  },
+  {
+    id: 'ffa',
+    teamSize: 0,
+    bots: 24,
+    progression: true,
+    maxLevel: 5,
+    roundMs: 600000,
   },
   {
     id: 'duel',
@@ -59,7 +59,7 @@ export const modeById = id => MODES.find(m => m.id === id) ?? MODES[0];
 export const isTeamMode = mode => mode.teamSize > 0;
 
 // Humans a mode can hold at once.
-export const humanCapacity = mode => isTeamMode(mode) ? mode.teamSize * 2 : 40;
+export const humanCapacity = mode => isTeamMode(mode) ? mode.teamSize * 2 : mode.bots;
 
 // Total aircraft on the field, bots included.
 export const fieldSize = mode => isTeamMode(mode) ? mode.teamSize * 2 : mode.bots;

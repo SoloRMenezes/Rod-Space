@@ -93,10 +93,10 @@ export function creditedWithin(victim,time){
 export function killerIdOf(victim,time){
  return creditedWithin(victim,time)?victim.lastHitBy:null;
 }
-export function resetRound(p){
+export function resetRound(p,level=1){
  if(!p)return p;
- p.level=1;p.peakLevel=1;
- p.kills=0;p.deaths=0;p.streak=0;p.best=0;p.hits=0;p.fired=0;
+ p.level=level;p.peakLevel=level;
+ p.kills=0;p.deaths=0;p.streak=0;p.best=0;p.hits=0;p.fired=0;p.recentKills=[];
  resetUpgrade(p,0);resetDefense(p);
  if(p.dead){p.dead=0;p.wreck=null;p.deathAt=0}
  p.hp=maxHP(p);p.damage=freshDamage();p.lastHit=null;p.lastHitBy=null;p.lastHitAt=null;
@@ -115,9 +115,9 @@ export function migrateLegacyPilot(p){
  }
  return p;
 }
-export function promote(p,enemyLevel=p.level){
+export function promote(p,enemyLevel=p.level,cap=MAX_LEVEL){
  p.kills++;p.lastPerk=null;
- const remaining=models.length-1-p.level;
+ const remaining=Math.max(0,Math.min(models.length-1,cap)-p.level);
  if(p.dead||!remaining)return 0;
  const reward=Math.min(killExperience(p.level,enemyLevel),remaining*XP_PER_LEVEL-p.progress);
  const total=p.progress+reward,gained=Math.floor(total/XP_PER_LEVEL);
@@ -415,11 +415,12 @@ export class Arena{
  else{Object.assign(p,initial);p.x+=Math.sin(i*2.4)*32;p.y+=i%5*5}
  p.wreck=null;p.damage=freshDamage();p.enginePhase=0;p.lastHit=null;p.lastHitBy=null;p.lastHitAt=null;p.activeSlot=0;p.target=null;p.lock=0;p.pitch=0;p.bank=0;p.power=0;p.speed=models[p.level].speed;p.hp=maxHP(p);p.cool=1;p.safe=2;p.dead=0;p.avoidUntil=0;resetDefense(p)}
  scaleBot(p,spawning){
+  if(this.flatLevel!==null)return;
   const humans=Object.values(this.planes).filter(v=>!v.bot);
   const top=Math.max(0,...humans.map(v=>v.level));
   const bands=[.12,.24,.34,.45,.51,.58,.64,.73,.89,.94,.97,1];
   const slot=Number(p.id.replace('bot',''))%bands.length;
-  const target=Math.round(top*(bands[slot]??.6));
+  const target=Math.min(this.mode?.maxLevel??MAX_LEVEL,Math.round(top*(bands[slot]??.6)));
   if(target<=p.level)return;
   if(!spawning&&(p.dead||p.threat||p.lastHit&&this.t-p.lastHit.t<8||p.lastFireAt>this.t-4||
       humans.some(v=>!v.dead&&(v.target===p.id||rangeBetween(v,p)<800))))return;
@@ -706,7 +707,7 @@ export class Arena{
   // keep tier progression still credit the side, so the scoreboard works in
   // every team mode.
   if(this.open||!this.progression)k.kills++;
-  else experience=promote(k,p.wreck?.level??p.level);
+  else experience=promote(k,p.wreck?.level??p.level,this.mode?.maxLevel??MAX_LEVEL);
   if(this.teamSize&&k.team)this.teams[k.team]=(this.teams[k.team]??0)+1;
   k.recentKills=[...(k.recentKills??[]).slice(-63),{count:k.kills,attacker,victim,xp:experience,perk:this.open?null:k.lastPerk,source}];
   const reason=departed?' · 离开空域':cause==='fuel'?' · 油箱爆炸':cause==='pilot'?' · 座舱击穿':cause==='collision'?' · 空中相撞':cause==='obstacle'?' · 撞击地物':surface==='water'?' · 落水':' · 坠毁';
@@ -722,7 +723,7 @@ export class Arena{
  depart(id){
   const p=this.planes[id];
   if(!p)return false;
-  const claim=killerIdOf(p,this.t);
+  const claim=p.dead?null:killerIdOf(p,this.t);
   let scored=false;
   if(claim){
    const attacker=this.planes[claim];
@@ -751,6 +752,7 @@ export class Arena{
   if(!solid)p.y=Math.max(0,height)+.45
  }
  fall(p,dt){
+  if(this.mode?.singleLife&&p.dead<=.001)return;
   const w=p.wreck;w.age+=dt;
   if(w.stage!=='impact'){
    const start={x:p.x,y:p.y,z:p.z};
@@ -770,6 +772,7 @@ export class Arena{
    if(w.stage!=='impact'){
     this.debris.push({x:p.x,y:p.y,z:p.z,vx:-Math.sin(p.yaw)*w.horizontal,vy:w.fall,vz:-Math.cos(p.yaw)*w.horizontal});
    }
+   if(this.mode?.singleLife){p.dead=.001;w.stage="breakup";return}
    this.spawn(p,true)
   }
  }

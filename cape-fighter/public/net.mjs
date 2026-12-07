@@ -1,5 +1,5 @@
-import {Arena, DT, applyControl, fillBots} from './sim.mjs';
-import {WIRE_VERSION, unpackSnapshot} from './wire.mjs';
+import {Arena, DT, applyControl, fillBots} from './sim.mjs?v=20261207-match';
+import {WIRE_VERSION, unpackSnapshot} from './wire.mjs?v=20261207-match';
 import {apiUrl} from './backend.mjs';
 
 const FLIGHT_KEY = 'cape-active-flight';

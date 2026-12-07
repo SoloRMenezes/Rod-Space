@@ -49,12 +49,12 @@ test('sides spawn apart, not on top of each other', () => {
   assert.ok(Math.max(...redZ) < Math.min(...blueZ), 'red should start north of blue');
 });
 
-test('free-for-all pins everyone to the same tier', () => {
-  const mode = modeById('ffa');
+test('eliminations pins everyone to tier 2', () => {
+  const mode = modeById('elim');
   const arena = new Arena({mode});
   arena.add('a', 'A', false, 'cape', 18);
   arena.add('b', 'B', false, 'cape', 7);
-  assert.deepEqual(planes(arena).map(p => p.level), [1, 1]);
+  assert.deepEqual(planes(arena).map(p => p.level), [2, 2]);
 });
 
 test('progressing modes still honour the chosen tier', () => {

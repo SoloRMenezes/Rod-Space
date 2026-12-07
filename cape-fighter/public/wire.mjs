@@ -80,6 +80,6 @@ export function unpackSnapshot(packet){
  if(packet.wire==null)return packet; // Previous local servers and room hosts use object snapshots.
  if(packet.wire!==WIRE_VERSION)throw Error('空域协议已更新，请刷新游戏');
  const planes=packet.planes.map(unpackPlane);
- return {t:packet.t,devices:packet.devices??[],planes,shots:packet.shots.map(s=>unpackShot(s,planes)),feed:packet.feed,decoyEvents:packet.decoyEvents??[],combatEvents:packet.combatEvents??[],mode:packet.mode??null,teamSize:packet.teamSize??0,teams:packet.teams??null,
+ return {t:packet.t,round:packet.round??null,devices:packet.devices??[],planes,shots:packet.shots.map(s=>unpackShot(s,planes)),feed:packet.feed,decoyEvents:packet.decoyEvents??[],combatEvents:packet.combatEvents??[],mode:packet.mode??null,teamSize:packet.teamSize??0,teams:packet.teams??null,
   waterEvents:packet.waterEvents.map(([id,t,x,z,k,dx,dz,vy,energy])=>({id,t,x,z,kind:kinds[k],dx,dz,vy,energy}))};
 }

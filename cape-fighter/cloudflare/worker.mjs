@@ -1,6 +1,6 @@
 import { Arena, DT, applyControl, fillBots } from '../public/sim.mjs';
 import { WIRE_VERSION, prepareSnapshot } from '../public/wire.mjs';
-import { RoundClock, advanceRound, joinAllowed } from '../public/round-state.mjs';
+import { RoundClock, advanceRound, joinAllowed, ModeMatch } from '../public/round-state.mjs';
 import { MODES, modeById, botFill, humanCapacity, isTeamMode, pickTeam, fieldSize } from '../public/modes.mjs';
 
 const FIXED_ORIGINS = new Set([
@@ -9,7 +9,7 @@ const FIXED_ORIGINS = new Set([
   'http://127.0.0.1:47321', 'http://localhost:47321',
   'http://127.0.0.1:3000', 'http://localhost:3000',
 ]);
-const BUILD = 'cloudflare-2026-12-02';
+const BUILD = 'cloudflare-2026-12-07-match-rules';
 const ROUND_MS = Number(20 * 60 * 1000);
 const JOIN_MS = Number(60 * 1000);
 
@@ -35,7 +35,7 @@ function makeStatus(clock, spaces) {
     round: clock.state,
     modes: [...spaces.values()].map(space => ({
       id: space.mode.id, teamSize: space.mode.teamSize, humans: space.humanCount,
-      capacity: humanCapacity(space.mode), field: fieldSize(space.mode),
+      capacity: humanCapacity(space.mode), field: fieldSize(space.mode), round: space.match?.state??clock.state,
     })),
   };
 }
@@ -44,6 +44,7 @@ class Airspace {
   constructor(mode) {
     this.mode = mode;
     this.arena = new Arena({ mode });
+    this.match = mode.singleLife||mode.roundMs ? new ModeMatch(this.arena,{joinMs:JOIN_MS,defaultRoundMs:ROUND_MS}) : null;
     this.clients = new Map();
     this.pending = new Map();
     this.botSeq = 0;
@@ -56,10 +57,11 @@ class Airspace {
   }
   get humanCount() { return Object.values(this.arena.planes).filter(plane => !plane.bot).length; }
   balance() {
+    if(this.mode.singleLife&&this.match?.state.phase==='flying')return;
     const want = botFill(this.mode, this.humans);
     const bots = Object.values(this.arena.planes).filter(plane => plane.bot);
     if (!isTeamMode(this.mode)) {
-      const extra = want - bots.length;
+      const extra = Math.max(0,this.mode.bots-this.humanCount) - bots.length;
       for (let i = 0; i < extra; i++) this.arena.add('b' + this.botSeq++, 'AI ' + (this.botSeq), true, 'cape', 1);
       for (let i = 0; i < -extra; i++) delete this.arena.planes[bots[i].id];
       return;
@@ -77,7 +79,7 @@ class Airspace {
       this.balance();
       return entry;
     }
-    if (!joinAllowed(clock).ok) throw Error('本轮已关闭，下一轮开放时才能加入');
+    if (!joinAllowed(this.match?.clock??clock).ok) throw Error('本轮已关闭，下一轮开放时才能加入');
     if (this.humanCount >= humanCapacity(this.mode)) throw Error('这个模式已经满员，换一个模式或稍后再来');
     let id = 'p' + this.arena.seq++;
     while (this.arena.planes[id]) id = 'p' + this.arena.seq++;
@@ -105,7 +107,7 @@ class Airspace {
     applyControl(plane, data);
   }
   step(clock) {
-    this.arena.step();
+    if(this.match){this.match.step();if(this.match.state.phase==='joining')this.balance();}else this.arena.step();
     const now = Date.now();
     for (const [token, entry] of this.pending) if (entry.expires < now) {
       this.pending.delete(token); this.arena.depart(entry.id); this.balance();
@@ -113,7 +115,7 @@ class Airspace {
     const prepare = prepareSnapshot(this.arena.snapshot());
     for (const [id, { socket }] of this.clients) {
       if (socket.readyState !== WebSocket.OPEN) continue;
-      try { socket.send(JSON.stringify({ s: { ...prepare(id), round: clock.state } })); }
+      try { socket.send(JSON.stringify({ s: { ...prepare(id), round: this.match?.state??clock.state } })); }
       catch { this.detach(id); }
     }
   }
@@ -142,9 +144,9 @@ export class CapeAirspaceHub {
   }
   step() {
     const elapsed = this.clock.elapsed;
-    const reset = advanceRound(this.clock, null, this.lastElapsed, [...this.spaces.values()].map(space => space.arena));
+    const reset = advanceRound(this.clock, null, this.lastElapsed, [...this.spaces.values()].filter(space=>!space.match).map(space => space.arena));
     this.lastElapsed = elapsed;
-    if (reset) for (const space of this.spaces.values()) for (const { socket } of space.clients.values()) {
+    if (reset) for (const space of this.spaces.values()) if(!space.match) for (const { socket } of space.clients.values()) {
       try { socket.send(JSON.stringify({ round: { reset: true, ...this.clock.state } })); } catch {}
     }
     for (const space of this.spaces.values()) space.step(this.clock);
@@ -175,8 +177,8 @@ export class CapeAirspaceHub {
           id = entry.id; token = entry.token; joined = true; clearTimeout(timeout);
           space.attach(id, socket, token, packet.join);
           this.startTimer();
-          socket.send(JSON.stringify({ id, resumeToken: token, resumed: Boolean(packet.resumeToken), team: entry.team ?? null, mode: space.mode.id, round: this.clock.state }));
-        } catch (error) { socket.send(JSON.stringify({ err: error.message, round: this.clock.state, mode: space.mode.id })); socket.close(4004, 'join failed'); }
+          socket.send(JSON.stringify({ id, resumeToken: token, resumed: Boolean(packet.resumeToken), team: entry.team ?? null, mode: space.mode.id, round: space.match?.state??this.clock.state }));
+        } catch (error) { socket.send(JSON.stringify({ err: error.message, round: space.match?.state??this.clock.state, mode: space.mode.id })); socket.close(4004, 'join failed'); }
         return;
       }
       space.input(id, packet);

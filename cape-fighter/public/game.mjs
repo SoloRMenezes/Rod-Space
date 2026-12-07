@@ -1,9 +1,9 @@
-import {MODES, modeById, isTeamMode, describeSize, humanCapacity} from './modes.mjs?v=20261207-solo';
-import {modeLabel, modeBlurb, modeTag} from './mode-labels.mjs';
+import {MODES, modeById, isTeamMode, describeSize, humanCapacity} from './modes.mjs?v=20261207-match';
+import {modeLabel, modeBlurb, modeTag} from './mode-labels.mjs?v=20261207-match';
 import {catalogView} from './catalog-view.mjs';
 import {fieldGuide} from './field-guide.mjs';
 import {T,world,plane,opponent,updateSurfaces,preloadFighter} from './scene.mjs';
-import {clamp,ground,models,availableLevel,maxHP,perks,flightVelocity,engineOutput,damageBankBias} from './sim.mjs';
+import {clamp,ground,models,availableLevel,maxHP,perks,flightVelocity,engineOutput,damageBankBias} from './sim.mjs?v=20261207-match';
 import {makeCockpit} from './cockpit.mjs';
 import {FlightTimeline} from './timeline.mjs';
 import {setupChart} from './chart.mjs';
@@ -22,13 +22,13 @@ import {condensation} from './condensation.mjs';
 import {decoyVisual,defenseDisplay} from './decoys.mjs';
 import {setThrust} from './finish.mjs';
 import {flightRecords} from './records.mjs';
-import {connect} from './net.mjs?v=20261207-solo';
+import {connect} from './net.mjs?v=20261207-match';
 import {t, englishText, feedText, pilotName, rankedPilot} from './language.mjs';
 import {setupManual, refreshManual} from './manual.mjs';
 import {turnInput, pitchInput, speedInput, mergeAxis, relativeAxis, invertAxis} from './controls.mjs';
 import {startRoll, rollStep} from './roll.mjs';
 import {trafficMarkers} from './traffic.mjs';
-import {hudText, resetText, closedText, modeCountdownText} from './rounds.mjs';
+import {hudText, closedText, modeCountdownText, formatCountdown} from './rounds.mjs';
 import {apiUrl} from './backend.mjs';
 import {canopyOverlay} from './canopy.mjs';
 import {combatVisuals} from './combat-visuals.mjs';
@@ -350,7 +350,9 @@ function updateRoundHud(){
  const live=round&&activeFlight?.mode==='public';
  if(!live){el.hidden=true;return}
  const left=Math.max(0,round.msLeft-(performance.now()-roundSeenAt));
- const text=hudText(round,left,t);
+ const winner=round.result?.winners?.map(p=>p.name).join(', ');
+ const resultText=round.result&&round.phase==='joining'?(winner?t('获胜','Winner')+': '+winner:t('平局','Draw'))+' · ':'';
+ const text=resultText+hudText(round,left,t);
  if(el.textContent!==text)el.textContent=text;
  el.hidden=false;
  el.dataset.phase=round.phase;
@@ -448,7 +450,8 @@ function updateModeSchedule(){
  if(!modeDialog.open)return;
  if(!modeSchedule){modeNote.textContent=t('正在读取比赛时间…','Checking match schedule…');return}
  const left=Math.max(0,modeSchedule.msLeft-(performance.now()-modeScheduleSeenAt));
- modeNote.textContent=modeCountdownText(modeSchedule,left,t);
+ modeNote.textContent=modeList.querySelector('[data-schedule]')?t('选择模式查看比赛时间','Match times are shown by mode.'):modeCountdownText(modeSchedule,left,t);
+ for(const card of modeList.querySelectorAll('[data-schedule]')){const schedule=JSON.parse(card.dataset.schedule);let label=card.querySelector('.modeSchedule');if(!label){label=document.createElement('small');label.className='modeSchedule';card.append(label);}label.textContent=t(schedule.phase==='joining'?'开始倒计时':'下一轮加入',schedule.phase==='joining'?'Starts in':'Next join in')+' '+formatCountdown(Math.max(0,schedule.msLeft-(performance.now()-modeScheduleSeenAt)));}
 }
 async function loadModeSchedule(){
  modeSchedule=null;updateModeSchedule();
@@ -457,7 +460,8 @@ async function loadModeSchedule(){
   if(!response.ok)throw Error('status unavailable');
   const status=await response.json();
   if(!status?.round||!Number.isFinite(status.round.msLeft))throw Error('round unavailable');
-  modeSchedule=status.round;modeScheduleSeenAt=performance.now();updateModeSchedule();
+  modeSchedule=status.round;modeScheduleSeenAt=performance.now();
+ for(const mode of status.modes||[]){const card=modeList.querySelector('[data-mode="'+mode.id+'"]');if(card&&mode.round){card.dataset.schedule=JSON.stringify(mode.round);}}updateModeSchedule();
  }catch{
   if(modeDialog.open)modeNote.textContent=t('比赛时间暂不可用','Match schedule unavailable');
  }
@@ -570,7 +574,8 @@ function applyRound(next){
  if(!next)return;
  const changed=!round||round.phase!==next.phase||round.round!==next.round;
  round=next;roundSeenAt=performance.now();
- if(changed&&next.reset)showMessage('新的一轮开始 · 所有机型回到 1 级', resetText(next,englishText));
+ if(changed&&next.result){const winners=next.result.winners.map(p=>p.name).join(', ');showMessage(winners?'获胜：'+winners:'平局',winners?'Winner: '+winners:'Draw');alertUntil=performance.now()+8000;}
+ else if(changed&&next.reset)showMessage('新的一轮开始','New round');
  else if(changed&&next.phase==='joining'&&playing)showMessage('加入窗口已开放 · 本轮可以加入', hudText(next,next.msLeft,t));
  updateRoundHud();
 }
@@ -723,7 +728,8 @@ function sync(s){timeline.push(s);state=s;snapAt=performance.now();let me=s.plan
   const seconds=Math.ceil(me.dead);
   const penalty='';
   const penaltyEn='';
-  showMessage(status+penalty+'　'+seconds+' 秒后重返空域',englishText(status)+penaltyEn+' · Respawn in '+seconds+' s');
+  if(activeFlight?.mode==='public'&&selectedMode==='elim')showMessage('已淘汰 · 等待下一轮','Eliminated · Waiting for next round');
+  else showMessage(status+penalty+'　'+seconds+' 秒后重返空域',englishText(status)+penaltyEn+' · Respawn in '+seconds+' s');
   alertUntil=performance.now()+150
  }else if(respawned||me.level>oldTier&&activeFlight?.mode!=='open'){
   const gained=me.level-oldTier;
