@@ -309,8 +309,8 @@
   function syncAccountStatus() {
     const user = window.RodSpaceAccounts?.user;
     const status = document.getElementById("rsSettingsAccountStatus");
-    if (status) status.textContent = user ? `Signed in as ${user.displayName || user.email || "Player"}` : "Account: Sign in";
-    if (user && window.RodSpaceAccounts?.ready) {
+    if (status) status.textContent = user ? `Signed in as ${user.displayName || user.email || "Player"}` : window.RodSpaceAccounts && !window.RodSpaceAccounts.authReady ? "Restoring account…" : "Account: Sign in";
+    if (user && window.RodSpaceAccounts?.profile) {
       const pinnedState = window.RodSpaceAccounts.getSyncedState?.("pinned", null);
       const recentState = window.RodSpaceAccounts.getSyncedState?.("recent", null);
       if (Array.isArray(pinnedState)) localStorage.setItem("rod_space_pins", JSON.stringify(pinnedState.slice(0, 4)));

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 class Element {
- constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.attributes={};this.dataset={};this.listeners={};this.value='';this.textContent='';this.classList={add(){},remove(){}};}
+ constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.attributes={};this.dataset={};this.listeners={};this.value='';this.textContent='';this.classList={add(){},remove(){},contains(){return false}};}
  setAttribute(k,v){this.attributes[k]=String(v);if(k==='hidden')this.hidden=true;}
  append(...v){this.children.push(...v);}
  replaceChildren(...v){this.children=v;}
@@ -13,7 +13,7 @@ async function setup(native=false,hash=''){
  const profile={username:'OldPlayer',gamesPlayed:57,createdAt:1,updatedAt:2};const calls=[],opens=[],ids=new Map();let reauthError=null,linkError=null,observer;
  for(const id of ['homeAccountAction','homeSettingsMenu','homeSettingsToggle','rs-settings-account-summary'])ids.set(id,new Element('button'));
  const document={head:new Element('head'),body:new Element('body'),createElement:t=>new Element(t),getElementById:id=>ids.get(id)||null,querySelector:()=>null,addEventListener(){}};
- const sdk={getAuth:()=>auth,setPersistence:async()=>{},onAuthStateChanged:(_a,fn)=>{observer=fn;fn(user);},
+ const sdk={getAuth:()=>auth,indexedDBLocalPersistence:"indexeddb",browserLocalPersistence:"localstorage",setPersistence:async(_a,p)=>{assert.equal(p,"indexeddb");},onAuthStateChanged:(_a,fn)=>{observer=fn;fn(user);},
   EmailAuthProvider:{credential:(email,password)=>({email,password})},GoogleAuthProvider:class{setCustomParameters(){}},
   reauthenticateWithCredential:async(u,c)=>{calls.push(['reauth',u.uid]);if(reauthError)throw reauthError;if(c.password!=='correct')throw {code:'auth/invalid-credential'};},
   updateProfile:async(u,p)=>Object.assign(u,p),verifyBeforeUpdateEmail:async(u,email)=>calls.push(['email',u.uid,email]),

@@ -18,7 +18,14 @@
     const app = appSdk.getApps().length ? appSdk.getApp() : appSdk.initializeApp(firebaseConfig);
     const auth = authSdk.getAuth(app);
     // Keep account sessions across page reloads and browser restarts.
-    await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
+    // Restore the existing Firebase session before changing persistence.
+    await auth.authStateReady?.();
+    try {
+      await authSdk.setPersistence(auth, authSdk.indexedDBLocalPersistence || authSdk.browserLocalPersistence);
+    } catch (error) {
+      try { await authSdk.setPersistence(auth, authSdk.browserLocalPersistence); }
+      catch { console.warn("Persistent account storage is unavailable.", error); }
+    }
     const db = dbSdk.getFirestore(app);
     return { auth, db, authSdk, dbSdk };
   });
@@ -66,7 +73,7 @@
     const gameStats = document.getElementById("rs-settings-game-stats");
     if (gameStats) gameStats.hidden = !activeGame;
     const summary = document.getElementById("rs-settings-account-summary");
-    if (summary) summary.textContent = state.user ? `Account: ${username()}` : "Account: Sign in";
+    if (summary) summary.textContent = state.user ? `Account: ${username()}` : !state.authReady && !state.ready ? "Restoring account…" : "Account: Sign in";
   }
   function messageFor(error) {
     const code = error?.code || "";
@@ -673,6 +680,7 @@
   const api = {
     get username() { return username(); },
     get user() { return state.user; },
+    get authReady() { return state.authReady === true; },
     get profile() { return state.profile; },
     ready,
     onChange(fn) { listeners.add(fn); fn({ ...state }); return () => listeners.delete(fn); },
@@ -704,6 +712,8 @@
         if (!userChanged && state.profile) { state.user = user; publish(); if (!accountBusy && modal && !modal.hidden) modal.render(); return; }
         if (userChanged) playedUid = "";
         state.user = user && !user.isAnonymous ? user : null;
+        state.authReady = true;
+        publish();
         state.profile = null;
         state.error = "";
         if (state.user) {
