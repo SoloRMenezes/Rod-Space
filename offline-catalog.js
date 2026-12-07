@@ -915,8 +915,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21096,
-        "sha256": "3550dca6b6e86777cb17e5aa0ba6a1300ce192d96c856bdc9a274da883c8e1a1"
+        "bytes": 21095,
+        "sha256": "ef6a356ef9f3fa464ec06fd9c7d060a6623af0b2c2ea0a8173091030efc54e94"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -1209,13 +1209,13 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       },
       {
-        "path": "cape-fighter/public/hangar-background.svg",
-        "bytes": 24307,
-        "sha256": "cdf802d7288a9bc57be1755fc3daeb53297bcf84eeed48cafb82ebd6d563e492"
+        "path": "cape-fighter/public/hangar-background.png",
+        "bytes": 2109037,
+        "sha256": "e22e5a26ed11acf8d3d7bac710b77661bd2927e8d30d9896f709da9be7567f29"
       }
     ],
-    "bytes": 14434632,
-    "version": "62177766934fa664"
+    "bytes": 16519361,
+    "version": "1e73978d16727d87"
   },
   "maths-book": {
     "name": "Bookshelf",
