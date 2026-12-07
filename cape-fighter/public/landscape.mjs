@@ -1,4 +1,4 @@
-import {houses,trees,bridgeParts,villages,rural,gardens} from './map-solids.mjs';
+import {houses,trees,bridgeParts,villages,rural,gardens,sceneryScale} from './map-solids.mjs';
 import * as T from './vendor/three.js';
 import {ground,fields,fieldPoint,coast,river,roads,inAirfield} from './geography.mjs';
 import {sceneryKit} from './scenery.mjs';
@@ -178,11 +178,11 @@ export function buildLandscape(scene,lightTerrain,elevation){
   for(let v=-f.len/2+60;v<f.len/2-40;v+=55)pad(box,0xf6ecc9,0,1.06,v,1.8,.09,22);
   for(let s of [-1,1]){for(let j=-3;j<=3;j++)pad(box,0xeee9d9,j*5.4,1.08,s*(f.len/2-32),2.6,.09,21);for(let v=-f.len/2+20;v<f.len/2;v+=95)pad(box,0xf1d698,s*26,1.12,v,2.1,.14,3.2)}
   pad(box,0x8e948c,-106,.3,0,111,.95,f.len*.62);pad(box,0x89918d,-61,.58,f.len*.29,100,.8,18);
-  let [x,z]=fieldPoint(f,-107,f.len*.36),hh=port?49:24;post(x,z,hh,0xc3c4b4,port?5:3);put(box,0x45626c,x,f.h+hh,z,port?22:14,6,port?17:10,f.a);put(box,0xebe2c8,x,f.h+hh+3.8,z,port?25:17,1.8,port?20:13,f.a);
-  shade(x,f.h,z,port?17:12,port?15:10,hh+4,f.a);
-  const towerZ=f.len*.36,ww=port?22:14,dd=port?17:10;
-  pad(nearBox,0xd4c8ae,-107,hh-3.7,towerZ,ww+4,.9,dd+4);
-  for(const side of [-1,1])for(let i=-2;i<=2;i++)pad(nearBox,0x909b96,-107+i*ww*.22,hh,towerZ+side*dd*.5,.42,5.9,.55);
+  let [x,z]=fieldPoint(f,-107,f.len*.36),hh=(port?49:24)*sceneryScale.towerHeight,ts=sceneryScale.towerWidth;post(x,z,hh,0xc3c4b4,(port?5:3)*ts);put(box,0x45626c,x,f.h+hh,z,(port?22:14)*ts,6*ts,(port?17:10)*ts,f.a);put(box,0xebe2c8,x,f.h+hh+3.8*ts,z,(port?25:17)*ts,1.8*ts,(port?20:13)*ts,f.a);
+  shade(x,f.h,z,(port?17:12)*ts,(port?15:10)*ts,hh+4*ts,f.a);
+  const towerZ=f.len*.36,ww=(port?22:14)*ts,dd=(port?17:10)*ts;
+  pad(nearBox,0xd4c8ae,-107,hh-3.7*ts,towerZ,ww+4,.9*ts,dd+4);
+  for(const side of [-1,1])for(let i=-2;i<=2;i++)pad(nearBox,0x909b96,-107+i*ww*.22,hh,towerZ+side*dd*.5,.42,5.9*ts,.55);
   pad(nearCylinder,0x586467,-107,hh+8,towerZ,.20,8,.20);
   pad(nearBox,0xa38a62,35,.85,-f.len*.28,4,1.5,1.1);
   for(let i=0;i<(port?4:2);i++){
@@ -208,13 +208,12 @@ export function buildLandscape(scene,lightTerrain,elevation){
  let [x,z]=to(-72,0);put(box,0x788687,x,f.h+.78,z,13,.42,f.len*.68,f.a);
  if(f.kind!=='farm')put(box,0xcdb977,x,f.h+1.05,z,.45,.04,f.len*.65,f.a);
  for(let v of [-.32,0,.32]){[x,z]=to(-42,f.len*v);put(box,0x788687,x,f.h+.82,z,62,.42,14,f.a)}
- for(let j=0;j<3;j++){[x,z]=to(-252,-170+j*98);const h=8,y=f.h;
-  put(box,0xb8c6c0,x,y+h/2,z,47,h,48,f.a);
-  // Small raised ribs break up the broad corrugated roof.
-  put(kit.shed,0x879a9e,x,y+h,z,49,9,51,f.a);
-  for(let k=-2;k<=2;k++){let [rx,rz]=to(-252,-170+j*98+k*10);put(kit.shed,0xb4bab1,rx,y+h+.16,rz,49.2,9.1,.65,f.a)}
-  const [doorX,doorZ]=to(-252,-170+j*98+24.2);put(kit.industrial,0x56686b,doorX,y+h*.53,doorZ,40,h,1,f.a);
-  shade(x,y,z,47,48,12,f.a);
+ for(let j=0;j<3;j++){[x,z]=to(-252,-170+j*98);const sw=sceneryScale.hangarWidth,sd=sceneryScale.hangarDepth,sh=sceneryScale.hangarHeight,h=8*sh,y=f.h;
+  put(box,0xb8c6c0,x,y+h/2,z,47*sw,h,48*sd,f.a);
+  put(kit.shed,0x879a9e,x,y+h,z,49*sw,9*sh,51*sd,f.a);
+  for(let k=-2;k<=2;k++){let [rx,rz]=to(-252,-170+j*98+k*10*sd);put(kit.shed,0xb4bab1,rx,y+h+.16,rz,49.2*sw,9.1*sh,.65,f.a)}
+  const [doorX,doorZ]=to(-252,-170+j*98+24.2*sd);put(kit.industrial,0x56686b,doorX,y+h*.53,doorZ,40*sw,h,1,f.a);
+  shade(x,y,z,47*sw,48*sd,12*sh,f.a);
  }}
  // Lighthouse village, container waterfront, alpine switchback hamlets and farm courtyards.
  for(const [cx,cz,n,m,d,a] of villages){
