@@ -915,8 +915,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21095,
-        "sha256": "ef6a356ef9f3fa464ec06fd9c7d060a6623af0b2c2ea0a8173091030efc54e94"
+        "bytes": 21097,
+        "sha256": "84ed624470a53d93ed172508fdf66eea67c72ccf21dbea81e7aadd497970efcd"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -1214,8 +1214,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e22e5a26ed11acf8d3d7bac710b77661bd2927e8d30d9896f709da9be7567f29"
       }
     ],
-    "bytes": 16519361,
-    "version": "1e73978d16727d87"
+    "bytes": 16519363,
+    "version": "9b363e281d1f2447"
   },
   "maths-book": {
     "name": "Bookshelf",
@@ -2493,8 +2493,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21016,
-        "sha256": "1b0e64fa305d101d9796d953c267ba16936916d5290fb66063d0a7de6cdbe668"
+        "bytes": 21097,
+        "sha256": "84ed624470a53d93ed172508fdf66eea67c72ccf21dbea81e7aadd497970efcd"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -7633,8 +7633,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 41041,
-        "sha256": "4947462229816622ea9e2c8679b83108c04a147e5d39240ec619249eeb836d48"
+        "bytes": 41053,
+        "sha256": "1f37c98623b0fb9cbd7c524ad13be01074e4a1fe941b534b423b2ebc80a5b439"
       },
       {
         "path": "invincible-sandbox.html",
@@ -8092,8 +8092,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       }
     ],
-    "bytes": 395415886,
-    "version": "ed46bbdc36f179ea"
+    "bytes": 395415979,
+    "version": "a214ba186db2d99e"
   },
   "double-take": {
     "name": "Double Take",
@@ -9546,8 +9546,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21016,
-        "sha256": "1b0e64fa305d101d9796d953c267ba16936916d5290fb66063d0a7de6cdbe668"
+        "bytes": 21097,
+        "sha256": "84ed624470a53d93ed172508fdf66eea67c72ccf21dbea81e7aadd497970efcd"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -14686,8 +14686,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 41041,
-        "sha256": "4947462229816622ea9e2c8679b83108c04a147e5d39240ec619249eeb836d48"
+        "bytes": 41053,
+        "sha256": "1f37c98623b0fb9cbd7c524ad13be01074e4a1fe941b534b423b2ebc80a5b439"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15145,8 +15145,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       }
     ],
-    "bytes": 395415886,
-    "version": "ed46bbdc36f179ea"
+    "bytes": 395415979,
+    "version": "42330faf40d91568"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -22243,8 +22243,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21016,
-        "sha256": "1b0e64fa305d101d9796d953c267ba16936916d5290fb66063d0a7de6cdbe668"
+        "bytes": 21097,
+        "sha256": "84ed624470a53d93ed172508fdf66eea67c72ccf21dbea81e7aadd497970efcd"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -27383,8 +27383,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 41041,
-        "sha256": "4947462229816622ea9e2c8679b83108c04a147e5d39240ec619249eeb836d48"
+        "bytes": 41053,
+        "sha256": "1f37c98623b0fb9cbd7c524ad13be01074e4a1fe941b534b423b2ebc80a5b439"
       },
       {
         "path": "invincible-sandbox.html",
@@ -27842,8 +27842,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       }
     ],
-    "bytes": 395415886,
-    "version": "ed46bbdc36f179ea"
+    "bytes": 395415979,
+    "version": "716de7ca5e7d7e2b"
   },
   "backrooms": {
     "name": "The Backrooms",

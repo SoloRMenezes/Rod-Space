@@ -1,6 +1,6 @@
 import {MODES, modeById, isTeamMode, describeSize, humanCapacity} from './modes.mjs?v=20261207-shield';
 import {modeLabel, modeBlurb, modeTag} from './mode-labels.mjs?v=20261207-shield';
-import {catalogView} from './catalog-view.mjs?v=20261207-hangar';
+import {catalogView} from './catalog-view.mjs?v=20261207-grounded';
 import {fieldGuide} from './field-guide.mjs';
 import {T,world,plane,opponent,updateSurfaces,preloadFighter} from './scene.mjs?v=20261207-stall';
 import {clamp,ground,models,availableLevel,maxHP,perks,flightVelocity,engineOutput,damageBankBias} from './sim.mjs?v=20261207-stall';
