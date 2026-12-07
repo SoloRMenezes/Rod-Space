@@ -82,6 +82,32 @@ const { useState, useEffect, useRef } = React;
       frost_crypt: { name: "CRYPT SOVEREIGN", color: "#93c5fd", attack: "fan", hint: "Sidestep the aimed ice fans" }
     };
 
+    const lateEnemies = {
+      bulwark: {hp:260,speed:1.05,size:23,color:"#38bdf8",contact:1.25,xp:125},
+      stalker: {hp:125,speed:2.55,size:15,color:"#f472b6",contact:1.1,xp:95},
+      bombardier: {hp:185,speed:1.2,size:19,color:"#fb923c",contact:.85,xp:115},
+      disruptor: {hp:210,speed:1.55,size:18,color:"#a3e635",contact:1,xp:140},
+      juggernaut: {hp:450,speed:1.3,size:28,color:"#f87171",contact:1.8,xp:200}
+    };
+    const lateBosses = [
+      {name:"SIEGE TITAN",color:"#fb923c",attack:"siege",hint:"Move out of the marked blast zones",hp:1.35,size:43},
+      {name:"SWARM ARCHITECT",color:"#a3e635",attack:"summon",hint:"Break through its reinforcements",hp:1.15,size:37},
+      {name:"RIFT REAPER",color:"#f472b6",attack:"reaper",hint:"Dodge the charged rush and crossing volleys",hp:1.25,size:35},
+      {name:"NULL COLOSSUS",color:"#38bdf8",attack:"null",hint:"Keep moving between shockwaves",hp:1.65,size:49}
+    ];
+    function difficultyAt(level,frames=0) {
+      const late=Math.max(0,level-20),end=Math.max(0,level-30),minutes=frames/3600;
+      const pressure=Math.max(0,minutes-12);
+      return {hp:(1+level*.12)*Math.pow(1.09,Math.min(late,130))*(1+end*.045)*(1+pressure*.065), damage:(1+Math.max(0,level-8)*.055)*Math.pow(1.045,Math.min(end,130))*(1+pressure*.035),spawn:Math.max(6,42-level*1.5),cap:Math.min(85,55+Math.floor(end*.8)),bossDelay:Math.max(2400,5400-end*65)};
+    }
+    function lateEnemyPool(level) {
+      return Object.keys(lateEnemies).filter((type,i)=>level >= [18,22,26,30,38][i]);
+    }
+    function chooseLateBoss(level, defeated) {
+      if(level<16 && defeated<2)return null;
+      const count=level>=36?4:level>=25?3:2;
+      return lateBosses[Math.max(0,defeated-1)%count];
+    }
     const worldThemes = {
       vanguard: { bg:"#07070b", grid:"#25200f", glow:"#facc15", accent:"#22d3ee", enemyFilter:"none", motif:"rivets" },
       void_raider: { bg:"#090411", grid:"#2d1748", glow:"#a78bfa", accent:"#f472b6", enemyFilter:"hue-rotate(245deg) saturate(1.35)", motif:"stars" },
@@ -308,7 +334,7 @@ const { useState, useEffect, useRef } = React;
         frameCount: 0,
         crystalsEarned: 0,
         gameTime: 0,
-        bossSpawned: false, nextBossAt: 5400,
+        bossSpawned: false, nextBossAt: 5400, bossesDefeated:0, hazards:[], campX:0, campY:0, campFrames:0,
         screenShake: 0,
         joystick: { active: false, startX: 0, startY: 0, currentX: 0, currentY: 0 },
         keys: {}
@@ -332,7 +358,7 @@ const { useState, useEffect, useRef } = React;
         player: createInitialPlayer(upgradesRef.current, skinRef.current, trailRef.current),
         enemies: [], bullets: [], enemyBullets: [], collectibles: [], particles: [], damageTexts: [], activeLasers: [],
         camera: { x: 0, y: 0 }, kills: 0, level: 1, xp: 0, xpToNext: 100,
-        frameCount: 0, crystalsEarned: 0, gameTime: 0, bossSpawned: false, nextBossAt: 5400, screenShake: 0,
+        frameCount: 0, crystalsEarned: 0, gameTime: 0, bossSpawned: false, nextBossAt: 5400, bossesDefeated:0, hazards:[], campX:0, campY:0, campFrames:0, screenShake: 0,
         joystick: { active: false, startX: 0, startY: 0, currentX: 0, currentY: 0 },
         keys: {}
       });
@@ -587,6 +613,25 @@ const { useState, useEffect, useRef } = React;
           if (s.frameCount % 2 === 0) emitTrailParticles(s.player.worldX, s.player.worldY + 4, s.player.equippedTrail);
         }
 
+        // Remaining within one small area exposes the player to telegraphed rifts.
+        if (Math.hypot(s.player.worldX-s.campX,s.player.worldY-s.campY)>85) {
+          s.campX=s.player.worldX;s.campY=s.player.worldY;s.campFrames=0;
+        } else s.campFrames++;
+        if(s.level>=30 && s.campFrames>=180 && (s.campFrames-180)%150===0) {
+          const campStage=Math.floor((s.campFrames-180)/150);
+          const fraction=Math.min(.85,(.30+campStage*.09)*Math.min(1.6,difficultyAt(s.level,s.gameTime).damage/2));
+          markHazard(s.player.worldX,s.player.worldY,92,65,Math.max(22,s.player.maxHp*fraction),"#f43f5e",true);
+          if(campStage===0)s.damageTexts.push({id:Math.random().toString(),worldX:s.player.worldX,worldY:s.player.worldY-42,text:"RIFT DETECTED — MOVE",color:"#fb7185",life:90,maxLife:90,vy:-.3});
+        }
+        for(let i=s.hazards.length-1;i>=0;i--) {
+          const h=s.hazards[i];h.timer--;
+          if(h.timer===0) {
+            if(Math.hypot(s.player.worldX-h.x,s.player.worldY-h.y)<h.radius+s.player.size)playerRegisterHit(h.damage,h.piercing);
+            addExplosionSparks(h.x,h.y,h.color,14);s.screenShake=Math.max(s.screenShake,8);
+          }
+          if(h.timer<=-18)s.hazards.splice(i,1);
+        }
+
         // Camera Lock Center
         const rect = canvasRef.current?.getBoundingClientRect();
         const viewW = rect ? rect.width / 2 : 400;
@@ -608,8 +653,8 @@ const { useState, useEffect, useRef } = React;
           spawnBossWarden();
         }
 
-        const currentSpawnPeriod = Math.max(9, 42 - s.level * 1.5);
-        if (s.frameCount % Math.floor(currentSpawnPeriod) === 0 && s.enemies.length < 55) {
+        const difficulty=difficultyAt(s.level,s.gameTime);
+        if (s.frameCount % Math.floor(difficulty.spawn) === 0 && s.enemies.length < difficulty.cap) {
           spawnEnemyChaser();
         }
 
@@ -823,7 +868,10 @@ const { useState, useEffect, useRef } = React;
                 e.chargeTimer = 35;
               }
             } else {
-              playerRegisterHit(e.type === "boss" ? 1.6 : 0.6);
+              if(!e.contactTimer||e.contactTimer<=s.frameCount){
+                e.contactTimer=s.frameCount+12;
+                playerRegisterHit((e.contact|| (e.type==="boss"?12:6))* (e.damageScale||1));
+              }
             }
           }
 
@@ -846,7 +894,7 @@ const { useState, useEffect, useRef } = React;
                 s.screenShake = Math.max(s.screenShake, 12);
                 if (dist < 125) {
                   const severity = Math.max(0.1, 1 - dist / 125);
-                  playerRegisterHit(s.player.maxHp * 0.22 * severity);
+                  playerRegisterHit(s.player.maxHp * Math.min(.60,.22*(e.damageScale||1)) * severity);
                 }
                 s.enemies.splice(i, 1);
                 continue;
@@ -873,7 +921,7 @@ const { useState, useEffect, useRef } = React;
                 vx: Math.cos(angle) * 4.0,
                 vy: Math.sin(angle) * 4.0,
                 life: 130,
-                damage: 9,
+                damage: 9*(e.damageScale||1),
                 size: 5
               });
             }
@@ -896,17 +944,47 @@ const { useState, useEffect, useRef } = React;
                   vx: Math.cos(bulletAngle) * 4.5,
                   vy: Math.sin(bulletAngle) * 4.5,
                   life: 140,
-                  damage: 12,
+                  damage: 12*(e.damageScale||1),
                   size: 5.5
                 });
               }
+            }
+          } else if (lateEnemies[e.type]) {
+            e.shootTimer++;
+            const drift=e.type==="bombardier"||e.type==="disruptor"?(dist>310?1:dist<210?-1:0):1;
+            const a=e.type==="stalker"?angle+Math.sin(s.frameCount*.055)*.55:angle;
+            const burst=e.type==="stalker"&&e.shootTimer%100<25?2.3:1;
+            e.worldX+=Math.cos(a)*e.speed*drift*burst;e.worldY+=Math.sin(a)*e.speed*drift*burst;
+            if(e.type==="bombardier"&&e.shootTimer%135<1)markHazard(s.player.worldX,s.player.worldY,75,60,18*e.damageScale,e.color);
+            if(e.type==="disruptor"&&e.shootTimer%105<1)for(let j=-2;j<=2;j++)enemyShot(e,angle+j*.22,4.7,11,6);
+            if(e.type==="juggernaut"&&e.shootTimer%160<1&&dist<210)markHazard(e.worldX,e.worldY,120,54,24*e.damageScale,e.color);
+          } else if (e.type==="boss"&&e.variant) {
+            e.shootTimer++;
+            const mode=e.variant.attack;
+            const t=e.shootTimer;
+            const drift=mode==="reaper"?1:dist>255?1:dist<170?-1:0;
+            if(mode==="reaper"&&t%210===135){e.dashAngle=angle;markHazard(s.player.worldX,s.player.worldY,88,45,20*e.damageScale,e.color);}
+            const dash=mode==="reaper"&&t%210>=180;
+            const heading=dash?(e.dashAngle??angle):angle;
+            e.worldX+=Math.cos(heading)*e.speed*drift*(dash?3.7:1);e.worldY+=Math.sin(heading)*e.speed*drift*(dash?3.7:1);
+            if(mode==="siege") {
+              if(t%105===0){markHazard(s.player.worldX,s.player.worldY,95,65,24*e.damageScale,e.color);for(let j=0;j<3;j++){const a=angle+j*2.094;markHazard(s.player.worldX+Math.cos(a)*140,s.player.worldY+Math.sin(a)*140,54,82,16*e.damageScale,e.color);}}
+              if(t%80===0)for(let j=-2;j<=2;j++)enemyShot(e,angle+j*.20,4.2,12,7);
+            } else if(mode==="summon") {
+              if(t%180===0)for(let j=0;j<5&&s.enemies.length<difficulty.cap;j++)spawnEnemyChaser(j%2?"stalker":"bulwark",e.worldX+Math.cos(j*1.257)*75,e.worldY+Math.sin(j*1.257)*75);
+              if(t%65===0)for(let j=0;j<10;j++)enemyShot(e,j*Math.PI/5+t*.025,3.8,11,6);
+            } else if(mode==="reaper") {
+              if(t%72===0)for(let j=-3;j<=3;j++)enemyShot(e,angle+j*.24,5.6,13,5);
+            } else if(mode==="null") {
+              if(t%105===0){markHazard(s.player.worldX,s.player.worldY,116,76,28*e.damageScale,e.color);markHazard(e.worldX,e.worldY,145,60,25*e.damageScale,e.color);}
+              if(t%42===0)for(let j=0;j<12;j++)enemyShot(e,j*Math.PI/6+t*.019,4.2,14,7);
             }
           } else if (e.type === "boss" && e.guardian) {
             e.shootTimer++;
             const drift = dist > 235 ? 1 : dist < 160 ? -1 : 0;
             e.worldX += Math.cos(angle) * e.speed * drift;
             e.worldY += Math.sin(angle) * e.speed * drift;
-            const shot = (a, speed = 3.2, size = 6) => s.enemyBullets.push({worldX:e.worldX,worldY:e.worldY,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:170,damage:12,size,color:e.guardian.color});
+            const shot = (a, speed = 3.2, size = 6) => s.enemyBullets.push({worldX:e.worldX,worldY:e.worldY,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:170,damage:12*(e.damageScale||1),size,color:e.guardian.color});
             if (e.guardian.attack === "spiral" && e.shootTimer % 36 === 0) {
               for(let j=0;j<6;j++) shot(j*Math.PI/3+e.shootTimer*.014,3,7);
             } else if (e.guardian.attack === "fan" && e.shootTimer % 110 === 0) {
@@ -915,15 +993,15 @@ const { useState, useEffect, useRef } = React;
               if(e.shootTimer % 100 === 0)for(let j=-2;j<=2;j++)shot(angle+j*.3,3.5,6);
               if(e.shootTimer % 270 === 0)for(let j=0;j<4 && s.enemies.length<55;j++) {
                 const a=j*Math.PI/2;
-                s.enemies.push({id:Math.random().toString(),worldX:e.worldX+Math.cos(a)*60,worldY:e.worldY+Math.sin(a)*60,hp:70+s.level*5,maxHp:70+s.level*5,speed:2.1,size:12,type:"melee",hitCooldown:0,shootTimer:0,flash:0});
+                spawnEnemyChaser("melee",e.worldX+Math.cos(a)*60,e.worldY+Math.sin(a)*60);
               }
             }
           } else if (e.type === "boss") {
             e.shootTimer++;
             if (e.isCharging) {
               e.chargeTimer--;
-              e.worldX += Math.cos(e.angle || angle) * e.speed * 2.7;
-              e.worldY += Math.sin(e.angle || angle) * e.speed * 2.7;
+              e.worldX += Math.cos(e.dashAngle ?? angle) * e.speed * 2.7;
+              e.worldY += Math.sin(e.dashAngle ?? angle) * e.speed * 2.7;
               if (e.chargeTimer <= 0) {
                 e.isCharging = false;
                 e.shootTimer = 0;
@@ -935,6 +1013,7 @@ const { useState, useEffect, useRef } = React;
               if (e.shootTimer > 280) {
                 e.isCharging = true;
                 e.chargeTimer = 55;
+                e.dashAngle=angle;
                 sfx.playLaser();
               }
 
@@ -948,7 +1027,7 @@ const { useState, useEffect, useRef } = React;
                     vx: Math.cos(bAngle) * 3.4,
                     vy: Math.sin(bAngle) * 3.4,
                     life: 150,
-                    damage: 14,
+                    damage: 14*(e.damageScale||1),
                     size: 6
                   });
                 }
@@ -1021,6 +1100,8 @@ const { useState, useEffect, useRef } = React;
 
       function applyBulletDamageToEnemy(e, idx, dmg, isCrit) {
         const s = stateRef.current;
+        if(e.hp<=0||s.enemies[idx]!==e)return;
+        if(e.type==="bulwark"&&!isCrit)dmg*=.55;
         e.hp -= dmg;
         e.flash = 6;
 
@@ -1067,14 +1148,15 @@ const { useState, useEffect, useRef } = React;
             worldX: e.worldX,
             worldY: e.worldY,
             type: "xp",
-            val: 300,
+            val: Math.round(300*(1+Math.max(0,s.level-15)*.15)),
             size: 12,
             pulseTimer: 0
           });
           sfx.playSpecial();
           s.screenShake = 22;
           s.bossSpawned = false;
-          s.nextBossAt = s.gameTime + 5400;
+          s.bossesDefeated++;
+          s.nextBossAt = s.gameTime + difficultyAt(s.level,s.gameTime).bossDelay;
           if (e.guardian) {
             onFrontierClear(e.frontierId);
             s.collectibles.push({id:Math.random().toString(),worldX:e.worldX,worldY:e.worldY,type:"gold",val:100,size:14,pulseTimer:0});
@@ -1084,7 +1166,8 @@ const { useState, useEffect, useRef } = React;
           // 100% Guaranteed XP Drops with varying sizes/values!
           let xpValue = 15;
           let gemSize = 6;
-          if (e.type === "ranged") {
+          if(lateEnemies[e.type]){xpValue=lateEnemies[e.type].xp;gemSize=10;}
+          else if (e.type === "ranged") {
             xpValue = 30;
             gemSize = 7.5;
           } else if (e.type === "seeker") {
@@ -1152,11 +1235,11 @@ const { useState, useEffect, useRef } = React;
         s.enemies.splice(idx, 1);
       }
 
-      function playerRegisterHit(amt) {
+      function playerRegisterHit(amt,piercing=false) {
         const s = stateRef.current;
-        if (s.player.powerups.shield > 0) return;
+        if (s.player.hp<=0||s.player.powerups.shield > 0) return;
 
-        if (Math.random() < s.player.dodge) {
+        if (!piercing&&Math.random() < Math.min(.70,s.player.dodge)) {
           s.damageTexts.push({
             id: Math.random().toString(),
             worldX: s.player.worldX,
@@ -1170,7 +1253,8 @@ const { useState, useEffect, useRef } = React;
           return;
         }
 
-        const netDamage = amt * (1 - s.player.shield / 100);
+        const resistance=Math.min(piercing ? .35 : .80,Math.max(0,s.player.shield/100));
+        const netDamage = amt * (1-resistance);
         s.player.hp -= netDamage;
         sfx.playHurt();
         s.screenShake = Math.max(s.screenShake, 11);
@@ -1379,57 +1463,32 @@ const { useState, useEffect, useRef } = React;
         }
       }
 
-      function spawnEnemyChaser() {
-        const s = stateRef.current;
-        const spawnAngle = Math.random() * Math.PI * 2;
-        const spawnDist = 440 + Math.random() * 60;
-        const wx = s.player.worldX + Math.cos(spawnAngle) * spawnDist;
-        const wy = s.player.worldY + Math.sin(spawnAngle) * spawnDist;
-
-        const scale = 1 + s.level * 0.12;
-
-        const rRoll = Math.random();
-        const sRoll = Math.random();
-        const eRoll = Math.random();
-
-        let type = "melee";
-        let hp = 45 * scale;
-        let speed = 1.6 + Math.random() * 0.45;
-        let size = 12;
-
-        // Elite spawns at lvl 8+; seekers at 10+; ranged at 5+
-        if (s.level >= 8 && eRoll < Math.min(0.18, (s.level - 7) * 0.04)) {
-          type = "elite";
-          hp = 180 * scale;
-          speed = 0.95;
-          size = 20;
-        } else if (s.level >= 10 && sRoll < Math.min(0.20, (s.level - 9) * 0.04)) {
-          type = "seeker";
-          hp = 80 * scale;
-          speed = s.player.speed * 1.1;
-          size = 15;
-        } else if (s.level >= 5 && rRoll < Math.min(0.35, (s.level - 4) * 0.05)) {
-          type = "ranged";
-          hp = 30 * scale;
-          speed = 1.15;
-          size = 14;
-        }
-
-        s.enemies.push({
-          id: Math.random().toString(),
-          worldX: wx,
-          worldY: wy,
-          hp,
-          maxHp: hp,
-          speed,
-          size,
-          type,
-          hitCooldown: 0,
-          shootTimer: Math.random() * 60,
-          chargeTimer: 0,
-          isCharging: false,
-          flash: 0
-        });
+      function markHazard(x,y,radius,delay,damage,color,piercing=false) {
+        const s=stateRef.current;if(s.hazards.length>=35){if(!piercing)return;const replace=s.hazards.findIndex(h=>!h.piercing);if(replace<0)return;s.hazards.splice(replace,1);}
+        s.hazards.push({x,y,radius,timer:delay,delay,damage,color,piercing});
+      }
+      function enemyShot(e,angle,speed,damage,size) {
+        const s=stateRef.current;if(s.enemyBullets.length>=420)return;
+        s.enemyBullets.push({worldX:e.worldX,worldY:e.worldY,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:155,damage:damage*(e.damageScale||1),size,color:e.color});
+      }
+      function spawnEnemyChaser(forcedType=null,x=null,y=null) {
+        const s=stateRef.current, difficulty=difficultyAt(s.level,s.gameTime);
+        const spawnAngle=Math.random()*Math.PI*2, spawnDist=440+Math.random()*60;
+        const wx=x??(s.player.worldX+Math.cos(spawnAngle)*spawnDist), wy=y??(s.player.worldY+Math.sin(spawnAngle)*spawnDist);
+        let type="melee",baseHp=45,speed=1.6+Math.random()*.45,size=12,contact=6,color;
+        const pool=lateEnemyPool(s.level);
+        if(forcedType)type=forcedType;
+        else if(pool.length&&Math.random()<Math.min(.70,.20+(s.level-18)*.025))type=pool[Math.floor(Math.random()*pool.length)];
+        else if(s.level>=8&&Math.random()<Math.min(.18,(s.level-7)*.04))type="elite";
+        else if(s.level>=10&&Math.random()<Math.min(.20,(s.level-9)*.04))type="seeker";
+        else if(s.level>=5&&Math.random()<Math.min(.35,(s.level-4)*.05))type="ranged";
+        if(type==="elite"){baseHp=180;speed=.95;size=20;contact=8;}
+        else if(type==="seeker"){baseHp=80;speed=Math.min(5.5,s.player.speed*1.1);size=15;}
+        else if(type==="ranged"){baseHp=30;speed=1.15;size=14;}
+        else if(lateEnemies[type]){const d=lateEnemies[type];baseHp=d.hp;speed=d.speed;size=d.size;contact=7*d.contact;color=d.color;}
+        const hp=baseHp*difficulty.hp;
+        speed*=1+Math.min(.55,Math.max(0,s.level-20)*.012);
+        s.enemies.push({id:Math.random().toString(),worldX:wx,worldY:wy,hp,maxHp:hp,speed,size,type,color,contact,damageScale:difficulty.damage,hitCooldown:0,shootTimer:Math.floor(Math.random()*60),chargeTimer:0,isCharging:false,flash:0});
       }
 
       function spawnBossWarden() {
@@ -1441,17 +1500,19 @@ const { useState, useEffect, useRef } = React;
         const wx = s.player.worldX + Math.cos(angle) * 380;
         const wy = s.player.worldY + Math.sin(angle) * 380;
 
-        const guardian = expansionOwnedRef.current ? frontierGuardians[s.player.equippedSkin] : null;
-        const bossHp = (guardian ? 1500 : 1100) * (1 + s.level * 0.18);
+        const guardian = s.bossesDefeated===0 && expansionOwnedRef.current ? frontierGuardians[s.player.equippedSkin] : null;
+        const variant=guardian?null:chooseLateBoss(s.level,s.bossesDefeated);
+        const difficulty=difficultyAt(s.level,s.gameTime);
+        const bossHp=(guardian?1500:1100)*(variant?.hp||1)*difficulty.hp*(1+s.bossesDefeated*.09);
 
         s.enemies.push({
-          id: "warden-boss", guardian, frontierId: s.player.equippedSkin,
+          id: "boss-"+s.bossesDefeated, guardian, variant, color:variant?.color||guardian?.color, damageScale:difficulty.damage, contact:variant?14:12, frontierId: s.player.equippedSkin,
           worldX: wx,
           worldY: wy,
           hp: bossHp,
           maxHp: bossHp,
-          speed: 1.25,
-          size: 32,
+          speed: (variant?.attack==="reaper"?1.85:1.25)*(1+Math.min(.5,Math.max(0,s.level-20)*.012)),
+          size: variant?.size||32,
           type: "boss",
           hitCooldown: 0,
           shootTimer: 0,
@@ -1464,8 +1525,8 @@ const { useState, useEffect, useRef } = React;
           id: Math.random().toString(),
           worldX: s.player.worldX,
           worldY: s.player.worldY - 30,
-          text: guardian ? guardian.name + " — " + guardian.hint : "VOID WARDEN APPROACHES",
-          color: guardian ? guardian.color : "#d946ef",
+          text: (guardian||variant)?(guardian||variant).name+" — "+(guardian||variant).hint:"VOID WARDEN APPROACHES",
+          color: (guardian||variant)?.color||"#d946ef",
           life: 120,
           maxLife: 120,
           vy: -0.4
@@ -1686,6 +1747,14 @@ const { useState, useEffect, useRef } = React;
           ctx.moveTo(lx, ly - 800); ctx.lineTo(lx, ly); ctx.stroke();
         });
 
+        // Warning rings stay visible even when the arena is crowded.
+        s.hazards.forEach(h=>{
+          ctx.save();ctx.translate(h.x-s.camera.x,h.y-s.camera.y);ctx.shadowBlur=0;
+          ctx.fillStyle=h.color;ctx.globalAlpha=h.timer>0?.13:.36*Math.max(0,1+h.timer/18);ctx.beginPath();ctx.arc(0,0,h.radius,0,Math.PI*2);ctx.fill();
+          ctx.globalAlpha=.9;ctx.strokeStyle=h.color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,h.radius,0,Math.PI*2);ctx.stroke();
+          if(h.timer>0){ctx.setLineDash([5,5]);ctx.beginPath();ctx.arc(0,0,h.radius*Math.max(.1,h.timer/h.delay),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
+          ctx.restore();
+        });
         // Draw Monsters (melee, ranged, seekers, elites, bosses)
         s.enemies.forEach((e) => {
           const ex = e.worldX - s.camera.x;
@@ -1754,9 +1823,17 @@ const { useState, useEffect, useRef } = React;
             ctx.fillStyle = "#4b5563";
             ctx.fillRect(-e.size - 4, -4, 4, 8);
             ctx.fillRect(e.size, -4, 4, 8);
+          } else if (lateEnemies[e.type]) {
+            ctx.filter=e.flash>0?"brightness(2)":"none";ctx.shadowColor=e.color;ctx.shadowBlur=11;ctx.fillStyle="#141720";ctx.strokeStyle=e.color;ctx.lineWidth=2.5;
+            const sides={bulwark:6,stalker:3,bombardier:4,disruptor:5,juggernaut:8}[e.type];
+            ctx.beginPath();for(let j=0;j<sides;j++){const a=j*Math.PI*2/sides+(e.type==="stalker"?e.angle:0);const x=Math.cos(a)*e.size,y=Math.sin(a)*e.size;j?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.fill();ctx.stroke();
+            ctx.fillStyle=e.color;ctx.beginPath();ctx.arc(0,0,e.size*.32,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+            if(e.type==="bulwark"){ctx.beginPath();ctx.arc(0,0,e.size+5,e.angle-.95,e.angle+.95);ctx.stroke();}
+            if(e.type==="bombardier"||e.type==="disruptor"){ctx.beginPath();ctx.arc(0,0,e.size+4,0,Math.PI*2);ctx.stroke();}
+            ctx.fillStyle="#1e293b";ctx.fillRect(-e.size,-e.size-9,e.size*2,3);ctx.fillStyle=e.color;ctx.fillRect(-e.size,-e.size-9,e.size*2*Math.max(0,e.hp/e.maxHp),3);
           } else if (e.type === "boss") {
-            ctx.fillStyle = e.guardian ? worldTheme.grid : "#3b0764";
-            ctx.shadowColor = e.guardian ? e.guardian.color : "#d946ef";
+            ctx.fillStyle = e.guardian ? worldTheme.grid : e.variant ? "#172033" : "#3b0764";
+            ctx.shadowColor = (e.guardian||e.variant)?.color||"#d946ef";
             ctx.shadowBlur = 24;
 
             ctx.beginPath(); ctx.arc(0, 0, e.size, 0, Math.PI * 2); ctx.fill();
@@ -1782,6 +1859,12 @@ const { useState, useEffect, useRef } = React;
             ctx.closePath();
             ctx.fill();
 
+            if (e.variant) {
+              ctx.filter="none";ctx.strokeStyle=e.variant.color;ctx.lineWidth=4;ctx.beginPath();
+              const sides={siege:6,summon:8,reaper:3,null:4}[e.variant.attack];
+              for(let j=0;j<sides;j++){const a=j*Math.PI*2/sides+s.frameCount*.008;const x=Math.cos(a)*(e.size+8),y=Math.sin(a)*(e.size+8);j?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.stroke();
+              ctx.shadowBlur=0;ctx.fillStyle=e.variant.color;ctx.textAlign="center";ctx.font="bold 11px sans-serif";ctx.fillText(e.variant.name,0,-e.size-35);
+            }
             if (e.guardian) {
               ctx.filter = "none";
               ctx.strokeStyle = e.guardian.color; ctx.lineWidth = 3;
@@ -1800,8 +1883,8 @@ const { useState, useEffect, useRef } = React;
             const pct = e.hp / e.maxHp;
             ctx.fillStyle = "#1e293b";
             ctx.fillRect(-barW / 2, -e.size - 25, barW, 5);
-            ctx.fillStyle = "#d946ef";
-            ctx.fillRect(-barW / 2, -e.size - 25, barW * pct, 5);
+            ctx.fillStyle = (e.guardian||e.variant)?.color||"#d946ef";
+            ctx.fillRect(-barW / 2, -e.size - 25, barW * Math.max(0,pct), 5);
           } else {
             // Standard melee crawler
             ctx.fillStyle = "#475569";
