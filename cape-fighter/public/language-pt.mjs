@@ -381,7 +381,7 @@ export const portuguese = {
   '天气与夜视': 'Clima e Visão Noturna',
   '空域时间每 30 秒推进一小时。海上雷暴时会有闪电和大浪，沿岸浓雾在低空最厚。按 N 切换当前机型配备的航电。无月深夜仍能辨认地平线和海岸轮廓。微光提亮海岸线和地形，红外搜索标记发动机热源，热成像以亮暗对比显示地面与战机轮廓。恶劣天气会缩短有效距离。': 'O relógio do espaço aéreo avança uma hora a cada 30 segundos. Tempestades marítimas trazem raios e mar agitado. O nevoeiro costeiro é mais denso perto da superfície. Use N para alternar entre as ópticas da sua aeronave. Um horizonte e um litoral tênues continuam visíveis nas horas sem lua. A visão de baixa luz revela a costa e o terreno, a busca infravermelha marca o calor do motor, e o térmico mostra o contraste entre solo e aeronaves. Tempo denso reduz o alcance útil.',
   '开放模式与高阶系统': 'Modo Aberto e Sistemas Avançados',
-  '开放模式与 AI 单机作战，飞行中按 K 换机。可选 1–18 级任意机型。': 'O Modo Aberto é sozinho contra a IA. Pressione K para trocar de aeronave em pleno voo. Escolha qualquer aeronave do nível 1 ao 18.',
+  '开放模式为独自飞行，无其他飞机。飞行中按 K 换机。可选 1–18 级任意机型。': 'No Modo Aberto, voa sozinho, sem outras aeronaves. Pressione K para trocar de aeronave em pleno voo. Escolha qualquer aeronave do nível 1 ao 18.',
   '两栖飞行': 'Voo Anfíbio',
   '13 级绯蝠是两栖机。压低机头进入深水区即可持续潜航，抬头就能出水。潮汐脉冲在水下和空中都可发射。': 'O Crimson Bat do nível 13 voa ou navega debaixo d\'água. Abaixe o nariz para entrar em água funda e levante-o para subir à superfície a qualquer momento. O pulso de maré funciona nos dois ambientes.',
   'V 切换座舱与第三人称视角。先进机型座舱内按 T 切换瞄准倍率。按住鼠标中键环顾。Esc 释放鼠标。': 'V alterna entre a cabine e a câmera de perseguição. Nas cabines avançadas, pressione T para ligar o zoom de mira. Segure o botão do meio do mouse para olhar em volta. Esc libera o mouse.',

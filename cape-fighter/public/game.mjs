@@ -1,4 +1,4 @@
-import {MODES, modeById, isTeamMode, describeSize, humanCapacity} from './modes.mjs';
+import {MODES, modeById, isTeamMode, describeSize, humanCapacity} from './modes.mjs?v=20261207-solo';
 import {modeLabel, modeBlurb, modeTag} from './mode-labels.mjs';
 import {catalogView} from './catalog-view.mjs';
 import {fieldGuide} from './field-guide.mjs';
@@ -22,7 +22,7 @@ import {condensation} from './condensation.mjs';
 import {decoyVisual,defenseDisplay} from './decoys.mjs';
 import {setThrust} from './finish.mjs';
 import {flightRecords} from './records.mjs';
-import {connect} from './net.mjs';
+import {connect} from './net.mjs?v=20261207-solo';
 import {t, englishText, feedText, pilotName, rankedPilot} from './language.mjs';
 import {setupManual, refreshManual} from './manual.mjs';
 import {turnInput, pitchInput, speedInput, mergeAxis, relativeAxis, invertAxis} from './controls.mjs';
@@ -510,7 +510,7 @@ const invitedMode=new URL(location.href).searchParams.get('mode');
 if(invitedMode&&MODES.some(m=>m.id===invitedMode))selectedMode=invitedMode;
 function updateAircraftPicker(){
  $('joinOpen').textContent=playing?t('换用所选机型','Switch aircraft'):t('开始单机飞行','Start solo flight');
- $('openModeHint').textContent=playing?t('换机保留本局战绩。','Switching keeps your current scores.'):t('和 AI 自由对战，飞行中按 K 换机。','Fight AI solo. Press K in flight to change aircraft.');
+ $('openModeHint').textContent=playing?t('换机保留本局战绩。','Switching keeps your current scores.'):t('独自自由飞行，无其他飞机。飞行中按 K 换机。','Fly alone with no other aircraft. Press K to change aircraft.');
 }
 function chooseAircraft(){
  if(openHangar.open)return;

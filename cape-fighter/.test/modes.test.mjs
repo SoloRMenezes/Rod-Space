@@ -7,7 +7,7 @@ import {
 } from '../public/modes.mjs';
 
 test('the six modes the join screen offers all exist', () => {
-  assert.deepEqual(MODES.map(m => m.id), ['elim', 'duel', 'duo', 'team10', 'team20', 'ffa']);
+  assert.deepEqual(MODES.map(m => m.id), ['elim', 'ffa', 'duel', 'duo', 'team10', 'team20']);
 });
 
 test('unknown modes fall back to the public airspace', () => {

@@ -14,6 +14,15 @@ export const MODES = [
     progression: true,
   },
   {
+    id: 'ffa',
+    // Free-for-all with no tiers: everyone flies the same aircraft and only
+    // eliminations count, so nobody is outclassed by a higher-tier plane.
+    teamSize: 0,
+    bots: 24,
+    progression: false,
+    flatLevel: 1,
+  },
+  {
     id: 'duel',
     // 1v1. One human per side; a bot holds the other seat until someone takes it.
     teamSize: 1,
@@ -40,15 +49,6 @@ export const MODES = [
     teamSize: 20,
     bots: 0,
     progression: true,
-  },
-  {
-    id: 'ffa',
-    // Free-for-all with no tiers: everyone flies the same aircraft and only
-    // eliminations count, so nobody is outclassed by a higher-tier plane.
-    teamSize: 0,
-    bots: 24,
-    progression: false,
-    flatLevel: 1,
   },
 ];
 

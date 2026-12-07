@@ -12,7 +12,7 @@ export async function connect({name, base, mode = 'elim', duel, practice, open =
     const arena = new Arena({open});
     const id = 'lead';
     const player = arena.add(id, name, false, base, aircraft);
-    fillBots(arena);
+    if (!open) fillBots(arena);
     onReady(id);
     onState(arena.snapshot());
     let ticks = 0, paused = false;
