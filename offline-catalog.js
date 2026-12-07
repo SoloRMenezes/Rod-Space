@@ -915,8 +915,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 20746,
-        "sha256": "776cb66176b6b63ce6c42c9da1b332d3f894f27d27adab63d7e70ece9520044f"
+        "bytes": 21096,
+        "sha256": "3550dca6b6e86777cb17e5aa0ba6a1300ce192d96c856bdc9a274da883c8e1a1"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -1195,8 +1195,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/ui.css",
-        "bytes": 34545,
-        "sha256": "665dbbb56c7942cba370db3f4df38e7fc7396d8da8b7384c72150403c6f6d2f7"
+        "bytes": 36751,
+        "sha256": "e7fd4eed9afcb7df6e73b36332daf1e1cb915d6d35c0debf55f1443a91423453"
       },
       {
         "path": "cape-fighter/public/vendor/three.js",
@@ -1207,10 +1207,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-playtime.js",
         "bytes": 9393,
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
+      },
+      {
+        "path": "cape-fighter/public/hangar-background.svg",
+        "bytes": 24307,
+        "sha256": "cdf802d7288a9bc57be1755fc3daeb53297bcf84eeed48cafb82ebd6d563e492"
       }
     ],
-    "bytes": 14407769,
-    "version": "3a5b01130c1a53c5"
+    "bytes": 14434632,
+    "version": "62177766934fa664"
   },
   "maths-book": {
     "name": "Bookshelf",

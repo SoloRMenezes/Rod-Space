@@ -2,7 +2,7 @@ import * as T from './vendor/three.js';
 import {registerFighterVisual,releaseFighterVisual,updateFighterVisual} from './fighter-meshes.mjs?v=20261207-cover';
 
 export function catalogView(plate,lobby){
- const photo=plate.querySelector('img'),scene=new T.Scene(),camera=new T.PerspectiveCamera(29,1,.1,180);
+ const photo=plate.querySelector('#catalogPhoto'),scene=new T.Scene(),camera=new T.PerspectiveCamera(29,1,.1,180);
  const figure=new T.Group(),clay=new T.MeshStandardMaterial({color:0x9a532f,roughness:1});
  const joint=new T.SphereGeometry(1,14,10);
  for(const [x,y,z,w,h,d] of [[0,1.63,0,.09,.12,.1],[0,1.24,0,.19,.3,.11],[0,.96,0,.15,.15,.10],...[-1,1].flatMap(s=>[[s*.21,1.15,0,.053,.31,.06],[s*.10,.51,0,.073,.47,.08],[s*.10,.06,.035,.067,.06,.12]])]){
@@ -53,13 +53,13 @@ export function catalogView(plate,lobby){
   invalidate();
  }
  plate.addEventListener('wheel',e=>{
-  if(!root||e.target.closest?.('.catalogLanguage'))return;
+  if(!root||e.target.closest?.('.catalogLanguage,.catalogPaging'))return;
   e.preventDefault();
   const unit=e.deltaMode===1?16:e.deltaMode===2?plate.clientHeight:1;
   zoomBy(Math.exp(-e.deltaY*unit*(e.ctrlKey?.009:.002)));
  },{passive:false});
  plate.onpointerdown=e=>{
-  if(e.target.closest('.catalogLanguage')||e.button!==0||pointers.size>=2)return;
+  if(e.target.closest('.catalogLanguage,.catalogPaging')||e.button!==0||pointers.size>=2)return;
   pointers.set(e.pointerId,new T.Vector2(e.clientX,e.clientY));plate.setPointerCapture(e.pointerId);
  };
  plate.onpointermove=e=>{

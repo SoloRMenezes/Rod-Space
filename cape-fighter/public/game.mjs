@@ -1,6 +1,6 @@
 import {MODES, modeById, isTeamMode, describeSize, humanCapacity} from './modes.mjs?v=20261207-shield';
 import {modeLabel, modeBlurb, modeTag} from './mode-labels.mjs?v=20261207-shield';
-import {catalogView} from './catalog-view.mjs?v=20261207-cover';
+import {catalogView} from './catalog-view.mjs?v=20261207-hangar';
 import {fieldGuide} from './field-guide.mjs';
 import {T,world,plane,opponent,updateSurfaces,preloadFighter} from './scene.mjs?v=20261207-stall';
 import {clamp,ground,models,availableLevel,maxHP,perks,flightVelocity,engineOutput,damageBankBias} from './sim.mjs?v=20261207-stall';
@@ -83,7 +83,7 @@ const showCatalogModel=catalogView(document.querySelector('.catalogPlate'),$('lo
 let catalogTier=1;
 function showCatalog(){
  const [bio,enBio,play,enPlay]=fieldGuide[catalogTier];
- $('catalogNumber').textContent=String(catalogTier).padStart(2,'0')+' / '+MAX_LEVEL;
+ $('catalogNumber').textContent=catalogTier+'/'+MAX_LEVEL;
  $('catalogName').textContent=t(models[catalogTier].name);
  $('catalogBio').textContent=t(bio,enBio);$('catalogPlay').textContent=t(play,enPlay);
  $('catalogPhoto').src='models/catalog/'+catalogTier+'.webp';
