@@ -7743,8 +7743,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1010828,
-        "sha256": "7459102c2f5bff00d8bcee1029634edb24f221ac25404ed327ad0fec32493737"
+        "bytes": 1054513,
+        "sha256": "8eb1b1b84f303716af93d5b12c9bc0c7c15ef97f63a977259e9913079b54a368"
       },
       {
         "path": "offline.js",
@@ -7959,7 +7959,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 8188,
-        "sha256": "eb48ce1e2f27b305abbd5f0fb8ff67cf4fbaa77fa2d2a03c2c219d6e4d0a0a6f"
+        "sha256": "5cd10881c263412a47bac80c6ff2e19e4d036928c25b2e92a5fd3e6ac54c4dd7"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8027,8 +8027,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
       }
     ],
-    "bytes": 395357610,
-    "version": "0535ee9ce1984882"
+    "bytes": 395401295,
+    "version": "8e7c9b35ab6fff11"
   },
   "double-take": {
     "name": "Double Take",
@@ -14766,8 +14766,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1010828,
-        "sha256": "7459102c2f5bff00d8bcee1029634edb24f221ac25404ed327ad0fec32493737"
+        "bytes": 1054513,
+        "sha256": "8eb1b1b84f303716af93d5b12c9bc0c7c15ef97f63a977259e9913079b54a368"
       },
       {
         "path": "offline.js",
@@ -14982,7 +14982,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 8188,
-        "sha256": "eb48ce1e2f27b305abbd5f0fb8ff67cf4fbaa77fa2d2a03c2c219d6e4d0a0a6f"
+        "sha256": "5cd10881c263412a47bac80c6ff2e19e4d036928c25b2e92a5fd3e6ac54c4dd7"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15050,8 +15050,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
       }
     ],
-    "bytes": 395357610,
-    "version": "ad8d71c531724b9d"
+    "bytes": 395401295,
+    "version": "6a68ccab9788ea52"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -27338,8 +27338,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1010828,
-        "sha256": "7459102c2f5bff00d8bcee1029634edb24f221ac25404ed327ad0fec32493737"
+        "bytes": 1054513,
+        "sha256": "8eb1b1b84f303716af93d5b12c9bc0c7c15ef97f63a977259e9913079b54a368"
       },
       {
         "path": "offline.js",
@@ -27554,7 +27554,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 8188,
-        "sha256": "eb48ce1e2f27b305abbd5f0fb8ff67cf4fbaa77fa2d2a03c2c219d6e4d0a0a6f"
+        "sha256": "5cd10881c263412a47bac80c6ff2e19e4d036928c25b2e92a5fd3e6ac54c4dd7"
       },
       {
         "path": "the-monthly-grind.html",
@@ -27622,8 +27622,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "00d8a1561502b6c8653c61901ceeff810130aefe3657a9fcd9fe305e2d62a247"
       }
     ],
-    "bytes": 395357610,
-    "version": "2c18e5b11405f45d"
+    "bytes": 395401295,
+    "version": "1424b16c96200118"
   },
   "backrooms": {
     "name": "The Backrooms",

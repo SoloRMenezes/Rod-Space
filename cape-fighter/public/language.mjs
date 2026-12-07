@@ -259,32 +259,23 @@ export function bindLanguage() {
 }
 
 export function feedText(entry) {
-  const [, original, type, args] = entry;
-  if (type === 'wing-kill') return rankedPilot(args[0])+t(' 击落双翼攻击机',' downed a strike wing')+(args[1]?' · '+rankedPilot(args[1]):'');
-  if (type === 'collision') return t('两机相撞','Midair collision');
-  if (type === 'crash') {
-    const cause = args?.[1];
-    if (cause === 'water') return t('战机坠海','Aircraft hit the water');
-    if (cause === 'fuel') return t('战机油箱爆炸','Aircraft fuel tank exploded');
-    if (cause === 'pilot') return t('驾驶舱遭致命命中','Critical cockpit hit');
-    return t('战机坠毁','Aircraft crashed');
-  }
-  if (type === 'kill') {
-    if (locale === 'zh-CN' || !args) return original;
-    const [attacker, victim, cause, xp, weapon] = args;
-    const pt = locale === 'pt-BR';
-    const verb = pt ? ' abateu ' : ' downed ';
-    // A crash or a departure credited to an earlier hit reads differently from
-    // a clean gun kill, so each cause gets its own phrasing.
-    const reasons = pt
-      ? {fuel: ' · Explosão do tanque de combustível', pilot: ' · Acerto crítico na cabine',
-         collision: ' · Colisão em pleno ar', obstacle: ' · Bateu no terreno', water: ' · Caiu na água',
-         departure: ' · Saiu do espaço aéreo'}
-      : {fuel: ' · Fuel tank explosion', pilot: ' · Critical cockpit hit',
-         collision: ' · Midair collision', obstacle: ' · Hit the terrain', water: ' · Went into the water',
-         departure: ' · Left the airspace'};
-    const reason = reasons[cause] ?? '';
-    return rankedPilot(attacker) + verb + rankedPilot(victim) + (weapon ? ' · ' + weapon : '') + reason + (xp ? ' · +' + xp + ' XP' : '');
-  }
-  return '';
+  const [, , type, args] = entry;
+  if (!args) return '';
+  const say = (zh,en,pt) => locale==='pt-BR'?pt:t(zh,en);
+  if(type==='collision')return args.slice(0,2).map(pilotName).join(' / ')+' · '+say('空中相撞','Midair collision','Colisão no ar');
+  if(type==='wing-kill')return pilotName(args[0])+' · '+say('击落双翼攻击机','Strike wing downed','Ala abatida');
+  if(type!=='kill' && type!=='crash')return '';
+  const victim=type==='kill'?args[1]:args[0],cause=type==='kill'?args[2]:args[1];
+  const reasons={
+    fuel:['油箱爆炸','Fuel tank explosion','Explosão do depósito'],
+    pilot:['座舱击穿','Critical cockpit hit','Impacto na cabine'],
+    collision:['空中相撞','Midair collision','Colisão no ar'],
+    land:['撞地','Hit the ground','Impacto no solo'],
+    obstacle:['撞击地物','Hit terrain','Colisão com o terreno'],
+    water:['落水','Hit the water','Impacto na água'],
+    departure:['离开空域','Left the airspace','Saiu do espaço aéreo']
+  };
+  if(reasons[cause])return pilotName(victim)+' · '+say(...reasons[cause]);
+  if(type==='kill')return pilotName(args[0])+say(' 击落 ',' downed ',' abateu ')+pilotName(victim)+(args[4]?' · '+t(args[4],args[4]):'');
+  return pilotName(victim)+' · '+say('坠毁','Crashed','Caiu');
 }

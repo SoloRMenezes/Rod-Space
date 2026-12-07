@@ -144,6 +144,7 @@ export function damageBankBias(p){
  return (d.leftWing-d.rightWing)*.055*DAMAGE_PENALTY;
 }
 export function engineOutput(p){
+ if(p.power<=-.99)return 0;
  const damage=p.damage?.engine??0,baseLoss=damage*(models[p.level].twinEngine?.39:.55);
  if(damage<ENGINE_STUTTER_AT)return damagedResponse(baseLoss,.08);
  const phase=p.enginePhase??0;
@@ -216,16 +217,18 @@ export function moveAircraft(p,u,dt){
  const wetDrive=p.level===13&&p.rainDrive;
  const cleanSpeed=m.speed+p.power*(p.power>0?m.topSpeed-m.speed:m.speed*.46);
  p.enginePhase=d.engine>=ENGINE_STUTTER_AT?((p.enginePhase??0)+dt*(3.1+2.0*d.engine))%(Math.PI*2):0;
+ const climbLoad=submerged?0:clamp((Math.sin(p.pitch)-.85)/.145,0,1);
  const engineFactor=engineOutput(p)*(p.dragged?.61:1);
+ const climbDrive=1-climbLoad;
  const boosted=p.boost>0&&(p.boost>.95||p.boost<.65),braking=p.brakeLeft>0;
  if(braking)p.brakeLeft=Math.max(0,p.brakeLeft-dt);
  if(p.boost>0)p.boost=Math.max(0,p.boost-dt);
- const speed=(submerged?Math.max(66,Math.min(146,cleanSpeed*.30)):braking?m.speed*.60:boosted?Math.max(cleanSpeed+p.speed*.18,m.topSpeed*1.16):cleanSpeed)*(wetDrive?1.18:1)*(1+.012*p.mods[2])*engineFactor*damagedResponse(.075*wingLoss+.045*d.hull);
+ const speed=(submerged?Math.max(66,Math.min(146,cleanSpeed*.30)):braking?m.speed*.60:boosted?Math.max(cleanSpeed+p.speed*.18,m.topSpeed*1.16):cleanSpeed)*(wetDrive?1.18:1)*(1+.012*p.mods[2])*engineFactor*climbDrive*damagedResponse(.075*wingLoss+.045*d.hull);
  const change=(speed-p.speed)*(-Math.expm1(-dt*(submerged?3.2:1.06)));
  p.speed+=clamp(change*(boosted?3.5:1),-m.accel*(braking?3.5:1.28)*dt,m.accel*engineFactor*dt*(boosted?3.4:wetDrive?1.35:1));
  const gravityAssist=p.stall*Math.max(0,-Math.sin(p.pitch))*9.8;
  p.speed+=gravityAssist*dt;
- const sinkTarget=p.stall*(30+.16*m.speed);
+ const sinkTarget=p.stall*(30+.16*m.speed)+(engineFactor===0?10:0);
  p.sink=submerged?0:(p.sink??0)+(sinkTarget-(p.sink??0))*(-Math.expm1(-dt*1.25));
  const v=flightVelocity(p);p.x+=v[0]*dt;p.y+=v[1]*dt;p.z+=v[2]*dt;
  if(p.rushLeft>0)p.rushLeft=Math.max(0,p.rushLeft-dt);
@@ -424,7 +427,7 @@ export class Arena{
   p.level=target;p.peakLevel=Math.max(p.peakLevel??0,target);resetUpgrade(p);resetDefense(p);
   p.hp=maxHP(p)*healthFraction;p.activeSlot=0;p.lock=0;p.target=null;p.sightWeapon=null;
  }
- event(s,type,args){this.feed.unshift([++this.seq,s,type,args]);this.feed.length=Math.min(5,this.feed.length)}
+ event(s,type,args){this.feed.unshift([++this.seq,s,type,args,this.t]);this.feed.length=Math.min(5,this.feed.length)}
  combat(kind,style,points,radius=0,duration=.50,detail){
   this.combatEvents.push({id:++this.id,t:this.t,kind,style,points,radius,duration,...detail});
   if(this.combatEvents.length>40)this.combatEvents.shift();
@@ -710,7 +713,7 @@ export class Arena{
   // When the kill comes from an earlier hit rather than the final blow, say so,
   // so the feed does not claim someone shot the aircraft down just now.
   const credit=attributed&&!departed?' · 一分钟内曾中弹':'';
-  this.event(attacker.name+' [Lv.'+attacker.level+'] 击落 '+victim.name+' [Lv.'+victim.level+']'+(source?.label?' · '+source.label:'')+reason+credit+(experience?' · +'+experience+' 经验':''),'kill',[attacker,victim,cause||'departure',experience,source?.en??source?.label]);
+  this.event(attacker.name+' [Lv.'+attacker.level+'] 击落 '+victim.name+' [Lv.'+victim.level+']'+(source?.label?' · '+source.label:'')+reason+credit+(experience?' · +'+experience+' 经验':''),'kill',[attacker,victim,departed?'departure':cause||(attributed?surface:'weapon'),experience,source?.en??source?.label]);
   return experience;
  }
 

@@ -250,7 +250,12 @@ function reset(){
  if(rollManeuver&&pilot.pose)pilot.bank=pilot.pose.bank;
  rollManeuver=null;
 }
-function updateCapture(){capture.hidden=!playing||captured()||matchMedia('(pointer:coarse)').matches}
+let captureTimer;
+function updateCapture(){
+ clearTimeout(captureTimer);
+ capture.hidden=!playing||captured()||matchMedia('(pointer:coarse)').matches;
+ if(!capture.hidden)captureTimer=setTimeout(()=>{capture.hidden=true},5000);
+}
 function releaseMouse(){if(document.pointerLockElement===controlsCanvas)document.exitPointerLock();freeMouse=false;centerStick();updateCapture()}
 async function takeMouse(){
  if(!playing||captured()||$('manual').open||$('chart').open||$('records').open||openHangar.open)return;
@@ -753,9 +758,29 @@ function updateKillNotice(me){
  box.firstElementChild.textContent=t('确认击落','Target down')+(killLines.length>1?' ×'+killLines.length:'')+' · '+killLines.map(k=>[k.victim&&(k.attacker?rankedPilot(k.attacker)+' → ':'')+rankedPilot(k.victim),k.source?.label&&t(k.source.label,k.source.en)].filter(Boolean).join(' / ')).join('，');
  box.lastElementChild.textContent=killLines.flatMap(k=>[k.xp?'+'+k.xp+' XP':'',perks[k.perk]?t('随机强化','Bonus')+' · '+t(...perks[k.perk]):'']).filter(Boolean).join('　');
 }
+const feedExpiry=new Map();
+let feedTimer;
 function renderFeed(feed){
- $('feed').dataset.seq=String(feed[0]?.[0]);
- $('feed').replaceChildren(...feed.map(feedText).filter(Boolean).slice(0,3).map(text=>{const row=document.createElement('div');row.textContent=text;return row}))
+ const panel=$('feed'),now=performance.now();
+ if(!panel.dataset.seq)feedExpiry.clear();
+ panel.dataset.seq=String(feed[0]?.[0]);
+ clearTimeout(feedTimer);
+ const liveIds=new Set(feed.map(entry=>entry[0]));
+ for(const id of feedExpiry.keys())if(!liveIds.has(id))feedExpiry.delete(id);
+ const rows=[];
+ let next=Infinity;
+ for(const entry of feed){
+  const id=entry[0];
+  const age=Number.isFinite(entry[4])?Math.max(0,(state.t-entry[4])*1000):0;
+  const expiry=feedExpiry.get(id)??now+5000-age;
+  feedExpiry.set(id,expiry);
+  const text=feedText(entry);
+  if(!text||expiry<=now)continue;
+  const row=document.createElement('div');row.textContent=text;rows.push(row);
+  next=Math.min(next,expiry);
+ }
+ panel.replaceChildren(...rows);
+ if(rows.length)feedTimer=setTimeout(()=>renderFeed(state?.feed??[]),Math.ceil(next-now));
 }
 
 document.addEventListener('cape-languagechange',()=>{
