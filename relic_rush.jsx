@@ -65,15 +65,22 @@ const { useState, useEffect, useRef } = React;
     })();
 
     // --- COSMETIC DESCRIPTIONS ---
+    const EXPANSION_COST = 1000;
     const skinsList = [
       { id: "vanguard", type: "skin", title: "Vanguard Gold", desc: "Gold command-deck UI, industrial grid world and plated battle chassis", cost: 0, color: "from-yellow-500 to-amber-600" },
       { id: "void_raider", type: "skin", title: "Void Raider", desc: "Purple void interface, starfield arena and corrupted enemy colours", cost: 150, color: "from-purple-600 to-indigo-800" },
       { id: "crimson_knight", type: "skin", title: "Crimson Knight", desc: "Red war-room interface, scorched arena and siege-force enemies", cost: 250, color: "from-red-500 to-rose-700" },
       { id: "neon_phantom", type: "skin", title: "Neon Phantom", desc: "Cyber-grid interface, circuit arena and neon enemy force", cost: 400, color: "from-emerald-400 to-cyan-600" }
-      ,{ id: "coral_depths", type: "skin", title: "Coral Depths", desc: "Undersea interface and reef arena; +35% pickup range", cost: 650, expansion: true, color: "from-cyan-300 to-rose-500" }
-      ,{ id: "toxic_jungle", type: "skin", title: "Toxic Jungle", desc: "Overgrown interface and jungle arena; +12% damage, +3% crit", cost: 800, expansion: true, color: "from-lime-300 to-emerald-800" }
-      ,{ id: "frost_crypt", type: "skin", title: "Frost Crypt", desc: "Frozen interface and glacial crypt; +20% max HP, 10 shield", cost: 950, expansion: true, color: "from-sky-200 to-indigo-700" }
+      ,{ id: "coral_depths", type: "skin", title: "Coral Depths", desc: "Undersea interface and reef arena; starts with Needle Barrage, +35% pickup range", cost: 650, expansion: true, color: "from-cyan-300 to-rose-500" }
+      ,{ id: "toxic_jungle", type: "skin", title: "Toxic Jungle", desc: "Overgrown interface and jungle arena; starts with Toxic Bloom, +12% damage, +3% crit", cost: 800, expansion: true, color: "from-lime-300 to-emerald-800" }
+      ,{ id: "frost_crypt", type: "skin", title: "Frost Crypt", desc: "Frozen interface and glacial crypt; starts with Frost Pulse, +20% max HP, 10 shield", cost: 950, expansion: true, color: "from-sky-200 to-indigo-700" }
     ];
+
+    const frontierGuardians = {
+      coral_depths: { name: "REEF LEVIATHAN", color: "#fb7185", attack: "spiral", hint: "Dodge the rotating pearl volleys" },
+      toxic_jungle: { name: "THORN MATRIARCH", color: "#a3e635", attack: "brood", hint: "Break through the summoned brood" },
+      frost_crypt: { name: "CRYPT SOVEREIGN", color: "#93c5fd", attack: "fan", hint: "Sidestep the aimed ice fans" }
+    };
 
     const worldThemes = {
       vanguard: { bg:"#07070b", grid:"#25200f", glow:"#facc15", accent:"#22d3ee", enemyFilter:"none", motif:"rivets" },
@@ -85,6 +92,84 @@ const { useState, useEffect, useRef } = React;
       frost_crypt: { bg:"#050b1b", grid:"#1c3158", glow:"#93c5fd", accent:"#818cf8", enemyFilter:"hue-rotate(205deg) saturate(.75) brightness(1.2)", motif:"ice" }
     };
 
+    function drawWorldTerrain(ctx, width, height, camera, id, theme, frame) {
+      ctx.save();
+      const spacing = id === "void_raider" ? 170 : 240;
+      const left = Math.floor(camera.x / spacing) - 1;
+      const top = Math.floor(camera.y / spacing) - 1;
+      for (let gx = left; gx <= left + Math.ceil(width / spacing) + 2; gx++) {
+        for (let gy = top; gy <= top + Math.ceil(height / spacing) + 2; gy++) {
+          const seed = Math.abs(Math.sin(gx * 127.1 + gy * 311.7));
+          const x = gx * spacing - camera.x, y = gy * spacing - camera.y;
+          ctx.save(); ctx.translate(x, y);
+          ctx.strokeStyle = theme.grid; ctx.fillStyle = theme.grid; ctx.lineWidth = 2;
+          if (id === "void_raider") {
+            ctx.globalAlpha = .65;
+            for (let j = 0; j < 5; j++) {
+              ctx.fillStyle = j % 2 ? "#b9a2d9" : "#574074";
+              ctx.beginPath(); ctx.arc((seed * 143 + j * 37) % 170, (seed * 83 + j * 61) % 170, j === 0 ? 2 : 1, 0, Math.PI * 2); ctx.fill();
+            }
+            if (seed > .75) {
+              ctx.fillStyle = "#21132f"; ctx.strokeStyle = "#49315c";
+              ctx.beginPath(); ctx.ellipse(70, 85, 46, 23, seed * 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.beginPath(); ctx.arc(60, 79, 10, 0, Math.PI * 2); ctx.stroke();
+            }
+          } else if (id === "crimson_knight") {
+            ctx.fillStyle = "#261013"; ctx.fillRect(6, 6, 228, 228);
+            ctx.strokeStyle = "#753322"; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(-10, 30); ctx.lineTo(65, 75); ctx.lineTo(110, 50); ctx.lineTo(163, 140); ctx.lineTo(245, 180); ctx.stroke();
+            ctx.strokeStyle = "#d36430"; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = "#3b2020"; ctx.fillRect(145, 30, 43, 26); ctx.fillRect(25, 155, 55, 37);
+          } else if (id === "neon_phantom") {
+            ctx.fillStyle = "#09221f"; ctx.fillRect(12, 12, 216, 216);
+            ctx.strokeStyle = "#20574b";
+            for (let j = 0; j < 3; j++) {
+              ctx.beginPath(); ctx.moveTo(20, 35+j*55); ctx.lineTo(70+j*25, 35+j*55); ctx.lineTo(100+j*25, 65+j*55); ctx.lineTo(220,65+j*55); ctx.stroke();
+            }
+            ctx.fillStyle = "#113d33"; ctx.fillRect(85, 85, 65, 65); ctx.strokeRect(90, 90, 55, 55);
+            ctx.fillStyle = "#42715c"; ctx.fillRect(109, 109, 17, 17);
+          } else if (id === "coral_depths") {
+            ctx.fillStyle = "#0a2935";
+            ctx.beginPath(); ctx.ellipse(110, 120, 110, 50, -.3, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = "#1c5360"; ctx.beginPath(); ctx.ellipse(110,120,88,32,-.3,0,Math.PI*2); ctx.stroke();
+            ctx.strokeStyle = "#86404e"; ctx.lineWidth = 5;
+            for(let j=0;j<4;j++) {
+              const bx=35+j*13, by=175-j%2*10;
+              ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx,by-36-j*5); ctx.moveTo(bx,by-14);ctx.lineTo(bx-12,by-27);ctx.moveTo(bx,by-24);ctx.lineTo(bx+12,by-38);ctx.stroke();
+            }
+            ctx.strokeStyle = "#32717c"; ctx.lineWidth=1;
+            ctx.beginPath();ctx.arc(190, 50-Math.sin(frame*.012+seed)*9, 7+seed*6,0,Math.PI*2);ctx.stroke();
+          } else if (id === "toxic_jungle") {
+            ctx.fillStyle = "#132a13";ctx.beginPath();ctx.ellipse(120,115,105,66,seed,0,Math.PI*2);ctx.fill();
+            ctx.strokeStyle = "#35502a";ctx.lineWidth=7;
+            ctx.beginPath();ctx.moveTo(5,20);ctx.bezierCurveTo(150,90,30,190,235,225);ctx.stroke();
+            for(let j=0;j<5;j++) {
+              ctx.fillStyle = j%2 ? "#264522" : "#1b391c";
+              ctx.beginPath();ctx.ellipse(45+j*35,50+j*29,28,10,j*.8,0,Math.PI*2);ctx.fill();
+            }
+            ctx.fillStyle="#526c23";ctx.beginPath();ctx.arc(180,42,12,Math.PI,0);ctx.fill();ctx.fillRect(178,42,4,12);
+          } else if (id === "frost_crypt") {
+            ctx.fillStyle = "#102036";ctx.fillRect(8,8,224,224);
+            ctx.strokeStyle="#28435d";ctx.strokeRect(16,16,208,208);
+            ctx.fillStyle="#24455c";ctx.strokeStyle="#4b7186";
+            for(let j=0;j<3;j++) {
+              const bx=35+j*28, by=45+j%2*17;
+              ctx.beginPath();ctx.moveTo(bx,by-32-j*5);ctx.lineTo(bx+14,by+9);ctx.lineTo(bx-12,by+9);ctx.closePath();ctx.fill();ctx.stroke();
+            }
+            ctx.strokeStyle="#345471";ctx.beginPath();ctx.moveTo(140,90);ctx.lineTo(170,125);ctx.lineTo(151,157);ctx.lineTo(205,205);ctx.moveTo(170,125);ctx.lineTo(207,119);ctx.stroke();
+          } else {
+            ctx.fillStyle="#15161b";ctx.fillRect(5,5,230,230);
+            ctx.strokeStyle="#33312a";ctx.strokeRect(12,12,216,216);
+            ctx.fillStyle="#57513a";
+            for(const bx of [20,218])for(const by of [20,218]){ctx.beginPath();ctx.arc(bx,by,3,0,Math.PI*2);ctx.fill();}
+            ctx.fillStyle="#353020";ctx.fillRect(94,8,52,5);ctx.fillRect(8,94,5,52);
+          }
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
     const trailsList = [
       { id: "none", type: "trail", title: "No Jet-trail", desc: "Standard silent exhaust fumes", cost: 0, color: "from-slate-600 to-slate-800" },
       { id: "stardust", type: "trail", title: "Stardust", desc: "Ascending sequence of golden stellar particles", cost: 100, color: "from-yellow-400 to-amber-500" },
@@ -95,11 +180,11 @@ const { useState, useEffect, useRef } = React;
     const shopItems = [
       { key: "damage", title: "Aether Charge", desc: "+5% Output bullet damage per level", baseCost: 50, limit: 10, icon: "flame" },
       { key: "speed", title: "Nitro Boost", desc: "+4% Run velocity speed per level", baseCost: 40, limit: 10, icon: "zap" },
-      { key: "armor", title: "Plated Armor", desc: "+3% Bullet defense mitigation per level", baseCost: 60, limit: 10, icon: "shield" },
+      { key: "armor", title: "Plated Armor", desc: "+4 damage resistance per level", baseCost: 60, limit: 10, icon: "shield" },
       { key: "regen", title: "Nano Repairs", desc: "+0.15 HP healed/sec per level", baseCost: 80, limit: 5, icon: "heart" },
-      { key: "crit", title: "Precision Lens", desc: "+3% Critical Strike rate per level", baseCost: 100, limit: 8, icon: "sparkles" },
-      { key: "coinBoost", title: "Seed Fund", desc: "+8% Coin collection value per level", baseCost: 60, limit: 10, icon: "coins" },
-      { key: "luck", title: "Golden Compass", desc: "+10% Luck boost for rare skills per level", baseCost: 120, limit: 5, icon: "compass" }
+      { key: "crit", title: "Precision Lens", desc: "+4% critical chance per level", baseCost: 100, limit: 8, icon: "sparkles" },
+      { key: "coinBoost", title: "Seed Fund", desc: "+15% crystal value per level", baseCost: 60, limit: 10, icon: "coins" },
+      { key: "luck", title: "Golden Compass", desc: "+10% loot chance; improves relic rolls", baseCost: 120, limit: 5, icon: "compass" }
     ];
 
     // --- HELPER COMPONENT FOR SVG ICONS (Replaces Lucide inside React CDN) ---
@@ -152,247 +237,49 @@ const { useState, useEffect, useRef } = React;
       return <svg className={className} fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>;
     }
 
-    // --- SHOP TAB SCREEN ---
     function Shop({ upgrades, crystals, onPurchase, cosmetics, onBuyCosmetic, onEquipCosmetic, expansionOwned, onBuyExpansion, onClose }) {
-      const [activeTab, setActiveTab] = useState("upgrades");
-
-      const getUpgradeCost = (item) => {
-        const currentLvl = upgrades[item.key] || 0;
-        return Math.floor(item.baseCost * Math.pow(1.6, currentLvl));
-      };
-
-      const handleBuyUpgrade = (item) => {
-        const currentLvl = upgrades[item.key] || 0;
-        if (currentLvl >= item.limit) return;
-        const cost = getUpgradeCost(item);
-        if (crystals >= cost) {
-          sfx.playCoin();
-          onPurchase(item.key, cost);
-        } else {
-          sfx.playHurt();
-        }
-      };
-
-      const handleCosmeticAction = (product) => {
-        const isSkin = product.type === "skin";
-        const unlockedList = isSkin ? cosmetics.unlockedSkins : cosmetics.unlockedTrails;
-        const isUnlocked = unlockedList.includes(product.id) || product.cost === 0;
-
-        if (isUnlocked) {
-          sfx.playHit();
-          onEquipCosmetic(product.type, product.id);
-        } else {
-          if (crystals >= product.cost) {
-            sfx.playSpecial();
-            onBuyCosmetic(product.type, product.id, product.cost);
-          } else {
-            sfx.playHurt();
-          }
-        }
-      };
-
-      return (
-        <div className="absolute inset-0 bg-[#07070a] flex flex-col z-[100] p-4 md:p-6 overflow-hidden select-none" id="shop-panel">
-          {/* Header */}
-          <div className="flex justify-between items-center border-b border-[#181824] pb-4 mb-4">
-            <div>
-              <h2 className="text-xl md:text-2xl font-black text-yellow-400 tracking-wider flex items-center gap-2 font-display">
-                <Icon name="palette" className="w-6 h-6 text-yellow-400" />
-                COMMISSARY DECK
-              </h2>
-              <p className="text-xs text-slate-500">Augment specs or buy skins & thruster trails</p>
-            </div>
-            <div className="bg-[#111118] border border-[#232333] px-4 py-2 rounded-xl flex items-center gap-2">
-              <Icon name="coins" className="w-5 h-5 text-yellow-400" />
-              <span className="text-lg font-black text-yellow-400 font-mono tabular-nums">{crystals}</span>
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <div className="flex border-b border-[#14141e] mb-4 p-1 bg-[#101017] rounded-xl gap-1">
-            <button
-              onClick={() => { sfx.playHit(); setActiveTab("upgrades"); }}
-              className={`flex-1 py-3 text-xs md:text-sm font-black tracking-wider uppercase rounded-lg transition-all flex items-center justify-center gap-2 ${
-                activeTab === "upgrades" ? "bg-yellow-400 text-black shadow-md" : "text-slate-400 hover:text-white hover:bg-[#181824]"
-              }`}
-            >
-              UPGRADE MODULES
-            </button>
-            <button
-              onClick={() => { sfx.playHit(); setActiveTab("cosmetics"); }}
-              className={`flex-1 py-3 text-xs md:text-sm font-black tracking-wider uppercase rounded-lg transition-all flex items-center justify-center gap-2 ${
-                activeTab === "cosmetics" ? "bg-yellow-400 text-black shadow-md" : "text-slate-400 hover:text-white hover:bg-[#181824]"
-              }`}
-            >
-              COSMETICS STORE
-            </button>
-          </div>
-
-          {/* Tab Contents */}
-          <div className="flex-1 overflow-y-auto pr-1 pb-6">
-            <div onClick={()=>!expansionOwned&&crystals>=500&&onBuyExpansion()} className={`mb-4 p-4 rounded-xl border ${expansionOwned?'border-cyan-500/40 bg-cyan-950/20':'border-fuchsia-500/50 bg-fuchsia-950/20 cursor-pointer'}`}>
-              <div className="flex items-center justify-between gap-3"><div><h3 className="font-black text-sm text-white">EXPANSION PACK</h3><p className="text-xs text-slate-300 mt-1">Unlocks 3 purchasable themes and 20 run upgrades: new weapons, passives and Mythic transformations.</p></div><span className={`shrink-0 px-3 py-2 rounded-lg font-black text-xs ${expansionOwned?'bg-cyan-400 text-black':'bg-fuchsia-500 text-white'}`}>{expansionOwned?'OWNED':'500'}</span></div>
-            </div>
-            {activeTab === "upgrades" ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {shopItems.map((item) => {
-                  const currentLvl = upgrades[item.key] || 0;
-                  const isMax = currentLvl >= item.limit;
-                  const cost = getUpgradeCost(item);
-                  const canAfford = crystals >= cost;
-
-                  return (
-                    <div
-                      key={item.key}
-                      onClick={() => !isMax && handleBuyUpgrade(item)}
-                      className={`flex flex-col justify-between p-4 rounded-xl border transition-all duration-200 cursor-pointer ${
-                        isMax ? "bg-[#0a0a0d] border-[#181824] opacity-50" : canAfford ? "bg-[#111118] border-[#222232] hover:border-yellow-400 hover:bg-[#151522]" : "bg-[#0c0c11] border-[#1b1b26] hover:border-slate-800"
-                      }`}
-                    >
-                      <div className="flex items-start gap-3">
-                        <div className="p-2 rounded-lg bg-[#181824] border border-[#2b2b3d] shrink-0">
-                          <Icon name={item.icon} className="w-5 h-5 text-yellow-400" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex justify-between items-center mb-0.5">
-                            <h3 className="font-bold text-xs md:text-sm text-slate-200 truncate">{item.title}</h3>
-                            <span className="text-xs font-mono text-slate-500">{currentLvl}/{item.limit}</span>
-                          </div>
-                          <p className="text-xs text-slate-400 leading-snug">{item.desc}</p>
-                        </div>
-                      </div>
-
-                      <div className="mt-3.5 flex items-center justify-between gap-4">
-                        <div className="flex gap-1 flex-1">
-                          {Array.from({ length: item.limit }).map((_, idx) => (
-                            <div key={idx} className={`h-1 flex-1 rounded-full ${idx < currentLvl ? "bg-yellow-400" : "bg-slate-800"}`} />
-                          ))}
-                        </div>
-
-                        <div className="shrink-0">
-                          {isMax ? (
-                            <span className="text-[10px] font-black tracking-wider text-slate-500 bg-[#151520] px-2 py-0.5 rounded border border-[#252535]">MAXED</span>
-                          ) : (
-                            <div className={`text-xs font-black px-2.5 py-1 rounded flex items-center gap-1 ${canAfford ? "bg-yellow-400 text-black hover:scale-105" : "bg-[#161622] text-slate-400 border border-[#282839]"}`}>
-                              <span className="font-mono">{cost}</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="flex flex-col gap-6">
-                {/* Character Skins */}
-                <div>
-                  <h3 className="text-xs font-black text-slate-500 tracking-wider uppercase mb-3 flex items-center gap-1.5">
-                    <Icon name="award" className="w-4 h-4 text-slate-500" /> WORLD THEMES
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {skinsList.filter(skin=>!skin.expansion||expansionOwned).map((skin) => {
-                      const isUnlocked = cosmetics.unlockedSkins.includes(skin.id) || skin.cost === 0;
-                      const isEquipped = cosmetics.equippedSkin === skin.id;
-                      const canAfford = crystals >= skin.cost;
-
-                      return (
-                        <div
-                          key={skin.id}
-                          onClick={() => handleCosmeticAction(skin)}
-                          className={`p-4 rounded-xl border transition-all duration-200 cursor-pointer flex justify-between items-center ${
-                            isEquipped ? "bg-[#13131e] border-yellow-400 shadow-md" : isUnlocked ? "bg-[#101018] border-slate-800 hover:border-slate-500 hover:bg-[#141421]" : canAfford ? "bg-[#111118] border-[#222232] hover:border-yellow-400" : "bg-[#0c0c11] border-[#1b1b26] opacity-95"
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${skin.color} border border-white/10 shrink-0 flex items-center justify-center`}>
-                              <Icon name="palette" className="w-5 h-5 text-white/50" />
-                            </div>
-                            <div>
-                              <h4 className="font-bold text-xs md:text-sm text-slate-200">{skin.title}</h4>
-                              <p className="text-[11px] text-slate-400 leading-tight pr-1">{skin.desc}</p>
-                            </div>
-                          </div>
-                          <div className="shrink-0 ml-2">
-                            {isEquipped ? (
-                              <span className="text-[10px] font-black text-yellow-400 bg-yellow-950/30 px-2 py-1 rounded-md border border-yellow-500/20">EQUIPPED</span>
-                            ) : isUnlocked ? (
-                              <span className="text-[10px] font-black text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-md">EQUIP</span>
-                            ) : (
-                              <div className={`text-xs font-black px-2.5 py-1 rounded flex items-center gap-1 ${canAfford ? "bg-yellow-400 text-black hover:scale-105" : "bg-[#161622] text-slate-400 border border-[#282839]"}`}>
-                                <span className="font-mono">{skin.cost}</span>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Jet trails */}
-                <div>
-                  <h3 className="text-xs font-black text-slate-500 tracking-wider uppercase mb-3 flex items-center gap-1.5">
-                    <Icon name="zap" className="w-4 h-4 text-slate-500" /> JETPACK TRAILS
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {trailsList.map((trail) => {
-                      const isUnlocked = cosmetics.unlockedTrails.includes(trail.id) || trail.cost === 0;
-                      const isEquipped = cosmetics.equippedTrail === trail.id;
-                      const canAfford = crystals >= trail.cost;
-
-                      return (
-                        <div
-                          key={trail.id}
-                          onClick={() => handleCosmeticAction(trail)}
-                          className={`p-4 rounded-xl border transition-all duration-200 cursor-pointer flex justify-between items-center ${
-                            isEquipped ? "bg-[#13131e] border-yellow-400 shadow-md" : isUnlocked ? "bg-[#101018] border-slate-800 hover:border-slate-500 hover:bg-[#141421]" : canAfford ? "bg-[#111118] border-[#222232] hover:border-yellow-400" : "bg-[#0c0c11] border-[#1b1b26] opacity-95"
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
-                            <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${trail.color} border border-white/10 shrink-0 flex items-center justify-center`}>
-                              <Icon name="zap" className="w-5 h-5 text-white/50" />
-                            </div>
-                            <div>
-                              <h4 className="font-bold text-xs md:text-sm text-slate-200">{trail.title}</h4>
-                              <p className="text-[11px] text-slate-400 leading-tight pr-1">{trail.desc}</p>
-                            </div>
-                          </div>
-                          <div className="shrink-0 ml-2">
-                            {isEquipped ? (
-                              <span className="text-[10px] font-black text-yellow-400 bg-yellow-950/30 px-2 py-1 rounded-md border border-yellow-500/20">EQUIPPED</span>
-                            ) : isUnlocked ? (
-                              <span className="text-[10px] font-black text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-md">EQUIP</span>
-                            ) : (
-                              <div className={`text-xs font-black px-2.5 py-1 rounded flex items-center gap-1 ${canAfford ? "bg-yellow-400 text-black hover:scale-105" : "bg-[#161622] text-slate-400 border border-[#282839]"}`}>
-                                <span className="font-mono">{trail.cost}</span>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Footer */}
-          <div className="pt-3 border-t border-[#181824] flex justify-center">
-            <button
-              onClick={onClose}
-              className="w-full sm:w-64 bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm py-3 px-6 rounded-xl active:scale-95 transition-all text-center cursor-pointer font-display"
-            >
-              RETURN TO EXPEDITION
-            </button>
-          </div>
+      const [activeTab,setActiveTab]=useState("upgrades");
+      function product(item) {
+        const skin=item.type==="skin";
+        const owned=(skin?cosmetics.unlockedSkins:cosmetics.unlockedTrails).includes(item.id)||item.cost===0;
+        const equipped=(skin?cosmetics.equippedSkin:cosmetics.equippedTrail)===item.id;
+        const locked=item.expansion&&!expansionOwned;
+        return <button type="button" key={item.id} className={"rr-product "+(equipped?"is-equipped":"")} disabled={locked||(!owned&&crystals<item.cost)}
+          onClick={()=>{if(owned){onEquipCosmetic(item.type,item.id);sfx.playHit()}else{onBuyCosmetic(item.type,item.id,item.cost);sfx.playSpecial()}}}>
+          {skin ? <img src={"assets/game-art/relic-arena-"+item.id+".png"} alt="" width="160" height="120" loading="lazy" className="rr-product-image"/> : <span className="rr-trail-icon"><Icon name="zap"/></span>}
+          <span className="rr-product-copy"><strong>{item.title}</strong><span>{item.desc}</span>
+            {item.expansion&&<small>{frontierGuardians[item.id].name} · {(cosmetics.defeatedGuardians||[]).includes(item.id)?"Defeated":"Guardian at 90 seconds"}</small>}
+          </span>
+          <span className="rr-product-price">{locked?"Expansion required":equipped?"Equipped":owned?"Equip":item.cost+" crystals"}</span>
+        </button>;
+      }
+      return <section id="shop-panel" className="rr-shop">
+        <header className="rr-shop-header"><div><p className="rr-eyebrow">Between expeditions</p><h2>Loadout & shop</h2><p>Permanent upgrades. New worlds. Your next run.</p></div><div className="rr-balance"><Icon name="coins"/><strong>{crystals.toLocaleString()}</strong><span>crystals</span></div></header>
+        <div className="rr-shop-tabs" role="tablist" aria-label="Loadout sections">
+          <button type="button" role="tab" aria-selected={activeTab==="upgrades"} onClick={()=>setActiveTab("upgrades")}>Upgrades</button>
+          <button type="button" role="tab" aria-selected={activeTab==="cosmetics"} onClick={()=>setActiveTab("cosmetics")}>Worlds & trails</button>
         </div>
-      );
+        <div className="rr-shop-scroll">
+          <div className="rr-expansion">
+            <div><p className="rr-eyebrow">Frontiers expansion</p><h3>More ways to build a run.</h3>
+            <p>20 exclusive relics and a fourth DLC relic choice at every level.</p>
+            <details><summary>Worlds, guardians & unlocks</summary><p>Access Coral Depths (650), Toxic Jungle (800) and Frost Crypt (950). Buy each world separately to unlock its starting weapon and guardian. Guardian victories earn a 100-crystal bounty and a saved clear record.</p></details></div>
+            <div className="rr-expansion-action"><button type="button" className="rr-button rr-primary" disabled={expansionOwned||crystals<EXPANSION_COST} onClick={onBuyExpansion}>{expansionOwned?"Owned":"1,000 crystals"}</button>{!expansionOwned&&crystals<EXPANSION_COST&&<small>{(EXPANSION_COST-crystals).toLocaleString()} more needed</small>}</div>
+          </div>
+          {activeTab==="upgrades"?<div className="rr-upgrades">{shopItems.map(item=>{
+            const level=upgrades[item.key]||0,cost=Math.floor(item.baseCost*Math.pow(1.6,level)),max=level>=item.limit;
+            return <button type="button" className="rr-upgrade" key={item.key} disabled={max||crystals<cost} onClick={()=>{onPurchase(item.key,cost);sfx.playCoin()}}>
+              <span className="rr-upgrade-icon"><Icon name={item.icon}/></span><span className="rr-upgrade-copy"><strong>{item.title}</strong><span>{item.desc}</span><progress max={item.limit} value={level} aria-label={item.title+" level"}/></span>
+              <span className="rr-upgrade-price"><small>{level} / {item.limit}</small><strong>{max?"Maxed":cost+" crystals"}</strong></span>
+            </button>;
+          })}</div>:<div className="rr-worlds"><h3>World themes</h3><div className="rr-products">{skinsList.map(product)}</div><h3>Jet trails</h3><div className="rr-products">{trailsList.map(product)}</div></div>}
+        </div>
+        <footer className="rr-shop-footer"><span>Upgrades and unlocks carry into every run.</span><button type="button" className="rr-button rr-secondary" onClick={onClose}>Back to expedition</button></footer>
+      </section>;
     }
 
     // --- GAME ENGINE CANVAS COMPONENT ---
-    function GameCanvas({ upgrades, active, paused, equippedSkin, equippedTrail, expansionOwned, onGameOver, onLevelUp, onEarnCrystals, onUpdateHUD }) {
+    function GameCanvas({ upgrades, active, paused, equippedSkin, equippedTrail, expansionOwned, onFrontierClear, onGameOver, onLevelUp, onEarnCrystals, onUpdateHUD }) {
       const containerRef = useRef(null);
       const canvasRef = useRef(null);
 
@@ -414,7 +301,7 @@ const { useState, useEffect, useRef } = React;
         frameCount: 0,
         crystalsEarned: 0,
         gameTime: 0,
-        bossSpawned: false,
+        bossSpawned: false, nextBossAt: 5400,
         screenShake: 0,
         joystick: { active: false, startX: 0, startY: 0, currentX: 0, currentY: 0 },
         keys: {}
@@ -438,7 +325,7 @@ const { useState, useEffect, useRef } = React;
         player: createInitialPlayer(upgradesRef.current, skinRef.current, trailRef.current),
         enemies: [], bullets: [], enemyBullets: [], collectibles: [], particles: [], damageTexts: [], activeLasers: [],
         camera: { x: 0, y: 0 }, kills: 0, level: 1, xp: 0, xpToNext: 100,
-        frameCount: 0, crystalsEarned: 0, gameTime: 0, bossSpawned: false, screenShake: 0,
+        frameCount: 0, crystalsEarned: 0, gameTime: 0, bossSpawned: false, nextBossAt: 5400, screenShake: 0,
         joystick: { active: false, startX: 0, startY: 0, currentX: 0, currentY: 0 },
         keys: {}
       });
@@ -487,9 +374,9 @@ const { useState, useEffect, useRef } = React;
           arcChain: false,
           riftMine: false,
           starfallCannon: false,
-          needleBarrage: false,
-          frostPulse: false,
-          toxicBloom: false,
+          needleBarrage: skin === "coral_depths",
+          frostPulse: skin === "frost_crypt",
+          toxicBloom: skin === "toxic_jungle",
           leviathanWake: false,
           absoluteZero: false,
           laserCooldown: 7000,
@@ -530,7 +417,7 @@ const { useState, useEffect, useRef } = React;
         { id: "prism", rarity: "rare", expansion: true, title: "Prism Volley", desc: "Periodic eight-way energy burst", effect: (p) => { p.prismVolley = true; } },
         { id: "needle_barrage", rarity: "rare", expansion: true, title: "Needle Barrage", desc: "Rapidly launches five homing needles", effect: (p) => { p.needleBarrage = true; } },
         { id: "coral_guard", rarity: "rare", expansion: true, title: "Coral Guard", desc: "+1 orbit blade and +5% resistance", effect: (p) => { p.orbitSaws++; p.shield += 5; } },
-        { id: "frost_pulse", rarity: "rare", expansion: true, title: "Frost Pulse", desc: "Periodic close-range glacial shockwave", effect: (p) => { p.frostPulse = true; } },
+        { id: "frost_pulse", rarity: "rare", expansion: true, title: "Frost Pulse", desc: "Glacial shockwave damages and freezes nearby enemies", effect: (p) => { p.frostPulse = true; } },
         {
           id: "laser",
           rarity: "legendary",
@@ -562,7 +449,7 @@ const { useState, useEffect, useRef } = React;
         { id: "starfall", rarity: "mythic", expansion: true, title: "Starfall Cannon", desc: "Bombards the 5 strongest enemies", effect: (p) => { p.starfallCannon = true; } },
         { id: "leviathan_wake", rarity: "mythic", expansion: true, title: "Leviathan Wake", desc: "Periodic twelve-way crushing wave", effect: (p) => { p.leviathanWake = true; } },
         { id: "apex_mutation", rarity: "mythic", expansion: true, title: "Apex Mutation", desc: "+40% damage, +25% fire rate and +1 projectile", effect: (p) => { p.bulletDamage *= 1.4; p.fireRate *= 0.75; p.bulletCount++; } },
-        { id: "absolute_zero", rarity: "mythic", expansion: true, title: "Absolute Zero", desc: "Periodic map-wide freeze detonation", effect: (p) => { p.absoluteZero = true; } }
+        { id: "absolute_zero", rarity: "mythic", expansion: true, title: "Absolute Zero", desc: "Periodic map-wide damage and freeze; bosses resist freezing", effect: (p) => { p.absoluteZero = true; } }
       ];
 
       useEffect(() => {
@@ -623,7 +510,7 @@ const { useState, useEffect, useRef } = React;
         canvas.addEventListener("pointerdown", handlePointerDown);
         canvas.addEventListener("pointermove", handlePointerMove);
         window.addEventListener("pointerup", handlePointerUp);
-        const handleKeyDown = (e) => { stateRef.current.keys[e.key.toLowerCase()] = true; if (["arrowup","arrowdown","arrowleft","arrowright"," "].includes(e.key.toLowerCase())) e.preventDefault(); };
+        const handleKeyDown = (e) => { if (!activeRef.current || pausedRef.current || (e.target.closest?.("input,textarea,select") || (e.target.closest?.("button,summary") && [" ","enter"].includes(e.key.toLowerCase())))) return; stateRef.current.keys[e.key.toLowerCase()] = true; if (["arrowup","arrowdown","arrowleft","arrowright"," "].includes(e.key.toLowerCase())) e.preventDefault(); };
         const handleKeyUp = (e) => { stateRef.current.keys[e.key.toLowerCase()] = false; };
         window.addEventListener("keydown", handleKeyDown);
         window.addEventListener("keyup", handleKeyUp);
@@ -709,7 +596,7 @@ const { useState, useEffect, useRef } = React;
         if (s.player.powerups.magnet > 0) s.player.powerups.magnet--;
 
         // Wave spawner (Boss Warden triggers after 90 seconds)
-        const bossWaveTime = 5400;
+        const bossWaveTime = s.nextBossAt;
         if (s.gameTime >= bossWaveTime && !s.bossSpawned) {
           spawnBossWarden();
         }
@@ -826,7 +713,7 @@ const { useState, useEffect, useRef } = React;
         }
         if (s.player.frostPulse && s.frameCount % 300 === 0) {
           const targets = s.enemies.map((enemy,index)=>({enemy,index,distance:Math.hypot(enemy.worldX-s.player.worldX,enemy.worldY-s.player.worldY)})).filter(({distance})=>distance<=190).sort((a,b)=>b.index-a.index);
-          targets.forEach(({enemy,index})=>applyBulletDamageToEnemy(enemy,index,s.player.bulletDamage*.9,false));
+          targets.forEach(({enemy,index})=>{ enemy.frozenFrames = enemy.type === "boss" ? 20 : 80; applyBulletDamageToEnemy(enemy,index,s.player.bulletDamage*.9,false); });
           addExplosionSparks(s.player.worldX,s.player.worldY,"#bae6fd",32);
         }
         if (s.player.toxicBloom && s.frameCount % 360 === 0 && s.enemies.length) {
@@ -843,7 +730,7 @@ const { useState, useEffect, useRef } = React;
         }
         if (s.player.absoluteZero && s.frameCount % 600 === 0 && s.enemies.length) {
           const targets=s.enemies.map((enemy,index)=>({enemy,index})).sort((a,b)=>b.index-a.index);
-          targets.forEach(({enemy,index})=>applyBulletDamageToEnemy(enemy,index,s.player.bulletDamage*1.1,true));
+          targets.forEach(({enemy,index})=>{ enemy.frozenFrames = enemy.type === "boss" ? 35 : 140; applyBulletDamageToEnemy(enemy,index,s.player.bulletDamage*1.1,true); });
           s.damageTexts.push({id:Math.random().toString(),worldX:s.player.worldX,worldY:s.player.worldY-32,text:"ABSOLUTE ZERO",color:"#e0f2fe",life:55,maxLife:55,vy:-.5});
           s.screenShake=Math.max(s.screenShake,12);
         }
@@ -933,6 +820,8 @@ const { useState, useEffect, useRef } = React;
             }
           }
 
+          if (e.frozenFrames > 0) { e.frozenFrames--; continue; }
+
           // Movement modes
           if (e.type === "seeker") {
             if (!e.isCharging) {
@@ -1003,6 +892,23 @@ const { useState, useEffect, useRef } = React;
                   damage: 12,
                   size: 5.5
                 });
+              }
+            }
+          } else if (e.type === "boss" && e.guardian) {
+            e.shootTimer++;
+            const drift = dist > 235 ? 1 : dist < 160 ? -1 : 0;
+            e.worldX += Math.cos(angle) * e.speed * drift;
+            e.worldY += Math.sin(angle) * e.speed * drift;
+            const shot = (a, speed = 3.2, size = 6) => s.enemyBullets.push({worldX:e.worldX,worldY:e.worldY,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:170,damage:12,size,color:e.guardian.color});
+            if (e.guardian.attack === "spiral" && e.shootTimer % 36 === 0) {
+              for(let j=0;j<6;j++) shot(j*Math.PI/3+e.shootTimer*.014,3,7);
+            } else if (e.guardian.attack === "fan" && e.shootTimer % 110 === 0) {
+              for(let j=-3;j<=3;j++) shot(angle+j*.19,4.2,6);
+            } else if (e.guardian.attack === "brood") {
+              if(e.shootTimer % 100 === 0)for(let j=-2;j<=2;j++)shot(angle+j*.3,3.5,6);
+              if(e.shootTimer % 270 === 0)for(let j=0;j<4 && s.enemies.length<55;j++) {
+                const a=j*Math.PI/2;
+                s.enemies.push({id:Math.random().toString(),worldX:e.worldX+Math.cos(a)*60,worldY:e.worldY+Math.sin(a)*60,hp:70+s.level*5,maxHp:70+s.level*5,speed:2.1,size:12,type:"melee",hitCooldown:0,shootTimer:0,flash:0});
               }
             }
           } else if (e.type === "boss") {
@@ -1161,6 +1067,12 @@ const { useState, useEffect, useRef } = React;
           sfx.playSpecial();
           s.screenShake = 22;
           s.bossSpawned = false;
+          s.nextBossAt = s.gameTime + 5400;
+          if (e.guardian) {
+            onFrontierClear(e.frontierId);
+            s.collectibles.push({id:Math.random().toString(),worldX:e.worldX,worldY:e.worldY,type:"gold",val:100,size:14,pulseTimer:0});
+            s.damageTexts.push({id:Math.random().toString(),worldX:e.worldX,worldY:e.worldY-45,text:e.guardian.name+" DEFEATED",color:e.guardian.color,life:160,maxLife:160,vy:-.3});
+          }
         } else {
           // 100% Guaranteed XP Drops with varying sizes/values!
           let xpValue = 15;
@@ -1393,7 +1305,8 @@ const { useState, useEffect, useRef } = React;
         const highestRarity = s.level >= 16 ? "mythic" : s.level >= 11 ? "legendary" : s.level >= 7 ? "rare" : s.level >= 4 ? "uncommon" : "common";
         const unlockedRarities = rarityOrder.slice(0, rarityOrder.indexOf(highestRarity) + 1);
 
-        let skillPool = baseSkills.filter((skill) => !skill.expansion || expansionOwnedRef.current);
+        const uniquePowers = { prism: "prismVolley", needle_barrage: "needleBarrage", frost_pulse: "frostPulse", arc: "arcChain", rift: "riftMine", toxic_bloom: "toxicBloom", starfall: "starfallCannon", leviathan_wake: "leviathanWake", absolute_zero: "absoluteZero" };
+        let skillPool = baseSkills.filter((skill) => (!skill.expansion || expansionOwnedRef.current) && !(uniquePowers[skill.id] && s.player[uniquePowers[skill.id]]));
         if (s.player.laserLevel >= 5) {
           skillPool = skillPool.filter((sk) => sk.id !== "laser");
         }
@@ -1414,6 +1327,9 @@ const { useState, useEffect, useRef } = React;
           if (choices.length === before) break;
         }
 
+        if (expansionOwnedRef.current) {
+          addRandomFrom(skillPool.filter((skill) => skill.expansion && unlockedRarities.includes(skill.rarity)));
+        }
         onLevelUp(choices);
       }
 
@@ -1518,10 +1434,11 @@ const { useState, useEffect, useRef } = React;
         const wx = s.player.worldX + Math.cos(angle) * 380;
         const wy = s.player.worldY + Math.sin(angle) * 380;
 
-        const bossHp = 1100 * (1 + s.level * 0.18);
+        const guardian = expansionOwnedRef.current ? frontierGuardians[s.player.equippedSkin] : null;
+        const bossHp = (guardian ? 1500 : 1100) * (1 + s.level * 0.18);
 
         s.enemies.push({
-          id: "warden-boss",
+          id: "warden-boss", guardian, frontierId: s.player.equippedSkin,
           worldX: wx,
           worldY: wy,
           hp: bossHp,
@@ -1540,8 +1457,8 @@ const { useState, useEffect, useRef } = React;
           id: Math.random().toString(),
           worldX: s.player.worldX,
           worldY: s.player.worldY - 30,
-          text: "VOID WARDEN APPROACHES",
-          color: "#d946ef",
+          text: guardian ? guardian.name + " — " + guardian.hint : "VOID WARDEN APPROACHES",
+          color: guardian ? guardian.color : "#d946ef",
           life: 120,
           maxLife: 120,
           vy: -0.4
@@ -1649,47 +1566,7 @@ const { useState, useEffect, useRef } = React;
         ctx.fillStyle = worldGlow;
         ctx.fillRect(0, 0, width, height);
 
-        ctx.strokeStyle = worldTheme.grid;
-        ctx.lineWidth = 1;
-        const gridSpacing = 80;
-        const offX = -s.camera.x % gridSpacing;
-        const offY = -s.camera.y % gridSpacing;
-
-        for (let x = offX; x < width; x += gridSpacing) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-        }
-        for (let y = offY; y < height; y += gridSpacing) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-        }
-
-        // Theme-specific scenery moves with the world so each arena has its own identity.
-        ctx.save();
-        ctx.globalAlpha = .32;
-        for (let i = 0; i < 24; i++) {
-          const wx = i * 337 - (s.camera.x * .28 % 337);
-          const wy = (i * 191 % (height + 180)) - 90 - (s.camera.y * .18 % 191);
-          const x = ((wx % (width + 180)) + width + 180) % (width + 180) - 90;
-          const y = ((wy % (height + 180)) + height + 180) % (height + 180) - 90;
-          ctx.strokeStyle = i % 2 ? worldTheme.glow : worldTheme.accent;
-          ctx.fillStyle = i % 2 ? worldTheme.glow : worldTheme.accent;
-          ctx.lineWidth = 2;
-          if (worldTheme.motif === "stars") {
-            ctx.beginPath(); ctx.arc(x, y, 1 + i % 3, 0, Math.PI * 2); ctx.fill();
-          } else if (worldTheme.motif === "embers") {
-            ctx.beginPath(); ctx.moveTo(x, y + 10); ctx.lineTo(x + 3, y); ctx.lineTo(x + 6, y + 10); ctx.stroke();
-          } else if (worldTheme.motif === "circuits") {
-            ctx.beginPath(); ctx.moveTo(x - 14, y); ctx.lineTo(x, y); ctx.lineTo(x, y + 14); ctx.stroke(); ctx.fillRect(x - 2, y - 2, 4, 4);
-          } else if (worldTheme.motif === "bubbles") {
-            ctx.beginPath(); ctx.arc(x, y, 4 + i % 9, 0, Math.PI * 2); ctx.stroke();
-          } else if (worldTheme.motif === "vines") {
-            ctx.beginPath(); ctx.arc(x, y, 9 + i % 8, .2, 2.7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x + 8, y - 5, 5, 2, -.6, 0, Math.PI * 2); ctx.fill();
-          } else if (worldTheme.motif === "ice") {
-            ctx.beginPath(); ctx.moveTo(x, y - 11); ctx.lineTo(x + 8, y); ctx.lineTo(x, y + 11); ctx.lineTo(x - 8, y); ctx.closePath(); ctx.stroke();
-          } else {
-            ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.stroke(); ctx.fillRect(x - 1, y - 1, 2, 2);
-          }
-        }
-        ctx.restore();
+        drawWorldTerrain(ctx, width, height, s.camera, themeId, worldTheme, s.frameCount);
 
         // Draw Crystals & Loot (No crates!)
         s.collectibles.forEach((col) => {
@@ -1772,7 +1649,7 @@ const { useState, useEffect, useRef } = React;
 
         // Enemy Bullets
         s.enemyBullets.forEach((eb) => {
-          ctx.fillStyle = worldTheme.accent;
+          ctx.fillStyle = eb.color || worldTheme.accent;
           ctx.shadowColor = worldTheme.glow;
           ctx.shadowBlur = 8;
           ctx.beginPath();
@@ -1812,6 +1689,7 @@ const { useState, useEffect, useRef } = React;
 
           ctx.filter = worldTheme.enemyFilter;
 
+          if (e.frozenFrames > 0) ctx.filter = "sepia(1) saturate(3) hue-rotate(155deg) brightness(1.4)";
           if (e.flash > 0) ctx.filter = "brightness(3)";
 
           if (e.type === "seeker") {
@@ -1870,8 +1748,8 @@ const { useState, useEffect, useRef } = React;
             ctx.fillRect(-e.size - 4, -4, 4, 8);
             ctx.fillRect(e.size, -4, 4, 8);
           } else if (e.type === "boss") {
-            ctx.fillStyle = "#3b0764";
-            ctx.shadowColor = "#d946ef";
+            ctx.fillStyle = e.guardian ? worldTheme.grid : "#3b0764";
+            ctx.shadowColor = e.guardian ? e.guardian.color : "#d946ef";
             ctx.shadowBlur = 24;
 
             ctx.beginPath(); ctx.arc(0, 0, e.size, 0, Math.PI * 2); ctx.fill();
@@ -1897,6 +1775,20 @@ const { useState, useEffect, useRef } = React;
             ctx.closePath();
             ctx.fill();
 
+            if (e.guardian) {
+              ctx.filter = "none";
+              ctx.strokeStyle = e.guardian.color; ctx.lineWidth = 3;
+              ctx.beginPath(); ctx.arc(0,0,e.size+7,0,Math.PI*2); ctx.stroke();
+              ctx.shadowBlur = 0; ctx.fillStyle = e.guardian.color;
+              ctx.textAlign = "center"; ctx.font = "bold 11px sans-serif";
+              ctx.fillText(e.guardian.name,0,-e.size-35);
+              const period = e.guardian.attack === "spiral" ? 36 : e.guardian.attack === "fan" ? 110 : 100;
+              if(e.shootTimer % period > period-28) {
+                ctx.globalAlpha=.4;ctx.lineWidth=1;
+                ctx.beginPath();ctx.arc(0,0,e.size+20+(e.shootTimer%period),0,Math.PI*2);ctx.stroke();
+                ctx.globalAlpha=1;
+              }
+            }
             const barW = e.size * 2;
             const pct = e.hp / e.maxHp;
             ctx.fillStyle = "#1e293b";
@@ -2088,6 +1980,23 @@ const { useState, useEffect, useRef } = React;
       const [isMuted, setIsMuted] = useState(false);
       const [highScore, setHighScore] = useState({ lvl: 1, kills: 0 });
       const [expansionOwned,setExpansionOwned]=useState(false);
+      useEffect(() => {
+        const selector = levelUpChoices ? ".rr-levelup" : paused && screen === "playing" ? ".rr-pause" : null;
+        if (!selector) return;
+        const previous = document.activeElement;
+        const frame = requestAnimationFrame(() => document.querySelector(selector+" button:not(:disabled)")?.focus());
+        const trap = event => {
+          if (event.key !== "Tab") return;
+          const buttons = [...document.querySelectorAll(selector+" button:not(:disabled)")].filter(button => button.getClientRects().length);
+          const first = buttons[0], last = buttons[buttons.length-1];
+          if (!first) return;
+          if (event.shiftKey && document.activeElement === first) {event.preventDefault();last.focus();}
+          else if (!event.shiftKey && document.activeElement === last) {event.preventDefault();first.focus();}
+        };
+        document.addEventListener("keydown",trap);
+        return () => {cancelAnimationFrame(frame);document.removeEventListener("keydown",trap);if(previous?.isConnected)previous.focus();};
+      }, [levelUpChoices,paused,screen]);
+
 
       // Persistence
       useEffect(() => {
@@ -2173,6 +2082,15 @@ const { useState, useEffect, useRef } = React;
         sfx.playHit();
       };
 
+      const handleFrontierClear = (id) => {
+        setCosmetics(prev => {
+          if ((prev.defeatedGuardians || []).includes(id)) return prev;
+          const next = {...prev, defeatedGuardians:[...(prev.defeatedGuardians || []),id]};
+          localStorage.setItem("ss_cosmetics",JSON.stringify(next));
+          return next;
+        });
+      };
+
       const handleEarnCrystals = (amt) => {
         setCrystals((prev) => {
           const next = prev + amt;
@@ -2214,8 +2132,8 @@ const { useState, useEffect, useRef } = React;
         });
       };
       const handleBuyExpansion=()=>{
-        if(expansionOwned||crystals<500)return;
-        setCrystals(prev=>{const next=prev-500;localStorage.setItem("ss_crystals",String(next));return next;});
+        if(expansionOwned||crystals<EXPANSION_COST)return;
+        setCrystals(prev=>{const next=prev-EXPANSION_COST;localStorage.setItem("ss_crystals",String(next));return next;});
         setExpansionOwned(true);localStorage.setItem("ss_expansion","1");
         sfx.playSpecial();
       };
@@ -2274,104 +2192,24 @@ const { useState, useEffect, useRef } = React;
       };
 
       return (
-        <div className={`relic-theme theme-${cosmetics.equippedSkin} relative w-screen h-screen flex justify-center items-center bg-[#050508] overflow-hidden select-none font-sans`}>
-          <div className="relic-window relative w-full h-full bg-[#0c0c10] overflow-hidden flex flex-col">
+        <div className={`relic-theme theme-${cosmetics.equippedSkin} rr-shell`} data-screen={screen}>
+          <div className="rr-frame">
 
-            {/* HUD Mute triggers */}
-            <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-50 pointer-events-auto">
-              {screen === "start" && (
-                <button
-                  onClick={toggleMute}
-                  className="p-2.5 rounded-xl bg-[#13131c] border border-[#2d2d3f] text-slate-400 hover:text-white transition-all cursor-pointer"
-                >
-                  <Icon name={isMuted ? "volumex" : "volume2"} className="w-5 h-5" />
-                </button>
-              )}
-            </div>
-
-            {/* Menu Launcher */}
-            {screen === "start" && (
-              <div className="relic-launcher absolute inset-0 z-40 bg-[#07070a] flex flex-col justify-between p-6 md:p-10 select-none">
-                <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-80 h-80 bg-yellow-500/10 blur-[120px] rounded-full pointer-events-none" />
-                <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-80 h-80 bg-yellow-400/5 blur-[120px] rounded-full pointer-events-none" />
-
-                <div className="flex justify-between items-center text-xs text-slate-500 border-b border-[#1c1c24] pb-3 font-mono">
-                  <span>PROTOTYPE v1.5 [STANDALONE]</span>
-                  <span className="text-yellow-400 font-extrabold flex items-center gap-1">
-                    <Icon name="coins" className="w-3.5 h-3.5" />
-                    {crystals} COINS
-                  </span>
+            {screen==="start"&&<section className="rr-menu">
+              <header className="rr-menu-header"><span>Survival roguelite</span><div className="rr-menu-tools"><span className="rr-menu-wallet"><Icon name="coins"/><strong>{crystals.toLocaleString()}</strong> crystals</span><button type="button" className="rr-icon-button" aria-label={isMuted?"Unmute sound":"Mute sound"} aria-pressed={isMuted} onClick={toggleMute}><Icon name={isMuted?"volumex":"volume2"}/></button></div></header>
+              <div className="rr-menu-body">
+                <div className="rr-menu-copy"><p className="rr-eyebrow">One mech. An endless swarm.</p><h1>RELIC<br/>RUSH<span>.</span></h1><p className="rr-intro">Keep moving. Collect relics. Build a loadout that can survive the next wave.</p>
+                  <div className="rr-menu-actions"><button type="button" className="rr-button rr-primary" onClick={handleStartGame}><Icon name="play"/>Start expedition</button><button type="button" className="rr-button rr-secondary" onClick={handleOpenShop}>Loadout & shop</button></div>
+                  <p className="rr-controls"><kbd>WASD</kbd><kbd>Arrows</kbd><span>or drag to move · weapons fire automatically</span></p>
                 </div>
-
-                <div className="my-auto text-center flex flex-col items-center">
-                  <div className="p-3 bg-yellow-400/5 border border-yellow-400/10 rounded-3xl mb-4">
-                    <Icon name="swords" className="w-12 h-12 text-yellow-400" />
-                  </div>
-                  <h1 className="text-4xl md:text-6xl font-black tracking-widest text-yellow-400 font-display leading-none mb-2">
-                    RELIC<br />RUSH
-                  </h1>
-                  <p className="text-xs text-slate-400 tracking-wider font-mono max-w-md uppercase">
-                    INFINITE ROGUELITE EXPEDITION
-                  </p>
-
-                  {/* Best stats score */}
-                  {(highScore.kills > 0 || highScore.lvl > 1) && (
-                    <div className="mt-6 px-4 py-2 rounded-xl bg-[#12121a] border border-[#232333] text-xs font-mono text-slate-400 flex items-center gap-4">
-                      <span className="flex items-center gap-1 text-slate-500">
-                        <Icon name="award" className="w-4 h-4 text-yellow-400" />
-                        BEST RUN:
-                      </span>
-                      <span>LVL <strong className="text-white">{highScore.lvl}</strong></span>
-                      <span>KILLS <strong className="text-white">{highScore.kills}</strong></span>
-                    </div>
-                  )}
-
-                  <div className="mt-3 text-[10px] font-mono text-slate-500 uppercase tracking-widest">
-                    Theme: <span className="text-yellow-400 font-extrabold">{getSkinsDisplayTitle(cosmetics.equippedSkin)}</span>
-                    {cosmetics.equippedTrail !== "none" && (
-                      <> | Trail: <span className="text-cyan-400 font-extrabold">{cosmetics.equippedTrail}</span></>
-                    )}
-                  </div>
+                <div className="rr-briefing"><div className="rr-arena-preview"><img src={"assets/game-art/relic-arena-"+cosmetics.equippedSkin+".png"} alt={getSkinsDisplayTitle(cosmetics.equippedSkin)+" combat arena"} width="796" height="696" fetchPriority="high"/><span className="rr-preview-caption">Your next arena</span></div>
+                  <div className="rr-world-summary"><div><small>Equipped world</small><h2>{getSkinsDisplayTitle(cosmetics.equippedSkin)}</h2></div><button type="button" className="rr-text-button" onClick={handleOpenShop}>Change loadout</button></div>
+                  <p className="rr-world-description">{skinsList.find(s=>s.id===cosmetics.equippedSkin)?.desc}</p>
+                  <div className="rr-record"><div><span>Best level</span><strong>{highScore.lvl}</strong></div><div><span>Most kills</span><strong>{highScore.kills}</strong></div><div><span>Frontiers</span><strong className="rr-record-text">{expansionOwned?"Owned":"Not owned"}</strong></div></div>
                 </div>
-
-                {/* Operations instruction card */}
-                <div className="bg-[#0e0e13] border border-[#1b1b26] p-4 rounded-xl text-center mb-6">
-                  <p className="text-[10px] text-slate-500 font-mono uppercase tracking-wider mb-2">
-                    OPERATIONAL CONTROLS
-                  </p>
-                  <div className="text-xs text-slate-300 font-bold flex justify-center items-center">
-                    <span className="bg-[#181824] px-4 py-2 rounded-xl border border-[#2b2b3c] font-mono text-yellow-400 shadow flex items-center gap-2">
-                      <span className="inline-block w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                    WASD / ARROWS / DRAG TO MOVE
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3 mb-7">
-                  <button
-                    onClick={handleStartGame}
-                    className="flex-1 bg-yellow-400 hover:bg-yellow-300 text-black font-black py-4 px-6 rounded-xl hover:scale-102 active:scale-95 transition-all text-center flex items-center justify-center gap-2 text-sm tracking-wider uppercase cursor-pointer"
-                  >
-                    <Icon name="play" className="w-4 h-4" />
-                    START EXPEDITION
-                  </button>
-                  <button
-                    onClick={handleOpenShop}
-                    className="flex-1 bg-[#13131c] hover:bg-[#1a1a27] border border-[#2d2d3e] hover:border-slate-500 text-white font-extrabold py-4 px-6 rounded-xl hover:scale-102 active:scale-95 transition-all text-center flex items-center justify-center gap-2 text-sm tracking-wider uppercase cursor-pointer"
-                  >
-                    <Icon name="coins" className="w-4 h-4 text-yellow-400" />
-                    COMMISSARY
-                  </button>
-                </div>
-
-                <button
-                  onClick={handleResetProgress}
-                  className="absolute bottom-2 left-2 px-2.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 hover:text-red-400 border border-transparent hover:border-red-500/30 rounded-md transition-colors cursor-pointer"
-                >
-                  Reset progress
-                </button>
               </div>
-            )}
+              <footer className="rr-menu-footer"><span>Crystals and upgrades stay with you between runs.</span><details><summary>Progress settings</summary><button type="button" className="rr-danger-button" onClick={handleResetProgress}>Reset all progress</button></details></footer>
+            </section>}
 
             {/* Persistence Store */}
             {screen === "shop" && (
@@ -2388,51 +2226,12 @@ const { useState, useEffect, useRef } = React;
               />
             )}
 
-            {/* Core gameplay HUD HUD */}
-            {screen === "playing" && (
-              <div className="absolute top-0 left-0 right-0 p-4 z-30 pointer-events-none flex flex-col gap-2">
-                <div className="flex justify-between items-center">
-                  <div className="bg-[#0b0b0f]/85 border border-[#1b1b26] px-3 py-1 rounded-lg text-xs font-black tracking-wider text-slate-300 backdrop-blur-md">
-                    LVL <span className="text-yellow-400 font-mono">{currentLevel}</span>
-                  </div>
-
-                  <div className="flex gap-2 pointer-events-auto">
-                    <button
-                      onClick={() => { setPaused((p) => !p); sfx.playHit(); }}
-                      className="p-1.5 rounded-lg bg-[#0b0b0f]/90 border border-[#232333] text-slate-300 hover:text-white transition-all cursor-pointer"
-                    >
-                      <Icon name={paused ? "play" : "pause"} className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={toggleMute}
-                      className="p-1.5 rounded-lg bg-[#0b0b0f]/90 border border-[#232333] text-slate-400 hover:text-white transition-all cursor-pointer"
-                    >
-                      <Icon name={isMuted ? "volumex" : "volume2"} className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  <div className="bg-[#0b0b0f]/85 border border-[#1b1b26] px-3 py-1 rounded-lg text-xs font-black tracking-wider text-slate-300 backdrop-blur-md flex items-center gap-1">
-                    KILLS <span className="text-red-500 font-mono">{currentKills}</span>
-                  </div>
-
-                  <div className="bg-[#0b0b0f]/85 border border-[#1b1b26] px-3 py-1 rounded-lg text-xs font-black tracking-wider text-slate-300 backdrop-blur-md flex items-center gap-1.5">
-                    <Icon name="coins" className="w-3.5 h-3.5 text-yellow-400" />
-                    <span className="text-yellow-400 font-mono">{runCrystals}</span>
-                  </div>
-                </div>
-
-                <div className="w-full bg-slate-900/60 h-1 rounded-full overflow-hidden border border-slate-950/20 backdrop-blur-md">
-                  <div id="xp-bar-fill" className="h-full bg-cyan-400 transition-all duration-300" style={{ width: "0%" }} />
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <Icon name="heart" className="w-4 h-4 text-red-500" />
-                  <div className="w-36 bg-slate-900/60 h-2 rounded-full overflow-hidden border border-slate-950/20 backdrop-blur-md">
-                    <div id="hp-bar-fill" className="h-full bg-red-500 transition-all duration-100" style={{ width: "100%" }} />
-                  </div>
-                </div>
-              </div>
-            )}
+            {screen==="playing"&&<div className="rr-hud">
+              <div className="rr-hud-stats"><span>Level <strong>{currentLevel}</strong></span><span>Kills <strong>{currentKills}</strong></span><span className="rr-hud-crystals"><Icon name="coins"/><strong>{runCrystals}</strong></span></div>
+              <div className="rr-hud-tools"><button type="button" className="rr-icon-button" onClick={()=>{setPaused(p=>!p);sfx.playHit()}} aria-label={paused?"Resume expedition":"Pause expedition"}><Icon name={paused?"play":"pause"}/></button><button type="button" className="rr-icon-button" onClick={toggleMute} aria-label={isMuted?"Unmute sound":"Mute sound"} aria-pressed={isMuted}><Icon name={isMuted?"volumex":"volume2"}/></button></div>
+              <div className="rr-xp-track" aria-label="Experience"><div id="xp-bar-fill" style={{width:"0%"}}/></div>
+              <div className="rr-hp"><Icon name="heart"/><div><div id="hp-bar-fill" style={{width:"100%"}}/></div></div>
+            </div>}
 
             {/* Vector Sandbox canvas overlay */}
             <GameCanvas
@@ -2442,6 +2241,7 @@ const { useState, useEffect, useRef } = React;
               equippedSkin={cosmetics.equippedSkin}
               equippedTrail={cosmetics.equippedTrail}
               expansionOwned={expansionOwned}
+              onFrontierClear={handleFrontierClear}
               onGameOver={handleGameOver}
               onLevelUp={handleLevelUp}
               onEarnCrystals={handleEarnCrystals}
@@ -2450,15 +2250,15 @@ const { useState, useEffect, useRef } = React;
 
             {/* Midgame Levelup choices */}
             {levelUpChoices && (
-              <div className="absolute inset-0 bg-slate-950/90 flex flex-col justify-center items-center z-[110] p-6 text-center select-none">
+              <div className="rr-levelup rr-dialog" role="dialog" aria-modal="true" aria-label="Choose a relic">
                 <h2 className="text-2xl font-black text-yellow-400 tracking-widest font-display mb-1 flex items-center gap-2">
                   RELIC ACQUIRED
                 </h2>
                 <p className="text-xs text-slate-400 tracking-wider uppercase font-mono mb-8">
-                  Select an adaptation upgrade
+                  Choose one upgrade for this run.
                 </p>
 
-                <div className="flex flex-col gap-4 w-full max-w-sm">
+                <div className="rr-relic-options">
                   {levelUpChoices.map((choice) => {
                     const rarityStyles = {
                       common: "bg-slate-900/40 border-slate-600 hover:border-slate-400 hover:bg-slate-900/80",
@@ -2476,10 +2276,10 @@ const { useState, useEffect, useRef } = React;
                     };
 
                     return (
-                      <div
+                      <button type="button"
                         key={choice.id}
                         onClick={() => selectSkill(choice)}
-                        className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer text-left hover:-translate-y-1 ${
+                        className={`rr-relic-card p-4 rounded-2xl border transition-all duration-200 cursor-pointer text-left hover:-translate-y-1 ${
                           rarityStyles[choice.rarity]
                         }`}
                       >
@@ -2490,7 +2290,7 @@ const { useState, useEffect, useRef } = React;
                         </div>
                         <h3 className="font-extrabold text-sm text-slate-200">{choice.title}</h3>
                         <p className="text-xs text-slate-400 mt-1">{choice.desc}</p>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -2498,8 +2298,8 @@ const { useState, useEffect, useRef } = React;
             )}
 
             {/* Pause popup panel */}
-            {paused && screen === "playing" && (
-              <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col justify-center items-center z-[100] p-6 text-center select-none">
+            {paused && !levelUpChoices && screen === "playing" && (
+              <div className="rr-pause rr-dialog" role="dialog" aria-modal="true" aria-label="Expedition paused">
                 <h2 className="text-3xl font-black text-yellow-400 tracking-widest font-display mb-1">
                   EXPEDITION PAUSED
                 </h2>
@@ -2525,7 +2325,7 @@ const { useState, useEffect, useRef } = React;
 
             {/* Game Over Screen */}
             {screen === "gameover" && (
-              <div className="absolute inset-0 bg-[#07070a]/95 flex flex-col justify-center items-center z-[120] p-6 text-center select-none">
+              <div className="rr-gameover rr-dialog">
                 <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-full mb-4">
                   <Icon name="swords" className="w-10 h-10 text-red-500" />
                 </div>
@@ -2534,7 +2334,7 @@ const { useState, useEffect, useRef } = React;
                   EXPEDITION FAILED
                 </h1>
                 <p className="text-xs text-slate-500 font-mono uppercase tracking-wider mb-8">
-                  Your shield critical systems collapsed
+                  Your run is over. Your crystals and upgrades are safe.
                 </p>
 
                 <div className="grid grid-cols-2 gap-4 bg-[#0e0e13] border border-[#1b1b26] p-6 rounded-2xl w-full max-w-sm mb-8 font-mono">
@@ -2549,7 +2349,7 @@ const { useState, useEffect, useRef } = React;
                   <div className="text-left border-t border-[#1b1b26] pt-4 col-span-2">
                     <span className="text-[10px] text-slate-500 uppercase">Crystals Recovered</span>
                     <p className="text-2xl font-black text-yellow-400 flex items-center gap-1">
-                      💰 {runCrystals}
+                      {runCrystals}
                     </p>
                   </div>
                 </div>
