@@ -1074,6 +1074,124 @@ body.game-world[data-game="ladders"] .ladders-board {width:min(100%,calc(100dvh 
   body.game-world[data-game="ladders"] .ladders-board {width:min(100%,calc(100dvh - 165px));max-height:calc(100dvh - 165px);border-width:5px}
 }
 
+/* The roll lives on the playing surface. */
+body.game-world[data-game="ladders"] .ladders-board {
+  width:min(100%,calc(100dvh - 100px));max-height:calc(100dvh - 100px);
+  border-radius:8px;cursor:pointer;isolation:isolate;
+}
+body[data-game="ladders"] .board-dice-canvas {
+  position:absolute;inset:0;width:100%;height:100%;z-index:12;pointer-events:none;
+}
+body[data-game="ladders"] .ladders-number {
+  position:relative;z-index:5;display:inline-block;background:#fff7deeb;
+  border-radius:3px;padding:1px 3px;text-shadow:none;font-weight:800;
+}
+body[data-game="ladders"] .illustrated-ladder line {stroke:#b57936;stroke-width:11;filter:none}
+body[data-game="ladders"] .illustrated-ladder .ladder-rung {stroke:#edca89;stroke-width:8}
+body[data-game="ladders"] .illustrated-snake .snake-body {stroke-width:19;filter:none}
+body[data-game="ladders"] .illustrated-snake .snake-shadow {stroke-width:25}
+body[data-game="ladders"] .illustrated-snake:nth-of-type(3n) .snake-body {stroke:#56a4c0}
+body[data-game="ladders"] .illustrated-snake:nth-of-type(3n + 1) .snake-body {stroke:#b479b8}
+body[data-game="ladders"] .ladders-board:focus-visible {outline:3px solid #fff3bd;outline-offset:5px}
+
+body.game-world[data-game="ladders"] .ladders-board {
+  background:#f7e9c5 url("./assets/board-art/full-board.png") center/100% 100% no-repeat;
+}
+body.game-world[data-game="ladders"] .ladders-board .ladders-cell {
+  background:transparent!important;border:0;box-shadow:none!important;
+}
+body.game-world[data-game="ladders"] .ladders-number {
+  background:#fff8dfde;color:#4b3729;font-size:clamp(10px,1.8vmin,22px);
+}
+body.game-world[data-game="ladders"] .ladders-cells {background:transparent!important}
+/* Snake Arena */
+body.game-world[data-game="snake"] {background:#080e13;font-family:system-ui,sans-serif}
+body.game-world[data-game="snake"] .game-stage {height:100dvh;padding:14px 18px;box-sizing:border-box}
+body.game-world[data-game="snake"] .game-panel {position:relative;gap:12px;justify-content:center}
+body.game-world[data-game="snake"] .snake-board-wrap {
+  flex:none;width:min(100%,calc((100dvh - 90px)*1.5));height:auto;
+  max-height:calc(100dvh - 90px);aspect-ratio:3/2;border:1px solid #293943;
+  border-radius:12px;box-shadow:none;background:#04060e;
+}
+body.game-world[data-game="snake"] .snake-mode-menu,
+body.game-world[data-game="snake"] .snake-online-lobby {
+  position:absolute;z-index:5;left:8%;top:50%;transform:translateY(-50%);
+  width:min(420px,84%);box-sizing:border-box;margin:0;padding:32px;
+  background:#101a22f5;border:1px solid #344650;border-radius:14px;
+  box-shadow:0 18px 70px #0007;text-align:left;color:#eef6f5;
+}
+body.game-world[data-game="snake"] .snake-mode-menu h2,
+body.game-world[data-game="snake"] .snake-online-lobby h2 {
+  font:800 clamp(30px,5vw,52px)/1.05 system-ui,sans-serif;letter-spacing:-.05em;
+  text-transform:none;color:#f1faf6;margin:0 0 16px;
+}
+body.game-world[data-game="snake"] .snake-eyebrow {color:#b4e56e;font:700 11px/1.4 system-ui;letter-spacing:.13em;margin:0 0 18px}
+body.game-world[data-game="snake"] .snake-intro {font:400 18px/1.5 system-ui;color:#b8c8cd;margin:0 0 26px}
+body.game-world[data-game="snake"] .snake-mode-menu button,
+body.game-world[data-game="snake"] .snake-online-lobby button {
+  width:100%;margin:10px 0;min-height:48px;border-radius:7px;
+  font:700 15px/1.2 system-ui;background:#c5f27e;color:#17220c;
+  border:1px solid #c5f27e;box-shadow:none;
+}
+body.game-world[data-game="snake"] .snake-mode-menu button.secondary,
+body.game-world[data-game="snake"] .snake-online-lobby button.secondary {
+  background:#1b2b35;color:#e5efee;border-color:#43545e;
+}
+body.game-world[data-game="snake"] .snake-controls {font:400 12px/1.7 system-ui;color:#9eb0b9;margin:24px 0 0}
+body.game-world[data-game="snake"] .snake-toolbar {width:min(100%,calc((100dvh - 90px)*1.5));justify-content:flex-end;align-items:center}
+body.game-world[data-game="snake"] .snake-toolbar .stat {
+  background:transparent;border:0;border-radius:0;color:#e3efec;
+  font:650 15px/1.4 system-ui;margin:0;padding:8px 12px;
+}
+body.game-world[data-game="snake"] .snake-toolbar .stat:first-child {margin-right:auto;color:#c5f27e}
+body.game-world[data-game="snake"] .snake-toolbar button {background:#19262f;border:1px solid #3c4c56;color:#ecf2f1;box-shadow:none;border-radius:6px;font:650 13px system-ui}
+body.game-world[data-game="snake"] .game-panel[data-screen="menu"] .snake-board-wrap {opacity:.55;filter:blur(1px)}
+body.game-world[data-game="snake"] .game-panel[data-screen="lobby"] .snake-board-wrap {display:none}
+body.game-world[data-game="snake"] button:focus-visible {outline:3px solid #c5f27e;outline-offset:3px}
+@media(max-width:640px) {
+  body.game-world[data-game="snake"] .game-stage {padding:8px}
+  body.game-world[data-game="snake"] .snake-mode-menu,
+  body.game-world[data-game="snake"] .snake-online-lobby {left:6%;width:88%;padding:24px}
+  body.game-world[data-game="snake"] .snake-board-wrap {width:min(100%,calc((100dvh - 82px)*.625));aspect-ratio:5/8;max-height:calc(100dvh - 82px)}
+  body.game-world[data-game="snake"] .snake-toolbar {width:100%;gap:4px}
+  body.game-world[data-game="snake"] .snake-toolbar .stat {font-size:12px;padding:5px}
+}
+
+body.game-world[data-game="snake"] .game-stage {
+  position:fixed;inset:0;width:100%;height:100dvh;padding:0;max-width:none;
+}
+body.game-world[data-game="snake"] .game-panel {width:100%;height:100%;gap:0}
+body.game-world[data-game="snake"] .snake-board-wrap {
+  position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;
+  margin:0;border:0;border-radius:0;
+}
+body.game-world[data-game="snake"] .snake-toolbar {
+  position:absolute;z-index:4;top:14px;left:82px;right:18px;width:auto;
+  padding:0;gap:8px;pointer-events:none;
+}
+body.game-world[data-game="snake"] .snake-toolbar button,
+body.game-world[data-game="snake"] .snake-toolbar .stat {
+  pointer-events:auto;background:#101b24e8;border:1px solid #354550;
+  border-radius:7px;min-height:40px;padding:9px 14px;box-sizing:border-box;
+}
+body.game-world[data-game="snake"] .snake-toolbar .stat {text-shadow:0 1px 3px #000}
+@media(max-width:640px) {
+  body.game-world[data-game="snake"] .snake-toolbar {top:10px;left:62px;right:8px;gap:5px}
+  body.game-world[data-game="snake"] .snake-toolbar button,
+  body.game-world[data-game="snake"] .snake-toolbar .stat {min-height:36px;padding:8px;font-size:12px}
+}
+body.game-world[data-game="snake"] .snake-colour-picker {margin:0 0 22px;padding:0;border:0}
+body.game-world[data-game="snake"] .snake-colour-picker legend {font:600 12px system-ui;color:#b8c8cd;margin-bottom:12px}
+body.game-world[data-game="snake"] .snake-swatches {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.game-world[data-game="snake"] .snake-mode-menu .snake-swatch {
+  width:27px;height:27px;min-height:27px;margin:0;padding:0;border-radius:50%;
+  background:var(--swatch);border:2px solid #101a22;box-shadow:0 0 0 1px #52616b;
+}
+body.game-world[data-game="snake"] .snake-mode-menu .snake-swatch[aria-pressed="true"] {outline:2px solid #fff;outline-offset:3px}
+body.game-world[data-game="snake"] .snake-swatches input[type="color"] {width:30px;height:30px;min-width:0;padding:2px;border:1px solid #637580;border-radius:5px;background:#1b2b35;cursor:pointer}
+
+body.game-world[data-game="snake"] .snake-restart-hint {margin-top:20px;font:500 clamp(13px,1.8vw,18px)/1.5 system-ui;color:#b8c8cd}
+
 body[data-game="uno"] .uno-art {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
 body[data-game="uno"] .uno-discard .uno-card {position:absolute;inset:0;transform:none;pointer-events:none}
 body[data-game="uno"] .uno-opponent-card {background:url("assets/uno/card-back.png") center/100% 100%}

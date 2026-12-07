@@ -1,4 +1,25 @@
 import * as THREE from './assets/vendor/three.module.min.js';
+import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
+
+let rx7Template=null;
+try {
+  const gltf=await new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb');
+  rx7Template=gltf.scene;
+  const bounds=new THREE.Box3().setFromObject(rx7Template);
+  const size=bounds.getSize(new THREE.Vector3());
+  if(size.x>size.z)rx7Template.rotation.y=Math.PI/2;
+  rx7Template.updateMatrixWorld(true);
+  const aligned=new THREE.Box3().setFromObject(rx7Template);
+  const scale=4.2/aligned.getSize(new THREE.Vector3()).z;
+  rx7Template.scale.multiplyScalar(scale);
+  rx7Template.updateMatrixWorld(true);
+  const fitted=new THREE.Box3().setFromObject(rx7Template);
+  const centre=fitted.getCenter(new THREE.Vector3());
+  rx7Template.position.sub(new THREE.Vector3(centre.x,fitted.min.y,centre.z));
+} catch(error) {
+  console.error('RX-7 model could not load',error);
+}
+
 
     // --- 1. SoundEngine with Web Audio API (Fully procedurally synthesized) ---
     class SoundEngine {
@@ -1411,11 +1432,24 @@ import * as THREE from './assets/vendor/three.module.min.js';
         tire.add(hub);
       });
 
+      if(rx7Template){
+        bodyGroup.visible=false;
+        carWheels.forEach(wheel=>{wheel.parent.visible=false;});
+        const importedCar=rx7Template.clone(true);
+        importedCar.name='VeilSide RX-7';
+        carGroup.add(importedCar);
+      }
+
       // Derive the driving footprint from the actual model, excluding boost fire.
       carGroup.updateMatrixWorld(true);
       const inverseCar = carGroup.matrixWorld.clone().invert();
       carFootprint.makeEmpty();
       carGroup.traverse(part => {
+        let visible=part;
+        while(visible && visible!==carGroup){
+          if(!visible.visible)return;
+          visible=visible.parent;
+        }
         if (!part.isMesh || part === flame || part === flameCore) return;
         part.geometry.computeBoundingBox();
         const localBounds = part.geometry.boundingBox.clone().applyMatrix4(
@@ -1493,6 +1527,7 @@ import * as THREE from './assets/vendor/three.module.min.js';
     }
 
     function createGaragePreviewCar(arch, colorHex) {
+      if(rx7Template)return rx7Template.clone(true);
       const group = new THREE.Group();
       const sc = arch.scale;
       const paintColor = new THREE.Color(colorHex);

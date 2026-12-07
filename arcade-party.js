@@ -22,31 +22,53 @@ setup.addEventListener("submit",event=>{event.preventDefault?.();start()});
 window.addEventListener?.("deviceorientation",handleTilt);window.addEventListener?.("keydown",handleKey);refresh();
 });
 register("ladders",function(root){
-const ladders={3:22,8:30,19:38,28:84,36:44,51:67,71:91,80:99},snakes={17:4,47:26,62:18,64:60,87:24,93:73,95:75,98:79};
+const ladders={3:22,8:30,36:56,51:68,71:91},snakes={45:25,62:18,87:24,95:75,98:79};
 const players=[{name:"Player 1",colour:"#2476d2",token:"🔵"},{name:"Player 2",colour:"#d83b39",token:"🔴"},{name:"Player 3",colour:"#e4a52e",token:"🟡"},{name:"Player 4",colour:"#42a66b",token:"🟢"}];
 const setup=node("section",{class:"ladders-setup"}),setupTitle=node("h2",{},"Gather around the board"),setupHint=node("p",{},"Choose your players, then race to square 100."),setupCount=node("select",{"aria-label":"Number of players"}),startBtn=button("Start game",startGame),
 bar=node("div",{class:"ladders-toolbar"}),count=node("select",{"aria-label":"Number of players"}),newGame=button("New game",startGame,"secondary"),turnInfo=node("span",{class:"ladders-turn"}),menuBtn=button("Main menu",showSetup,"secondary"),
-board=node("div",{class:"ladders-board"}),cells=node("div",{class:"ladders-cells",role:"grid","aria-label":"Snakes and ladders board","aria-rowcount":"10","aria-colcount":"10"}),art=(()=>{const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","ladders-art");svg.setAttribute("viewBox","0 0 1000 1000");svg.setAttribute("aria-hidden","true");return svg})(),tokenLayer=node("div",{class:"ladders-token-layer","aria-hidden":"true"}),die=button("",roll,"ladders-die"),cube=node("span",{class:"ladders-cube","aria-hidden":"true"}),status=node("p",{class:"sr-only",role:"status","aria-live":"polite"});
+board=node("div",{class:"ladders-board"}),cells=node("div",{class:"ladders-cells",role:"grid","aria-label":"Snakes and ladders board","aria-rowcount":"10","aria-colcount":"10"}),art=(()=>{const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","ladders-art");svg.setAttribute("viewBox","0 0 1000 1000");svg.setAttribute("aria-hidden","true");return svg})(),tokenLayer=node("div",{class:"ladders-token-layer","aria-hidden":"true"}),status=node("p",{class:"sr-only",role:"status","aria-live":"polite"});
 for(const select of [setupCount,count])for(let n=2;n<=4;n++)select.append(node("option",{value:String(n)},n+" players"));
-for(let n=1;n<=6;n++){const face=node("span",{class:"ladders-die-face face-"+n,"aria-hidden":"true"});for(let pip=0;pip<n;pip++)face.append(node("i",{}));cube.append(face)}
-die.append(cube);die.setAttribute("aria-label","Roll the die for Player 1");
 setup.append(node("span",{class:"ladders-kicker"},"SNAKES & LADDERS"),setupTitle,setupHint,setupCount,startBtn);
-bar.append(count,newGame,turnInfo,menuBtn);board.append(cells,art,tokenLayer);root.append(setup,bar,die,board,status);
+bar.append(count,newGame,turnInfo,menuBtn);board.append(cells,art,tokenLayer);root.append(setup,bar,board,status);
+let dicePhysics=null;
+const diceReady=import("./board-die.js").then(module=>{dicePhysics=module.createBoardDie(board);return dicePhysics;});
+diceReady.catch(()=>{});
+board.tabIndex=0;board.setAttribute("aria-label","Snakes and ladders. Click or press Space to roll.");
+board.addEventListener("keydown",event=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();roll();}});
 let pos=[1,1],turn=0,over=false,locked=false,generation=0,tokens=[];
 function animationDelay(ms){return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches?0:ms}
-function showSetup(){generation++;locked=false;setup.hidden=false;bar.hidden=true;die.hidden=true;board.hidden=true;status.textContent="Choose two to four players to start a match."}
-function startGame(){generation++;const amount=Math.min(4,Math.max(2,Number(setup.hidden?count.value:setupCount.value)||2));pos=Array(amount).fill(1);setupCount.value=String(amount);count.value=String(amount);turn=0;over=false;locked=false;setup.hidden=true;bar.hidden=false;die.hidden=false;board.hidden=false;status.textContent="";render()}
+function showSetup(){dicePhysics?.cancel();generation++;locked=false;setup.hidden=false;bar.hidden=true;board.hidden=true;status.textContent="Choose two to four players to start a match."}
+function startGame(){dicePhysics?.cancel();generation++;const amount=Math.min(4,Math.max(2,Number(setup.hidden?count.value:setupCount.value)||2));pos=Array(amount).fill(1);setupCount.value=String(amount);count.value=String(amount);turn=0;over=false;locked=false;setup.hidden=true;bar.hidden=false;board.hidden=false;status.textContent="";render()}
 function squarePoint(square){const row=Math.floor((square-1)/10),step=(square-1)%10,col=row%2===0?step:9-step;return{x:(col+.5)*100,y:(9-row+.5)*100}}
-function renderArtwork(){const svgNS="http://www.w3.org/2000/svg",el=(tag,attrs={})=>{const item=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([key,value])=>item.setAttribute(key,String(value)));return item},group=(className)=>el("g",{class:className}),line=(parent,className,x1,y1,x2,y2)=>parent.append(el("line",{...(className?{class:className}:{}),x1,y1,x2,y2})),path=(parent,className,d)=>parent.append(el("path",{class:className,d})),circle=(parent,className,cx,cy,r)=>parent.append(el("circle",{class:className,cx,cy,r}));art.replaceChildren();for(const [from,to]of Object.entries(ladders)){const a=squarePoint(Number(from)),b=squarePoint(to),dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy),ox=dy/length*11,oy=-dx/length*11,g=group("illustrated-ladder");line(g,"",a.x-ox,a.y-oy,b.x-ox,b.y-oy);line(g,"",a.x+ox,a.y+oy,b.x+ox,b.y+oy);for(let i=1;i<6;i++){const t=i/6,x=a.x+dx*t,y=a.y+dy*t;line(g,"ladder-rung",x-ox,y-oy,x+ox,y+oy)}art.append(g)}for(const [from,to]of Object.entries(snakes)){const a=squarePoint(Number(from)),b=squarePoint(to),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),bend=((Number(from)%2)?1:-1)*Math.min(42,len*.2),cx=(a.x+b.x)/2-dy/len*bend,cy=(a.y+b.y)/2+dx/len*bend,g=group("illustrated-snake");path(g,"snake-shadow",`M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);path(g,"snake-body",`M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);circle(g,"snake-head",a.x,a.y,15);circle(g,"snake-eye",a.x-5,a.y-3,2.5);circle(g,"snake-eye",a.x+5,a.y-3,2.5);path(g,"snake-tongue",`M${a.x} ${a.y+13}v8m0-3-4 4m4-4 4 4`);art.append(g)}}
+function renderArtwork(){art.replaceChildren()}
 function drawBoard(){cells.replaceChildren();for(let row=9;row>=0;row--)for(let step=0;step<10;step++){const square=row*10+(row%2===0?step+1:10-step),destination=ladders[square]||snakes[square],effect=ladders[square]?". Ladder to ":snakes[square]?". Snake to ":"",cell=node("div",{class:"ladders-cell"+(ladders[square]?" ladder-start":snakes[square]?" snake-start":""),role:"gridcell","data-square":String(square),"aria-label":"Square "+square+(destination?effect+destination:"")});cell.append(node("span",{class:"ladders-number"},String(square)));cells.append(cell)}tokenLayer.replaceChildren();tokens=pos.map((_,i)=>node("span",{class:"ladders-token player-"+(i+1),"data-player":String(i+1),"data-square":"1","aria-hidden":"true"},players[i].token));tokens.forEach(token=>tokenLayer.append(token));renderArtwork()}
 function placeTokens(){const offsets=[[0,0],[-9,-9],[9,-9],[0,9]];tokens.forEach((token,i)=>{const point=squarePoint(pos[i]),offset=offsets[i];token.style.left=point.x/10+"%";token.style.top=point.y/10+"%";token.style.marginLeft=offset[0]+"px";token.style.marginTop=offset[1]+"px";token.setAttribute("data-square",String(pos[i]));token.setAttribute("aria-label",players[i].name+", square "+pos[i]);token.style.setProperty("--piece-colour",players[i].colour)})}
-function updateTurn(){turnInfo.textContent=over?"Player "+(turn+1)+" wins!":"Player "+(turn+1)+"’s turn";turnInfo.className="ladders-turn active";turnInfo.style.setProperty("--active-colour",players[turn].colour);turnInfo.setAttribute("data-player",String(turn+1));bar.setAttribute("data-active-player",String(turn+1));die.disabled=over||locked;newGame.disabled=locked;count.disabled=locked;menuBtn.disabled=locked;die.setAttribute("aria-label",over?"Game over":"Roll the die for "+players[turn].name);die.setAttribute("data-active-player",String(turn+1))}
+function updateTurn(){turnInfo.textContent=over?"Player "+(turn+1)+" wins!":"Player "+(turn+1)+"’s turn";turnInfo.className="ladders-turn active";turnInfo.style.setProperty("--active-colour",players[turn].colour);turnInfo.setAttribute("data-player",String(turn+1));bar.setAttribute("data-active-player",String(turn+1));newGame.disabled=locked;count.disabled=locked;menuBtn.disabled=locked;board.setAttribute("aria-label",over?"Game over":players[turn].name+"’s turn. Click or press Space to roll.")}
 function render(){drawBoard();placeTokens();updateTurn()}
 function nextPosition(position,rollValue){const landed=position+rollValue;return landed<=100?landed:200-landed}
 function moveTo(player,target,onDone,runId){if(runId!==generation)return;if(pos[player]===target){onDone();return}const delta=target>pos[player]?1:-1;pos[player]+=delta;placeTokens();if(pos[player]!==target)setTimeout(()=>moveTo(player,target,onDone,runId),animationDelay(85));else onDone()}
 function finishMove(player,landed,runId){if(runId!==generation)return;const ladder=ladders[landed],snake=snakes[landed],endpoint=ladder||snake;if(endpoint){const token=tokens[player];token.className+=" "+(ladder?"climbing":"sliding");pos[player]=endpoint;placeTokens();status.textContent=ladder?"Climbing the ladder to "+endpoint+".":"Sliding down the snake to "+endpoint+".";setTimeout(()=>{if(runId!==generation)return;token.className=token.className.replace(/ (climbing|sliding)/g,"");completeTurn(player,ladder?"Climbed a ladder to "+endpoint+".":"Slid down a snake to "+endpoint+".",runId)},animationDelay(ladder?720:460));return}completeTurn(player,landed===100?"Reached square 100.":"",runId)}
 function completeTurn(player,detail,runId){if(runId!==generation)return;locked=false;if(pos[player]===100){over=true;status.textContent=players[player].name+" wins!";if(player===0)window.RodSpaceAccounts?.recordWin("ladders")}else{turn=(turn+1)%pos.length;status.textContent=detail||players[player].name+" moved to square "+pos[player]+"."}updateTurn()}
-function roll(){if(over||locked)return;locked=true;const runId=generation,value=1+Math.floor(Math.random()*6),player=turn,from=pos[player],target=nextPosition(from,value);die.setAttribute("data-value",String(value));die.setAttribute("aria-label",players[player].name+" rolled "+value+". Rolling");cube.setAttribute("data-result",String(value));cube.className="ladders-cube rolling";status.textContent=players[player].name+" rolled "+value+".";updateTurn();setTimeout(()=>{if(runId!==generation)return;cube.className="ladders-cube";moveTo(player,target,()=>finishMove(player,target,runId),runId)},animationDelay(480))}
+async function roll(){
+  if(over||locked||!setup.hidden)return;
+  locked=true;
+  const runId=generation,player=turn,from=pos[player];
+  status.textContent=players[player].name+" is rolling.";
+  updateTurn();
+  try{
+    const physics=await diceReady;
+    if(runId!==generation)return;
+    const value=await physics.roll();
+    if(runId!==generation||value===null)return;
+    status.textContent=players[player].name+" rolled "+value+".";
+    const target=nextPosition(from,value);
+    moveTo(player,target,()=>finishMove(player,target,runId),runId);
+  }catch(error){
+    if(runId!==generation)return;
+    locked=false;status.textContent="The die could not load. Click to retry.";
+    updateTurn();console.error(error);
+  }
+}
 root.addEventListener("click",event=>{if(!setup.hidden||over||locked||event.target.closest?.("button,select,input,a"))return;roll()});
 setupCount.value="2";count.value="2";setupCount.addEventListener("change",()=>{count.value=setupCount.value});count.addEventListener("change",()=>{setupCount.value=count.value;status.textContent="Press New game to apply the player count."});showSetup();drawBoard();updateTurn();
 });
