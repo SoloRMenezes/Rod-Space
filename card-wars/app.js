@@ -8,9 +8,9 @@ const CAMERA_MAX_PITCH = 88;
 const LANDSCAPE_SLOTS = 4;
 const MAX_DECK_SIZE = 40;
 const MAX_NON_LANDSCAPE_CARDS = MAX_DECK_SIZE - LANDSCAPE_SLOTS;
-const STARTUP_LOADING_MIN_MS = 950;
-const BATTLE_LOADING_MS = 1350;
-const ASSET_LOADING_TIMEOUT_MS = 6500;
+const STARTUP_LOADING_MIN_MS = 100;
+const BATTLE_LOADING_MS = 320;
+const ASSET_LOADING_TIMEOUT_MS = 900;
 const startupLoadingStartedAt = performance.now();
 
 const starterCardCatalog = [
@@ -344,12 +344,12 @@ function collectBattleAssetSources() {
 
 async function finishStartupLoading() {
   setLoadingScreen("startup", "Card Wars", "Loading the kingdom");
-  await Promise.all([
-    waitForFonts(),
-    preloadImageSources(collectStartupAssetSources()),
-    sleep(Math.max(0, STARTUP_LOADING_MIN_MS - (performance.now() - startupLoadingStartedAt)))
-  ]);
+  // Show the menu once its UI is ready. Image decoding continues in the
+  // background so the full card library cannot delay the first screen.
+  await sleep(Math.max(0, STARTUP_LOADING_MIN_MS - (performance.now() - startupLoadingStartedAt)));
   hideLoadingScreen();
+  void waitForFonts();
+  void preloadImageSources(collectStartupAssetSources(), 1500);
 }
 
 function createDefaultAccount(options = {}) {
@@ -2157,12 +2157,12 @@ function renderCard(id, options = {}) {
   if (!card) return "";
   const owned = playerData.collection[id] || { copies: 0, upgradeLevel: 1 };
   const disabled = options.playable && (battle.energy < card.cost || battle.actionsLeft < 1 || battle.turn !== "player" || battle.animating);
-  if (options.playable) return `<article class="game-card authentic-card hand-card rarity-${card.rarity} ${options.deal ? "card-dealt" : ""} ${disabled ? "card-unavailable" : ""}" data-hand-card="${id}" data-hand-index="${options.index}" style="--deal-delay:${(options.index || 0) * 70}ms" aria-label="${card.name}. Drag to a compatible card slot."><img class="card-art" src="${card.image}" alt="${card.name} card"></article>`;
+  if (options.playable) return `<article class="game-card authentic-card hand-card rarity-${card.rarity} ${options.deal ? "card-dealt" : ""} ${disabled ? "card-unavailable" : ""}" data-hand-card="${id}" data-hand-index="${options.index}" style="--deal-delay:${(options.index || 0) * 70}ms" aria-label="${card.name}. Drag to a compatible card slot."><img class="card-art" src="${card.image}" alt="${card.name} card" loading="lazy" decoding="async"></article>`;
   const deckStatus = options.deckStatus || (options.deckCompatible === false ? "wrong-landscape" : "ready");
   const action = options.addToDeck ? `<button data-add-card="${id}" type="button" ${deckStatus !== "ready" ? `disabled title="${deckStatus === "unsupported" ? "This card type is not playable in the current battle prototype" : "This card does not match the deck landscapes"}"` : ""}>${deckStatus === "unsupported" ? "Not playable yet" : deckStatus === "wrong-landscape" ? "Wrong landscape" : "Add"}</button>`
     : Number.isInteger(options.deckIndex) ? `<button data-remove-card="${options.deckIndex}" type="button">Remove</button>` : "";
   const collectionState = options.collection ? ((owned.copies || 0) > 0 ? " collection-owned" : " collection-unowned") : "";
-  return `<article class="game-card authentic-card rarity-${card.rarity}${collectionState} ${options.deal ? "card-dealt" : ""}" style="--deal-delay:${(options.index || 0) * 70}ms"><img class="card-art" src="${card.image}" alt="${card.name} card" loading="lazy"><small class="card-ownership">${owned.copies || 0} owned - level ${owned.upgradeLevel || 1}</small>${action}</article>`;
+  return `<article class="game-card authentic-card rarity-${card.rarity}${collectionState} ${options.deal ? "card-dealt" : ""}" style="--deal-delay:${(options.index || 0) * 70}ms"><img class="card-art" src="${card.image}" alt="${card.name} card" loading="lazy" decoding="async"><small class="card-ownership">${owned.copies || 0} owned - level ${owned.upgradeLevel || 1}</small>${action}</article>`;
 }
 
 async function beginBattleWithLoading() {
@@ -2173,7 +2173,7 @@ async function beginBattleWithLoading() {
     return;
   }
   await Promise.all([
-    preloadImageSources(collectBattleAssetSources()),
+    preloadImageSources(collectBattleAssetSources(), ASSET_LOADING_TIMEOUT_MS),
     sleep(BATTLE_LOADING_MS)
   ]);
   requestAnimationFrame(() => requestAnimationFrame(hideLoadingScreen));

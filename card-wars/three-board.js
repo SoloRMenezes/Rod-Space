@@ -107,6 +107,11 @@ function startThreeBoard() {
   }
 
   function renderFrame(timestamp) {
+    // Keep WebGL idle outside battle and resume on the next animation frame.
+    if (!document.body.classList.contains("battle-active")) {
+      canvas.hidden = true;
+      return;
+    }
     if (rebuildQueued) rebuild();
     const time = timestamp / 1000;
     const arenaRect = arena.getBoundingClientRect();
