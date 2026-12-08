@@ -397,3 +397,6 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
   .rs-shelf-type{font-size:10px}
   .rs-shelf-empty{min-width:100%}
 }
+
+/* Five featured shelf cards share the row at desktop widths. */
+@media(min-width:1180px){.rs-shelf-games{grid-template-columns:repeat(5,minmax(0,1fr))}}

@@ -42,7 +42,7 @@
         scrollbar-width: none;
       }
     </style>
-    <link rel="stylesheet" href="assets/rod-space-shell.css?v=12">
+    <link rel="stylesheet" href="assets/rod-space-shell.css?v=13">
   </head>
   <body class="bg-[#0d1117] text-slate-300 font-sans selection:bg-blue-500/30 selection:text-blue-200 min-h-screen relative overflow-x-hidden">
     
@@ -673,12 +673,12 @@
       }
 
       // Drop duplicate or removed project IDs so invisible stale pins do not
-      // consume one of the four visible pin slots.
+      // consume one of the five visible pin slots.
       if (!Array.isArray(favorites)) favorites = [];
       if (!Array.isArray(pinned)) pinned = [];
       const knownProjectIds = new Set(PROJECTS_DATA.map(project => project.id));
       favorites = [...new Set(favorites)].filter(id => knownProjectIds.has(id));
-      pinned = [...new Set(pinned)].filter(id => knownProjectIds.has(id)).slice(0, 4);
+      pinned = [...new Set(pinned)].filter(id => knownProjectIds.has(id)).slice(0, 5);
       localStorage.setItem("rod_space_favs", JSON.stringify(favorites));
       localStorage.setItem("rod_space_pins", JSON.stringify(pinned));
 
@@ -717,8 +717,8 @@
         if (index > -1) {
           pinned.splice(index, 1);
         } else {
-          if (pinned.length >= 4) {
-            showToast("You can pin up to 4 games.");
+          if (pinned.length >= 5) {
+            showToast("You can pin up to 5 games.");
             return;
           }
           pinned.push(id);
@@ -865,7 +865,7 @@
                 ><i data-lucide="star" class="h-3.5 w-3.5 ${isFav ? 'fill-amber-400' : ''}"></i></button>
                 <button
                   onclick="togglePin('${proj.id}', event)"
-                  title="${isPin ? 'Unpin game' : 'Pin game (up to 4)'}"
+                  title="${isPin ? 'Unpin game' : 'Pin game (up to 5)'}"
                   aria-label="${isPin ? 'Unpin' : 'Pin'} ${proj.name}"
                   aria-pressed="${isPin}"
                   class="p-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${pinClass}"
@@ -939,7 +939,7 @@
       renderCategories();
       render();
     </script>
-  <script src="assets/rod-space-shell.js?v=11"></script>
+  <script src="assets/rod-space-shell.js?v=12"></script>
   <script src="site-theme.js?v=3"></script>
   <script src="rod-space-app-menu.js"></script>
 <script defer src="rod-space-playtime.js" data-game="catalog"></script>

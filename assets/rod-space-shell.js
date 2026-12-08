@@ -27,12 +27,12 @@
     game: createView("gameView", "Game details")
   };
   const readRecent = () => {
-    try { return JSON.parse(localStorage.getItem(recentKey) || "[]").filter(id => byId(id)).slice(0, 4); }
+    try { return JSON.parse(localStorage.getItem(recentKey) || "[]").filter(id => byId(id)).slice(0, 5); }
     catch { return []; }
   };
   const saveRecent = id => {
     if (!byId(id)) return;
-    try { localStorage.setItem(recentKey, JSON.stringify([id, ...readRecent().filter(item => item !== id)].slice(0, 4))); }
+    try { localStorage.setItem(recentKey, JSON.stringify([id, ...readRecent().filter(item => item !== id)].slice(0, 5))); }
     catch {}
     window.RodSpaceAccounts?.saveLibraryState?.("recent", readRecent());
     renderShelves();
@@ -187,7 +187,7 @@
   function renderShelves() {
     const pinnedGames = pinned.map(byId).filter(Boolean);
     shelves.innerHTML = shelf("Pinned Games", "⊙", pinnedGames, "Pin games to keep them here.")
-      + shelf("Last Played", "◷", readRecent().map(byId).filter(Boolean).slice(0, 4), "Games you open will show up here.");
+      + shelf("Last Played", "◷", readRecent().map(byId).filter(Boolean).slice(0, 5), "Games you open will show up here.");
   }
   renderShelves();
   document.addEventListener("click", event => {
@@ -258,13 +258,13 @@
     document.querySelectorAll("[data-library-tab]").forEach(button => button.classList.toggle("is-current", button.dataset.libraryTab === tab));
     let ids = [];
     try {
-      ids = tab === "pinned" ? JSON.parse(localStorage.getItem("rod_space_pins") || "[]").slice(0, 4)
+      ids = tab === "pinned" ? JSON.parse(localStorage.getItem("rod_space_pins") || "[]").slice(0, 5)
         : tab === "recent" ? readRecent()
         : [...(window.offlineDownloads?.keys() || [])];
     } catch {}
     const games = ids.map(byId).filter(Boolean);
     items.innerHTML = games.length ? games.map(project => `<article class="rs-library-row"><span class="rs-library-icon">${project.icon}</span><div><h3>${project.name}</h3><p>${project.description || project.pill}</p></div>${gameLink(project)}</article>`).join("")
-      : `<div class="rs-empty-state"><span>${tab === "downloads" ? "↓" : tab === "pinned" ? "⌖" : "◷"}</span><h3>${tab === "downloads" ? "No downloads yet" : tab === "pinned" ? "Nothing pinned yet" : "No recently played games"}</h3><p>${tab === "downloads" ? "Download supported games from their cards to play offline." : tab === "recent" ? "Games you launch will appear here." : "Pin up to four games from the catalog."}</p><a class="rs-secondary-link" href="#search">Browse games →</a></div>`;
+      : `<div class="rs-empty-state"><span>${tab === "downloads" ? "↓" : tab === "pinned" ? "⌖" : "◷"}</span><h3>${tab === "downloads" ? "No downloads yet" : tab === "pinned" ? "Nothing pinned yet" : "No recently played games"}</h3><p>${tab === "downloads" ? "Download supported games from their cards to play offline." : tab === "recent" ? "Games you launch will appear here." : "Pin up to five games from the catalog."}</p><a class="rs-secondary-link" href="#search">Browse games →</a></div>`;
   }
   document.querySelectorAll("[data-library-tab]").forEach(button => button.addEventListener("click", () => renderLibrary(button.dataset.libraryTab)));
 
@@ -313,8 +313,8 @@
     if (user && window.RodSpaceAccounts?.profile) {
       const pinnedState = window.RodSpaceAccounts.getSyncedState?.("pinned", null);
       const recentState = window.RodSpaceAccounts.getSyncedState?.("recent", null);
-      if (Array.isArray(pinnedState)) localStorage.setItem("rod_space_pins", JSON.stringify(pinnedState.slice(0, 4)));
-      if (Array.isArray(recentState)) localStorage.setItem(recentKey, JSON.stringify(recentState.slice(0, 4)));
+      if (Array.isArray(pinnedState)) localStorage.setItem("rod_space_pins", JSON.stringify(pinnedState.slice(0, 5)));
+      if (Array.isArray(recentState)) localStorage.setItem(recentKey, JSON.stringify(recentState.slice(0, 5)));
       renderShelves();
     }
   }
@@ -371,13 +371,13 @@
     const key = event.detail?.key;
     if (key === "pinned" || key === "recent") {
       const value = window.RodSpaceAccounts?.getSyncedState?.(key, []);
-      if (Array.isArray(value)) localStorage.setItem(key === "pinned" ? "rod_space_pins" : recentKey, JSON.stringify(value.slice(0, 4)));
+      if (Array.isArray(value)) localStorage.setItem(key === "pinned" ? "rod_space_pins" : recentKey, JSON.stringify(value.slice(0, 5)));
       renderShelves(); renderLibrary();
     }
   });
   document.addEventListener("click", event => {
     if (event.target.closest('button[aria-label^="Pin "],button[aria-label^="Unpin "]')) requestAnimationFrame(() => {
-      try { window.RodSpaceAccounts?.saveLibraryState?.("pinned", JSON.parse(localStorage.getItem("rod_space_pins") || "[]").slice(0, 4)); } catch {}
+      try { window.RodSpaceAccounts?.saveLibraryState?.("pinned", JSON.parse(localStorage.getItem("rod_space_pins") || "[]").slice(0, 5)); } catch {}
     });
   }, true);
   window.addEventListener("rodspace-offline-updated", () => renderLibrary("downloads"));
