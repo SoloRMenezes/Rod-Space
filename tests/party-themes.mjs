@@ -33,6 +33,8 @@ try{
    await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
    await call('Page.navigate',{url:base+'/'+name+'.html'});await wait(700);
    assert(await js("(()=>{const e=document.querySelector('#party-theme-toggle');if(!e)return false;const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()"),name+' theme switch is visible and clickable');
+   assert(await js("(()=>{const e=document.querySelector('#party-return');return e && e.textContent==='R' && e.getBoundingClientRect().width>=44})()"),name+' has R return button');
+   assert(await js("(()=>{const e=document.querySelector('.party-menu-art');return e && e.complete && e.naturalWidth>0})()"),name+' menu art loads');
    const screenshot=async suffix=>{const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await fs.writeFile(out+'/'+name+'-'+width+'-'+suffix+'.png',Buffer.from(shot.data,'base64'));};
    for(const theme of ['light','dark']){
     await js(`window.PartyPreferences.setTheme('${theme}')`);await wait(200);
@@ -63,6 +65,17 @@ try{
     assert(await js("!document.querySelector('#rod-password-gate')"),name+' unlock has no confirmation');
     await js("document.querySelector('[data-mature-deck]').click()");await wait(100);
     assert(await js("!!document.querySelector('#rod-password-gate')"),name+' still requires existing password');
+    if(name==='truth-or-dare' && width===1280){
+     await js("window.PartyPreferences.setTheme('dark');document.querySelector('#rod-password-gate').getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=0})");
+     const lights=()=>js("['::before','::after'].map(p=>{const s=getComputedStyle(document.querySelector('#rod-password-gate'),p);return [s.transform,s.opacity,s.animationName]})");
+     const first=await lights();await screenshot('siren-left');
+     await js("document.querySelector('#rod-password-gate').getAnimations({subtree:true}).forEach(a=>a.currentTime=2500)");
+     const second=await lights();await screenshot('siren-right');
+     assert(first.every((v,i)=>v[0]!==second[i][0] && v[1]!==second[i][1]),'siren lights move and alternate brightness');
+     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+     assert((await lights()).every(v=>v[2]==='none'),'siren motion respects reduced motion');
+     await call('Emulation.setEmulatedMedia',{features:[]});
+    }
     await js("[...document.querySelectorAll('#rod-password-gate button')].find(e=>e.textContent==='Cancel').click()");
     await call('Page.reload');await wait(500);
     assert(await js("!window.PartyPreferences.matureDecksVisible()"),name+' reload hides decks again');
@@ -70,11 +83,27 @@ try{
    if(name==='cards-against-boredom'){
     assert(await js("[...document.querySelectorAll('.pack-option')].filter(e=>e.textContent.includes('16+') && e.getBoundingClientRect().height>0).length===2"),'Cards Against Boredom packs remain visible');
    }
+   if(name==='cards-against-boredom'){await js("setMode('multi')");await screenshot('multiplayer-menu');assert(await js('document.documentElement.scrollWidth <= innerWidth'),'multiplayer setup fits');await js("setMode('single')");}
    await js(start);await wait(250);
+   if(name==='cards-against-boredom')assert(await js("document.querySelector('#scoreboard').getBoundingClientRect().top>document.querySelector('#party-return').getBoundingClientRect().bottom"),'return button does not cover scores');
    for(const theme of ['light','dark']){
     await js(`window.PartyPreferences.setTheme('${theme}')`);await wait(200);
     assert(await js('document.documentElement.scrollWidth <= innerWidth'),name+' round '+width+' '+theme+' no overflow');
     await screenshot(theme+'-round');
+   }
+   if(width===1280){
+    const before=await js('location.href');
+    await js("document.querySelector('#party-return').click()");
+    assert(await js("document.querySelector('#party-return').getAttribute('aria-pressed')==='true'"),name+' first return click arms button');
+    assert(await js('location.href')===before,name+' first return click keeps game open');
+    await wait(3100);
+    assert(await js("document.querySelector('#party-return').getAttribute('aria-pressed')==='false'"),name+' return confirmation expires');
+    await js("document.querySelector('#party-return').click();document.querySelector('#party-return').focus()");
+    await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});
+    await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+    await wait(700);
+    const returnedPath=await js('location.pathname');
+    assert(returnedPath===new URL(base+'/').pathname,name+' second activation returns to Rod Space: '+returnedPath);
    }
   }
  }

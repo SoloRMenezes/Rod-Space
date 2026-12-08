@@ -359,16 +359,18 @@
     </style>
 <link rel="stylesheet" href="party-table-refresh.css?v=1">
 <link rel="stylesheet" href="party-preferences.css?v=20261208b">
-<script src="party-preferences.js?v=20261208"></script>
+<script src="party-preferences.js?v=20261208-menu"></script>
+<link rel="stylesheet" href="party-menu-refresh.css?v=20261208">
 </head>
 <body class="boredom-table">
 
 <div id="start-menu">
     <div class="menu-card">
         <div class="text-center mb-8">
-            <h1 class="text-4xl md:text-5xl text-white logo-font leading-tight">Cards Against<br>Boredom</h1><p class="table-intro">One prompt. The worst possible answer wins.</p>
+            <img class="party-menu-art" src="assets/game-art/cards-against-cover.jpg?v=20261208" width="1672" height="941" alt="" decoding="async"><h1 class="text-4xl md:text-5xl text-white logo-font leading-tight">Cards Against<br>Boredom</h1><p class="table-intro">One prompt. The worst possible answer wins.</p>
         </div>
         
+        <div class="party-setup">
         <div class="mb-6">
             <label class="input-label mb-2 block">Game Mode</label>
             <div class="flex gap-2">
@@ -389,6 +391,8 @@
         <div class="input-row">
             <label for="rounds-input" class="input-label">Total Rounds (1-10)</label>
             <input type="number" id="rounds-input" min="1" max="10" value="5" class="number-input">
+        </div>
+
         </div>
 
         <div class="mb-8">

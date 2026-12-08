@@ -47,6 +47,33 @@
     button.type = 'button';
     button.addEventListener('click', () => setTheme(resolve(preference) === 'dark' ? 'light' : 'dark'));
     document.body.append(button);
+    const back = document.createElement('button');
+    back.id = 'party-return';
+    back.type = 'button';
+    back.textContent = 'R';
+    let returnTimer;
+    function resetReturn() {
+      back.setAttribute('aria-pressed', 'false');
+      back.setAttribute('aria-label', 'Click twice within 3 seconds to return to Rod Space');
+      back.title = 'Click twice within 3 seconds to return to Rod Space';
+    }
+    resetReturn();
+    back.addEventListener('keydown', event => {
+      if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+    });
+    back.addEventListener('click', () => {
+      if (back.getAttribute('aria-pressed') === 'true') {
+        clearTimeout(returnTimer);
+        location.assign(new URL('./', location.href).href);
+        return;
+      }
+      back.setAttribute('aria-pressed', 'true');
+      back.setAttribute('aria-label', 'Click again to return to Rod Space');
+      back.title = 'Click again to return to Rod Space';
+      returnTimer = setTimeout(resetReturn, 3000);
+    });
+    window.addEventListener('pagehide', () => { clearTimeout(returnTimer); resetReturn(); });
+    document.body.append(back);
     setTheme(preference, false);
     renumberDecks();
     let taps = 0;

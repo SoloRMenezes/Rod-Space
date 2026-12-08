@@ -1,0 +1,44 @@
+/* Each cover gives its menu a focal point without adding another choice. */
+.party-menu-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 25px;box-shadow:0 5px 0 #0002}
+body[data-party]{padding-top:90px;padding-bottom:48px}
+[data-party] #view-menu.active,[data-party] #theme-screen:not(.hidden),[data-party] #home.active{column-gap:56px;grid-template-columns:1fr 1.08fr;align-items:center}
+[data-party] .party-intro,[data-party] .party-heading,[data-party] #home>div:first-child{padding:0;align-self:start}
+[data-party] h1{font-size:clamp(48px,5.2vw,68px);letter-spacing:-.05em}
+[data-party] header p,[data-party] #home>div:first-child p{margin-top:18px;font-size:16px;line-height:1.55}
+[data-party] .deck-heading{margin:0 0 14px;align-self:end;color:var(--ink)}
+[data-party] .category-grid,[data-party] .theme-grid,[data-party] #home>.space-y-3{gap:10px;align-self:start}
+[data-party] .cat-item,[data-party] .theme-box,[data-party] #home>.space-y-3>button{padding:18px 20px;min-height:74px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:var(--surface);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+[data-party] .deck-number{display:grid;place-items:center;min-width:32px;height:32px;border-radius:6px;background:var(--paper);color:var(--accent);font-weight:750}
+[data-party] .cat-item .deck-hint{font-size:11px}
+[data-party] #home>.deck-heading{margin:0 0 14px}
+@media(hover:hover){[data-party] .cat-item:hover,[data-party] .theme-box:hover,[data-party] #home>.space-y-3>button:hover{transform:translateX(4px);border-color:var(--accent);box-shadow:-4px 0 0 var(--accent)}}
+.boredom-table #start-menu .menu-card{border-radius:12px;border-top:4px solid var(--accent);gap:0 32px}
+.boredom-table #start-menu .menu-card>.text-center{padding-right:0;grid-column:1;grid-row:1;min-width:0;margin:0!important}
+.boredom-table #start-menu h1{font-size:clamp(36px,4.2vw,54px)}
+.boredom-table .table-intro{max-width:none;font-size:16px;margin-top:18px}
+.boredom-table #start-menu .pack-option{border-radius:6px}
+.spiral-table .topbar{padding-left:60px}
+.spiral-table .home-card{width:min(1080px,100%);grid-template-columns:1fr 1fr;gap:12px 38px;padding:36px;border-radius:12px;min-height:0;border-top:4px solid #f2a35a}
+.spiral-table .home-card>.party-menu-art{grid-column:1;grid-row:1/6;height:100%;min-height:360px;object-fit:cover;object-position:55% center;margin:0}
+.spiral-table .home-card>:not(.party-menu-art){grid-column:2;grid-row:auto}
+.spiral-table .home-card .spiral-index{border:0;padding:0;margin:0 0 6px;font-size:11px}
+.spiral-table .home-card h1{font-size:clamp(64px,7vw,92px);letter-spacing:-4px}
+.spiral-table .home-card p{font-size:16px}
+.spiral-table .home-card .spiral-goal{font-size:13px;margin:0 0 8px}
+.spiral-table .home-actions{gap:8px;width:100%}
+.spiral-table .home-actions button{min-height:48px;border-radius:6px}
+#party-return{position:fixed;z-index:2147483601;left:20px;top:18px;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid #8997a2;border-radius:10px;background:#52636e;color:#edf2f5;font:900 24px/1 system-ui;cursor:pointer;touch-action:manipulation;box-shadow:none;-webkit-tap-highlight-color:transparent}
+#party-return[aria-pressed="true"]{background:#dce7ed;border-color:#fff;color:#233945;box-shadow:0 0 0 3px #8ca5b84d}
+#party-return:focus-visible{outline:3px solid #7bb6e3;outline-offset:3px}
+html[data-party-theme] #rod-password-gate{isolation:isolate;overflow:hidden;background:#070a12}
+html[data-party-theme="light"] #rod-password-gate{background:#e9e9ee}
+html[data-party-theme] #rod-password-gate::before,html[data-party-theme] #rod-password-gate::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:-24vw;top:-20vh;width:85vw;height:95vh;background:radial-gradient(ellipse,#2669ff 0%,#2669ff88 20%,transparent 65%);filter:blur(35px);animation:party-siren-rotate 5s ease-in-out infinite;will-change:transform,opacity}
+html[data-party-theme] #rod-password-gate::after{background:radial-gradient(ellipse,#f32c4a 0%,#f32c4a88 20%,transparent 65%);animation-delay:-2.5s}
+@keyframes party-siren-rotate{0%,100%{transform:translate3d(0,0,0) scale(1.05);opacity:.7}25%{transform:translate3d(33vw,5vh,0) scale(.8);opacity:.1}50%{transform:translate3d(66vw,0,0) scale(1);opacity:.24}75%{transform:translate3d(33vw,-5vh,0) scale(.8);opacity:.1}}
+@media(max-width:700px){body[data-party]{padding:82px 22px 28px}[data-party] #view-menu.active,[data-party] #theme-screen:not(.hidden),[data-party] #home.active{grid-template-columns:1fr;gap:0}[data-party] .party-menu-art{height:150px;aspect-ratio:auto;margin-bottom:20px}[data-party] h1{font-size:48px}[data-party] .deck-heading,[data-party] #home>.deck-heading{margin:28px 0 12px}[data-party] .cat-item,[data-party] .theme-box,[data-party] #home>.space-y-3>button{min-height:64px;padding:14px 16px}[data-party] .cat-item .label,[data-party] .theme-box h3,[data-party] #home button span{font-size:17px}[data-party] .adult-tag,[data-party] .adult-pack-tag{font-size:9px}.boredom-table .party-menu-art{height:148px;margin-bottom:20px}.boredom-table #start-menu h1{font-size:36px}.spiral-table .home-card{padding:24px;gap:12px;display:flex;flex-direction:column;min-height:0}.spiral-table .home-card>.party-menu-art{height:180px;min-height:0;margin-bottom:8px}.spiral-table .home-card h1{font-size:66px;line-height:.9;letter-spacing:-3px;margin:0}.spiral-table .spiral-index{display:none}.spiral-table .home-actions{margin-top:8px}.spiral-table .home-card .spiral-goal{margin:0}.spiral-table .brand{font-size:18px}.spiral-table .topbar{padding-left:52px;padding-right:52px}.spiral-table .icon-button{width:36px}.spiral-table .topbar #home{position:absolute;top:78px;left:16px;z-index:2}.spiral-table.game-active #scoreboard{padding-left:48px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){html[data-party-theme] #rod-password-gate::before,html[data-party-theme] #rod-password-gate::after{animation:none;will-change:auto;opacity:.2}html[data-party-theme] #rod-password-gate::after{transform:translateX(66vw)}[data-party] .cat-item,[data-party] .theme-box,[data-party] #home>.space-y-3>button{transition:none}}
+
+@media(max-width:680px){.boredom-table #start-menu .menu-card>.text-center{margin-bottom:22px!important}}
+
+.boredom-table .party-setup{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:18px;align-self:start;min-width:0}.boredom-table .party-setup>.mb-6{margin-bottom:0}.boredom-table .party-setup .input-row{margin:0}
+.boredom-table #game-table{padding-top:80px}
