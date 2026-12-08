@@ -63,8 +63,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -73,8 +73,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -83,8 +83,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-puzzles.js",
-        "bytes": 74707,
-        "sha256": "70e13d14ded29b34ab9981afbefc9406304ae8cd972772f3de969fa4efd371e3"
+        "bytes": 76073,
+        "sha256": "48e7b520eb399404d8f4de1ad4bb695e6ee6461a25a6e4c60a6aa117baef19bd"
       },
       {
         "path": "arcade-action.js",
@@ -93,8 +93,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -385,10 +385,15 @@ self.OFFLINE_CATALOG = {
         "path": "assets/uno/faces-vector/yellow-skip.svg",
         "bytes": 973,
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
+      },
+      {
+        "path": "assets/uno/uno-table-background.webp",
+        "bytes": 195848,
+        "sha256": "a4f11765ec58fdfcdd47c86b45e45d1463d062d0119c22c791615db6556bb0d3"
       }
     ],
-    "bytes": 2512429,
-    "version": "71f8f30e545b2766"
+    "bytes": 2713528,
+    "version": "70be7c2632fd40bb"
   },
   "ladders": {
     "name": "Snakes & Ladders",

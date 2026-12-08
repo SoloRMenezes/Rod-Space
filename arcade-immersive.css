@@ -1262,3 +1262,84 @@ body[data-game="uno"]:not(.uno-in-game) .game-panel {
 }
 body[data-game="uno"] .uno-menu-title {font-size:clamp(28px,5vw,48px)}
 body[data-game="uno"] .uno-rules {max-height:none;overflow:visible}
+
+
+/* UNO table artwork provides the setting; cards and seats stay live and clickable. */
+body[data-game="uno"] .game-stage {
+  background:#101715 url("./assets/uno/uno-table-background.webp") center / cover no-repeat;
+}
+body[data-game="uno"]:not(.uno-in-game) .game-stage {
+  background-image:linear-gradient(180deg,#07161355,#071613a6),url("./assets/uno/uno-table-background.webp");
+}
+body[data-game="uno"] .game-panel {background:transparent;box-shadow:none}
+body[data-game="uno"]:not(.uno-in-game) .game-panel {
+  display:grid;align-content:center;justify-items:center;gap:14px;
+  width:100%;max-width:none;padding:18px;background:transparent;
+}
+body[data-game="uno"] .uno-menu,body[data-game="uno"] .uno-lobby {
+  width:min(440px,100%);margin:0 auto;padding:clamp(20px,4vw,36px);
+  border:1px solid #d5bd85;border-radius:12px;background:#082d27ed;
+  box-shadow:0 18px 48px #07151299;text-align:center;
+}
+body[data-game="uno"] .uno-menu-title {
+  margin:0 0 8px;color:#fff4d8;font-size:clamp(40px,7vw,68px);
+  line-height:1;letter-spacing:.02em;text-shadow:0 3px 0 #9e1d29;
+}
+body[data-game="uno"] .uno-menu button,body[data-game="uno"] .uno-lobby>button {
+  width:min(320px,100%);min-height:54px;margin:6px auto;border-radius:8px;
+}
+body[data-game="uno"] .uno-menu button:first-of-type {background:#d92737;color:#fff}
+body[data-game="uno"] .uno-menu button:nth-of-type(2) {background:#2368a0;color:#fff}
+body[data-game="uno"] .uno-menu button:nth-of-type(3) {background:#e8bc31;color:#17233b}
+body[data-game="uno"] .uno-lobby h2 {margin:0 0 8px}
+body[data-game="uno"] .uno-lobby p {margin:0 0 14px;line-height:1.35}
+body[data-game="uno"].uno-in-game .game-stage {
+  background-image:linear-gradient(180deg,#07161320,#07161312),url("./assets/uno/uno-table-background.webp");
+}
+body[data-game="uno"].uno-in-game .uno-table {
+  border:0;border-radius:0;padding:0;overflow:visible;background:transparent;box-shadow:none;
+}
+body[data-game="uno"].uno-in-game .uno-table::before {display:none;content:none}
+body[data-game="uno"] .uno-toolbar {
+  display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;
+  width:100%;margin:0 auto 6px;gap:8px;
+}
+body[data-game="uno"] .uno-toolbar>button {grid-column:1;grid-row:1;justify-self:start}
+body[data-game="uno"] .uno-toolbar .uno-turn {
+  grid-column:2;grid-row:1;justify-self:center;color:#fff4d8;
+  text-shadow:0 2px 6px #071512;
+}
+body[data-game="uno"] .uno-toolbar .uno-call-panel {grid-column:3;grid-row:1;justify-self:end}
+body[data-game="uno"] .uno-table-row {
+  position:absolute;left:50%;top:62%;width:auto;transform:translate(-50%,-50%);
+  display:grid;place-items:center;z-index:2;
+}
+body[data-game="uno"] .uno-table-row .uno-draw-pile {
+  position:absolute;left:auto;right:calc(100% + clamp(24px,3vw,48px));top:50%;
+  width:calc(var(--pile)*.82);min-height:0;aspect-ratio:160/232;
+  transform:translateY(-50%) perspective(900px) rotateX(26deg) rotateZ(-7deg);
+}
+body[data-game="uno"] .uno-table-row .uno-discard {
+  position:relative;grid-area:auto;width:var(--pile);min-height:0;aspect-ratio:160/232;
+}
+body[data-game="uno"] .uno-table-row .uno-discard .uno-card {
+  transform-origin:center;transform:translateY(3%) rotateX(22deg);
+}
+body[data-game="uno"] .uno-opponents {inset:10% 5% 2%}
+body[data-game="uno"] .uno-turn {font-size:clamp(16px,2vw,22px);font-weight:850}
+@media(max-width:640px) {
+  body[data-game="uno"]:not(.uno-in-game) .game-panel {gap:8px;padding:12px}
+  body[data-game="uno"] .uno-menu,body[data-game="uno"] .uno-lobby {width:min(380px,100%);padding:20px}
+  body[data-game="uno"] .uno-menu-title {font-size:clamp(38px,13vw,56px)}
+  body[data-game="uno"] .uno-table-row {top:60%}
+  body[data-game="uno"] .uno-table-row .uno-draw-pile {right:calc(100% + 18px)}
+  body[data-game="uno"] .uno-toolbar {grid-template-columns:auto minmax(0,1fr) auto;gap:5px}
+  body[data-game="uno"] .uno-toolbar .uno-turn {font-size:15px}
+}
+
+body[data-game="uno"]:not(.uno-in-game) .game-panel {
+  grid-template-columns:minmax(0,440px);justify-content:center;
+}
+body[data-game="uno"].uno-in-game .game-stage {
+  background-size:100% 116%;background-position:center top;
+}

@@ -76,7 +76,7 @@ register("uno",function(root){
 const COLORS=["red","blue","green","yellow"],labels={red:"Red",blue:"Blue",green:"Green",yellow:"Yellow"};
 let mode="solo",screen="menu",maxPlayers=2,hands=[],deck=[],pile=[],seats=[],turn=0,direction=1,activeColor="red",phase="playing",pendingCard=null,winner=-1,log="",lastAction="",lastDrawnCardId=null,localSeat=0,remoteView=null,roomHost=null,roomClient=null,roomWatcher=null,roomName="Player",peerSeats=new Map(),hostPeers=new Map(),lastSeen=new Map(),reservations=new Map(),handOrder=[],activeCardDrag=null,suppressCardClick=false,botTimer=0,idleTimer=0,heartbeatTimer=0,hostLivenessTimer=0,localTurnRevealed=true,lastLocalTurn=0;
 const menu=node("section",{class:"uno-menu"}),lobby=node("section",{class:"uno-lobby"}),center=node("div",{class:"uno-table"}),bar=node("div",{class:"toolbar uno-toolbar"}),status=node("span",{class:"stat uno-turn"}),handArea=node("section",{class:"uno-hand-area"}),controls=node("div",{class:"choice-row uno-controls"}),msg=node("p",{class:"sr-only",role:"status","aria-live":"polite"});
-menu.append(node("h1",{class:"uno-menu-title"},"UNO-STYLE CARDS"),button("Singleplayer",()=>startSolo()),button("LAN",startLan,"secondary"),button("Multiplayer",openLobby,"secondary"));
+menu.append(node("h1",{class:"uno-menu-title"},"UNO"),button("Solo",()=>startSolo()),button("Shared device",startLan,"secondary"),button("Online",openLobby,"secondary"));
 const rulesPanel=node("details",{class:"uno-rules"});
 rulesPanel.append(node("summary",{},"Table settings"));
 function setting(label,options,initial){
@@ -141,14 +141,14 @@ const nameInput=node("input",{type:"text",maxlength:"18",placeholder:"Your Rod S
 const countControl=node("div");
 const roomSeats=numericSetting(countControl,"Room seats",2,2,10);
 const roomStatus=node("p",{class:"message",role:"status"}),roomList=node("div",{class:"uno-rooms","aria-live":"polite"});
-lobby.append(node("h2",{},"Multiplayer"),node("p",{},"Create a room or join a friend’s room. Bots fill empty seats and take over if someone disconnects."),nameInput,countControl,button("Create room",hostRoom),button("Join a room",findRooms,"secondary"),roomList,roomStatus,button("Back",backToMenu,"secondary"));
+lobby.append(node("h2",{},"Multiplayer"),node("p",{},"Create or join a room. Bots fill open seats."),nameInput,countControl,button("Create room",hostRoom),button("Join a room",findRooms,"secondary"),roomList,roomStatus,button("Back",backToMenu,"secondary"));
 bar.append(button("Main menu",backToMenu,"secondary"),status,callPanel);root.append(menu,lobby,center,bar,handArea,controls,msg);lobby.hidden=true;center.hidden=true;bar.hidden=true;handArea.hidden=true;controls.hidden=true;msg.hidden=true;
 function show(view){menu.hidden=view!=="menu";lobby.hidden=view!=="lobby";center.hidden=view!=="game";bar.hidden=view!=="game";handArea.hidden=view!=="game";controls.hidden=view!=="game";msg.hidden=view!=="game";screen=view;document.body.classList.toggle("uno-in-game",view==="game")}
 function playerKey(){try{let key=localStorage.getItem("rodspace.uno.player-key");if(!key){key=globalThis.crypto?.randomUUID?.()||("uno-"+Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem("rodspace.uno.player-key",key)}return key}catch{return"uno-"+Math.random().toString(36).slice(2)}}
 function buildDeck(){const d=[];COLORS.forEach(color=>{d.push({color,value:"0"});for(let n=1;n<=9;n++)for(let j=0;j<2;j++)d.push({color,value:String(n)});for(const value of ["Skip","Reverse","+2"])for(let j=0;j<2;j++)d.push({color,value})});for(let j=0;j<4;j++){d.push({color:"wild",value:"Wild"});d.push({color:"wild",value:"+4"})}while(d.length<maxPlayers*rules.hand+rules.penalty+2){const extra=d.length-108;d.push({color:COLORS[extra%COLORS.length],value:String(extra%9+1)})}return shuffle(d).map((card,index)=>({...card,id:"uno-card-"+index}))}
 function take(){if(!deck.length&&pile.length>1){const top=pile.pop();deck=shuffle(pile);pile=[top]}return deck.pop()||null}
 function deal(seat,count){for(let i=0;i<count;i++){const c=take();if(c)hands[seat].push(c)}}
-function resetRound(){callRace=null;hands=Array.from({length:maxPlayers},()=>[]);deck=buildDeck();pile=[];const firstIndex=deck.findIndex(card=>/^\d$/.test(card.value));const [first]=deck.splice(firstIndex,1);for(let i=0;i<maxPlayers;i++)deal(i,rules.hand);pile=[first];turn=0;direction=1;activeColor=first.color;phase="playing";pendingCard=null;winner=-1;handOrder=[];lastAction="";lastDrawnCardId=null;log=mode==="solo"?"Your turn. Match the colour or number.":"Room ready — bots cover seats that haven’t joined yet.";remoteView=null;show("game");render();publishState();scheduleBot()}
+function resetRound(){callRace=null;hands=Array.from({length:maxPlayers},()=>[]);deck=buildDeck();pile=[];const firstIndex=deck.findIndex(card=>/^\d$/.test(card.value));const [first]=deck.splice(firstIndex,1);for(let i=0;i<maxPlayers;i++)deal(i,rules.hand);pile=[first];turn=0;direction=1;activeColor=first.color;phase="playing";pendingCard=null;winner=-1;handOrder=[];lastAction="";lastDrawnCardId=null;log=mode==="solo"?"Your turn.":"Room ready.";remoteView=null;show("game");render();publishState();scheduleBot()}
 function setupMatch(kind,count,name){rules={penalty:numericValue(penaltyOption),hand:numericValue(handOption),seconds:numericValue(timerOption),actions:actionOption.value==="1"};mode=kind;maxPlayers=count;seats=Array.from({length:count},(_,i)=>({name:i===0?name:kind==="local"?"Player "+(i+1):"Bot "+(i+1),playerKey:i===0?playerKey():null,peerId:null,connected:kind==="local"||i===0,bot:(kind==="solo"||kind==="host")&&i!==0}));localSeat=0;localTurnRevealed=true;lastLocalTurn=0;resetRound()}
 function startSolo(){roomName=nameInput.value.trim()||"Player";setupMatch("solo",numericValue(seatsOption),roomName)}
 function startLan(){roomName=nameInput.value.trim()||"Player";setupMatch("local",numericValue(seatsOption),roomName)}
@@ -215,8 +215,8 @@ const validColorPhase=phase==="color"&&(mode==="guest"?pile[pile.length-1]?.colo
 if(phase==="color"&&!validColorPhase){phase="playing";pendingCard=null}
 const players=visiblePlayers(),isTurn=!callRace&&turn===localSeat,concealed=mode==="local"&&!localTurnRevealed,hand=concealed?[]:orderedHand(visibleHand());
 renderCall(players);
-status.textContent=winner>=0?(players[winner]?.name||"Player")+" wins!":(mode==="solo"&&players[turn]?.bot&&lastAction?lastAction+" "+players[turn].name+"’s turn":(players[turn]?.name||"Player "+(turn+1))+"’s turn");
-msg.textContent=winner>=0?log:concealed?"Pass the device to "+players[turn]?.name+".":validColorPhase&&isTurn?"Choose a colour.":isTurn?"Your turn — play a card or draw.":players[turn]?.bot?"Bot is playing…":"Waiting for "+(players[turn]?.name||"player")+"…";
+status.textContent=winner>=0?(players[winner]?.name||"Player")+" wins!":isTurn?"Your turn":(players[turn]?.name||"Player "+(turn+1))+"’s turn";
+msg.textContent=winner>=0?log:concealed?"Pass to "+players[turn]?.name+".":validColorPhase&&isTurn?"Choose a colour.":isTurn?"Your turn.":players[turn]?.bot?"Bot turn.":"Waiting for "+(players[turn]?.name||"player")+".";
 const oldHand=handArea.querySelector(".uno-hand");
 const oldIds=new Set(oldHand?[...oldHand.children].map(card=>card.dataset.cardId):[]);
 const incoming=oldHand && hand.length>oldIds.size ? hand.find(card=>!oldIds.has(card.id)) : null;
