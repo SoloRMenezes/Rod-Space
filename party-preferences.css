@@ -42,3 +42,10 @@ html[data-party-theme="light"] .rod-password-gate__eyebrow{color:#963333}
 html[data-party-theme="light"] .rod-password-gate__input{background:white;color:#292c45;border-color:#8b8da0}
 html[data-party-theme="light"] .rod-password-gate__error{color:#a52527}
 @media(max-width:680px){body.boredom-table #start-menu{padding-top:76px}}
+.spiral-table[data-theme="dark"] :is(.home-card,.situation,.owned){background:#302d26;color:#f5eee2;border:1px solid #756c5b}
+.spiral-table[data-theme="dark"] :is(.home-card p,.home-actions button:not(.primary)){color:#d0c4b2}
+.spiral-table[data-theme="dark"] .spiral-index{border-color:#8f8878}
+.spiral-table[data-theme="dark"] .home-actions button:hover{background:#423c31}
+.spiral-table[data-theme="dark"] .home-actions .primary:hover{background:#e58a37}
+.spiral-table[data-theme="dark"] .card-score{color:#f2b87f}
+.spiral-table[data-theme="dark"] .hidden-number{color:#c4bbae}

@@ -7548,8 +7548,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 55434,
-        "sha256": "7dbec71613d4e9875b519d9a9eb9e0977f42566d326246b31202071249d71587"
+        "bytes": 55435,
+        "sha256": "07b8386014766766c1cabf6b01c8d00728dac5c5cffa8ea1cf3ea41e28387c2d"
       },
       {
         "path": "counter.html",
@@ -7659,7 +7659,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "index.html",
         "bytes": 41318,
-        "sha256": "c996231a87da6f4ab6e78217e78ea0e8308a39243069b758a6718f18266808a1"
+        "sha256": "233b8235d9c37f0683ef056658519d40c6c7b3af16010f4e8bcf6949e8322a8d"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7868,8 +7868,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-preferences.css",
-        "bytes": 4645,
-        "sha256": "0d6cee9538f0db245b1442be2a3734888f4025fa8774b27b0d9588130f67634e"
+        "bytes": 5226,
+        "sha256": "0c9828a3e2b420890a4ca25e6782a54b9705576d1806921c7176154bf0214375"
       },
       {
         "path": "party-preferences.js",
@@ -7958,8 +7958,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "shit-spiral.html",
-        "bytes": 12572,
-        "sha256": "767f456fce83f16eba0b19e2a9c7d4b998c4c29b0baa3f2d8508172b0be50118"
+        "bytes": 12573,
+        "sha256": "4844a1739136a88c88abc13cf0ca1b45f065da780ccf474ab0a79cef590c51a8"
       },
       {
         "path": "sidequests.html",
@@ -8103,8 +8103,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 41978,
-        "sha256": "3be405161916b5f0702c90b3ed66e3cc0a4fb4eb4ba3933c4299fd9618fc39d7"
+        "bytes": 41979,
+        "sha256": "9bfcdb0ab390948b58a6ca2b6ddc2380bbf985f92880c7099e6f798f164875b1"
       },
       {
         "path": "web_weavers.css",
@@ -8133,17 +8133,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 40468,
-        "sha256": "b45afc8d77d42c50618dff29d5a375bab61eb1ac6da9f7fd3b4bc096d786d423"
+        "bytes": 40469,
+        "sha256": "d092161a3da533183470248ddfdc04b6bb2281640bbe042b134bfff38835b4e7"
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 38397,
-        "sha256": "da66f5e598e4f0181e208ac2917d2617a722395c64e50b9f1f5aa7b47e247840"
+        "bytes": 38398,
+        "sha256": "b971e7f8a0f1fd15bac53aab59b3067d4d4b8593572f65b72201431f817d1313"
       }
     ],
-    "bytes": 447951782,
-    "version": "086bd61b3f020abc"
+    "bytes": 447952368,
+    "version": "99555535ad05b11b"
   },
   "double-take": {
     "name": "Double Take",
@@ -8189,8 +8189,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-preferences.css",
-        "bytes": 4645,
-        "sha256": "0d6cee9538f0db245b1442be2a3734888f4025fa8774b27b0d9588130f67634e"
+        "bytes": 5226,
+        "sha256": "0c9828a3e2b420890a4ca25e6782a54b9705576d1806921c7176154bf0214375"
       },
       {
         "path": "party-preferences.js",
@@ -8214,12 +8214,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "shit-spiral.html",
-        "bytes": 12572,
-        "sha256": "767f456fce83f16eba0b19e2a9c7d4b998c4c29b0baa3f2d8508172b0be50118"
+        "bytes": 12573,
+        "sha256": "4844a1739136a88c88abc13cf0ca1b45f065da780ccf474ab0a79cef590c51a8"
       }
     ],
-    "bytes": 82002,
-    "version": "87806e880467beec"
+    "bytes": 82584,
+    "version": "38eceb2b76330cd2"
   },
   "dungeons-and-dragons": {
     "name": "Dungeons And Dragons",
@@ -14711,8 +14711,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 55434,
-        "sha256": "7dbec71613d4e9875b519d9a9eb9e0977f42566d326246b31202071249d71587"
+        "bytes": 55435,
+        "sha256": "07b8386014766766c1cabf6b01c8d00728dac5c5cffa8ea1cf3ea41e28387c2d"
       },
       {
         "path": "counter.html",
@@ -14822,7 +14822,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "index.html",
         "bytes": 41318,
-        "sha256": "c996231a87da6f4ab6e78217e78ea0e8308a39243069b758a6718f18266808a1"
+        "sha256": "233b8235d9c37f0683ef056658519d40c6c7b3af16010f4e8bcf6949e8322a8d"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15031,8 +15031,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-preferences.css",
-        "bytes": 4645,
-        "sha256": "0d6cee9538f0db245b1442be2a3734888f4025fa8774b27b0d9588130f67634e"
+        "bytes": 5226,
+        "sha256": "0c9828a3e2b420890a4ca25e6782a54b9705576d1806921c7176154bf0214375"
       },
       {
         "path": "party-preferences.js",
@@ -15121,8 +15121,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "shit-spiral.html",
-        "bytes": 12572,
-        "sha256": "767f456fce83f16eba0b19e2a9c7d4b998c4c29b0baa3f2d8508172b0be50118"
+        "bytes": 12573,
+        "sha256": "4844a1739136a88c88abc13cf0ca1b45f065da780ccf474ab0a79cef590c51a8"
       },
       {
         "path": "sidequests.html",
@@ -15266,8 +15266,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 41978,
-        "sha256": "3be405161916b5f0702c90b3ed66e3cc0a4fb4eb4ba3933c4299fd9618fc39d7"
+        "bytes": 41979,
+        "sha256": "9bfcdb0ab390948b58a6ca2b6ddc2380bbf985f92880c7099e6f798f164875b1"
       },
       {
         "path": "web_weavers.css",
@@ -15296,17 +15296,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 40468,
-        "sha256": "b45afc8d77d42c50618dff29d5a375bab61eb1ac6da9f7fd3b4bc096d786d423"
+        "bytes": 40469,
+        "sha256": "d092161a3da533183470248ddfdc04b6bb2281640bbe042b134bfff38835b4e7"
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 38397,
-        "sha256": "da66f5e598e4f0181e208ac2917d2617a722395c64e50b9f1f5aa7b47e247840"
+        "bytes": 38398,
+        "sha256": "b971e7f8a0f1fd15bac53aab59b3067d4d4b8593572f65b72201431f817d1313"
       }
     ],
-    "bytes": 447951782,
-    "version": "02e7378307b98802"
+    "bytes": 447952368,
+    "version": "02bef7d193bcb163"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -15324,8 +15324,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-preferences.css",
-        "bytes": 4645,
-        "sha256": "0d6cee9538f0db245b1442be2a3734888f4025fa8774b27b0d9588130f67634e"
+        "bytes": 5226,
+        "sha256": "0c9828a3e2b420890a4ca25e6782a54b9705576d1806921c7176154bf0214375"
       },
       {
         "path": "party-preferences.js",
@@ -15349,12 +15349,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 38397,
-        "sha256": "da66f5e598e4f0181e208ac2917d2617a722395c64e50b9f1f5aa7b47e247840"
+        "bytes": 38398,
+        "sha256": "b971e7f8a0f1fd15bac53aab59b3067d4d4b8593572f65b72201431f817d1313"
       }
     ],
-    "bytes": 485245,
-    "version": "b5624f15dd6f1073"
+    "bytes": 485827,
+    "version": "f61aab053e665d23"
   },
   "karaoke-night": {
     "name": "Karaoke Night",
@@ -20331,8 +20331,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-preferences.css",
-        "bytes": 4645,
-        "sha256": "0d6cee9538f0db245b1442be2a3734888f4025fa8774b27b0d9588130f67634e"
+        "bytes": 5226,
+        "sha256": "0c9828a3e2b420890a4ca25e6782a54b9705576d1806921c7176154bf0214375"
       },
       {
         "path": "party-preferences.js",
@@ -20356,12 +20356,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 41978,
-        "sha256": "3be405161916b5f0702c90b3ed66e3cc0a4fb4eb4ba3933c4299fd9618fc39d7"
+        "bytes": 41979,
+        "sha256": "9bfcdb0ab390948b58a6ca2b6ddc2380bbf985f92880c7099e6f798f164875b1"
       }
     ],
-    "bytes": 81547,
-    "version": "acd3f6afbfc4ffd3"
+    "bytes": 82129,
+    "version": "95d3df9b1826011d"
   },
   "whos-more-likely": {
     "name": "Who's More Likely To?",
@@ -20379,8 +20379,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-preferences.css",
-        "bytes": 4645,
-        "sha256": "0d6cee9538f0db245b1442be2a3734888f4025fa8774b27b0d9588130f67634e"
+        "bytes": 5226,
+        "sha256": "0c9828a3e2b420890a4ca25e6782a54b9705576d1806921c7176154bf0214375"
       },
       {
         "path": "party-preferences.js",
@@ -20404,12 +20404,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 40468,
-        "sha256": "b45afc8d77d42c50618dff29d5a375bab61eb1ac6da9f7fd3b4bc096d786d423"
+        "bytes": 40469,
+        "sha256": "d092161a3da533183470248ddfdc04b6bb2281640bbe042b134bfff38835b4e7"
       }
     ],
-    "bytes": 487316,
-    "version": "1c40c3afa7e6feaa"
+    "bytes": 487898,
+    "version": "1a7df45ab0d49e89"
   },
   "impostor": {
     "name": "Impostor",
@@ -20570,13 +20570,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 55434,
-        "sha256": "7dbec71613d4e9875b519d9a9eb9e0977f42566d326246b31202071249d71587"
+        "bytes": 55435,
+        "sha256": "07b8386014766766c1cabf6b01c8d00728dac5c5cffa8ea1cf3ea41e28387c2d"
       },
       {
         "path": "party-preferences.css",
-        "bytes": 4645,
-        "sha256": "0d6cee9538f0db245b1442be2a3734888f4025fa8774b27b0d9588130f67634e"
+        "bytes": 5226,
+        "sha256": "0c9828a3e2b420890a4ca25e6782a54b9705576d1806921c7176154bf0214375"
       },
       {
         "path": "party-preferences.js",
@@ -20599,8 +20599,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       }
     ],
-    "bytes": 504495,
-    "version": "cc7cb28b4433b091"
+    "bytes": 505077,
+    "version": "4232098611d5ab07"
   },
   "reaction": {
     "name": "Reaction Game",
@@ -27578,8 +27578,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cards-against-boredom.html",
-        "bytes": 55434,
-        "sha256": "7dbec71613d4e9875b519d9a9eb9e0977f42566d326246b31202071249d71587"
+        "bytes": 55435,
+        "sha256": "07b8386014766766c1cabf6b01c8d00728dac5c5cffa8ea1cf3ea41e28387c2d"
       },
       {
         "path": "counter.html",
@@ -27689,7 +27689,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "index.html",
         "bytes": 41318,
-        "sha256": "c996231a87da6f4ab6e78217e78ea0e8308a39243069b758a6718f18266808a1"
+        "sha256": "233b8235d9c37f0683ef056658519d40c6c7b3af16010f4e8bcf6949e8322a8d"
       },
       {
         "path": "invincible-sandbox.html",
@@ -27898,8 +27898,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-preferences.css",
-        "bytes": 4645,
-        "sha256": "0d6cee9538f0db245b1442be2a3734888f4025fa8774b27b0d9588130f67634e"
+        "bytes": 5226,
+        "sha256": "0c9828a3e2b420890a4ca25e6782a54b9705576d1806921c7176154bf0214375"
       },
       {
         "path": "party-preferences.js",
@@ -27988,8 +27988,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "shit-spiral.html",
-        "bytes": 12572,
-        "sha256": "767f456fce83f16eba0b19e2a9c7d4b998c4c29b0baa3f2d8508172b0be50118"
+        "bytes": 12573,
+        "sha256": "4844a1739136a88c88abc13cf0ca1b45f065da780ccf474ab0a79cef590c51a8"
       },
       {
         "path": "sidequests.html",
@@ -28133,8 +28133,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "truth-or-dare.html",
-        "bytes": 41978,
-        "sha256": "3be405161916b5f0702c90b3ed66e3cc0a4fb4eb4ba3933c4299fd9618fc39d7"
+        "bytes": 41979,
+        "sha256": "9bfcdb0ab390948b58a6ca2b6ddc2380bbf985f92880c7099e6f798f164875b1"
       },
       {
         "path": "web_weavers.css",
@@ -28163,17 +28163,17 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "whos-more-likely.html",
-        "bytes": 40468,
-        "sha256": "b45afc8d77d42c50618dff29d5a375bab61eb1ac6da9f7fd3b4bc096d786d423"
+        "bytes": 40469,
+        "sha256": "d092161a3da533183470248ddfdc04b6bb2281640bbe042b134bfff38835b4e7"
       },
       {
         "path": "would-you-rather.html",
-        "bytes": 38397,
-        "sha256": "da66f5e598e4f0181e208ac2917d2617a722395c64e50b9f1f5aa7b47e247840"
+        "bytes": 38398,
+        "sha256": "b971e7f8a0f1fd15bac53aab59b3067d4d4b8593572f65b72201431f817d1313"
       }
     ],
-    "bytes": 447951782,
-    "version": "832bf8a335d5d70f"
+    "bytes": 447952368,
+    "version": "3597ac381c9240c1"
   },
   "backrooms": {
     "name": "The Backrooms",

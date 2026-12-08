@@ -28,7 +28,7 @@ try{
  ['cards-against-boredom',"validateAndStart()",0,0],
  ['shit-spiral',"document.querySelector('#single-player').click()",0,0]
  ];
- for(const [name,start,safeCount,matureCount] of games){
+ for(const [name,start,safeCount,matureCount] of games.filter(g=>!process.env.PARTY_TEST_GAME || g[0]===process.env.PARTY_TEST_GAME)){
   for(const width of [1280,390]){
    await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
    await call('Page.navigate',{url:base+'/'+name+'.html'});await wait(700);
