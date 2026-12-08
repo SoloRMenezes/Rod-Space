@@ -795,6 +795,8 @@ const anchorEdges = [];         // continuous upper perimeters for swing debug v
 const anchorMarkers = [];
 const colorPalette = [0xc9564f,0xe0a458,0x6a8caf,0xc7b198,0x8fae6b,0xb46a5a,0x9aa5b1];
 const dockPiers=[];
+const harborShips=[];
+const dockRows=[60,64,68].map(iz=>-HALF_CITY_Z+iz*TILE_Z);
 const shoreFenceColliders=[];
 const districtStats={
   skyscrapers:{blocks:0,buildings:0,minHeight:Infinity,maxHeight:0},
@@ -1232,7 +1234,7 @@ for(let ix=0; ix<BLOCKS_X; ix++){
 
     if(district==='centralPark')continue; // one continuous green surface
     if(district==='docks'){
-      const warehouse=makeBuilding(bx,bz,BLOCK_X*.82,BLOCK_Z*.78,24+cityRandom()*14,ix+iz+3);
+      const warehouse=makeBuilding(bx,bz,BLOCK_X*.94,BLOCK_Z*.94,24+cityRandom()*14,ix+iz+3);
       districtStats.docks.warehouses++;
       warehouse.mesh.material=warehouse.mesh.material.clone();
       warehouse.mesh.material.color.multiplyScalar(.72);
@@ -1241,18 +1243,18 @@ for(let ix=0; ix<BLOCKS_X; ix++){
     }
     if(district==='skyscrapers'){
       recordDistrictBuilding(district,makeBuilding(
-        bx,bz,BLOCK_X*(.62+cityRandom()*.1),BLOCK_Z*(.76+cityRandom()*.1),185+cityRandom()*165,ix+iz
+        bx,bz,BLOCK_X*(.94+cityRandom()*.04),BLOCK_Z*(.94+cityRandom()*.04),240+cityRandom()*200,ix+iz
       ));
     }else{
       const layout=cityRandom();
       if(layout<.55){
-        recordDistrictBuilding(district,makeBuilding(bx-BLOCK_X*.24,bz,BLOCK_X*.46,BLOCK_Z*.88,72+cityRandom()*68,ix));
-        recordDistrictBuilding(district,makeBuilding(bx+BLOCK_X*.24,bz,BLOCK_X*.46,BLOCK_Z*.88,68+cityRandom()*76,iz+2));
+        recordDistrictBuilding(district,makeBuilding(bx-BLOCK_X*.24,bz,BLOCK_X*.47,BLOCK_Z*.94,88+cityRandom()*72,ix));
+        recordDistrictBuilding(district,makeBuilding(bx+BLOCK_X*.24,bz,BLOCK_X*.47,BLOCK_Z*.94,84+cityRandom()*82,iz+2));
       }else{
-        const d=BLOCK_Z*.42;
-        recordDistrictBuilding(district,makeBuilding(bx-BLOCK_X*.25,bz-BLOCK_Z*.23,BLOCK_X*.43,d,65+cityRandom()*72,ix));
-        recordDistrictBuilding(district,makeBuilding(bx+BLOCK_X*.25,bz-BLOCK_Z*.23,BLOCK_X*.43,d,72+cityRandom()*73,iz+2));
-        recordDistrictBuilding(district,makeBuilding(bx,bz+BLOCK_Z*.24,BLOCK_X*.9,d,78+cityRandom()*72,ix+iz+4));
+        const d=BLOCK_Z*.46;
+        recordDistrictBuilding(district,makeBuilding(bx-BLOCK_X*.25,bz-BLOCK_Z*.23,BLOCK_X*.48,d,90+cityRandom()*78,ix));
+        recordDistrictBuilding(district,makeBuilding(bx+BLOCK_X*.25,bz-BLOCK_Z*.23,BLOCK_X*.48,d,92+cityRandom()*84,iz+2));
+        recordDistrictBuilding(district,makeBuilding(bx,bz+BLOCK_Z*.24,BLOCK_X*.9,d,100+cityRandom()*82,ix+iz+4));
       }
     }
   }
@@ -1274,13 +1276,85 @@ scene.add(lotMesh);
 addCentralPark();
 
 const dockDeckMat=new THREE.MeshLambertMaterial({color:0x8b6a46});
-for(const z of [60,64,68].map(iz=>-HALF_CITY_Z+iz*TILE_Z)){
+for(const z of dockRows){
   for(const [x,length] of [[HALF_CITY_X+30,80],[ISLAND_RADIUS_X+18,58]]){
     const pier=new THREE.Mesh(new THREE.BoxGeometry(length,1.1,11),dockDeckMat);
     pier.position.set(x,.55,z);addEdges(pier,0x2f2419);scene.add(pier);dockPiers.push(pier);
     registerWorldCollider(pier,x-length/2,x+length/2,z-5.5,z+5.5,1.1);
   }
 }
+
+const cargoColors=[0xb44b3b,0x356b91,0xc4933e,0x58774f,0x8b596f];
+const cargoGeometry=new THREE.BoxGeometry(10.2,4,4.1);
+const cargoMaterial=new THREE.MeshLambertMaterial({color:0xffffff});
+const cargoCount=dockRows.length*10;
+const cargoMesh=new THREE.InstancedMesh(cargoGeometry,cargoMaterial,cargoCount);
+cargoMesh.frustumCulled=false;
+const cargoRibGeometry=new THREE.BoxGeometry(.12,3.65,.12);
+const cargoRibMaterial=new THREE.MeshLambertMaterial({color:0x283039});
+const cargoRibs=new THREE.InstancedMesh(cargoRibGeometry,cargoRibMaterial,cargoCount*16);
+cargoRibs.frustumCulled=false;
+const harborDummy=new THREE.Object3D();
+let cargoIndex=0,ribIndex=0;
+const cranePaint=new THREE.MeshLambertMaterial({color:0xe2a13c});
+const craneShadow=new THREE.MeshLambertMaterial({color:0x3a4650});
+const shipHullMaterial=new THREE.MeshLambertMaterial({color:0x314858});
+const shipDeckMaterial=new THREE.MeshLambertMaterial({color:0x7d8583});
+const shipCabinMaterial=new THREE.MeshLambertMaterial({color:0xe5e4d8});
+const shipWindowMaterial=new THREE.MeshLambertMaterial({color:0x37657b,emissive:0x15313e,emissiveIntensity:.3});
+for(const [shipIndex,z] of dockRows.entries()){
+  const shipX=HALF_CITY_X+116;
+  const hull=new THREE.Mesh(new THREE.BoxGeometry(26,7,54),shipHullMaterial);
+  hull.position.set(shipX,-2,z);addEdges(hull,0x18232b);scene.add(hull);
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(26.5,.5,54.5),shipDeckMaterial);
+  deck.position.set(shipX,1.75,z);scene.add(deck);
+  const bow=new THREE.Mesh(new THREE.ConeGeometry(12,16,5),shipHullMaterial);
+  bow.rotation.x=Math.PI/2;bow.position.set(shipX,.2,z+26);scene.add(bow);
+  const cabin=new THREE.Mesh(new THREE.BoxGeometry(8,3.6,7),shipCabinMaterial);
+  cabin.position.set(shipX,3.8,z-18);addEdges(cabin,0x49545b);scene.add(cabin);
+  for(const windowOffset of [-2.4,0,2.4]){
+    const window=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.15,.12),shipWindowMaterial);
+    window.position.set(shipX+windowOffset,4.1,z-14.4);scene.add(window);
+  }
+  registerWorldCollider(hull,shipX-13.25,shipX+13.25,z-27, z+35,2);
+  harborShips.push({x:shipX,z,label:'Cargo ship '+(shipIndex+1)});
+
+  const placements=[];
+  for(const xSide of [-5.1,5.1])for(const zOffset of [-12,0,12])placements.push([xSide,zOffset,4]);
+  for(const xSide of [-5.1,5.1])for(const zOffset of [-6.5,6.5])placements.push([xSide,zOffset,8.05]);
+  for(let i=0;i<placements.length;i++){
+    const [xOffset,zOffset,y]=placements[i];
+    const x=shipX+xOffset,containerZ=z+zOffset;
+    harborDummy.position.set(x,y,containerZ);harborDummy.rotation.set(0,0,0);
+    harborDummy.updateMatrix();cargoMesh.setMatrixAt(cargoIndex,harborDummy.matrix);
+    cargoMesh.setColorAt(cargoIndex,new THREE.Color(cargoColors[(i+shipIndex*2)%cargoColors.length]));
+    const worldHeight=y+2;
+    registerWorldCollider(cargoMesh,x-5.1,x+5.1,containerZ-2.05,containerZ+2.05,worldHeight);
+    for(let rib=0;rib<8;rib++)for(const side of [-1,1]){
+      harborDummy.position.set(x-3.85+rib*1.1,y,containerZ+side*2.08);
+      harborDummy.updateMatrix();cargoRibs.setMatrixAt(ribIndex++,harborDummy.matrix);
+    }
+    cargoIndex++;
+  }
+
+  const craneX=HALF_CITY_X+72;
+  for(const xOffset of [-21,21])for(const zOffset of [-5.4,5.4]){
+    const leg=new THREE.Mesh(new THREE.BoxGeometry(1.05,17,.95),cranePaint);
+    leg.position.set(craneX+xOffset,8.5,z+zOffset);scene.add(leg);
+    registerWorldCollider(leg,craneX+xOffset-.53,craneX+xOffset+.53,z+zOffset-.48,z+zOffset+.48,17);
+  }
+  for(const zOffset of [-5.4,5.4]){
+    const beam=new THREE.Mesh(new THREE.BoxGeometry(44,1.5,1.1),cranePaint);
+    beam.position.set(craneX,17.4,z+zOffset);scene.add(beam);
+  }
+  const trolley=new THREE.Mesh(new THREE.BoxGeometry(4,.85,2),craneShadow);
+  trolley.position.set(craneX,16.3,z);scene.add(trolley);
+  const cable=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,5.7,6),craneShadow);
+  cable.position.set(craneX,12.95,z);scene.add(cable);
+  const spreader=new THREE.Mesh(new THREE.BoxGeometry(10,.45,1.2),craneShadow);
+  spreader.position.set(craneX,10,z);scene.add(spreader);
+}
+scene.add(cargoMesh,cargoRibs);
 
 const fenceMat=new THREE.MeshLambertMaterial({color:0x6e7980});
 const fencePostMat=new THREE.MeshLambertMaterial({color:0x343b40});
@@ -1888,7 +1962,7 @@ const WEBSHOT_SPEED = 95;
 const MELEE_RANGE = 3.0;
 const CLIMB_SPEED = 8.5;
 const WALL_CRAWL_SPEED = 6.2;
-const WALL_RUN_SPEED = 14.5;
+const WALL_RUN_SPEED = 18;
 const PLAYER_RADIUS = 0.55;
 const CLIMB_WALL_OFFSET = 0.3;
 const AIR_CONTROL = 18;
@@ -1916,14 +1990,19 @@ const WING_MIN_CLEARANCE = 5;
 // Orient the whole R15 rig to the wall plane, not merely its torso.
 // Local Y points along travel and local Z faces the wall; yaw/pitch of the
 // camera are deliberately unaffected. Handles up, down and all diagonals.
-function orientPlayerToWall(normal,travel,dt){
+function orientPlayerToWall(normal,travel,dt,alignToTravel=false){
   const forward=normal.clone().negate().normalize();
-  // Remove any motion into the wall; the pose is always tangent to its plane.
-  const along=travel.clone().addScaledVector(normal,-travel.dot(normal));
-  if(along.lengthSq()<0.02)along.set(0,1,0);
-  along.normalize();
-  const right=new THREE.Vector3().crossVectors(along,forward).normalize();
-  const up=new THREE.Vector3().crossVectors(forward,right).normalize();
+  let up;
+  if(alignToTravel){
+    up=travel.clone().addScaledVector(normal,-travel.dot(normal));
+    if(up.lengthSq()<0.02)up.set(0,1,0);
+    up.normalize();
+  }else{
+    up=new THREE.Vector3(0,1,0).addScaledVector(normal,-normal.y).normalize();
+    if(up.lengthSq()<0.02)up.set(0,0,1);
+  }
+  const right=new THREE.Vector3().crossVectors(up,forward).normalize();
+  up.crossVectors(forward,right).normalize();
   const basis=new THREE.Matrix4().makeBasis(right,up,forward);
   const target=new THREE.Quaternion().setFromRotationMatrix(basis);
   player.quaternion.slerp(target,1-Math.exp(-12*dt));
@@ -4130,7 +4209,7 @@ function stepPlayer(dt,visualDt=dt){
     P.facing=sidewaysWallRun && wallTravel.lengthSq()>0.01
       ? Math.atan2(wallTravel.x,wallTravel.z)
       : Math.atan2(-n.x,-n.z);
-    orientPlayerToWall(n,wallTravel,dt);
+    orientPlayerToWall(n,wallTravel,dt,wallRunning&&climbMove.lengthSq()>0.01);
 
     // The collision normal points away from the wall, so sample and step in the
     // opposite direction to mantle onto the actual rooftop.
@@ -4669,8 +4748,31 @@ function drawFullMap(){
     const [x1,y1]=fullMapToScreen(b.minX,b.minZ);
     const [x2,y2]=fullMapToScreen(b.maxX,b.maxZ);
     const shade=Math.round(64+Math.min(88,b.h*.26));
-    ctx.fillStyle='rgb('+shade+','+(shade+8)+','+(shade+18)+')';
+    const ix=THREE.MathUtils.clamp(Math.floor(((b.minX+b.maxX)*.5+HALF_CITY_X)/TILE_X),0,BLOCKS_X-1);
+    const iz=THREE.MathUtils.clamp(Math.floor(((b.minZ+b.maxZ)*.5+HALF_CITY_Z)/TILE_Z),0,BLOCKS_Z-1);
+    const tint=districtForBlock(ix,iz)==='docks'?[9,-3,-14]:
+      districtForBlock(ix,iz)==='lowerClass'?[11,2,-5]:[0,8,18];
+    ctx.fillStyle='rgb('+THREE.MathUtils.clamp(shade+tint[0],0,255)+','+
+      THREE.MathUtils.clamp(shade+tint[1],0,255)+','+
+      THREE.MathUtils.clamp(shade+tint[2],0,255)+')';
     ctx.fillRect(x1,y1,x2-x1,y2-y1);
+  }
+  if(m.zoom<=1.5){
+    const labels=[
+      ['MIDTOWN',-HALF_CITY_X+2.5*TILE_X,-HALF_CITY_Z+14*TILE_Z],
+      ['CENTRAL PARK',PARK_BOUNDS.minX+(PARK_BOUNDS.maxX-PARK_BOUNDS.minX)*.27,
+        PARK_BOUNDS.minZ+(PARK_BOUNDS.maxZ-PARK_BOUNDS.minZ)*.12],
+      ['RESIDENTIAL',-HALF_CITY_X+16*TILE_X,-HALF_CITY_Z+48*TILE_Z],
+      ['WATERFRONT',HALF_CITY_X-TILE_X,-HALF_CITY_Z+64*TILE_Z]
+    ];
+    ctx.font='800 10px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(const [name,x,z] of labels){
+      const [px,py]=fullMapToScreen(x,z),width=ctx.measureText(name).width+14;
+      if(px<width/2||px>w-width/2||py<14||py>h-14)continue;
+      ctx.fillStyle='rgba(12,21,32,.84)';ctx.fillRect(px-width/2,py-10,width,20);
+      ctx.fillStyle='#f4f1de';ctx.fillText(name,px,py);
+    }
+    ctx.textAlign='start';ctx.textBaseline='alphabetic';
   }
   function marker(x,z,color,label,radius=4,ring=false){
     const [px,py]=fullMapToScreen(x,z);
@@ -4692,6 +4794,7 @@ function drawFullMap(){
   for(const [i,p] of dockPiers.entries()){
     marker(p.position.x,p.position.z,'#dbb38a','Dock pier '+(i+1),4);
   }
+  for(const ship of harborShips)marker(ship.x,ship.z,'#9fe3ea',ship.label,6,true);
   if(parkAreas[0]){
     const p=parkAreas[0];
     marker((p.minX+p.maxX)/2,(p.minZ+p.maxZ)/2,'#88f2a3','Central Park',5);
@@ -4887,6 +4990,28 @@ function drawMinimap(){
       enemy.stunT>0?'#3355ff':'#ff3030';
     mmCtx.beginPath();mmCtx.arc(x,z,2.6,0,2*Math.PI);mmCtx.fill();
   });
+  harborShips.forEach(ship=>{
+    const [x,z]=toMM(ship.x,ship.z);
+    if(x<0||x>S||z<0||z>S)return;
+    mmCtx.fillStyle='#9fe3ea';mmCtx.fillRect(x-3,z-3,6,6);
+  });
+
+  const districtNames={skyscrapers:'MIDTOWN',centralPark:'CENTRAL PARK',
+    lowerClass:'RESIDENTIAL',docks:'WATERFRONT'};
+  const blockX=Math.floor((centerX+HALF_CITY_X)/TILE_X);
+  const blockZ=Math.floor((centerZ+HALF_CITY_Z)/TILE_Z);
+  const district=districtNames[districtForBlock(blockX,blockZ)]||'CITY';
+  mmCtx.font='700 9px Arial, sans-serif';
+  const labelWidth=mmCtx.measureText(district).width+12;
+  mmCtx.fillStyle='rgba(12,21,32,.88)';mmCtx.fillRect(6,6,labelWidth,18);
+  mmCtx.fillStyle='#f4f1de';mmCtx.textBaseline='middle';
+  mmCtx.fillText(district,12,15);
+  mmCtx.fillStyle='rgba(12,21,32,.88)';mmCtx.fillRect(S-25,6,19,24);
+  mmCtx.fillStyle='#f4f1de';mmCtx.textAlign='center';
+  mmCtx.fillText('N',S-15.5,12);
+  mmCtx.beginPath();mmCtx.moveTo(S-15.5,17);mmCtx.lineTo(S-11.5,25);
+  mmCtx.lineTo(S-19.5,25);mmCtx.closePath();mmCtx.fill();
+  mmCtx.textAlign='start';
 
   // The player stays centred; only the direction arrow rotates.
   mmCtx.translate(S/2,S/2);mmCtx.rotate(Math.PI-yaw);
@@ -4966,6 +5091,7 @@ function updateRenderVisibility(){
   const detailLimitSq=Math.pow(wholeCity?700:renderDistance+80,2);
   const fullLimitSq=Math.pow(renderDistance+80,2);
   buildingMeshes.forEach(b=>{
+    if(b.worldOnly)return;
     const dx=(b.minX+b.maxX)*.5-P.pos.x,dz=(b.minZ+b.maxZ)*.5-P.pos.z;
     const dist2=dx*dx+dz*dz;
     b.mesh.visible=dist2<=detailLimitSq;
@@ -5173,7 +5299,7 @@ if(new URLSearchParams(location.search).has('qa')){
     qaBadge.dataset.target=attached?'real city anchor attached':'no valid city anchor';
   });
   document.body.appendChild(qaTargetButton);
-  ['run','charge','jump','glide','zip','wallrun','crawl'].forEach((poseName,index)=>{
+  ['run','charge','jump','glide','zip','wallrun','crawl','crawl-idle'].forEach((poseName,index)=>{
     const button=document.createElement('button');
     button.type='button';button.textContent=poseName.toUpperCase();
     button.setAttribute('aria-label',`Show ${poseName} pose`);
@@ -5200,13 +5326,15 @@ if(new URLSearchParams(location.search).has('qa')){
       if(name==='jump'){P.state='air';P.vel.set(0,18,0);P.jumpPoseT=.35;r15ChargedJumpStrength=.8;}
       if(name==='glide'){P.state='air';P.pos.y+=24;P.vel.set(0,-5,18);P.gliding=true;P.glidePitch=0;P.glideBank=0;}
       if(name==='zip'){P.state='zip';P.vel.set(0,0,36);zipTarget=P.pos.clone().add(new THREE.Vector3(0,0,30));P.zipAimPoint.copy(zipTarget);P.zipPoseT=.3;}
-      if(name==='wallrun'||name==='crawl'){
-        P.state='climb';P.vel.set(0,name==='wallrun'?16:6,0);P.climbNormal.set(0,0,1);P.climbBuilding=by;
-        P.wallRunDirection.set(0,1);P.wallRunAutoT=name==='wallrun'?3:0;running=name==='wallrun';
+      if(name==='wallrun'||name==='crawl'||name==='crawl-idle'){
+        P.state='climb';P.vel.set(0,name==='wallrun'?WALL_RUN_SPEED:name==='crawl'?WALL_CRAWL_SPEED:0,0);P.climbNormal.set(0,0,1);P.climbBuilding=by;
+        P.wallRunDirection.set(name==='wallrun'?1:0,name==='wallrun'?0:1);
+        P.wallRunAutoT=name==='wallrun'?3:0;running=name==='wallrun';
+        orientPlayerToWall(P.climbNormal,new THREE.Vector3(1,0,0),1,name==='wallrun');
       }
       if(name==='jump')P.pos.y+=8;
       if(name==='charge'||name==='run')P.pos.y=PLAYER_SPAWN.y;
-      yaw=P.facing;player.rotation.y=P.facing;
+      yaw=P.facing;if(P.state!=='climb')player.rotation.y=P.facing;
       return this.snapshot();
     },
     syntheticSwing(){
@@ -5236,6 +5364,7 @@ if(new URLSearchParams(location.search).has('qa')){
     snapshot(){
       const web=P.activeSwingHand?P.swingWebs[P.activeSwingHand]:null;
       return {state:P.state,phase:P.swingPhase,pos:P.pos.toArray(),vel:P.vel.toArray(),speed:P.vel.length(),
+        playerOrientation:player.quaternion.toArray(),
         targetResult:qaBadge.dataset.target||'',ropeLength:web?.length||0,anchorDistance:web?.anchor?P.pos.distanceTo(web.anchor):0,activeHand:P.activeSwingHand,
         animation:{ready:r15Ready,clip:r15CurrentClip.replace(/^WW_/,''),clipCount:r15Actions.size,
           rigTransformCount:Object.keys(r15Bones).length,

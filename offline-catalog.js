@@ -21039,12 +21039,12 @@ self.OFFLINE_CATALOG = {
       {
         "path": "web_weavers.html",
         "bytes": 11514,
-        "sha256": "c370d90c37cb77314a5d2d4d1b1c5e5e496c1d95662f23686e7816fd41a00234"
+        "sha256": "98ce713813f11521fe2ca83497c5d3836f082ba89d055f3923b368ca1b493278"
       },
       {
         "path": "web_weavers.js",
-        "bytes": 220919,
-        "sha256": "c6aa66e2a7b1077d93aa9395316b7a5953c855e561ec41e5a74dc24101b9288f"
+        "bytes": 227937,
+        "sha256": "40586136b80afc7a1e750a65b52bc32d6ecabca930f7a766168275bc27811222"
       },
       {
         "path": "web_weavers_animation.js",
@@ -21053,12 +21053,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "web_weavers_swing.js",
-        "bytes": 2666,
-        "sha256": "b8a85535f96e6f7f455cd0a6c798af9d2a8e719285da8feb045e13016986fc48"
+        "bytes": 2690,
+        "sha256": "a6fe7c8ca9c4e4cdb73573c208bb66052ecc2f924dab4a0351d4aa3a62b9738c"
       }
     ],
-    "bytes": 5936513,
-    "version": "1826096e35af378e"
+    "bytes": 5943555,
+    "version": "664b479934fbef62"
   },
   "hood-brawlers": {
     "name": "Hood Brawlers",

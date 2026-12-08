@@ -19,39 +19,45 @@
     return scale(tangent,Math.min(speed,maxSpeed)/tangentLength);
   }
   function step(input,dt,config={}){
-    const p=input.position.slice(),v=input.velocity.slice(),anchor=input.anchor;
-    const length=Math.max(1,input.length),gravity=config.gravity??-24;
-    let age=input.age+dt,phase=input.phase;
-    const radialOffset=sub(p,anchor),radialLength=len(radialOffset)||1;
-    const radial=scale(radialOffset,1/radialLength);
-    v[1]+=gravity*dt;
-    let tangent=sub(v,scale(radial,dot(v,radial)));
-    let tangentLength=len(tangent);
-    if(tangentLength>1e-5){
-      tangent=scale(tangent,1/tangentLength);
-      if(input.pump) v.splice(0,3,...add(v,tangent,(config.pumpAcceleration??7)*input.pump*dt));
+    const anchor=input.anchor;
+    const length=Math.max(1,input.length),maxSpeed=config.maxSpeed??72;
+    const gravity=config.gravity??-24;
+    const count=Math.max(1,Math.ceil(Math.max(0,dt)/(1/240)));
+    const h=dt/count;
+    let p=input.position.slice(),v=input.velocity.slice(),taut=false;
+    for(let i=0;i<count;i++){
+      let offset=sub(p,anchor),radius=len(offset);
+      let radial=scale(offset,1/(radius||1));
+      v=add(v,[0,gravity,0],h);
+      const tangent=sub(v,scale(radial,dot(v,radial)));
+      const tangentSpeed=len(tangent);
+      if(tangentSpeed>1e-5&&input.pump){
+        v=add(v,scale(tangent,1/tangentSpeed),(config.pumpAcceleration??7)*input.pump*h);
+      }
+      if(input.steer&&len(input.steer)>1e-5){
+        const steer=sub(input.steer,scale(radial,dot(input.steer,radial)));
+        const steerSpeed=len(steer);
+        if(steerSpeed>1e-5)v=add(v,scale(steer,1/steerSpeed),(config.steerAcceleration??4.8)*h);
+      }
+      const speed=len(v);
+      if(speed>maxSpeed)v=scale(v,maxSpeed/speed);
+      p=add(p,v,h);
+      offset=sub(p,anchor);radius=len(offset);
+      if(radius>length){
+        taut=true;
+        radial=scale(offset,1/radius);
+        p=add(anchor,radial,length);
+        const outward=dot(v,radial);
+        if(outward>0)v=sub(v,scale(radial,outward));
+      }
     }
-    if(input.steer&&len(input.steer)>1e-5){
-      const steer=sub(input.steer,scale(radial,dot(input.steer,radial)));
-      const steerLength=len(steer);
-      if(steerLength>1e-5)v.splice(0,3,...add(v,scale(steer,1/steerLength),(config.steerAcceleration??4.8)*dt));
-    }
-    const maxSpeed=config.maxSpeed??72,speed=len(v);
-    if(speed>maxSpeed)v.splice(0,3,...scale(v,maxSpeed/speed));
-    const next=add(p,v,dt),nextOffset=sub(next,anchor),nextLength=len(nextOffset);
-    let taut=false;
-    if(nextLength>length){
-      taut=true;
-      const normal=scale(nextOffset,1/nextLength);
-      next.splice(0,3,...add(anchor,normal,length));
-      const outward=dot(v,normal);
-      if(outward>0)v.splice(0,3,...add(v,normal,-outward));
-    }
+    const age=input.age+dt;
+    let phase=input.phase;
     const oldVy=input.velocity[1];
     if(phase==='entry'&&age>=0.18)phase='descent';
     else if(phase==='descent'&&oldVy<0&&v[1]>=0)phase='ascent';
     else if(phase==='ascent'&&v[1]<-0.4)phase='descent';
-    return {position:next,velocity:v,phase,age,taut,speed:len(v)};
+    return {position:p,velocity:v,phase,age,taut,speed:len(v)};
   }
   root.WebWeaversSwing=Object.freeze({step,captureMomentum});
 })(typeof window!=='undefined'?window:globalThis);
