@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#203419" />
     <title>Card Wars</title>
-    <link rel="stylesheet" href="styles.css?v=134" />
+    <script>
+      if (location.pathname.endsWith("/card-wars")) {
+        location.replace(`${location.pathname}/${location.search}${location.hash}`);
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css?v=151" />
   </head>
   <body class="home-active loading-active startup-loading">
     <div class="forest-backdrop" aria-hidden="true"></div>
@@ -422,8 +427,8 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="assets/data/card-database.js?v=5"></script>
-    <script src="app.js?v=144"></script>
-    <script type="module" src="three-board.js?v=32"></script>
+    <script src="app.js?v=151"></script>
+    <script type="module" src="three-board.js?v=33"></script>
 <script src="deck-inventory-availability-v2.js"></script>
 <script src="../mobile-landscape-resize.js"></script>
   <script src="../rod-space-app-menu.js"></script>
