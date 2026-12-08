@@ -55,7 +55,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 361179,
-    "version": "f73bef042fa32afa"
+    "version": "929b44aa8c590093"
   },
   "uno": {
     "name": "UNO-style Cards",
@@ -388,7 +388,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 2512429,
-    "version": "41fefad704643c60"
+    "version": "71f8f30e545b2766"
   },
   "ladders": {
     "name": "Snakes & Ladders",
@@ -1193,8 +1193,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 127370,
-        "sha256": "bd3442a2221036c0b20b0b379924b593e78dee7c57763c71a6b54db5671069ff"
+        "bytes": 127692,
+        "sha256": "79244ff03f6ae8de649086bb845270c4fca1610d3912943896da1b7d2186a640"
       },
       {
         "path": "Blackjack.html",
@@ -7658,8 +7658,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 41318,
-        "sha256": "b066d355078c57c55dd4416c357ddcf322607f4a632068a66e082953959661a6"
+        "bytes": 41338,
+        "sha256": "ede1f3f286d63d0a8cc2c861468a6741821344dde4863e137ac2d7bb8bb8b03f"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7833,8 +7833,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline.js",
-        "bytes": 8705,
-        "sha256": "a63948ee8dcc8d67d23bccc99f3c3531ecd5c2089d6e3d24ece5f7596a8254f4"
+        "bytes": 9411,
+        "sha256": "0dbc573129a2b5a20fb32a127d93a32b3d17129dacd16400405f1d6d32b3e204"
       },
       {
         "path": "orbit-boss.html",
@@ -8078,8 +8078,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 9341,
-        "sha256": "694c92db54953e07b43aafe0f4c464e333ec5c3fb86aa572b4257a576884862a"
+        "bytes": 9829,
+        "sha256": "2fb4b6281842a36748c81355edb093f98039d690071148789d1100dc0a154d56"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8119,12 +8119,12 @@ self.OFFLINE_CATALOG = {
       {
         "path": "web_weavers.html",
         "bytes": 11514,
-        "sha256": "c370d90c37cb77314a5d2d4d1b1c5e5e496c1d95662f23686e7816fd41a00234"
+        "sha256": "98ce713813f11521fe2ca83497c5d3836f082ba89d055f3923b368ca1b493278"
       },
       {
         "path": "web_weavers.js",
-        "bytes": 220919,
-        "sha256": "c6aa66e2a7b1077d93aa9395316b7a5953c855e561ec41e5a74dc24101b9288f"
+        "bytes": 227937,
+        "sha256": "40586136b80afc7a1e750a65b52bc32d6ecabca930f7a766168275bc27811222"
       },
       {
         "path": "web_weavers_animation.js",
@@ -8133,8 +8133,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "web_weavers_swing.js",
-        "bytes": 2666,
-        "sha256": "b8a85535f96e6f7f455cd0a6c798af9d2a8e719285da8feb045e13016986fc48"
+        "bytes": 2690,
+        "sha256": "a6fe7c8ca9c4e4cdb73573c208bb66052ecc2f924dab4a0351d4aa3a62b9738c"
       },
       {
         "path": "whos-more-likely.html",
@@ -8147,8 +8147,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 447974207,
-    "version": "e579a22ed82ee6b7"
+    "bytes": 447982785,
+    "version": "9707369d9ce45829"
   },
   "double-take": {
     "name": "Double Take",
@@ -8371,8 +8371,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 127370,
-        "sha256": "bd3442a2221036c0b20b0b379924b593e78dee7c57763c71a6b54db5671069ff"
+        "bytes": 127692,
+        "sha256": "79244ff03f6ae8de649086bb845270c4fca1610d3912943896da1b7d2186a640"
       },
       {
         "path": "Blackjack.html",
@@ -14836,8 +14836,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 41318,
-        "sha256": "b066d355078c57c55dd4416c357ddcf322607f4a632068a66e082953959661a6"
+        "bytes": 41338,
+        "sha256": "ede1f3f286d63d0a8cc2c861468a6741821344dde4863e137ac2d7bb8bb8b03f"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15011,8 +15011,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline.js",
-        "bytes": 8705,
-        "sha256": "a63948ee8dcc8d67d23bccc99f3c3531ecd5c2089d6e3d24ece5f7596a8254f4"
+        "bytes": 9411,
+        "sha256": "0dbc573129a2b5a20fb32a127d93a32b3d17129dacd16400405f1d6d32b3e204"
       },
       {
         "path": "orbit-boss.html",
@@ -15256,8 +15256,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 9341,
-        "sha256": "694c92db54953e07b43aafe0f4c464e333ec5c3fb86aa572b4257a576884862a"
+        "bytes": 9829,
+        "sha256": "2fb4b6281842a36748c81355edb093f98039d690071148789d1100dc0a154d56"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15297,12 +15297,12 @@ self.OFFLINE_CATALOG = {
       {
         "path": "web_weavers.html",
         "bytes": 11514,
-        "sha256": "c370d90c37cb77314a5d2d4d1b1c5e5e496c1d95662f23686e7816fd41a00234"
+        "sha256": "98ce713813f11521fe2ca83497c5d3836f082ba89d055f3923b368ca1b493278"
       },
       {
         "path": "web_weavers.js",
-        "bytes": 220919,
-        "sha256": "c6aa66e2a7b1077d93aa9395316b7a5953c855e561ec41e5a74dc24101b9288f"
+        "bytes": 227937,
+        "sha256": "40586136b80afc7a1e750a65b52bc32d6ecabca930f7a766168275bc27811222"
       },
       {
         "path": "web_weavers_animation.js",
@@ -15311,8 +15311,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "web_weavers_swing.js",
-        "bytes": 2666,
-        "sha256": "b8a85535f96e6f7f455cd0a6c798af9d2a8e719285da8feb045e13016986fc48"
+        "bytes": 2690,
+        "sha256": "a6fe7c8ca9c4e4cdb73573c208bb66052ecc2f924dab4a0351d4aa3a62b9738c"
       },
       {
         "path": "whos-more-likely.html",
@@ -15325,8 +15325,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 447974207,
-    "version": "c9f2e649016ccfcd"
+    "bytes": 447982785,
+    "version": "79ff26dc18934135"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -21058,7 +21058,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 5943555,
-    "version": "664b479934fbef62"
+    "version": "220f52d0876a467b"
   },
   "hood-brawlers": {
     "name": "Hood Brawlers",
@@ -21283,8 +21283,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 127370,
-        "sha256": "bd3442a2221036c0b20b0b379924b593e78dee7c57763c71a6b54db5671069ff"
+        "bytes": 127692,
+        "sha256": "79244ff03f6ae8de649086bb845270c4fca1610d3912943896da1b7d2186a640"
       },
       {
         "path": "Blackjack.html",
@@ -27748,8 +27748,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 41318,
-        "sha256": "b066d355078c57c55dd4416c357ddcf322607f4a632068a66e082953959661a6"
+        "bytes": 41338,
+        "sha256": "ede1f3f286d63d0a8cc2c861468a6741821344dde4863e137ac2d7bb8bb8b03f"
       },
       {
         "path": "invincible-sandbox.html",
@@ -27923,8 +27923,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline.js",
-        "bytes": 8705,
-        "sha256": "a63948ee8dcc8d67d23bccc99f3c3531ecd5c2089d6e3d24ece5f7596a8254f4"
+        "bytes": 9411,
+        "sha256": "0dbc573129a2b5a20fb32a127d93a32b3d17129dacd16400405f1d6d32b3e204"
       },
       {
         "path": "orbit-boss.html",
@@ -28168,8 +28168,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 9341,
-        "sha256": "694c92db54953e07b43aafe0f4c464e333ec5c3fb86aa572b4257a576884862a"
+        "bytes": 9829,
+        "sha256": "2fb4b6281842a36748c81355edb093f98039d690071148789d1100dc0a154d56"
       },
       {
         "path": "the-monthly-grind.html",
@@ -28209,12 +28209,12 @@ self.OFFLINE_CATALOG = {
       {
         "path": "web_weavers.html",
         "bytes": 11514,
-        "sha256": "c370d90c37cb77314a5d2d4d1b1c5e5e496c1d95662f23686e7816fd41a00234"
+        "sha256": "98ce713813f11521fe2ca83497c5d3836f082ba89d055f3923b368ca1b493278"
       },
       {
         "path": "web_weavers.js",
-        "bytes": 220919,
-        "sha256": "c6aa66e2a7b1077d93aa9395316b7a5953c855e561ec41e5a74dc24101b9288f"
+        "bytes": 227937,
+        "sha256": "40586136b80afc7a1e750a65b52bc32d6ecabca930f7a766168275bc27811222"
       },
       {
         "path": "web_weavers_animation.js",
@@ -28223,8 +28223,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "web_weavers_swing.js",
-        "bytes": 2666,
-        "sha256": "b8a85535f96e6f7f455cd0a6c798af9d2a8e719285da8feb045e13016986fc48"
+        "bytes": 2690,
+        "sha256": "a6fe7c8ca9c4e4cdb73573c208bb66052ecc2f924dab4a0351d4aa3a62b9738c"
       },
       {
         "path": "whos-more-likely.html",
@@ -28237,8 +28237,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 447974207,
-    "version": "95b3e21da4c6bbdb"
+    "bytes": 447982785,
+    "version": "81fe2fc02115bc61"
   },
   "backrooms": {
     "name": "The Backrooms",

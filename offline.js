@@ -7,6 +7,7 @@ let offlineWorker;
 let offlineBusy = null;
 let offlineProgress = 0;
 let offlineStatusTimer;
+let offlinePersistentStorage = null;
 const offlineQueue = new Map();
 
 function sortedOfflineQueue() {
@@ -99,10 +100,21 @@ async function processOfflineQueue() {
       offlineRefresh();
     });
     offlineDownloads = new Map(items.map(item => [item.id, item]));
-    if (next.action === 'download') navigator.storage?.persist?.().catch(() => {});
-    showOfflineResult(next.action === 'offload'
+    let result = next.action === 'offload'
       ? `${OFFLINE_CATALOG[next.id].name} removed from offline games.`
-      : `✓ ${OFFLINE_CATALOG[next.id].name} downloaded for offline play.`);
+      : `✓ ${OFFLINE_CATALOG[next.id].name} downloaded for offline play.`;
+    if (next.action === 'download' && navigator.storage?.persist) {
+      try {
+        offlinePersistentStorage = await navigator.storage.persist();
+        result += offlinePersistentStorage
+          ? ' Storage is protected from automatic browser cleanup.'
+          : ' Your browser may clear offline data to free space.';
+      } catch {
+        offlinePersistentStorage = false;
+        result += ' Your browser may clear offline data to free space.';
+      }
+    }
+    showOfflineResult(result);
   } catch (error) {
     showOfflineResult(`Download failed: ${error.message}`);
   } finally {
@@ -207,8 +219,12 @@ window.addEventListener('online', () => {
       offlineWorker = navigator.serviceWorker.controller;
       processOfflineQueue();
     });
-    offlineDownloads = new Map((await offlineCall('status')).map(item => [item.id, item]));
-    document.getElementById('offline-status').textContent = '';
+    const status = await offlineCall('status');
+    offlineDownloads = new Map(status.map(item => [item.id, item]));
+    offlinePersistentStorage = await navigator.storage?.persisted?.().catch(() => null) ?? null;
+    document.getElementById('offline-status').textContent = offlinePersistentStorage === false
+      ? 'Offline games are downloaded, but your browser may clear them to free up space.'
+      : '';
     offlineRefresh();
   } catch (error) {
     document.getElementById('offline-status').textContent = error.message;

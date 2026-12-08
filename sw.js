@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261208T231342Z');
-const SHELL = 'rod-shell-3af6ff2da920c4d6';
+importScripts('./offline-catalog.js?v=20261209T000100Z');
+const SHELL = 'rod-shell-17264853d4b40fa4';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
@@ -32,7 +32,10 @@ self.addEventListener('message', e => {
   e.waitUntil((async()=>{
     const {action,id}=e.data||{};
     try {
-      if(action==='status') {port.postMessage({done:true,items:await installed()});return;}
+      if(action==='status') {
+        port.postMessage({done:true,items:await installed(),storage:{persisted:await self.navigator.storage?.persisted?.().catch(()=>false)??false,estimate:await self.navigator.storage?.estimate?.().catch(()=>null)??null}});
+        return;
+      }
       if(busy) throw Error('Another download is in progress. Try again when it finishes.');
       busy=true;
       try {
@@ -58,6 +61,10 @@ self.addEventListener('message', e => {
             }
             await cache.put(META,new Response(JSON.stringify({...game,id}),{headers:{'Content-Type':'application/json'}}));
           } catch(error) {await caches.delete(key);throw error;}
+          // Retain the previous verified copy until the replacement has been
+          // fully written and can itself be verified.
+          const ready=await installed();
+          if(!ready.some(x=>x.key===key)) throw Error('Download could not be verified. Your previous offline copy was kept.');
           for(const old of current.filter(x=>x.id===id&&x.key!==key)) await caches.delete(old.key);
         } else throw Error('Unknown download action.');
         port.postMessage({done:true,items:await installed()});
