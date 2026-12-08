@@ -1266,10 +1266,10 @@ body[data-game="uno"] .uno-rules {max-height:none;overflow:visible}
 
 /* UNO table artwork provides the setting; cards and seats stay live and clickable. */
 body[data-game="uno"] .game-stage {
-  background:#101715 url("./assets/uno/uno-table-background.webp") center / cover no-repeat;
+  background:#101715 url("./assets/uno/uno-table-background.webp?v=20261208-player-seat") center / cover no-repeat;
 }
 body[data-game="uno"]:not(.uno-in-game) .game-stage {
-  background-image:linear-gradient(180deg,#07161355,#071613a6),url("./assets/uno/uno-table-background.webp");
+  background-image:linear-gradient(180deg,#07161355,#071613a6),url("./assets/uno/uno-table-background.webp?v=20261208-player-seat");
 }
 body[data-game="uno"] .game-panel {background:transparent;box-shadow:none}
 body[data-game="uno"]:not(.uno-in-game) .game-panel {
@@ -1294,7 +1294,7 @@ body[data-game="uno"] .uno-menu button:nth-of-type(3) {background:#e8bc31;color:
 body[data-game="uno"] .uno-lobby h2 {margin:0 0 8px}
 body[data-game="uno"] .uno-lobby p {margin:0 0 14px;line-height:1.35}
 body[data-game="uno"].uno-in-game .game-stage {
-  background-image:linear-gradient(180deg,#07161320,#07161312),url("./assets/uno/uno-table-background.webp");
+  background-image:linear-gradient(180deg,#07161320,#07161312),url("./assets/uno/uno-table-background.webp?v=20261208-player-seat");
 }
 body[data-game="uno"].uno-in-game .uno-table {
   border:0;border-radius:0;padding:0;overflow:visible;background:transparent;box-shadow:none;
@@ -1341,5 +1341,5 @@ body[data-game="uno"]:not(.uno-in-game) .game-panel {
   grid-template-columns:minmax(0,440px);justify-content:center;
 }
 body[data-game="uno"].uno-in-game .game-stage {
-  background-size:100% 116%;background-position:center top;
+  background-size:cover;background-position:center center;
 }

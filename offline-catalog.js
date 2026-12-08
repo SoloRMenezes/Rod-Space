@@ -63,8 +63,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2276,
-        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
+        "bytes": 2279,
+        "sha256": "1e7e8acd33f94b167767fa242a6254033ce460321a811ca765ff527ae43ad6d4"
       },
       {
         "path": "arcade.css",
@@ -73,8 +73,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 123533,
-        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
+        "bytes": 123601,
+        "sha256": "4e25f1e949af800ac358d8526d5543595b1aaa023a9cc8e5d48057ba876d0f46"
       },
       {
         "path": "arcade-core.js",
@@ -385,10 +385,15 @@ self.OFFLINE_CATALOG = {
         "path": "assets/uno/faces-vector/yellow-skip.svg",
         "bytes": 973,
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
+      },
+      {
+        "path": "assets/uno/uno-table-background.webp",
+        "bytes": 152082,
+        "sha256": "2353b0000f2f9083d30445741223677b51691888d6fe1e8735a72a848a4b8755"
       }
     ],
-    "bytes": 2516314,
-    "version": "e837b41b1e95fba9"
+    "bytes": 2668467,
+    "version": "23a5ca990eb0cbfa"
   },
   "ladders": {
     "name": "Snakes & Ladders",
