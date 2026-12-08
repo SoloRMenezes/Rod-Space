@@ -144,6 +144,7 @@
     document.body.appendChild(gate);
     const input = gate.querySelector("input");
     input.focus({ preventScroll: true });
+    return gate;
   }
 
   function promptForAdultContent(expectedPassword = "3112") {

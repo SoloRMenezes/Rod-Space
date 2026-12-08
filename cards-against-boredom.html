@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Cards Against Boredom</title>
-    <script src="assets/password-gate.js?v=mature-section-gate-2" defer data-title="16+ card packs"></script>
+    <script src="assets/password-gate.js?v=mature-section-gate-3" defer data-title="16+ card packs"></script>
     <script src="./assets/vendor/tailwind.js"></script>
     <style>
 
@@ -357,34 +357,37 @@
         @media(max-width:620px) { #start-menu .menu-card{grid-template-columns:1fr;padding:20px;} #start-menu .menu-card>*{grid-column:1!important;} #start-menu .menu-card>.text-center{margin-bottom:18px!important;} #start-menu .input-row{margin-bottom:8px;} }
         @media(prefers-reduced-motion:reduce) { .card,.action-button,.pack-option{transition:none!important;} .card-judging{animation:none;} }
     </style>
+<link rel="stylesheet" href="party-table-refresh.css?v=1">
+<link rel="stylesheet" href="party-preferences.css?v=20261208">
+<script src="party-preferences.js?v=20261208"></script>
 </head>
-<body>
+<body class="boredom-table">
 
 <div id="start-menu">
     <div class="menu-card">
         <div class="text-center mb-8">
-            <h1 class="text-4xl md:text-5xl text-white logo-font leading-tight">Cards Against Boredom</h1>
+            <h1 class="text-4xl md:text-5xl text-white logo-font leading-tight">Cards Against<br>Boredom</h1><p class="table-intro">One prompt. The worst possible answer wins.</p>
         </div>
         
         <div class="mb-6">
             <label class="input-label mb-2 block">Game Mode</label>
             <div class="flex gap-2">
-                <div id="mode-single" class="btn-toggle active" onclick="setMode('single')">Solo Table</div>
-                <div id="mode-multi" class="btn-toggle" onclick="setMode('multi')">Multiplayer</div>
+                <button type="button" id="mode-single" class="btn-toggle active" onclick="setMode('single')">Solo Table</button>
+                <button type="button" id="mode-multi" class="btn-toggle" onclick="setMode('multi')">Multiplayer</button>
             </div>
         </div>
 
         <div class="input-row" id="player-count-row">
-            <label class="input-label">Player Count (3-12)</label>
+            <label for="player-input" class="input-label">Player Count (3-12)</label>
             <input type="number" id="player-input" min="3" max="12" value="3" class="number-input">
         </div>
         <div class="input-row" id="player-names-row">
-            <label class="input-label">Names</label>
-            <input type="text" id="player-names" maxlength="120" placeholder="Alex, Sam, Jordan" class="text-input">
+            <label for="player-names" class="input-label">Names</label>
+            <input type="text" id="player-names" maxlength="120" placeholder="Names, separated by commas" class="text-input">
         </div>
 
         <div class="input-row">
-            <label class="input-label">Total Rounds (1-10)</label>
+            <label for="rounds-input" class="input-label">Total Rounds (1-10)</label>
             <input type="number" id="rounds-input" min="1" max="10" value="5" class="number-input">
         </div>
 
@@ -455,7 +458,7 @@
         </div>
     </div>
 
-    <div id="status-msg" class="text-[10px] text-gray-400 font-bold mb-2 uppercase h-4 text-center"></div>
+    <div role="status" aria-live="polite" id="status-msg" class="text-[10px] text-gray-400 font-bold mb-2 uppercase h-4 text-center"></div>
 
     <div id="play-area"></div>
 
@@ -471,9 +474,9 @@
     <div id="player-hand"></div>
 </div>
 
-<div id="sound-toggle" onclick="toggleSound()" class="fixed bottom-4 right-4 bg-gray-800/80 p-2 rounded-full text-[10px] font-bold cursor-pointer">
-    <span id="sound-icon">🔈</span> <span id="sound-text">OFF</span>
-</div>
+<button type="button" aria-label="Toggle sound" id="sound-toggle" onclick="toggleSound()" class="fixed bottom-4 right-4 bg-gray-800/80 p-2 rounded-full text-[10px] font-bold cursor-pointer">
+    <span aria-hidden="true" id="sound-icon">🔈</span> <span id="sound-text">OFF</span>
+</button>
 
 <div id="overlay" class="fixed inset-0 bg-black/90 z-[2000] flex flex-col items-center justify-center hidden">
     <h1 class="text-4xl text-yellow-500 mb-2 logo-font">GAME OVER</h1>
@@ -1174,15 +1177,18 @@
         const handEl = document.getElementById('player-hand');
         handEl.innerHTML = '';
         players[activePlayerIndex].hand.forEach((text, i) => {
-            const card = document.createElement('div');
+            const card = document.createElement('button');
+            card.type = 'button';
             card.className = `card card-white ${selectedIndices.includes(i) ? 'card-selected' : ''}`;
             card.innerHTML = `<div class="card-text">${text}</div><div class="card-brand">Against Boredom</div>`;
             card.onclick = () => {
                 if(selectedIndices.includes(i)) selectedIndices = selectedIndices.filter(x => x !== i);
                 else if(selectedIndices.length < blanksRequired) { selectedIndices.push(i); playSound('slap'); }
                 renderHand();
+                document.querySelectorAll('#player-hand .card')[i]?.focus({preventScroll:true});
                 document.getElementById('confirm-btn').classList.toggle('hidden', selectedIndices.length < blanksRequired);
             };
+            card.setAttribute('aria-pressed', String(selectedIndices.includes(i)));
             handEl.appendChild(card);
         });
     }
@@ -1230,10 +1236,12 @@
         document.getElementById('confirm-winner-btn').classList.add('hidden');
         visibleJudgingCards = shuffle([...playedCards]);
         visibleJudgingCards.forEach((c, i) => {
-            const card = document.createElement('div');
+            const card = document.createElement('button');
+            card.type = 'button';
             card.className = `card card-white card-judging`;
             card.dataset.playedId = c.id;
             card.innerHTML = `<div class="card-text">${c.text}</div><div class="card-brand">???</div>`;
+            if (isBotJudge) card.disabled = true;
             if (!isBotJudge) {
                 card.onclick = () => {
                   if (players[currentJudgeIndex].isBot) return;

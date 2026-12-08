@@ -1,0 +1,44 @@
+html:not([data-mature-decks="visible"]) [data-mature-deck]{display:none!important}
+[data-deck-unlock]{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:default}
+#party-theme-toggle{position:fixed;z-index:2100;right:20px;top:18px;display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:1px solid var(--line,#8f8878);border-radius:6px;background:var(--surface,#f5eee2);color:var(--ink,#24231f);cursor:pointer}
+#party-theme-toggle:focus-visible{outline:3px solid var(--accent,#245ad1);outline-offset:3px}
+body.boredom-table #start-menu{padding-top:76px}
+.spiral-table .topbar{padding-right:60px}
+body[data-party="whos-more-likely"][data-theme="light"]{--paper:#edf2e8;--ink:#193f34;--muted:#526c60;--line:#abbfb0;--surface:#fbfdf8;--accent:#28664f}
+body[data-party="whos-more-likely"][data-theme="dark"]{--paper:#173b32;--ink:#f4f0db;--muted:#bacbbd;--line:#527265;--surface:#22493e;--accent:#f0d47a}
+body[data-party="would-you-rather"][data-theme="dark"]{--paper:#232332;--ink:#ededf8;--muted:#b9b9ce;--line:#59596e;--surface:#303043;--accent:#b9b8ff}
+.boredom-table{--surface:#f8f6ef;--accent:#245ad1}
+.boredom-table[data-theme="dark"]{--ink:#eeeae0;--panel:#282d2a;--line:#626c65;--muted:#b8c2bb;--surface:#252d29;--accent:#93b4ff;background:#18201c;color:var(--ink)}
+.boredom-table[data-theme="dark"] #start-menu{background:#18201c}
+.boredom-table[data-theme="dark"] #start-menu .menu-card{background:var(--surface);border-color:var(--line)}
+.boredom-table[data-theme="dark"] #start-menu h1,.boredom-table[data-theme="dark"] .pack-option span{color:var(--ink)!important}
+.boredom-table[data-theme="dark"] :is(.table-intro,#start-menu .input-label,#status-msg){color:var(--muted)}
+.boredom-table[data-theme="dark"] :is(#start-menu .input-row,#start-menu .pack-option,#scoreboard,#player-hand){border-color:var(--line)}
+.boredom-table[data-theme="dark"] :is(.number-input,.text-input,.btn-toggle){background:#18201c;color:var(--ink);border-color:var(--line)}
+.boredom-table[data-theme="dark"] .btn-toggle.active{background:#eeeae0;color:#18201c;border-color:#eeeae0}
+.boredom-table[data-theme="dark"] #start-menu .pack-option:has(input:checked){background:#283e62;border-color:#93b4ff}
+.boredom-table[data-theme="dark"] :is(.score-pill,#round-indicator,#menu-btn){background:#303d35;color:var(--ink);border-color:var(--line)}
+.boredom-table[data-theme="dark"] .score-pill.is-judge{background:#eeeae0;color:#18201c;border-color:#eeeae0}
+.boredom-table[data-theme="dark"] #menu-error{color:#ffa3a3}
+.boredom-table[data-theme="dark"] .card-black{border-color:#8b998f}
+.boredom-table[data-theme="dark"] :is(button,input,[tabindex]):focus-visible{outline-color:#93b4ff}
+.spiral-table{--ink:#f5eee2;--line:#8f8878;--surface:#302d26;--accent:#f2a35a}
+.spiral-table[data-theme="light"]{--ink:#2d281f;--line:#a79c8b;--surface:#fffaf0;--accent:#984610;background:#ece6da;color:var(--ink)}
+.spiral-table[data-theme="light"] :is(.brand,.lane-caption){color:var(--ink)}
+.spiral-table[data-theme="light"] .topbar{border-color:var(--line)}
+.spiral-table[data-theme="light"] :is(.home-card,.situation,.owned){background:#fffaf0;border:1px solid #b9ac96;color:var(--ink)}
+.spiral-table[data-theme="light"] button:hover{background:#ded3c0}
+.spiral-table[data-theme="light"] .primary:hover{background:#e58a37}
+.spiral-table[data-theme="light"] :is(.player-chip,.result p,.end p,.game-meta,.lane-caption span){color:#665b49}
+.spiral-table[data-theme="light"] :is(.player-chip.current,.notice,.lan-status){color:#8f3e0b}
+.spiral-table[data-theme="light"] dialog{background:#fffaf0;color:var(--ink);border-color:var(--line)}
+.spiral-table[data-theme="light"] :is(dialog p,dialog li,.names label){color:#665b49}
+.spiral-table[data-theme="light"] :is(.names input,.lan-code,#lan-name){background:#f0eadd;color:var(--ink);border-color:var(--line)}
+.spiral-table[data-theme="light"] :is(button,input,textarea):focus-visible{outline-color:#984610}
+html[data-party-theme="light"] #rod-password-gate{background:#e9e9ee;color:#292c45}
+html[data-party-theme="light"] .rod-password-gate__panel{background:#f8f8fc;border-color:#bebfce;box-shadow:none}
+html[data-party-theme="light"] :is(.rod-password-gate__title,.rod-password-gate__copy){color:#292c45!important}
+html[data-party-theme="light"] .rod-password-gate__eyebrow{color:#963333}
+html[data-party-theme="light"] .rod-password-gate__input{background:white;color:#292c45;border-color:#8b8da0}
+html[data-party-theme="light"] .rod-password-gate__error{color:#a52527}
+@media(max-width:680px){body.boredom-table #start-menu{padding-top:76px}}

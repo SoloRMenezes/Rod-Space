@@ -1,0 +1,68 @@
+/* Shared typography and navigation keep the decks familiar; each game has its own table colour. */
+body[data-party]{--primary:#a43d27;--secondary:#514d80;--text-muted:#6b665b;--paper:#f5f0e5;--ink:#24221e;--muted:#6b665b;--line:#cfc8ba;--accent:#a43d27;--surface:#fffaf0;margin:0;padding:52px 32px 32px;min-height:100svh;height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:auto;box-sizing:border-box;touch-action:manipulation}
+body[data-party="whos-more-likely"]{--paper:#173b32;--ink:#f4f0db;--muted:#bacbbd;--line:#527265;--surface:#22493e;--accent:#f0d47a}
+body[data-party="would-you-rather"]{--paper:#e9e9ee;--ink:#292c45;--muted:#656779;--line:#bebfce;--surface:#f6f6fa;--accent:#45488d}
+body[data-party][data-theme="dark"]{--paper:#292521;--ink:#fff1dc;--muted:#c7b9a7;--line:#65594d;--surface:#342d26;--accent:#efac87;--primary:#a43d27;--secondary:#514d80;--text-muted:#c7b9a7}
+[data-party] *{box-sizing:border-box}
+[data-party] button,[data-party] [role=button]{cursor:pointer;font:inherit;transition:background .15s,border-color .15s;touch-action:manipulation}
+[data-party] button:focus-visible,[data-party] [role=button]:focus-visible{outline:3px solid var(--accent)!important;outline-offset:4px}
+[data-party] h1{margin:0;font-size:clamp(48px,6.6vw,82px);font-weight:800;line-height:.96;letter-spacing:-.06em;text-transform:none;color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
+[data-party] h1 i{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em}
+[data-party] header p,[data-party] #home>div:first-child p{font-size:17px;line-height:1.55;color:var(--muted);margin:22px 0 0}
+[data-party] .deck-heading{font-size:14px;font-weight:700;color:var(--muted);margin:32px 0 12px;letter-spacing:0;text-align:left}
+[data-party] .screen{display:none;animation:none}
+[data-party] .screen.active{display:flex;flex-direction:column}
+[data-party] .container,[data-party] #theme-screen,[data-party] #game-screen,[data-party] #home,[data-party] #game{width:100%;max-width:1000px;padding:0;text-align:left}
+[data-party] .main-card{border:0;border-radius:0;padding:0;background:none;backdrop-filter:none;box-shadow:none;text-align:left}
+[data-party] #view-menu.active,[data-party] #theme-screen:not(.hidden),[data-party] #home.active{display:grid;grid-template-columns:1fr 1.15fr;column-gap:70px;align-items:start}
+[data-party] .party-intro,[data-party] .party-heading,[data-party] #home>div:first-child{grid-row:1/4;padding:12px 0;text-align:left}
+[data-party] #home>*{margin-top:0}
+[data-party] .category-grid,[data-party] .theme-grid,[data-party] #home>.space-y-3{display:grid;grid-template-columns:1fr;gap:0;max-height:none}
+[data-party] .cat-item,[data-party] .theme-box,[data-party] #home>.space-y-3>button{display:flex;position:relative;align-items:center;justify-content:flex-start;gap:16px;width:100%;min-height:72px;margin:0;padding:18px 8px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:var(--ink);text-align:left;transform:none}
+[data-party] .cat-item:hover,[data-party] .theme-box:hover,[data-party] #home>.space-y-3>button:hover{background:var(--surface);transform:none;filter:none}
+[data-party] .cat-item:last-child,[data-party] .theme-box:last-child,[data-party] #home>.space-y-3>button:last-child{border-bottom:1px solid var(--line)}
+[data-party] .deck-number{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;min-width:24px}
+[data-party] .cat-item .label,[data-party] .theme-box h3,[data-party] #home button span{font-size:19px;font-weight:650;margin:0}
+[data-party] .cat-item .deck-hint{margin-left:auto;font-size:12px;color:var(--muted)}
+[data-party] .adult-tag,[data-party] .adult-pack-tag{position:static;margin-left:auto;order:3;padding:0;background:none;border:0;border-radius:0;color:var(--muted);font-size:11px;letter-spacing:0}
+[data-party] .theme-toggle{position:fixed;right:24px;top:22px;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px}
+[data-party] .btn-stack{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+[data-party] .btn{min-height:54px;padding:16px 24px;border:1px solid var(--line);border-radius:8px;font-size:17px;font-weight:650;box-shadow:none;flex:1;background:var(--surface);color:var(--ink)}
+[data-party] .btn-truth{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+[data-party] .btn-dare{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+[data-party] .btn-ghost{flex-basis:100%;background:none;color:var(--muted);border:0;margin:0;font-size:14px}
+[data-party] .action-detail{display:block;font-size:14px;font-weight:400;opacity:.85;margin-top:8px}
+[data-party] #view-choice,[data-party] #view-task{max-width:760px;margin:auto}
+[data-party] #view-choice h2{font:400 56px Georgia,serif;color:var(--ink)}
+[data-party] .round-instruction{color:var(--muted);font-size:18px;margin:0 0 16px}
+[data-party] .prompt-box{padding:32px 0;min-height:270px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none}
+[data-party] .type-tag{align-self:flex-start;border-radius:4px;padding:7px 12px;color:#fff;font-size:12px;margin-bottom:20px}
+[data-party] .prompt-content{font-size:clamp(26px,4vw,46px);line-height:1.2;font-weight:650;color:var(--ink);margin:0}
+[data-party] #game-screen>div:first-child,[data-party] #game>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 28px;padding:0;min-height:48px}
+[data-party] #game-screen>div:first-child button,[data-party] #game>div:first-child button{min-height:44px;padding:8px 12px;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:6px;letter-spacing:0;text-transform:none}
+[data-party] #progress-counter,[data-party] #counter{background:none;color:var(--muted);font-size:14px;font-style:normal;letter-spacing:0}
+[data-party] #current-badge,[data-party] #category-tag{background:none;padding:0;margin:0 0 18px;font-size:14px;color:var(--muted);letter-spacing:0;text-transform:none}
+[data-party] #question-card{background:none;border:0;border-radius:0;padding:0;box-shadow:none;min-height:0;animation:none}
+[data-party="whos-more-likely"] #question-card{border-block:1px solid var(--line);min-height:280px;padding:36px 0;display:flex;align-items:center}
+[data-party] #question-text{font-size:clamp(30px,4.4vw,54px);line-height:1.15;font-weight:650;color:var(--ink)}
+[data-party] #game-screen>div:last-child{margin-top:24px}
+[data-party] #game-screen>div:last-child>button{min-height:58px;background:var(--accent);color:var(--paper);border-radius:8px;padding:16px 28px;font-size:18px;font-weight:700;box-shadow:none}
+[data-party] #game-screen>div:last-child p,[data-party] #game>div:last-child p{font-size:14px;line-height:1.5;color:var(--muted);letter-spacing:0;text-transform:none;margin-top:16px}
+[data-party] #question-card>.flex{display:grid;grid-template-columns:1fr 38px 1fr;gap:12px;align-items:stretch}
+[data-party] .option-btn{border:1px solid var(--line);border-radius:10px;padding:30px 24px;min-height:300px;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center}
+[data-party] .option-btn:last-child{background:var(--ink);color:var(--paper)}
+[data-party] .option-btn:hover{border-color:var(--accent);transform:none}
+[data-party] .option-btn span{font-size:12px;color:inherit;opacity:.7;letter-spacing:0;margin-bottom:20px}
+[data-party] .option-btn h2{font-size:clamp(24px,3vw,36px);line-height:1.2;font-weight:650}
+[data-party] #question-card>.flex>div{display:flex;align-items:center;justify-content:center;opacity:1;color:var(--muted)}
+[data-party] #question-card>.flex>div>div{display:none}
+[data-party] #modal-wrap{display:none;position:fixed;inset:0;background:#0008;z-index:100;align-items:center;justify-content:center;padding:24px}
+[data-party] #modal-wrap.show{display:flex}
+[data-party] .modal{max-width:400px;padding:28px;background:var(--surface);color:var(--ink);border-radius:12px}
+[data-party] .hidden{display:none!important}
+@media(max-width:700px){body[data-party]{padding:76px 22px 28px;justify-content:flex-start}[data-party] #view-menu.active,[data-party] #theme-screen:not(.hidden),[data-party] #home.active{grid-template-columns:1fr;gap:0}[data-party] .party-intro,[data-party] .party-heading,[data-party] #home>div:first-child{grid-row:auto;padding:0}[data-party] h1{font-size:58px}[data-party] .deck-heading{margin-top:30px}[data-party] .cat-item .deck-hint{display:none}[data-party] #question-card>.flex{grid-template-columns:1fr;gap:12px}[data-party] .option-btn{min-height:200px;padding:25px}[data-party] #question-card>.flex>div{height:20px}[data-party] .theme-toggle{top:18px;right:20px}[data-party] #game-screen>div:first-child{gap:4px}[data-party] #question-text{font-size:34px}[data-party] #game-screen>div:last-child p{font-size:13px}[data-party] .btn-stack{gap:10px}[data-party] .btn{padding:18px 14px}[data-party] .cat-item,[data-party] .theme-box{min-height:68px}}
+@media(prefers-reduced-motion:reduce){[data-party] *,[data-party] *::before,[data-party] *::after{animation:none!important;transition:none!important}}
+[data-party] #rod-password-gate h1{font-size:28px;line-height:1.05;letter-spacing:0;color:#f8fafc;-webkit-text-fill-color:currentColor}
+
+[data-party] .party-app{display:contents}
+[data-party] #home>.deck-heading{margin:32px 0 12px}

@@ -2,104 +2,25 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Would You Rather</title>
-    <script src="assets/password-gate.js?v=mature-section-gate-2" defer data-title="16+ content"></script>
+    <script src="assets/password-gate.js?v=mature-section-gate-3" defer data-title="16+ content"></script>
     <script src="./assets/vendor/tailwind.js"></script>
-    <style>
-        
-        body {
-            font-family: 'Outfit', sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
-            touch-action: manipulation;
-            overflow: hidden;
-        }
 
-        .glass {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .screen {
-            display: none;
-            animation: fadeIn 0.4s ease-out;
-        }
-
-        .screen.active {
-            display: flex;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .card-enter {
-            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        @keyframes slideIn {
-            from { transform: scale(0.9) translateY(20px); opacity: 0; }
-            to { transform: scale(1) translateY(0); opacity: 1; }
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .option-btn {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .option-btn:active {
-            transform: scale(0.97);
-            background: rgba(99, 102, 241, 0.1);
-            border-color: #6366f1;
-        }
-    </style>
-    <style>
-        body { min-height:100svh; height:auto; overflow-y:auto; padding:clamp(16px,4vh,42px) 18px; background:radial-gradient(ellipse at 50% 0%,#312e81 0,transparent 45%),#090d18; }
-        #home,#game { width:min(100%,760px); max-width:760px; gap:20px; }
-        #home h1 { font-size:clamp(42px,7vw,68px); line-height:.98; }
-        #home .space-y-3 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-        #home .space-y-3>* { margin-top:0!important; min-height:88px; border:1px solid #ffffff1b; border-left-width:3px; border-radius:18px; background:linear-gradient(145deg,#17233a,#111827); }
-        #home .space-y-3>button:hover { background:linear-gradient(145deg,#202d48,#151c2d); border-color:#818cf866; }
-        #home button[onclick*="18plus"] { grid-column:1/-1; min-height:68px; background:linear-gradient(110deg,#3b1725,#171421); }
-        #home>button:last-child { align-self:center; padding:8px 12px; border-radius:999px; background:#ffffff08; }
-        #game { gap:0; }
-        #game .flex.items-center.justify-between { min-height:46px; }
-        #question-card { padding:clamp(18px,3vw,30px); border-color:#ffffff20; border-radius:26px; background:linear-gradient(145deg,#172238e8,#101827f2); box-shadow:0 24px 70px #0007; }
-        #category-tag { color:#a5b4fc; font-size:11px; }
-        #game .flex.flex-col.gap-3 { display:grid; grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr); align-items:stretch; gap:12px; }
-        #game .option-btn { min-height:240px; padding:clamp(20px,3vw,34px); border-radius:22px; background:linear-gradient(145deg,#252552aa,#172238); border-color:#818cf84a; }
-        #game .option-btn:hover { border-color:#a5b4fc; background:linear-gradient(145deg,#303064,#202d48); }
-        #game .option-btn h2 { font-size:clamp(20px,2.4vw,30px); }
-        #game .flex.flex-col.gap-3>div { flex-direction:column; justify-content:center; padding:0; }
-        #game .flex.flex-col.gap-3>div>div { width:1px; height:36px; flex:none; }
-        @media(max-width:600px) {
-            #home .space-y-3 { grid-template-columns:1fr; }
-            #home button[onclick*="18plus"] { grid-column:auto; }
-            #game .flex.flex-col.gap-3 { grid-template-columns:1fr; gap:10px; }
-            #game .option-btn { min-height:155px; }
-            #game .flex.flex-col.gap-3>div { flex-direction:row; }
-            #game .flex.flex-col.gap-3>div>div { width:auto; height:1px; flex:1; }
-        }
-        @media(prefers-reduced-motion:reduce) { .screen,.card-enter { animation:none; } }
-    </style>
+<link rel="stylesheet" href="party-prompts-refresh.css?v=1">
+<link rel="stylesheet" href="party-preferences.css?v=20261208">
+<script src="party-preferences.js?v=20261208"></script>
 </head>
-<body class="flex items-center justify-center min-h-screen p-4">
+<body data-party="would-you-rather" class="flex items-center justify-center min-h-screen p-4">
+<main class="party-app">
 
     <!-- HOME SCREEN -->
     <div id="home" class="screen active w-full max-w-sm flex-col text-center space-y-8">
         <div class="space-y-1">
-            <h1 class="text-5xl font-black tracking-tighter gradient-text leading-tight uppercase">Would You<br>Rather</h1>
+            <h1 data-deck-unlock class="text-5xl font-black tracking-tighter gradient-text leading-tight uppercase">Would you<br><i>rather?</i></h1><p>Two choices. No easy way out.<br>Choose a deck, then pick your side.</p>
         </div>
 
-        <div class="space-y-3">
+        <h2 class="deck-heading">Choose your deck</h2><div class="space-y-3">
             <button onclick="startGame('social')" class="w-full py-4 px-6 rounded-2xl glass border-l-4 border-l-indigo-500 text-left flex items-center justify-between group active:scale-95 transition-all">
                 <span class="font-bold text-lg">Social Nightmares</span>
 
@@ -116,8 +37,8 @@
                 <span class="font-bold text-lg">First Time</span>
 
             </button>
-            <button onclick="startGame('18plus')" class="w-full py-4 px-6 rounded-2xl glass border-l-4 border-l-red-500 text-left flex items-center justify-between group active:scale-95 transition-all">
-                <span class="font-bold text-lg">16+</span>
+            <button data-mature-deck onclick="startGame('18plus')" class="w-full py-4 px-6 rounded-2xl glass border-l-4 border-l-red-500 text-left flex items-center justify-between group active:scale-95 transition-all">
+                <span class="font-bold text-lg">16+ · Mature</span>
 
             </button>
         </div>
@@ -141,7 +62,7 @@
                 <!-- Option A -->
                 <button onclick="handleVote()" class="option-btn w-full min-h-[140px] flex flex-col items-center justify-center p-5 rounded-xl border-2 border-slate-700/50 bg-slate-800/40 text-center">
                     <span id="label-top" class="text-[8px] font-black text-indigo-400 mb-2 tracking-widest uppercase">OPTION A</span>
-                    <h2 id="text-top" class="text-lg font-bold leading-snug">...</h2>
+                    <h2 aria-live="polite" id="text-top" class="text-lg font-bold leading-snug">...</h2>
                 </button>
 
                 <!-- VS Divider -->
@@ -154,7 +75,7 @@
                 <!-- Option B -->
                 <button onclick="handleVote()" class="option-btn w-full min-h-[140px] flex flex-col items-center justify-center p-5 rounded-xl border-2 border-slate-700/50 bg-slate-800/40 text-center">
                     <span id="label-bottom" class="text-[8px] font-black text-purple-400 mb-2 tracking-widest uppercase">OPTION B</span>
-                    <h2 id="text-bottom" class="text-lg font-bold leading-snug">...</h2>
+                    <h2 aria-live="polite" id="text-bottom" class="text-lg font-bold leading-snug">...</h2>
                 </button>
             </div>
         </div>
@@ -164,7 +85,8 @@
         </div>
     </div>
 
-    <script>
+    </main>
+<script>
         const gameData = {
             "social": {
                 "name": "Social Nightmares",
@@ -545,6 +467,7 @@
         if (saved) seenComboKeys = JSON.parse(saved);
 
         async function startGame(id) {
+            if (id === '18plus' && !window.PartyPreferences?.matureDecksVisible()) return;
             if (id === '18plus' && !(await window.RodPasswordGate?.promptForAdultContent?.("67676767"))) return;
             currentCatId = id;
             if (!seenComboKeys[id]) seenComboKeys[id] = [];
