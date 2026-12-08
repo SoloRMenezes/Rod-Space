@@ -2,9 +2,8 @@ import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 
 let rx7Template=null;
-try {
-  const gltf=await new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb');
-  rx7Template=gltf.scene;
+const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb').then(gltf=>{
+  const rx7Template=gltf.scene;
   const bounds=new THREE.Box3().setFromObject(rx7Template);
   const size=bounds.getSize(new THREE.Vector3());
   if(size.x>size.z)rx7Template.rotation.y=Math.PI/2;
@@ -16,9 +15,11 @@ try {
   const fitted=new THREE.Box3().setFromObject(rx7Template);
   const centre=fitted.getCenter(new THREE.Vector3());
   rx7Template.position.sub(new THREE.Vector3(centre.x,fitted.min.y,centre.z));
-} catch(error) {
+  return rx7Template;
+}).catch(error=>{
   console.error('RX-7 model could not load',error);
-}
+  return null;
+});
 
 
     // --- 1. SoundEngine with Web Audio API (Fully procedurally synthesized) ---
@@ -2557,6 +2558,13 @@ try {
     };
     // --- 6. Initialization Entry Point ---
     rebuildCar(CAR_ARCHETYPES[0].id, state.customCarColor);
+    rx7TemplateReady.then(model=>{
+      if(!model || !carGroup.parent) return;
+      rx7Template=model;
+      if(state.selectedArchetypeIndex===0 && state.customCarColor==='#ef4444') {
+        rebuildCar(CAR_ARCHETYPES[0].id, state.customCarColor);
+      }
+    });
     updateGarageCarousel();
     showScreen('main-menu');
     lucide.createIcons();
