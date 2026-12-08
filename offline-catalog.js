@@ -5,8 +5,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -15,8 +15,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -35,8 +35,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -54,8 +54,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 361179,
-    "version": "929b44aa8c590093"
+    "bytes": 365064,
+    "version": "603f8fac30d5a1fe"
   },
   "uno": {
     "name": "UNO-style Cards",
@@ -83,8 +83,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-puzzles.js",
-        "bytes": 76073,
-        "sha256": "48e7b520eb399404d8f4de1ad4bb695e6ee6461a25a6e4c60a6aa117baef19bd"
+        "bytes": 74707,
+        "sha256": "70e13d14ded29b34ab9981afbefc9406304ae8cd972772f3de969fa4efd371e3"
       },
       {
         "path": "arcade-action.js",
@@ -385,15 +385,10 @@ self.OFFLINE_CATALOG = {
         "path": "assets/uno/faces-vector/yellow-skip.svg",
         "bytes": 973,
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
-      },
-      {
-        "path": "assets/uno/uno-table-background.webp",
-        "bytes": 195848,
-        "sha256": "a4f11765ec58fdfcdd47c86b45e45d1463d062d0119c22c791615db6556bb0d3"
       }
     ],
-    "bytes": 2713528,
-    "version": "70be7c2632fd40bb"
+    "bytes": 2516314,
+    "version": "e837b41b1e95fba9"
   },
   "ladders": {
     "name": "Snakes & Ladders",
@@ -401,8 +396,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -411,8 +406,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -431,8 +426,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -450,8 +445,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 361179,
-    "version": "639784301650c8c5"
+    "bytes": 365064,
+    "version": "06a9e889bb99d979"
   },
   "typing": {
     "name": "Fast Typing",
@@ -459,8 +454,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -469,8 +464,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -489,8 +484,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -508,8 +503,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 361179,
-    "version": "8bf8e3113b0c1269"
+    "bytes": 365064,
+    "version": "64e899a1cc812c6b"
   },
   "2048": {
     "name": "2048",
@@ -517,8 +512,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -527,8 +522,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -547,8 +542,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -566,8 +561,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 361179,
-    "version": "eeb4680905545eb8"
+    "bytes": 365064,
+    "version": "886218361fe97f21"
   },
   "wordle": {
     "name": "Daily Wordle",
@@ -575,8 +570,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -585,8 +580,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -605,8 +600,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -624,8 +619,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 361179,
-    "version": "ea5c36546d90635b"
+    "bytes": 365064,
+    "version": "f782181c4b49e873"
   },
   "mines": {
     "name": "Minesweeper",
@@ -633,8 +628,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -643,8 +638,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -663,8 +658,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -682,8 +677,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 361179,
-    "version": "9dc1e0443b683ea4"
+    "bytes": 365064,
+    "version": "ebd5d8fa309d30ff"
   },
   "pong": {
     "name": "Pong",
@@ -691,8 +686,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -701,8 +696,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -721,8 +716,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -740,8 +735,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 361179,
-    "version": "0e701885fbb4a3f8"
+    "bytes": 365064,
+    "version": "ec6f90a86ede0ad0"
   },
   "snake": {
     "name": "Snake Arena",
@@ -749,8 +744,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -759,8 +754,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -779,8 +774,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -798,8 +793,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 361179,
-    "version": "8397b1be2653a949"
+    "bytes": 365064,
+    "version": "6534c68ca512b2dd"
   },
   "combat": {
     "name": "Monster Duel",
@@ -807,8 +802,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "arcade.css",
@@ -817,8 +812,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-core.js",
@@ -837,8 +832,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-init.js",
@@ -856,8 +851,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 361179,
-    "version": "17783df9f696edd3"
+    "bytes": 365064,
+    "version": "87829d1f247eabae"
   },
   "cape-fighter": {
     "name": "Cape Fighter",
@@ -1188,18 +1183,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 4749,
-        "sha256": "90c46bb45768a3bb5483e777248893a3f4426b1a41ef44ee553348b44824c10b"
+        "bytes": 5295,
+        "sha256": "44483ae516ac8763160c3f76bb8b7566c8d31da6934fdf35af85636244ae0dae"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20817,
-        "sha256": "c6c7c18e8bfc66df32ea821577ed8b8072ea8b291b5e3e32a39a014509aeae8d"
+        "bytes": 20010,
+        "sha256": "034bde425fb642b62e33a280d4013932438fd59e91b0332f22bc2994f01a216d"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 127692,
-        "sha256": "79244ff03f6ae8de649086bb845270c4fca1610d3912943896da1b7d2186a640"
+        "bytes": 131686,
+        "sha256": "77e40caf149f5a02780733af152e43c4af1a727c5321713c68abbc5c977e7790"
       },
       {
         "path": "Blackjack.html",
@@ -1353,8 +1348,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-init.js",
@@ -1363,8 +1358,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-puzzles.js",
@@ -1378,8 +1373,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "assets/board-art/full-board.png",
@@ -1455,6 +1450,11 @@ self.OFFLINE_CATALOG = {
         "path": "assets/game-art/2048-game.jpg",
         "bytes": 38592,
         "sha256": "8cfe4e77a3bd4f2c661b7c6bca399691c6ac746b882a884016a2bfd72b1f43e6"
+      },
+      {
+        "path": "assets/game-art/3d-drift-bayside-cover.webp",
+        "bytes": 236560,
+        "sha256": "3be3fd0e3aebe82e29ed74c3cdda05d5e2553192bf15ac48541f6eff882f8c7d"
       },
       {
         "path": "assets/game-art/3d-drift-cover.jpg",
@@ -2287,6 +2287,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       },
       {
+        "path": "assets/uno/uno-table-background.webp",
+        "bytes": 195848,
+        "sha256": "a4f11765ec58fdfcdd47c86b45e45d1463d062d0119c22c791615db6556bb0d3"
+      },
+      {
         "path": "assets/vendor/GLTFLoader-module.js",
         "bytes": 108529,
         "sha256": "9c4bdbcc1026fbc454384cb44aed2c4bd70abd5fc0826a123add23082685746b"
@@ -2813,8 +2818,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/app.js",
-        "bytes": 136791,
-        "sha256": "5ac34674044c1ad9a06811f8cf21caaf627e047927ab3ae610d1f46dd3cf6f9e"
+        "bytes": 136998,
+        "sha256": "4783f3175702a02aa9771d1407a74d1d42c7f69b8164f8ad85f0bdd469d4f729"
       },
       {
         "path": "card-wars/assets/card-wars-home.png",
@@ -7548,8 +7553,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/three-board.js",
-        "bytes": 33572,
-        "sha256": "542e752c6a31be779328ce066ab77c68c10ace7cdc4e33602d48569b7fea713e"
+        "bytes": 33760,
+        "sha256": "8a5f589bd651324320453e76de268dbbf1f1fe5470544f26886627182828b4d8"
       },
       {
         "path": "cards-against-boredom.html",
@@ -7663,8 +7668,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 41338,
-        "sha256": "ede1f3f286d63d0a8cc2c861468a6741821344dde4863e137ac2d7bb8bb8b03f"
+        "bytes": 41385,
+        "sha256": "9bcc3bc5f34c922d6f8153553a71f1159110610b3f8c74796a596dcbc405cef5"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7833,8 +7838,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1077467,
-        "sha256": "f13986136a52db5e008623bcf5e3906885cdd7674cf08d15841ddba356b3f16b"
+        "bytes": 1079004,
+        "sha256": "de903c25a6cd7bd2c2ac97af50571f35ea06dac6eb3d0a737c18d4322318521b"
       },
       {
         "path": "offline.js",
@@ -8083,8 +8088,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 9829,
-        "sha256": "2fb4b6281842a36748c81355edb093f98039d690071148789d1100dc0a154d56"
+        "bytes": 10061,
+        "sha256": "be7d28b5222efed5af1389cc49ee4ec1a531a6c6cf1fd65d5ca11f18b09fa561"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8105,6 +8110,11 @@ self.OFFLINE_CATALOG = {
         "path": "tilt_maze_runner.html",
         "bytes": 26067,
         "sha256": "c80830d72957c5f273e56f281e41ec3de0d6a1d176e31df8f84d8c2905421015"
+      },
+      {
+        "path": "tokyo-bayside.js",
+        "bytes": 7189,
+        "sha256": "5399e9f5ff47a0966154e6ce459dfcb32d64f96dbf19b88bfcd89cf22f307c5c"
       },
       {
         "path": "trackpad-scale.html",
@@ -8152,8 +8162,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 447982785,
-    "version": "9707369d9ce45829"
+    "bytes": 448432211,
+    "version": "251837cb3d5944c9"
   },
   "double-take": {
     "name": "Double Take",
@@ -8366,18 +8376,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 4749,
-        "sha256": "90c46bb45768a3bb5483e777248893a3f4426b1a41ef44ee553348b44824c10b"
+        "bytes": 5295,
+        "sha256": "44483ae516ac8763160c3f76bb8b7566c8d31da6934fdf35af85636244ae0dae"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20817,
-        "sha256": "c6c7c18e8bfc66df32ea821577ed8b8072ea8b291b5e3e32a39a014509aeae8d"
+        "bytes": 20010,
+        "sha256": "034bde425fb642b62e33a280d4013932438fd59e91b0332f22bc2994f01a216d"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 127692,
-        "sha256": "79244ff03f6ae8de649086bb845270c4fca1610d3912943896da1b7d2186a640"
+        "bytes": 131686,
+        "sha256": "77e40caf149f5a02780733af152e43c4af1a727c5321713c68abbc5c977e7790"
       },
       {
         "path": "Blackjack.html",
@@ -8531,8 +8541,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-init.js",
@@ -8541,8 +8551,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-puzzles.js",
@@ -8556,8 +8566,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "assets/board-art/full-board.png",
@@ -8633,6 +8643,11 @@ self.OFFLINE_CATALOG = {
         "path": "assets/game-art/2048-game.jpg",
         "bytes": 38592,
         "sha256": "8cfe4e77a3bd4f2c661b7c6bca399691c6ac746b882a884016a2bfd72b1f43e6"
+      },
+      {
+        "path": "assets/game-art/3d-drift-bayside-cover.webp",
+        "bytes": 236560,
+        "sha256": "3be3fd0e3aebe82e29ed74c3cdda05d5e2553192bf15ac48541f6eff882f8c7d"
       },
       {
         "path": "assets/game-art/3d-drift-cover.jpg",
@@ -9465,6 +9480,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       },
       {
+        "path": "assets/uno/uno-table-background.webp",
+        "bytes": 195848,
+        "sha256": "a4f11765ec58fdfcdd47c86b45e45d1463d062d0119c22c791615db6556bb0d3"
+      },
+      {
         "path": "assets/vendor/GLTFLoader-module.js",
         "bytes": 108529,
         "sha256": "9c4bdbcc1026fbc454384cb44aed2c4bd70abd5fc0826a123add23082685746b"
@@ -9991,8 +10011,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/app.js",
-        "bytes": 136791,
-        "sha256": "5ac34674044c1ad9a06811f8cf21caaf627e047927ab3ae610d1f46dd3cf6f9e"
+        "bytes": 136998,
+        "sha256": "4783f3175702a02aa9771d1407a74d1d42c7f69b8164f8ad85f0bdd469d4f729"
       },
       {
         "path": "card-wars/assets/card-wars-home.png",
@@ -14726,8 +14746,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/three-board.js",
-        "bytes": 33572,
-        "sha256": "542e752c6a31be779328ce066ab77c68c10ace7cdc4e33602d48569b7fea713e"
+        "bytes": 33760,
+        "sha256": "8a5f589bd651324320453e76de268dbbf1f1fe5470544f26886627182828b4d8"
       },
       {
         "path": "cards-against-boredom.html",
@@ -14841,8 +14861,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 41338,
-        "sha256": "ede1f3f286d63d0a8cc2c861468a6741821344dde4863e137ac2d7bb8bb8b03f"
+        "bytes": 41385,
+        "sha256": "9bcc3bc5f34c922d6f8153553a71f1159110610b3f8c74796a596dcbc405cef5"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15011,8 +15031,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1077467,
-        "sha256": "f13986136a52db5e008623bcf5e3906885cdd7674cf08d15841ddba356b3f16b"
+        "bytes": 1079004,
+        "sha256": "de903c25a6cd7bd2c2ac97af50571f35ea06dac6eb3d0a737c18d4322318521b"
       },
       {
         "path": "offline.js",
@@ -15261,8 +15281,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 9829,
-        "sha256": "2fb4b6281842a36748c81355edb093f98039d690071148789d1100dc0a154d56"
+        "bytes": 10061,
+        "sha256": "be7d28b5222efed5af1389cc49ee4ec1a531a6c6cf1fd65d5ca11f18b09fa561"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15283,6 +15303,11 @@ self.OFFLINE_CATALOG = {
         "path": "tilt_maze_runner.html",
         "bytes": 26067,
         "sha256": "c80830d72957c5f273e56f281e41ec3de0d6a1d176e31df8f84d8c2905421015"
+      },
+      {
+        "path": "tokyo-bayside.js",
+        "bytes": 7189,
+        "sha256": "5399e9f5ff47a0966154e6ce459dfcb32d64f96dbf19b88bfcd89cf22f307c5c"
       },
       {
         "path": "trackpad-scale.html",
@@ -15330,8 +15355,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 447982785,
-    "version": "79ff26dc18934135"
+    "bytes": 448432211,
+    "version": "8080b502c8cb3c3d"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -15598,8 +15623,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "card-wars/app.js",
-        "bytes": 136791,
-        "sha256": "5ac34674044c1ad9a06811f8cf21caaf627e047927ab3ae610d1f46dd3cf6f9e"
+        "bytes": 136998,
+        "sha256": "4783f3175702a02aa9771d1407a74d1d42c7f69b8164f8ad85f0bdd469d4f729"
       },
       {
         "path": "card-wars/assets/card-wars-home.png",
@@ -20333,8 +20358,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/three-board.js",
-        "bytes": 33572,
-        "sha256": "542e752c6a31be779328ce066ab77c68c10ace7cdc4e33602d48569b7fea713e"
+        "bytes": 33760,
+        "sha256": "8a5f589bd651324320453e76de268dbbf1f1fe5470544f26886627182828b4d8"
       },
       {
         "path": "mobile-landscape-resize.js",
@@ -20352,8 +20377,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       }
     ],
-    "bytes": 165165614,
-    "version": "8bf34f057dfa0ae7"
+    "bytes": 165166009,
+    "version": "ba14041463fd17a1"
   },
   "truth-or-dare": {
     "name": "Truth or Dare",
@@ -20895,18 +20920,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 4749,
-        "sha256": "90c46bb45768a3bb5483e777248893a3f4426b1a41ef44ee553348b44824c10b"
+        "bytes": 5295,
+        "sha256": "44483ae516ac8763160c3f76bb8b7566c8d31da6934fdf35af85636244ae0dae"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20817,
-        "sha256": "c6c7c18e8bfc66df32ea821577ed8b8072ea8b291b5e3e32a39a014509aeae8d"
+        "bytes": 20010,
+        "sha256": "034bde425fb642b62e33a280d4013932438fd59e91b0332f22bc2994f01a216d"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 127370,
-        "sha256": "bd3442a2221036c0b20b0b379924b593e78dee7c57763c71a6b54db5671069ff"
+        "bytes": 131686,
+        "sha256": "77e40caf149f5a02780733af152e43c4af1a727c5321713c68abbc5c977e7790"
       },
       {
         "path": "assets/models/tokyo-rx7.glb",
@@ -20987,10 +21012,15 @@ self.OFFLINE_CATALOG = {
         "path": "rod-space-playtime.js",
         "bytes": 9393,
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
+      },
+      {
+        "path": "tokyo-bayside.js",
+        "bytes": 7189,
+        "sha256": "5399e9f5ff47a0966154e6ce459dfcb32d64f96dbf19b88bfcd89cf22f307c5c"
       }
     ],
-    "bytes": 43857160,
-    "version": "6d37a539fac65e2e"
+    "bytes": 43868404,
+    "version": "7c60013b84e4c900"
   },
   "web_weavers": {
     "name": "Web Weavers",
@@ -21063,7 +21093,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 5943555,
-    "version": "220f52d0876a467b"
+    "version": "f000bf08c86da888"
   },
   "hood-brawlers": {
     "name": "Hood Brawlers",
@@ -21278,18 +21308,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 4749,
-        "sha256": "90c46bb45768a3bb5483e777248893a3f4426b1a41ef44ee553348b44824c10b"
+        "bytes": 5295,
+        "sha256": "44483ae516ac8763160c3f76bb8b7566c8d31da6934fdf35af85636244ae0dae"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20817,
-        "sha256": "c6c7c18e8bfc66df32ea821577ed8b8072ea8b291b5e3e32a39a014509aeae8d"
+        "bytes": 20010,
+        "sha256": "034bde425fb642b62e33a280d4013932438fd59e91b0332f22bc2994f01a216d"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 127692,
-        "sha256": "79244ff03f6ae8de649086bb845270c4fca1610d3912943896da1b7d2186a640"
+        "bytes": 131686,
+        "sha256": "77e40caf149f5a02780733af152e43c4af1a727c5321713c68abbc5c977e7790"
       },
       {
         "path": "Blackjack.html",
@@ -21443,8 +21473,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 119389,
-        "sha256": "5d8a29faac268529af7518b2914b131654c624ef207e18dcaa23d7676429e062"
+        "bytes": 123533,
+        "sha256": "8b1dd434db6cd73bf1b8ade46914343f2fa9cd0030dc393d9ccbbd8f2407d274"
       },
       {
         "path": "arcade-init.js",
@@ -21453,8 +21483,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-party.js",
-        "bytes": 56891,
-        "sha256": "ce7006b4ef8bb8490eb92b3c2e607afd12e857444403109449a3445e0a7d19d7"
+        "bytes": 56625,
+        "sha256": "9fce0a200b2565b85f6edc8baf38034ebdc956fd20503ad99b3c77bc1b3db5e9"
       },
       {
         "path": "arcade-puzzles.js",
@@ -21468,8 +21498,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade.html",
-        "bytes": 2269,
-        "sha256": "bea389b9c19c94878bd7ac94f806def5c2f3308535a69120b95dc90e032d4916"
+        "bytes": 2276,
+        "sha256": "678ea11faafe9f13a3d6fed57b084b9ad87fc2e7be370ac09520341f66debb16"
       },
       {
         "path": "assets/board-art/full-board.png",
@@ -21545,6 +21575,11 @@ self.OFFLINE_CATALOG = {
         "path": "assets/game-art/2048-game.jpg",
         "bytes": 38592,
         "sha256": "8cfe4e77a3bd4f2c661b7c6bca399691c6ac746b882a884016a2bfd72b1f43e6"
+      },
+      {
+        "path": "assets/game-art/3d-drift-bayside-cover.webp",
+        "bytes": 236560,
+        "sha256": "3be3fd0e3aebe82e29ed74c3cdda05d5e2553192bf15ac48541f6eff882f8c7d"
       },
       {
         "path": "assets/game-art/3d-drift-cover.jpg",
@@ -22377,6 +22412,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       },
       {
+        "path": "assets/uno/uno-table-background.webp",
+        "bytes": 195848,
+        "sha256": "a4f11765ec58fdfcdd47c86b45e45d1463d062d0119c22c791615db6556bb0d3"
+      },
+      {
         "path": "assets/vendor/GLTFLoader-module.js",
         "bytes": 108529,
         "sha256": "9c4bdbcc1026fbc454384cb44aed2c4bd70abd5fc0826a123add23082685746b"
@@ -22903,8 +22943,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/app.js",
-        "bytes": 136791,
-        "sha256": "5ac34674044c1ad9a06811f8cf21caaf627e047927ab3ae610d1f46dd3cf6f9e"
+        "bytes": 136998,
+        "sha256": "4783f3175702a02aa9771d1407a74d1d42c7f69b8164f8ad85f0bdd469d4f729"
       },
       {
         "path": "card-wars/assets/card-wars-home.png",
@@ -27638,8 +27678,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "card-wars/three-board.js",
-        "bytes": 33572,
-        "sha256": "542e752c6a31be779328ce066ab77c68c10ace7cdc4e33602d48569b7fea713e"
+        "bytes": 33760,
+        "sha256": "8a5f589bd651324320453e76de268dbbf1f1fe5470544f26886627182828b4d8"
       },
       {
         "path": "cards-against-boredom.html",
@@ -27753,8 +27793,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 41338,
-        "sha256": "ede1f3f286d63d0a8cc2c861468a6741821344dde4863e137ac2d7bb8bb8b03f"
+        "bytes": 41385,
+        "sha256": "9bcc3bc5f34c922d6f8153553a71f1159110610b3f8c74796a596dcbc405cef5"
       },
       {
         "path": "invincible-sandbox.html",
@@ -27923,8 +27963,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1077467,
-        "sha256": "f13986136a52db5e008623bcf5e3906885cdd7674cf08d15841ddba356b3f16b"
+        "bytes": 1079004,
+        "sha256": "de903c25a6cd7bd2c2ac97af50571f35ea06dac6eb3d0a737c18d4322318521b"
       },
       {
         "path": "offline.js",
@@ -28173,8 +28213,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 9829,
-        "sha256": "2fb4b6281842a36748c81355edb093f98039d690071148789d1100dc0a154d56"
+        "bytes": 10061,
+        "sha256": "be7d28b5222efed5af1389cc49ee4ec1a531a6c6cf1fd65d5ca11f18b09fa561"
       },
       {
         "path": "the-monthly-grind.html",
@@ -28195,6 +28235,11 @@ self.OFFLINE_CATALOG = {
         "path": "tilt_maze_runner.html",
         "bytes": 26067,
         "sha256": "c80830d72957c5f273e56f281e41ec3de0d6a1d176e31df8f84d8c2905421015"
+      },
+      {
+        "path": "tokyo-bayside.js",
+        "bytes": 7189,
+        "sha256": "5399e9f5ff47a0966154e6ce459dfcb32d64f96dbf19b88bfcd89cf22f307c5c"
       },
       {
         "path": "trackpad-scale.html",
@@ -28242,8 +28287,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 447982785,
-    "version": "81fe2fc02115bc61"
+    "bytes": 448432211,
+    "version": "c7e81ba3e814b2b6"
   },
   "backrooms": {
     "name": "The Backrooms",

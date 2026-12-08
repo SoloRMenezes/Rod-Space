@@ -5,7 +5,7 @@ html,
       min-height: 100dvh;
       margin: 0;
       overflow: hidden;
-      touch-action: none;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior: none;
     }
@@ -104,5 +104,13 @@ html,
       background: rgba(0, 0, 0, 0.55);
       filter: blur(6px);
     }
-    #minimap { position: absolute; top: 24px; right: 24px; width: 144px; height: 144px; border-radius: 50%; border: 1px solid #64748b; background: #0a101b; }
+    #minimap { position: absolute; top: auto; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: clamp(112px, 24vw, 144px); height: auto; aspect-ratio: 1; border-radius: 50%; border: 1px solid #64748b; background: #0a101b; pointer-events: none; }
     body.is-mobile-device #minimap { display: none; }
+
+    .tuning-slider { min-height: 28px; touch-action: pan-y; }
+    .tuning-slider:focus-visible, input[type="color"]:focus-visible { outline:2px solid #67e8f9; outline-offset:3px; }
+
+    #game-canvas { touch-action:none; }
+    #screens-overlay { align-items:flex-start; touch-action:pan-y; }
+    #screens-overlay > div { margin:auto; flex-shrink:0; }
+    #spec-stability-num { white-space:nowrap; }

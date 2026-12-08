@@ -120,7 +120,7 @@
           <div class="flex items-center gap-3 w-full mt-1">
             <div id="menu-car-color" class="w-10 h-10 rounded-lg border border-white/10 shadow-inner flex-shrink-0" style="background-color: #ef4444;"></div>
             <div class="flex-1">
-              <div id="menu-car-name" class="text-sm font-bold tracking-tight">Drift Spec Hachi</div>
+              <div id="menu-car-name" class="text-sm font-bold tracking-tight">VeilSide RX-7</div>
               <div id="menu-car-desc" class="text-[10px] text-neutral-400 line-clamp-1 mt-0.5">Perfect slip-angle controls for late-night city slides.</div>
             </div>
           </div>
@@ -128,7 +128,7 @@
 
         <!-- Main Buttons -->
         <div class="flex flex-col gap-3 w-full">
-          <button id="change-map" class="w-full py-3 rounded-xl border border-white/20 text-sm font-bold">CHANGE MAP · TOKYO</button>
+          <button id="change-map" class="w-full py-3 rounded-xl border border-white/20 text-sm font-bold">CHANGE MAP · BAYSIDE</button>
           <button id="btn-start" class="w-full py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-black text-lg uppercase tracking-wider shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2 italic">
             <i data-lucide="play" class="w-5 h-5 fill-current"></i>
             START RUN
@@ -159,30 +159,16 @@
           </h2>
         </div>
 
-        <!-- Car Model Carousel -->
-        <div class="flex flex-col gap-2">
-          <label class="text-[9px] font-black text-neutral-500 uppercase tracking-widest font-mono">Select Model</label>
-          <div class="flex items-center justify-between bg-neutral-900/60 rounded-xl p-4 border border-white/5">
-            <button id="carousel-prev" class="w-9 h-9 rounded-full bg-neutral-850 hover:bg-neutral-800 flex items-center justify-center border border-white/5 cursor-pointer">
-              <i data-lucide="chevron-left" class="w-4 h-4 text-white"></i>
-            </button>
-            
-            <div class="flex flex-col items-center text-center px-4 flex-1">
-              <div id="garage-car-name" class="text-base font-black text-white tracking-tight italic">Drift Spec Hachi</div>
-              <p id="garage-car-desc" class="text-[11px] text-neutral-400 mt-0.5 leading-relaxed">Perfect slip-angle controls.</p>
-            </div>
-
-            <button id="carousel-next" class="w-9 h-9 rounded-full bg-neutral-850 hover:bg-neutral-800 flex items-center justify-center border border-white/5 cursor-pointer">
-              <i data-lucide="chevron-right" class="w-4 h-4 text-white"></i>
-            </button>
-          </div>
+        <div>
+          <div id="garage-car-name" class="text-base font-black text-white">VeilSide RX-7</div>
+          <p id="garage-car-desc" class="text-xs text-neutral-400 mt-1">Two-tone RX-7 · your paint, your tune.</p>
         </div>
 
         <div id="garage-preview-model" class="rounded-xl border border-white/5" aria-label="Draggable vehicle preview"></div>
 
         <!-- Benchmark Specs Bars -->
         <div class="bg-neutral-900/40 rounded-xl p-4 border border-white/5 flex flex-col gap-3">
-          <div class="text-[9px] font-black text-neutral-500 uppercase tracking-widest font-mono">Specs Benchmark</div>
+          <div class="text-[9px] font-black text-neutral-500 uppercase tracking-widest font-mono">Vehicle Tuning</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Speed spec -->
             <div class="flex flex-col gap-1 w-full text-xs">
@@ -190,9 +176,7 @@
                 <span>Top Speed</span>
                 <span id="spec-speed-num" class="text-white">80%</span>
               </div>
-              <div class="h-1.5 bg-neutral-850 rounded-full overflow-hidden">
-                <div id="spec-speed-bar" class="h-full bg-white" style="width: 80%"></div>
-              </div>
+              <input id="tune-speed" class="tuning-slider w-full accent-cyan-300 cursor-pointer" type="range" min=".65" max="1.6" step=".01" value=".98" aria-label="Top speed">
             </div>
             <!-- Accel spec -->
             <div class="flex flex-col gap-1 w-full text-xs">
@@ -200,9 +184,7 @@
                 <span>Acceleration</span>
                 <span id="spec-accel-num" class="text-white">65%</span>
               </div>
-              <div class="h-1.5 bg-neutral-850 rounded-full overflow-hidden">
-                <div id="spec-accel-bar" class="h-full bg-white" style="width: 65%"></div>
-              </div>
+              <input id="tune-accel" class="tuning-slider w-full accent-cyan-300 cursor-pointer" type="range" min=".008" max=".035" step=".001" value=".017" aria-label="Acceleration">
             </div>
             <!-- Drift spec -->
             <div class="flex flex-col gap-1 w-full text-xs">
@@ -210,9 +192,7 @@
                 <span>Drift Handling</span>
                 <span id="spec-drift-num" class="text-white">95%</span>
               </div>
-              <div class="h-1.5 bg-neutral-850 rounded-full overflow-hidden">
-                <div id="spec-drift-bar" class="h-full bg-white" style="width: 95%"></div>
-              </div>
+              <input id="tune-drift" class="tuning-slider w-full accent-cyan-300 cursor-pointer" type="range" min=".25" max="1.05" step=".01" value=".55" aria-label="Drift handling">
             </div>
             <!-- Stability spec -->
             <div class="flex flex-col gap-1 w-full text-xs">
@@ -220,26 +200,24 @@
                 <span>Slide Stability</span>
                 <span id="spec-stability-num" class="text-white">5 / 5</span>
               </div>
-              <div class="h-1.5 bg-neutral-850 rounded-full overflow-hidden">
-                <div id="spec-stability-bar" class="h-full bg-white" style="width: 100%"></div>
-              </div>
+              <input id="tune-stability" class="tuning-slider w-full accent-cyan-300 cursor-pointer" type="range" min="1" max="10" step="1" value="6" aria-label="Slide stability: 1 loose, 10 grippy">
             </div>
           </div>
         </div>
 
-        <!-- Custom Color Preset Palette -->
         <div class="flex flex-col gap-3">
-          <div class="flex justify-between items-center">
-            <label class="text-[9px] font-black text-neutral-500 uppercase tracking-widest font-mono">Paint Color</label>
-            <div class="flex items-center gap-2">
-              <span id="paint-hex" class="text-xs font-mono text-neutral-400">#EF4444</span>
-              <input id="paint-picker" type="color" value="#ef4444" class="w-6 h-6 rounded-md bg-transparent border-0 cursor-pointer">
-            </div>
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex flex-col gap-2 text-xs text-neutral-300">Colour 1 · orange panels
+              <input id="paint-picker" type="color" value="#e76c00" class="w-full h-11 cursor-pointer" aria-label="Colour 1 orange body panels">
+              <span id="paint-hex" class="font-mono text-neutral-400">#E76C00</span>
+            </label>
+            <label class="flex flex-col gap-2 text-xs text-neutral-300">Colour 2 · black bodywork
+              <input id="paint-picker-2" type="color" value="#080808" class="w-full h-11 cursor-pointer" aria-label="Colour 2 black bodywork">
+              <span id="paint-hex-2" class="font-mono text-neutral-400">#080808</span>
+            </label>
           </div>
-          <!-- Grid of preset swatches -->
-          <div id="color-presets-grid" class="grid grid-cols-9 gap-1.5">
-            <!-- Generated swatches -->
-          </div>
+          <p id="paint-target" class="text-xs text-neutral-400">Swatches apply to Colour 1</p>
+          <div id="color-presets-grid" class="grid grid-cols-9 gap-1.5"></div>
         </div>
 
         <div class="flex flex-col gap-2">
@@ -316,7 +294,7 @@
   </div>
 
   <!-- Sound/Synthesizer Engine & Physics Simulation Script -->
-  <script type="module" src="./3d_drift_racer.js?v=20261207-sync"></script>
+  <script type="module" src="./3d_drift_racer.js?v=20261208-bayside-hud"></script>
   <script src="rod-space-app-menu.js"></script>
 <script defer src="rod-space-playtime.js" data-game="3d-drift"></script>
 </body>

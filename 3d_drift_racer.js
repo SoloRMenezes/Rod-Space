@@ -1,21 +1,22 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
+import { createBaysideWorld } from './tokyo-bayside.js';
 
 let rx7Template=null;
 const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb').then(gltf=>{
-  const rx7Template=gltf.scene;
-  const bounds=new THREE.Box3().setFromObject(rx7Template);
+  const model=gltf.scene;
+  const bounds=new THREE.Box3().setFromObject(model);
   const size=bounds.getSize(new THREE.Vector3());
-  if(size.x>size.z)rx7Template.rotation.y=Math.PI/2;
-  rx7Template.updateMatrixWorld(true);
-  const aligned=new THREE.Box3().setFromObject(rx7Template);
+  if(size.x>size.z)model.rotation.y=Math.PI/2;
+  model.updateMatrixWorld(true);
+  const aligned=new THREE.Box3().setFromObject(model);
   const scale=4.2/aligned.getSize(new THREE.Vector3()).z;
-  rx7Template.scale.multiplyScalar(scale);
-  rx7Template.updateMatrixWorld(true);
-  const fitted=new THREE.Box3().setFromObject(rx7Template);
+  model.scale.multiplyScalar(scale);
+  model.updateMatrixWorld(true);
+  const fitted=new THREE.Box3().setFromObject(model);
   const centre=fitted.getCenter(new THREE.Vector3());
-  rx7Template.position.sub(new THREE.Vector3(centre.x,fitted.min.y,centre.z));
-  return rx7Template;
+  model.position.sub(new THREE.Vector3(centre.x,fitted.min.y,centre.z));
+  return model;
 }).catch(error=>{
   console.error('RX-7 model could not load',error);
   return null;
@@ -298,52 +299,38 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     const audio = new SoundEngine();
 
     // --- 2. Game Configurations & Data Models ---
-    const CAR_ARCHETYPES = [
-      {
-        id: 'drift_king',
-        name: 'Drift Spec Hachi',
-        description: 'Balanced street coupe with fast rotation and forgiving slides.',
-        color: '#ef4444', // Vibrant Premium Cherry Crimson
-        topSpeed: 0.98,
-        acceleration: 0.017,
-        driftHandling: 0.55,
-        stability: 6,
-        scale: { x: 1.0, y: 0.95, z: 1.0 }
-      },
-      {
-        id: 'speed_demon',
-        name: 'GT Supercharged',
-        description: 'Fast highway build. Huge speed, heavier turn-in, big recovery boost.',
-        color: '#f59e0b', // Glowing Sunset Gold/Orange
-        topSpeed: 1.34,
-        acceleration: 0.026,
-        driftHandling: 0.34,
-        stability: 4,
-        scale: { x: 1.05, y: 0.9, z: 1.18 }
-      },
-      {
-        id: 'urban_tank',
-        name: 'V8 Cyber Truck',
-        description: 'Wide heavy chassis. Slow launch, high stability, pushes through cones.',
-        color: '#64748b', // Cyber Slate Steel
-        topSpeed: 0.82,
-        acceleration: 0.011,
-        driftHandling: 0.28,
-        stability: 8,
-        scale: { x: 1.24, y: 1.16, z: 1.25 }
-      },
-      {
-        id: 'hyper_boost',
-        name: 'Quantum EV',
-        description: 'Light electric sprint car. Snappy launch, twitchy slides, quick refill.',
-        color: '#f3f4f6', // Pearl White
-        topSpeed: 1.12,
-        acceleration: 0.031,
-        driftHandling: 0.48,
-        stability: 3,
-        scale: { x: 0.88, y: 0.82, z: 0.94 }
-      }
-    ];
+    const CAR_ARCHETYPES = [{
+      id: 'drift_king', name: 'VeilSide RX-7',
+      description: 'Two-tone RX-7 · your paint, your tune.',
+      topSpeed: .98, acceleration: .017, driftHandling: .55, stability: 6,
+      scale: {x:1,y:.95,z:1}
+    }];
+
+    function paintRx7(root) {
+      if (!root) return;
+      root.traverse(object => {
+        if (!object.isMesh) return;
+        for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
+          if (mat.name === 'paint_2') mat.color.set(state.customCarColor);
+          if (mat.name === 'paint') mat.color.set(state.secondaryCarColor);
+        }
+      });
+    }
+
+    function clonePaintedRx7() {
+      const clone = rx7Template.clone(true), paints = new Map();
+      clone.traverse(object => {
+        if (!object.isMesh) return;
+        const material = mat => {
+          if (mat.name !== 'paint' && mat.name !== 'paint_2') return mat;
+          if (!paints.has(mat)) paints.set(mat, mat.clone());
+          return paints.get(mat);
+        };
+        object.material = Array.isArray(object.material) ? object.material.map(material) : material(object.material);
+      });
+      paintRx7(clone);
+      return clone;
+    }
 
     const COLOR_PRESETS = [
       '#ef4444', // Premium Crimson Red
@@ -366,7 +353,8 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       cameraZoom: 1.65,
       zoomSensitivity: 2,
       selectedArchetypeIndex: 0,
-      customCarColor: '#ef4444',
+      customCarColor: '#e76c00',
+      secondaryCarColor: '#080808',
       isMuted: false,
 
 
@@ -383,10 +371,17 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     const storageKey = 'tokyo-drifter-records';
 
     state.brightness = 100;
-    state.selectedMap = "tokyo";
+    state.selectedMap = "bayside";
     function loadRecords() {
       try {
         const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        if (/^#[0-9a-f]{6}$/i.test(saved.paint1 || '')) state.customCarColor = saved.paint1;
+        if (/^#[0-9a-f]{6}$/i.test(saved.paint2 || '')) state.secondaryCarColor = saved.paint2;
+        if (saved.tuning && typeof saved.tuning === 'object') {
+          for (const [key,min,max] of [['topSpeed',.65,1.6],['acceleration',.008,.035],['driftHandling',.25,1.05],['stability',1,10]]) {
+            if (Number.isFinite(saved.tuning[key])) CAR_ARCHETYPES[0][key] = THREE.MathUtils.clamp(saved.tuning[key],min,max);
+          }
+        }
         if (Number.isFinite(saved.brightness)) state.brightness = THREE.MathUtils.clamp(saved.brightness, 70, 180);
         if (Number.isFinite(saved.zoomSensitivity)) state.zoomSensitivity = THREE.MathUtils.clamp(saved.zoomSensitivity, 1, 4);
       } catch (e) {
@@ -395,6 +390,8 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
 
     function saveRecords() {
       try { localStorage.setItem(storageKey, JSON.stringify({
+        paint1: state.customCarColor, paint2: state.secondaryCarColor,
+        tuning: {topSpeed:CAR_ARCHETYPES[0].topSpeed,acceleration:CAR_ARCHETYPES[0].acceleration,driftHandling:CAR_ARCHETYPES[0].driftHandling,stability:CAR_ARCHETYPES[0].stability},
         brightness: state.brightness,
         zoomSensitivity: state.zoomSensitivity
       })); } catch (_) { /* Private browsing must not interrupt a run. */ }
@@ -1046,6 +1043,10 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       for (let j = 0; j < 3; j++) staticBox(4, 1, 1.4, -10, 0.5 + j, 0, j % 2 ? palette.white : practicePaint[i % 3], station);
     }
 
+    const bayside = createBaysideWorld(roadSurfaceY);
+    scene.add(bayside.group);
+    scene.userData.bayside = {radius:bayside.radius, roadWidth:bayside.roadWidth, buildings:bayside.buildings.length};
+
     // Query nearby geometry rather than scanning the entire city each frame.
     const collisionGrid = new Map();
     const collisionCellSize = 32;
@@ -1064,6 +1065,7 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       }
     });
     function findCarCollision(x, z, yaw) {
+      if (state.selectedMap === 'bayside') return bayside.colliders.find(c => colliderOverlapsCar(c,x,z,yaw)) || null;
       if (worldBoundary && colliderOverlapsCar(worldBoundary, x, z, yaw)) return worldBoundary;
       if (state.selectedMap === "training") return null;
       const radius = Math.hypot(Math.max(Math.abs(carFootprint.min.x), Math.abs(carFootprint.max.x)), Math.max(Math.abs(carFootprint.min.z), Math.abs(carFootprint.max.z)));
@@ -1180,14 +1182,16 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     }
     bottleSpots.forEach(spot => { spot.map = 'tokyo'; });
     const practiceBottleSpots = [];
-    for (let attempt = 0; attempt < 1600 && practiceBottleSpots.length < 16; attempt++) {
-      const rotation = Math.random() * Math.PI * 2, radius = Math.sqrt(Math.random()) * 405;
-      const x = Math.cos(rotation) * radius, z = Math.sin(rotation) * radius;
-      if (radius < 28 || practiceBottleSpots.some(p => Math.hypot(p.x-x, p.z-z) < 55)) continue;
-      practiceBottleSpots.push({ x, z, rotation, map: 'training' });
+    for (let x = -392; x <= 392; x += 56) for (let z = -392; z <= 392; z += 56) {
+      if (Math.hypot(x,z) > 414) continue;
+      practiceBottleSpots.push({x,z,rotation:cityRandom()*Math.PI*2,map:'training'});
+    }
+    for (let i=0;i<64;i++) {
+      const a=i/64*Math.PI*2;
+      practiceBottleSpots.push({x:Math.cos(a)*439,z:Math.sin(a)*439,rotation:a,map:'training'});
     }
     let bottleId = 0;
-    [...bottleSpots, ...practiceBottleSpots].forEach(spot => {
+    [...bottleSpots, ...practiceBottleSpots, ...bayside.bottles].forEach(spot => {
       const mesh = createNitroBottle();
       mesh.position.set(spot.x, 1.05, spot.z);
       mesh.rotation.y = spot.rotation;
@@ -1389,10 +1393,12 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       pipe.rotateX(Math.PI / 2);
       pipe.position.set(0.45 * sc.x, 0.22 * sc.y, -1.6 * sc.z);
       const flame = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.85, 10), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.88 }));
+      flame.userData.isBoostFlame = true;
       flame.rotateX(-Math.PI / 2);
       flame.position.set(0.45 * sc.x, 0.22 * sc.y, -2.08 * sc.z);
       flame.visible = false;
       const flameCore = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.58, 8), new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.95 }));
+      flameCore.userData.isBoostFlame = true;
       flameCore.rotateX(-Math.PI / 2);
       flameCore.position.set(0, 0, -0.1 * sc.z);
       flame.add(flameCore);
@@ -1436,9 +1442,36 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       if(rx7Template){
         bodyGroup.visible=false;
         carWheels.forEach(wheel=>{wheel.parent.visible=false;});
-        const importedCar=rx7Template.clone(true);
+        const importedCar=clonePaintedRx7();
         importedCar.name='VeilSide RX-7';
+        importedCar.updateMatrixWorld(true);
+        const rx7Bounds=new THREE.Box3().setFromObject(importedCar);
+        const rx7Size=rx7Bounds.getSize(new THREE.Vector3());
         carGroup.add(importedCar);
+        // The fallback body is hidden for the RX-7, so its exhaust flame
+        // must live beside the imported model instead of inside that body.
+        const flameLength=1.25;
+        const rx7Flame=new THREE.Mesh(
+          new THREE.ConeGeometry(0.21,flameLength,12),
+          new THREE.MeshBasicMaterial({color:0x26d9ff,transparent:true,opacity:.98,depthWrite:false})
+        );
+        rx7Flame.userData.isBoostFlame=true;
+        rx7Flame.rotation.x=-Math.PI/2;
+        rx7Flame.position.set(
+          rx7Bounds.getCenter(new THREE.Vector3()).x+rx7Size.x*.24,
+          rx7Bounds.min.y+rx7Size.y*.3,
+          rx7Bounds.min.z-flameLength/2-.025
+        );
+        const rx7FlameCore=new THREE.Mesh(
+          new THREE.ConeGeometry(.085,.82,10),
+          new THREE.MeshBasicMaterial({color:0xe9fcff,transparent:true,opacity:1,depthWrite:false})
+        );
+        rx7FlameCore.userData.isBoostFlame=true;
+        rx7FlameCore.rotation.x=-Math.PI/2;
+        rx7FlameCore.position.z=-.12;
+        rx7Flame.add(rx7FlameCore);
+        carGroup.add(rx7Flame);
+        exhaustFlames=[rx7Flame];
       }
 
       // Derive the driving footprint from the actual model, excluding boost fire.
@@ -1451,7 +1484,7 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
           if(!visible.visible)return;
           visible=visible.parent;
         }
-        if (!part.isMesh || part === flame || part === flameCore) return;
+        if (!part.isMesh || part.userData.isBoostFlame) return;
         part.geometry.computeBoundingBox();
         const localBounds = part.geometry.boundingBox.clone().applyMatrix4(
           new THREE.Matrix4().multiplyMatrices(inverseCar, part.matrixWorld)
@@ -1528,7 +1561,7 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     }
 
     function createGaragePreviewCar(arch, colorHex) {
-      if(rx7Template)return rx7Template.clone(true);
+      if(rx7Template)return clonePaintedRx7();
       const group = new THREE.Group();
       const sc = arch.scale;
       const paintColor = new THREE.Color(colorHex);
@@ -1630,13 +1663,18 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     }
 
     function resetCarToStart() {
-      const p = state.selectedMap === "training" ? new THREE.Vector3() : trackCurve.getPointAt(0);
+      const p = state.selectedMap === "training" ? new THREE.Vector3() : state.selectedMap === "bayside" ? new THREE.Vector3(0,0,-580) : trackCurve.getPointAt(0);
       const tang = trackCurve.getTangentAt(0).normalize();
       carGroup.position.copy(p);
       carGroup.position.y = roadSurfaceY + 0.04 * vehicleScale;
-      carGroup.rotation.set(0, Math.atan2(tang.x, tang.z), 0);
+      carGroup.rotation.set(0, state.selectedMap === "bayside" ? 0 : Math.atan2(tang.x, tang.z), 0);
       velocity.set(0, 0, 0);
       state.currentSpeed = 0;
+      if (state.isGameRunning) {
+        const offset = new THREE.Vector3(0,2.15*state.cameraZoom,-6.3*state.cameraZoom).applyQuaternion(carGroup.quaternion);
+        camera.position.copy(carGroup.position).add(offset);
+        camera.lookAt(carGroup.position.x,carGroup.position.y+.65*vehicleScale,carGroup.position.z);
+      }
     }
 
     // --- Dynamic Physics Engine & Particles ---
@@ -1815,9 +1853,9 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
 
     function applyBrightness() {
       const level = state.brightness / 100;
-      const day = state.selectedMap === 'training';
-      ambient.intensity = (day ? 1.1 : 0.65) * level; hemi.intensity = (day ? 0.8 : 0.42) * level; sun.intensity = (day ? 1.3 : 0.7) * level;
-      scene.background.setHex(day ? 0xb8d5e8 : bgColor); scene.fog.color.copy(scene.background); scene.fog.density = day ? 0.00065 : 0.00165;
+      const day = state.selectedMap === 'training', bay = state.selectedMap === 'bayside';
+      ambient.intensity = (day ? 1.1 : bay ? .9 : .65) * level; hemi.intensity = (day ? .8 : bay ? .85 : .42) * level; sun.intensity = (day ? 1.3 : bay ? 1.4 : .7) * level; sun.color.setHex(bay ? 0xffd5aa : 0xeaf3ff);
+      scene.background.setHex(day ? 0xb8d5e8 : bay ? 0x7d9bac : bgColor); scene.fog.color.copy(scene.background); scene.fog.density = day ? .00065 : bay ? .00065 : .00165;
       document.getElementById('brightness').value = state.brightness;
       document.getElementById('brightness-value').textContent = `${state.brightness}%`;
     }
@@ -1826,28 +1864,33 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     applyBrightness();
     refreshMenuRecords();
 
-    // Dynamic Swatches generation
+    let activePaint = 1;
+    function updatePaintControls() {
+      for (const [index,color] of [[1,state.customCarColor],[2,state.secondaryCarColor]]) {
+        document.getElementById(index === 1 ? 'paint-picker' : 'paint-picker-2').value = color;
+        document.getElementById(index === 1 ? 'paint-hex' : 'paint-hex-2').textContent = color.toUpperCase();
+      }
+      document.getElementById('paint-target').textContent = 'Swatches apply to Colour ' + activePaint;
+      document.getElementById('menu-car-color').style.backgroundColor=state.customCarColor;
+      document.getElementById('menu-car-name').textContent=CAR_ARCHETYPES[0].name;
+      document.getElementById('menu-car-desc').textContent=CAR_ARCHETYPES[0].description;
+      paintRx7(carGroup); paintRx7(garagePreviewCar); renderGaragePreview(true);
+      saveRecords();
+    }
+    for (const index of [1,2]) {
+      const picker = document.getElementById(index === 1 ? 'paint-picker' : 'paint-picker-2');
+      picker.onfocus = () => {activePaint=index;document.getElementById('paint-target').textContent='Swatches apply to Colour '+index};
+      picker.oninput = e => {
+        activePaint=index;
+        state[index === 1 ? 'customCarColor' : 'secondaryCarColor'] = e.target.value;
+        updatePaintControls();
+      };
+    }
     const swatchesGrid = document.getElementById('color-presets-grid');
     COLOR_PRESETS.forEach(color => {
-      const btn = document.createElement('button');
-      btn.className = 'aspect-square rounded-lg border border-white/10 flex items-center justify-center cursor-pointer transition-transform active:scale-90';
-      btn.style.backgroundColor = color;
-      btn.onclick = () => {
-        state.customCarColor = color;
-        document.getElementById('paint-hex').innerText = color.toUpperCase();
-        document.getElementById('paint-picker').value = color;
-        rebuildCar(CAR_ARCHETYPES[state.selectedArchetypeIndex].id, color);
-      };
-      swatchesGrid.appendChild(btn);
+      const btn=document.createElement('button');btn.type='button';btn.className='aspect-square rounded-lg border border-white/10 cursor-pointer';btn.style.backgroundColor=color;btn.setAttribute('aria-label','Paint selected region '+color);
+      btn.onclick=()=>{state[activePaint===1?'customCarColor':'secondaryCarColor']=color;updatePaintControls()};swatchesGrid.appendChild(btn);
     });
-
-    // Color picker mapping
-    document.getElementById('paint-picker').oninput = (e) => {
-      const color = e.target.value;
-      state.customCarColor = color;
-      document.getElementById('paint-hex').innerText = color.toUpperCase();
-      rebuildCar(CAR_ARCHETYPES[state.selectedArchetypeIndex].id, color);
-    };
 
     document.getElementById('zoom-sensitivity').oninput = (e) => {
       state.zoomSensitivity = Number(e.target.value);
@@ -1855,43 +1898,25 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       saveRecords();
     };
 
-    // Update garage carousel UI info
-    function updateGarageCarousel() {
-      const arch = CAR_ARCHETYPES[state.selectedArchetypeIndex];
-      document.getElementById('garage-car-name').innerText = arch.name;
-      document.getElementById('garage-car-desc').innerText = arch.description;
-
-      // Spec values (0 to 100 scale)
-      const speedPct = Math.min(100, Math.round((arch.topSpeed / 1.35) * 100));
-      const accelPct = Math.min(100, Math.round((arch.acceleration / 0.032) * 100));
-      const driftPct = Math.min(100, Math.round((arch.driftHandling / 1.1) * 100));
-
-      document.getElementById('spec-speed-num').innerText = `${speedPct}%`;
-      document.getElementById('spec-speed-bar').style.width = `${speedPct}%`;
-
-      document.getElementById('spec-accel-num').innerText = `${accelPct}%`;
-      document.getElementById('spec-accel-bar').style.width = `${accelPct}%`;
-
-      document.getElementById('spec-drift-num').innerText = `${driftPct}%`;
-      document.getElementById('spec-drift-bar').style.width = `${driftPct}%`;
-
-      document.getElementById('spec-stability-num').innerText = `${arch.stability} / 8`;
-      document.getElementById('spec-stability-bar').style.width = `${(arch.stability / 8) * 100}%`;
-
-      rebuildCar(arch.id, state.customCarColor);
+    function updateGarageControls() {
+      const arch=CAR_ARCHETYPES[0];
+      document.getElementById('garage-car-name').textContent=arch.name;
+      document.getElementById('garage-car-desc').textContent=arch.description;
+      for(const [id,key] of [['speed','topSpeed'],['accel','acceleration'],['drift','driftHandling'],['stability','stability']]) document.getElementById('tune-'+id).value=arch[key];
+      updateTuningLabels();
+      rebuildCar(arch.id,state.customCarColor);
+      updatePaintControls();
     }
-
-    // --- Carousel Event Observers ---
-    document.getElementById('carousel-prev').onclick = () => {
-      state.selectedArchetypeIndex = (state.selectedArchetypeIndex - 1 + CAR_ARCHETYPES.length) % CAR_ARCHETYPES.length;
-      updateGarageCarousel();
-      audio.playCollect();
-    };
-    document.getElementById('carousel-next').onclick = () => {
-      state.selectedArchetypeIndex = (state.selectedArchetypeIndex + 1) % CAR_ARCHETYPES.length;
-      updateGarageCarousel();
-      audio.playCollect();
-    };
+    function updateTuningLabels() {
+      const arch=CAR_ARCHETYPES[0];
+      document.getElementById('spec-speed-num').textContent=Math.round(arch.topSpeed*230)+' km/h';
+      document.getElementById('spec-accel-num').textContent=Math.round(arch.acceleration/.035*100)+'%';
+      document.getElementById('spec-drift-num').textContent=Math.round(arch.driftHandling*100)+'%';
+      document.getElementById('spec-stability-num').textContent=arch.stability+' / 10';
+    }
+    for(const [id,key] of [['speed','topSpeed'],['accel','acceleration'],['drift','driftHandling'],['stability','stability']]) {
+      document.getElementById('tune-'+id).oninput=e=>{CAR_ARCHETYPES[0][key]=Number(e.target.value);updateTuningLabels();saveRecords()};
+    }
 
     // Screen navigation clicks
     document.getElementById('btn-goto-garage').onclick = () => showScreen('garage');
@@ -2292,19 +2317,16 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
         carWheels.forEach(w => w.rotation.x += state.currentSpeed * 2.5);
 
         // Exhaust turbo fire
-        if (exhaustFlames.length > 0) {
-          exhaustFlames[0].visible = isTurbo;
-          if (exhaustFlames[0].visible) {
-            const s = 0.8 + Math.random() * 0.4;
-            exhaustFlames[0].scale.set(s, s * 1.5, s);
-          }
-        }
+        exhaustFlames.forEach(flame=>{
+          flame.visible=isTurbo;
+          if(isTurbo){const s=.9+Math.random()*.55;flame.scale.set(s,s*1.35,s);}
+        });
 
         // 2. SLIP-ANGLE & DRIFT DETECTOR
         heading.set(0, 0, 1).applyQuaternion(carGroup.quaternion);
         targetVel.copy(heading).multiplyScalar(state.currentSpeed);
 
-        const slip = 0.042 + (1 - Math.min(arch.driftHandling, 1)) * 0.052;
+        const slip = (0.042 + (1 - Math.min(arch.driftHandling, 1)) * 0.052) * (.65 + arch.stability * .075);
         velocity.lerp(targetVel, smooth(isShift ? slip * 0.42 : slip));
 
         const movingForward = state.currentSpeed >= 0;
@@ -2378,14 +2400,18 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
         // Pickups use ground-plane distance so bobbing never changes reach.
         collectibles.forEach(col => {
           if (col.map !== state.selectedMap) return;
+          const inView = Math.hypot(carGroup.position.x-col.mesh.position.x,carGroup.position.z-col.mesh.position.z) < (isMobileDevice ? 170 : 230);
+          col.mesh.visible = inView && !col.collected;
+          col.ring.visible = inView;
           if (col.collected) {
             col.respawnRemaining = Math.max(0, col.respawnRemaining - dt);
             const respawnSeconds=(col.map==='training'?30000:nitroBottleRespawnMs)/1000;
             col.ring.material.opacity = 0.05 + 0.15 * (1 - col.respawnRemaining / respawnSeconds);
             if (col.respawnRemaining > 0) return;
             col.collected = false;
-            col.mesh.visible = true;
+            col.mesh.visible = inView;
           }
+          if (!inView) return;
           col.mesh.rotation.y += dt * 1.15;
           col.mesh.position.y = 1.05 + Math.sin(runTime * 2.4 + col.phase) * 0.3;
           col.ring.material.opacity = 0.28 + Math.sin(runTime * 2.4 + col.phase) * 0.08;
@@ -2404,7 +2430,7 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
 
         // Obstacle cones physics
         obstacles.forEach(o => {
-          if (state.selectedMap === "training") return;
+          if (state.selectedMap !== "tokyo") return;
           if (!o.hit && !o.settled && colliderOverlapsCar({ type: 'circle', x: o.mesh.position.x, z: o.mesh.position.z, radius: 0.35 }, carGroup.position.x, carGroup.position.z, carGroup.rotation.y)) {
             // hit cone
             o.hit = true;
@@ -2443,8 +2469,8 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
         carWheels.forEach(w => w.rotation.x += 0.01);
 
         // Orbital camera spin
-        camera.position.set(12 * Math.cos(now * 0.0003), 4.2, 12 * Math.sin(now * 0.0003));
-        camera.lookAt(0, 0.5, 0);
+        camera.position.set(carGroup.position.x+12*Math.cos(now*.0003),carGroup.position.y+4.2,carGroup.position.z+12*Math.sin(now*.0003));
+        camera.lookAt(carGroup.position.x,carGroup.position.y+.5,carGroup.position.z);
       } else {
         // Update Chase/Cockpit following mode camera
         lookTarget.copy(carGroup.position);
@@ -2536,36 +2562,44 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     baseMap.fillStyle = '#446d52'; citySummary.parks.forEach(p => baseMap.fillRect(p.x - 21, p.z - 21, 42, 42));
     baseMap.fillStyle = '#111923'; citySummary.parkingLots.forEach(p => baseMap.fillRect(p.x - 22, p.z - 22, 44, 44));
     baseMap.fillStyle = '#f08062'; baseMap.beginPath(); baseMap.arc(0, 0, 16, 0, Math.PI * 2); baseMap.fill(); baseMap.restore();
+    const bayMini=document.createElement('canvas');bayMini.width=bayMini.height=320;
+    const bm=bayMini.getContext('2d');bm.fillStyle='#264b62';bm.fillRect(0,0,320,320);bm.drawImage(bayside.surfaceCanvas,0,0,320,320);
+    bm.save();bm.translate(160,160);bm.scale(320/1520,320/1520);bm.fillStyle='#cad2d5';bayside.buildings.forEach(b=>bm.fillRect(b.x-b.w/2,b.z-b.d/2,b.w,b.d));bm.restore();
     let lastMinimapFrame = 0;
     function drawMinimap(now) {
       if (isMobileDevice || !state.isGameRunning || now - lastMinimapFrame < 80) return;
-      lastMinimapFrame = now; mini.clearRect(0, 0, 320, 320); if (state.selectedMap === "tokyo") mini.drawImage(miniBase, 0, 0); else { mini.fillStyle = "#ddd9cd"; mini.fillRect(0, 0, 320, 320); mini.beginPath(); mini.arc(160, 160, 439 * 0.31, 0, Math.PI * 2); mini.strokeStyle = "#35383a"; mini.lineWidth = 22 * 0.31; mini.stroke(); }
+      lastMinimapFrame = now; mini.clearRect(0, 0, 320, 320); if (state.selectedMap === "bayside") mini.drawImage(bayMini,0,0); else if (state.selectedMap === "tokyo") mini.drawImage(miniBase, 0, 0); else { mini.fillStyle = "#ddd9cd"; mini.fillRect(0, 0, 320, 320); mini.beginPath(); mini.arc(160, 160, 439 * 0.31, 0, Math.PI * 2); mini.strokeStyle = "#35383a"; mini.lineWidth = 22 * 0.31; mini.stroke(); }
       mini.fillStyle = '#ffffff'; mini.font = 'bold 22px sans-serif'; mini.textAlign = 'center'; mini.fillText('N', 160, 23);
-      mini.save(); mini.translate(160 + carGroup.position.x * 0.31, 160 + carGroup.position.z * 0.31); mini.rotate(-carGroup.rotation.y);
+      const mapScale=state.selectedMap === "bayside" ? 320/1520 : .31;
+      mini.save(); mini.translate(160 + carGroup.position.x * mapScale, 160 + carGroup.position.z * mapScale); mini.rotate(-carGroup.rotation.y);
       mini.beginPath(); mini.moveTo(0, 10); mini.lineTo(-7, -7); mini.lineTo(0, -3); mini.lineTo(7, -7); mini.closePath(); mini.fillStyle = '#67e8f9'; mini.strokeStyle = '#000'; mini.lineWidth = 2; mini.fill(); mini.stroke(); mini.restore();
     }
 
-    document.getElementById('change-map').onclick = () => {
-      state.selectedMap = state.selectedMap === 'tokyo' ? 'training' : 'tokyo';
-      const city = state.selectedMap === 'tokyo';
-      tokyoMeshes.forEach(mesh => { mesh.visible = city; });
-      trainingGround.visible = trainingEdge.visible = practiceScenery.visible = !city;
-      applyBrightness(); sakuraSystem.visible = city;
-      collectibles.forEach(c => { c.mesh.visible = c.map === state.selectedMap && !c.collected; c.ring.visible = c.map === state.selectedMap; });
-      obstacles.forEach(o => { o.mesh.visible = city; });
-      document.getElementById('change-map').textContent = 'CHANGE MAP · ' + (city ? 'TOKYO' : 'BLANK PRACTICE');
+    function applyMap() {
+      const city=state.selectedMap==='tokyo',training=state.selectedMap==='training';
+      tokyoMeshes.forEach(mesh=>{mesh.visible=city});
+      trainingGround.visible=trainingEdge.visible=practiceScenery.visible=training;
+      bayside.group.visible=state.selectedMap==='bayside';
+      applyBrightness();sakuraSystem.visible=city;
+      collectibles.forEach(c=>{c.mesh.visible=c.map===state.selectedMap&&!c.collected;c.ring.visible=c.map===state.selectedMap});
+      obstacles.forEach(o=>{o.mesh.visible=city});
+      document.getElementById('change-map').textContent='CHANGE MAP · '+({bayside:'BAYSIDE',tokyo:'TOKYO',training:'BLANK SLATE'}[state.selectedMap]);
       resetCarToStart();
+    }
+    document.getElementById('change-map').onclick=()=>{
+      const maps=['bayside','tokyo','training'];state.selectedMap=maps[(maps.indexOf(state.selectedMap)+1)%maps.length];applyMap();
     };
     // --- 6. Initialization Entry Point ---
     rebuildCar(CAR_ARCHETYPES[0].id, state.customCarColor);
     rx7TemplateReady.then(model=>{
       if(!model || !carGroup.parent) return;
       rx7Template=model;
-      if(state.selectedArchetypeIndex===0 && state.customCarColor==='#ef4444') {
-        rebuildCar(CAR_ARCHETYPES[0].id, state.customCarColor);
-      }
+      rebuildCar(CAR_ARCHETYPES[state.selectedArchetypeIndex].id,state.customCarColor);
+      updateGarageControls();
+      renderGaragePreview(true);
     });
-    updateGarageCarousel();
+    updateGarageControls();
+    applyMap();
     showScreen('main-menu');
     lucide.createIcons();
 
