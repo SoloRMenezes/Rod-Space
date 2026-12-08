@@ -81,9 +81,23 @@ const cards = [...html.matchAll(/<div[^>]+class="card-container"[\s\S]*?<\/div>\
     rarity: "common",
     playable: typeIndex === 0,
     collectible: typeIndex !== 3,
-    image: `assets/cards/database/${imageName}`,
+    image: `assets/cards/database/${imageName.replace(/\.(?:png|jpe?g)$/i, ".webp")}`,
     sourceImage: `https://carddweeb.com${sourceImage}`
   };
+});
+const sourceNames = cards.map((card) => decodeURIComponent(new URL(card.sourceImage).pathname.split("/").pop()));
+const sourceStemCounts = new Map();
+for (const name of sourceNames) {
+  const stem = name.replace(/\.[^.]+$/, "");
+  sourceStemCounts.set(stem, (sourceStemCounts.get(stem) || 0) + 1);
+}
+cards.forEach((card, index) => {
+  const name = sourceNames[index];
+  const stem = name.replace(/\.[^.]+$/, "");
+  if (sourceStemCounts.get(stem) > 1) {
+    const extension = path.extname(name).slice(1).toLowerCase();
+    card.image = `assets/cards/database/${stem}-${extension}.webp`;
+  }
 });
 
 const outputDirectory = path.resolve("assets/data");

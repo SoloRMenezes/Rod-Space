@@ -1,5 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+
+const execFileAsync = promisify(execFile);
 
 const cards = JSON.parse(await fs.readFile("assets/data/card-database.json", "utf8"));
 await fs.mkdir("assets/cards/database", { recursive: true });
@@ -15,7 +19,13 @@ async function worker() {
     } catch {}
     const response = await fetch(card.sourceImage);
     if (!response.ok) throw new Error(`${response.status} ${card.sourceImage}`);
-    await fs.writeFile(card.image, Buffer.from(await response.arrayBuffer()));
+    const sourcePath = `${card.image}.source`;
+    try {
+      await fs.writeFile(sourcePath, Buffer.from(await response.arrayBuffer()));
+      await execFileAsync("cwebp", ["-quiet", "-q", "82", "-m", "6", sourcePath, "-o", card.image]);
+    } finally {
+      await fs.rm(sourcePath, { force: true });
+    }
     downloaded += 1;
     if (downloaded % 50 === 0) console.log(`Downloaded ${downloaded} images...`);
   }
