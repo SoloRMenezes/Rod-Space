@@ -1918,8 +1918,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 36376,
-        "sha256": "ce44a4f52b839ff2fce4b7e876d5701e857adce9235b72bd160f3f86bb414152"
+        "bytes": 35081,
+        "sha256": "5a53e48975cc2dafa96d8a5ed27e23e560c27b4bb45d0471a6cdaef86cc08dba"
       },
       {
         "path": "assets/rod-space-shell.js",
@@ -7768,8 +7768,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 43784,
-        "sha256": "5b0de1f38e4f968550ce8540269a5458d026ad1a0c217971d27aa419dbda887b"
+        "bytes": 44591,
+        "sha256": "e6ddab2f1dbb5a5c848beb041b0b4902ddc3b395bd63f78566005b679684e09d"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7938,8 +7938,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 918352,
-        "sha256": "551c704cd989e59eedcac186265356732cef6e4222fe60367eb01779f80a5801"
+        "bytes": 916258,
+        "sha256": "efc67c136de88d8123d9f461ac87a220456afe61b12470262114ec966d7c9494"
       },
       {
         "path": "offline.js",
@@ -8188,8 +8188,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 10061,
-        "sha256": "d02db648f3f2cfaebd362a46a0e32e0672275d61d40d1fc883362bdc21722225"
+        "bytes": 9875,
+        "sha256": "d63d98012d9fb3008f01e7130ad9901c1480d6ba32be44b1ad348943a1831380"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8262,8 +8262,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327716593,
-    "version": "1d06781b096a0a8a"
+    "bytes": 327713825,
+    "version": "2c4d47d030d1c85e"
   },
   "double-take": {
     "name": "Double Take",
@@ -9211,8 +9211,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 36376,
-        "sha256": "ce44a4f52b839ff2fce4b7e876d5701e857adce9235b72bd160f3f86bb414152"
+        "bytes": 35081,
+        "sha256": "5a53e48975cc2dafa96d8a5ed27e23e560c27b4bb45d0471a6cdaef86cc08dba"
       },
       {
         "path": "assets/rod-space-shell.js",
@@ -15061,8 +15061,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 43784,
-        "sha256": "5b0de1f38e4f968550ce8540269a5458d026ad1a0c217971d27aa419dbda887b"
+        "bytes": 44591,
+        "sha256": "e6ddab2f1dbb5a5c848beb041b0b4902ddc3b395bd63f78566005b679684e09d"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15231,8 +15231,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 918352,
-        "sha256": "551c704cd989e59eedcac186265356732cef6e4222fe60367eb01779f80a5801"
+        "bytes": 916258,
+        "sha256": "efc67c136de88d8123d9f461ac87a220456afe61b12470262114ec966d7c9494"
       },
       {
         "path": "offline.js",
@@ -15481,8 +15481,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 10061,
-        "sha256": "d02db648f3f2cfaebd362a46a0e32e0672275d61d40d1fc883362bdc21722225"
+        "bytes": 9875,
+        "sha256": "d63d98012d9fb3008f01e7130ad9901c1480d6ba32be44b1ad348943a1831380"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15555,8 +15555,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327716593,
-    "version": "57379b42d454712a"
+    "bytes": 327713825,
+    "version": "e1b8189914b0acdc"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -17803,8 +17803,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 36376,
-        "sha256": "ce44a4f52b839ff2fce4b7e876d5701e857adce9235b72bd160f3f86bb414152"
+        "bytes": 35081,
+        "sha256": "5a53e48975cc2dafa96d8a5ed27e23e560c27b4bb45d0471a6cdaef86cc08dba"
       },
       {
         "path": "assets/rod-space-shell.js",
@@ -23653,8 +23653,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 43784,
-        "sha256": "5b0de1f38e4f968550ce8540269a5458d026ad1a0c217971d27aa419dbda887b"
+        "bytes": 44591,
+        "sha256": "e6ddab2f1dbb5a5c848beb041b0b4902ddc3b395bd63f78566005b679684e09d"
       },
       {
         "path": "invincible-sandbox.html",
@@ -23823,8 +23823,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 918352,
-        "sha256": "551c704cd989e59eedcac186265356732cef6e4222fe60367eb01779f80a5801"
+        "bytes": 916258,
+        "sha256": "efc67c136de88d8123d9f461ac87a220456afe61b12470262114ec966d7c9494"
       },
       {
         "path": "offline.js",
@@ -24073,8 +24073,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 10061,
-        "sha256": "d02db648f3f2cfaebd362a46a0e32e0672275d61d40d1fc883362bdc21722225"
+        "bytes": 9875,
+        "sha256": "d63d98012d9fb3008f01e7130ad9901c1480d6ba32be44b1ad348943a1831380"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24147,8 +24147,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327716593,
-    "version": "a6f2aa64dc54c310"
+    "bytes": 327713825,
+    "version": "8cd39e03771cd638"
   },
   "backrooms": {
     "name": "The Backrooms",
