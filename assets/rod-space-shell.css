@@ -139,6 +139,7 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-action-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rs-action-button.is-active[data-library-action="favorite"]{color:#fbbf24}
 .rs-action-button.is-active[data-library-action="pin"]{color:#60a5fa}
+.rs-action-button.is-active[data-library-action="pin"] svg{fill:currentColor}
 .rs-project-art-actions button.is-active[data-library-action="favorite"]{color:#fbbf24!important;border-color:#fbbf2466!important}
 .rs-project-art-actions button.is-active[data-library-action="pin"]{color:#60a5fa!important;border-color:#60a5fa66!important}
 .rs-quiet-link{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;padding:8px 12px;border:1px solid var(--rs-line);border-radius:10px;color:#e2e8f0;font-size:13px;font-weight:700;text-decoration:none}

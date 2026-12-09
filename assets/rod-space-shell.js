@@ -43,7 +43,7 @@
   const gameLink = (project, label = "Play") => `<a class="rs-quiet-link" href="${gameUrl(project)}" data-launch-id="${project.id}">${label}<span aria-hidden="true">→</span></a>`;
   const actionIcon = action => action === "favorite"
     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>'
-    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>';
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4l2 3v2h-4v7l-1 2-1-2v-7H7v-2l2-3V3Z"/></svg>';
   const libraryActions = (project, includeDownload = true) => {
     let favorites = [], pins = [];
     try { favorites = JSON.parse(localStorage.getItem("rod_space_favs") || "[]"); pins = JSON.parse(localStorage.getItem("rod_space_pins") || "[]"); } catch {}
