@@ -168,7 +168,7 @@ const weatherLabels={clear:'晴朗',cloudy:'多云',rain:'降雨',storm:'海上�
 let selectedOptic='',rollManeuver=null;
 const stickMarker=$('mouseStick'),stickDot=stickMarker.firstElementChild;
 const stickTravel=110,stickDeadZone=.055;
-let stickX=0,stickY=0,padTouched=0,rollSwipe=null,lastSwipeRoll=-Infinity;
+let stickX=0,stickY=0,padTouched=0,rollSwipe=null,lastSwipeRoll=-Infinity,touchStickPointer=null;
 function stickAxis(position){
  const amount=Math.max(0,(Math.abs(position)-stickDeadZone)/(1-stickDeadZone));
  return Math.sign(position)*amount*(.4+.6*amount);
@@ -178,10 +178,36 @@ function updateStickDot(){
  stickDot.style.transform='translate('+(stickX*54)+'px, '+(stickY*54)+'px)';
 }
 function centerStick(){stickX=stickY=0;rollSwipe=null;updateStickDot()}
+function endTouchStick(pointerId){
+ if(touchStickPointer===null||(pointerId!==undefined&&pointerId!==touchStickPointer))return;
+ const active=touchStickPointer;touchStickPointer=null;stickX=stickY=0;rollSwipe=null;
+ stickMarker.classList.remove('touch-stick');stickMarker.hidden=true;updateStickDot();
+ try{if(controlsCanvas.hasPointerCapture(active))controlsCanvas.releasePointerCapture(active)}catch{}
+}
+function moveTouchStick(e){
+ const radius=stickTravel/2;
+ const dx=(e.clientX-Number(stickMarker.dataset.originX))/radius,dy=(e.clientY-Number(stickMarker.dataset.originY))/radius;
+ const length=Math.hypot(dx,dy),scale=length>1?1/length:1;
+ stickX=clamp(dx*scale,-1,1);stickY=clamp(dy*scale,-1,1);padTouched=performance.now();updateStickDot();
+}
+controlsCanvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'||!matchMedia('(pointer:coarse)').matches||!playing||wasDead||$('manual').open||$('chart').open||$('records').open||openHangar.open||touchStickPointer!==null)return;
+ e.preventDefault();touchStickPointer=e.pointerId;
+ const rect=controlsCanvas.getBoundingClientRect();
+ stickMarker.dataset.originX=String(e.clientX);stickMarker.dataset.originY=String(e.clientY);
+ stickMarker.style.left=(e.clientX-rect.left)+'px';stickMarker.style.top=(e.clientY-rect.top)+'px';
+ stickMarker.classList.add('touch-stick');stickMarker.hidden=false;
+ try{controlsCanvas.setPointerCapture(e.pointerId)}catch{}
+ moveTouchStick(e);
+},{passive:false});
+controlsCanvas.addEventListener('pointermove',e=>{if(e.pointerId===touchStickPointer){e.preventDefault();moveTouchStick(e)}},{passive:false});
+controlsCanvas.addEventListener('pointerup',e=>endTouchStick(e.pointerId));
+controlsCanvas.addEventListener('pointercancel',e=>endTouchStick(e.pointerId));
+controlsCanvas.addEventListener('lostpointercapture',e=>endTouchStick(e.pointerId));
 // Trackpad gestures are relative, so the command eases back to neutral once
 // the player stops swiping. Mouse sticks hold the commanded angle instead.
 function decayTrackpad(dt){
- if(inputDevice.value!=='trackpad'||rollManeuver)return;
+ if(inputDevice.value!=='trackpad'||rollManeuver||touchStickPointer!==null)return;
  const idle=(performance.now()-padTouched)/1000;
  if(idle<.12)return;
  const rate=1-Math.exp(-dt*6);
@@ -246,7 +272,7 @@ function requestDecoy(){
  decoyRequest++;$('deployDecoy').disabled=true
 }
 function reset(){
- keys.clear();secondaryHeld=mouseFire=looking=fireTap=false;centerStick();
+ keys.clear();secondaryHeld=mouseFire=looking=fireTap=false;endTouchStick();centerStick();
  if(rollManeuver&&pilot.pose)pilot.bank=pilot.pose.bank;
  rollManeuver=null;
 }
@@ -355,11 +381,10 @@ function showNote(zh,en){noteText=[zh,en];$('note').textContent=t(zh,en)}
 function updateRoundHud(){
  const el=$('roundState');
  const live=round&&activeFlight?.mode==='public';
+ $('hud').classList.toggle('public-round-hud',!!live);
  if(!live){el.hidden=true;return}
  const left=Math.max(0,round.msLeft-(performance.now()-roundSeenAt));
- const winner=round.result?.winners?.map(p=>p.name).join(', ');
- const resultText=round.result&&round.phase==='joining'?(winner?t('获胜','Winner')+': '+winner:t('平局','Draw'))+' · ':'';
- const text=resultText+hudText(round,left,t);
+ const text=hudText(round,left,t);
  if(el.textContent!==text)el.textContent=text;
  el.hidden=false;
  el.dataset.phase=round.phase;
@@ -913,14 +938,15 @@ function frame(now){requestAnimationFrame(frame);if(playing&&round)updateRoundHu
  const optic=me.dead?null:opticsFor(me.level).find(mode=>mode.type===selectedOptic);
  if(canopySeatUntil&&now>=canopySeatUntil+70){crackedGlass.reset();canopySeatUntil=0}
  const model=models[me.level];
- const pointerActive=captured()&&!looking&&!me.dead;
- const useStick=pointerActive&&inputDevice.value==='mouse';
+ const touchSteering=touchStickPointer!==null;
+ const pointerActive=(captured()||touchSteering)&&!looking&&!me.dead;
+ const useStick=(pointerActive&&inputDevice.value==='mouse')||touchSteering;
  stickMarker.hidden=!useStick;
  // WASD flies the aircraft; arrows stay as a secondary scheme. Turn input uses
  // the same pitch sign convention that ArrowUp/ArrowDown already relied on.
  const keyRoll=turnInput(keyed);
  const keyPitch=pitchInput(keyed);
- const roll=keyRoll;
+ const roll=touchSteering?mergeAxis(keyRoll,stickAxis(stickX)):keyRoll;
  const pitch=mergeAxis(keyPitch,pointerActive?invertAxis(stickAxis(stickY),invertY.checked):0);
  decayTrackpad(dt);
  if(rollManeuver&&!me.dead){advanceRoll(dt);pilot.steer(null,pitch*dt*model.pitchRate)}
