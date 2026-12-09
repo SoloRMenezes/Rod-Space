@@ -1918,8 +1918,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 37882,
-        "sha256": "a0c04d30ad9e1ac12efff7d2d7007adc8b31d41d517106cd3fa4a3d33397a483"
+        "bytes": 37998,
+        "sha256": "d373d6109b4397907556b9340c82df74cca18b49267ca58205d8c9c19d18f710"
       },
       {
         "path": "assets/rod-space-shell.js",
@@ -7939,7 +7939,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "ee24728d873f410ebab8176f3d6dafd4ac3184decf3ef3999778fbbb82a6dce0"
+        "sha256": "d53dea9e2a629ff8a08289b3c4df4dde018493eb846b361957a80f5d2b4114ec"
       },
       {
         "path": "offline.js",
@@ -8189,7 +8189,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "fd08c47e227e4e94815356eba5ca8d822ab3aa50843c44bc659e1de983ecb5c2"
+        "sha256": "4bcb5cff89ecfd9585b6d4f360a4e445c78d856c82c49cfcbbbea0aae4ac4458"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8262,8 +8262,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327723448,
-    "version": "9e790d77884ddb33"
+    "bytes": 327723564,
+    "version": "a9b78b223fa47dca"
   },
   "double-take": {
     "name": "Double Take",
@@ -9211,8 +9211,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 37882,
-        "sha256": "a0c04d30ad9e1ac12efff7d2d7007adc8b31d41d517106cd3fa4a3d33397a483"
+        "bytes": 37998,
+        "sha256": "d373d6109b4397907556b9340c82df74cca18b49267ca58205d8c9c19d18f710"
       },
       {
         "path": "assets/rod-space-shell.js",
@@ -15232,7 +15232,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "ee24728d873f410ebab8176f3d6dafd4ac3184decf3ef3999778fbbb82a6dce0"
+        "sha256": "d53dea9e2a629ff8a08289b3c4df4dde018493eb846b361957a80f5d2b4114ec"
       },
       {
         "path": "offline.js",
@@ -15482,7 +15482,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "fd08c47e227e4e94815356eba5ca8d822ab3aa50843c44bc659e1de983ecb5c2"
+        "sha256": "4bcb5cff89ecfd9585b6d4f360a4e445c78d856c82c49cfcbbbea0aae4ac4458"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15555,8 +15555,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327723448,
-    "version": "086f5889cf54fa4b"
+    "bytes": 327723564,
+    "version": "5f13ae88fcd96da5"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -17803,8 +17803,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 37882,
-        "sha256": "a0c04d30ad9e1ac12efff7d2d7007adc8b31d41d517106cd3fa4a3d33397a483"
+        "bytes": 37998,
+        "sha256": "d373d6109b4397907556b9340c82df74cca18b49267ca58205d8c9c19d18f710"
       },
       {
         "path": "assets/rod-space-shell.js",
@@ -23824,7 +23824,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "ee24728d873f410ebab8176f3d6dafd4ac3184decf3ef3999778fbbb82a6dce0"
+        "sha256": "d53dea9e2a629ff8a08289b3c4df4dde018493eb846b361957a80f5d2b4114ec"
       },
       {
         "path": "offline.js",
@@ -24074,7 +24074,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "fd08c47e227e4e94815356eba5ca8d822ab3aa50843c44bc659e1de983ecb5c2"
+        "sha256": "4bcb5cff89ecfd9585b6d4f360a4e445c78d856c82c49cfcbbbea0aae4ac4458"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24147,8 +24147,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327723448,
-    "version": "2c56b9cce7f3c33e"
+    "bytes": 327723564,
+    "version": "b3c02f0cede89afb"
   },
   "backrooms": {
     "name": "The Backrooms",
