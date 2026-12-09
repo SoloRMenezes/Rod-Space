@@ -1503,7 +1503,7 @@ function claimRewards() {
 
 function renderAccountSetup() {
   $("setupUsername").value = playerData.profile.username === "Player" ? "" : playerData.profile.username;
-  $("setupAvatarPicker").innerHTML = avatarCatalog.map((entry) => `<button class="avatar-option ${entry.id === setupAvatarId ? "active" : ""}" data-setup-avatar="${entry.id}" type="button" aria-label="Use ${entry.name}" title="${entry.name}"><span class="avatar-option-face" style="--avatar-focus:${entry.focus};--avatar-scale:${entry.scale || 1.2}"><img src="${entry.image}" alt=""></span><span>${entry.name}</span></button>`).join("");
+  $("setupAvatarPicker").innerHTML = avatarCatalog.map((entry) => `<button class="avatar-option ${entry.id === setupAvatarId ? "active" : ""}" data-setup-avatar="${entry.id}" type="button" aria-label="Use ${entry.name}" title="${entry.name}"><span class="avatar-option-face" style="--avatar-focus:${entry.focus};--avatar-scale:${entry.scale || 1.2}"><img src="${entry.image}" alt="" loading="lazy" decoding="async"></span><span>${entry.name}</span></button>`).join("");
   $("setupKingdomPicker").innerHTML = starterKingdomCatalog.map((kingdom) => `<button class="kingdom-choice ${kingdom.id === setupKingdom ? "active" : ""}" data-setup-kingdom="${kingdom.id}" type="button"><img src="${kingdom.image}" alt="${kingdom.name} Landscape"><span><b>${kingdom.name}</b><small>${kingdom.description}</small></span></button>`).join("");
 }
 
