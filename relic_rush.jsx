@@ -91,9 +91,13 @@ const { useState, useEffect, useRef } = React;
     };
     const BASE_ENEMY_TYPES = ["melee", "ranged", "seeker"];
     const LATE_ENEMY_UNLOCKS = [["bombardier",26],["disruptor",30],["juggernaut",38]];
-    function activeEnemyTypes(level) {
-      return [...BASE_ENEMY_TYPES, ...LATE_ENEMY_UNLOCKS.filter(([,unlock])=>level>=unlock).map(([type])=>type)];
+    function activeLateEnemyTypes(level) {
+      return LATE_ENEMY_UNLOCKS.filter(([,unlock])=>level>=unlock).map(([type])=>type);
     }
+    function activeEnemyTypes(level) {
+      return [...BASE_ENEMY_TYPES, ...activeLateEnemyTypes(level)];
+    }
+    function canSpawnEnemyType(type,level) { return activeEnemyTypes(level).includes(type); }
     function phoenixUpgradeAvailable(player) { return !player.phoenixMatrixPicked; }
     function canAdvanceRound(state) { return !state.bossSpawned && !state.bossClearPending; }
     function shouldClearBossGate(state) { return state.bossClearPending && state.enemies.length===0; }
@@ -178,7 +182,6 @@ const { useState, useEffect, useRef } = React;
       const late=Math.max(0,level-30), pressure=Math.max(0,frames/3600-12);
       return {hp:(1+level*.12)*Math.pow(1.07,Math.min(20,Math.max(0,level-10)))*Math.pow(1+late/24,2.4)*(1+Math.min(2,pressure*.025)), damage:(1+Math.max(0,level-8)*.055)*Math.pow(1+late/65,1.35)*(1+Math.min(.5,pressure*.01)),spawn:Math.max(4,6-late*.08),cap:Math.min(105,55+Math.floor(late*1.2))};
     }
-    function lateEnemyPool(level) {return LATE_ENEMY_UNLOCKS.filter(([,unlock])=>level>=unlock).map(([type])=>type);}
     function effectiveDamage(player) {return Math.max(1,Math.min(Number.MAX_VALUE/10000,player.bulletDamage));}
     function combatDps(player) {return effectiveDamage(player)*(60/Math.max(5,player.fireRate))*(1+Math.min(11,Math.max(0,player.bulletCount-1))*.12)*(1+Math.min(1,player.critChance)*1.5);}
     function enemyHealth(base,level,frames,player,boss=false) {
@@ -370,27 +373,27 @@ const { useState, useEffect, useRef } = React;
         </button>;
       }
       return <section id="shop-panel" className="rr-shop">
-        <header className="rr-shop-header"><div><p className="rr-eyebrow">Between expeditions</p><h2>Loadout & shop</h2><p>Permanent upgrades. New worlds. Your next run.</p></div><Wallet className="rr-balance" crystals={crystals} unlimitedAllowed={unlimitedAllowed} unlimited={unlimited} onToggle={onToggle} shop/></header>
+        <header className="rr-shop-header"><h2>Loadout & shop</h2><Wallet className="rr-balance" crystals={crystals} unlimitedAllowed={unlimitedAllowed} unlimited={unlimited} onToggle={onToggle} shop/></header>
         <div className="rr-shop-tabs" role="tablist" aria-label="Loadout sections">
           <button type="button" role="tab" aria-selected={activeTab==="upgrades"} onClick={()=>setActiveTab("upgrades")}>Upgrades</button>
           <button type="button" role="tab" aria-selected={activeTab==="cosmetics"} onClick={()=>setActiveTab("cosmetics")}>Worlds & trails</button>
         </div>
         <div className="rr-shop-scroll">
-          <div className="rr-expansion">
+          {!expansionOwned&&<div className="rr-expansion">
             <div><p className="rr-eyebrow">Frontiers expansion</p><h3>More ways to build a run.</h3>
             <p>20 exclusive relics and a fourth DLC relic choice at every level.</p>
             <details><summary>Worlds, guardians & unlocks</summary><p>Access Coral Depths (650), Toxic Jungle (800) and Frost Crypt (950). Buy each world separately to unlock its starting weapon and guardian. Guardian victories earn a 100-crystal bounty and a saved clear record.</p></details></div>
             <div className="rr-expansion-action"><button type="button" className="rr-button rr-primary" disabled={expansionOwned||crystals<EXPANSION_COST} onClick={onBuyExpansion}>{expansionOwned?"Owned":"1,000 crystals"}</button>{!expansionOwned&&crystals<EXPANSION_COST&&<small>{(EXPANSION_COST-crystals).toLocaleString()} more needed</small>}</div>
-          </div>
+          </div>}
           {activeTab==="upgrades"?<div className="rr-upgrades">{shopItems.map(item=>{
             const level=upgrades[item.key]||0,cost=Math.floor(item.baseCost*Math.pow(1.6,level)),max=level>=item.limit;
             return <button type="button" className="rr-upgrade" key={item.key} disabled={max||crystals<cost} onClick={()=>{onPurchase(item.key,cost);sfx.playCoin()}}>
-              <span className="rr-upgrade-icon"><Icon name={item.icon}/></span><span className="rr-upgrade-copy"><strong>{item.title}</strong><span>{item.desc}</span><progress max={item.limit} value={level} aria-label={item.title+" level"}/></span>
+              <span className="rr-upgrade-icon"><Icon name={item.icon}/></span><span className="rr-upgrade-copy"><strong>{item.title}</strong><span>{item.desc}</span></span>
               <span className="rr-upgrade-price"><small>{level} / {item.limit}</small><strong>{max?"Maxed":cost+" crystals"}</strong></span>
             </button>;
           })}</div>:<div className="rr-worlds"><h3>World themes</h3><div className="rr-products">{skinsList.map(product)}</div><h3>Jet trails</h3><div className="rr-products">{trailsList.map(product)}</div></div>}
         </div>
-        <footer className="rr-shop-footer"><span>Upgrades and unlocks carry into every run.</span><button type="button" className="rr-button rr-secondary" onClick={onClose}>Back to expedition</button></footer>
+        <footer className="rr-shop-footer"><button type="button" className="rr-button rr-secondary" onClick={onClose}>Back to menu</button></footer>
       </section>;
     }
 
@@ -752,8 +755,10 @@ const { useState, useEffect, useRef } = React;
         const rect = canvasRef.current?.getBoundingClientRect();
         const viewW = rect ? rect.width / 2 : 400;
         const viewH = rect ? rect.height / 2 : 300;
-        s.camera.x += (s.player.worldX - s.camera.x - viewW) * 0.085;
-        s.camera.y += (s.player.worldY - s.camera.y - viewH) * 0.085;
+        if(!s.arenaWall){
+          s.camera.x += (s.player.worldX - s.camera.x - viewW) * 0.085;
+          s.camera.y += (s.player.worldY - s.camera.y - viewH) * 0.085;
+        }
 
         // Health ticks
         if (s.player.hp < s.player.maxHp && !(s.level>=31&&s.campFrames>=150)) {
@@ -1620,13 +1625,12 @@ const { useState, useEffect, useRef } = React;
         const spawnAngle=Math.random()*Math.PI*2, spawnDist=440+Math.random()*60;
         const wx=x??(s.player.worldX+Math.cos(spawnAngle)*spawnDist), wy=y??(s.player.worldY+Math.sin(spawnAngle)*spawnDist);
         let type="melee",baseHp=45,speed=1.6+Math.random()*.45,size=12,contact=6,color;
-        const pool=lateEnemyPool(s.level);
-        if(forcedType)type=forcedType;
+        const pool=activeLateEnemyTypes(s.level);
+        if(forcedType)type=canSpawnEnemyType(forcedType,s.level)?forcedType:"melee";
         else if(pool.length&&Math.random()<Math.min(.70,.20+(s.level-18)*.025))type=pool[Math.floor(Math.random()*pool.length)];
         else if(s.level>=10&&Math.random()<Math.min(.20,(s.level-9)*.04))type="seeker";
         else if(s.level>=5&&Math.random()<Math.min(.35,(s.level-4)*.05))type="ranged";
-        if(type==="elite"){baseHp=180;speed=.95;size=20;contact=8;}
-        else if(type==="seeker"){baseHp=80;speed=Math.min(5.5,s.player.speed*1.1);size=15;}
+        if(type==="seeker"){baseHp=80;speed=Math.min(5.5,s.player.speed*1.1);size=15;}
         else if(type==="ranged"){baseHp=30;speed=1.15;size=14;}
         else if(lateEnemies[type]){const d=lateEnemies[type];baseHp=d.hp;speed=d.speed;size=d.size;contact=7*d.contact;color=d.color;}
         const hp=enemyHealth(baseHp,s.level,s.gameTime,s.player);
@@ -1906,7 +1910,7 @@ const { useState, useEffect, useRef } = React;
           ctx.restore();
         });
         if(s.arenaWall){
-          const wall=s.arenaWall,remaining=wall.delay>0?wall.delay:wall.timer;
+          const wall=s.arenaWall;
           ctx.save();ctx.strokeStyle=wall.color;ctx.shadowColor=wall.color;ctx.shadowBlur=wall.delay>0?7:18;ctx.globalAlpha=wall.delay>0?.38:.72+.18*Math.sin(s.frameCount*.2);ctx.lineWidth=wall.delay>0?5:18;
           if(wall.delay>0)ctx.setLineDash([12,10]);
           ctx.strokeRect(wall.left-s.camera.x,wall.top-s.camera.y,wall.right-wall.left,wall.bottom-wall.top);ctx.restore();
@@ -2213,12 +2217,15 @@ const { useState, useEffect, useRef } = React;
       const [runCrystals, setRunCrystals] = useState(0);
       const [levelUpChoices, setLevelUpChoices] = useState(null);
       const [isMuted, setIsMuted] = useState(false);
+      const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+      const [resetError, setResetError] = useState("");
       useEffect(() => {
-        const selector = levelUpChoices ? ".rr-levelup" : paused && screen === "playing" ? ".rr-pause" : null;
+        const selector = resetConfirmOpen ? ".rr-reset-dialog" : levelUpChoices ? ".rr-levelup" : paused && screen === "playing" ? ".rr-pause" : null;
         if (!selector) return;
         const previous = document.activeElement;
         const frame = requestAnimationFrame(() => document.querySelector(selector+" button:not(:disabled)")?.focus());
         const trap = event => {
+          if (resetConfirmOpen && event.key === "Escape") {event.preventDefault();setResetConfirmOpen(false);setResetError("");return;}
           if (event.key !== "Tab") return;
           const buttons = [...document.querySelectorAll(selector+" button:not(:disabled)")].filter(button => button.getClientRects().length);
           const first = buttons[0], last = buttons[buttons.length-1];
@@ -2228,7 +2235,7 @@ const { useState, useEffect, useRef } = React;
         };
         document.addEventListener("keydown",trap);
         return () => {cancelAnimationFrame(frame);document.removeEventListener("keydown",trap);if(previous?.isConnected)previous.focus();};
-      }, [levelUpChoices,paused,screen]);
+      }, [levelUpChoices,paused,screen,resetConfirmOpen]);
 
 
       useEffect(() => {
@@ -2292,7 +2299,14 @@ const { useState, useEffect, useRef } = React;
       };
 
       const handleResetProgress = () => {
-        if (window.confirm("Reset all Relic Rush coins, upgrades, cosmetics and records for this account or guest session?")) updateSave({type:"reset"});
+        setResetError("");
+        setResetConfirmOpen(true);
+      };
+      const confirmResetProgress = () => {
+        if (!saveView.ready) {setResetError("Progress is still connecting. Try again when the save is ready.");return;}
+        if (!updateSave({type:"reset"})) {setResetError("Progress could not be reset. Check your connection and try again.");return;}
+        setResetConfirmOpen(false);
+        setResetError("");
       };
       const handleFrontierClear = id => updateSave({type:"clear",id});
       const handleEarnCrystals = amount => updateSave({type:"earn",amount});
@@ -2343,17 +2357,15 @@ const { useState, useEffect, useRef } = React;
             {screen==="start"&&<section className="rr-menu">
               <header className="rr-menu-header"><span>Survival roguelite</span><div className="rr-menu-tools"><Wallet className="rr-menu-wallet" crystals={crystals} unlimitedAllowed={unlimitedAllowed} unlimited={unlimited} onToggle={toggleUnlimited}/><button type="button" className="rr-icon-button" aria-label={isMuted?"Unmute sound":"Mute sound"} aria-pressed={isMuted} onClick={toggleMute}><Icon name={isMuted?"volumex":"volume2"}/></button></div></header>
               <div className="rr-menu-body">
-                <div className="rr-menu-copy"><p className="rr-eyebrow">One mech. An endless swarm.</p><h1>RELIC<br/>RUSH<span>.</span></h1><p className="rr-intro">Keep moving. Collect relics. Build a loadout that can survive the next wave.</p>
+                <div className="rr-menu-copy"><h1>RELIC<br/>RUSH<span>.</span></h1>
                   <div className="rr-menu-actions"><button type="button" className="rr-button rr-primary" disabled={!saveView.ready} onClick={handleStartGame}><Icon name="play"/>Start expedition</button><button type="button" className="rr-button rr-secondary" disabled={!saveView.ready} onClick={handleOpenShop}>Loadout & shop</button></div>
                   <p className="rr-controls"><kbd>WASD</kbd><kbd>Arrows</kbd><span>or drag to move · weapons fire automatically</span></p>
                 </div>
                 <div className="rr-briefing"><div className="rr-arena-preview"><img src={"assets/game-art/relic-arena-"+cosmetics.equippedSkin+".png"} alt={getSkinsDisplayTitle(cosmetics.equippedSkin)+" combat arena"} width="796" height="696" fetchPriority="high"/><span className="rr-preview-caption">Your next arena</span></div>
-                  <div className="rr-world-summary"><div><small>Equipped world</small><h2>{getSkinsDisplayTitle(cosmetics.equippedSkin)}</h2></div><button type="button" className="rr-text-button" onClick={handleOpenShop}>Change loadout</button></div>
-                  <p className="rr-world-description">{skinsList.find(s=>s.id===cosmetics.equippedSkin)?.desc}</p>
-                  <div className="rr-record"><div><span>Best level</span><strong>{highScore.lvl}</strong></div><div><span>Most kills</span><strong>{highScore.kills}</strong></div><div><span>Frontiers</span><strong className="rr-record-text">{expansionOwned?"Owned":"Not owned"}</strong></div></div>
+                  <div className="rr-world-summary"><div><small>Equipped world</small><h2>{getSkinsDisplayTitle(cosmetics.equippedSkin)}</h2></div></div>
                 </div>
               </div>
-              <footer className="rr-menu-footer"><span>{saveView.status} · Crystals and upgrades stay with you between runs.</span><details><summary>Progress settings</summary><button type="button" className="rr-danger-button" onClick={handleResetProgress}>Reset all progress</button></details></footer>
+              <footer className="rr-menu-footer"><span>{saveView.status}</span><details><summary>Progress settings</summary><button type="button" className="rr-danger-button" onClick={handleResetProgress}>Reset all progress</button></details></footer>
             </section>}
 
             {/* Persistence Store */}
@@ -2373,6 +2385,8 @@ const { useState, useEffect, useRef } = React;
                 onClose={handleCloseShop}
               />
             )}
+
+            {resetConfirmOpen&&<div className="rr-reset-backdrop"><section className="rr-reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="rr-reset-title" aria-describedby="rr-reset-description"><h2 id="rr-reset-title">Reset all progress?</h2><p id="rr-reset-description">This clears your crystals, upgrades, unlocked worlds and records for this save.</p>{resetError&&<p className="rr-reset-error" role="alert">{resetError}</p>}<div className="rr-reset-actions"><button type="button" className="rr-button rr-secondary" onClick={()=>{setResetConfirmOpen(false);setResetError("");}}>Cancel</button><button type="button" className="rr-button rr-danger-button" disabled={!saveView.ready} onClick={confirmResetProgress}>Reset progress</button></div></section></div>}
 
             {screen==="playing"&&<div className="rr-hud">
               <div className="rr-hud-stats"><span>Level <strong>{currentLevel}</strong></span><span>Kills <strong>{currentKills}</strong></span><span className="rr-hud-crystals"><Icon name="coins"/><strong>{runCrystals}</strong></span></div>

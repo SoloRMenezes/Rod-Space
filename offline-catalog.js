@@ -875,8 +875,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21097,
-        "sha256": "84ed624470a53d93ed172508fdf66eea67c72ccf21dbea81e7aadd497970efcd"
+        "bytes": 21019,
+        "sha256": "60b5d7d03fa355005c8b9bbf836eec7b1c1e6e2190e6f02f6c972636b6046f42"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -1155,8 +1155,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/ui.css",
-        "bytes": 36751,
-        "sha256": "e7fd4eed9afcb7df6e73b36332daf1e1cb915d6d35c0debf55f1443a91423453"
+        "bytes": 37815,
+        "sha256": "af8a6124bb25803728263f2e9070324331858d420365017e8111d093132eaff1"
       },
       {
         "path": "cape-fighter/public/vendor/three.js",
@@ -1169,8 +1169,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 16544427,
-    "version": "92fdcf6ca1133a12"
+    "bytes": 16545413,
+    "version": "b09b8cbf1bc0105d"
   },
   "maths-book": {
     "name": "Bookshelf",
@@ -2533,8 +2533,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21097,
-        "sha256": "84ed624470a53d93ed172508fdf66eea67c72ccf21dbea81e7aadd497970efcd"
+        "bytes": 21019,
+        "sha256": "60b5d7d03fa355005c8b9bbf836eec7b1c1e6e2190e6f02f6c972636b6046f42"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -2813,8 +2813,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/ui.css",
-        "bytes": 36751,
-        "sha256": "e7fd4eed9afcb7df6e73b36332daf1e1cb915d6d35c0debf55f1443a91423453"
+        "bytes": 37815,
+        "sha256": "af8a6124bb25803728263f2e9070324331858d420365017e8111d093132eaff1"
       },
       {
         "path": "cape-fighter/public/vendor/three.js",
@@ -7764,7 +7764,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "index.html",
         "bytes": 45186,
-        "sha256": "8b5c52854d8d3d4d0653c15fb993368bf44b11750cd0ac89d779d2f651616f52"
+        "sha256": "99dfef2b9798a2a0f57b7d7cfd01e9f56116e1b266b2d3077dd64e9ba61ade38"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7934,7 +7934,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 915707,
-        "sha256": "3fc7f72b39fbcaf9dfd570de0d6d7e70d8bcecc710540dd4a09c06eb62012439"
+        "sha256": "b2c0c9de6e0bb05a1f880849714c0f101caa2fa3f248edd5e0d9847eaa657c3b"
       },
       {
         "path": "offline.js",
@@ -8038,18 +8038,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "relic_rush.css",
-        "bytes": 19007,
-        "sha256": "492274efc7279449862c650dfd9be6aca55793658b2f1a16273dfc64f0c13fb3"
+        "bytes": 20022,
+        "sha256": "42a46df4cec0fd04fb8590cd9c8376b2b3c46d5ff41a26961d45a1da149e8db5"
       },
       {
         "path": "relic_rush.html",
-        "bytes": 1102,
-        "sha256": "c33e246d96a9d55784ed8e37a9be18c31096ab2887daa3757fc589ea738de821"
+        "bytes": 1100,
+        "sha256": "bdcfbda4aadedf3873a87c1648d024470d6d703286a464d5d7d20bd8c02150ea"
       },
       {
         "path": "relic_rush.js",
-        "bytes": 145319,
-        "sha256": "ea19645bbb67be610ae225b7164f95a373022acfd756d1200465b85613275243"
+        "bytes": 145394,
+        "sha256": "5eb2295a732427056080efb6724112d1d77d4e5e114b7dfc0d830076f6744aac"
       },
       {
         "path": "rod-space-account.js",
@@ -8184,7 +8184,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "8567db37e2ec31fe4556a8bad66d9370056c612f1372995eb9eb9c3aa80e4c08"
+        "sha256": "ea1a3e1616f110a5fef22e205032849080ec036e36d8d19736f355e0e5a6ebdb"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8257,8 +8257,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327781967,
-    "version": "17a6836ea84d60ff"
+    "bytes": 327784041,
+    "version": "dc5577358cc40e26"
   },
   "double-take": {
     "name": "Double Take",
@@ -9821,8 +9821,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21097,
-        "sha256": "84ed624470a53d93ed172508fdf66eea67c72ccf21dbea81e7aadd497970efcd"
+        "bytes": 21019,
+        "sha256": "60b5d7d03fa355005c8b9bbf836eec7b1c1e6e2190e6f02f6c972636b6046f42"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -10101,8 +10101,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/ui.css",
-        "bytes": 36751,
-        "sha256": "e7fd4eed9afcb7df6e73b36332daf1e1cb915d6d35c0debf55f1443a91423453"
+        "bytes": 37815,
+        "sha256": "af8a6124bb25803728263f2e9070324331858d420365017e8111d093132eaff1"
       },
       {
         "path": "cape-fighter/public/vendor/three.js",
@@ -15052,7 +15052,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "index.html",
         "bytes": 45186,
-        "sha256": "8b5c52854d8d3d4d0653c15fb993368bf44b11750cd0ac89d779d2f651616f52"
+        "sha256": "99dfef2b9798a2a0f57b7d7cfd01e9f56116e1b266b2d3077dd64e9ba61ade38"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15222,7 +15222,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 915707,
-        "sha256": "3fc7f72b39fbcaf9dfd570de0d6d7e70d8bcecc710540dd4a09c06eb62012439"
+        "sha256": "b2c0c9de6e0bb05a1f880849714c0f101caa2fa3f248edd5e0d9847eaa657c3b"
       },
       {
         "path": "offline.js",
@@ -15326,18 +15326,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "relic_rush.css",
-        "bytes": 19007,
-        "sha256": "492274efc7279449862c650dfd9be6aca55793658b2f1a16273dfc64f0c13fb3"
+        "bytes": 20022,
+        "sha256": "42a46df4cec0fd04fb8590cd9c8376b2b3c46d5ff41a26961d45a1da149e8db5"
       },
       {
         "path": "relic_rush.html",
-        "bytes": 1102,
-        "sha256": "c33e246d96a9d55784ed8e37a9be18c31096ab2887daa3757fc589ea738de821"
+        "bytes": 1100,
+        "sha256": "bdcfbda4aadedf3873a87c1648d024470d6d703286a464d5d7d20bd8c02150ea"
       },
       {
         "path": "relic_rush.js",
-        "bytes": 145319,
-        "sha256": "ea19645bbb67be610ae225b7164f95a373022acfd756d1200465b85613275243"
+        "bytes": 145394,
+        "sha256": "5eb2295a732427056080efb6724112d1d77d4e5e114b7dfc0d830076f6744aac"
       },
       {
         "path": "rod-space-account.js",
@@ -15472,7 +15472,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "8567db37e2ec31fe4556a8bad66d9370056c612f1372995eb9eb9c3aa80e4c08"
+        "sha256": "ea1a3e1616f110a5fef22e205032849080ec036e36d8d19736f355e0e5a6ebdb"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15545,8 +15545,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327781967,
-    "version": "de292a03a49e7cc2"
+    "bytes": 327784041,
+    "version": "317595ad4933cb4f"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -18408,8 +18408,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/index.html",
-        "bytes": 21097,
-        "sha256": "84ed624470a53d93ed172508fdf66eea67c72ccf21dbea81e7aadd497970efcd"
+        "bytes": 21019,
+        "sha256": "60b5d7d03fa355005c8b9bbf836eec7b1c1e6e2190e6f02f6c972636b6046f42"
       },
       {
         "path": "cape-fighter/public/models/catalog/1.webp",
@@ -18688,8 +18688,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/public/ui.css",
-        "bytes": 36751,
-        "sha256": "e7fd4eed9afcb7df6e73b36332daf1e1cb915d6d35c0debf55f1443a91423453"
+        "bytes": 37815,
+        "sha256": "af8a6124bb25803728263f2e9070324331858d420365017e8111d093132eaff1"
       },
       {
         "path": "cape-fighter/public/vendor/three.js",
@@ -23639,7 +23639,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "index.html",
         "bytes": 45186,
-        "sha256": "8b5c52854d8d3d4d0653c15fb993368bf44b11750cd0ac89d779d2f651616f52"
+        "sha256": "99dfef2b9798a2a0f57b7d7cfd01e9f56116e1b266b2d3077dd64e9ba61ade38"
       },
       {
         "path": "invincible-sandbox.html",
@@ -23809,7 +23809,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 915707,
-        "sha256": "3fc7f72b39fbcaf9dfd570de0d6d7e70d8bcecc710540dd4a09c06eb62012439"
+        "sha256": "b2c0c9de6e0bb05a1f880849714c0f101caa2fa3f248edd5e0d9847eaa657c3b"
       },
       {
         "path": "offline.js",
@@ -23913,18 +23913,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "relic_rush.css",
-        "bytes": 19007,
-        "sha256": "492274efc7279449862c650dfd9be6aca55793658b2f1a16273dfc64f0c13fb3"
+        "bytes": 20022,
+        "sha256": "42a46df4cec0fd04fb8590cd9c8376b2b3c46d5ff41a26961d45a1da149e8db5"
       },
       {
         "path": "relic_rush.html",
-        "bytes": 1102,
-        "sha256": "c33e246d96a9d55784ed8e37a9be18c31096ab2887daa3757fc589ea738de821"
+        "bytes": 1100,
+        "sha256": "bdcfbda4aadedf3873a87c1648d024470d6d703286a464d5d7d20bd8c02150ea"
       },
       {
         "path": "relic_rush.js",
-        "bytes": 145319,
-        "sha256": "ea19645bbb67be610ae225b7164f95a373022acfd756d1200465b85613275243"
+        "bytes": 145394,
+        "sha256": "5eb2295a732427056080efb6724112d1d77d4e5e114b7dfc0d830076f6744aac"
       },
       {
         "path": "rod-space-account.js",
@@ -24059,7 +24059,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "8567db37e2ec31fe4556a8bad66d9370056c612f1372995eb9eb9c3aa80e4c08"
+        "sha256": "ea1a3e1616f110a5fef22e205032849080ec036e36d8d19736f355e0e5a6ebdb"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24132,8 +24132,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327781967,
-    "version": "418506bb0ce4bb22"
+    "bytes": 327784041,
+    "version": "da4bf6410d2f7160"
   },
   "backrooms": {
     "name": "The Backrooms",
@@ -24282,18 +24282,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "relic_rush.css",
-        "bytes": 19007,
-        "sha256": "492274efc7279449862c650dfd9be6aca55793658b2f1a16273dfc64f0c13fb3"
+        "bytes": 20022,
+        "sha256": "42a46df4cec0fd04fb8590cd9c8376b2b3c46d5ff41a26961d45a1da149e8db5"
       },
       {
         "path": "relic_rush.html",
-        "bytes": 1102,
-        "sha256": "c33e246d96a9d55784ed8e37a9be18c31096ab2887daa3757fc589ea738de821"
+        "bytes": 1100,
+        "sha256": "bdcfbda4aadedf3873a87c1648d024470d6d703286a464d5d7d20bd8c02150ea"
       },
       {
         "path": "relic_rush.js",
-        "bytes": 145319,
-        "sha256": "ea19645bbb67be610ae225b7164f95a373022acfd756d1200465b85613275243"
+        "bytes": 145394,
+        "sha256": "5eb2295a732427056080efb6724112d1d77d4e5e114b7dfc0d830076f6744aac"
       },
       {
         "path": "rod-space-account.js",
@@ -24311,8 +24311,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 794284,
-    "version": "36a6892d99727481"
+    "bytes": 795372,
+    "version": "da1fc64fd39d5aa7"
   },
   "slot-machine": {
     "name": "Slot Machine",

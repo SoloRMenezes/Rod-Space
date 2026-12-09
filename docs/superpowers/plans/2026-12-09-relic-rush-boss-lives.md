@@ -55,19 +55,26 @@
 
 - [x] Show the active life out of three and three compact life segments in the existing boss status area; announce each newly unlocked attack when a life begins.
 - [x] Rebuild `relic_rush.js` and run the focused and existing milestone tests.
-- [ ] Update the Relic Rush catalog `updatedAt` in website and installed app to the actual completion time in UTC.
-- [ ] Regenerate offline asset hashes, smoke-check the website and installed app copies, then publish the tested website changes while preserving pre-existing dirty changes.
+- [x] Update the Relic Rush catalog `updatedAt` in website and installed app to the actual completion time in UTC.
+- [x] Regenerate offline asset hashes, smoke-check the website and installed app copies, then publish the tested website changes while preserving pre-existing dirty changes.
 
 ### Task 3: Enemy roster and late-game pressure
 
-- [ ] Keep normal, shooter, and creeper archetypes available; unlock Bombardier, Disruptor, and Juggernaut by levels 26, 30, and 38; remove Elite, Bulwark, and Stalker from ordinary spawns.
-- [ ] Increase post-30 spawn frequency/cap and damage without changing the existing enemy health curve.
-- [ ] Make Phoenix Matrix a one-pick-per-run upgrade, including after its revive is consumed.
-- [ ] Add failing tests for the six-type roster, unlocks, difficulty ramp, and one-pick Phoenix behavior.
+- [x] Keep normal, shooter, and creeper archetypes available; unlock Bombardier, Disruptor, and Juggernaut by levels 26, 30, and 38; remove Elite, Bulwark, and Stalker from ordinary spawns.
+- [x] Increase post-30 spawn frequency/cap and damage without changing the existing enemy health curve.
+- [x] Make Phoenix Matrix a one-pick-per-run upgrade, including after its revive is consumed.
+- [x] Add failing tests for the six-type roster, unlocks, difficulty ramp, and one-pick Phoenix behavior.
 
 ### Task 4: Boss round lock, minions, and elemental attacks
 
-- [ ] Retain the current enemy wave when a boss spawns; stop round advancement and regular spawns until the boss, retained enemies, and boss minions are cleared.
-- [ ] Make Brood summon killable seeker minions and add an elemental screen-sized arena wall attack.
-- [ ] Make telegraphed circles visibly explode and leave themed damaging ground; split red impacts into small blasts while preserving orange single impacts.
-- [ ] Add focused tests, rebuild the browser bundle, smoke-check the game, and update both website/app catalog timestamps and offline caches.
+- [x] Retain the current enemy wave when a boss spawns; stop round advancement and regular spawns until the boss, retained enemies, and boss minions are cleared.
+- [x] Have bosses summon killable seeker minions on later lives and add an elemental screen-sized arena wall attack.
+- [x] Make telegraphed circles visibly explode and leave themed damaging ground; split red impacts into small blasts while preserving orange single impacts.
+- [x] Add focused tests, rebuild the browser bundle, smoke-check the game, and update both website/app catalog timestamps and offline caches.
+
+### Task 5: Menu cleanup and progress reset
+
+- [x] Keep the arena preview and equipped world while removing duplicate menu copy, stats, and the second loadout control.
+- [x] Reduce shop repetition and hide the expansion offer after purchase.
+- [x] Replace native confirmation with an accessible reset dialog that reports unavailable saves and supports Escape/focus trapping.
+- [x] Verify reset in isolated browser storage on website and installed app builds; test save reducer resets progress.

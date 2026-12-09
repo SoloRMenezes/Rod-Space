@@ -186,8 +186,14 @@ const lateEnemies = {
 };
 const BASE_ENEMY_TYPES = ["melee", "ranged", "seeker"];
 const LATE_ENEMY_UNLOCKS = [["bombardier", 26], ["disruptor", 30], ["juggernaut", 38]];
+function activeLateEnemyTypes(level) {
+  return LATE_ENEMY_UNLOCKS.filter(([, unlock]) => level >= unlock).map(([type]) => type);
+}
 function activeEnemyTypes(level) {
-  return [...BASE_ENEMY_TYPES, ...LATE_ENEMY_UNLOCKS.filter(([, unlock]) => level >= unlock).map(([type]) => type)];
+  return [...BASE_ENEMY_TYPES, ...activeLateEnemyTypes(level)];
+}
+function canSpawnEnemyType(type, level) {
+  return activeEnemyTypes(level).includes(type);
 }
 function phoenixUpgradeAvailable(player) {
   return !player.phoenixMatrixPicked;
@@ -300,9 +306,6 @@ function difficultyAt(level, frames = 0) {
     spawn: Math.max(4, 6 - late * .08),
     cap: Math.min(105, 55 + Math.floor(late * 1.2))
   };
-}
-function lateEnemyPool(level) {
-  return LATE_ENEMY_UNLOCKS.filter(([, unlock]) => level >= unlock).map(([type]) => type);
 }
 function effectiveDamage(player) {
   return Math.max(1, Math.min(Number.MAX_VALUE / 10000, player.bulletDamage));
@@ -924,9 +927,7 @@ function Shop({
     className: "rr-shop"
   }, /*#__PURE__*/React.createElement("header", {
     className: "rr-shop-header"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "rr-eyebrow"
-  }, "Between expeditions"), /*#__PURE__*/React.createElement("h2", null, "Loadout & shop"), /*#__PURE__*/React.createElement("p", null, "Permanent upgrades. New worlds. Your next run.")), /*#__PURE__*/React.createElement(Wallet, {
+  }, /*#__PURE__*/React.createElement("h2", null, "Loadout & shop"), /*#__PURE__*/React.createElement(Wallet, {
     className: "rr-balance",
     crystals: crystals,
     unlimitedAllowed: unlimitedAllowed,
@@ -949,7 +950,7 @@ function Shop({
     onClick: () => setActiveTab("cosmetics")
   }, "Worlds & trails")), /*#__PURE__*/React.createElement("div", {
     className: "rr-shop-scroll"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, !expansionOwned && /*#__PURE__*/React.createElement("div", {
     className: "rr-expansion"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
     className: "rr-eyebrow"
@@ -981,11 +982,7 @@ function Shop({
       name: item.icon
     })), /*#__PURE__*/React.createElement("span", {
       className: "rr-upgrade-copy"
-    }, /*#__PURE__*/React.createElement("strong", null, item.title), /*#__PURE__*/React.createElement("span", null, item.desc), /*#__PURE__*/React.createElement("progress", {
-      max: item.limit,
-      value: level,
-      "aria-label": item.title + " level"
-    })), /*#__PURE__*/React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("strong", null, item.title), /*#__PURE__*/React.createElement("span", null, item.desc)), /*#__PURE__*/React.createElement("span", {
       className: "rr-upgrade-price"
     }, /*#__PURE__*/React.createElement("small", null, level, " / ", item.limit), /*#__PURE__*/React.createElement("strong", null, max ? "Maxed" : cost + " crystals")));
   })) : /*#__PURE__*/React.createElement("div", {
@@ -996,11 +993,11 @@ function Shop({
     className: "rr-products"
   }, trailsList.map(product)))), /*#__PURE__*/React.createElement("footer", {
     className: "rr-shop-footer"
-  }, /*#__PURE__*/React.createElement("span", null, "Upgrades and unlocks carry into every run."), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     className: "rr-button rr-secondary",
     onClick: onClose
-  }, "Back to expedition")));
+  }, "Back to menu")));
 }
 
 // --- GAME ENGINE CANVAS COMPONENT ---
@@ -1813,8 +1810,10 @@ function GameCanvas({
     const rect = canvasRef.current?.getBoundingClientRect();
     const viewW = rect ? rect.width / 2 : 400;
     const viewH = rect ? rect.height / 2 : 300;
-    s.camera.x += (s.player.worldX - s.camera.x - viewW) * 0.085;
-    s.camera.y += (s.player.worldY - s.camera.y - viewH) * 0.085;
+    if (!s.arenaWall) {
+      s.camera.x += (s.player.worldX - s.camera.x - viewW) * 0.085;
+      s.camera.y += (s.player.worldY - s.camera.y - viewH) * 0.085;
+    }
 
     // Health ticks
     if (s.player.hp < s.player.maxHp && !(s.level >= 31 && s.campFrames >= 150)) {
@@ -2950,14 +2949,9 @@ function GameCanvas({
       size = 12,
       contact = 6,
       color;
-    const pool = lateEnemyPool(s.level);
-    if (forcedType) type = forcedType;else if (pool.length && Math.random() < Math.min(.70, .20 + (s.level - 18) * .025)) type = pool[Math.floor(Math.random() * pool.length)];else if (s.level >= 10 && Math.random() < Math.min(.20, (s.level - 9) * .04)) type = "seeker";else if (s.level >= 5 && Math.random() < Math.min(.35, (s.level - 4) * .05)) type = "ranged";
-    if (type === "elite") {
-      baseHp = 180;
-      speed = .95;
-      size = 20;
-      contact = 8;
-    } else if (type === "seeker") {
+    const pool = activeLateEnemyTypes(s.level);
+    if (forcedType) type = canSpawnEnemyType(forcedType, s.level) ? forcedType : "melee";else if (pool.length && Math.random() < Math.min(.70, .20 + (s.level - 18) * .025)) type = pool[Math.floor(Math.random() * pool.length)];else if (s.level >= 10 && Math.random() < Math.min(.20, (s.level - 9) * .04)) type = "seeker";else if (s.level >= 5 && Math.random() < Math.min(.35, (s.level - 4) * .05)) type = "ranged";
+    if (type === "seeker") {
       baseHp = 80;
       speed = Math.min(5.5, s.player.speed * 1.1);
       size = 15;
@@ -3288,8 +3282,7 @@ function GameCanvas({
       ctx.restore();
     });
     if (s.arenaWall) {
-      const wall = s.arenaWall,
-        remaining = wall.delay > 0 ? wall.delay : wall.timer;
+      const wall = s.arenaWall;
       ctx.save();
       ctx.strokeStyle = wall.color;
       ctx.shadowColor = wall.color;
@@ -3677,12 +3670,20 @@ function App() {
   const [runCrystals, setRunCrystals] = useState(0);
   const [levelUpChoices, setLevelUpChoices] = useState(null);
   const [isMuted, setIsMuted] = useState(false);
+  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+  const [resetError, setResetError] = useState("");
   useEffect(() => {
-    const selector = levelUpChoices ? ".rr-levelup" : paused && screen === "playing" ? ".rr-pause" : null;
+    const selector = resetConfirmOpen ? ".rr-reset-dialog" : levelUpChoices ? ".rr-levelup" : paused && screen === "playing" ? ".rr-pause" : null;
     if (!selector) return;
     const previous = document.activeElement;
     const frame = requestAnimationFrame(() => document.querySelector(selector + " button:not(:disabled)")?.focus());
     const trap = event => {
+      if (resetConfirmOpen && event.key === "Escape") {
+        event.preventDefault();
+        setResetConfirmOpen(false);
+        setResetError("");
+        return;
+      }
       if (event.key !== "Tab") return;
       const buttons = [...document.querySelectorAll(selector + " button:not(:disabled)")].filter(button => button.getClientRects().length);
       const first = buttons[0],
@@ -3702,7 +3703,7 @@ function App() {
       document.removeEventListener("keydown", trap);
       if (previous?.isConnected) previous.focus();
     };
-  }, [levelUpChoices, paused, screen]);
+  }, [levelUpChoices, paused, screen, resetConfirmOpen]);
   useEffect(() => {
     let previousScope = 0;
     const store = RelicRushSaves.connect({
@@ -3772,9 +3773,22 @@ function App() {
     setScreen("start");
   };
   const handleResetProgress = () => {
-    if (window.confirm("Reset all Relic Rush coins, upgrades, cosmetics and records for this account or guest session?")) updateSave({
+    setResetError("");
+    setResetConfirmOpen(true);
+  };
+  const confirmResetProgress = () => {
+    if (!saveView.ready) {
+      setResetError("Progress is still connecting. Try again when the save is ready.");
+      return;
+    }
+    if (!updateSave({
       type: "reset"
-    });
+    })) {
+      setResetError("Progress could not be reset. Check your connection and try again.");
+      return;
+    }
+    setResetConfirmOpen(false);
+    setResetError("");
   };
   const handleFrontierClear = id => updateSave({
     type: "clear",
@@ -3869,11 +3883,7 @@ function App() {
     className: "rr-menu-body"
   }, /*#__PURE__*/React.createElement("div", {
     className: "rr-menu-copy"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "rr-eyebrow"
-  }, "One mech. An endless swarm."), /*#__PURE__*/React.createElement("h1", null, "RELIC", /*#__PURE__*/React.createElement("br", null), "RUSH", /*#__PURE__*/React.createElement("span", null, ".")), /*#__PURE__*/React.createElement("p", {
-    className: "rr-intro"
-  }, "Keep moving. Collect relics. Build a loadout that can survive the next wave."), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h1", null, "RELIC", /*#__PURE__*/React.createElement("br", null), "RUSH", /*#__PURE__*/React.createElement("span", null, ".")), /*#__PURE__*/React.createElement("div", {
     className: "rr-menu-actions"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -3903,19 +3913,9 @@ function App() {
     className: "rr-preview-caption"
   }, "Your next arena")), /*#__PURE__*/React.createElement("div", {
     className: "rr-world-summary"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("small", null, "Equipped world"), /*#__PURE__*/React.createElement("h2", null, getSkinsDisplayTitle(cosmetics.equippedSkin))), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    className: "rr-text-button",
-    onClick: handleOpenShop
-  }, "Change loadout")), /*#__PURE__*/React.createElement("p", {
-    className: "rr-world-description"
-  }, skinsList.find(s => s.id === cosmetics.equippedSkin)?.desc), /*#__PURE__*/React.createElement("div", {
-    className: "rr-record"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Best level"), /*#__PURE__*/React.createElement("strong", null, highScore.lvl)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Most kills"), /*#__PURE__*/React.createElement("strong", null, highScore.kills)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Frontiers"), /*#__PURE__*/React.createElement("strong", {
-    className: "rr-record-text"
-  }, expansionOwned ? "Owned" : "Not owned"))))), /*#__PURE__*/React.createElement("footer", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("small", null, "Equipped world"), /*#__PURE__*/React.createElement("h2", null, getSkinsDisplayTitle(cosmetics.equippedSkin)))))), /*#__PURE__*/React.createElement("footer", {
     className: "rr-menu-footer"
-  }, /*#__PURE__*/React.createElement("span", null, saveView.status, " \xB7 Crystals and upgrades stay with you between runs."), /*#__PURE__*/React.createElement("details", null, /*#__PURE__*/React.createElement("summary", null, "Progress settings"), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, saveView.status), /*#__PURE__*/React.createElement("details", null, /*#__PURE__*/React.createElement("summary", null, "Progress settings"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     className: "rr-danger-button",
     onClick: handleResetProgress
@@ -3932,7 +3932,36 @@ function App() {
     expansionOwned: expansionOwned,
     onBuyExpansion: handleBuyExpansion,
     onClose: handleCloseShop
-  }), screen === "playing" && /*#__PURE__*/React.createElement("div", {
+  }), resetConfirmOpen && /*#__PURE__*/React.createElement("div", {
+    className: "rr-reset-backdrop"
+  }, /*#__PURE__*/React.createElement("section", {
+    className: "rr-reset-dialog",
+    role: "alertdialog",
+    "aria-modal": "true",
+    "aria-labelledby": "rr-reset-title",
+    "aria-describedby": "rr-reset-description"
+  }, /*#__PURE__*/React.createElement("h2", {
+    id: "rr-reset-title"
+  }, "Reset all progress?"), /*#__PURE__*/React.createElement("p", {
+    id: "rr-reset-description"
+  }, "This clears your crystals, upgrades, unlocked worlds and records for this save."), resetError && /*#__PURE__*/React.createElement("p", {
+    className: "rr-reset-error",
+    role: "alert"
+  }, resetError), /*#__PURE__*/React.createElement("div", {
+    className: "rr-reset-actions"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "rr-button rr-secondary",
+    onClick: () => {
+      setResetConfirmOpen(false);
+      setResetError("");
+    }
+  }, "Cancel"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "rr-button rr-danger-button",
+    disabled: !saveView.ready,
+    onClick: confirmResetProgress
+  }, "Reset progress")))), screen === "playing" && /*#__PURE__*/React.createElement("div", {
     className: "rr-hud"
   }, /*#__PURE__*/React.createElement("div", {
     className: "rr-hud-stats"
