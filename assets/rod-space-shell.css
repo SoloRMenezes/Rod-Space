@@ -425,21 +425,18 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
   .rs-shelf-card-body{min-height:58px}
 }
 
-/* Side controls stay clear of the artwork; the image crossfades through blur. */
-.rs-feature-controls{inset:0;bottom:auto;display:block;pointer-events:none}
-.rs-feature-controls>button{top:50%;width:48px;height:72px;transform:translateY(-50%);border:0;border-radius:0;background:transparent;color:#fff;font-size:48px;line-height:1;text-shadow:0 2px 8px #0009;pointer-events:auto}
-.rs-feature-controls>button:first-child{left:18px}
-.rs-feature-controls>button:last-child{right:18px}
-#rs-feature-dots{position:absolute;bottom:15px;left:50%;transform:translateX(-50%)}
+/* Keep the progress pills visible, with plain arrows flanking them. */
+.rs-feature-controls{position:absolute;inset:auto 0 15px;display:flex;align-items:center;justify-content:center;gap:12px;pointer-events:none}
+.rs-feature-controls>button{position:static;flex:none;width:30px;height:32px;transform:none;border:0;border-radius:0;background:transparent;color:#fff;font-size:32px;line-height:1;text-shadow:0 2px 8px #0009;pointer-events:auto}
+.rs-feature-controls>button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#rs-feature-dots{position:static;transform:none}
 .rs-feature-visual span{position:relative;overflow:hidden}
 .rs-feature-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease,filter .7s ease,transform .7s ease}
 .rs-feature-image.is-current{opacity:1;filter:blur(0);transform:scale(1)}
 .rs-feature-image.is-entering{opacity:0;filter:blur(14px);transform:scale(1.035)}
 .rs-feature-image.is-leaving{opacity:0;filter:blur(14px);transform:scale(.98)}
 @media(max-width:760px){
-  .rs-feature-controls>button{top:calc((100vw - 28px)*.28125);width:44px;height:64px}
-  .rs-feature-controls>button:first-child{left:8px}
-  .rs-feature-controls>button:last-child{right:8px}
-  #rs-feature-dots{top:calc((100vw - 28px)*.5625 - 16px);bottom:auto}
+  .rs-feature-controls{top:calc((100vw - 28px)*.5625 - 36px);bottom:auto;gap:10px}
+  .rs-feature-controls>button{width:28px;height:32px;font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){.rs-feature-image{transition:none}}
