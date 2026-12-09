@@ -720,7 +720,8 @@
           favorites.push(id);
         }
         saveStates();
-        render();
+        syncLibraryActionButtons(id);
+        if (activeCategory === "favorites" && !favorites.includes(id)) render();
       }
 
       function togglePin(id, event) {
@@ -736,7 +737,16 @@
           pinned.push(id);
         }
         saveStates();
-        render();
+        syncLibraryActionButtons(id);
+      }
+
+      function syncLibraryActionButtons(id) {
+        document.querySelectorAll(`[data-library-action-id="${id}"]`).forEach(button => {
+          const favorite = button.dataset.libraryAction === "favorite";
+          const active = (favorite ? favorites : pinned).includes(id);
+          button.setAttribute("aria-pressed", String(active));
+          button.classList.toggle("is-active", active);
+        });
       }
 
       // Keyboard Listeners
@@ -868,14 +878,14 @@
             <div class="rs-project-art" aria-label="${proj.name} artwork">
               ${proj.cardImage ? `<img src="${proj.cardImage}" alt="" loading="lazy" decoding="async">` : ''}
               <div class="rs-project-art-actions">
-                <button
+                <button data-library-action-id="${proj.id}" data-library-action="favorite"
                   onclick="toggleFavorite('${proj.id}', event)"
                   title="${isFav ? 'Remove star' : 'Star this game'}"
                   aria-label="${isFav ? 'Remove star from' : 'Star'} ${proj.name}"
                   aria-pressed="${isFav}"
                   class="p-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${favClass}"
                 ><i data-lucide="star" class="h-3.5 w-3.5 ${isFav ? 'fill-amber-400' : ''}"></i></button>
-                <button
+                <button data-library-action-id="${proj.id}" data-library-action="pin"
                   onclick="togglePin('${proj.id}', event)"
                   title="${isPin ? 'Unpin game' : 'Pin game (up to 5)'}"
                   aria-label="${isPin ? 'Unpin' : 'Pin'} ${proj.name}"
