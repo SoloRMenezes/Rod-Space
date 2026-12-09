@@ -101,6 +101,7 @@
       <button id="resume-btn" class="bg-white text-black font-black px-8 py-3 rounded-lg">RESUME RUN</button><button id="pause-menu-btn" class="block mx-auto mt-4 px-6 py-3 text-neutral-300">EXIT TO MENU</button>
     </div>
   </div>
+  <button id="rodspace-return" type="button" class="hidden" aria-label="Activate return button. Click again within 3 seconds to return to Rod Space." aria-pressed="false" title="Click twice within 3 seconds to return to Rod Space">R</button>
   <div id="screens-overlay" class="absolute inset-0 z-20 flex items-center justify-center bg-neutral-950/85 backdrop-blur-md p-4 overflow-y-auto">
     
     <div class="w-full max-w-lg bg-neutral-950 border border-white/10 rounded-2xl p-6 md:p-8 shadow-[0_0_60px_rgba(0,0,0,0.85)] relative flex flex-col gap-6 overflow-hidden">
@@ -294,7 +295,7 @@
   </div>
 
   <!-- Sound/Synthesizer Engine & Physics Simulation Script -->
-  <script type="module" src="./3d_drift_racer.js?v=20261208-bayside-hud"></script>
+  <script type="module" src="./3d_drift_racer.js?v=20261209-menu-return"></script>
   <script src="rod-space-app-menu.js"></script>
 <script defer src="rod-space-playtime.js" data-game="3d-drift"></script>
 </body>

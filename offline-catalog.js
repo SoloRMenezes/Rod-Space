@@ -1183,18 +1183,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 5295,
-        "sha256": "44483ae516ac8763160c3f76bb8b7566c8d31da6934fdf35af85636244ae0dae"
+        "bytes": 6181,
+        "sha256": "95e6faa75f4b510b9699089f82fa25ca1025611b27c3b43792e46bc16a0548be"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20010,
-        "sha256": "034bde425fb642b62e33a280d4013932438fd59e91b0332f22bc2994f01a216d"
+        "bytes": 20252,
+        "sha256": "01e566a84112ac9cc868e05b31ed4e3cf48a4f83c7d1924155f305fc4becd898"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 134366,
-        "sha256": "b37d71c4ababe5754332f9b597175923813855bff62ed8d5a7a68be43fbded4e"
+        "bytes": 135679,
+        "sha256": "812c0b30ecf77fa8a2621cc413c0a930454441bc03350793956ad249ef1e5624"
       },
       {
         "path": "Blackjack.html",
@@ -7768,8 +7768,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 44591,
-        "sha256": "df26f724207223bd93045136dc8665e910ddfb932b3f8e7d91b4d773f35cc369"
+        "bytes": 45246,
+        "sha256": "8e13b1b3648bff4cc91e13e6199265dd7a91256d5826015db3ee18df446400d8"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7939,7 +7939,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "bc700c37e04e474aebd886d191d42214afddb7a9881377b5f7159216936bcaf5"
+        "sha256": "ee24728d873f410ebab8176f3d6dafd4ac3184decf3ef3999778fbbb82a6dce0"
       },
       {
         "path": "offline.js",
@@ -8189,7 +8189,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "76e823b7b570b26d12357639e96c9f5966d778a1e58417778908ee448f5d2298"
+        "sha256": "fd08c47e227e4e94815356eba5ca8d822ab3aa50843c44bc659e1de983ecb5c2"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8262,8 +8262,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327720352,
-    "version": "a456e2421f422c5e"
+    "bytes": 327723448,
+    "version": "9e790d77884ddb33"
   },
   "double-take": {
     "name": "Double Take",
@@ -8476,18 +8476,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 5295,
-        "sha256": "44483ae516ac8763160c3f76bb8b7566c8d31da6934fdf35af85636244ae0dae"
+        "bytes": 6181,
+        "sha256": "95e6faa75f4b510b9699089f82fa25ca1025611b27c3b43792e46bc16a0548be"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20010,
-        "sha256": "034bde425fb642b62e33a280d4013932438fd59e91b0332f22bc2994f01a216d"
+        "bytes": 20252,
+        "sha256": "01e566a84112ac9cc868e05b31ed4e3cf48a4f83c7d1924155f305fc4becd898"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 134366,
-        "sha256": "b37d71c4ababe5754332f9b597175923813855bff62ed8d5a7a68be43fbded4e"
+        "bytes": 135679,
+        "sha256": "812c0b30ecf77fa8a2621cc413c0a930454441bc03350793956ad249ef1e5624"
       },
       {
         "path": "Blackjack.html",
@@ -15061,8 +15061,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 44591,
-        "sha256": "df26f724207223bd93045136dc8665e910ddfb932b3f8e7d91b4d773f35cc369"
+        "bytes": 45246,
+        "sha256": "8e13b1b3648bff4cc91e13e6199265dd7a91256d5826015db3ee18df446400d8"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15232,7 +15232,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "bc700c37e04e474aebd886d191d42214afddb7a9881377b5f7159216936bcaf5"
+        "sha256": "ee24728d873f410ebab8176f3d6dafd4ac3184decf3ef3999778fbbb82a6dce0"
       },
       {
         "path": "offline.js",
@@ -15482,7 +15482,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "76e823b7b570b26d12357639e96c9f5966d778a1e58417778908ee448f5d2298"
+        "sha256": "fd08c47e227e4e94815356eba5ca8d822ab3aa50843c44bc659e1de983ecb5c2"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15555,8 +15555,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327720352,
-    "version": "b2005017a6ec8ec2"
+    "bytes": 327723448,
+    "version": "086f5889cf54fa4b"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -16680,18 +16680,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 5295,
-        "sha256": "44483ae516ac8763160c3f76bb8b7566c8d31da6934fdf35af85636244ae0dae"
+        "bytes": 6181,
+        "sha256": "95e6faa75f4b510b9699089f82fa25ca1025611b27c3b43792e46bc16a0548be"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20010,
-        "sha256": "034bde425fb642b62e33a280d4013932438fd59e91b0332f22bc2994f01a216d"
+        "bytes": 20252,
+        "sha256": "01e566a84112ac9cc868e05b31ed4e3cf48a4f83c7d1924155f305fc4becd898"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 134366,
-        "sha256": "b37d71c4ababe5754332f9b597175923813855bff62ed8d5a7a68be43fbded4e"
+        "bytes": 135679,
+        "sha256": "812c0b30ecf77fa8a2621cc413c0a930454441bc03350793956ad249ef1e5624"
       },
       {
         "path": "assets/models/tokyo-rx7.glb",
@@ -16779,8 +16779,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "5399e9f5ff47a0966154e6ce459dfcb32d64f96dbf19b88bfcd89cf22f307c5c"
       }
     ],
-    "bytes": 43871084,
-    "version": "61d6577ff9b13f0f"
+    "bytes": 43873525,
+    "version": "7fd80b7882d8537b"
   },
   "web_weavers": {
     "name": "Web Weavers",
@@ -17068,18 +17068,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 5295,
-        "sha256": "44483ae516ac8763160c3f76bb8b7566c8d31da6934fdf35af85636244ae0dae"
+        "bytes": 6181,
+        "sha256": "95e6faa75f4b510b9699089f82fa25ca1025611b27c3b43792e46bc16a0548be"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20010,
-        "sha256": "034bde425fb642b62e33a280d4013932438fd59e91b0332f22bc2994f01a216d"
+        "bytes": 20252,
+        "sha256": "01e566a84112ac9cc868e05b31ed4e3cf48a4f83c7d1924155f305fc4becd898"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 134366,
-        "sha256": "b37d71c4ababe5754332f9b597175923813855bff62ed8d5a7a68be43fbded4e"
+        "bytes": 135679,
+        "sha256": "812c0b30ecf77fa8a2621cc413c0a930454441bc03350793956ad249ef1e5624"
       },
       {
         "path": "Blackjack.html",
@@ -23653,8 +23653,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 44591,
-        "sha256": "df26f724207223bd93045136dc8665e910ddfb932b3f8e7d91b4d773f35cc369"
+        "bytes": 45246,
+        "sha256": "8e13b1b3648bff4cc91e13e6199265dd7a91256d5826015db3ee18df446400d8"
       },
       {
         "path": "invincible-sandbox.html",
@@ -23824,7 +23824,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "bc700c37e04e474aebd886d191d42214afddb7a9881377b5f7159216936bcaf5"
+        "sha256": "ee24728d873f410ebab8176f3d6dafd4ac3184decf3ef3999778fbbb82a6dce0"
       },
       {
         "path": "offline.js",
@@ -24074,7 +24074,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "76e823b7b570b26d12357639e96c9f5966d778a1e58417778908ee448f5d2298"
+        "sha256": "fd08c47e227e4e94815356eba5ca8d822ab3aa50843c44bc659e1de983ecb5c2"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24147,8 +24147,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327720352,
-    "version": "3fa52e17f050580d"
+    "bytes": 327723448,
+    "version": "2c56b9cce7f3c33e"
   },
   "backrooms": {
     "name": "The Backrooms",

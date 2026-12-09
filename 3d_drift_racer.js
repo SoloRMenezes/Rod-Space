@@ -1864,6 +1864,7 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     function showScreen(screenId) {
       state.activeScreen = screenId;
       ui.overlay.classList.remove('hidden');
+      syncRodSpaceReturn(screenId === 'main-menu');
 
       // Hide all screens
       ['screen-main-menu', 'screen-garage', 'screen-manual'].forEach(id => {
@@ -1880,6 +1881,30 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       }
       if (screenId === 'garage') renderGaragePreview(true);
     }
+
+    let rodSpaceReturnTimer = 0;
+    const rodSpaceReturnButton = document.getElementById('rodspace-return');
+    function resetRodSpaceReturn() {
+      rodSpaceReturnButton.setAttribute('aria-pressed', 'false');
+      rodSpaceReturnButton.setAttribute('aria-label', 'Activate return button. Click again within 3 seconds to return to Rod Space.');
+      rodSpaceReturnButton.title = 'Click twice within 3 seconds to return to Rod Space';
+    }
+    function syncRodSpaceReturn(visible) {
+      rodSpaceReturnButton.classList.toggle('hidden', !visible);
+      window.clearTimeout(rodSpaceReturnTimer);
+      resetRodSpaceReturn();
+    }
+    rodSpaceReturnButton.addEventListener('click', () => {
+      if (rodSpaceReturnButton.getAttribute('aria-pressed') === 'true') {
+        window.clearTimeout(rodSpaceReturnTimer);
+        window.location.href = './';
+        return;
+      }
+      rodSpaceReturnButton.setAttribute('aria-pressed', 'true');
+      rodSpaceReturnButton.setAttribute('aria-label', 'Click again within 3 seconds to return to Rod Space.');
+      rodSpaceReturnButton.title = 'Click again within 3 seconds to return to Rod Space';
+      rodSpaceReturnTimer = window.setTimeout(resetRodSpaceReturn, 3000);
+    });
 
     function showNotification(text) {
       ui.alertText.innerText = text;
@@ -2051,6 +2076,7 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       // Hide Lobby Screens overlay
       ui.overlay.classList.add('hidden');
       ui.hudLayer.classList.remove('hidden');
+      syncRodSpaceReturn(false);
 
       // Setup vehicle match parameters
       const arch = CAR_ARCHETYPES[state.selectedArchetypeIndex];
