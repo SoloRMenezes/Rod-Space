@@ -44,11 +44,11 @@
   const actionIcon = action => action === "favorite"
     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>'
     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>';
-  const libraryActions = project => {
+  const libraryActions = (project, includeDownload = true) => {
     let favorites = [], pins = [];
     try { favorites = JSON.parse(localStorage.getItem("rod_space_favs") || "[]"); pins = JSON.parse(localStorage.getItem("rod_space_pins") || "[]"); } catch {}
     const favorite = favorites.includes(project.id), pin = pins.includes(project.id);
-    return `<div class="rs-game-actions"><button type="button" class="rs-action-button${favorite ? " is-active" : ""}" data-library-action-id="${project.id}" data-library-action="favorite" aria-label="${favorite ? "Remove star from" : "Star"} ${project.name}" aria-pressed="${favorite}" title="${favorite ? "Remove star" : "Star game"}" onclick="toggleFavorite('${project.id}',event)">${actionIcon("favorite")}</button><button type="button" class="rs-action-button${pin ? " is-active" : ""}" data-library-action-id="${project.id}" data-library-action="pin" aria-label="${pin ? "Unpin" : "Pin"} ${project.name}" aria-pressed="${pin}" title="${pin ? "Unpin game" : "Pin game"}" onclick="togglePin('${project.id}',event)">${actionIcon("pin")}</button>${window.offlineCardHTML?.(project.id) || ""}</div>`;
+    return `<div class="rs-game-actions"><button type="button" class="rs-action-button${favorite ? " is-active" : ""}" data-library-action-id="${project.id}" data-library-action="favorite" aria-label="${favorite ? "Remove star from" : "Star"} ${project.name}" aria-pressed="${favorite}" title="${favorite ? "Remove star" : "Star game"}" onclick="toggleFavorite('${project.id}',event)">${actionIcon("favorite")}</button><button type="button" class="rs-action-button${pin ? " is-active" : ""}" data-library-action-id="${project.id}" data-library-action="pin" aria-label="${pin ? "Unpin" : "Pin"} ${project.name}" aria-pressed="${pin}" title="${pin ? "Unpin game" : "Pin game"}" onclick="togglePin('${project.id}',event)">${actionIcon("pin")}</button>${includeDownload ? window.offlineCardHTML?.(project.id) || "" : ""}</div>`;
   };
 
   // Use the existing Cape Fighter artwork for the featured panel.
@@ -75,16 +75,38 @@
   function renderFeature(animate = false) {
     const project = featured[featureIndex];
     if (!project) return;
-    if (animate) {
-      hero.classList.remove("rs-feature-changing");
-      void hero.offsetWidth;
-      hero.classList.add("rs-feature-changing");
-    }
     hero.dataset.game = project.id;
     hero.style.setProperty("--feature-art", "none");
     const featureIcon = document.getElementById("rs-feature-icon");
-    featureIcon.innerHTML = project.cardImage ? `<img class="rs-feature-image" src="${project.cardImage}" alt="" decoding="async">` : "";
-    if (!project.cardImage) featureIcon.textContent = project.icon;
+    const previousImage = featureIcon.querySelector(".rs-feature-image.is-current");
+    if (project.cardImage) {
+      const nextImage = document.createElement("img");
+      nextImage.className = `rs-feature-image${animate ? " is-entering" : " is-current"}`;
+      nextImage.src = project.cardImage;
+      nextImage.alt = "";
+      nextImage.decoding = "async";
+      if (animate && previousImage) {
+        featureIcon.querySelectorAll(".rs-feature-image.is-leaving").forEach(image => image.remove());
+        previousImage.classList.remove("is-current");
+        previousImage.classList.add("is-leaving");
+        featureIcon.append(nextImage);
+        nextImage.decode().catch(() => {}).then(() => {
+          if (!nextImage.isConnected) return;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            nextImage.classList.remove("is-entering");
+            nextImage.classList.add("is-current");
+            previousImage.addEventListener("transitionend", event => {
+              if (event.propertyName === "opacity") previousImage.remove();
+            }, {once: true});
+            window.setTimeout(() => previousImage.remove(), 900);
+          }));
+        });
+      } else {
+        featureIcon.replaceChildren(nextImage);
+      }
+    } else {
+      featureIcon.textContent = project.icon;
+    }
     document.getElementById("rs-feature-title").textContent = project.name;
     const featureDescriptions = {
       "cape-fighter": "A fast-paced arcade shooter where you pilot your ship through waves of enemies, upgrade your gear and aim for the highest score. Team up online, take on the galaxy together and see how long you can survive."
@@ -98,7 +120,6 @@
     play.href = gameUrl(project);
     play.dataset.launchId = project.id;
     document.getElementById("rs-feature-actions").querySelector(".rs-game-actions")?.remove();
-    play.insertAdjacentHTML("afterend", libraryActions(project));
     play.dataset.launchId = project.id;
     document.getElementById("rs-feature-more").href = detailHref(project.id);
     document.getElementById("rs-feature-dots").innerHTML = featured.map((item, index) =>
@@ -189,8 +210,8 @@
     const items = list.map(project => `
       <article class="rs-shelf-game" title="${project.name}" data-project-id="${project.id}"><a class="rs-shelf-launch" href="${gameUrl(project)}" data-launch-id="${project.id}">
         <span class="rs-shelf-art-wrap">${project.cardImage ? `<picture><source type="image/webp" srcset="${project.cardImage.replace(/\.jpg(?=\?|$)/, ".webp")}"><img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy" decoding="async"></picture>` : `<span class="rs-shelf-icon" aria-hidden="true">${project.icon}</span>`}</span>
-        <span class="rs-shelf-card-body"><span class="rs-shelf-name">${project.name}</span><span class="rs-shelf-type">${project.pill || "Game"}</span></span>
-      </a>${libraryActions(project)}</article>`).join("");
+        <span class="rs-shelf-card-body"><span class="rs-shelf-title"><span class="rs-shelf-name">${project.name}</span><span class="rs-shelf-type">${project.pill || "Game"}</span></span>${window.offlineCardHTML?.(project.id) || ""}</span>
+      </a>${libraryActions(project, false)}</article>`).join("");
     return `<section class="rs-shelf">
       <div class="rs-shelf-head"><h2><span aria-hidden="true">${icon}</span>${title}</h2></div>
       <div class="rs-shelf-games" tabindex="0" aria-label="${title} games">${items || `<p class="rs-shelf-empty">${emptyText}</p>`}</div>

@@ -403,5 +403,42 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
   .rs-shelf-empty{min-width:100%}
 }
 
-/* Five wide shelf cards fit across the home sections at desktop widths. */
+/* Home shelves use the same image-first cards as the game catalog. */
+.rs-shelf-game{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:0}
+.rs-shelf-launch{flex-direction:column;min-width:0}
+.rs-shelf-art-wrap{flex:0 0 auto;width:100%;aspect-ratio:16/9;border-bottom:1px solid #334155}
+.rs-shelf-art-wrap picture,.rs-shelf-art-wrap picture>img{display:block;width:100%;height:100%;object-fit:cover}
+.rs-shelf-card-body{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:58px;padding:10px 12px}
+.rs-shelf-title{display:flex;align-items:center;gap:8px;min-width:0}
+.rs-shelf-name{min-width:0;max-width:100%;font-size:14px}
+.rs-shelf-type{font-size:10px}
+.rs-shelf-game>.rs-game-actions{position:absolute;z-index:2;top:10px;right:10px;gap:6px;padding:5px;border:1px solid #334155;border-radius:12px;background:#0b1220b8;backdrop-filter:blur(8px)}
+.rs-shelf-game>.rs-game-actions .rs-action-button{width:34px;height:34px;border-color:#334155;background:#0d1117b8}
+@media(min-width:761px){
+  .rs-shelf-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));max-height:none;overflow:visible}
+}
 @media(min-width:1180px){.rs-shelf-games{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:760px){
+  .rs-shelf-games{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden}
+  .rs-shelf-game{flex:0 0 clamp(230px,62vw,320px);scroll-snap-align:start}
+  .rs-shelf-card-body{min-height:58px}
+}
+
+/* Side controls stay clear of the artwork; the image crossfades through blur. */
+.rs-feature-controls{inset:0;bottom:auto;display:block;pointer-events:none}
+.rs-feature-controls>button{top:50%;width:48px;height:72px;transform:translateY(-50%);border:0;border-radius:0;background:transparent;color:#fff;font-size:48px;line-height:1;text-shadow:0 2px 8px #0009;pointer-events:auto}
+.rs-feature-controls>button:first-child{left:18px}
+.rs-feature-controls>button:last-child{right:18px}
+#rs-feature-dots{position:absolute;bottom:15px;left:50%;transform:translateX(-50%)}
+.rs-feature-visual span{position:relative;overflow:hidden}
+.rs-feature-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease,filter .7s ease,transform .7s ease}
+.rs-feature-image.is-current{opacity:1;filter:blur(0);transform:scale(1)}
+.rs-feature-image.is-entering{opacity:0;filter:blur(14px);transform:scale(1.035)}
+.rs-feature-image.is-leaving{opacity:0;filter:blur(14px);transform:scale(.98)}
+@media(max-width:760px){
+  .rs-feature-controls>button{top:calc((100vw - 28px)*.28125);width:44px;height:64px}
+  .rs-feature-controls>button:first-child{left:8px}
+  .rs-feature-controls>button:last-child{right:8px}
+  #rs-feature-dots{top:calc((100vw - 28px)*.5625 - 16px);bottom:auto}
+}
+@media(prefers-reduced-motion:reduce){.rs-feature-image{transition:none}}
