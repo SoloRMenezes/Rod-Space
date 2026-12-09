@@ -7644,12 +7644,12 @@ self.OFFLINE_CATALOG = {
       {
         "path": "card-wars/index.html",
         "bytes": 31306,
-        "sha256": "2c7e2b3d5f29b68653d0695e53c77485ef9dd91c2b319ea6cc854628ea7a2f28"
+        "sha256": "5f960eb2a95158afe155e5df16272605649d7b3b9a6fdcfd053034872ac60a19"
       },
       {
         "path": "card-wars/styles.css",
-        "bytes": 105154,
-        "sha256": "0624e05faa20fc12786acddd1d4c5a577fe778bb3db9c6b885b73b8bc37ce02a"
+        "bytes": 105234,
+        "sha256": "8ce21096e933cf620921793be5b5a31c518c80394274d3b6c4bca8589b6f4e77"
       },
       {
         "path": "card-wars/three-board.js",
@@ -7768,8 +7768,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 45246,
-        "sha256": "a508375fb6b516d73696c0b54f9c0591be4743008c1901ea9c3d71a6cc095e79"
+        "bytes": 45114,
+        "sha256": "2fccd76cb38b99deb74e554b0d0c13208fd110576c5023be226cc7d2ca074b92"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7939,7 +7939,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "1257bfded04465c475a461690f7de84e76277bb796dd1cffba2d360fb9592695"
+        "sha256": "f98bf06dd36763a2646f54bd43f9142de89db8a65a5a7c7d37158a848365f2d0"
       },
       {
         "path": "offline.js",
@@ -8189,7 +8189,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "dad4a6ff25f4c33bd65f52565c1fe2f89689874b88c4cf5ab9511c363c348e24"
+        "sha256": "f08769947f61eefa4f83037f83815efb32291bab1b268bf4158bf92df55d3b86"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8262,8 +8262,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327723659,
-    "version": "620adcb4156381e1"
+    "bytes": 327723607,
+    "version": "a2d6ce4ab9edf16f"
   },
   "double-take": {
     "name": "Double Take",
@@ -14937,12 +14937,12 @@ self.OFFLINE_CATALOG = {
       {
         "path": "card-wars/index.html",
         "bytes": 31306,
-        "sha256": "2c7e2b3d5f29b68653d0695e53c77485ef9dd91c2b319ea6cc854628ea7a2f28"
+        "sha256": "5f960eb2a95158afe155e5df16272605649d7b3b9a6fdcfd053034872ac60a19"
       },
       {
         "path": "card-wars/styles.css",
-        "bytes": 105154,
-        "sha256": "0624e05faa20fc12786acddd1d4c5a577fe778bb3db9c6b885b73b8bc37ce02a"
+        "bytes": 105234,
+        "sha256": "8ce21096e933cf620921793be5b5a31c518c80394274d3b6c4bca8589b6f4e77"
       },
       {
         "path": "card-wars/three-board.js",
@@ -15061,8 +15061,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 45246,
-        "sha256": "a508375fb6b516d73696c0b54f9c0591be4743008c1901ea9c3d71a6cc095e79"
+        "bytes": 45114,
+        "sha256": "2fccd76cb38b99deb74e554b0d0c13208fd110576c5023be226cc7d2ca074b92"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15232,7 +15232,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "1257bfded04465c475a461690f7de84e76277bb796dd1cffba2d360fb9592695"
+        "sha256": "f98bf06dd36763a2646f54bd43f9142de89db8a65a5a7c7d37158a848365f2d0"
       },
       {
         "path": "offline.js",
@@ -15482,7 +15482,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "dad4a6ff25f4c33bd65f52565c1fe2f89689874b88c4cf5ab9511c363c348e24"
+        "sha256": "f08769947f61eefa4f83037f83815efb32291bab1b268bf4158bf92df55d3b86"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15555,8 +15555,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327723659,
-    "version": "d41713c455cf73cd"
+    "bytes": 327723607,
+    "version": "8b2279e635ccf593"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -16109,12 +16109,12 @@ self.OFFLINE_CATALOG = {
       {
         "path": "card-wars/index.html",
         "bytes": 31306,
-        "sha256": "2c7e2b3d5f29b68653d0695e53c77485ef9dd91c2b319ea6cc854628ea7a2f28"
+        "sha256": "5f960eb2a95158afe155e5df16272605649d7b3b9a6fdcfd053034872ac60a19"
       },
       {
         "path": "card-wars/styles.css",
-        "bytes": 105154,
-        "sha256": "0624e05faa20fc12786acddd1d4c5a577fe778bb3db9c6b885b73b8bc37ce02a"
+        "bytes": 105234,
+        "sha256": "8ce21096e933cf620921793be5b5a31c518c80394274d3b6c4bca8589b6f4e77"
       },
       {
         "path": "card-wars/three-board.js",
@@ -16137,8 +16137,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       }
     ],
-    "bytes": 25882826,
-    "version": "082de4eb5b4243ad"
+    "bytes": 25882906,
+    "version": "94954aecf37b220d"
   },
   "truth-or-dare": {
     "name": "Truth or Dare",
@@ -23529,12 +23529,12 @@ self.OFFLINE_CATALOG = {
       {
         "path": "card-wars/index.html",
         "bytes": 31306,
-        "sha256": "2c7e2b3d5f29b68653d0695e53c77485ef9dd91c2b319ea6cc854628ea7a2f28"
+        "sha256": "5f960eb2a95158afe155e5df16272605649d7b3b9a6fdcfd053034872ac60a19"
       },
       {
         "path": "card-wars/styles.css",
-        "bytes": 105154,
-        "sha256": "0624e05faa20fc12786acddd1d4c5a577fe778bb3db9c6b885b73b8bc37ce02a"
+        "bytes": 105234,
+        "sha256": "8ce21096e933cf620921793be5b5a31c518c80394274d3b6c4bca8589b6f4e77"
       },
       {
         "path": "card-wars/three-board.js",
@@ -23653,8 +23653,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 45246,
-        "sha256": "a508375fb6b516d73696c0b54f9c0591be4743008c1901ea9c3d71a6cc095e79"
+        "bytes": 45114,
+        "sha256": "2fccd76cb38b99deb74e554b0d0c13208fd110576c5023be226cc7d2ca074b92"
       },
       {
         "path": "invincible-sandbox.html",
@@ -23824,7 +23824,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "1257bfded04465c475a461690f7de84e76277bb796dd1cffba2d360fb9592695"
+        "sha256": "f98bf06dd36763a2646f54bd43f9142de89db8a65a5a7c7d37158a848365f2d0"
       },
       {
         "path": "offline.js",
@@ -24074,7 +24074,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "dad4a6ff25f4c33bd65f52565c1fe2f89689874b88c4cf5ab9511c363c348e24"
+        "sha256": "f08769947f61eefa4f83037f83815efb32291bab1b268bf4158bf92df55d3b86"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24147,8 +24147,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327723659,
-    "version": "c739b2fad9a50480"
+    "bytes": 327723607,
+    "version": "7e638049524651df"
   },
   "backrooms": {
     "name": "The Backrooms",

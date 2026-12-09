@@ -1023,6 +1023,7 @@ h2 { margin: 0; font-size: 1.15rem; }
 .pack-top span { color: #f6dfa0; font: 900 .54rem system-ui,sans-serif; }
 .pack-model-collectors-packs { --pack-w: 170px; --pack-h: 136px; --pack-depth: 34px; }
 .pack-model-glory-packs { --pack-w: 168px; --pack-h: 128px; --pack-depth: 34px; }
+.pack-model-hero-pack { --pack-w: 124px; --pack-h: 166px; --pack-depth: 28px; }
 .pack-model-collectors-packs .pack-front img, .pack-model-glory-packs .pack-front img { object-position: center; }
 .pack-bundle { position: relative; width: min(290px, calc(100% - 24px)); height: 190px; transform: rotateX(-7deg) rotateY(-12deg) scale(.92); transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.75,.2,1); }
 .pack-stage:hover .pack-bundle { transform: rotateX(-4deg) rotateY(10deg) translateY(-3px) scale(.96); }
