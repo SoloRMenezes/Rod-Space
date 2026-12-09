@@ -1217,13 +1217,12 @@ body[data-game="uno"].uno-in-game .uno-table::before {
   box-shadow:inset 0 0 0 3px #739792,0 9px #583c2e,0 18px #3e2e29,0 30px 32px #101822;
   transform:translate(-50%,-50%) perspective(900px) rotateX(42deg);
 }
-body[data-game="uno"] .uno-table-row {top:8%;gap:clamp(16px,3vw,42px)}
+body[data-game="uno"] .uno-table-row {top:50%;gap:clamp(16px,3vw,42px)}
 body[data-game="uno"] .uno-table-row :is(.uno-discard,.uno-draw-pile) {width:clamp(54px,min(12vw,18vh),140px);min-height:0;aspect-ratio:160/232}
 body[data-game="uno"] .uno-opponents {inset:12% 6% 6%}
 .uno-seat-piece {display:block;position:relative;margin:0 auto -6px;width:clamp(28px,4.6vw,56px);height:clamp(21px,3.5vw,40px);border-radius:55% 55% 22% 22%;background:linear-gradient(110deg,hsl(var(--seat-hue) 52% 64%),hsl(var(--seat-hue) 38% 30%));box-shadow:0 6px 6px #0005}
 .uno-seat-piece::before {content:"";position:absolute;width:55%;aspect-ratio:1;bottom:80%;left:22%;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff5ce,#d8b080 60%,#775e4b)}
-.uno-table[data-crowded="true"] .uno-seat-piece {display:none}
-body[data-game="uno"] .uno-table-row {--pile:clamp(48px,min(10vw,15vh),112px);top:4%;display:grid;place-items:center}
+body[data-game="uno"] .uno-table-row {--pile:clamp(48px,min(10vw,15vh),112px);top:50%;display:grid;place-items:center}
 body[data-game="uno"] .uno-table-row .uno-draw-pile {position:absolute;width:calc(var(--pile)*.7);right:calc(50% + var(--pile)*1.12);top:-12%;transform:perspective(700px) rotateX(48deg) rotateZ(-8deg);min-height:0}
 body[data-game="uno"] .uno-table-row .uno-discard {grid-area:1/1;width:var(--pile)}
 .uno-rotation {position:absolute;width:calc(var(--pile)*2.15);height:106%;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c9e6d9' stroke-width='3' opacity='.8'%3E%3Cpath d='M16 70A50 40 0 0 1 98 24m-10-1 11 2-1-11M104 30A50 40 0 0 1 22 76m10 1-11-2 1 11'/%3E%3C/g%3E%3C/svg%3E")}
@@ -1233,7 +1232,7 @@ body[data-game="uno"] .uno-opponent {
   transform:translate(-50%,-50%) scale(calc(.94 + var(--depth)*.09));
 }
 body[data-game="uno"] .uno-opponent-cards {
-  transform:translateX(calc(var(--side)*-12px)) perspective(220px) rotateZ(var(--slope)) rotateY(var(--yaw));
+  transform:translateX(calc(var(--side)*-12px)) translateY(10px) perspective(220px) rotateZ(var(--slope)) rotateY(var(--yaw));
 }
 body[data-game="uno"] .uno-seat-piece {
   transform:translate(calc(var(--side)*66%),calc(var(--side)*var(--side)*42%)) scaleX(calc(1 - var(--side)*var(--side)*.24));
@@ -1264,15 +1263,18 @@ body[data-game="uno"] .uno-menu-title {font-size:clamp(28px,5vw,48px)}
 body[data-game="uno"] .uno-rules {max-height:none;overflow:visible}
 
 
-/* UNO table artwork changes aspect for each screen; the live cards and players stay interactive. */
-body[data-game="uno"] {--uno-table-art:url("./assets/uno/uno-table-background.webp?v=20261209-player-room")}
-body[data-game="uno"] .game-stage {
-  background:#101715 var(--uno-table-art) center / cover no-repeat;
+/* UNO uses one shared room scene and a transparent table layer. */
+body[data-game="uno"] {
+  --uno-room-art:url("./assets/uno/uno-room-background.webp?v=20261209-table-seats");
+  --uno-table-art:url("./assets/uno/uno-table-foreground.webp?v=20261209-table-seats");
 }
-body[data-game="uno"]:not(.uno-in-game) .game-stage {
-  background-image:linear-gradient(180deg,#07161355,#071613a6),var(--uno-table-art);
+body[data-game="uno"] .game-stage {
+  background:#1a110c var(--uno-room-art) center / cover no-repeat;
 }
 body[data-game="uno"] .game-panel {background:transparent;box-shadow:none}
+body[data-game="uno"]:not(.uno-in-game) .game-stage {
+  background-image:linear-gradient(180deg,#120b0866,#120b0833),var(--uno-room-art);
+}
 body[data-game="uno"]:not(.uno-in-game) .game-panel {
   display:grid;align-content:center;justify-items:center;gap:14px;
   width:100%;max-width:none;padding:18px;background:transparent;
@@ -1295,12 +1297,24 @@ body[data-game="uno"] .uno-menu button:nth-of-type(3) {background:#e8bc31;color:
 body[data-game="uno"] .uno-lobby h2 {margin:0 0 8px}
 body[data-game="uno"] .uno-lobby p {margin:0 0 14px;line-height:1.35}
 body[data-game="uno"].uno-in-game .game-stage {
-  background-image:linear-gradient(180deg,#07161320,#07161312),var(--uno-table-art);
+  background-image:linear-gradient(180deg,#120b0818,#120b082e),var(--uno-room-art);
 }
 body[data-game="uno"].uno-in-game .uno-table {
   border:0;border-radius:0;padding:0;overflow:visible;background:transparent;box-shadow:none;
 }
-body[data-game="uno"].uno-in-game .uno-table::before {display:none;content:none}
+body[data-game="uno"].uno-in-game .uno-table {--uno-table-width:min(82vw,118vh,1400px);--uno-table-top:64%}
+body[data-game="uno"].uno-in-game .uno-table::before {
+  display:block!important;content:"";position:absolute;z-index:1;left:50%;top:var(--uno-table-top);
+  width:var(--uno-table-width);height:auto;aspect-ratio:1672/941;
+  border:0;border-radius:0;background:var(--uno-table-art) center/100% 100% no-repeat;
+  box-shadow:none;transform:translate(-50%,-50%);pointer-events:none;
+}
+body[data-game="uno"].uno-in-game .uno-table::after {
+  content:"";position:absolute;z-index:3;left:50%;top:var(--uno-table-top);
+  width:var(--uno-table-width);height:auto;aspect-ratio:1672/941;
+  background:var(--uno-table-art) center/100% 100% no-repeat;
+  clip-path:inset(57% 0 0);transform:translate(-50%,-50%);pointer-events:none;
+}
 body[data-game="uno"] .uno-toolbar {
   display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;
   width:100%;margin:0 auto 6px;gap:8px;
@@ -1311,9 +1325,37 @@ body[data-game="uno"] .uno-toolbar .uno-turn {
   text-shadow:0 2px 6px #071512;
 }
 body[data-game="uno"] .uno-toolbar .uno-call-panel {grid-column:3;grid-row:1;justify-self:end}
+body[data-game="uno"] .uno-opponents {position:absolute;left:50%;top:var(--uno-table-top);width:var(--uno-table-width);height:auto;aspect-ratio:1672/941;transform:translate(-50%,-50%);z-index:auto;pointer-events:none}
+body[data-game="uno"] .uno-opponent-figure {
+  position:absolute;left:var(--seat-x);top:var(--seat-y);z-index:2;
+  width:clamp(46px,6.4vw,80px);height:clamp(56px,11vh,104px);
+  transform:translate(-50%,-50%) scale(calc(1.05 + var(--depth)*.24));
+  transform-origin:center bottom;pointer-events:none;
+}
+body[data-game="uno"] .uno-opponent {
+  z-index:4;transform:translate(-50%,-50%) scale(calc(.96 + var(--depth)*.07));
+}
+body[data-game="uno"] .uno-seat-piece {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;
+  background:linear-gradient(110deg,hsl(var(--seat-hue) 52% 64%),hsl(var(--seat-hue) 38% 30%));
+  clip-path:polygon(12% 0,31% 5%,43% 22%,57% 22%,69% 5%,88% 0,100% 17%,89% 39%,81% 100%,19% 100%,11% 39%,0 17%);
+  filter:drop-shadow(0 6px 5px #0006);
+}
+body[data-game="uno"] .uno-seat-piece::before,body[data-game="uno"] .uno-seat-piece::after {content:none!important}
+body[data-game="uno"] .uno-seat-neck {
+  position:absolute;z-index:2;left:33%;top:-4%;width:34%;height:30%;
+  border-radius:26%;background:linear-gradient(90deg,#bd8e68,#f0c897 38%,#d8b080 74%,#9b704d);
+}
+body[data-game="uno"] .uno-seat-head {
+  position:absolute;z-index:3;left:22%;top:-36%;width:56%;height:48%;
+  border-radius:0;clip-path:polygon(50% 0,76% 5%,94% 24%,100% 51%,92% 70%,78% 86%,62% 97%,50% 100%,38% 97%,22% 86%,8% 70%,0 51%,6% 24%,24% 5%);
+  background:radial-gradient(ellipse at 34% 25%,#fff5ce,#d8b080 62%,#775e4b);
+  box-shadow:inset -3px -3px 4px #72533a44,0 2px 3px #0004;
+}
+body[data-game="uno"] .uno-table[data-crowded="true"] {--uno-table-width:min(68vw,100vh,1170px)}
 body[data-game="uno"] .uno-table-row {
-  position:absolute;left:50%;top:62%;width:auto;transform:translate(-50%,-50%);
-  display:grid;place-items:center;z-index:2;
+  position:absolute;left:50%;top:50%;width:auto;transform:translate(-50%,-50%);
+  display:grid;place-items:center;z-index:4;
 }
 body[data-game="uno"] .uno-table-row .uno-draw-pile {
   position:absolute;left:auto;right:calc(100% + clamp(24px,3vw,48px));top:50%;
@@ -1326,33 +1368,23 @@ body[data-game="uno"] .uno-table-row .uno-discard {
 body[data-game="uno"] .uno-table-row .uno-discard .uno-card {
   transform-origin:center;transform:translateY(3%) rotateX(22deg);
 }
-body[data-game="uno"] .uno-opponents {inset:10% 5% 2%}
 body[data-game="uno"] .uno-turn {font-size:clamp(16px,2vw,22px);font-weight:850}
-@media(max-width:640px) {
-  body[data-game="uno"]:not(.uno-in-game) .game-panel {gap:8px;padding:12px}
-  body[data-game="uno"] .uno-menu,body[data-game="uno"] .uno-lobby {width:min(380px,100%);padding:20px}
-  body[data-game="uno"] .uno-menu-title {font-size:clamp(38px,13vw,56px)}
-  body[data-game="uno"] .uno-table-row {top:60%}
-  body[data-game="uno"] .uno-table-row .uno-draw-pile {right:calc(100% + 18px)}
-  body[data-game="uno"] .uno-toolbar {grid-template-columns:auto minmax(0,1fr) auto;gap:5px}
-  body[data-game="uno"] .uno-toolbar .uno-turn {font-size:15px}
-}
-
 body[data-game="uno"]:not(.uno-in-game) .game-panel {
   grid-template-columns:minmax(0,440px);justify-content:center;
 }
-body[data-game="uno"].uno-in-game .game-stage {
-  background-size:cover;background-position:center center;
+@media (min-width:700px) and (orientation:landscape) and (max-aspect-ratio:33/20) {
+  body[data-game="uno"].uno-in-game .uno-table {--uno-table-width:min(80vw,110vh,1120px);--uno-table-top:64%}
+  body[data-game="uno"] .uno-table[data-crowded="true"] {--uno-table-width:min(68vw,90vh,1000px)}
 }
-
-
-/* Tablet landscape uses a roomier 4:3 frame. */
-@media (min-width:700px) and (orientation:landscape) and (max-aspect-ratio: 33/20) {
-  body[data-game="uno"] {--uno-table-art:url("./assets/uno/uno-table-background-ipad.webp?v=20261209-player-room")}
-}
-
-/* Portrait phones use the table's long axis to preserve the player view. */
-@media (max-width:700px) and (orientation:portrait) {
-  body[data-game="uno"] {--uno-table-art:url("./assets/uno/uno-table-background-mobile.webp?v=20261209-player-room")}
-  body[data-game="uno"].uno-in-game .game-stage {background-size:cover;background-position:center center}
+@media (max-width:640px) {
+  body[data-game="uno"]:not(.uno-in-game) .game-panel {gap:8px;padding:12px}
+  body[data-game="uno"] .uno-menu,body[data-game="uno"] .uno-lobby {width:min(380px,100%);padding:20px}
+  body[data-game="uno"] .uno-menu-title {font-size:clamp(38px,13vw,56px)}
+  body[data-game="uno"].uno-in-game .uno-table {--uno-table-width:min(90vw,70vh,760px);--uno-table-top:60%}
+  body[data-game="uno"] .uno-table[data-crowded="true"] {--uno-table-width:min(76vw,58vh,650px)}
+  body[data-game="uno"] .uno-table-row {top:50%}
+  body[data-game="uno"] .uno-table-row .uno-draw-pile {right:calc(100% + 18px)}
+  body[data-game="uno"] .uno-toolbar {grid-template-columns:auto minmax(0,1fr) auto;gap:5px}
+  body[data-game="uno"] .uno-toolbar .uno-turn {font-size:15px}
+  body[data-game="uno"] .uno-seat-piece {width:48px;height:72px}
 }
