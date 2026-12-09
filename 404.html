@@ -6,47 +6,68 @@
   <meta name="theme-color" content="#0d1117">
   <title>Page not found · Rod Space</title>
   <style>
-    :root{color-scheme:dark;--bg:#0d1117;--panel:#141b25;--line:#2b3646;--text:#f1f5f9;--muted:#98a6ba;--blue:#60a5fa}
+    :root{color-scheme:dark;--bg:#0d1117;--surface:#141b25;--line:#2b3646;--text:#f1f5f9;--muted:#a3afc0;--blue:#60a5fa}
     *{box-sizing:border-box}
-    body{min-height:100vh;margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
-    header{height:68px;display:flex;align-items:center;gap:12px;padding:0 clamp(20px,5vw,72px);border-bottom:1px solid #202a38}
-    .mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #40516a;border-radius:10px;color:#dbeafe;font-weight:800}
-    .brand{font-size:15px;font-weight:750;letter-spacing:-.02em}
-    main{min-height:calc(100vh - 68px);display:grid;place-items:center;padding:56px 24px 80px}
-    .message{width:min(100%,560px);text-align:center}
-    .orbit{position:relative;width:84px;height:84px;margin:0 auto 25px;border:1px solid #334155;border-radius:50%}
-    .orbit:before{content:"";position:absolute;inset:15px;border:1px solid #263448;border-radius:50%}
-    .orbit:after{content:"";position:absolute;top:8px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px #60a5fa1a}
-    .code{margin:0;color:#dbe5f3;font-size:clamp(72px,15vw,112px);font-weight:850;letter-spacing:-.09em;line-height:.95}
-    h1{margin:18px 0 8px;font-size:clamp(22px,4vw,28px);letter-spacing:-.035em}
-    p{max-width:390px;margin:0 auto;color:var(--muted);line-height:1.65}
-    nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:27px}
-    a{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border:1px solid #354256;border-radius:10px;color:var(--text);font-size:14px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s}
-    a:hover{border-color:#64748b;background:#182231}
-    a.primary{border-color:#3b82f6;background:#1d4ed8;color:#fff}
-    a.primary:hover{background:#2563eb}
+    body{min-width:320px;min-height:100vh;margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+    header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);border-bottom:1px solid #202a38}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--text);font-size:16px;font-weight:750;letter-spacing:-.03em;text-decoration:none}
+    .mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid #40516a;border-radius:11px;background:var(--surface);color:#dbeafe;font-size:19px;font-weight:800}
+    .header-link{color:var(--muted);font-size:14px;font-weight:650;text-decoration:none}
+    .header-link:hover{color:var(--text)}
+    main{min-height:calc(100vh - 68px);display:grid;align-items:center;width:min(1120px,100%);margin:auto;padding:64px clamp(24px,6vw,80px) 88px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);align-items:center;gap:clamp(36px,8vw,112px)}
+    .copy{max-width:530px}
+    .eyebrow{display:flex;align-items:center;gap:11px;margin:0 0 22px;color:#aab8ca;font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+    .eyebrow:before{width:3px;height:18px;border-radius:2px;background:#60a5fa;content:""}
+    h1{max-width:500px;margin:0;font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-.065em;line-height:1.02}
+    .description{max-width:430px;margin:20px 0 0;color:var(--muted);font-size:17px;line-height:1.65}
+    .address{display:grid;gap:5px;margin:24px 0 0;padding:12px 15px;border-left:2px solid #40516a;background:#111720;color:#8f9db0;font-size:12px}
+    .address code{overflow:hidden;color:#d4deeb;font:500 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;text-overflow:ellipsis;white-space:nowrap}
+    nav{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
+    nav a{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 17px;border:1px solid #354256;border-radius:9px;color:var(--text);font-size:14px;font-weight:700;text-decoration:none;transition:background .16s,border-color .16s,transform .16s}
+    nav a:hover{transform:translateY(-1px);border-color:#64748b;background:#182231}
+    nav a.primary{border-color:#3b82f6;background:#1d4ed8;color:#fff}
+    nav a.primary:hover{background:#2563eb}
     a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
-    @media(prefers-reduced-motion:reduce){a{transition:none}}
+    .orbit-art{position:relative;display:grid;place-items:center;width:min(100%,360px);aspect-ratio:1;margin:auto;border:1px solid #263449;border-radius:50%}
+    .orbit-art:before,.orbit-art:after{position:absolute;border:1px solid #263449;border-radius:50%;content:""}
+    .orbit-art:before{inset:12%}
+    .orbit-art:after{inset:25%;border-color:#34445a}
+    .orbit-code{z-index:1;color:#e5edf8;font-size:clamp(60px,10vw,94px);font-weight:850;letter-spacing:-.1em;line-height:1;transform:translateX(-4px)}
+    .orbit-node{position:absolute;z-index:2;top:14%;right:19%;width:11px;height:11px;border:3px solid var(--bg);border-radius:50%;background:var(--blue);box-shadow:0 0 0 1px #60a5fa}
+    .orbit-tag{position:absolute;z-index:2;bottom:15%;left:50%;padding:5px 9px;border:1px solid #354256;border-radius:5px;background:var(--bg);color:#aab8ca;font-size:10px;font-weight:700;letter-spacing:.1em;white-space:nowrap;transform:translateX(-50%)}
+    @media(max-width:700px){main{padding-top:46px}.layout{grid-template-columns:1fr;gap:42px}.copy{max-width:560px}.orbit-art{width:min(68vw,280px)}.orbit-code{font-size:clamp(58px,16vw,78px)}}
+    @media(max-width:380px){nav{display:grid}nav a{width:100%}.address{max-width:100%}}
+    @media(prefers-reduced-motion:reduce){nav a{transition:none}}
   </style>
 </head>
 <body>
-  <header><span class="mark" aria-hidden="true">R</span><span class="brand">Rod Space</span></header>
+  <header>
+    <a class="brand" id="home-link" href="/Rod-Space/" aria-label="Rod Space home"><span class="mark" aria-hidden="true">R</span><span>Rod Space</span></a>
+    <a class="header-link" id="catalogue-link" href="/Rod-Space/#projectsSection">Catalogue</a>
+  </header>
   <main>
-    <section class="message" aria-labelledby="page-title">
-      <div class="orbit" aria-hidden="true"></div>
-      <p class="code" aria-hidden="true">404</p>
-      <h1 id="page-title">This page is out of orbit</h1>
-      <p>We couldn’t find that address. Head back to the games and get moving again.</p>
-      <nav aria-label="Page recovery">
-        <a class="primary" id="browse-games" href="/Rod-Space/#projectsSection">Browse games</a>
-        <a id="home-link" href="/Rod-Space/">Back to home</a>
-      </nav>
-    </section>
+    <div class="layout">
+      <section class="copy" aria-labelledby="page-title">
+        <p class="eyebrow">Rod Space&nbsp; / &nbsp;404</p>
+        <h1 id="page-title">This page has drifted off course.</h1>
+        <p class="description">That address doesn’t lead to a Rod Space page. Head back to the catalogue and choose another destination.</p>
+        <p class="address"><span>Address you tried</span><code id="missing-path">/</code></p>
+        <nav aria-label="Page recovery">
+          <a class="primary" id="browse-games" href="/Rod-Space/#projectsSection">Browse games <span aria-hidden="true">→</span></a>
+          <a id="back-home" href="/Rod-Space/">Back to home</a>
+        </nav>
+      </section>
+      <div class="orbit-art" aria-hidden="true"><span class="orbit-code">404</span><span class="orbit-node"></span><span class="orbit-tag">ROD SPACE · ARCHIVE</span></div>
+    </div>
   </main>
   <script>
     const base=location.hostname==="127.0.0.1"&&location.port==="47322"?"/":"/Rod-Space/";
     document.getElementById("home-link").href=base;
+    document.getElementById("back-home").href=base;
+    document.getElementById("catalogue-link").href=base+"#projectsSection";
     document.getElementById("browse-games").href=base+"#projectsSection";
+    document.getElementById("missing-path").textContent=location.pathname+location.search;
   </script>
 </body>
 </html>
