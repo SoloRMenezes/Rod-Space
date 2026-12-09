@@ -261,11 +261,10 @@
 
   views.settings.innerHTML = `
     ${pageHeader("PREFERENCES", "Settings", "Adjust how Rod Space looks and works on this device.")}
-    <div class="rs-settings-layout"><nav class="rs-settings-nav" aria-label="Settings sections"><a class="is-current" href="#settings">⚙️ <span>Appearance</span></a><a href="#settings" data-open-account>♙ <span>Account</span></a><a href="#library">▤ <span>Library</span></a></nav>
+    <div class="rs-settings-layout"><nav class="rs-settings-nav" aria-label="Settings sections"><a class="is-current" href="#settings">⚙️ <span>Appearance</span></a><a href="#settings" data-open-account>♙ <span>Account</span></a></nav>
       <div class="rs-settings-content"><section class="rs-setting-card"><div class="rs-setting-title"><span>◐</span><div><h3>Appearance</h3><p>Choose your preferred colour theme.</p></div></div><div class="rs-theme-options" role="group" aria-label="Appearance">
         <button type="button" data-theme-choice="light">☼ <span>Light</span></button><button type="button" data-theme-choice="dark">☾ <span>Dark</span></button><button type="button" data-theme-choice="system">▣ <span>System</span></button></div></section>
         <section class="rs-setting-card"><div class="rs-setting-title"><span>♙</span><div><h3>Account</h3><p>Sign in to sync your game progress across devices.</p></div></div><div class="rs-account-setting-row"><span id="rsSettingsAccountStatus">Account: Sign in</span><button type="button" id="rsSettingsAccountAction">Manage account →</button></div></section>
-        <section class="rs-setting-card"><div class="rs-setting-title"><span>▤</span><div><h3>Game library</h3><p>View pinned games, recent plays and offline downloads.</p></div></div><a class="rs-secondary-link" href="#library">Open library →</a></section>
       </div></div>`;
   views.library.innerHTML = `${pageHeader("YOUR GAMES", "Library", "Your pinned games, recent plays and downloads.")}<div class="rs-library-tabs" role="tablist"><button type="button" class="is-current" data-library-tab="pinned">Pinned</button><button type="button" data-library-tab="recent">Recent</button><button type="button" data-library-tab="downloads">Downloads</button></div><div id="rsLibraryItems" class="rs-library-items"></div>`;
   if (!window.__rodSpaceMacApp) {
@@ -371,9 +370,9 @@
   gamesButton.className = "rs-icon-button";
   gamesButton.id = "rs-games-button";
   gamesButton.type = "button";
-  gamesButton.setAttribute("aria-label", "Browse games");
+  gamesButton.setAttribute("aria-label", "Library");
   gamesButton.innerHTML = '<i data-lucide="gamepad-2" aria-hidden="true"></i>';
-  gamesButton.addEventListener("click", () => { location.hash = "#search"; });
+  gamesButton.addEventListener("click", () => { location.hash = "#library"; });
   const controlRoot = document.querySelector("#homeSettingsToggle")?.parentElement?.parentElement;
   controlRoot?.insertBefore(gamesButton, controlRoot.firstChild);
   const topControls = document.querySelector("#homeSettingsToggle")?.parentElement;
