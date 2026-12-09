@@ -33,15 +33,15 @@
     </script>
 
 <style>
-#site-loading{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:14px;background:#0d1117;color:#dbe5f3;transition:opacity .2s,visibility .2s}
+#site-loading{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:24px;background:#0d1117;color:#dbe5f3;transition:opacity .28s,visibility .28s}
 #site-loading.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-#site-loading-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #334155;border-radius:12px;background:#141b25;color:#bfdbfe;font:750 20px system-ui}
-#site-loading-spinner{width:18px;height:18px;border:2px solid #334155;border-top-color:#93c5fd;border-radius:50%;animation:site-loading-spin .8s linear infinite}
-#site-loading-label{display:flex;align-items:center;gap:9px;color:#94a3b8;font:600 12px system-ui;letter-spacing:.03em}
+ #site-loading-mark{position:relative;display:grid;place-items:center;width:clamp(104px,18vw,144px);aspect-ratio:1;border:5px solid #26364b;border-top-color:#60a5fa;border-right-color:#3b82f6;border-radius:50%;color:#dbeafe;font:800 clamp(48px,8vw,68px)/1 system-ui;animation:site-loading-spin 1.2s linear infinite;filter:drop-shadow(0 0 24px #3b82f633)}
+#site-loading-mark::after{position:absolute;inset:-5px;border:5px solid transparent;border-top-color:#bfdbfe;border-radius:50%;content:"";transform:rotate(32deg)}
+#site-loading-label{color:#94a3b8;font:600 14px system-ui;letter-spacing:.04em}
 @keyframes site-loading-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#site-loading,#site-loading-spinner{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){#site-loading{transition:none}#site-loading-mark{animation-duration:3s}}
 </style>
-<script>(()=>{const loaded=document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}));loaded.then(()=>Promise.all([...document.images].filter(i=>{const b=i.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight}).map(i=>i.decode?.().catch(()=>{})))).then(()=>document.fonts?.ready).then(()=>setTimeout(()=>document.getElementById('site-loading')?.classList.add('is-hidden'),450))})();</script>
+<script>(()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms)),loaded=document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true})),assets=loaded.then(()=>Promise.all([...document.images].filter(i=>{const b=i.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight}).map(i=>i.decode?.().catch(()=>{})))).then(()=>document.fonts?.ready),ready=Promise.race([assets,wait(10000)]);Promise.all([ready,wait(500)]).then(()=>{const screen=document.getElementById('site-loading'),mark=document.getElementById('site-loading-mark');if(!screen||!mark)return;const m=new DOMMatrixReadOnly(getComputedStyle(mark).transform),phase=(Math.atan2(m.b,m.a)*180/Math.PI+360)%360;mark.style.animation='none';mark.style.transform=`rotate(${phase}deg)`;if(phase<1){screen.classList.add('is-hidden');return}mark.style.transition='transform 520ms cubic-bezier(.16,.72,.24,1)';mark.getBoundingClientRect();requestAnimationFrame(()=>{mark.style.transform='rotate(360deg)'});let done=false;const hide=()=>{if(done)return;done=true;screen.classList.add('is-hidden')};mark.addEventListener('transitionend',hide,{once:true});setTimeout(hide,700)})})();</script>
     <style>
       /* Hide scrollbars for categories navigation */
       .scrollbar-none::-webkit-scrollbar {
@@ -92,7 +92,7 @@
       </div>
     </header>
 
-    <div id="site-loading" role="status" aria-live="polite" aria-label="Loading Rod Space"><span id="site-loading-mark" aria-hidden="true">R</span><span id="site-loading-label"><span id="site-loading-spinner" aria-hidden="true"></span>Loading Rod Space</span></div>
+    <div id="site-loading" role="status" aria-live="polite" aria-label="Loading Rod Space"><span id="site-loading-mark" aria-hidden="true">R</span><span id="site-loading-label">Loading Rod Space</span></div>
     <!-- Main Container -->
     <main class="relative z-10 mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 lg:py-12">
       
