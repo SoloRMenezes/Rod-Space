@@ -1312,6 +1312,83 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     let carWheels = [];
     let exhaustFlames = [];
     let carBodyMesh = null;
+    const boostFlameGlowTexture = (() => {
+      const glowCanvas = document.createElement('canvas');
+      glowCanvas.width = glowCanvas.height = 64;
+      const context = glowCanvas.getContext('2d');
+      const glow = context.createRadialGradient(32, 32, 2, 32, 32, 32);
+      glow.addColorStop(0, 'rgba(230, 252, 255, 0.9)');
+      glow.addColorStop(0.22, 'rgba(103, 232, 249, 0.58)');
+      glow.addColorStop(0.58, 'rgba(34, 211, 238, 0.2)');
+      glow.addColorStop(1, 'rgba(34, 211, 238, 0)');
+      context.fillStyle = glow;
+      context.fillRect(0, 0, 64, 64);
+      const texture = new THREE.CanvasTexture(glowCanvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      return texture;
+    })();
+
+    function createBoostFlame(length, radius) {
+      const plume = new THREE.Group();
+      const profile = [
+        [0.05, -0.50], [0.48, -0.43], [0.82, -0.29], [1, -0.12],
+        [0.91, 0.05], [0.73, 0.22], [0.51, 0.36], [0.30, 0.45],
+        [0.12, 0.49], [0, 0.50]
+      ];
+      const addLayer = (layerLength, layerRadius, colors, opacity, offset = 0) => {
+        const geometry = new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r * layerRadius, y * layerLength)), 24);
+        const position = geometry.getAttribute('position');
+        const vertexColors = [];
+        const colorStops = colors.map(value => new THREE.Color(value));
+        const color = new THREE.Color();
+        for (let i = 0; i < position.count; i++) {
+          const t = THREE.MathUtils.clamp((position.getY(i) / layerLength) + 0.5, 0, 1);
+          const stop = t * (colorStops.length - 1);
+          const start = Math.min(Math.floor(stop), colorStops.length - 2);
+          color.copy(colorStops[start]).lerp(colorStops[start + 1], stop - start);
+          vertexColors.push(color.r, color.g, color.b);
+        }
+        geometry.setAttribute('color', new THREE.Float32BufferAttribute(vertexColors, 3));
+        const material = new THREE.MeshBasicMaterial({
+          vertexColors: true,
+          transparent: true,
+          opacity,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          toneMapped: false
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.userData.isBoostFlame = true;
+        mesh.position.y = offset;
+        mesh.renderOrder = 8;
+        plume.add(mesh);
+      };
+
+      addLayer(length, radius, [0x0b4a85, 0x16b9e3, 0x4b8cff], 0.52);
+      const innerLength = length * 0.78;
+      addLayer(innerLength, radius * 0.62, [0x75edff, 0x35d7f4, 0x97eaff], 0.72, -(length - innerLength) / 2);
+      const coreLength = length * 0.48;
+      addLayer(coreLength, radius * 0.30, [0xffffff, 0xd8fbff, 0x74e9ff], 0.9, -(length - coreLength) / 2);
+
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: boostFlameGlowTexture,
+        transparent: true,
+        opacity: 0.52,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false
+      }));
+      glow.position.y = -length / 2;
+      glow.scale.set(radius * 5.2, radius * 5.2, 1);
+      plume.add(glow);
+
+      plume.rotation.x = -Math.PI / 2;
+      plume.visible = false;
+      plume.userData.isBoostFlame = true;
+      return plume;
+    }
+
     let garagePreviewRenderer = null;
     let garagePreviewScene = null;
     let garagePreviewCamera = null;
@@ -1448,16 +1525,8 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.35, 8), chromeMat);
       pipe.rotateX(Math.PI / 2);
       pipe.position.set(0.45 * sc.x, 0.22 * sc.y, -1.6 * sc.z);
-      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.85, 10), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.88 }));
-      flame.userData.isBoostFlame = true;
-      flame.rotateX(-Math.PI / 2);
-      flame.position.set(0.45 * sc.x, 0.22 * sc.y, -2.08 * sc.z);
-      flame.visible = false;
-      const flameCore = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.58, 8), new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.95 }));
-      flameCore.userData.isBoostFlame = true;
-      flameCore.rotateX(-Math.PI / 2);
-      flameCore.position.set(0, 0, -0.1 * sc.z);
-      flame.add(flameCore);
+      const flame = createBoostFlame(0.62, 0.13);
+      flame.position.set(0.45 * sc.x, 0.22 * sc.y, -1.6 * sc.z - 0.62 / 2);
       exhaustFlames.push(flame);
       bodyGroup.add(pipe);
       bodyGroup.add(flame);
@@ -1506,26 +1575,13 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
         carGroup.add(importedCar);
         // The fallback body is hidden for the RX-7, so its exhaust flame
         // must live beside the imported model instead of inside that body.
-        const flameLength=1.25;
-        const rx7Flame=new THREE.Mesh(
-          new THREE.ConeGeometry(0.21,flameLength,12),
-          new THREE.MeshBasicMaterial({color:0x26d9ff,transparent:true,opacity:.98,depthWrite:false})
-        );
-        rx7Flame.userData.isBoostFlame=true;
-        rx7Flame.rotation.x=-Math.PI/2;
+        const flameLength = 0.72;
+        const rx7Flame = createBoostFlame(flameLength, 0.14);
         rx7Flame.position.set(
           rx7Bounds.getCenter(new THREE.Vector3()).x+rx7Size.x*.24,
           rx7Bounds.min.y+rx7Size.y*.3,
           rx7Bounds.min.z-flameLength/2-.025
         );
-        const rx7FlameCore=new THREE.Mesh(
-          new THREE.ConeGeometry(.085,.82,10),
-          new THREE.MeshBasicMaterial({color:0xe9fcff,transparent:true,opacity:1,depthWrite:false})
-        );
-        rx7FlameCore.userData.isBoostFlame=true;
-        rx7FlameCore.rotation.x=-Math.PI/2;
-        rx7FlameCore.position.z=-.12;
-        rx7Flame.add(rx7FlameCore);
         carGroup.add(rx7Flame);
         exhaustFlames=[rx7Flame];
       }
@@ -2401,7 +2457,14 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
         // Exhaust turbo fire
         exhaustFlames.forEach(flame=>{
           flame.visible=isTurbo;
-          if(isTurbo){const s=.9+Math.random()*.55;flame.scale.set(s,s*1.35,s);}
+          if (isTurbo) {
+            const pulse = Math.sin(runTime * 34) * 0.5 + Math.sin(runTime * 19) * 0.5;
+            const width = 0.96 + pulse * 0.08;
+            flame.scale.set(width, 0.96 + pulse * 0.1, width);
+            flame.rotation.z = Math.sin(runTime * 13) * 0.025;
+          } else {
+            flame.rotation.z = 0;
+          }
         });
 
         // 2. SLIP-ANGLE & DRIFT DETECTOR
