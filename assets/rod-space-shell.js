@@ -41,6 +41,15 @@
   const detailHref = id => `#game/${encodeURIComponent(id)}`;
   const gameBadge = project => `<span class="rs-game-badge">${project.pill || "Game"}</span>`;
   const gameLink = (project, label = "Play") => `<a class="rs-quiet-link" href="${gameUrl(project)}" data-launch-id="${project.id}">${label}<span aria-hidden="true">→</span></a>`;
+  const actionIcon = action => action === "favorite"
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>';
+  const libraryActions = project => {
+    let favorites = [], pins = [];
+    try { favorites = JSON.parse(localStorage.getItem("rod_space_favs") || "[]"); pins = JSON.parse(localStorage.getItem("rod_space_pins") || "[]"); } catch {}
+    const favorite = favorites.includes(project.id), pin = pins.includes(project.id);
+    return `<div class="rs-game-actions"><button type="button" class="rs-action-button${favorite ? " is-active" : ""}" data-library-action-id="${project.id}" data-library-action="favorite" aria-label="${favorite ? "Remove star from" : "Star"} ${project.name}" aria-pressed="${favorite}" title="${favorite ? "Remove star" : "Star game"}" onclick="toggleFavorite('${project.id}',event)">${actionIcon("favorite")}</button><button type="button" class="rs-action-button${pin ? " is-active" : ""}" data-library-action-id="${project.id}" data-library-action="pin" aria-label="${pin ? "Unpin" : "Pin"} ${project.name}" aria-pressed="${pin}" title="${pin ? "Unpin game" : "Pin game"}" onclick="togglePin('${project.id}',event)">${actionIcon("pin")}</button>${window.offlineCardHTML?.(project.id) || ""}</div>`;
+  };
 
   // Use the existing Cape Fighter artwork for the featured panel.
   hero.className = "rs-featured";
@@ -50,7 +59,7 @@
       <h2 id="rs-feature-title"></h2>
       <div id="rs-feature-badges" class="rs-badges"></div>
       <p id="rs-feature-description"></p>
-      <div class="rs-feature-actions">
+      <div class="rs-feature-actions" id="rs-feature-actions">
         <a id="rs-feature-play" class="rs-primary-link" href="#">▶ <span>Play</span></a>
         <a id="rs-feature-more" class="rs-secondary-link" href="#">ⓘ <span>More info</span></a>
       </div>
@@ -87,6 +96,9 @@
     document.getElementById("rs-feature-badges").innerHTML = featureBadges.map(label => `<span class="rs-game-badge">${label}</span>`).join("");
     const play = document.getElementById("rs-feature-play");
     play.href = gameUrl(project);
+    play.dataset.launchId = project.id;
+    document.getElementById("rs-feature-actions").querySelector(".rs-game-actions")?.remove();
+    play.insertAdjacentHTML("afterend", libraryActions(project));
     play.dataset.launchId = project.id;
     document.getElementById("rs-feature-more").href = detailHref(project.id);
     document.getElementById("rs-feature-dots").innerHTML = featured.map((item, index) =>
@@ -175,10 +187,10 @@
   shelves.className = "rs-home-shelves";
   function shelf(title, icon, list, emptyText) {
     const items = list.map(project => `
-      <a class="rs-shelf-game" href="${gameUrl(project)}" title="${project.name}" data-launch-id="${project.id}">
-        <span class="rs-shelf-art-wrap">${project.cardImage ? `<img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy" decoding="async">` : `<span class="rs-shelf-icon" aria-hidden="true">${project.icon}</span>`}</span>
+      <article class="rs-shelf-game" title="${project.name}" data-project-id="${project.id}"><a class="rs-shelf-launch" href="${gameUrl(project)}" data-launch-id="${project.id}">
+        <span class="rs-shelf-art-wrap">${project.cardImage ? `<picture><source type="image/webp" srcset="${project.cardImage.replace(/\.jpg(?=\?|$)/, ".webp")}"><img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy" decoding="async"></picture>` : `<span class="rs-shelf-icon" aria-hidden="true">${project.icon}</span>`}</span>
         <span class="rs-shelf-card-body"><span class="rs-shelf-name">${project.name}</span><span class="rs-shelf-type">${project.pill || "Game"}</span></span>
-      </a>`).join("");
+      </a>${libraryActions(project)}</article>`).join("");
     return `<section class="rs-shelf">
       <div class="rs-shelf-head"><h2><span aria-hidden="true">${icon}</span>${title}</h2></div>
       <div class="rs-shelf-games" tabindex="0" aria-label="${title} games">${items || `<p class="rs-shelf-empty">${emptyText}</p>`}</div>
@@ -191,7 +203,23 @@
   }
   renderShelves();
   document.addEventListener("click", event => {
-    if (event.target.closest('button[aria-label^="Pin "],button[aria-label^="Unpin "]')) requestAnimationFrame(renderShelves);
+    const button = event.target.closest("[data-library-action-id]");
+    if (!button) return;
+    const {libraryAction: action, libraryActionId: id} = button.dataset;
+    requestAnimationFrame(() => {
+      let favorites = [], pins = [];
+      try { favorites = JSON.parse(localStorage.getItem("rod_space_favs") || "[]"); pins = JSON.parse(localStorage.getItem("rod_space_pins") || "[]"); } catch {}
+      document.querySelectorAll(`[data-library-action-id="${id}"][data-library-action="${action}"]`).forEach(control => {
+        const active = (action === "favorite" ? favorites : pins).includes(id);
+        control.classList.toggle("is-active", active);
+        control.setAttribute("aria-pressed", String(active));
+      });
+      if (action === "pin") {
+        document.dispatchEvent(new CustomEvent("rodspace-pins-changed", {detail: {id}}));
+        try { window.RodSpaceAccounts?.saveLibraryState?.("pinned", pins.slice(0, 5)); } catch {}
+      }
+      if (action === "favorite" && categorySelect?.value === "favorites" && !favorites.includes(id)) render();
+    });
   }, true);
 
   hero.insertAdjacentElement("afterend", shelves);
@@ -263,7 +291,7 @@
         : [...(window.offlineDownloads?.keys() || [])];
     } catch {}
     const games = ids.map(byId).filter(Boolean);
-    items.innerHTML = games.length ? games.map(project => `<article class="rs-library-row"><span class="rs-library-icon">${project.icon}</span><div><h3>${project.name}</h3><p>${project.description || project.pill}</p></div>${gameLink(project)}</article>`).join("")
+    items.innerHTML = games.length ? games.map(project => `<article class="rs-library-row" data-project-id="${project.id}"><span class="rs-library-icon">${project.icon}</span><div><h3>${project.name}</h3><p>${project.description || project.pill}</p></div>${libraryActions(project)}${gameLink(project)}</article>`).join("")
       : `<div class="rs-empty-state"><span>${tab === "downloads" ? "↓" : tab === "pinned" ? "⌖" : "◷"}</span><h3>${tab === "downloads" ? "No downloads yet" : tab === "pinned" ? "Nothing pinned yet" : "No recently played games"}</h3><p>${tab === "downloads" ? "Download supported games from their cards to play offline." : tab === "recent" ? "Games you launch will appear here." : "Pin up to five games from the catalog."}</p><a class="rs-secondary-link" href="#search">Browse games →</a></div>`;
   }
   document.querySelectorAll("[data-library-tab]").forEach(button => button.addEventListener("click", () => renderLibrary(button.dataset.libraryTab)));
@@ -363,7 +391,7 @@
   document.querySelector("[data-open-account]")?.addEventListener("click", event => { event.preventDefault(); document.getElementById("homeAccountAction")?.click(); });
   window.RodSpaceAccounts?.onChange?.(syncAccountStatus);
   const refreshOfflineCards = window.refreshOfflineCards;
-  window.refreshOfflineCards = (...args) => { refreshOfflineCards?.(...args); renderLibrary("downloads"); };
+  window.refreshOfflineCards = (...args) => { refreshOfflineCards?.(...args); if (views.library.dataset.tab === "downloads") renderLibrary("downloads"); };
   document.addEventListener("keydown", event => { if (event.key === "/" && !/input|textarea/i.test(document.activeElement?.tagName || "")) { location.hash = "#search"; } });
   window.addEventListener("hashchange", route);
   window.addEventListener("storage", event => { if (["rod_space_favs", "rod_space_pins"].includes(event.key)) { renderLibrary(); renderShelves(); } });
@@ -380,6 +408,18 @@
       try { window.RodSpaceAccounts?.saveLibraryState?.("pinned", JSON.parse(localStorage.getItem("rod_space_pins") || "[]").slice(0, 5)); } catch {}
     });
   }, true);
-  window.addEventListener("rodspace-offline-updated", () => renderLibrary("downloads"));
+  window.addEventListener("rodspace-offline-updated", () => { if (views.library.dataset.tab === "downloads") renderLibrary("downloads"); });
+  document.addEventListener("rodspace-pins-changed", event => {
+    const id = event.detail?.id, grid = shelves.querySelector(".rs-shelf:nth-child(1) .rs-shelf-games");
+    if (!id || !grid) return;
+    const project = byId(id), pinned = JSON.parse(localStorage.getItem("rod_space_pins") || "[]").includes(id);
+    const existing = grid.querySelector(`[data-project-id="${id}"]`);
+    if (pinned && !existing && project) {
+      grid.querySelector(".rs-shelf-empty")?.remove();
+      grid.insertAdjacentHTML("beforeend", `<article class="rs-shelf-game" title="${project.name}" data-project-id="${id}"><a class="rs-shelf-launch" href="${gameUrl(project)}" data-launch-id="${id}"><span class="rs-shelf-art-wrap">${project.cardImage ? `<picture><source type="image/webp" srcset="${project.cardImage.replace(/\.jpg(?=\?|$)/, ".webp")}"><img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy" decoding="async"></picture>` : `<span class="rs-shelf-icon">${project.icon}</span>`}</span><span class="rs-shelf-card-body"><span class="rs-shelf-name">${project.name}</span><span class="rs-shelf-type">${project.pill || "Game"}</span></span></a>${libraryActions(project)}</article>`);
+    } else if (!pinned && existing) existing.remove();
+    if (!grid.querySelector("[data-project-id]")) grid.innerHTML = '<p class="rs-shelf-empty">Pin games to keep them here.</p>';
+    if (views.library.dataset.tab === "pinned") renderLibrary("pinned");
+  });
   route();
 })();

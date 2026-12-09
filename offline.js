@@ -1,5 +1,5 @@
 window.__rodSpaceMacApp = window.__rodSpaceMacApp ||
-  (location.hostname === '127.0.0.1' && location.port === '47321');
+  (location.hostname === '127.0.0.1' && location.port === '47322');
 window.offlineDownloads = new Map();
 window.offlineOnly = !navigator.onLine;
 
@@ -7,8 +7,15 @@ let offlineWorker;
 let offlineBusy = null;
 let offlineProgress = 0;
 let offlineStatusTimer;
-let offlinePersistentStorage = null;
 const offlineQueue = new Map();
+const offlineIconPaths = {
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  check: '<path d="m20 6-11 11-5-5"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  refresh: '<path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/>',
+  loader: '<path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/>'
+};
+function offlineIcon(name) { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${offlineIconPaths[name]}</svg>`; }
 
 function sortedOfflineQueue() {
   return [...offlineQueue.values()].sort((a, b) => {
@@ -18,11 +25,11 @@ function sortedOfflineQueue() {
 }
 
 window.offlineCardHTML = id => {
-  if (window.__rodSpaceMacApp) return '';
   const game = OFFLINE_CATALOG[id];
   if (!game) return '';
   const saved = offlineDownloads.get(id);
   const busy = offlineBusy?.id === id;
+  const canCancel = busy && offlineBusy.action === 'download';
   const queue = sortedOfflineQueue();
   const queuedIndex = queue.findIndex(item => item.id === id);
   const queued = queuedIndex >= 0;
@@ -32,10 +39,10 @@ window.offlineCardHTML = id => {
   const disabled = !offlineWorker || busy;
   const hint = queued ? 'Click to remove from the queue' : saved ? 'Remove offline copy' : 'Add to download queue';
   const needsUpdate = saved && saved.version !== game.version && !queued && !busy;
-  const icon = busy ? 'loader-circle' : queued ? 'clock-3' : needsUpdate ? 'refresh-cw' : saved ? 'check' : 'download';
+  const icon = busy ? 'loader' : queued ? 'clock' : needsUpdate ? 'refresh' : saved ? 'check' : 'download';
   const action = needsUpdate ? 'Update game' : label;
   const actionAttribute = needsUpdate ? `data-offline-update="${id}"` : `data-offline-id="${id}"`;
-  return `<button type="button" class="rs-card-download${saved ? ' is-saved' : ''}${busy ? ' is-busy' : ''}" ${actionAttribute} ${disabled ? 'disabled' : ''} title="${needsUpdate ? action : hint}" aria-label="${action}" aria-pressed="${Boolean(saved)}"><i data-lucide="${icon}" aria-hidden="true"></i></button>`;
+  return `<span class="rs-download-controls"><button type="button" class="rs-card-download${saved ? ' is-saved' : ''}${busy ? ' is-busy' : ''}" ${actionAttribute} data-offline-game="${id}" data-offline-icon="${icon}" ${disabled ? 'disabled' : ''} title="${needsUpdate ? action : hint}" aria-label="${action}" aria-pressed="${Boolean(saved)}">${offlineIcon(icon)}</button><button type="button" class="rs-download-cancel" data-offline-cancel="${id}" aria-label="Cancel ${game.name} download" title="Cancel download" ${canCancel || queued ? '' : 'hidden'}>×</button></span>`;
 };
 
 function bulkIds(button) {
@@ -54,7 +61,38 @@ function refreshOfflineBulkButtons() {
 }
 
 function offlineRefresh() {
-  window.refreshOfflineCards?.();
+  document.querySelectorAll('[data-offline-game]').forEach(button => {
+    const id = button.dataset.offlineGame;
+    const saved = offlineDownloads.get(id);
+    const busy = offlineBusy?.id === id;
+    const queued = offlineQueue.has(id);
+    const canCancel = busy && offlineBusy.action === 'download';
+    const cancelButton = button.parentElement?.querySelector(`[data-offline-cancel="${id}"]`);
+    if (cancelButton) {
+      cancelButton.hidden = !canCancel && !queued;
+      cancelButton.disabled = !offlineWorker || Boolean(offlineBusy?.cancelRequested);
+      cancelButton.title = busy ? 'Cancel active download' : 'Remove from download queue';
+    }
+    const game = OFFLINE_CATALOG[id];
+    if (!game) return;
+    if (cancelButton) cancelButton.setAttribute('aria-label', `${busy ? 'Cancel' : 'Remove'} ${game.name} download`);
+    const needsUpdate = saved && saved.version !== game.version && !queued && !busy;
+    const icon = busy ? 'loader' : queued ? 'clock' : needsUpdate ? 'refresh' : saved ? 'check' : 'download';
+    const label = busy ? `${offlineBusy.action === 'offload' ? 'Removing' : `Downloading ${offlineProgress}%`}…` : queued ? 'Queued' : needsUpdate ? 'Update game' : saved ? 'Remove offline copy' : 'Download game';
+    button.classList.toggle('is-saved', Boolean(saved));
+    button.classList.toggle('is-busy', Boolean(busy));
+    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-pressed', String(Boolean(saved)));
+    button.title = queued ? 'Click to remove from the queue' : saved ? 'Remove offline copy' : 'Add to queue';
+    if (needsUpdate) button.dataset.offlineUpdate = id; else delete button.dataset.offlineUpdate;
+    button.dataset.offlineId = id;
+    button.disabled = !offlineWorker || Boolean(busy);
+    if (button.dataset.offlineIcon !== icon) {
+      button.dataset.offlineIcon = icon;
+      button.innerHTML = offlineIcon(icon);
+    }
+  });
+  if (offlineOnly) window.refreshOfflineCards?.();
   refreshOfflineBulkButtons();
 }
 
@@ -62,10 +100,10 @@ function offlineCall(action, id, onProgress) {
   return new Promise((resolve, reject) => {
     const channel = new MessageChannel();
     channel.port1.onmessage = ({data}) => {
-      if (data.progress !== undefined) { onProgress?.(data.progress); return; }
+    if (data.progress !== undefined) { onProgress?.(data.progress); return; }
       channel.port1.close();
       if (data.error) reject(Error(data.error));
-      else resolve(data.items);
+      else resolve(data.cancelled ? {cancelled: true, items: data.items} : data.items);
     };
     offlineWorker.postMessage({action, id}, [channel.port2]);
   });
@@ -94,27 +132,21 @@ async function processOfflineQueue() {
   offlineRefresh();
   updateOfflineStatus(next.action === 'offload' ? `Removing ${OFFLINE_CATALOG[next.id].name}…` : `Downloading ${OFFLINE_CATALOG[next.id].name}…`);
   try {
-    const items = await offlineCall(next.action, next.id, progress => {
+    const result = await offlineCall(next.action, next.id, progress => {
       offlineProgress = progress;
       updateOfflineStatus(`Downloading ${OFFLINE_CATALOG[next.id].name} · ${progress}%`);
       offlineRefresh();
     });
-    offlineDownloads = new Map(items.map(item => [item.id, item]));
-    let result = next.action === 'offload'
-      ? `${OFFLINE_CATALOG[next.id].name} removed from offline games.`
-      : `✓ ${OFFLINE_CATALOG[next.id].name} downloaded for offline play.`;
-    if (next.action === 'download' && navigator.storage?.persist) {
-      try {
-        offlinePersistentStorage = await navigator.storage.persist();
-        result += offlinePersistentStorage
-          ? ' Storage is protected from automatic browser cleanup.'
-          : ' Your browser may clear offline data to free space.';
-      } catch {
-        offlinePersistentStorage = false;
-        result += ' Your browser may clear offline data to free space.';
-      }
+    offlineDownloads = new Map((result?.items || result).map(item => [item.id, item]));
+    if (next.action === 'download') navigator.storage?.persist?.().catch(() => {});
+    window.dispatchEvent(new Event('rodspace-offline-updated'));
+    if (result?.cancelled) {
+      showOfflineResult(`${OFFLINE_CATALOG[next.id].name} download cancelled.`);
+      return;
     }
-    showOfflineResult(result);
+    showOfflineResult(next.action === 'offload'
+      ? `${OFFLINE_CATALOG[next.id].name} removed from offline games.`
+      : `✓ ${OFFLINE_CATALOG[next.id].name} downloaded for offline play.`);
   } catch (error) {
     showOfflineResult(`Download failed: ${error.message}`);
   } finally {
@@ -156,6 +188,7 @@ function offlineAction(id, update = false) {
     return;
   }
   const action = offlineDownloads.has(id) && !update ? 'offload' : 'download';
+  if (action === 'offload' && !window.confirm(`Remove ${OFFLINE_CATALOG[id].name} from offline downloads?`)) return;
   if (action === 'download' && !navigator.onLine) {
     document.getElementById('offline-status').textContent = 'Connect to the internet to download a game.';
     return;
@@ -165,7 +198,32 @@ function offlineAction(id, update = false) {
   processOfflineQueue();
 }
 
+async function cancelOfflineDownload(id) {
+  const game = OFFLINE_CATALOG[id];
+  if (!game) return;
+  const active = offlineBusy?.id === id && offlineBusy.action === 'download';
+  if (!active && !offlineQueue.has(id)) return;
+  if (!window.confirm(`${active ? 'Cancel downloading' : 'Remove'} ${game.name}${active ? '?' : ' from the download queue?'}`)) return;
+  if (active) {
+    offlineBusy.cancelRequested = true;
+    offlineRefresh();
+    updateOfflineStatus(`Cancelling ${game.name} download…`);
+    try { await offlineCall('cancel', id); } catch {}
+  } else {
+    offlineQueue.delete(id);
+    offlineRefresh();
+    updateOfflineStatus(offlineBusy ? `${offlineBusy.action === 'offload' ? 'Removing' : 'Downloading'} ${OFFLINE_CATALOG[offlineBusy.id].name}…` : '');
+  }
+}
+
 document.addEventListener('click', event => {
+  const cancel = event.target.closest('[data-offline-cancel]');
+  if (cancel) {
+    event.preventDefault();
+    event.stopPropagation();
+    cancelOfflineDownload(cancel.dataset.offlineCancel);
+    return;
+  }
   const button = event.target.closest('[data-offline-id],[data-offline-update],[data-offline-all]');
   if (!button) return;
   event.preventDefault();
@@ -189,12 +247,6 @@ window.addEventListener('online', () => {
 });
 
 (async () => {
-  if (window.__rodSpaceMacApp) {
-    window.offlineOnly = false;
-    document.querySelectorAll('[data-offline-all]').forEach(button => button.remove());
-    document.getElementById('offline-status').textContent = '';
-    return;
-  }
   try {
     if (!('serviceWorker' in navigator)) throw Error('Offline downloads are not supported in this browser.');
     let registration = await navigator.serviceWorker.getRegistration('./');
@@ -219,12 +271,8 @@ window.addEventListener('online', () => {
       offlineWorker = navigator.serviceWorker.controller;
       processOfflineQueue();
     });
-    const status = await offlineCall('status');
-    offlineDownloads = new Map(status.map(item => [item.id, item]));
-    offlinePersistentStorage = await navigator.storage?.persisted?.().catch(() => null) ?? null;
-    document.getElementById('offline-status').textContent = offlinePersistentStorage === false
-      ? 'Offline games are downloaded, but your browser may clear them to free up space.'
-      : '';
+    offlineDownloads = new Map((await offlineCall('status')).map(item => [item.id, item]));
+    document.getElementById('offline-status').textContent = '';
     offlineRefresh();
   } catch (error) {
     document.getElementById('offline-status').textContent = error.message;

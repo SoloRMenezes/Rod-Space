@@ -585,12 +585,21 @@ const { useState, useEffect, useRef } = React;
         window.addEventListener("keyup", handleKeyUp);
 
         // Animation Loop
+        let lastIdleDraw = 0;
         const loop = () => {
-          if (activeRef.current && !pausedRef.current) {
+          const isRunning = activeRef.current && !pausedRef.current;
+          if (isRunning) {
             updateGame();
+            drawGame(ctx, canvas.width / renderDpr, canvas.height / renderDpr);
+            animId = requestAnimationFrame(loop);
+            return;
           }
-          drawGame(ctx, canvas.width / renderDpr, canvas.height / renderDpr);
-          animId = requestAnimationFrame(loop);
+          const now = performance.now();
+          if (now - lastIdleDraw >= 250) {
+            drawGame(ctx, canvas.width / renderDpr, canvas.height / renderDpr);
+            lastIdleDraw = now;
+          }
+          animId = window.setTimeout(() => requestAnimationFrame(loop), 250);
         };
 
         animId = requestAnimationFrame(loop);
@@ -603,6 +612,7 @@ const { useState, useEffect, useRef } = React;
           window.removeEventListener("keydown", handleKeyDown);
           window.removeEventListener("keyup", handleKeyUp);
           cancelAnimationFrame(animId);
+          clearTimeout(animId);
         };
       }, []);
 

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <title>Page not found · Rod Space</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d1117;--panel:#141b25;--line:#2b3646;--text:#f1f5f9;--muted:#98a6ba;--blue:#60a5fa}
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+    header{height:68px;display:flex;align-items:center;gap:12px;padding:0 clamp(20px,5vw,72px);border-bottom:1px solid #202a38}
+    .mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #40516a;border-radius:10px;color:#dbeafe;font-weight:800}
+    .brand{font-size:15px;font-weight:750;letter-spacing:-.02em}
+    main{min-height:calc(100vh - 68px);display:grid;place-items:center;padding:56px 24px 80px}
+    .message{width:min(100%,560px);text-align:center}
+    .orbit{position:relative;width:84px;height:84px;margin:0 auto 25px;border:1px solid #334155;border-radius:50%}
+    .orbit:before{content:"";position:absolute;inset:15px;border:1px solid #263448;border-radius:50%}
+    .orbit:after{content:"";position:absolute;top:8px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px #60a5fa1a}
+    .code{margin:0;color:#dbe5f3;font-size:clamp(72px,15vw,112px);font-weight:850;letter-spacing:-.09em;line-height:.95}
+    h1{margin:18px 0 8px;font-size:clamp(22px,4vw,28px);letter-spacing:-.035em}
+    p{max-width:390px;margin:0 auto;color:var(--muted);line-height:1.65}
+    nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:27px}
+    a{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border:1px solid #354256;border-radius:10px;color:var(--text);font-size:14px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s}
+    a:hover{border-color:#64748b;background:#182231}
+    a.primary{border-color:#3b82f6;background:#1d4ed8;color:#fff}
+    a.primary:hover{background:#2563eb}
+    a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){a{transition:none}}
+  </style>
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">R</span><span class="brand">Rod Space</span></header>
+  <main>
+    <section class="message" aria-labelledby="page-title">
+      <div class="orbit" aria-hidden="true"></div>
+      <p class="code" aria-hidden="true">404</p>
+      <h1 id="page-title">This page is out of orbit</h1>
+      <p>We couldn’t find that address. Head back to the games and get moving again.</p>
+      <nav aria-label="Page recovery">
+        <a class="primary" id="browse-games" href="/Rod-Space/#projectsSection">Browse games</a>
+        <a id="home-link" href="/Rod-Space/">Back to home</a>
+      </nav>
+    </section>
+  </main>
+  <script>
+    const base=location.hostname==="127.0.0.1"&&location.port==="47322"?"/":"/Rod-Space/";
+    document.getElementById("home-link").href=base;
+    document.getElementById("browse-games").href=base+"#projectsSection";
+  </script>
+</body>
+</html>

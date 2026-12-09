@@ -1799,9 +1799,17 @@ function drawMap() {
 
 /* ========= MAIN LOOP ========= */
 let prev = performance.now();
-let lastMapDraw = 0, lastGhostHUD=0;
+let lastMapDraw = 0, lastGhostHUD=0, lastIdleRender=0;
 
 function loop(now) {
+  if (!state.playing || state.paused) {
+    if (now - lastIdleRender >= 250) {
+      renderer.render(scene, camera);
+      lastIdleRender = now;
+    }
+    requestAnimationFrame(loop);
+    return;
+  }
   const dt = Math.min(0.033, (now - prev) / 1000);
   prev = now;
 

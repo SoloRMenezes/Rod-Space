@@ -1737,16 +1737,14 @@ function applyR15Bone(name,rot,amount){
   bone.quaternion.slerp(target,amount);
 }
 
-// In the rendered third-person view the imported GLB is mirrored relative to
-// gameplay input. Route gameplay-side poses and web strands through the
-// corresponding opposite-side rig joints.
+// Keep gameplay-side poses and web strands on the matching anatomical GLB side.
 const r15VisualBone={
-  leftUpperArm:'RightUpperArm', rightUpperArm:'LeftUpperArm',
-  leftLowerArm:'RightLowerArm', rightLowerArm:'LeftLowerArm',
-  leftHand:'RightHand', rightHand:'LeftHand',
-  leftUpperLeg:'RightUpperLeg', rightUpperLeg:'LeftUpperLeg',
-  leftLowerLeg:'RightLowerLeg', rightLowerLeg:'LeftLowerLeg',
-  leftFoot:'RightFoot', rightFoot:'LeftFoot'
+  leftUpperArm:'LeftUpperArm', rightUpperArm:'RightUpperArm',
+  leftLowerArm:'LeftLowerArm', rightLowerArm:'RightLowerArm',
+  leftHand:'LeftHand', rightHand:'RightHand',
+  leftUpperLeg:'LeftUpperLeg', rightUpperLeg:'RightUpperLeg',
+  leftLowerLeg:'LeftLowerLeg', rightLowerLeg:'RightLowerLeg',
+  leftFoot:'LeftFoot', rightFoot:'RightFoot'
 };
 
 function applyR15VisualBone(name,rot,amount){
@@ -3508,7 +3506,9 @@ function animatePlayer(dt, moveVec){
   const pose={torso:{x:0,y:0,z:0},head:{x:0,y:0,z:0},
     // R15 bind pose has both arms out at shoulder height. Hold a relaxed
     // downward shoulder rotation as the base pose, then layer each action on it.
-    leftArm:{x:0,y:0,z:1.55},rightArm:{x:0,y:0,z:-1.55},
+    // The GLB arm joints have mirrored bind rotations. Keep this relaxed pose
+    // in the same parent-space orientation after mapping gameplay sides 1:1.
+    leftArm:{x:0,y:0,z:-1.55},rightArm:{x:0,y:0,z:1.55},
     leftLeg:{x:0,y:0,z:0},rightLeg:{x:0,y:0,z:0},
     leftElbow:0.18,rightElbow:0.18,leftKnee:0.08,rightKnee:0.08,
     rootY:0,rootZ:0,rootPitch:0,rootRoll:0};
@@ -3536,7 +3536,7 @@ function animatePlayer(dt, moveVec){
       // A subtle side bias avoids the old symmetric swimming/crouch silhouette.
       pose.leftArm.x=0.12+charge*0.5;
       pose.rightArm.x=0.28+charge*0.38;
-      pose.leftArm.z=1.52;pose.rightArm.z=-1.52;
+      pose.leftArm.z=-1.52;pose.rightArm.z=1.52;
       pose.leftElbow=0.5+charge*0.38;pose.rightElbow=0.44+charge*0.32;
       pose.leftLeg.x=0.46+charge*0.26;
       pose.rightLeg.x=0.52+charge*0.22;
@@ -3563,8 +3563,8 @@ function animatePlayer(dt, moveVec){
       const armDrive=step*stride*(0.78+sprint*0.38);
       pose.leftArm.x=-armDrive;
       pose.rightArm.x=armDrive;
-      pose.leftArm.z=1.55+step*0.08;
-      pose.rightArm.z=-1.55-otherStep*0.08;
+      pose.leftArm.z=-1.55-step*0.08;
+      pose.rightArm.z=1.55+otherStep*0.08;
       pose.leftElbow=0.2+sprint*0.12;
       pose.rightElbow=0.2+sprint*0.12;
       pose.leftLeg.x=otherStep*stride*1.05;
@@ -3580,7 +3580,7 @@ function animatePlayer(dt, moveVec){
       // the imported mannequin bind pose.
       pose.leftArm.x=-0.06+sway*0.035;
       pose.rightArm.x=0.025-sway*0.025;
-      pose.leftArm.z=1.48;pose.rightArm.z=-1.5;
+      pose.leftArm.z=-1.48;pose.rightArm.z=1.5;
       pose.leftElbow=0.12;pose.rightElbow=0.16;
       pose.torso.x=sway*0.022;
       pose.head.x=-sway*0.025;
@@ -5067,6 +5067,7 @@ function updateActorLOD(){
 }
 
 const cityProxyBatches=[];
+let lastVisibilityX=Infinity,lastVisibilityZ=Infinity,lastVisibilityDistance=-1;
 function buildCityProxyBatches(){
   if(cityProxyBatches.length)return;
   const records=buildingMeshes.filter(b=>!b.worldOnly && b.materialVariant!==undefined);
@@ -5085,10 +5086,15 @@ function buildCityProxyBatches(){
 const proxyDummy=new THREE.Object3D();
 function updateRenderVisibility(){
   window.__wwCityReady=true;
+  const movedX=P.pos.x-lastVisibilityX,movedZ=P.pos.z-lastVisibilityZ;
+  if(movedX*movedX+movedZ*movedZ<144&&lastVisibilityDistance===renderDistance)return;
+  lastVisibilityX=P.pos.x;lastVisibilityZ=P.pos.z;lastVisibilityDistance=renderDistance;
   updateActorLOD();
   buildCityProxyBatches();
   const wholeCity=renderDistance>=MAX_CITY_RENDER_DISTANCE;
-  const detailLimitSq=Math.pow(wholeCity?700:renderDistance+80,2);
+  // Keep the detailed rooftops close to the player. Replace the thousands of
+  // farther building meshes with seven material-batched instances instead.
+  const detailLimitSq=Math.pow(wholeCity?700:Math.min(renderDistance*.55,360),2);
   const fullLimitSq=Math.pow(renderDistance+80,2);
   buildingMeshes.forEach(b=>{
     if(b.worldOnly)return;
@@ -5101,7 +5107,7 @@ function updateRenderVisibility(){
     for(const b of buildings){
       const dx=(b.minX+b.maxX)*.5-P.pos.x,dz=(b.minZ+b.maxZ)*.5-P.pos.z;
       const dist2=dx*dx+dz*dz;
-      const distant=wholeCity&&dist2>detailLimitSq&&dist2<=fullLimitSq;
+      const distant=dist2>detailLimitSq&&dist2<=fullLimitSq;
       proxyDummy.position.copy(b.mesh.position);
       proxyDummy.rotation.set(0,0,0);
       proxyDummy.scale.set(distant?b.maxX-b.minX:0,
@@ -5110,7 +5116,7 @@ function updateRenderVisibility(){
       mesh.setMatrixAt(b.proxyIndex,proxyDummy.matrix);
     }
     mesh.instanceMatrix.needsUpdate=true;
-    mesh.visible=wholeCity;
+    mesh.visible=true;
   }
   const actorLimitSq=Math.pow(Math.min(renderDistance+35,260),2);
   enemies.forEach(e=>{

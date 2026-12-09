@@ -26,7 +26,7 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-featured p{max-width:480px;margin:12px 0 0;color:#e2e8f0;font-size:15px;line-height:1.5}
 .rs-badges{display:flex;flex-wrap:wrap;gap:7px}
 .rs-game-badge{display:inline-flex;align-items:center;padding:5px 10px;border:1px solid #ffffff37;border-radius:999px;background:#11182799;color:#f8fafc;font-size:11px;font-weight:650}
-.rs-feature-actions{display:flex;align-items:center;gap:10px;margin-top:18px}
+.rs-feature-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
 .rs-primary-link,.rs-secondary-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 17px;border-radius:12px;font-size:14px;font-weight:750;text-decoration:none;cursor:pointer}
 .rs-primary-link{border:1px solid #fff;background:#fff;color:#0b1220}
 .rs-primary-link:hover{background:#dbeafe}
@@ -59,6 +59,7 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-shelf-art-wrap{display:grid;flex:0 0 128px;width:128px;aspect-ratio:16/9;place-items:center;overflow:hidden;background:#101827}
 .rs-shelf-icon{font-size:32px}
 .rs-shelf-art{display:block;width:100%;height:100%;object-fit:cover}
+.rs-shelf-launch{display:flex;flex:1;flex-direction:column;align-items:stretch;min-width:0;min-height:0;color:inherit;text-decoration:none}
 .rs-shelf-card-body{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;flex:1;padding:8px 12px}
 .rs-shelf-name{overflow:hidden;font-size:12px;font-weight:720;text-overflow:ellipsis;white-space:nowrap}
 .rs-shelf-type{flex:0 0 auto;padding:2px 6px;border:1px solid #3d4a5d;border-radius:999px;color:#aab8ca;font-size:9px;font-weight:650}
@@ -132,6 +133,14 @@ main>[hidden],.rs-page-view[hidden]{display:none!important}
 .rs-library-row{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid var(--rs-line);border-radius:15px;background:var(--rs-panel)}
 .rs-library-icon{display:grid;place-items:center;flex:0 0 52px;height:52px;border:1px solid var(--rs-line);border-radius:12px;background:#0b1220;font-size:26px}
 .rs-library-row>div{flex:1;min-width:0}.rs-library-row h3{margin:0;font-size:15px}.rs-library-row p{margin:3px 0 0;color:var(--rs-muted);font-size:12px}
+.rs-game-actions{display:flex;align-items:center;gap:4px;flex:none}
+.rs-action-button{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:#94a3b8;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.rs-action-button:hover{border-color:#475569;background:#1e293b;color:#fff}
+.rs-action-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rs-action-button.is-active[data-library-action="favorite"]{color:#fbbf24}
+.rs-action-button.is-active[data-library-action="pin"]{color:#60a5fa}
+.rs-project-art-actions button.is-active[data-library-action="favorite"]{color:#fbbf24!important;border-color:#fbbf2466!important}
+.rs-project-art-actions button.is-active[data-library-action="pin"]{color:#60a5fa!important;border-color:#60a5fa66!important}
 .rs-quiet-link{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;padding:8px 12px;border:1px solid var(--rs-line);border-radius:10px;color:#e2e8f0;font-size:13px;font-weight:700;text-decoration:none}
 .rs-quiet-link:hover{background:#ffffff10}
 .rs-empty-state{display:grid;justify-items:center;gap:8px;padding:45px 20px;border:1px dashed var(--rs-line);border-radius:17px;text-align:center}
@@ -156,6 +165,7 @@ html.rod-light .rs-library-tabs button.is-current{background:#111827;color:#fff}
 html.rod-light .rs-library-icon{background:#f8fafc}
 html.rod-light .rs-secondary-link{border-color:#cbd5e1;background:#fff;color:#334155}
 html.rod-light .rs-quiet-link{color:#334155}
+html.rod-light .rs-action-button{color:#475569}
 html.rod-light .rs-filter-chips button{border-color:#cbd5e1;background:#fff;color:#334155}
 html.rod-light .rs-filter-chips button.is-current{border-color:#1e293b;background:#111827;color:#fff}
 #homeSettingsToggle{display:none!important}
@@ -228,7 +238,7 @@ html.rod-light .rs-filter-chips button.is-current{border-color:#1e293b;backgroun
 /* Catalog cards use image slots now; project art can be added without changing card behavior. */
 .rs-project-card{padding:0!important}
 .rs-project-art{position:relative;display:grid;place-items:center;aspect-ratio:16/8.5;min-height:110px;overflow:hidden;border-bottom:1px solid #334155;background:#101827}
-.rs-project-art>img{display:block;width:100%;height:100%;object-fit:cover}
+.rs-project-art>picture,.rs-project-art>picture>img{display:block;width:100%;height:100%;object-fit:cover}
 .rs-project-art-icon{font-size:clamp(38px,5vw,58px);filter:drop-shadow(0 5px 12px #0009)}
 .rs-project-art-actions{position:absolute;inset:10px 10px auto auto;display:flex;gap:6px;opacity:.92}
 .rs-project-art-actions button{display:grid;place-items:center;width:34px;height:34px;background:#080d17c9!important;backdrop-filter:blur(8px)}
@@ -245,6 +255,13 @@ html.rod-light .rs-filter-chips button.is-current{border-color:#1e293b;backgroun
 .rs-card-download.is-saved{color:#6ee7b7}
 .rs-card-download:disabled{opacity:.5;cursor:default}
 .rs-card-download>svg{width:16px;height:16px}
+.rs-download-controls{display:inline-flex;align-items:center;gap:2px;flex:none}
+.rs-download-cancel{display:grid;place-items:center;flex:none;width:22px;height:22px;padding:0;border:1px solid #475569;border-radius:6px;background:#111827;color:#cbd5e1;font:600 16px/1 system-ui;cursor:pointer}
+.rs-download-cancel[hidden]{display:none}
+.rs-download-cancel:hover{border-color:#f87171;background:#3f151b;color:#fecaca}
+.rs-download-cancel:disabled{opacity:.55;cursor:wait}
+.rs-card-download.is-busy>svg{animation:rs-download-spin 1.2s linear infinite}
+@keyframes rs-download-spin{to{transform:rotate(360deg)}}
 html.rod-light .rs-project-tag{border-color:#cbd5e1;background:#f1f5f9;color:#334155}
 html.rod-light .rs-card-download{color:#334155}
 html.rod-light .rs-card-download.is-saved{color:#047857}
