@@ -50,15 +50,14 @@
   Promise.all([ready,wait(500)]).then(()=>{
     const screen=document.getElementById('site-loading'),mark=document.getElementById('site-loading-mark');
     if(!screen||!mark)return;
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,transform=getComputedStyle(mark).transform,matrix=transform==='none'?null:new DOMMatrixReadOnly(transform);
-    const phase=matrix?(Math.atan2(matrix.b,matrix.a)*180/Math.PI+360)%360:0;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const reveal=()=>{screen.classList.add('is-revealing');setTimeout(()=>screen.classList.add('is-hidden'),reduced?0:520)};
-    mark.style.animation='none';mark.style.transform=`rotate(${phase}deg)`;
-    if(phase<1){reveal();return}
-    mark.style.transition='transform 520ms cubic-bezier(.16,.72,.24,1)';mark.getBoundingClientRect();
-    requestAnimationFrame(()=>{mark.style.transform='rotate(360deg)'});
-    let done=false;const finish=()=>{if(done)return;done=true;reveal()};
-    mark.addEventListener('transitionend',finish,{once:true});setTimeout(finish,700);
+    if(reduced){mark.style.animation='none';reveal();return}
+    mark.addEventListener('animationiteration',()=>{
+      mark.style.animation='none';mark.style.transform='rotate(0deg)';
+      const finalTurn=mark.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1200,easing:'cubic-bezier(.5,.5,.75,1)',fill:'forwards'});
+      finalTurn.addEventListener('finish',()=>{mark.style.transform='rotate(360deg)';finalTurn.cancel();reveal()},{once:true});
+    },{once:true});
   });
 })();</script>
     <style>
