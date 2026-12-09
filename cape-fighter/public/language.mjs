@@ -1,4 +1,4 @@
-import {portuguese} from './language-pt.mjs?v=20261207-stall';
+import {portuguese} from './language-pt.mjs?v=20261209-lobby';
 
 const english = {
   '进入空域':'Join', '选择游戏模式':'Choose a game mode',

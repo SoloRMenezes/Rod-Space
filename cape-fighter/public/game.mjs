@@ -23,7 +23,7 @@ import {decoyVisual,defenseDisplay} from './decoys.mjs?v=20261207-stall';
 import {setThrust} from './finish.mjs';
 import {flightRecords} from './records.mjs?v=20261207-stall';
 import {connect, clearFlightResume} from './net.mjs?v=20261207-stall';
-import {t, englishText, feedText, pilotName, rankedPilot} from './language.mjs?v=20261207-stall';
+import {t, englishText, feedText, pilotName, rankedPilot} from './language.mjs?v=20261209-lobby';
 import {setupManual, refreshManual} from './manual.mjs?v=20261207-stall';
 import {turnInput, pitchInput, speedInput, mergeAxis, relativeAxis, invertAxis} from './controls.mjs';
 import {startRoll, rollStep, visualBank, swipeRoll} from './roll.mjs?v=20261207-shield';
