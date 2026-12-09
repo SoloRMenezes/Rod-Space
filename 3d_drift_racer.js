@@ -1147,25 +1147,70 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       boost: new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.45, metalness: 0.15, roughness: 0.22 }),
       cap: new THREE.MeshStandardMaterial({ color: 0xe0f2fe, emissive: 0x93c5fd, emissiveIntensity: 0.28, roughness: 0.28 })
     };
+    const bottleTrimMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.78, roughness: 0.28 });
+    const bottleBodyGeometry = new THREE.LatheGeometry([
+      new THREE.Vector2(0, 0.025), new THREE.Vector2(0.13, 0.025), new THREE.Vector2(0.19, 0.055),
+      new THREE.Vector2(0.215, 0.12), new THREE.Vector2(0.215, 0.56), new THREE.Vector2(0.202, 0.625),
+      new THREE.Vector2(0.14, 0.695), new THREE.Vector2(0.092, 0.72), new THREE.Vector2(0.092, 0.86),
+      new THREE.Vector2(0.112, 0.88), new THREE.Vector2(0.112, 0.955), new THREE.Vector2(0.08, 0.99),
+      new THREE.Vector2(0, 0.99)
+    ], 24);
+    const bottleCapGeometry = new THREE.CylinderGeometry(0.1, 0.1, 0.07, 18);
+    const bottleValveGeometry = new THREE.CylinderGeometry(0.034, 0.034, 0.045, 12);
+    const bottleFootGeometry = new THREE.TorusGeometry(0.18, 0.018, 7, 24);
+    const bottleCollarGeometry = new THREE.TorusGeometry(0.095, 0.014, 7, 20);
+    const bottleLabelGeometry = new THREE.PlaneGeometry(0.14, 0.09);
+    const bottleLabelCanvas = document.createElement('canvas');
+    bottleLabelCanvas.width = 256;
+    bottleLabelCanvas.height = 160;
+    const bottleLabelContext = bottleLabelCanvas.getContext('2d');
+    bottleLabelContext.fillStyle = '#dff7ff';
+    bottleLabelContext.beginPath();
+    bottleLabelContext.moveTo(28, 12);
+    bottleLabelContext.lineTo(228, 12);
+    bottleLabelContext.quadraticCurveTo(244, 12, 244, 28);
+    bottleLabelContext.lineTo(244, 132);
+    bottleLabelContext.quadraticCurveTo(244, 148, 228, 148);
+    bottleLabelContext.lineTo(28, 148);
+    bottleLabelContext.quadraticCurveTo(12, 148, 12, 132);
+    bottleLabelContext.lineTo(12, 28);
+    bottleLabelContext.quadraticCurveTo(12, 12, 28, 12);
+    bottleLabelContext.fill();
+    bottleLabelContext.fillStyle = '#075985';
+    bottleLabelContext.font = 'bold 76px system-ui, sans-serif';
+    bottleLabelContext.textAlign = 'center';
+    bottleLabelContext.textBaseline = 'middle';
+    bottleLabelContext.fillText('N₂O', 128, 84);
+    const bottleLabelTexture = new THREE.CanvasTexture(bottleLabelCanvas);
+    bottleLabelTexture.colorSpace = THREE.SRGBColorSpace;
+    const bottleLabelMat = new THREE.MeshBasicMaterial({ map: bottleLabelTexture, transparent: true, toneMapped: false, side: THREE.DoubleSide });
 
     function createNitroBottle() {
       const bottle = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.23, 0.62, 12), collectMats.boost);
-      body.position.y = 0.31;
-      bottle.add(body);
-      const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 0.18, 12), collectMats.boost);
-      shoulder.position.y = 0.71;
-      bottle.add(shoulder);
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.22, 10), collectMats.boost);
-      neck.position.y = 0.91;
-      bottle.add(neck);
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 10), collectMats.cap);
-      cap.position.y = 1.06;
+      bottle.add(new THREE.Mesh(bottleBodyGeometry, collectMats.boost));
+
+      const foot = new THREE.Mesh(bottleFootGeometry, bottleTrimMat);
+      foot.rotation.x = Math.PI / 2;
+      foot.position.y = 0.085;
+      bottle.add(foot);
+
+      const collar = new THREE.Mesh(bottleCollarGeometry, bottleTrimMat);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.y = 0.875;
+      bottle.add(collar);
+
+      const cap = new THREE.Mesh(bottleCapGeometry, collectMats.cap);
+      cap.position.y = 0.99;
       bottle.add(cap);
-      // The bright band makes the slow spin readable from the chase camera.
-      const band = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.22, 0.08), collectMats.cap);
-      band.position.set(0, 0.39, 0.22);
-      bottle.add(band);
+
+      const valve = new THREE.Mesh(bottleValveGeometry, bottleTrimMat);
+      valve.position.y = 1.047;
+      bottle.add(valve);
+
+      const label = new THREE.Mesh(bottleLabelGeometry, bottleLabelMat);
+      label.position.set(0, 0.385, 0.226);
+      bottle.add(label);
+
       bottle.scale.setScalar(1.4);
       return bottle;
     }
@@ -1190,8 +1235,19 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
       const a=i/64*Math.PI*2;
       practiceBottleSpots.push({x:Math.cos(a)*439,z:Math.sin(a)*439,rotation:a,map:'training'});
     }
+    function keepSpacedBottleSpots(spots) {
+      const minSpacingSquared = 140 * 140;
+      const accepted = [];
+      for (const spot of spots) {
+        const tooClose = accepted.some(other => other.map === spot.map &&
+          (other.x - spot.x) ** 2 + (other.z - spot.z) ** 2 < minSpacingSquared);
+        if (!tooClose) accepted.push(spot);
+      }
+      return accepted;
+    }
+    const spacedBottleSpots = keepSpacedBottleSpots([...bottleSpots, ...practiceBottleSpots, ...bayside.bottles]);
     let bottleId = 0;
-    [...bottleSpots, ...practiceBottleSpots, ...bayside.bottles].forEach(spot => {
+    spacedBottleSpots.forEach(spot => {
       const mesh = createNitroBottle();
       mesh.position.set(spot.x, 1.05, spot.z);
       mesh.rotation.y = spot.rotation;
