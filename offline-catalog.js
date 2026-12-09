@@ -1918,13 +1918,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 35624,
-        "sha256": "2358b89273ee8729e757cff5ef1b969b858b238ffbb7490ed2604d8ba99083df"
+        "bytes": 36376,
+        "sha256": "ce44a4f52b839ff2fce4b7e876d5701e857adce9235b72bd160f3f86bb414152"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 32467,
-        "sha256": "a8d0b316fa3aaa7edc49277d80b3af407587dc278d8bd114ca871907440e5b43"
+        "bytes": 32154,
+        "sha256": "375ebcd21b75c56eda5a9124004d4d51f04e1a277ff33eb6943e565bdd4d1b0b"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -7678,8 +7678,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 43772,
-        "sha256": "109b33652d14774ec04998182769c59273d251af91556f311ad5cb599b4f4b52"
+        "bytes": 43784,
+        "sha256": "72d24229a2193ed2c4daf35e924476978fc6a18a52a7dff8abc9dd157e7238ef"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7848,8 +7848,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1082395,
-        "sha256": "e4d2213cf789dd1566acb4d5cb6aa86986cda8701cea03bef7c36e64545e4f2b"
+        "bytes": 1080334,
+        "sha256": "e371d2093d39bb3f1c69c3dee18ec91459d1a62f7c0116a759c9af00173bc37d"
       },
       {
         "path": "offline.js",
@@ -8099,7 +8099,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "9c8d68633c4c600eeab2bc6502b8042a71844d8c055e7cb574e27e332d976759"
+        "sha256": "68700ef23873df82c3709b9d020212dba371d7b1053de9243c6ba8a557dc2075"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8172,8 +8172,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327344236,
-    "version": "aae41e96eb7b9c81"
+    "bytes": 327342626,
+    "version": "697945435cd7b7e8"
   },
   "double-take": {
     "name": "Double Take",
@@ -9121,13 +9121,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 35624,
-        "sha256": "2358b89273ee8729e757cff5ef1b969b858b238ffbb7490ed2604d8ba99083df"
+        "bytes": 36376,
+        "sha256": "ce44a4f52b839ff2fce4b7e876d5701e857adce9235b72bd160f3f86bb414152"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 32467,
-        "sha256": "a8d0b316fa3aaa7edc49277d80b3af407587dc278d8bd114ca871907440e5b43"
+        "bytes": 32154,
+        "sha256": "375ebcd21b75c56eda5a9124004d4d51f04e1a277ff33eb6943e565bdd4d1b0b"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -14881,8 +14881,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 43772,
-        "sha256": "109b33652d14774ec04998182769c59273d251af91556f311ad5cb599b4f4b52"
+        "bytes": 43784,
+        "sha256": "72d24229a2193ed2c4daf35e924476978fc6a18a52a7dff8abc9dd157e7238ef"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15051,8 +15051,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1082395,
-        "sha256": "e4d2213cf789dd1566acb4d5cb6aa86986cda8701cea03bef7c36e64545e4f2b"
+        "bytes": 1080334,
+        "sha256": "e371d2093d39bb3f1c69c3dee18ec91459d1a62f7c0116a759c9af00173bc37d"
       },
       {
         "path": "offline.js",
@@ -15302,7 +15302,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "9c8d68633c4c600eeab2bc6502b8042a71844d8c055e7cb574e27e332d976759"
+        "sha256": "68700ef23873df82c3709b9d020212dba371d7b1053de9243c6ba8a557dc2075"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15375,8 +15375,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327344236,
-    "version": "7a0c079390a9d07e"
+    "bytes": 327342626,
+    "version": "caceb67cf6e27ce7"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -22063,13 +22063,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 35624,
-        "sha256": "2358b89273ee8729e757cff5ef1b969b858b238ffbb7490ed2604d8ba99083df"
+        "bytes": 36376,
+        "sha256": "ce44a4f52b839ff2fce4b7e876d5701e857adce9235b72bd160f3f86bb414152"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 32467,
-        "sha256": "a8d0b316fa3aaa7edc49277d80b3af407587dc278d8bd114ca871907440e5b43"
+        "bytes": 32154,
+        "sha256": "375ebcd21b75c56eda5a9124004d4d51f04e1a277ff33eb6943e565bdd4d1b0b"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -27823,8 +27823,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 43772,
-        "sha256": "109b33652d14774ec04998182769c59273d251af91556f311ad5cb599b4f4b52"
+        "bytes": 43784,
+        "sha256": "72d24229a2193ed2c4daf35e924476978fc6a18a52a7dff8abc9dd157e7238ef"
       },
       {
         "path": "invincible-sandbox.html",
@@ -27993,8 +27993,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1082395,
-        "sha256": "e4d2213cf789dd1566acb4d5cb6aa86986cda8701cea03bef7c36e64545e4f2b"
+        "bytes": 1080334,
+        "sha256": "e371d2093d39bb3f1c69c3dee18ec91459d1a62f7c0116a759c9af00173bc37d"
       },
       {
         "path": "offline.js",
@@ -28244,7 +28244,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "9c8d68633c4c600eeab2bc6502b8042a71844d8c055e7cb574e27e332d976759"
+        "sha256": "68700ef23873df82c3709b9d020212dba371d7b1053de9243c6ba8a557dc2075"
       },
       {
         "path": "the-monthly-grind.html",
@@ -28317,8 +28317,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327344236,
-    "version": "f893568178907516"
+    "bytes": 327342626,
+    "version": "63ed0f1b4d88d244"
   },
   "backrooms": {
     "name": "The Backrooms",
