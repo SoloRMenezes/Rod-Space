@@ -1264,12 +1264,13 @@ body[data-game="uno"] .uno-menu-title {font-size:clamp(28px,5vw,48px)}
 body[data-game="uno"] .uno-rules {max-height:none;overflow:visible}
 
 
-/* UNO table artwork provides the setting; cards and seats stay live and clickable. */
+/* UNO table artwork changes aspect for each screen; the live cards and players stay interactive. */
+body[data-game="uno"] {--uno-table-art:url("./assets/uno/uno-table-background.webp?v=20261209-player-room")}
 body[data-game="uno"] .game-stage {
-  background:#101715 url("./assets/uno/uno-table-background.webp?v=20261208-player-seat") center / cover no-repeat;
+  background:#101715 var(--uno-table-art) center / cover no-repeat;
 }
 body[data-game="uno"]:not(.uno-in-game) .game-stage {
-  background-image:linear-gradient(180deg,#07161355,#071613a6),url("./assets/uno/uno-table-background.webp?v=20261208-player-seat");
+  background-image:linear-gradient(180deg,#07161355,#071613a6),var(--uno-table-art);
 }
 body[data-game="uno"] .game-panel {background:transparent;box-shadow:none}
 body[data-game="uno"]:not(.uno-in-game) .game-panel {
@@ -1294,7 +1295,7 @@ body[data-game="uno"] .uno-menu button:nth-of-type(3) {background:#e8bc31;color:
 body[data-game="uno"] .uno-lobby h2 {margin:0 0 8px}
 body[data-game="uno"] .uno-lobby p {margin:0 0 14px;line-height:1.35}
 body[data-game="uno"].uno-in-game .game-stage {
-  background-image:linear-gradient(180deg,#07161320,#07161312),url("./assets/uno/uno-table-background.webp?v=20261208-player-seat");
+  background-image:linear-gradient(180deg,#07161320,#07161312),var(--uno-table-art);
 }
 body[data-game="uno"].uno-in-game .uno-table {
   border:0;border-radius:0;padding:0;overflow:visible;background:transparent;box-shadow:none;
@@ -1342,4 +1343,16 @@ body[data-game="uno"]:not(.uno-in-game) .game-panel {
 }
 body[data-game="uno"].uno-in-game .game-stage {
   background-size:cover;background-position:center center;
+}
+
+
+/* Tablet landscape uses a roomier 4:3 frame. */
+@media (min-width:700px) and (orientation:landscape) and (max-aspect-ratio: 33/20) {
+  body[data-game="uno"] {--uno-table-art:url("./assets/uno/uno-table-background-ipad.webp?v=20261209-player-room")}
+}
+
+/* Portrait phones use the table's long axis to preserve the player view. */
+@media (max-width:700px) and (orientation:portrait) {
+  body[data-game="uno"] {--uno-table-art:url("./assets/uno/uno-table-background-mobile.webp?v=20261209-player-room")}
+  body[data-game="uno"].uno-in-game .game-stage {background-size:cover;background-position:center center}
 }

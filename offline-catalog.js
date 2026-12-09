@@ -63,8 +63,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "arcade.html",
-        "bytes": 2279,
-        "sha256": "1e7e8acd33f94b167767fa242a6254033ce460321a811ca765ff527ae43ad6d4"
+        "bytes": 2278,
+        "sha256": "ab6e76c513273e0893dd37d6bc003a2980f2b01403f4f3375cc6eb319482b9d0"
       },
       {
         "path": "arcade.css",
@@ -73,8 +73,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "arcade-immersive.css",
-        "bytes": 123601,
-        "sha256": "4e25f1e949af800ac358d8526d5543595b1aaa023a9cc8e5d48057ba876d0f46"
+        "bytes": 124192,
+        "sha256": "15d1c2c29ca56d6aad9195a6e73673bcc578debdb21e960c56118df27db7b87f"
       },
       {
         "path": "arcade-core.js",
@@ -385,10 +385,25 @@ self.OFFLINE_CATALOG = {
         "path": "assets/uno/faces-vector/yellow-skip.svg",
         "bytes": 973,
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
+      },
+      {
+        "path": "assets/uno/uno-table-background.webp",
+        "bytes": 119588,
+        "sha256": "655d432adc51ba714158f6a8d3cf8f76c0a6e2923ee2df206f3fc9666e25d450"
+      },
+      {
+        "path": "assets/uno/uno-table-background-ipad.webp",
+        "bytes": 139024,
+        "sha256": "edc9034fc8bc669ede4f8bb08ec728f7a42f019529d6ec9a06d262708bba8cc1"
+      },
+      {
+        "path": "assets/uno/uno-table-background-mobile.webp",
+        "bytes": 138856,
+        "sha256": "9b00472f0f84ccccff7fc7c713c5656440ca6b8b7fe64837348ee08b41a03a61"
       }
     ],
-    "bytes": 2516385,
-    "version": "691245fc7ee78712"
+    "bytes": 2914443,
+    "version": "47e8c223784a4565"
   },
   "ladders": {
     "name": "Snakes & Ladders",
