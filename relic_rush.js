@@ -121,18 +121,24 @@ const frontierGuardians = {
     name: "REEF LEVIATHAN",
     color: "#fb7185",
     attack: "spiral",
+    secondary: "fan",
+    tertiary: "wall",
     hint: "Dodge the rotating pearl volleys"
   },
   toxic_jungle: {
     name: "THORN MATRIARCH",
     color: "#a3e635",
     attack: "brood",
+    secondary: "mine",
+    tertiary: "wall",
     hint: "Dodge the spreading thorn volleys"
   },
   frost_crypt: {
     name: "CRYPT SOVEREIGN",
     color: "#93c5fd",
     attack: "fan",
+    secondary: "shock",
+    tertiary: "wall",
     hint: "Sidestep the aimed ice fans"
   }
 };
@@ -178,11 +184,98 @@ const lateEnemies = {
     xp: 200
   }
 };
+const BASE_ENEMY_TYPES = ["melee", "ranged", "seeker"];
+const LATE_ENEMY_UNLOCKS = [["bombardier", 26], ["disruptor", 30], ["juggernaut", 38]];
+function activeEnemyTypes(level) {
+  return [...BASE_ENEMY_TYPES, ...LATE_ENEMY_UNLOCKS.filter(([, unlock]) => level >= unlock).map(([type]) => type)];
+}
+function phoenixUpgradeAvailable(player) {
+  return !player.phoenixMatrixPicked;
+}
+function canAdvanceRound(state) {
+  return !state.bossSpawned && !state.bossClearPending;
+}
+function shouldClearBossGate(state) {
+  return state.bossClearPending && state.enemies.length === 0;
+}
+function elementalTheme(id) {
+  return {
+    vanguard: {
+      name: "fire",
+      color: "#fb923c"
+    },
+    void_raider: {
+      name: "void",
+      color: "#a78bfa"
+    },
+    crimson_knight: {
+      name: "fire",
+      color: "#ef4444"
+    },
+    neon_phantom: {
+      name: "shock",
+      color: "#2dd4bf"
+    },
+    coral_depths: {
+      name: "water",
+      color: "#67e8f9"
+    },
+    toxic_jungle: {
+      name: "poison",
+      color: "#a3e635"
+    },
+    frost_crypt: {
+      name: "ice",
+      color: "#93c5fd"
+    }
+  }[id] || {
+    name: "fire",
+    color: "#fb923c"
+  };
+}
+function hazardImpactPattern(color) {
+  return ["#f43f5e", "#ef4444", "#dc2626", "#f87171", "#fb7185", "#e11d48", "#be123c", "red"].includes(String(color).toLowerCase()) ? "split" : "single";
+}
+const BOSS_LIVES = 3;
+const BOSS_DAMAGE_MULTIPLIER = 1.35;
+const bossAttackModes = ["ring", "dash", "siege", "fan", "cross", "orbit", "shock", "spiral", "mine", "cage", "brood", "wall"];
+function thirdBossAttack(attack, secondary, number) {
+  for (let step = 0; step < bossAttackModes.length; step++) {
+    const mode = bossAttackModes[(number - 1 + step) % bossAttackModes.length];
+    if (mode !== attack && mode !== secondary) return mode;
+  }
+  return "ring";
+}
+function bossAttacksForLife(boss, lives) {
+  const currentLife = Math.max(1, Math.min(BOSS_LIVES, lives));
+  return [boss.attack, boss.secondary, boss.tertiary].filter(Boolean).slice(0, BOSS_LIVES - currentLife + 1);
+}
+function advanceBossLife(boss) {
+  if (boss.lives <= 1) return false;
+  boss.lives--;
+  boss.hp = boss.maxHp;
+  boss.shootTimer = 0;
+  boss.chargeTimer = 0;
+  boss.isCharging = false;
+  boss.contactTimer = 0;
+  return true;
+}
+function bossDamageMultiplier(enemy) {
+  return enemy.type === "boss" ? BOSS_DAMAGE_MULTIPLIER : 1;
+}
+function enemyAttackAmount(enemy, base, level, playerMaxHp, contact = false) {
+  const scaled = base * (enemy.damageScale || 1),
+    multiplier = bossDamageMultiplier(enemy);
+  if (level < 31) return scaled * multiplier;
+  const minFraction = contact ? enemy.type === "boss" ? .045 : .025 : .065 + Math.min(.06, (level - 31) * .00022);
+  return Math.min(playerMaxHp * (contact ? .23 : .52), Math.max(scaled, playerMaxHp * minFraction) * multiplier);
+}
 const bossRoster = [["VOID WARDEN", "#d946ef", "ring", "dash"], ["SIEGE TITAN", "#fb923c", "siege", "fan"], ["RIFT REAPER", "#f472b6", "dash", "cross"], ["SWARM ARCHITECT", "#a3e635", "orbit", "ring"], ["NULL COLOSSUS", "#38bdf8", "shock", "spiral"], ["EMBER HYDRA", "#f97316", "fan", "mine"], ["PHASE SENTINEL", "#818cf8", "cross", "dash"], ["IRON MONARCH", "#fbbf24", "shock", "fan"], ["ABYSSAL SIREN", "#2dd4bf", "spiral", "orbit"], ["GRAVITY TYRANT", "#c084fc", "cage", "siege"], ["CRIMSON HARBINGER", "#fb7185", "dash", "mine"], ["FROST BEHEMOTH", "#93c5fd", "cross", "shock"], ["PLASMA SERAPH", "#facc15", "ring", "cross"], ["TOXIC ORACLE", "#84cc16", "mine", "spiral"], ["ECLIPSE KNIGHT", "#a78bfa", "dash", "cage"], ["STORM REGENT", "#22d3ee", "spiral", "fan"], ["OBSIDIAN ENGINE", "#f87171", "siege", "shock"], ["ASTRAL WEAVER", "#e879f9", "orbit", "cage"], ["CHRONO DEVOURER", "#fda4af", "fan", "cross"], ["OMEGA LEVIATHAN", "#67e8f9", "shock", "ring"], ["VENOM EMPEROR", "#bef264", "mine", "orbit"], ["NOVA EXECUTIONER", "#fdba74", "dash", "siege"], ["SINGULARITY CORE", "#a5b4fc", "cage", "spiral"], ["INFERNAL MATRIX", "#f43f5e", "cross", "mine"], ["COSMIC JUDICATOR", "#fcd34d", "ring", "cage"], ["ENTROPY CONSTRUCT", "#94a3b8", "siege", "orbit"], ["STARLESS KING", "#c4b5fd", "spiral", "dash"], ["APOCALYPSE FRAME", "#fb923c", "shock", "cross"], ["EVENT HORIZON", "#60a5fa", "cage", "ring"], ["THE LAST RELIC", "#fef08a", "siege", "spiral"]].map(([name, color, attack, secondary], i) => ({
   name,
   color,
   attack,
   secondary,
+  tertiary: "wall",
   number: i + 1,
   level: (i + 1) * 10,
   size: 32 + i % 5 * 3 + Math.floor(i / 6) * 2,
@@ -203,13 +296,13 @@ function difficultyAt(level, frames = 0) {
     pressure = Math.max(0, frames / 3600 - 12);
   return {
     hp: (1 + level * .12) * Math.pow(1.07, Math.min(20, Math.max(0, level - 10))) * Math.pow(1 + late / 24, 2.4) * (1 + Math.min(2, pressure * .025)),
-    damage: (1 + Math.max(0, level - 8) * .055) * Math.pow(1 + late / 65, .7) * (1 + Math.min(.5, pressure * .01)),
-    spawn: Math.max(6, 42 - level * 1.5),
-    cap: Math.min(80, 55 + Math.floor(late * .35))
+    damage: (1 + Math.max(0, level - 8) * .055) * Math.pow(1 + late / 65, 1.35) * (1 + Math.min(.5, pressure * .01)),
+    spawn: Math.max(4, 6 - late * .08),
+    cap: Math.min(105, 55 + Math.floor(late * 1.2))
   };
 }
 function lateEnemyPool(level) {
-  return Object.keys(lateEnemies).filter((type, i) => level >= [18, 22, 26, 30, 38][i]);
+  return LATE_ENEMY_UNLOCKS.filter(([, unlock]) => level >= unlock).map(([type]) => type);
 }
 function effectiveDamage(player) {
   return Math.max(1, Math.min(Number.MAX_VALUE / 10000, player.bulletDamage));
@@ -949,9 +1042,11 @@ function GameCanvas({
     crystalsEarned: 0,
     gameTime: 0,
     bossSpawned: false,
+    bossClearPending: false,
     bossesDefeated: 0,
     levelChoicePending: false,
     hazards: [],
+    arenaWall: null,
     campX: 0,
     campY: 0,
     campFrames: 0,
@@ -1010,9 +1105,11 @@ function GameCanvas({
     crystalsEarned: 0,
     gameTime: 0,
     bossSpawned: false,
+    bossClearPending: false,
     bossesDefeated: 0,
     levelChoicePending: false,
     hazards: [],
+    arenaWall: null,
     campX: 0,
     campY: 0,
     campFrames: 0,
@@ -1057,6 +1154,7 @@ function GameCanvas({
       lifesteal: 0,
       critChance: (u.crit || 0) * 0.04 + (skin === "toxic_jungle" ? 0.03 : 0),
       regen: (u.regen || 0) * 0.15,
+      phoenixMatrixPicked: false,
       xpMult: 1.0,
       orbitSaws: 0,
       orbitAngle: 0,
@@ -1449,6 +1547,7 @@ function GameCanvas({
     desc: "Revive once at 50% HP",
     effect: p => {
       p.revives++;
+      p.phoenixMatrixPicked = true;
     }
   }, {
     id: "chrono_engine",
@@ -1648,6 +1747,15 @@ function GameCanvas({
       s.campY = s.player.worldY;
       s.campFrames = 0;
     } else s.campFrames++;
+    if (s.arenaWall) {
+      const wall = s.arenaWall;
+      if (wall.delay > 0) wall.delay--;else {
+        wall.timer--;
+        s.player.worldX = Math.max(wall.left + s.player.size, Math.min(wall.right - s.player.size, s.player.worldX));
+        s.player.worldY = Math.max(wall.top + s.player.size, Math.min(wall.bottom - s.player.size, s.player.worldY));
+        if (wall.timer <= 0) s.arenaWall = null;
+      }
+    }
     if (s.level >= 31 && s.campFrames >= 150 && (s.campFrames - 150) % 120 === 0) {
       const stage = Math.floor((s.campFrames - 150) / 120);
       const fraction = Math.min(1.2, .36 + stage * .18 + Math.min(.25, (s.level - 31) * .001));
@@ -1666,10 +1774,37 @@ function GameCanvas({
     for (let i = s.hazards.length - 1; i >= 0; i--) {
       const h = s.hazards[i];
       h.timer--;
+      if (h.field) {
+        if (h.timer > 0 && h.timer % 30 === 0 && Math.hypot(s.player.worldX - h.x, s.player.worldY - h.y) < h.radius + s.player.size) playerRegisterHit(h.damage);
+        if (h.timer <= 0) s.hazards.splice(i, 1);
+        continue;
+      }
       if (h.timer === 0) {
-        if (Math.hypot(s.player.worldX - h.x, s.player.worldY - h.y) < h.radius + s.player.size) playerRegisterHit(h.damage, h.piercing);
-        addExplosionSparks(h.x, h.y, h.color, 14);
-        s.screenShake = Math.max(s.screenShake, 8);
+        addExplosionSparks(h.x, h.y, h.color, h.fragment ? 20 : 30);
+        s.screenShake = Math.max(s.screenShake, 10);
+        if (h.splitOnImpact && !h.fragment) {
+          for (let j = 0; j < 6; j++) {
+            const a = j * Math.PI / 3 + Math.random() * .22,
+              r = h.radius * .48;
+            markHazard(h.x + Math.cos(a) * r, h.y + Math.sin(a) * r, h.radius * .24, 1, h.damage * .7, h.color, h.piercing, {
+              fragment: true,
+              element: h.element
+            });
+          }
+        } else {
+          if (Math.hypot(s.player.worldX - h.x, s.player.worldY - h.y) < h.radius + s.player.size) playerRegisterHit(h.damage, h.piercing);
+          const element = h.element || elementalTheme(s.player.equippedSkin);
+          s.hazards.push({
+            x: h.x,
+            y: h.y,
+            radius: Math.max(24, h.radius * .7),
+            timer: 150,
+            damage: h.damage * .28,
+            color: element.color,
+            field: true,
+            element: element.name
+          });
+        }
       }
       if (h.timer <= -18) s.hazards.splice(i, 1);
     }
@@ -1691,12 +1826,13 @@ function GameCanvas({
 
     // A boss is a progression gate, not a timed event.
     const difficulty = difficultyAt(s.level, s.gameTime);
-    if (s.level >= nextBossLevel(s.bossesDefeated) && !s.bossSpawned) spawnBossWarden();
-    if (!s.bossSpawned && !s.levelChoicePending && s.xp >= s.xpToNext) {
+    if (shouldClearBossGate(s)) s.bossClearPending = false;
+    if (s.level >= nextBossLevel(s.bossesDefeated) && !s.bossSpawned && !s.bossClearPending) spawnBossWarden();
+    if (canAdvanceRound(s) && !s.levelChoicePending && s.xp >= s.xpToNext) {
       triggerXpLevelUp();
       if (s.levelChoicePending) return;
     }
-    if (!s.bossSpawned && s.level < nextBossLevel(s.bossesDefeated) && s.frameCount % Math.floor(difficulty.spawn) === 0 && s.enemies.length < difficulty.cap) spawnEnemyChaser();
+    if (canAdvanceRound(s) && s.level < nextBossLevel(s.bossesDefeated) && s.frameCount % Math.floor(difficulty.spawn) === 0 && s.enemies.length < difficulty.cap) spawnEnemyChaser();
 
     // Auto Fire Weapons Targeting
     s.player.fireTimer++;
@@ -2111,48 +2247,33 @@ function GameCanvas({
         if (e.type === "bombardier" && e.shootTimer % 135 < 1) markHazard(s.player.worldX, s.player.worldY, 75, 60, enemyAttackDamage(e, 18), e.color);
         if (e.type === "disruptor" && e.shootTimer % 105 < 1) for (let j = -2; j <= 2; j++) enemyShot(e, angle + j * .22, 4.7, 11, 6);
         if (e.type === "juggernaut" && e.shootTimer % 160 < 1 && dist < 210) markHazard(e.worldX, e.worldY, 120, 54, enemyAttackDamage(e, 24), e.color);
-      } else if (e.type === "boss" && e.variant) {
+      } else if (e.type === "boss" && (e.variant || e.guardian)) {
         e.shootTimer++;
-        const v = e.variant,
+        const v = e.variant || e.guardian,
           t = e.shootTimer,
-          phase = e.hp < e.maxHp * .45 ? 2 : 1;
-        const period = Math.max(60, v.period - (phase - 1) * 25);
+          phase = BOSS_LIVES - e.lives + 1;
+        const attacks = bossAttacksForLife(v, e.lives);
+        const period = Math.max(58, (v.period || 120) - (phase - 1) * 22);
         const dashCycle = t % 180;
-        if ((v.attack === "dash" || v.secondary === "dash") && dashCycle === 105) {
+        if (attacks.includes("dash") && dashCycle === 105) {
           e.dashAngle = angle;
           markHazard(s.player.worldX, s.player.worldY, 85, 50, enemyAttackDamage(e, 16), e.color);
         }
-        const dash = (v.attack === "dash" || v.secondary === "dash") && dashCycle >= 155;
+        const dash = attacks.includes("dash") && dashCycle >= 155;
         const heading = dash ? e.dashAngle ?? angle : angle;
-        const drift = dash ? 1 : dist > 255 ? 1 : dist < 125 ? -.4 : 0;
+        const drift = dash ? 1 : dist > (e.guardian ? 235 : 255) ? 1 : dist < (e.guardian ? 160 : 125) ? -.4 : 0;
         e.worldX += Math.cos(heading) * e.speed * drift * (dash ? 3.5 : 1);
         e.worldY += Math.sin(heading) * e.speed * drift * (dash ? 3.5 : 1);
-        if (t % period === 0) bossAttack(e, v.attack, angle, phase);
-        if (t % period === Math.floor(period * .52)) bossAttack(e, v.secondary, angle, phase);
-        if (phase === 2 && t % 210 === 0) markHazard(s.player.worldX, s.player.worldY, 82, 60, enemyAttackDamage(e, 18), e.color);
-      } else if (e.type === "boss" && e.guardian) {
-        e.shootTimer++;
-        const drift = dist > 235 ? 1 : dist < 160 ? -1 : 0;
-        e.worldX += Math.cos(angle) * e.speed * drift;
-        e.worldY += Math.sin(angle) * e.speed * drift;
-        const shot = (a, speed = 3.2, size = 6) => s.enemyBullets.push({
-          worldX: e.worldX,
-          worldY: e.worldY,
-          vx: Math.cos(a) * speed,
-          vy: Math.sin(a) * speed,
-          life: 170,
-          damage: enemyAttackDamage(e, 12),
-          size,
-          color: e.guardian.color
+        attacks.forEach((mode, index) => {
+          if (t % period === Math.floor(period * index / attacks.length)) bossAttack(e, mode, angle, phase);
         });
-        if (e.guardian.attack === "spiral" && e.shootTimer % 36 === 0) {
-          for (let j = 0; j < 6; j++) shot(j * Math.PI / 3 + e.shootTimer * .014, 3, 7);
-        } else if (e.guardian.attack === "fan" && e.shootTimer % 110 === 0) {
-          for (let j = -3; j <= 3; j++) shot(angle + j * .19, 4.2, 6);
-        } else if (e.guardian.attack === "brood") {
-          if (e.shootTimer % 100 === 0) for (let j = -2; j <= 2; j++) shot(angle + j * .3, 3.5, 6);
-          if (e.shootTimer % 180 === 0) for (let j = 0; j < 10; j++) shot(j * Math.PI / 5 + e.shootTimer * .02, 3.8, 6);
+        if (phase > 1 && t % 300 === 0) {
+          for (let j = 0; j < 2; j++) {
+            const a = angle + Math.PI + j * Math.PI;
+            spawnEnemyChaser("seeker", e.worldX + Math.cos(a) * 150, e.worldY + Math.sin(a) * 150, true);
+          }
         }
+        if (phase > 1 && t % 210 === 0) markHazard(s.player.worldX, s.player.worldY, 82 + phase * 6, 60, enemyAttackDamage(e, 18), e.color);
       } else if (e.type === "boss") {
         e.shootTimer++;
         if (e.isCharging) {
@@ -2248,9 +2369,22 @@ function GameCanvas({
     const bar = document.getElementById("rr-boss-fill");
     if (bar) bar.style.width = (boss ? Math.max(0, boss.hp / boss.maxHp) * 100 : 0) + "%";
     const label = document.getElementById("rr-boss-label");
-    if (label) label.textContent = boss ? "BOSS " + (s.bossesDefeated + 1) + " · " + (boss.guardian || boss.variant).name : "Next boss: level " + nextBossLevel(s.bossesDefeated);
+    if (label) label.textContent = boss ? "BOSS " + (s.bossesDefeated + 1) + " · " + (boss.guardian || boss.variant).name + " · LIFE " + (BOSS_LIVES - boss.lives + 1) + "/" + BOSS_LIVES + " · ATTACKS " + (BOSS_LIVES - boss.lives + 1) + "/" + BOSS_LIVES : "Next boss: level " + nextBossLevel(s.bossesDefeated);
     const meter = document.getElementById("rr-boss-meter");
     if (meter) meter.hidden = !boss;
+    const livesDisplay = document.getElementById("rr-boss-lives");
+    if (livesDisplay) {
+      livesDisplay.hidden = !boss;
+      const life = boss ? BOSS_LIVES - boss.lives + 1 : 0;
+      const lifeKey = boss ? String(life) : "";
+      if (livesDisplay.dataset.life !== lifeKey) {
+        livesDisplay.dataset.life = lifeKey;
+        livesDisplay.setAttribute("aria-label", boss ? "Boss life " + life + " of " + BOSS_LIVES + "; attacks unlocked " + life + " of " + BOSS_LIVES : "Boss lives");
+        [...livesDisplay.children].forEach((segment, index) => {
+          segment.className = "rr-boss-life" + (index < life ? " is-cleared" : "") + (index === life - 1 ? " is-current" : "");
+        });
+      }
+    }
     onUpdateHUD(s.level, s.kills, s.crystalsEarned);
   }
   function applyBulletDamageToEnemy(e, idx, dmg, isCrit) {
@@ -2272,6 +2406,24 @@ function GameCanvas({
     });
     sfx.playHit();
     if (e.hp <= 0) {
+      if (e.type === "boss" && advanceBossLife(e)) {
+        s.enemyBullets = [];
+        s.hazards = s.hazards.filter(h => h.piercing === "camp");
+        s.screenShake = Math.max(s.screenShake, 16);
+        sfx.playSpecial();
+        const life = BOSS_LIVES - e.lives + 1;
+        s.damageTexts.push({
+          id: Math.random().toString(),
+          worldX: e.worldX,
+          worldY: e.worldY - 38,
+          text: "LIFE " + life + " — ATTACK " + life + " UNLOCKED",
+          color: e.color || "#d946ef",
+          life: 120,
+          maxLife: 120,
+          vy: -.4
+        });
+        return;
+      }
       resolveEnemySlain(e, idx);
     }
   }
@@ -2304,6 +2456,8 @@ function GameCanvas({
       sfx.playSpecial();
       s.screenShake = 22;
       s.bossSpawned = false;
+      s.bossClearPending = true;
+      s.arenaWall = null;
       s.bossesDefeated++;
       s.hazards = s.hazards.filter(h => h.piercing === "camp");
       s.enemyBullets = [];
@@ -2467,7 +2621,7 @@ function GameCanvas({
     if (c.type === "xp") {
       sfx.playHit();
       s.xp += c.val * s.player.xpMult;
-      if (s.xp >= s.xpToNext && !s.levelChoicePending && !s.bossSpawned && s.level < nextBossLevel(s.bossesDefeated)) triggerXpLevelUp();
+      if (s.xp >= s.xpToNext && !s.levelChoicePending && canAdvanceRound(s) && s.level < nextBossLevel(s.bossesDefeated)) triggerXpLevelUp();
     } else if (c.type === "gold") {
       sfx.playCoin();
       const multiplier = 1 + (upgradesRef.current.coinBoost || 0) * 0.15;
@@ -2490,7 +2644,7 @@ function GameCanvas({
     } else if (c.type === "tome") {
       sfx.playSpecial();
       s.xp = Math.max(s.xp, s.xpToNext);
-      if (!s.levelChoicePending && !s.bossSpawned && s.level < nextBossLevel(s.bossesDefeated)) triggerXpLevelUp();
+      if (!s.levelChoicePending && canAdvanceRound(s) && s.level < nextBossLevel(s.bossesDefeated)) triggerXpLevelUp();
       s.damageTexts.push({
         id: Math.random().toString(),
         worldX: s.player.worldX,
@@ -2502,7 +2656,7 @@ function GameCanvas({
         vy: -0.4
       });
       s.screenShake = 20;
-      if (!s.bossSpawned && s.level < nextBossLevel(s.bossesDefeated)) for (let i = 0; i < 8; i++) {
+      if (canAdvanceRound(s) && s.level < nextBossLevel(s.bossesDefeated)) for (let i = 0; i < 8; i++) {
         const a = i * Math.PI / 4;
         spawnEnemyChaser("seeker", s.player.worldX + Math.cos(a) * 330, s.player.worldY + Math.sin(a) * 330);
       }
@@ -2552,7 +2706,7 @@ function GameCanvas({
   }
   function triggerXpLevelUp() {
     const s = stateRef.current;
-    if (s.levelChoicePending || s.bossSpawned || s.level >= nextBossLevel(s.bossesDefeated) || s.xp < s.xpToNext) return;
+    if (s.levelChoicePending || !canAdvanceRound(s) || s.level >= nextBossLevel(s.bossesDefeated) || s.xp < s.xpToNext) return;
     s.levelChoicePending = true;
     s.xp -= s.xpToNext;
     s.level++;
@@ -2575,7 +2729,7 @@ function GameCanvas({
       leviathan_wake: "leviathanWake",
       absolute_zero: "absoluteZero"
     };
-    let skillPool = baseSkills.filter(skill => (!skill.expansion || expansionOwnedRef.current) && !(uniquePowers[skill.id] && s.player[uniquePowers[skill.id]]));
+    let skillPool = baseSkills.filter(skill => (!skill.expansion || expansionOwnedRef.current) && !(uniquePowers[skill.id] && s.player[uniquePowers[skill.id]]) && (skill.id !== "phoenix_matrix" || phoenixUpgradeAvailable(s.player)));
     if (s.level >= 30) {
       const p = s.player;
       const exhausted = {
@@ -2587,7 +2741,7 @@ function GameCanvas({
         saw: p.orbitSaws >= 12,
         vamp: p.lifesteal >= .09,
         phase_rounds: p.bulletPierce >= 8,
-        phoenix_matrix: p.revives >= 3,
+        phoenix_matrix: !phoenixUpgradeAvailable(p),
         chrono_engine: p.fireRate <= 5 && p.dodge >= .55,
         singularity: p.orbitSaws >= 12 && p.speed >= 11,
         gravity_crown: p.orbitSaws >= 12 && p.pickupRange >= 240,
@@ -2666,7 +2820,7 @@ function GameCanvas({
       }
     }
   }
-  function markHazard(x, y, radius, delay, damage, color, piercing = false) {
+  function markHazard(x, y, radius, delay, damage, color, piercing = false, options = {}) {
     const s = stateRef.current;
     if (s.hazards.length >= 35) {
       if (!piercing) return;
@@ -2674,6 +2828,7 @@ function GameCanvas({
       if (replace < 0) return;
       s.hazards.splice(replace, 1);
     }
+    const element = options.element || elementalTheme(s.player.equippedSkin);
     s.hazards.push({
       x,
       y,
@@ -2682,7 +2837,10 @@ function GameCanvas({
       delay,
       damage,
       color,
-      piercing
+      piercing,
+      element,
+      splitOnImpact: !options.fragment && hazardImpactPattern(color) === "split",
+      fragment: !!options.fragment
     });
   }
   function enemyShot(e, angle, speed, damage, size) {
@@ -2700,21 +2858,19 @@ function GameCanvas({
     });
   }
   function enemyAttackDamage(e, base, contact = false) {
-    const s = stateRef.current,
-      scaled = base * (e.damageScale || 1);
-    if (s.level < 31) return scaled;
-    const minFraction = contact ? e.type === "boss" ? .045 : .025 : .065 + Math.min(.06, (s.level - 31) * .00022);
-    return Math.min(s.player.maxHp * (contact ? .23 : .52), Math.max(scaled, s.player.maxHp * minFraction));
+    const s = stateRef.current;
+    return enemyAttackAmount(e, base, s.level, s.player.maxHp, contact);
   }
   function bossAttack(e, mode, angle, phase) {
     const s = stateRef.current,
-      v = e.variant,
+      v = e.variant || e.guardian,
       px = s.player.worldX,
       py = s.player.worldY;
-    const count = 8 + Math.min(6, Math.floor(v.number / 5)) + phase * 2;
-    const shot = (a, speed = 4, base = 12, size = 6) => enemyShot(e, a, speed + Math.min(1.2, v.number * .035), base, size);
+    const number = v.number || 1;
+    const count = 8 + Math.min(6, Math.floor(number / 5)) + phase * 2;
+    const shot = (a, speed = 4, base = 12, size = 6) => enemyShot(e, a, speed + Math.min(1.2, number * .035), base, size);
     const hazard = (x, y, r, d, base) => markHazard(x, y, r, d, enemyAttackDamage(e, base), e.color, true);
-    const spin = v.phase + e.shootTimer * .017;
+    const spin = (v.phase || 0) + e.shootTimer * .017;
     if (mode === "ring") for (let j = 0; j < count; j++) shot(j * Math.PI * 2 / count + spin, 3.7);else if (mode === "spiral") for (let j = 0; j < 5 + phase; j++) {
       shot(j * 1.256 + spin, 3.2);
       shot(j * 1.256 - spin, 5, 10, 5);
@@ -2747,12 +2903,43 @@ function GameCanvas({
         hazard(px + Math.cos(a) * 145, py + Math.sin(a) * 145, 48, 78, 18);
       }
       hazard(px, py, 55, 60, 16);
+    } else if (mode === "brood") {
+      for (let j = -2; j <= 2; j++) shot(angle + j * .3, 3.5, 12);
+      for (let j = 0; j < 10; j++) shot(j * Math.PI / 5 + spin, 3.8, 12);
+    } else if (mode === "wall") {
+      if (!s.arenaWall) {
+        const rect = canvasRef.current?.getBoundingClientRect(),
+          width = rect?.width || 800,
+          height = rect?.height || 600;
+        const pad = 26,
+          element = elementalTheme(s.player.equippedSkin);
+        s.arenaWall = {
+          left: s.camera.x + pad,
+          top: s.camera.y + pad,
+          right: s.camera.x + width - pad,
+          bottom: s.camera.y + height - pad,
+          delay: 55,
+          timer: 330,
+          color: element.color,
+          element: element.name
+        };
+        s.damageTexts.push({
+          id: Math.random().toString(),
+          worldX: px,
+          worldY: py - 42,
+          text: element.name.toUpperCase() + " ARENA SEALED",
+          color: element.color,
+          life: 90,
+          maxLife: 90,
+          vy: -.3
+        });
+      }
     }
   }
-  function spawnEnemyChaser(forcedType = null, x = null, y = null) {
+  function spawnEnemyChaser(forcedType = null, x = null, y = null, fromBoss = false) {
     const s = stateRef.current,
       difficulty = difficultyAt(s.level, s.gameTime);
-    if (s.bossSpawned || s.level >= nextBossLevel(s.bossesDefeated)) return;
+    if (s.bossSpawned && !fromBoss || !fromBoss && s.bossClearPending || !fromBoss && s.level >= nextBossLevel(s.bossesDefeated) || fromBoss && s.enemies.length >= difficulty.cap) return;
     const spawnAngle = Math.random() * Math.PI * 2,
       spawnDist = 440 + Math.random() * 60;
     const wx = x ?? s.player.worldX + Math.cos(spawnAngle) * spawnDist,
@@ -2764,7 +2951,7 @@ function GameCanvas({
       contact = 6,
       color;
     const pool = lateEnemyPool(s.level);
-    if (forcedType) type = forcedType;else if (pool.length && Math.random() < Math.min(.70, .20 + (s.level - 18) * .025)) type = pool[Math.floor(Math.random() * pool.length)];else if (s.level >= 8 && Math.random() < Math.min(.18, (s.level - 7) * .04)) type = "elite";else if (s.level >= 10 && Math.random() < Math.min(.20, (s.level - 9) * .04)) type = "seeker";else if (s.level >= 5 && Math.random() < Math.min(.35, (s.level - 4) * .05)) type = "ranged";
+    if (forcedType) type = forcedType;else if (pool.length && Math.random() < Math.min(.70, .20 + (s.level - 18) * .025)) type = pool[Math.floor(Math.random() * pool.length)];else if (s.level >= 10 && Math.random() < Math.min(.20, (s.level - 9) * .04)) type = "seeker";else if (s.level >= 5 && Math.random() < Math.min(.35, (s.level - 4) * .05)) type = "ranged";
     if (type === "elite") {
       baseHp = 180;
       speed = .95;
@@ -2804,14 +2991,14 @@ function GameCanvas({
       shootTimer: Math.floor(Math.random() * 60),
       chargeTimer: 0,
       isCharging: false,
-      flash: 0
+      flash: 0,
+      bossMinion: fromBoss
     });
   }
   function spawnBossWarden() {
     const s = stateRef.current;
     if (s.bossSpawned || s.level < nextBossLevel(s.bossesDefeated)) return;
     s.bossSpawned = true;
-    s.enemies = [];
     s.enemyBullets = [];
     s.hazards = s.hazards.filter(h => h.piercing === "camp");
     sfx.playLevelUp();
@@ -2837,6 +3024,7 @@ function GameCanvas({
       speed: (variant?.attack === "reaper" ? 1.85 : 1.25) * (1 + Math.min(.5, Math.max(0, s.level - 20) * .012)),
       size: variant?.size || 32,
       type: "boss",
+      lives: BOSS_LIVES,
       hitCooldown: 0,
       shootTimer: 0,
       chargeTimer: 0,
@@ -3064,6 +3252,21 @@ function GameCanvas({
       ctx.save();
       ctx.translate(h.x - s.camera.x, h.y - s.camera.y);
       ctx.shadowBlur = 0;
+      if (h.field) {
+        ctx.globalAlpha = .16 + .18 * (h.timer / 150);
+        ctx.fillStyle = h.color;
+        ctx.beginPath();
+        ctx.arc(0, 0, h.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = .65;
+        ctx.strokeStyle = h.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, h.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
       ctx.fillStyle = h.color;
       ctx.globalAlpha = h.timer > 0 ? .13 : .36 * Math.max(0, 1 + h.timer / 18);
       ctx.beginPath();
@@ -3084,6 +3287,19 @@ function GameCanvas({
       }
       ctx.restore();
     });
+    if (s.arenaWall) {
+      const wall = s.arenaWall,
+        remaining = wall.delay > 0 ? wall.delay : wall.timer;
+      ctx.save();
+      ctx.strokeStyle = wall.color;
+      ctx.shadowColor = wall.color;
+      ctx.shadowBlur = wall.delay > 0 ? 7 : 18;
+      ctx.globalAlpha = wall.delay > 0 ? .38 : .72 + .18 * Math.sin(s.frameCount * .2);
+      ctx.lineWidth = wall.delay > 0 ? 5 : 18;
+      if (wall.delay > 0) ctx.setLineDash([12, 10]);
+      ctx.strokeRect(wall.left - s.camera.x, wall.top - s.camera.y, wall.right - wall.left, wall.bottom - wall.top);
+      ctx.restore();
+    }
     // Draw Monsters (melee, ranged, seekers, elites, bosses)
     s.enemies.forEach(e => {
       const ex = e.worldX - s.camera.x;
@@ -3770,6 +3986,17 @@ function App() {
     hidden: true
   }, /*#__PURE__*/React.createElement("div", {
     id: "rr-boss-fill"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "rr-boss-lives",
+    id: "rr-boss-lives",
+    hidden: true,
+    "aria-label": "Boss lives"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "rr-boss-life"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "rr-boss-life"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "rr-boss-life"
   })))), /*#__PURE__*/React.createElement(GameCanvas, {
     key: saveView.scope,
     upgrades: upgrades,

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=fs.readFileSync(require('node:path').join(__dirname,'../relic_rush.jsx'),'utf8');
-const start=src.indexOf('    const bossRoster = ['),end=src.indexOf('    const worldThemes = {',start);
+const start=src.indexOf('    const BOSS_LIVES = 3;'),end=src.indexOf('    const worldThemes = {',start);
 assert.ok(start>=0&&end>start);
 const q=vm.runInNewContext(src.slice(start,end)+'\n({bossRoster,nextBossLevel,chooseLateBoss,xpRequirement,difficultyAt,enemyHealth,capCombatStats})');
 assert.equal(q.bossRoster.length,30);assert.equal(new Set(q.bossRoster.map(b=>b.name)).size,30);assert.equal(new Set(q.bossRoster.map(b=>b.attack+':'+b.secondary)).size,30);
