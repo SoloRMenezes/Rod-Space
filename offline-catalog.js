@@ -1193,8 +1193,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 131686,
-        "sha256": "77e40caf149f5a02780733af152e43c4af1a727c5321713c68abbc5c977e7790"
+        "bytes": 134366,
+        "sha256": "b37d71c4ababe5754332f9b597175923813855bff62ed8d5a7a68be43fbded4e"
       },
       {
         "path": "Blackjack.html",
@@ -1918,13 +1918,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 37804,
-        "sha256": "a96b99c8d07a7d74b962be91f7be3e527f3d40cdf010876494a298e4fea89827"
+        "bytes": 37882,
+        "sha256": "a0c04d30ad9e1ac12efff7d2d7007adc8b31d41d517106cd3fa4a3d33397a483"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 33194,
-        "sha256": "f2b497d04ea24d168f3e1d2cd4eafe4fb5a36c7cb36abcf7869c53c1fc9b51c4"
+        "bytes": 33171,
+        "sha256": "d2c404e40756ab372dbb0f921254e1845ac75a18dd8717e80813d44dccb19c8a"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -7769,7 +7769,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "index.html",
         "bytes": 44591,
-        "sha256": "3e9395e9bc755bf0e2d533f89e45cf93084e14c2e5a2025f64f95b5ed84d6790"
+        "sha256": "df26f724207223bd93045136dc8665e910ddfb932b3f8e7d91b4d773f35cc369"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7939,7 +7939,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "ffb9c1fcb4cbab2f0aa9bad97b5533c95a1794d39b4374e8c8e64fabb19654d4"
+        "sha256": "bc700c37e04e474aebd886d191d42214afddb7a9881377b5f7159216936bcaf5"
       },
       {
         "path": "offline.js",
@@ -8189,7 +8189,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "33607ef6b0e94aefd0970ed704294f69d1e785f674aed1d5937725a894a16817"
+        "sha256": "76e823b7b570b26d12357639e96c9f5966d778a1e58417778908ee448f5d2298"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8262,8 +8262,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327717617,
-    "version": "848415d273209ca2"
+    "bytes": 327720352,
+    "version": "a456e2421f422c5e"
   },
   "double-take": {
     "name": "Double Take",
@@ -8486,8 +8486,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 131686,
-        "sha256": "77e40caf149f5a02780733af152e43c4af1a727c5321713c68abbc5c977e7790"
+        "bytes": 134366,
+        "sha256": "b37d71c4ababe5754332f9b597175923813855bff62ed8d5a7a68be43fbded4e"
       },
       {
         "path": "Blackjack.html",
@@ -9211,13 +9211,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 37804,
-        "sha256": "a96b99c8d07a7d74b962be91f7be3e527f3d40cdf010876494a298e4fea89827"
+        "bytes": 37882,
+        "sha256": "a0c04d30ad9e1ac12efff7d2d7007adc8b31d41d517106cd3fa4a3d33397a483"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 33194,
-        "sha256": "f2b497d04ea24d168f3e1d2cd4eafe4fb5a36c7cb36abcf7869c53c1fc9b51c4"
+        "bytes": 33171,
+        "sha256": "d2c404e40756ab372dbb0f921254e1845ac75a18dd8717e80813d44dccb19c8a"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -15062,7 +15062,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "index.html",
         "bytes": 44591,
-        "sha256": "3e9395e9bc755bf0e2d533f89e45cf93084e14c2e5a2025f64f95b5ed84d6790"
+        "sha256": "df26f724207223bd93045136dc8665e910ddfb932b3f8e7d91b4d773f35cc369"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15232,7 +15232,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "ffb9c1fcb4cbab2f0aa9bad97b5533c95a1794d39b4374e8c8e64fabb19654d4"
+        "sha256": "bc700c37e04e474aebd886d191d42214afddb7a9881377b5f7159216936bcaf5"
       },
       {
         "path": "offline.js",
@@ -15482,7 +15482,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "33607ef6b0e94aefd0970ed704294f69d1e785f674aed1d5937725a894a16817"
+        "sha256": "76e823b7b570b26d12357639e96c9f5966d778a1e58417778908ee448f5d2298"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15555,8 +15555,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327717617,
-    "version": "eab6f61ba5dd527f"
+    "bytes": 327720352,
+    "version": "b2005017a6ec8ec2"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -16690,8 +16690,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 131686,
-        "sha256": "77e40caf149f5a02780733af152e43c4af1a727c5321713c68abbc5c977e7790"
+        "bytes": 134366,
+        "sha256": "b37d71c4ababe5754332f9b597175923813855bff62ed8d5a7a68be43fbded4e"
       },
       {
         "path": "assets/models/tokyo-rx7.glb",
@@ -16779,8 +16779,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "5399e9f5ff47a0966154e6ce459dfcb32d64f96dbf19b88bfcd89cf22f307c5c"
       }
     ],
-    "bytes": 43868404,
-    "version": "7c60013b84e4c900"
+    "bytes": 43871084,
+    "version": "61d6577ff9b13f0f"
   },
   "web_weavers": {
     "name": "Web Weavers",
@@ -17078,8 +17078,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 131686,
-        "sha256": "77e40caf149f5a02780733af152e43c4af1a727c5321713c68abbc5c977e7790"
+        "bytes": 134366,
+        "sha256": "b37d71c4ababe5754332f9b597175923813855bff62ed8d5a7a68be43fbded4e"
       },
       {
         "path": "Blackjack.html",
@@ -17803,13 +17803,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 37804,
-        "sha256": "a96b99c8d07a7d74b962be91f7be3e527f3d40cdf010876494a298e4fea89827"
+        "bytes": 37882,
+        "sha256": "a0c04d30ad9e1ac12efff7d2d7007adc8b31d41d517106cd3fa4a3d33397a483"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 33194,
-        "sha256": "f2b497d04ea24d168f3e1d2cd4eafe4fb5a36c7cb36abcf7869c53c1fc9b51c4"
+        "bytes": 33171,
+        "sha256": "d2c404e40756ab372dbb0f921254e1845ac75a18dd8717e80813d44dccb19c8a"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -23654,7 +23654,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "index.html",
         "bytes": 44591,
-        "sha256": "3e9395e9bc755bf0e2d533f89e45cf93084e14c2e5a2025f64f95b5ed84d6790"
+        "sha256": "df26f724207223bd93045136dc8665e910ddfb932b3f8e7d91b4d773f35cc369"
       },
       {
         "path": "invincible-sandbox.html",
@@ -23824,7 +23824,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "ffb9c1fcb4cbab2f0aa9bad97b5533c95a1794d39b4374e8c8e64fabb19654d4"
+        "sha256": "bc700c37e04e474aebd886d191d42214afddb7a9881377b5f7159216936bcaf5"
       },
       {
         "path": "offline.js",
@@ -24074,7 +24074,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "33607ef6b0e94aefd0970ed704294f69d1e785f674aed1d5937725a894a16817"
+        "sha256": "76e823b7b570b26d12357639e96c9f5966d778a1e58417778908ee448f5d2298"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24147,8 +24147,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327717617,
-    "version": "3de52185a613774a"
+    "bytes": 327720352,
+    "version": "3fa52e17f050580d"
   },
   "backrooms": {
     "name": "The Backrooms",
