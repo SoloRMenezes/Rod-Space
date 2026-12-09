@@ -43,11 +43,18 @@ const parkOptions = [
 ];
 let selectedPark = localStorage.twoFingersPark || 'dartford';
 let parkReady = false;
+let startWhenParkReady = false;
 const parkGroup = new THREE.Group();
 scene.add(parkGroup);
 let parkBaseY = 0, activeParkPlacement = null, surfaceCheckTimer = 0;
 const parkRaycaster = new THREE.Raycaster();
 const loader = new GLTFLoader();
+const HOSTED_ASSET_ROOT = 'https://raw.githubusercontent.com/SoloRMenezes/Rod-Space/main/';
+function hostedAssetUrl(path) { return `${HOSTED_ASSET_ROOT}${path.replace(/^\.\//, '')}?v=20261209-assets`; }
+function loadModelWithOfflineFallback(modelLoader, path, onLoad, onProgress, onError) {
+  if (!navigator.onLine) { modelLoader.load(path, onLoad, onProgress, onError); return; }
+  modelLoader.load(hostedAssetUrl(path), onLoad, onProgress, () => modelLoader.load(path, onLoad, onProgress, onError));
+}
 const parkGround = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ color: 0x68736a, roughness: 1 }));
 parkGround.rotation.x = -Math.PI / 2; parkGround.position.y = -.45; parkGround.receiveShadow = true; scene.add(parkGround);
 function loadPark(id) {
@@ -59,7 +66,7 @@ function loadPark(id) {
   $('#park-label').textContent = park.name;
   $('#park-picker')?.querySelectorAll('.park').forEach(button => button.classList.toggle('active', button.dataset.park === park.id));
   while (parkGroup.children.length) parkGroup.remove(parkGroup.children[0]);
-  loader.load(park.file, gltf => {
+  loadModelWithOfflineFallback(loader, park.file, gltf => {
     if (selectedPark !== park.id) return;
     const model = gltf.scene;
     const oriented = new THREE.Group();
@@ -86,6 +93,7 @@ function loadPark(id) {
     parkBaseY = groundHit ? groundHit.point.y : 0;
     if (!state.air) state.y = parkBaseY + .34;
     $('#park-label').textContent = park.name;
+    if (startWhenParkReady) { startWhenParkReady = false; start(); }
   }, event => { if (event.total) { const percent = Math.round(event.loaded / event.total * 100); $('#park-label').textContent = `${park.name} · ${percent}%`; if (startButton) startButton.textContent = `Loading park · ${percent}%`; } }, error => { $('#park-label').textContent = `${park.name} · unavailable`; if (startButton) { startButton.disabled = false; startButton.textContent = 'Retry park load'; } console.error(`Could not load ${park.name}.`, error); });
 }
 
@@ -122,9 +130,11 @@ const fallbackBoard = makeBoard();
 boardMesh.add(fallbackBoard);
 scene.add(boardMesh);
 
-new GLTFLoader().load(
-  './assets/models/skateboard-free-model.glb',
-  gltf => {
+let boardModelLoading = false;
+function loadSkateboardModel() {
+  if (boardModelLoading) return;
+  boardModelLoading = true;
+  loadModelWithOfflineFallback(new GLTFLoader(), './assets/models/skateboard-free-model.glb', gltf => {
     const model = gltf.scene;
     let bounds = new THREE.Box3().setFromObject(model);
     const size = bounds.getSize(new THREE.Vector3());
@@ -148,10 +158,8 @@ new GLTFLoader().load(
 
     boardMesh.add(model);
     boardMesh.remove(fallbackBoard);
-  },
-  undefined,
-  error => console.error('Could not load the skateboard model.', error)
-);
+  }, undefined, error => { boardModelLoading = false; console.error('Could not load the skateboard model.', error); });
+}
 
 const state = {
   x: 0, y: .34, z: 8.5, vy: 0, pitch: 0, roll: 0, yaw: 0,
@@ -202,7 +210,8 @@ function reset() {
 }
 
 function start() {
-  if (!parkReady) { loadPark(selectedPark); return; }
+  if (!parkReady) { startWhenParkReady = true; loadPark(selectedPark); return; }
+  loadSkateboardModel();
   reset(); running = true; paused = false;
   $('#intro').classList.add('hidden'); $('#gameover').classList.add('hidden'); $('#paused').classList.add('hidden');
 }
@@ -438,7 +447,6 @@ $('#park-picker').addEventListener('click', event => {
   const button = event.target.closest('[data-park]');
   if (button) loadPark(button.dataset.park);
 });
-loadPark(selectedPark);
 addEventListener('resize', resizeViewport);
 
 boardMesh.position.set(state.x, state.y, state.z);

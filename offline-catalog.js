@@ -54,8 +54,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 365725,
-    "version": "deea80cc10e104c4"
+    "bytes": 368802,
+    "version": "d2482b171591af0b"
   },
   "uno": {
     "name": "UNO-style Cards",
@@ -385,20 +385,10 @@ self.OFFLINE_CATALOG = {
         "path": "assets/uno/faces-vector/yellow-skip.svg",
         "bytes": 973,
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
-      },
-      {
-        "path": "assets/uno/uno-room-background.webp",
-        "bytes": 102574,
-        "sha256": "c5ee8b9a315187a349a79df19b38b164ef99cc94feef8039d4c731783a9aee1e"
-      },
-      {
-        "path": "assets/uno/uno-table-foreground.webp",
-        "bytes": 336310,
-        "sha256": "20e2a8b868de8e0c6c7f073b38a507e3daac87abe7eb1711e0ca4d4ea55669cd"
       }
     ],
-    "bytes": 2955859,
-    "version": "133d183d52af8e90"
+    "bytes": 2520052,
+    "version": "2d14701161671890"
   },
   "ladders": {
     "name": "Snakes & Ladders",
@@ -455,8 +445,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 365725,
-    "version": "149a047cffef644d"
+    "bytes": 368802,
+    "version": "17283ca09345b931"
   },
   "typing": {
     "name": "Fast Typing",
@@ -513,8 +503,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 365725,
-    "version": "7b93b3ddf0b41845"
+    "bytes": 368802,
+    "version": "41104487b510d913"
   },
   "2048": {
     "name": "2048",
@@ -571,8 +561,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 365725,
-    "version": "795bf4d2d1dbfaf8"
+    "bytes": 368802,
+    "version": "1e6ced6d9073ab99"
   },
   "wordle": {
     "name": "Daily Wordle",
@@ -629,8 +619,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 365725,
-    "version": "3311c6ce94fdc078"
+    "bytes": 368802,
+    "version": "7ce89453243c781f"
   },
   "mines": {
     "name": "Minesweeper",
@@ -687,8 +677,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 365725,
-    "version": "c7e8c9f9ed9425f2"
+    "bytes": 368802,
+    "version": "62c4f8376fc459be"
   },
   "pong": {
     "name": "Pong",
@@ -745,8 +735,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 365725,
-    "version": "aa27f676dc1b68b2"
+    "bytes": 368802,
+    "version": "b3746d6846cd3a5e"
   },
   "snake": {
     "name": "Snake Arena",
@@ -803,8 +793,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 365725,
-    "version": "8be3cd95bbef4797"
+    "bytes": 368802,
+    "version": "025ee6370271d85c"
   },
   "combat": {
     "name": "Monster Duel",
@@ -861,8 +851,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "1a07dd5ffbc2d1f71e46c87e61d3838a721a2de5d625fe0e4e2f40b6b9855ce3"
       }
     ],
-    "bytes": 365725,
-    "version": "030a2adca2d17907"
+    "bytes": 368802,
+    "version": "707dbf6ad23b3406"
   },
   "cape-fighter": {
     "name": "Cape Fighter",
@@ -1203,8 +1193,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 138098,
-        "sha256": "0179673e26c5d67ae8cf6cce55c2e0be8090b01e97d526f44a97d7c4e6a94fff"
+        "bytes": 138926,
+        "sha256": "fc1f9599936ba0d9bee0d373bdf9974dc969e0320a08e029febb62b9011b1656"
       },
       {
         "path": "Blackjack.html",
@@ -2297,19 +2287,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       },
       {
-        "path": "assets/uno/uno-table-background-ipad.webp",
-        "bytes": 139024,
-        "sha256": "edc9034fc8bc669ede4f8bb08ec728f7a42f019529d6ec9a06d262708bba8cc1"
+        "path": "assets/uno/uno-room-background.webp",
+        "bytes": 102574,
+        "sha256": "c5ee8b9a315187a349a79df19b38b164ef99cc94feef8039d4c731783a9aee1e"
       },
       {
-        "path": "assets/uno/uno-table-background-mobile.webp",
-        "bytes": 138856,
-        "sha256": "9b00472f0f84ccccff7fc7c713c5656440ca6b8b7fe64837348ee08b41a03a61"
-      },
-      {
-        "path": "assets/uno/uno-table-background.webp",
-        "bytes": 119588,
-        "sha256": "655d432adc51ba714158f6a8d3cf8f76c0a6e2923ee2df206f3fc9666e25d450"
+        "path": "assets/uno/uno-table-foreground.webp",
+        "bytes": 336310,
+        "sha256": "20e2a8b868de8e0c6c7f073b38a507e3daac87abe7eb1711e0ca4d4ea55669cd"
       },
       {
         "path": "assets/vendor/GLTFLoader-module.js",
@@ -7728,13 +7713,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fingerboard-3d.js",
-        "bytes": 20692,
-        "sha256": "bebea55998a5218e308b623fd62d78dafed9bfee95e2ae7903789812e7d6ddad"
+        "bytes": 21526,
+        "sha256": "a9c20e871a59dbc85c360a3906935cd8bba8a8dc5c14582732f08c563c81d8d0"
       },
       {
         "path": "fingerboard.html",
-        "bytes": 8420,
-        "sha256": "0e136d45f75ee6e6d0e0829259b1c5160c670d658acc57448511d962be07a6ed"
+        "bytes": 8407,
+        "sha256": "3ace0eefaa346621c6b30c2ffcddf568c76debba9ad4e540008c9ff7026daaac"
       },
       {
         "path": "geometria-descritiva-coordenadas.html",
@@ -7778,8 +7763,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 45114,
-        "sha256": "dad55319ee1dc904b9ce6b99e3195338131ab21810f1aab6cc71b816729cbd23"
+        "bytes": 45184,
+        "sha256": "755e52fd297f5f4b111f1d15b22884a9360ad7a455ef4d82080e1d0d661658fe"
       },
       {
         "path": "invincible-sandbox.html",
@@ -7948,8 +7933,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 916533,
-        "sha256": "b5c2461e8f9d4c0f38068a09580ebd6ea0f49e97eabc2d631ccbfbe2bfe03471"
+        "bytes": 916623,
+        "sha256": "74c3ad76c29a1210f88a26ae7fef80e0f6d1a124b80066ab5955c0f544bac06c"
       },
       {
         "path": "offline.js",
@@ -8033,13 +8018,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "planet_architect.html",
-        "bytes": 4465,
-        "sha256": "b6c6f8284451919f397e4d21e22744479d7de66b1a9d7f283cb6ce0c41fd446d"
+        "bytes": 4543,
+        "sha256": "3ee8fd9292cc13b672636aa14b1dbad4451eea922cd50e6a8a92e7527ee54711"
       },
       {
         "path": "planet_architect.js",
-        "bytes": 24512,
-        "sha256": "425ba3b549dde666b7c94c1f11095e46716649b2d45fcd0c4dda994b3de0dd35"
+        "bytes": 25465,
+        "sha256": "0791079f4bf3cc8aaf8547c9c211de26a58203267e6bdff73e864aaaa592b984"
       },
       {
         "path": "reaction.html",
@@ -8198,8 +8183,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 10054,
-        "sha256": "95f6c8d5bbdf0acd8dc970e7a6da04f3f2ecab546bebad92333d69ba18f36979"
+        "bytes": 9876,
+        "sha256": "86cdc485e216c99f43111e9e5954fbb65703ddc14eab1da782edc9c4b89478b6"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8272,8 +8257,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327726079,
-    "version": "b2d000c05750ae4b"
+    "bytes": 327773691,
+    "version": "30f84e5cab76440e"
   },
   "double-take": {
     "name": "Double Take",
@@ -8496,8 +8481,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 138098,
-        "sha256": "0179673e26c5d67ae8cf6cce55c2e0be8090b01e97d526f44a97d7c4e6a94fff"
+        "bytes": 138926,
+        "sha256": "fc1f9599936ba0d9bee0d373bdf9974dc969e0320a08e029febb62b9011b1656"
       },
       {
         "path": "Blackjack.html",
@@ -9590,19 +9575,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       },
       {
-        "path": "assets/uno/uno-table-background-ipad.webp",
-        "bytes": 139024,
-        "sha256": "edc9034fc8bc669ede4f8bb08ec728f7a42f019529d6ec9a06d262708bba8cc1"
+        "path": "assets/uno/uno-room-background.webp",
+        "bytes": 102574,
+        "sha256": "c5ee8b9a315187a349a79df19b38b164ef99cc94feef8039d4c731783a9aee1e"
       },
       {
-        "path": "assets/uno/uno-table-background-mobile.webp",
-        "bytes": 138856,
-        "sha256": "9b00472f0f84ccccff7fc7c713c5656440ca6b8b7fe64837348ee08b41a03a61"
-      },
-      {
-        "path": "assets/uno/uno-table-background.webp",
-        "bytes": 119588,
-        "sha256": "655d432adc51ba714158f6a8d3cf8f76c0a6e2923ee2df206f3fc9666e25d450"
+        "path": "assets/uno/uno-table-foreground.webp",
+        "bytes": 336310,
+        "sha256": "20e2a8b868de8e0c6c7f073b38a507e3daac87abe7eb1711e0ca4d4ea55669cd"
       },
       {
         "path": "assets/vendor/GLTFLoader-module.js",
@@ -15021,13 +15001,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fingerboard-3d.js",
-        "bytes": 20692,
-        "sha256": "bebea55998a5218e308b623fd62d78dafed9bfee95e2ae7903789812e7d6ddad"
+        "bytes": 21526,
+        "sha256": "a9c20e871a59dbc85c360a3906935cd8bba8a8dc5c14582732f08c563c81d8d0"
       },
       {
         "path": "fingerboard.html",
-        "bytes": 8420,
-        "sha256": "0e136d45f75ee6e6d0e0829259b1c5160c670d658acc57448511d962be07a6ed"
+        "bytes": 8407,
+        "sha256": "3ace0eefaa346621c6b30c2ffcddf568c76debba9ad4e540008c9ff7026daaac"
       },
       {
         "path": "geometria-descritiva-coordenadas.html",
@@ -15071,8 +15051,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 45114,
-        "sha256": "dad55319ee1dc904b9ce6b99e3195338131ab21810f1aab6cc71b816729cbd23"
+        "bytes": 45184,
+        "sha256": "755e52fd297f5f4b111f1d15b22884a9360ad7a455ef4d82080e1d0d661658fe"
       },
       {
         "path": "invincible-sandbox.html",
@@ -15241,8 +15221,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 916533,
-        "sha256": "b5c2461e8f9d4c0f38068a09580ebd6ea0f49e97eabc2d631ccbfbe2bfe03471"
+        "bytes": 916623,
+        "sha256": "74c3ad76c29a1210f88a26ae7fef80e0f6d1a124b80066ab5955c0f544bac06c"
       },
       {
         "path": "offline.js",
@@ -15326,13 +15306,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "planet_architect.html",
-        "bytes": 4465,
-        "sha256": "b6c6f8284451919f397e4d21e22744479d7de66b1a9d7f283cb6ce0c41fd446d"
+        "bytes": 4543,
+        "sha256": "3ee8fd9292cc13b672636aa14b1dbad4451eea922cd50e6a8a92e7527ee54711"
       },
       {
         "path": "planet_architect.js",
-        "bytes": 24512,
-        "sha256": "425ba3b549dde666b7c94c1f11095e46716649b2d45fcd0c4dda994b3de0dd35"
+        "bytes": 25465,
+        "sha256": "0791079f4bf3cc8aaf8547c9c211de26a58203267e6bdff73e864aaaa592b984"
       },
       {
         "path": "reaction.html",
@@ -15491,8 +15471,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 10054,
-        "sha256": "95f6c8d5bbdf0acd8dc970e7a6da04f3f2ecab546bebad92333d69ba18f36979"
+        "bytes": 9876,
+        "sha256": "86cdc485e216c99f43111e9e5954fbb65703ddc14eab1da782edc9c4b89478b6"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15565,8 +15545,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327726079,
-    "version": "d80ce53351c4607c"
+    "bytes": 327773691,
+    "version": "6867f981605695eb"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -16531,13 +16511,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fingerboard-3d.js",
-        "bytes": 20692,
-        "sha256": "bebea55998a5218e308b623fd62d78dafed9bfee95e2ae7903789812e7d6ddad"
+        "bytes": 21526,
+        "sha256": "a9c20e871a59dbc85c360a3906935cd8bba8a8dc5c14582732f08c563c81d8d0"
       },
       {
         "path": "fingerboard.html",
-        "bytes": 8420,
-        "sha256": "0e136d45f75ee6e6d0e0829259b1c5160c670d658acc57448511d962be07a6ed"
+        "bytes": 8407,
+        "sha256": "3ace0eefaa346621c6b30c2ffcddf568c76debba9ad4e540008c9ff7026daaac"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -16550,8 +16530,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       }
     ],
-    "bytes": 43481367,
-    "version": "c923511e33fdfdac"
+    "bytes": 43482188,
+    "version": "dbd962dc8dee5f8b"
   },
   "solos-rng": {
     "name": "Solo's RNG",
@@ -16700,8 +16680,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 138098,
-        "sha256": "0179673e26c5d67ae8cf6cce55c2e0be8090b01e97d526f44a97d7c4e6a94fff"
+        "bytes": 138926,
+        "sha256": "fc1f9599936ba0d9bee0d373bdf9974dc969e0320a08e029febb62b9011b1656"
       },
       {
         "path": "assets/models/tokyo-rx7.glb",
@@ -16789,8 +16769,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "5399e9f5ff47a0966154e6ce459dfcb32d64f96dbf19b88bfcd89cf22f307c5c"
       }
     ],
-    "bytes": 43875997,
-    "version": "ca31136b8aa61f64"
+    "bytes": 43876825,
+    "version": "c432e26f862da372"
   },
   "web_weavers": {
     "name": "Web Weavers",
@@ -16949,13 +16929,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "planet_architect.html",
-        "bytes": 4465,
-        "sha256": "b6c6f8284451919f397e4d21e22744479d7de66b1a9d7f283cb6ce0c41fd446d"
+        "bytes": 4543,
+        "sha256": "3ee8fd9292cc13b672636aa14b1dbad4451eea922cd50e6a8a92e7527ee54711"
       },
       {
         "path": "planet_architect.js",
-        "bytes": 24512,
-        "sha256": "425ba3b549dde666b7c94c1f11095e46716649b2d45fcd0c4dda994b3de0dd35"
+        "bytes": 25465,
+        "sha256": "0791079f4bf3cc8aaf8547c9c211de26a58203267e6bdff73e864aaaa592b984"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -16968,8 +16948,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "7e304ad2ed7bdb01231f5e178255925708d2c0c9d5f5c61f9e5ec779ab3123b2"
       }
     ],
-    "bytes": 8158089,
-    "version": "4c1ab743d7069fdc"
+    "bytes": 8159120,
+    "version": "06fdcb565c7700e8"
   },
   "orbit-boss": {
     "name": "Orbit Boss",
@@ -17088,8 +17068,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 138098,
-        "sha256": "0179673e26c5d67ae8cf6cce55c2e0be8090b01e97d526f44a97d7c4e6a94fff"
+        "bytes": 138926,
+        "sha256": "fc1f9599936ba0d9bee0d373bdf9974dc969e0320a08e029febb62b9011b1656"
       },
       {
         "path": "Blackjack.html",
@@ -18182,19 +18162,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "4cc3fe144b9774d341e9e5612a4818d543efde121ed7201b05ffef3fb01ee3c3"
       },
       {
-        "path": "assets/uno/uno-table-background-ipad.webp",
-        "bytes": 139024,
-        "sha256": "edc9034fc8bc669ede4f8bb08ec728f7a42f019529d6ec9a06d262708bba8cc1"
+        "path": "assets/uno/uno-room-background.webp",
+        "bytes": 102574,
+        "sha256": "c5ee8b9a315187a349a79df19b38b164ef99cc94feef8039d4c731783a9aee1e"
       },
       {
-        "path": "assets/uno/uno-table-background-mobile.webp",
-        "bytes": 138856,
-        "sha256": "9b00472f0f84ccccff7fc7c713c5656440ca6b8b7fe64837348ee08b41a03a61"
-      },
-      {
-        "path": "assets/uno/uno-table-background.webp",
-        "bytes": 119588,
-        "sha256": "655d432adc51ba714158f6a8d3cf8f76c0a6e2923ee2df206f3fc9666e25d450"
+        "path": "assets/uno/uno-table-foreground.webp",
+        "bytes": 336310,
+        "sha256": "20e2a8b868de8e0c6c7f073b38a507e3daac87abe7eb1711e0ca4d4ea55669cd"
       },
       {
         "path": "assets/vendor/GLTFLoader-module.js",
@@ -23613,13 +23588,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "fingerboard-3d.js",
-        "bytes": 20692,
-        "sha256": "bebea55998a5218e308b623fd62d78dafed9bfee95e2ae7903789812e7d6ddad"
+        "bytes": 21526,
+        "sha256": "a9c20e871a59dbc85c360a3906935cd8bba8a8dc5c14582732f08c563c81d8d0"
       },
       {
         "path": "fingerboard.html",
-        "bytes": 8420,
-        "sha256": "0e136d45f75ee6e6d0e0829259b1c5160c670d658acc57448511d962be07a6ed"
+        "bytes": 8407,
+        "sha256": "3ace0eefaa346621c6b30c2ffcddf568c76debba9ad4e540008c9ff7026daaac"
       },
       {
         "path": "geometria-descritiva-coordenadas.html",
@@ -23663,8 +23638,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "index.html",
-        "bytes": 45114,
-        "sha256": "dad55319ee1dc904b9ce6b99e3195338131ab21810f1aab6cc71b816729cbd23"
+        "bytes": 45184,
+        "sha256": "755e52fd297f5f4b111f1d15b22884a9360ad7a455ef4d82080e1d0d661658fe"
       },
       {
         "path": "invincible-sandbox.html",
@@ -23833,8 +23808,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 916533,
-        "sha256": "b5c2461e8f9d4c0f38068a09580ebd6ea0f49e97eabc2d631ccbfbe2bfe03471"
+        "bytes": 916623,
+        "sha256": "74c3ad76c29a1210f88a26ae7fef80e0f6d1a124b80066ab5955c0f544bac06c"
       },
       {
         "path": "offline.js",
@@ -23918,13 +23893,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "planet_architect.html",
-        "bytes": 4465,
-        "sha256": "b6c6f8284451919f397e4d21e22744479d7de66b1a9d7f283cb6ce0c41fd446d"
+        "bytes": 4543,
+        "sha256": "3ee8fd9292cc13b672636aa14b1dbad4451eea922cd50e6a8a92e7527ee54711"
       },
       {
         "path": "planet_architect.js",
-        "bytes": 24512,
-        "sha256": "425ba3b549dde666b7c94c1f11095e46716649b2d45fcd0c4dda994b3de0dd35"
+        "bytes": 25465,
+        "sha256": "0791079f4bf3cc8aaf8547c9c211de26a58203267e6bdff73e864aaaa592b984"
       },
       {
         "path": "reaction.html",
@@ -24083,8 +24058,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 10054,
-        "sha256": "95f6c8d5bbdf0acd8dc970e7a6da04f3f2ecab546bebad92333d69ba18f36979"
+        "bytes": 9876,
+        "sha256": "86cdc485e216c99f43111e9e5954fbb65703ddc14eab1da782edc9c4b89478b6"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24157,8 +24132,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327726079,
-    "version": "c56231b46de449d2"
+    "bytes": 327773691,
+    "version": "8f0f42631105bd07"
   },
   "backrooms": {
     "name": "The Backrooms",

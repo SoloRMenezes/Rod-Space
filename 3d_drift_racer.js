@@ -3,7 +3,24 @@ import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 import { createBaysideWorld } from './tokyo-bayside.js';
 
 let rx7Template=null;
-const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb').then(gltf=>{
+let resolveRx7Template;
+let rx7TemplateLoadStarted=false;
+const rx7TemplateReady=new Promise(resolve=>{resolveRx7Template=resolve;});
+const HOSTED_ASSET_ROOT='https://raw.githubusercontent.com/SoloRMenezes/Rod-Space/main/';
+async function loadRx7Template(){
+  if(rx7TemplateLoadStarted)return;
+  rx7TemplateLoadStarted=true;
+  const loader=new GLTFLoader();
+  const localModel='./assets/models/tokyo-rx7.glb';
+  let gltf=null;
+  if(navigator.onLine){
+    try{gltf=await loader.loadAsync(`${HOSTED_ASSET_ROOT}assets/models/tokyo-rx7.glb?v=20261209-assets`);}
+    catch(error){console.warn('Hosted RX-7 model unavailable; trying the local copy.',error);}
+  }
+  if(!gltf){
+    try{gltf=await loader.loadAsync(localModel);}
+    catch(error){console.error('RX-7 model could not load',error);resolveRx7Template(null);return;}
+  }
   const model=gltf.scene;
   const bounds=new THREE.Box3().setFromObject(model);
   const size=bounds.getSize(new THREE.Vector3());
@@ -16,11 +33,8 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
   const fitted=new THREE.Box3().setFromObject(model);
   const centre=fitted.getCenter(new THREE.Vector3());
   model.position.sub(new THREE.Vector3(centre.x,fitted.min.y,centre.z));
-  return model;
-}).catch(error=>{
-  console.error('RX-7 model could not load',error);
-  return null;
-});
+  resolveRx7Template(model);
+}
 
 
     // --- 1. SoundEngine with Web Audio API (Fully procedurally synthesized) ---
@@ -1935,7 +1949,7 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
         ui.hudLayer.classList.add('hidden');
         resetCarToStart();
       }
-      if (screenId === 'garage') renderGaragePreview(true);
+      if (screenId === 'garage') { renderGaragePreview(true); loadRx7Template(); }
     }
 
     let rodSpaceReturnTimer = 0;
@@ -2746,6 +2760,8 @@ const rx7TemplateReady=new GLTFLoader().loadAsync('./assets/models/tokyo-rx7.glb
     updateGarageControls();
     applyMap();
     showScreen('main-menu');
+    if (window.requestIdleCallback) window.requestIdleCallback(loadRx7Template, { timeout: 2500 });
+    else window.setTimeout(loadRx7Template, 1000);
     lucide.createIcons();
 
     // Start request animation frame loop
