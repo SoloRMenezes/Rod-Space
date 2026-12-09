@@ -276,22 +276,6 @@ html.rod-light .rs-card-download.is-saved{color:#047857}
 .rs-project-card[data-game="combat"] .rs-project-art{background:radial-gradient(circle at 50% 50%,#f59e0b66,transparent 35%),linear-gradient(120deg,#17130b,#101827)}
 html.rod-light .rs-project-art{border-color:#d8e0ec}
 
-/* Landscape catalog cards: artwork leads, with the title and tags beside it. */
-@media(min-width:640px){
-  .rs-project-card{align-items:stretch;min-height:132px}
-  .rs-project-art{flex:0 0 42%;width:42%;aspect-ratio:auto;min-height:132px;border-right:1px solid #334155;border-bottom:0}
-  .rs-project-card-body{min-width:0;justify-content:center;gap:12px!important;padding:14px!important}
-  .rs-project-title-row h4{font-size:15px;line-height:1.3}
-  .rs-project-tags{min-height:0;gap:6px}
-  .rs-project-tag{font-size:11px}
-  .rs-project-art-actions{inset:8px 8px auto auto;gap:5px}
-  .rs-project-art-actions button{width:30px;height:30px}
-}
-@media(max-width:639px){
-  .rs-project-card{min-height:0}
-  .rs-project-art{aspect-ratio:16/9;min-height:0}
-}
-
 /* Final responsive alignment with the Rod Space desktop and phone references. */
 @media(min-width:761px){
   .rs-featured{min-height:246px}
@@ -385,21 +369,9 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
 }
 
 
-/* Use the app's image-led hero and visual card shelves across the website. */
+/* Use the app's image-led hero across the website. */
 @media(min-width:761px){
   .rs-featured{min-height:clamp(380px,30vw,620px)}
-  .rs-shelf-games{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-    max-height:none;
-    overflow:visible;
-    gap:10px;
-  }
-  .rs-shelf-game{display:flex;flex-direction:column;align-items:stretch;min-height:0}
-  .rs-shelf-art-wrap{flex:0 0 auto;width:100%;aspect-ratio:16/9}
-  .rs-shelf-card-body{align-items:flex-start;flex-direction:column;justify-content:center;gap:6px;min-height:58px;padding:9px 10px 11px}
-  .rs-shelf-name{max-width:100%;font-size:13px}
-  .rs-shelf-type{font-size:10px}
 }
 .rs-feature-image{display:block;width:100%;height:100%;max-width:none;object-fit:cover;filter:none}
 .rs-feature-visual span:has(.rs-feature-image){filter:none}
@@ -431,5 +403,5 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
   .rs-shelf-empty{min-width:100%}
 }
 
-/* Five featured shelf cards share the row at desktop widths. */
+/* Five wide shelf cards fit across the home sections at desktop widths. */
 @media(min-width:1180px){.rs-shelf-games{grid-template-columns:repeat(5,minmax(0,1fr))}}
