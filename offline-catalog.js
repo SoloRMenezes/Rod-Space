@@ -1918,13 +1918,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 35081,
-        "sha256": "5a53e48975cc2dafa96d8a5ed27e23e560c27b4bb45d0471a6cdaef86cc08dba"
+        "bytes": 37804,
+        "sha256": "a96b99c8d07a7d74b962be91f7be3e527f3d40cdf010876494a298e4fea89827"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 32154,
-        "sha256": "375ebcd21b75c56eda5a9124004d4d51f04e1a277ff33eb6943e565bdd4d1b0b"
+        "bytes": 33194,
+        "sha256": "f2b497d04ea24d168f3e1d2cd4eafe4fb5a36c7cb36abcf7869c53c1fc9b51c4"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -7939,7 +7939,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "2b4c5fe01170828a384e57e9e20474eb55fe4c125d4e43fc95c01dbfeb252e0d"
+        "sha256": "ffb9c1fcb4cbab2f0aa9bad97b5533c95a1794d39b4374e8c8e64fabb19654d4"
       },
       {
         "path": "offline.js",
@@ -8189,7 +8189,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "5f1a39fc3cf6dc8d13e25e4375419c79acc22d7bb1fbb57f2001fed8d24b0712"
+        "sha256": "33607ef6b0e94aefd0970ed704294f69d1e785f674aed1d5937725a894a16817"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8262,8 +8262,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327713854,
-    "version": "6168a927ed4cf95a"
+    "bytes": 327717617,
+    "version": "848415d273209ca2"
   },
   "double-take": {
     "name": "Double Take",
@@ -9211,13 +9211,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 35081,
-        "sha256": "5a53e48975cc2dafa96d8a5ed27e23e560c27b4bb45d0471a6cdaef86cc08dba"
+        "bytes": 37804,
+        "sha256": "a96b99c8d07a7d74b962be91f7be3e527f3d40cdf010876494a298e4fea89827"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 32154,
-        "sha256": "375ebcd21b75c56eda5a9124004d4d51f04e1a277ff33eb6943e565bdd4d1b0b"
+        "bytes": 33194,
+        "sha256": "f2b497d04ea24d168f3e1d2cd4eafe4fb5a36c7cb36abcf7869c53c1fc9b51c4"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -15232,7 +15232,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "2b4c5fe01170828a384e57e9e20474eb55fe4c125d4e43fc95c01dbfeb252e0d"
+        "sha256": "ffb9c1fcb4cbab2f0aa9bad97b5533c95a1794d39b4374e8c8e64fabb19654d4"
       },
       {
         "path": "offline.js",
@@ -15482,7 +15482,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "5f1a39fc3cf6dc8d13e25e4375419c79acc22d7bb1fbb57f2001fed8d24b0712"
+        "sha256": "33607ef6b0e94aefd0970ed704294f69d1e785f674aed1d5937725a894a16817"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15555,8 +15555,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327713854,
-    "version": "ab2080bccc6769f1"
+    "bytes": 327717617,
+    "version": "eab6f61ba5dd527f"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -17803,13 +17803,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/rod-space-shell.css",
-        "bytes": 35081,
-        "sha256": "5a53e48975cc2dafa96d8a5ed27e23e560c27b4bb45d0471a6cdaef86cc08dba"
+        "bytes": 37804,
+        "sha256": "a96b99c8d07a7d74b962be91f7be3e527f3d40cdf010876494a298e4fea89827"
       },
       {
         "path": "assets/rod-space-shell.js",
-        "bytes": 32154,
-        "sha256": "375ebcd21b75c56eda5a9124004d4d51f04e1a277ff33eb6943e565bdd4d1b0b"
+        "bytes": 33194,
+        "sha256": "f2b497d04ea24d168f3e1d2cd4eafe4fb5a36c7cb36abcf7869c53c1fc9b51c4"
       },
       {
         "path": "assets/solos-rng/azulejo-relic.png",
@@ -23824,7 +23824,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "2b4c5fe01170828a384e57e9e20474eb55fe4c125d4e43fc95c01dbfeb252e0d"
+        "sha256": "ffb9c1fcb4cbab2f0aa9bad97b5533c95a1794d39b4374e8c8e64fabb19654d4"
       },
       {
         "path": "offline.js",
@@ -24074,7 +24074,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "5f1a39fc3cf6dc8d13e25e4375419c79acc22d7bb1fbb57f2001fed8d24b0712"
+        "sha256": "33607ef6b0e94aefd0970ed704294f69d1e785f674aed1d5937725a894a16817"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24147,8 +24147,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327713854,
-    "version": "c918cb4a953a610d"
+    "bytes": 327717617,
+    "version": "3de52185a613774a"
   },
   "backrooms": {
     "name": "The Backrooms",
