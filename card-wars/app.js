@@ -12,6 +12,11 @@ const STARTUP_LOADING_MIN_MS = 100;
 const BATTLE_LOADING_MS = 320;
 const ASSET_LOADING_TIMEOUT_MS = 900;
 const startupLoadingStartedAt = performance.now();
+const HOSTED_AVATAR_ASSET_BASE = "https://solormenezes.github.io/Rod-Space/card-wars/assets/avatars/";
+const HOSTED_CARD_ASSET_BASE = "https://solormenezes.github.io/Rod-Space/card-wars/assets/cards/";
+const hostedCardImage = (image) => typeof image === "string" && image.startsWith("assets/cards/")
+  ? `${HOSTED_CARD_ASSET_BASE}${image.slice("assets/cards/".length)}?v=20261209`
+  : image;
 
 const starterCardCatalog = [
   { id: "ember_squire", name: "The Pig", type: "Creature", faction: "Rainbow", rarity: "common", cost: 1, attack: 1, block: 4, ability: "Decrease the ATK of all opposing Corn creatures by 1.", image: "assets/cards/the-pig.png" },
@@ -46,7 +51,7 @@ const importedCardDatabase = Array.isArray(window.CARD_DATABASE) ? window.CARD_D
 const starterCardsByName = new Map(starterCardCatalog.map((card) => [card.name.toLowerCase(), card]));
 const cardCatalog = importedCardDatabase.length ? importedCardDatabase.map((card) => {
   const starterCard = starterCardsByName.get(card.name.toLowerCase());
-  return starterCard ? {
+  const resolvedCard = starterCard ? {
     ...card,
     ...starterCard,
     id: starterCard.id,
@@ -57,7 +62,11 @@ const cardCatalog = importedCardDatabase.length ? importedCardDatabase.map((card
     sets: card.sets,
     custom: card.custom
   } : card;
+  return { ...resolvedCard, image: hostedCardImage(resolvedCard.image) };
 }) : starterCardCatalog;
+if (!importedCardDatabase.length) {
+  cardCatalog.forEach((card) => { card.image = hostedCardImage(card.image); });
+}
 
 const landscapes = ["Corn Fields", "Blue Plains", "Useless Swamp", "Nice Lands", "Sandy Lands", "Icy Lands", "Lava Flats"];
 const landscapeImageSets = {
@@ -66,8 +75,8 @@ const landscapeImageSets = {
   "Useless Swamp": [1, 2, 3, 4].map((variant) => `assets/landscapes/useless-swamp/${variant}.png`),
   "Nice Lands": [1, 2, 3, 4].map((variant) => `assets/landscapes/nice-lands/${variant}.png`),
   "Sandy Lands": [1, 2, 3, 4].map((variant) => `assets/landscapes/sandy-lands/${variant}.png`),
-  "Icy Lands": [1, 2, 3, 4].map((variant) => `assets/cards/database/IcyLands${variant}.webp`),
-  "Lava Flats": [1, 2, 3, 4].map((variant) => `assets/cards/database/LavaFlats${variant}.webp`)
+  "Icy Lands": [1, 2, 3, 4].map((variant) => `${HOSTED_CARD_ASSET_BASE}database/IcyLands${variant}.webp?v=20261209`),
+  "Lava Flats": [1, 2, 3, 4].map((variant) => `${HOSTED_CARD_ASSET_BASE}database/LavaFlats${variant}.webp?v=20261209`)
 };
 const landscapeCardCatalog = landscapes.flatMap((faction) => landscapeImageSets[faction].map((image, index) => ({
   id: `${slugify(faction)}-${index + 1}`,
@@ -122,21 +131,21 @@ const avatarCatalog = [
   { id: "fionna-multiverse", name: "Fionna", image: "assets/cards/database/Fionna.webp", focus: "40%", scale: 0.92 },
   { id: "jake", name: "Jake", image: "assets/cards/database/Jake.webp", focus: "42%" },
   { id: "fionna-cake", name: "Cake", image: "assets/cards/database/Cake.webp", focus: "40%", scale: 0.92 },
-  { id: "gary-prince", name: "Gary Prince", image: "https://adventuretime.fandom.com/wiki/Special:Redirect/file/Gary_Prince.png", focus: "42%" },
-  { id: "ellis-p", name: "Ellis P.", image: "https://adventuretime.fandom.com/wiki/Special:Redirect/file/Ellis_P.png", focus: "42%" },
+  { id: "gary-prince", name: "Gary Prince", image: "assets/avatars/gary-prince.webp", focus: "42%" },
+  { id: "ellis-p", name: "Ellis P.", image: "assets/avatars/ellis-p.webp", focus: "42%" },
   { id: "huntress-wizard-fionna-world", name: "Huntress Wizard", image: "assets/cards/database/Huntress_Wizard.webp", focus: "34%", scale: 0.82 },
   { id: "prismo-fionna-world", name: "Prismo", image: "assets/cards/database/Prismo.webp", focus: "42%" },
   { id: "simon-fionna-world", name: "Simon Petrikov", image: "assets/cards/database/Simon_Petrikov.webp", focus: "42%" },
-  { id: "the-scarab", name: "The Scarab", image: "https://static.tvtropes.org/pmwiki/pub/images/scarab_adventure_time.jpg", focus: "30%", scale: 0.76 },
+  { id: "the-scarab", name: "The Scarab", image: "assets/avatars/the-scarab.webp", focus: "30%", scale: 0.76 },
   { id: "charlie", name: "Charlie", image: "assets/cards/database/Charlie.webp", focus: "42%" },
-  { id: "jake-jr", name: "Jake Jr.", image: "https://adventuretime.fandom.com/wiki/Special:Redirect/file/S6e12%20Jake%20Jr.%20in%20hammock.png", focus: "42%" },
-  { id: "tv", name: "T.V.", image: "https://adventuretime.fandom.com/wiki/Special:Redirect/file/T.V..png", focus: "42%" },
-  { id: "viola-pup", name: "Viola", image: "https://vignette.wikia.nocookie.net/adventuretime/images/4/48/Viola.png/revision/latest?cb=20130120171311&path-prefix=de", focus: "42%" },
-  { id: "kim-kil-whan", name: "Kim Kil Whan", image: "https://adventuretime.fandom.com/wiki/Special:Redirect/file/S6e12%20Kim%20Kil%20Whan%20scowling.png", focus: "42%" },
+  { id: "jake-jr", name: "Jake Jr.", image: "assets/avatars/jake-jr.webp", focus: "42%" },
+  { id: "tv", name: "T.V.", image: "assets/avatars/tv.webp", focus: "42%" },
+  { id: "viola-pup", name: "Viola", image: "assets/avatars/viola-pup.webp", focus: "42%" },
+  { id: "kim-kil-whan", name: "Kim Kil Whan", image: "assets/avatars/kim-kil-whan.webp", focus: "42%" },
   { id: "bubblegum", name: "Princess Bubblegum", image: "assets/cards/database/Princess_Bubblegum.webp", focus: "32%", scale: 0.86 },
-  { id: "prince-gumball", name: "Prince Gumball", image: "https://pic.pngsucai.com/00/61/39/611123180b910f6e.webp", focus: "30%", scale: 0.78 },
+  { id: "prince-gumball", name: "Prince Gumball", image: "assets/avatars/prince-gumball.webp", focus: "30%", scale: 0.78 },
   { id: "marceline", name: "Marceline", image: "assets/cards/database/Marceline.webp", focus: "39%" },
-  { id: "marshall-lee", name: "Marshall Lee", image: "https://www.kindpng.com/picc/m/449-4494720_marshall-lee-from-gender-swap-adventure-time-guy.png", focus: "32%", scale: 0.84 },
+  { id: "marshall-lee", name: "Marshall Lee", image: "assets/avatars/marshall-lee.webp", focus: "32%", scale: 0.84 },
   { id: "ice-king", name: "Ice King", image: "assets/cards/database/Ice_King.webp", focus: "36%", scale: 0.9 },
   { id: "ice-queen", name: "Ice Queen", image: "assets/cards/database/Ice_Queen.webp", focus: "42%" },
   { id: "gunter", name: "Gunter", image: "assets/cards/database/Gunter.webp", focus: "45%" },
@@ -145,14 +154,14 @@ const avatarCatalog = [
   { id: "lumpy-space-princess", name: "Lumpy Space Princess", image: "assets/cards/database/Lumpy_Space_Princess.webp", focus: "42%" },
   { id: "peppermint-butler", name: "Peppermint Butler", image: "assets/cards/database/Peppermint_Butler.webp", focus: "42%" },
   { id: "lady-rainicorn", name: "Lady Rainicorn", image: "assets/cards/database/Lady_Rainicorn.webp", focus: "42%" },
-  { id: "lord-monochromicorn", name: "Lord Monochromicorn", image: "https://comicvine.gamespot.com/a/uploads/scale_small/13/132162/3387381-lord_monochromicorn.png", focus: "42%" },
+  { id: "lord-monochromicorn", name: "Lord Monochromicorn", image: "assets/avatars/lord-monochromicorn.webp", focus: "42%" },
   { id: "lemongrab", name: "Lemongrab", image: "assets/cards/database/Lemongrab.webp", focus: "42%" },
-  { id: "lemongrab-earl", name: "Earl Lemongrab", image: "https://freepngimg.com/thumb/adventure_time/127188-lemongrab-adventure-time-free-transparent-image-hd.png", focus: "42%" },
-  { id: "lemongrab-dungeon", name: "Dungeon Lemongrab", image: "https://pixel.disco.nowtv.com/uuid/260c5908-0f24-37ec-bd14-5b8b3ee3b5b5/LAND_16_9?language=en-GB&proposition=NOWOTT&version=96fb4dbf-6638-3f43-a267-50ed57db257c", focus: "42%" },
-  { id: "lemonhope", name: "Lemonhope", image: "https://www.nicepng.com/png/detail/219-2190193_lemonhope-lemon-boy-adventure-time.png", focus: "34%" },
-  { id: "banana-guards", name: "Banana Guards", image: "https://comicvine.gamespot.com/a/uploads/square_medium/6/67663/3946738-9221891314-S6e10.jpg", focus: "45%" },
-  { id: "banana-guard", name: "Banana Guard", image: "https://media.tenor.com/A28Sm-KXbxQAAAAe/adventure-time.png", focus: "42%" },
-  { id: "gumball-guardian", name: "Gumball Guardian", image: "https://comicvine.gamespot.com/a/uploads/scale_medium/13/132162/3404348-picture_42.png", focus: "36%" },
+  { id: "lemongrab-earl", name: "Earl Lemongrab", image: "assets/avatars/lemongrab-earl.webp", focus: "42%" },
+  { id: "lemongrab-dungeon", name: "Dungeon Lemongrab", image: "assets/avatars/lemongrab-dungeon.webp", focus: "42%" },
+  { id: "lemonhope", name: "Lemonhope", image: "assets/avatars/lemonhope.webp", focus: "34%" },
+  { id: "banana-guards", name: "Banana Guards", image: "assets/avatars/banana-guards.webp", focus: "45%" },
+  { id: "banana-guard", name: "Banana Guard", image: "assets/avatars/banana-guard.webp", focus: "42%" },
+  { id: "gumball-guardian", name: "Gumball Guardian", image: "assets/avatars/gumball-guardian.webp", focus: "36%" },
   { id: "banana-man", name: "Banana Man", image: "assets/cards/database/Banana_Man.webp", focus: "42%" },
   { id: "hot-dog-princess", name: "Hot Dog Princess", image: "assets/cards/database/Hot_Dog_Princess.webp", focus: "42%" },
   { id: "turtle-princess", name: "Turtle Princess", image: "assets/cards/database/Turtle_Princess.webp", focus: "42%" },
@@ -160,9 +169,14 @@ const avatarCatalog = [
   { id: "choose-goose", name: "Choose Goose", image: "assets/cards/database/Choose_Goose.webp", focus: "42%" },
   { id: "party-god", name: "Party God", image: "assets/cards/database/Party_God.webp", focus: "42%" },
   { id: "fern", name: "Fern", image: "assets/cards/database/Fern.webp", focus: "42%" },
-  { id: "peppermint-dark-magic", name: "Peppermint Butler", image: "https://www.looper.com/img/gallery/20-strongest-adventure-time-characters-ranked-worst-to-best/peppermint-butler-1655233462.jpg", focus: "45%" },
-  { id: "bmo-distant-lands", name: "BMO: Distant Lands", image: "https://www.syfy.com/sites/syfy/files/styles/amp_featured_image/public/2020/05/bmo-adventure-time-distant-lands.jpg", focus: "47%" }
-];
+  { id: "peppermint-dark-magic", name: "Peppermint Butler", image: "assets/avatars/peppermint-dark-magic.webp", focus: "45%" },
+  { id: "bmo-distant-lands", name: "BMO: Distant Lands", image: "assets/avatars/bmo-distant-lands.webp", focus: "47%" }
+].map((avatar) => ({
+  ...avatar,
+  image: avatar.image.startsWith("assets/avatars/")
+    ? `${HOSTED_AVATAR_ASSET_BASE}${avatar.image.slice("assets/avatars/".length)}?v=20261209`
+    : hostedCardImage(avatar.image)
+}));
 const achievementCatalog = [
   { id: "first-victory", name: "First Blood", description: "Win your first battle.", type: "wins", target: 1, reward: 25 },
   { id: "wins-3", name: "Getting Started", description: "Win 3 battles.", type: "wins", target: 3, reward: 15 },

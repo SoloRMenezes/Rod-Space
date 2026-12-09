@@ -70,3 +70,8 @@ The Models Resource lists extracted Card Wars models for BMO, Cinnamon Bun, Earl
 - `assets/rules/how-to-play.png`: user-provided Card Wars quick-start rules reference
 - Full rules reference: `https://www.carddweeb.com/Resources/Rulebook`
 - 2025 game reference: `https://www.kickstarter.com/projects/cze/adventure-time-card-wars-2025`
+
+
+## Online card and profile images
+
+Card thumbnails and profile images are hosted in this repository and loaded from GitHub Pages by both the website and Mac app. The Mac app offline package omits `assets/cards/` and `assets/avatars/` to avoid bundling a second copy; landscapes, battle mats, backgrounds, rules art, and store art remain local. Card and profile images therefore need an internet connection in the app.
