@@ -248,7 +248,7 @@ html.rod-light .rs-filter-chips button.is-current{border-color:#1e293b;backgroun
 .rs-project-card-body{gap:9px!important;padding:10px!important}
 .rs-project-title-row{display:flex;align-items:center;gap:6px;min-width:0}
 .rs-project-title-row h4{min-width:0;flex:1;font-size:13px;line-height:1.25}
-.rs-project-tags{display:flex;flex-wrap:wrap;gap:5px;min-height:19px;align-content:flex-start}
+.rs-project-tags{display:flex;flex-wrap:wrap;gap:5px;min-width:0;min-height:19px;align-content:flex-start}
 .rs-project-tag{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 7px;border:1px solid #475569;border-radius:999px;background:#1e293b88;color:#e2e8f0;font:500 10px/1.2 system-ui,sans-serif;white-space:nowrap}
 .rs-project-tag>svg{width:11px;height:11px}
 .rs-card-download{display:grid;place-items:center;flex:none;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:#e2e8f0;cursor:pointer;transition:background .15s,color .15s,border-color .15s}

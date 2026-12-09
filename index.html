@@ -70,7 +70,7 @@
         scrollbar-width: none;
       }
     </style>
-    <link rel="stylesheet" href="assets/rod-space-shell.css?v=13">
+    <link rel="stylesheet" href="assets/rod-space-shell.css?v=14">
   </head>
   <body class="bg-[#0d1117] text-slate-300 font-sans selection:bg-blue-500/30 selection:text-blue-200 min-h-screen relative overflow-x-hidden">
     
@@ -915,9 +915,9 @@
             <div class="rs-project-card-body flex flex-col flex-1 p-3">
               <div class="rs-project-title-row">
                 <h4 class="font-display text-sm font-bold text-white tracking-tight transition-colors line-clamp-1 ${titleClass}">${proj.name}</h4>
+                ${tagsHTML ? `<div class="rs-project-tags">${tagsHTML}</div>` : ''}
                 ${window.offlineCardHTML(proj.id)}
               </div>
-              ${tagsHTML ? `<div class="rs-project-tags">${tagsHTML}</div>` : ''}
             </div>
           </article>
         `;

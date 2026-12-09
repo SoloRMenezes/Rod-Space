@@ -45,7 +45,17 @@
       const value = format(time[id]);
       if (label.textContent !== value) { label.textContent = value; label.setAttribute("aria-label", value + " played"); label.title = "Playtime: " + value; }
     };
-    document.querySelectorAll("[data-project-id]").forEach(card => add(card.querySelector(".rs-project-art") || card, card.dataset.projectId));
+    document.querySelectorAll("[data-project-id]").forEach(card => {
+      const row = card.querySelector(".rs-project-title-row");
+      const id = card.dataset.projectId;
+      if (!row || !id) return add(card.querySelector(".rs-project-art") || card, id);
+      let label = row.querySelector(":scope > .rs-playtime");
+      if (!label) { label = document.createElement("span"); label.className = "rs-playtime"; }
+      const value = format(time[id]);
+      if (label.textContent !== value) { label.textContent = value; label.setAttribute("aria-label", value + " played"); label.title = "Playtime: " + value; }
+      const download = row.querySelector(":scope > .rs-download-controls");
+      row.insertBefore(label, download || null);
+    });
     document.querySelectorAll(".rs-shelf-game[data-launch-id]").forEach(card => add(card.querySelector(".rs-shelf-art-wrap") || card, card.dataset.launchId));
     document.querySelectorAll(".rs-featured[data-game]").forEach(card => add(card.querySelector(".rs-feature-visual"), card.dataset.game));
     document.querySelectorAll(".rs-library-row,.rs-game-detail").forEach(card => add(card.querySelector(".rs-library-icon,.rs-game-detail-art"), card.querySelector("[data-launch-id]")?.dataset.launchId));
@@ -146,7 +156,7 @@
   window.RodSpacePlaytime = {format, totals, refresh};
   if (!isGame) {
     const style = document.createElement("style");
-    style.textContent = ".rs-shelf-art-wrap,.rs-library-icon,.rs-game-detail-art,[data-rod-game]{position:relative}.rs-playtime{position:absolute;right:6px;bottom:6px;z-index:3;pointer-events:none;white-space:nowrap;padding:2px 5px;border-radius:4px;background:rgba(8,12,20,.78);color:#e5e7eb;font:500 10px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:none}.rs-library-icon .rs-playtime{font-size:9px;right:2px;bottom:2px}.rs-feature-visual>.rs-playtime{display:block;width:auto;height:auto;right:12px;bottom:12px;font:500 10px/1.3 system-ui,sans-serif;filter:none;animation:none;transform:none}";
+    style.textContent = ".rs-shelf-art-wrap,.rs-library-icon,.rs-game-detail-art,[data-rod-game]{position:relative}.rs-playtime{position:absolute;right:6px;bottom:6px;z-index:3;pointer-events:none;white-space:nowrap;padding:2px 5px;border-radius:4px;background:rgba(8,12,20,.78);color:#e5e7eb;font:500 10px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:none}.rs-project-title-row>.rs-playtime{position:static;flex:none;padding:2px 5px;border:1px solid #334155;border-radius:999px;background:#0d1117;color:#cbd5e1}.rs-library-icon .rs-playtime{font-size:9px;right:2px;bottom:2px}.rs-feature-visual>.rs-playtime{display:block;width:auto;height:auto;right:12px;bottom:12px;font:500 10px/1.3 system-ui,sans-serif;filter:none;animation:none;transform:none}";
     document.head.append(style);
     let queued = false;
     const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; refresh(); }); } };
