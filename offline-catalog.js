@@ -7939,7 +7939,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "501c5353238f056fa62c5ce1a3d83529b0c2d485be91437484feb9a5bb8e4772"
+        "sha256": "2b4c5fe01170828a384e57e9e20474eb55fe4c125d4e43fc95c01dbfeb252e0d"
       },
       {
         "path": "offline.js",
@@ -8189,7 +8189,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "6f895c90a1fac4b1e1e85ae9121e6cf89c4f555cc3861ef011f7cc80d7b96451"
+        "sha256": "5f1a39fc3cf6dc8d13e25e4375419c79acc22d7bb1fbb57f2001fed8d24b0712"
       },
       {
         "path": "the-monthly-grind.html",
@@ -8263,7 +8263,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 327713854,
-    "version": "8e3c8cb4ef150552"
+    "version": "6168a927ed4cf95a"
   },
   "double-take": {
     "name": "Double Take",
@@ -15232,7 +15232,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "501c5353238f056fa62c5ce1a3d83529b0c2d485be91437484feb9a5bb8e4772"
+        "sha256": "2b4c5fe01170828a384e57e9e20474eb55fe4c125d4e43fc95c01dbfeb252e0d"
       },
       {
         "path": "offline.js",
@@ -15482,7 +15482,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "6f895c90a1fac4b1e1e85ae9121e6cf89c4f555cc3861ef011f7cc80d7b96451"
+        "sha256": "5f1a39fc3cf6dc8d13e25e4375419c79acc22d7bb1fbb57f2001fed8d24b0712"
       },
       {
         "path": "the-monthly-grind.html",
@@ -15556,7 +15556,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 327713854,
-    "version": "5336827b465f6a24"
+    "version": "ab2080bccc6769f1"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -23824,7 +23824,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 916255,
-        "sha256": "501c5353238f056fa62c5ce1a3d83529b0c2d485be91437484feb9a5bb8e4772"
+        "sha256": "2b4c5fe01170828a384e57e9e20474eb55fe4c125d4e43fc95c01dbfeb252e0d"
       },
       {
         "path": "offline.js",
@@ -24074,7 +24074,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "6f895c90a1fac4b1e1e85ae9121e6cf89c4f555cc3861ef011f7cc80d7b96451"
+        "sha256": "5f1a39fc3cf6dc8d13e25e4375419c79acc22d7bb1fbb57f2001fed8d24b0712"
       },
       {
         "path": "the-monthly-grind.html",
@@ -24148,7 +24148,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 327713854,
-    "version": "b46abd09b10a84b5"
+    "version": "c918cb4a953a610d"
   },
   "backrooms": {
     "name": "The Backrooms",
