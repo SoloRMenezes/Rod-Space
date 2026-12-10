@@ -1388,3 +1388,7 @@ body[data-game="uno"]:not(.uno-in-game) .game-panel {
   body[data-game="uno"] .uno-toolbar .uno-turn {font-size:15px}
   body[data-game="uno"] .uno-seat-piece {width:48px;height:72px}
 }
+
+body[data-game="uno"] .uno-opponent-cards {width:max-content;max-width:none;padding:0}
+body[data-game="uno"] .uno-opponent-card:not(:first-child) {margin-left:calc(clamp(26px,3.5vw,46px)*var(--uno-card-overlap,-.24))}
+body[data-game="uno"] .uno-opponent-count {flex:none;font-variant-numeric:tabular-nums}
