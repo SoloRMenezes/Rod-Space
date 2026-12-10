@@ -109,6 +109,9 @@ const { useState, useEffect, useRef } = React;
     }
     const BOSS_LIVES = 3;
     const BOSS_DAMAGE_MULTIPLIER = 1.35;
+    const BOSS_HIT_DAMAGE=10, BOSS_LIFE_HP=2000, BOSS_HIT_INTERVAL=6;
+    function fixedBossDamage(enemy,frame){if(frame<(enemy.nextDamageFrame||0))return 0;enemy.nextDamageFrame=frame+BOSS_HIT_INTERVAL;return BOSS_HIT_DAMAGE;}
+    function bossAttackFraction(base,contact=false){return contact ? .10 : base>=14 ? .10 : .05;}
     const bossAttackModes = ["ring", "dash", "siege", "fan", "cross", "orbit", "shock", "spiral", "mine", "cage", "brood", "wall"];
     function thirdBossAttack(attack, secondary, number) {
       for (let step = 0; step < bossAttackModes.length; step++) {
@@ -135,6 +138,7 @@ const { useState, useEffect, useRef } = React;
       return enemy.type === "boss" ? BOSS_DAMAGE_MULTIPLIER : 1;
     }
     function enemyAttackAmount(enemy, base, level, playerMaxHp, contact=false) {
+      if(enemy.type==="boss")return playerMaxHp*bossAttackFraction(base,contact);
       const scaled=base*(enemy.damageScale||1),multiplier=bossDamageMultiplier(enemy);
       if(level<31)return scaled*multiplier;
       const minFraction=contact?(enemy.type==="boss" ? .045 : .025):(.065+Math.min(.06,(level-31)*.00022));
@@ -719,10 +723,10 @@ const { useState, useEffect, useRef } = React;
         if(s.arenaWall){
           const wall=s.arenaWall;
           if(wall.delay>0)wall.delay--;else{
-            wall.timer--;
+            
             s.player.worldX=Math.max(wall.left+s.player.size,Math.min(wall.right-s.player.size,s.player.worldX));
             s.player.worldY=Math.max(wall.top+s.player.size,Math.min(wall.bottom-s.player.size,s.player.worldY));
-            if(wall.timer<=0)s.arenaWall=null;
+            if(!s.bossSpawned)s.arenaWall=null;
           }
         }
         if(s.level>=31 && s.campFrames>=150 && (s.campFrames-150)%120===0) {
@@ -734,18 +738,19 @@ const { useState, useEffect, useRef } = React;
         for(let i=s.hazards.length-1;i>=0;i--) {
           const h=s.hazards[i];h.timer--;
           if(h.field){
-            if(h.timer>0&&h.timer%30===0&&Math.hypot(s.player.worldX-h.x,s.player.worldY-h.y)<h.radius+s.player.size)playerRegisterHit(h.damage);
+            if(h.timer>0&&h.timer%30===0&&Math.hypot(s.player.worldX-h.x,s.player.worldY-h.y)<h.radius+s.player.size)playerRegisterHit(h.damage,h.piercing==="boss"?"boss":false);
             if(h.timer<=0)s.hazards.splice(i,1);
             continue;
           }
           if(h.timer===0) {
             addExplosionSparks(h.x,h.y,h.color,h.fragment?20:30);s.screenShake=Math.max(s.screenShake,10);
             if(h.splitOnImpact&&!h.fragment){
-              for(let j=0;j<6;j++){const a=j*Math.PI/3+Math.random()*.22,r=h.radius*.48;markHazard(h.x+Math.cos(a)*r,h.y+Math.sin(a)*r,h.radius*.24,1,h.damage*.7,h.color,h.piercing,{fragment:true,element:h.element});}
+              for(let j=0;j<6;j++){const a=j*Math.PI/3+Math.random()*.22,r=h.radius*.48;markHazard(h.x+Math.cos(a)*r,h.y+Math.sin(a)*r,h.radius*.24,1,h.piercing==="boss"?s.player.maxHp*.15:h.damage*.7,h.color,h.piercing,{fragment:true,element:h.element});}
             } else {
               if(Math.hypot(s.player.worldX-h.x,s.player.worldY-h.y)<h.radius+s.player.size)playerRegisterHit(h.damage,h.piercing);
+              if(h.piercing==="boss"&&s.bossSpawned){const wall=s.arenaWall;const x=wall?Math.max(wall.left+16,Math.min(wall.right-16,h.x)):h.x;const y=wall?Math.max(wall.top+16,Math.min(wall.bottom-16,h.y)):h.y;spawnEnemyChaser("seeker",x,y,true);}
               const element=h.element||elementalTheme(s.player.equippedSkin);
-              s.hazards.push({x:h.x,y:h.y,radius:Math.max(24,h.radius*.7),timer:150,damage:h.damage*.28,color:element.color,field:true,element:element.name});
+              s.hazards.push({x:h.x,y:h.y,radius:Math.max(24,h.radius*.7),timer:150,damage:h.piercing==="boss"?s.player.maxHp*.05:h.damage*.28,piercing:h.piercing,color:element.color,field:true,element:element.name});
             }
           }
           if(h.timer<=-18)s.hazards.splice(i,1);
@@ -937,7 +942,7 @@ const { useState, useEffect, useRef } = React;
           eb.life--;
 
           if (Math.hypot(eb.worldX - s.player.worldX, eb.worldY - s.player.worldY) < s.player.size + eb.size) {
-            playerRegisterHit(eb.damage);
+            playerRegisterHit(eb.damage,eb.bossAttack?"boss":false);
             s.enemyBullets.splice(i, 1);
             continue;
           }
@@ -987,7 +992,7 @@ const { useState, useEffect, useRef } = React;
             } else {
               if(!e.contactTimer||e.contactTimer<=s.frameCount){
                 e.contactTimer=s.frameCount+12;
-                playerRegisterHit(enemyAttackDamage(e,e.contact||(e.type==="boss"?12:6),true));
+                playerRegisterHit(enemyAttackDamage(e,e.contact||(e.type==="boss"?12:6),true),e.type==="boss"?"boss":false);
               }
             }
           }
@@ -1081,7 +1086,7 @@ const { useState, useEffect, useRef } = React;
             const attacks=bossAttacksForLife(v,e.lives);
             const period=Math.max(58,(v.period||120)-(phase-1)*22);
             const dashCycle=t%180;
-            if(attacks.includes("dash")&&dashCycle===105){e.dashAngle=angle;markHazard(s.player.worldX,s.player.worldY,85,50,enemyAttackDamage(e,16),e.color);}
+            if(attacks.includes("dash")&&dashCycle===105){e.dashAngle=angle;markHazard(s.player.worldX,s.player.worldY,85,50,s.player.maxHp*.15,e.color,"boss");}
             const dash=attacks.includes("dash")&&dashCycle>=155;
             const heading=dash?(e.dashAngle??angle):angle;
             const drift=dash?1:dist>(e.guardian?235:255)?1:dist<(e.guardian?160:125)?-.4:0;
@@ -1089,8 +1094,7 @@ const { useState, useEffect, useRef } = React;
             attacks.forEach((mode,index)=>{
               if(t%period===Math.floor(period*index/attacks.length))bossAttack(e,mode,angle,phase);
             });
-            if(phase>1&&t%300===0){for(let j=0;j<2;j++){const a=angle+Math.PI+j*Math.PI;spawnEnemyChaser("seeker",e.worldX+Math.cos(a)*150,e.worldY+Math.sin(a)*150,true);}}
-            if(phase>1&&t%210===0)markHazard(s.player.worldX,s.player.worldY,82+phase*6,60,enemyAttackDamage(e,18),e.color);
+            if(phase>1&&t%210===0)markHazard(s.player.worldX,s.player.worldY,82+phase*6,60,s.player.maxHp*.15,e.color,"boss");
           } else if (e.type === "boss") {
             e.shootTimer++;
             if (e.isCharging) {
@@ -1122,7 +1126,7 @@ const { useState, useEffect, useRef } = React;
                     vx: Math.cos(bAngle) * 3.4,
                     vy: Math.sin(bAngle) * 3.4,
                     life: 150,
-                    damage: enemyAttackDamage(e,14),
+                    damage: enemyAttackDamage(e,14),bossAttack:true,
                     size: 6
                   });
                 }
@@ -1212,6 +1216,7 @@ const { useState, useEffect, useRef } = React;
       function applyBulletDamageToEnemy(e, idx, dmg, isCrit) {
         const s = stateRef.current;
         if(e.hp<=0||s.enemies[idx]!==e)return;
+        if(e.type==="boss"){dmg=fixedBossDamage(e,s.frameCount);isCrit=false;if(!dmg)return;}
         if(e.type==="bulwark"&&!isCrit)dmg*=.55;
         e.hp -= dmg;
         e.flash = 6;
@@ -1378,7 +1383,7 @@ const { useState, useEffect, useRef } = React;
           return;
         }
 
-        const resistance=piercing==="camp"?0:Math.min(piercing ? .35 : .80,Math.max(0,s.player.shield/100));
+        const resistance=(piercing==="camp"||piercing==="boss")?0:Math.min(piercing ? .35 : .80,Math.max(0,s.player.shield/100));
         const netDamage = amt * (1-resistance);
         s.player.hp -= netDamage;
         sfx.playHurt();
@@ -1586,7 +1591,7 @@ const { useState, useEffect, useRef } = React;
       }
       function enemyShot(e,angle,speed,damage,size) {
         const s=stateRef.current;if(s.enemyBullets.length>=420)return;
-        s.enemyBullets.push({worldX:e.worldX,worldY:e.worldY,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:155,damage:enemyAttackDamage(e,damage),size,color:e.color});
+        s.enemyBullets.push({worldX:e.worldX,worldY:e.worldY,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:155,damage:enemyAttackDamage(e,damage),bossAttack:e.type==="boss",size,color:e.color});
       }
       function enemyAttackDamage(e,base,contact=false) {
         const s=stateRef.current;
@@ -1597,7 +1602,7 @@ const { useState, useEffect, useRef } = React;
         const number=v.number||1;
         const count=8+Math.min(6,Math.floor(number/5))+phase*2;
         const shot=(a,speed=4,base=12,size=6)=>enemyShot(e,a,speed+Math.min(1.2,number*.035),base,size);
-        const hazard=(x,y,r,d,base)=>markHazard(x,y,r,d,enemyAttackDamage(e,base),e.color,true);
+        const hazard=(x,y,r,d,base)=>markHazard(x,y,r,d,s.player.maxHp*.15,e.color,"boss");
         const spin=(v.phase||0)+e.shootTimer*.017;
         if(mode==="ring")for(let j=0;j<count;j++)shot(j*Math.PI*2/count+spin,3.7);
         else if(mode==="spiral")for(let j=0;j<5+phase;j++){shot(j*1.256+spin,3.2);shot(j*1.256-spin,5,10,5);}
@@ -1614,7 +1619,7 @@ const { useState, useEffect, useRef } = React;
           if(!s.arenaWall){
             const rect=canvasRef.current?.getBoundingClientRect(),width=rect?.width||800,height=rect?.height||600;
             const pad=26,element=elementalTheme(s.player.equippedSkin);
-            s.arenaWall={left:s.camera.x+pad,top:s.camera.y+pad,right:s.camera.x+width-pad,bottom:s.camera.y+height-pad,delay:55,timer:330,color:element.color,element:element.name};
+            s.arenaWall={left:s.camera.x+pad,top:s.camera.y+pad,right:s.camera.x+width-pad,bottom:s.camera.y+height-pad,delay:0,timer:330,color:element.color,element:element.name};
             s.damageTexts.push({id:Math.random().toString(),worldX:px,worldY:py-42,text:element.name.toUpperCase()+" ARENA SEALED",color:element.color,life:90,maxLife:90,vy:-.3});
           }
         }
@@ -1652,7 +1657,8 @@ const { useState, useEffect, useRef } = React;
         const guardian = s.bossesDefeated===0 && expansionOwnedRef.current ? frontierGuardians[s.player.equippedSkin] : null;
         const variant=guardian?null:chooseLateBoss(s.level,s.bossesDefeated);
         const difficulty=difficultyAt(s.level,s.gameTime);
-        const bossHp=enemyHealth((guardian?1500:1100)*(1+s.bossesDefeated*.055),s.level,s.gameTime,s.player,true);
+        const bossHp=BOSS_LIFE_HP;
+        bossAttack({variant:variant||guardian,guardian,shootTimer:0},"wall",0,1);
 
         s.enemies.push({
           id: "boss-"+s.bossesDefeated, guardian, variant, color:variant?.color||guardian?.color, damageScale:difficulty.damage, contact:variant?14:12, frontierId: s.player.equippedSkin,
