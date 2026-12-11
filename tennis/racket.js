@@ -118,6 +118,7 @@
   }
 
   function triggerSwing({ power, angle, spin, hand, kind }) {
+    if(lastGameState.paused||!ws?.confirmed)return;
     const now = performance.now();
     if (now - lastSwingAt < 250) return;
     lastSwingAt = now;
@@ -128,7 +129,7 @@
 
     flashRacket(hand, a);
     vibrate(25);
-    window.TennisAudio?.playHit(p * 0.75, "good", false);
+    try{window.TennisAudio?.playHit(p * 0.75, "good", false)}catch{}
 
     sendWs({
       type: "swing",
@@ -144,6 +145,9 @@
   function updateServeUi(st) {
     lastGameState = st || lastGameState;
     if (!st) return;
+    btnServeAction.disabled=!!st.paused;btnLeft.disabled=!!st.paused;btnRight.disabled=!!st.paused;
+    if(st.paused){serveBanner.textContent="Match paused on court";serveBanner.classList.add("active");btnServeAction.textContent="Paused";return;}
+    serveBanner.textContent="Your serve. Swing or flick up.";
 
     if (st.scoreDisplay) {
       miniScore.textContent = st.scoreDisplay;
@@ -170,13 +174,14 @@
     clearTimeout(reconnectTimer);
     lastJoinName = name || lastJoinName;
     roomCode = code.trim().toUpperCase();
-    if (roomCode.length < 4) {
-      showError("Please enter the 4-letter Room Code from the big screen.");
+    if (!/^[A-Z2-9]{6}$/.test(roomCode)) {
+      showError("Enter the six-character room code from the court.");
       return;
     }
 
     const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
     const qs = `role=racket&room=${encodeURIComponent(roomCode)}&name=${encodeURIComponent(lastJoinName || "Player")}&slot=${racketScreen.classList.contains("active") ? mySlot : "auto"}`;
+    btnJoin.disabled=true;btnJoin.textContent="Connecting…";document.getElementById("joinStatus").textContent="Looking for online room…";
     ws = new TennisSocket(`${proto}//${window.location.host}/ws?${qs}`);
 
     ws.onmessage = (ev) => {
@@ -187,13 +192,16 @@
         return;
       }
 
+      if(msg.type==="connection_status"){document.getElementById("joinStatus").textContent=msg.message;return;}
       if (msg.type === "error") {
+        btnJoin.disabled=false;btnJoin.textContent="Retry connection";document.getElementById("joinStatus").textContent="Not connected";
         showError(msg.message || "Could not join room.");
         if (racketScreen.classList.contains("active")) { racketScreen.classList.remove("active"); joinScreen.style.display = ""; }
         return;
       }
 
       if (msg.type === "joined") {
+        btnJoin.disabled=false;btnJoin.textContent="Connect racket";
         mySlot = msg.slot;
         lastJoinName = msg.name || lastJoinName;
         const playerColor = mySlot === 1 ? "#2be4ff" : "#ff6b4a";
@@ -232,6 +240,7 @@
     };
 
     ws.onclose = () => {
+      btnJoin.disabled=false;btnJoin.textContent="Retry connection";
       if (racketScreen.classList.contains("active")) {
         connMeta.textContent = `Room ${roomCode} · Reconnecting...`;
         reconnectTimer = setTimeout(() => {
@@ -503,6 +512,6 @@
   const urlRoom = (params.get("room") || "").trim().toUpperCase();
   if (urlRoom) {
     inputRoom.value = urlRoom;
-    connectRoom(urlRoom, "");
+    inputName.focus();
   }
 })();

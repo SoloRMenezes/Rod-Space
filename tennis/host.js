@@ -58,10 +58,12 @@
     }
   }
 
+  let paused=false;
+  const isBlocked=()=>paused||!setupModal.classList.contains("hidden");
   const game = new window.TennisGame(canvas, {
     onStateChange(st) {
       updateHud(st);
-      sendWs(st);
+      sendWs({...st,paused:isBlocked()});
     },
     onFeedback(slot, payload) {
       sendWs({ type: "feedback", slot, ...payload });
@@ -71,6 +73,18 @@
   const draw3D=window.installTennis3D?.(court3D,game);
   if(draw3D){game.render=draw3D;canvas.style.opacity="0";}else court3D.hidden=true;
   game.startLoop();
+  const pauseMenu=document.getElementById("pauseMenu"),btnPause=document.getElementById("btnPause");
+  const update=game.update.bind(game);
+  game.update=dt=>{if(!isBlocked())update(dt)};
+  function syncPause(){game.keys={};for(const p of Object.values(game.players))p.moveInput=0;game.emitState()}
+  function openPause(){paused=true;pauseMenu.showModal();syncPause()}
+  function resumePause(){paused=false;pauseMenu.close();syncPause()}
+  btnPause.addEventListener("click",openPause);
+  document.getElementById("pauseResume").addEventListener("click",resumePause);
+  document.getElementById("pauseSettings").addEventListener("click",()=>{resumePause();setupModal.classList.remove("hidden");syncPause()});
+  document.getElementById("pauseRestart").addEventListener("click",()=>{resumePause();game.startNewMatch()});
+  pauseMenu.addEventListener("cancel",e=>{e.preventDefault();resumePause()});
+  document.getElementById("btnRetryRoom").addEventListener("click",()=>{ws?.close();connectHostWs()});
 
   function formatPoint(pMine, pOther) {
     if (pMine >= 3 && pOther >= 3) {
@@ -189,9 +203,12 @@
         return;
       }
 
-      if (msg.type === "error") { phoneUrlText.textContent=msg.message; return; }
+      if(msg.type==="connection_status"){document.getElementById("pairStatus").textContent=msg.message;return;}
+      if (msg.type === "error") { document.getElementById("pairStatus").textContent=msg.message;document.getElementById("btnRetryRoom").hidden=false;return; }
       if (msg.type === "room_ready") {
         roomCode = msg.room;
+        document.getElementById("pairStatus").textContent="Online room ready. Scan or enter code.";
+        document.getElementById("btnRetryRoom").hidden=true;
         sessionStorage.setItem("cpt_room", roomCode);
         if (msg.players) {
           if (msg.players["1"]) game.setPlayerConnected(1, true, msg.players["1"]);
@@ -218,13 +235,13 @@
         game.setPlayerConnected(msg.slot, true, msg.name);
         refreshPairingUi();
       } else if (msg.type === "swing") {
-        game.handleInputSwing(msg.slot, msg);
+        if(!isBlocked())game.handleInputSwing(msg.slot, msg);
       } else if (msg.type === "tilt") {
-        game.handleTilt(msg.slot, msg);
+        if(!isBlocked())game.handleTilt(msg.slot, msg);
       } else if (msg.type === "move") {
-        game.handleMove(msg.slot, msg.dir);
+        if(!isBlocked())game.handleMove(msg.slot, msg.dir);
       } else if (msg.type === "action") {
-        game.handleAction(msg.slot, msg.action);
+        if(!isBlocked())game.handleAction(msg.slot, msg.action);
       }
     };
 
@@ -280,17 +297,17 @@
   });
 
   btnSetup.addEventListener("click", () => {
-    setupModal.classList.remove("hidden");
+    setupModal.classList.remove("hidden");syncPause();
   });
 
   function hideSetup() {
     window.TennisAudio.ensureContext();
-    setupModal.classList.add("hidden");
+    setupModal.classList.add("hidden");syncPause();
   }
 
   btnCloseModal.addEventListener("click", hideSetup);
   btnResume.addEventListener("click", hideSetup);
-  window.addEventListener("keydown",e=>{if(e.key==="Escape")hideSetup()});
+  window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pauseMenu.open){e.preventDefault();if(!setupModal.classList.contains("hidden"))hideSetup();else openPause()}});
   window.addEventListener("blur",()=>{game.keys={}});
 
   btnStartMatch.addEventListener("click", () => {
@@ -300,6 +317,7 @@
 
   // Keyboard & Mouse controls for solo play / testing
   window.addEventListener("keydown", (e) => {
+    if(isBlocked()||e.target.closest?.("button,input,a,select")||e.repeat&&e.code==="Space")return;
     game.keys[e.code] = true;
     if (e.code === "Space") {
       e.preventDefault();
@@ -331,7 +349,7 @@
   });
 
   canvas.addEventListener("pointerdown", (e) => {
-    if (!setupModal.classList.contains("hidden")) return;
+    if (isBlocked()) return;
     window.TennisAudio.ensureContext();
     if (game.phase === "idle" || game.phase === "match_over") {
       game.startNewMatch();

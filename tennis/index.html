@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Court Pulse Tennis | Rod Space</title>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="broadcast.css" />
+  <link rel="stylesheet" href="broadcast.css?v=2" />
 </head>
 <body>
   <canvas id="courtCanvas" aria-label="Tennis court"></canvas><canvas id="court3D" aria-hidden="true"></canvas>
@@ -55,6 +55,7 @@
         <strong id="roomCodeBadge">----</strong>
       </div>
       <button class="pill-btn" id="btnMute" title="Toggle sound" aria-label="Toggle sound">Sound</button>
+      <button class="pill-btn pause-button" id="btnPause" aria-keyshortcuts="Escape">Ⅱ Pause</button>
       <button class="pill-btn" id="btnSetup">Pair / Setup</button>
     </div>
   </header>
@@ -75,6 +76,8 @@
         <div class="qr-box" id="qrBox"></div>
         <div class="room-code-big" id="roomCodeBig">----</div>
         <div class="phone-url" id="phoneUrlText">Connecting to Rod Space rooms...</div>
+        <p id="pairStatus" role="status">Creating online room…</p>
+        <button class="secondary-btn" id="btnRetryRoom" hidden>Retry connection</button>
         <div class="proto-toggle">
           <button id="btnProtoHttps" class="active">HTTPS (Motion + Gyro)</button>
           <button id="btnProtoHttp">HTTP (Touch Flick)</button>
@@ -160,14 +163,15 @@
     </div>
   </div>
 
+  <dialog id="pauseMenu" aria-labelledby="pauseTitle"><h2 id="pauseTitle">Match paused</h2><button id="pauseResume" class="primary-btn">Resume match</button><button id="pauseSettings" class="secondary-btn">Match settings</button><button id="pauseRestart" class="secondary-btn">Restart match</button><a href="../index.html" class="home-link">Exit to Rod Space</a></dialog>
   <script src="../assets/vendor/three-r128.min.js"></script>
   <script src="../party-lan.js"></script>
-  <script src="transport.js"></script>
+  <script src="transport.js?v=2"></script>
   <script src="court-3d.js"></script>
   <script src="qr.js"></script>
   <script src="audio.js"></script>
-  <script src="tennis.js"></script>
-  <script src="host.js"></script>
+  <script src="tennis.js?v=2"></script>
+  <script src="host.js?v=2"></script>
 <script defer src="../rod-space-playtime.js" data-game="tennis"></script>
 </body>
 </html>

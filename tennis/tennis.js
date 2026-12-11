@@ -252,6 +252,7 @@
     }
 
     _setupServe() {
+      for(const p of Object.values(this.players)){p.hitCooldown=0;p.pendingSwing=null;p.swingBufferTimer=0;p.swingAnim=0;p.moveInput=0;}
       const srv = this.score.server;
       const rcv = srv === 1 ? 2 : 1;
       const totalPts = this.score.p1Points + this.score.p2Points;

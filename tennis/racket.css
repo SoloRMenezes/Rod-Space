@@ -361,3 +361,12 @@ input:focus {
   border-color: rgba(198, 255, 43, 0.5);
   color: var(--accent);
 }
+
+:root{--bg:#183530;--card:#203c36;--border:#526f65;--text:#f4f4e9;--muted:#c0d0c8;--accent:#d9ec76;--p1:#74c9d1;--p2:#f5a589;--player:#74c9d1}
+html,body{background:var(--bg);touch-action:auto;user-select:auto;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.brand{text-align:left}.brand h1{background:none;color:var(--text);-webkit-text-fill-color:currentColor;font-size:30px;line-height:1.1;letter-spacing:-.03em}.brand p{margin-top:10px;font-size:14px;line-height:1.5}
+.join-screen{max-width:420px;width:100%;margin:auto;gap:24px;min-height:0;overflow:auto;justify-content:center}.card{border-radius:8px;padding:20px;box-shadow:none}.card label{font-size:12px;letter-spacing:.02em}.card input{background:#172c2a;border-color:#526f65;border-radius:5px;min-height:50px;color:var(--text);font-size:16px}.card .code-input{font-size:28px;letter-spacing:.18em}
+.btn-primary{background:var(--accent);color:#172c2a;border-radius:6px;min-height:52px;font-weight:750}.btn-primary:disabled{opacity:.65;cursor:wait}.error-box{color:#ffd2c9}.racket-pad{background:#203c36;border-color:#526f65;touch-action:none;user-select:none;min-height:0}.top-bar,.sensor-btn,.small-btn,.ctrl-btn,.serve-banner{border-radius:6px;box-shadow:none}.sensor-btn,.small-btn,.ctrl-btn{min-height:44px;cursor:pointer}.serve-action{background:var(--accent);color:#172c2a}.ctrl-btn:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#joinStatus{font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}.bottom-controls{gap:6px}.racket-screen{min-height:0}.racket-svg-wrap{max-height:70%}.racket-pad svg{max-height:100%}
+@media(max-height:520px){.join-screen{justify-content:flex-start}.racket-svg-wrap{max-height:45%}.app{padding:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Phone Racket — Court Pulse Tennis</title>
-  <link rel="stylesheet" href="racket.css" />
+  <link rel="stylesheet" href="racket.css?v=2" />
 </head>
 <body>
   <div class="app">
@@ -12,20 +12,21 @@
     <section class="join-screen" id="joinScreen">
       <div class="brand">
         <h1>Court Pulse Racket</h1>
-        <p>Hold your phone like a tennis racket — swing or flick to play!</p>
+        <p>Use your phone as a racket, over the internet.</p>
       </div>
 
       <div class="card">
         <div class="error-box" id="joinError"></div>
         <label>
           Room Code (from TV/Laptop)
-          <input id="inputRoom" class="code-input" maxlength="6" placeholder="ABCD" autocomplete="off" />
+          <input id="inputRoom" class="code-input" maxlength="6" placeholder="ABC123" autocomplete="off" />
         </label>
         <label>
           Your Name
           <input id="inputName" maxlength="16" placeholder="Player 1" />
         </label>
-        <button class="btn-primary" id="btnJoin">CONNECT RACKET</button>
+        <button class="btn-primary" id="btnJoin">Connect racket</button>
+        <p id="joinStatus" role="status">Enter your court’s current room code.</p>
       </div>
     </section>
 
@@ -113,8 +114,8 @@
   </div>
 
   <script src="../party-lan.js"></script>
-  <script src="transport.js"></script>
+  <script src="transport.js?v=2"></script>
   <script src="audio.js"></script>
-  <script src="racket.js"></script>
+  <script src="racket.js?v=2"></script>
 </body>
 </html>

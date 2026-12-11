@@ -19,3 +19,12 @@ button{min-height:44px}.room-badge{min-height:44px}.dot.online,.serve-pip.active
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 [hidden]{display:none!important}
+
+.pause-button{background:#d9ec76!important;color:#172c2a!important;border-color:#d9ec76!important;font-weight:800}.pause-button:hover{background:#e8f4a8!important}
+#pauseMenu{position:fixed;inset:0;margin:auto;padding:28px;width:min(350px,calc(100vw - 32px));border:1px solid #42605a;border-radius:12px;background:#172c2a;color:#f4f4e9}
+#pauseMenu[open]{display:flex;flex-direction:column;gap:12px}#pauseMenu::backdrop{background:#10231fd9}
+#pauseTitle{font-size:25px;margin-bottom:12px}#pauseMenu .home-link{background:transparent}
+#pairStatus{font-size:13px;color:#c0d0c8;line-height:1.45;overflow-wrap:anywhere}
+.setup-card .title-row h1{background:none;color:#f4f4e9;-webkit-text-fill-color:currentColor}
+.qr-panel .phone-url{overflow-wrap:anywhere;width:100%;word-break:normal}
+@media(max-width:650px){.hud-actions{justify-content:space-between}.hud-actions .room-badge{display:none}.hud-actions .home-link,.hud-actions .pill-btn{flex:1;white-space:nowrap;min-width:0}.hud-bottom{bottom:8px}}
