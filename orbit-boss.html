@@ -65,15 +65,15 @@
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
-  <div style="letter-spacing:4px">BOSS <span id="lvl" class="stat">1</span> · <span id="pattern">RADIAL</span> · SHIELDS <span id="scr" class="stat">3</span></div>
+  <div style="letter-spacing:4px"><span id="pattern">SPOREHEART</span> · LEVEL <span id="lvl" class="stat">1</span> · SHIELDS <span id="scr" class="stat">3</span></div>
   <div id="hp-container"><div id="hp-bar"></div></div>
 </div>
 <button id="openBossMenu" type="button" hidden>Bosses</button>
 <div id="centerMsg" role="dialog" aria-modal="true" aria-label="Boss selection">
   <main id="menuPanel">
     <header class="orbit-heading">
-      <div><h1>ORBIT BOSS</h1><p>Tap or Space to reverse direction. Your ship fires automatically.</p></div>
-      <div><button id="resumeRun" class="menu-action" hidden>Resume</button> <button id="playCampaign" class="menu-action primary">Play all 20</button></div>
+      <div><h1>ORBIT BOSS</h1><p>Choose a boss. Survive its increasingly difficult levels. Tap or Space to reverse.</p></div>
+      <div><button id="resumeRun" class="menu-action" hidden>Resume</button> <button id="playCampaign" class="menu-action primary">Boss rush</button></div>
     </header>
     <p id="msg" role="status" hidden></p>
     <section id="bossDossier" aria-label="Selected boss">
@@ -87,7 +87,7 @@
 
 <script>
 const canvas=document.getElementById("game"), ctx=canvas.getContext("2d");
-const state={w:0,h:0,lvl:1,running:false,started:false,time:0,cx:0,cy:0,mobile:false,scale:1};
+const state={w:0,h:0,lvl:1,bossId:1,running:false,started:false,time:0,cx:0,cy:0,mobile:false,scale:1};
 const player={ang:0, r:200, maxRadius:200, currentSpeed:0.8, dir:1, lastShot:0};
 const boss={hp:50, maxHp:50, r:50, fireT:0, hue:282};
 const bullets=[], stars=[], lasers=[], hearts=[];
@@ -113,19 +113,23 @@ const BOSS_TYPES=[
  ["Gatekeeper","A rotating ring with a narrow safe opening",245,12,-.14],
  ["Rupture","Alternates a ring, spiral, pincer and splitting burst",305,10,.22]
 ];
-const bossType=()=>BOSS_TYPES[state.lvl-1]||BOSS_TYPES[0];
+const bossType=()=>BOSS_TYPES[state.bossId-1]||BOSS_TYPES[0];
+function difficulty(level=state.lvl){
+    const d=Math.max(0,level-1),growth=Math.log2(1+d*.18);
+    return {hp:24+Math.round(d*5+growth*4),speed:1+Math.min(.85,growth*.22),interval:Math.max(.66,1.9/(1+growth*.36)),density:Math.min(5,Math.floor(growth)),beam:Math.max(.55,1-growth*.08)};
+}
 function signatureAttack(px,py){
-    const l=state.lvl,n=boss.volley++,angle=state.time*.68+n*.21;
-    const aim=Math.atan2(py-state.cy,px-state.cx),speed=player.maxRadius*(.65+l*.035);
+    const l=state.bossId,n=boss.volley++,angle=state.time*.68+n*.21,d=difficulty();
+    const aim=Math.atan2(py-state.cy,px-state.cx),speed=player.maxRadius*.78*d.speed;
     const shot=(a,s=1,kind="spore",extra={})=>spawnAlienShot(a,speed*s,kind,extra);
     const ring=(count,start=angle,s=1,kind="spore",extra={})=>{
-        for(let i=0;i<count;i++)shot(start+i*Math.PI*2/count,s,kind,extra);
+        count+=d.density;for(let i=0;i<count;i++)shot(start+i*Math.PI*2/count,s,kind,extra);
     };
     const fan=(count,center,spread,s=1,kind="spore",extra={})=>{
-        for(let i=0;i<count;i++)shot(center+(i-(count-1)/2)*spread,s,kind,extra);
+        count+=Math.floor(d.density/2)*2;for(let i=0;i<count;i++)shot(center+(i-(count-1)/2)*spread,s,kind,extra);
     };
     const gapRing=(count,center,skip,s=1)=>{
-        for(let i=skip;i<count;i++)shot(center+(i-(count+skip-1)/2)*Math.PI*2/count,s);
+        count+=d.density;for(let i=skip;i<count;i++)shot(center+(i-(count+skip-1)/2)*Math.PI*2/count,s);
     };
     const egg=(a,s=.55)=>shot(a,s,"egg",{r:state.mobile?8.5:12,splitAt:player.r*.5,curve:.04,wobble:.04});
     switch(l){
@@ -134,17 +138,17 @@ function signatureAttack(px,py){
       case 3:fan(3,aim,.30,1.15,"seeker",{homingFor:.45,wobble:.06});ring(4,angle,.7);break;
       case 4:for(let i=0;i<4;i++)fan(2,angle+i*Math.PI/2,.12,1.02);break;
       case 5:ring(7,angle);ring(5,angle+.36,.55,"larva",{curve:.28});break;
-      case 6:for(let i=0;i<8;i++)shot(angle+i*.48,.86,"helix",{curve:n%2?.55:-.55});break;
+      case 6:for(let i=0;i<8+d.density;i++)shot(angle+i*.48,.86,"helix",{curve:n%2?.55:-.55});break;
       case 7:fan(5,angle,.20,1.04);fan(5,angle+Math.PI,.20,.88,"larva");break;
       case 8:fan(4,aim+player.dir*.72,.17,1.32,"seeker",{homingFor:.28});ring(4,angle,.6);break;
       case 9:ring(6,angle,.90,"helix",{curve:.56});ring(6,angle+.52,.70,"helix",{curve:-.56});break;
       case 10:for(let i=0;i<3;i++)fan(3,angle+i*2*Math.PI/3,.16,.76+i*.18);break;
       case 11:ring(10,angle,.85,"helix",{curve:n%2?1.08:-1.08,wobble:.35,wobbleSpeed:6});break;
-      case 12:for(let i=0;i<9;i++)shot(aim+(i-4)*.36,.62+(i%3)*.18,"seeker",{homingFor:.9,curve:0,wobble:.05});break;
+      case 12:for(let i=0;i<9+d.density;i++)shot(aim+(i-(8+d.density)/2)*.36,.62+(i%3)*.18,"seeker",{homingFor:.9,curve:0,wobble:.05});break;
       case 13:fan(11,angle+(n%2)*Math.PI,.24,1.04);break;
       case 14:ring(7,angle,.48,"larva");ring(7,angle+.09,1.22);break;
       case 15:egg(aim);egg(aim+1.6);egg(aim-1.6);ring(6,angle,.76);break;
-      case 16:for(let i=0;i<4;i++)for(let j=0;j<3;j++)shot(angle+i*Math.PI/2+j*.12,.57+j*.24,"helix",{curve:.36});break;
+      case 16:for(let i=0;i<4;i++)for(let j=0;j<3+Math.floor(d.density/2);j++)shot(angle+i*Math.PI/2+j*.12,.57+j*.20,"helix",{curve:.36});break;
       case 17:fan(4,aim-.78,.13,1.15,"seeker",{curve:.85,homingFor:.32});fan(4,aim+.78,.13,1.15,"seeker",{curve:-.85,homingFor:.32});break;
       case 18:ring(11,angle,.38,"shard",{accel:1.75,curve:.12,wobble:0});break;
       case 19:gapRing(17,angle+(n%2)*1.2,3,.94);break;
@@ -183,25 +187,39 @@ function generateStars(){
 
 addEventListener("resize",resize); resize();
 
-let selectedBoss=1,runMode="campaign",runStart=1,canResume=false;
+let selectedBoss=1,runMode="endless",runStart=1,canResume=false;
+const bestLevels=(()=>{try{const v=JSON.parse(localStorage.getItem("orbitBoss.bestLevels.v1")||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}})();
+function recordClear(){
+    const id=state.bossId;
+    bestLevels[id]=Math.max(Number(bestLevels[id])||0,state.lvl);
+    try{localStorage.setItem("orbitBoss.bestLevels.v1",JSON.stringify(bestLevels))}catch{}
+}
+function advanceLevel(){
+    recordClear();
+    if(runMode==="campaign"){
+        if(state.bossId>=BOSS_TYPES.length){completeGame();return;}
+        state.bossId++;state.lvl=1;
+    }else state.lvl++;
+    initLevel(false);
+}
 const menu=document.getElementById("centerMsg"),menuButton=document.getElementById("openBossMenu"),message=document.getElementById("msg"),resume=document.getElementById("resumeRun");
 function setMenu(open){
     menu.classList.toggle("hidden",!open);
     document.documentElement.classList.toggle("menu-open",open);
     menuButton.hidden=open;
     resume.hidden=!canResume;
-    if(open){menu.scrollTop=0;document.getElementById("playCampaign").focus({preventScroll:true});}
+    if(open){menu.scrollTop=0;document.getElementById("fightBoss").focus({preventScroll:true});}
     else if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
 }
-function startRun(level=1,mode="campaign"){
-    state.lvl=level;state.time=0;state.won=false;state.started=true;state.running=true;
-    runMode=mode;runStart=level;canResume=false;
+function startRun(bossId=selectedBoss,mode="endless"){
+    state.bossId=bossId;state.lvl=1;state.time=0;state.won=false;state.started=true;state.running=true;
+    runMode=mode;runStart=bossId;canResume=false;
     player.lastShot=0;player.ang=0;player.dir=1;shields=3;initLevel(false);
     message.hidden=true;setMenu(false);
 }
 function openMenu(text="",paused=false){
     state.running=false;canResume=paused;
-    selectedBoss=state.lvl;selectBoss(selectedBoss);
+    selectedBoss=state.bossId;selectBoss(selectedBoss);
     message.textContent=text;message.hidden=!text;
     setMenu(true);
 }
@@ -209,8 +227,8 @@ function handleInteraction(){
     if(state.running){player.dir*=-1;return;}
     if(menu.classList.contains("hidden"))startRun(runStart,runMode);
 }
-document.getElementById("playCampaign").addEventListener("click",()=>startRun());
-document.getElementById("fightBoss").addEventListener("click",()=>startRun(selectedBoss,"single"));
+document.getElementById("playCampaign").addEventListener("click",()=>startRun(1,"campaign"));
+document.getElementById("fightBoss").addEventListener("click",()=>startRun(selectedBoss,"endless"));
 resume.addEventListener("click",()=>{if(canResume){canResume=false;state.running=true;setMenu(false);}});
 menuButton.addEventListener("click",()=>openMenu("",true));
 addEventListener("keydown",e=>{
@@ -221,9 +239,10 @@ addEventListener("keydown",e=>{
 });
 addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")keyLocked=false;});
 canvas.addEventListener("pointerdown",handleInteraction);
+canvas.addEventListener("touchend",e=>e.preventDefault(),{passive:false});
 
 function initLevel(preserveEnemyShots=false){
-    boss.maxHp = 18 + state.lvl*6; boss.hp = boss.maxHp;boss.volley=0;
+    boss.maxHp = difficulty().hp; boss.hp = boss.maxHp;boss.volley=0;
     if(preserveEnemyShots){
         // Enemy hazards remain live between bosses; remove only player shots so
         // the next boss cannot take damage from bullets fired at the last one.
@@ -234,7 +253,7 @@ function initLevel(preserveEnemyShots=false){
     boss.attackDelay=1.5;
     boss.fireT=-1;
     boss.aimT=0;
-    boss.laserT=state.lvl>=4?1.4:99;
+    boss.laserT=[4,7,10].includes(state.bossId)?1.4:Infinity;
     boss.specialT=2.2;
     boss.spiralShots=0;
     boss.spiralIndex=0;
@@ -258,7 +277,7 @@ function update(dt){
     state.time += dt; invincible=Math.max(0,invincible-dt);
     // Rotation begins deliberately slow and rises through all twenty bosses.
     // The player's automatic firing interval remains fixed at 0.22 seconds.
-    player.currentSpeed = (.78 + (state.lvl-1)*.065) * (state.mobile?1.08:1);
+    player.currentSpeed = (.78 + Math.min(.60,Math.log2(state.lvl)*.10)) * (state.mobile?1.08:1);
     player.ang += (player.currentSpeed * player.dir) * dt;
     player.r = player.maxRadius * (state.mobile?.93:.85);
 
@@ -275,58 +294,12 @@ function update(dt){
     const bossCanAttack=boss.attackDelay===0;
 
     boss.fireT += dt;
-    if(bossCanAttack && boss.fireT > Math.max(0.58, 2.0 - state.lvl*0.1)){
+    if(bossCanAttack && boss.fireT > difficulty().interval){
         boss.fireT = 0;
         signatureAttack(px,py);
     }
 
-    // From boss 3 onward, aimed shots punish reversing at the same point every time.
-    boss.aimT += dt;
-    if(bossCanAttack && state.lvl>=3 && boss.aimT>Math.max(1.15,3-state.lvl*.12)){
-        boss.aimT=0;
-        const a=Math.atan2(py-state.cy,px-state.cx);
-        const spread=Math.min(.34,(state.lvl-3)*.035);
-        const offsets=state.lvl>=9?[-spread,0,spread]:state.lvl>=5?[-spread,spread]:[0];
-        offsets.forEach(offset=>{
-            const speed=player.maxRadius*(.95+state.lvl*.025);
-            spawnAlienShot(a+offset,speed,"seeker",{homingFor:.72,curve:offset*.32,wobble:.08,r:state.mobile?4:6});
-        });
-    }
-
-    // Boss 6 adds a sustained spiral barrage. It returns more often and lasts
-    // longer on later bosses, so post-5 levels do not loop back to boss 1.
-    if(state.lvl>=6){
-        boss.specialT-=dt;
-        if(bossCanAttack && boss.specialT<=0 && boss.spiralShots===0){
-            boss.spiralShots=Math.min(34,12+state.lvl*2);
-            boss.spiralIndex=0;
-            boss.specialT=Math.max(3.8,7-state.lvl*.18);
-        }
-        if(bossCanAttack && boss.spiralShots>0){
-            boss.spiralShotT-=dt;
-            if(boss.spiralShotT<=0){
-                boss.spiralShotT=.105;
-                const a=state.time*1.6+boss.spiralIndex*.43;
-                const speed=player.maxRadius*(.72+state.lvl*.025);
-                spawnAlienShot(a,speed,"helix",{curve:.34*(boss.spiralIndex%2?1:-1),wobble:.2});
-                boss.spiralIndex++;
-                boss.spiralShots--;
-            }
-        }
-    }
-
-    // Boss 15+ launches heavy rounds that split halfway to the orbit.
-    if(state.lvl>=15){
-        boss.heavyT-=dt;
-        if(bossCanAttack && boss.heavyT<=0){
-            boss.heavyT=Math.max(2.1,4.3-(state.lvl-15)*.22);
-            const a=Math.atan2(py-state.cy,px-state.cx);
-            const speed=player.maxRadius*.48;
-            spawnAlienShot(a,speed,"egg",{r:state.mobile?8.5:12,splitAt:player.r*.5,curve:.04,wobble:.04});
-        }
-    }
-
-    // Every third boss shoots one recoverable heart onto the player's orbit.
+    // Every third difficulty level offers one recoverable shield.
     if(boss.heartT>0){
         boss.heartT-=dt;
         if(boss.heartT<=0){
@@ -354,10 +327,10 @@ function update(dt){
     // A single laser sits directly on the player, then locks briefly before firing.
     // Multi-laser attacks are stationary arena dividers: the warning lines never chase.
     boss.laserT -= dt;
-    if(bossCanAttack && state.lvl>=4 && boss.laserT<=0 && lasers.length===0){
-        const count=state.lvl>=10?3:state.lvl>=7?2:1;
+    if(bossCanAttack && [4,7,10].includes(state.bossId) && boss.laserT<=0 && lasers.length===0){
+        const count=state.bossId===10?3:state.bossId===7?2:1;
         const tracking=count===1?3+Math.random()*2:1.45+Math.random()*.55;
-        const lockTime=count===1?1:.42,fireTime=count===1?.42:.62;
+        const lockTime=(count===1?1:.65)*difficulty().beam,fireTime=count===1?.42:.62;
         const baseAngle=count===1?player.ang:Math.random()*Math.PI*2;
         const offsets=count===3?[0,1.5+Math.random()*.5,3.65+Math.random()*.6]:count===2?[0,2.35+Math.random()*1.15]:[0];
         for(let i=0;i<count;i++) lasers.push({
@@ -368,7 +341,7 @@ function update(dt){
             lockTime,
             fireTime
         });
-        boss.laserT=Math.max(4.5,9-state.lvl*.22);
+        boss.laserT=Math.max(4.5,9/difficulty().speed);
     }
     for(let i=lasers.length-1;i>=0;i--){
         const l=lasers[i];
@@ -397,20 +370,21 @@ function update(dt){
         const b=bullets[i];
         if(!b.p){
             b.age=(b.age||0)+dt;
+            if(b.age>12){bullets.splice(i,1);continue;}
             let turn=(b.curve||0)+Math.sin((b.phase||0)+b.age*(b.wobbleSpeed||4))*(b.wobble||0);
             if(b.homingFor && b.age<b.homingFor){
                 const current=Math.atan2(b.vy,b.vx),target=Math.atan2(py-b.y,px-b.x);
                 const delta=Math.atan2(Math.sin(target-current),Math.cos(target-current));
                 turn+=clamp(delta,-.75,.75)*1.4;
             }
-            if(b.accel){const boost=1+b.accel*dt;b.vx*=boost;b.vy*=boost;}
+            if(b.accel){const boost=Math.min(1+b.accel*dt,Math.max(1,player.maxRadius*2.7/Math.max(1,Math.hypot(b.vx,b.vy))));b.vx*=boost;b.vy*=boost;}
             if(turn){const c=Math.cos(turn*dt),s=Math.sin(turn*dt),vx=b.vx;b.vx=vx*c-b.vy*s;b.vy=vx*s+b.vy*c;}
         }
         b.x+=b.vx*dt;b.y+=b.vy*dt;
         if(b.kind==="egg" && Math.hypot(b.x-state.cx,b.y-state.cy)>=b.splitAt){
             const base=Math.atan2(b.vy,b.vx),pieces=2+Math.floor(Math.random()*3);
             for(let piece=0;piece<pieces;piece++){
-                const spread=(piece-(pieces-1)/2)*.22,speed=player.maxRadius*(.92+state.lvl*.018);
+                const spread=(piece-(pieces-1)/2)*.22,speed=player.maxRadius*.92*difficulty().speed;
                 bullets.push({x:b.x,y:b.y,vx:Math.cos(base+spread)*speed,vy:Math.sin(base+spread)*speed,p:false,kind:"shard",age:0,phase:piece*2.1,curve:spread*.55,wobble:.1,wobbleSpeed:6,r:state.mobile?3.5:5});
             }
             bullets.splice(i,1);continue;
@@ -418,8 +392,7 @@ function update(dt){
         if(b.p && (b.x-state.cx)**2+(b.y-state.cy)**2 < boss.r**2) {
             bullets.splice(i,1);boss.hp--;
             if(boss.hp<=0){
-                if(runMode==="single"||state.lvl>=20)completeGame();
-                else{state.lvl++;initLevel(true);}
+                advanceLevel();
                 break;
             }
             continue;
@@ -441,11 +414,11 @@ function update(dt){
 }
 
 function endGame(){
-    openMenu("Run over · "+bossType()[0]+" survived.",false);
+    openMenu(bossType()[0]+" · Reached level "+state.lvl+".",false);
 }
 function completeGame(){
     state.won=true;
-    openMenu(runMode==="single"?bossType()[0]+" defeated.":"Orbit cleared · All 20 bosses defeated.",false);
+    openMenu("Boss rush cleared · All 20 bosses defeated.",false);
 }
 function drawStars(){
     ctx.fillStyle = "#fff";
@@ -470,92 +443,95 @@ function line(ctx,points,color,width=1){
     ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
     ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
 }
-function drawBoss(renderContext=ctx,level=state.lvl,radius=boss.r,cx=state.cx,cy=state.cy,preview=false){
-    const ctx=renderContext,t=preview?0.25:state.time,r=radius,damage=preview?0:clamp(1-boss.hp/boss.maxHp,0,1);
-    const spec=BOSS_TYPES[level-1],hue=spec[2]+damage*28;
-    const plates=spec[3],spin=spec[4];
-    const variant=(level-1)%5;
-    const reach=[1.36,1.20,1.47,1.31,1.40][variant];
-    const spread=[1,.72,.57,1.35,.95][variant];
-    const attack=!preview&&lasers.some(l=>l.phase==="lock"||l.phase==="fire");
-    const charge=attack?1:clamp(1-boss.attackDelay/1.5,0,1)*(.35+.65*Math.pow(Math.sin(t*2.7),2));
-    const pulse=1+Math.sin(t*2.6)*.025;
-    ctx.save();ctx.translate(cx,cy);ctx.scale(r,r);
-    ctx.lineJoin="round";ctx.lineCap="round";
-
-    // Interlocking appendages follow the breathing shell.
-    for(let i=0;i<plates;i++){
-        const a=i*TAU/plates+t*spin;
-        const bend=Math.sin(t*2+i*1.7)*.14;
-        ctx.save();ctx.rotate(a);
-        ctx.scale(reach/1.36,spread);
-        const shell=ctx.createLinearGradient(.65,-.2,1.35,.2);
-        shell.addColorStop(0,`hsl(${hue+8},42%,16%)`);
-        shell.addColorStop(.45,`hsl(${hue+23},55%,34%)`);
-        shell.addColorStop(1,`hsl(${hue+12},62%,21%)`);
-        path(ctx,[[.65,-.17],[.91,-.23],[1.24,-.11+bend],[1.42,.03+bend],[1.20,.14+bend],[.91,.22],[.65,.14]],shell,`hsl(${hue+30},75%,50%)`,.019);
-        path(ctx,[[.91,-.14],[1.23,-.07+bend],[1.32,.025+bend],[1.12,.025+bend]],`hsla(${hue+55},90%,68%,.23)`);
-        line(ctx,[[1.05,-.13+bend*.5],[1.13,.02+bend*.7],[1.06,.12+bend*.5]],`hsla(${hue+58},85%,67%,.7)`,.025);
-        ellipse(ctx,1.36,.025+bend,.035,.035,`hsl(${hue+60},95%,76%)`);
-        ctx.restore();
+function drawBoss(renderContext=ctx,id=state.bossId,radius=boss.r,cx=state.cx,cy=state.cy,preview=false){
+    const c=renderContext,t=preview?.25:state.time,h=BOSS_TYPES[id-1][2],hurt=preview?0:clamp(1-boss.hp/boss.maxHp,0,1);
+    const spin=t*BOSS_TYPES[id-1][4],aim=preview?-.35:player.ang;
+    const dark=`hsl(${h},45%,12%)`,mid=`hsl(${h},55%,34%)`,light=`hsl(${h+18},80%,67%)`,hot=`hsl(${h+42},90%,78%)`;
+    c.save();c.translate(cx,cy);c.scale(radius,radius);c.lineJoin="round";c.lineCap="round";
+    function poly(points,fill=mid,stroke=light,w=.025){path(c,points,fill,stroke,w)}
+    function disk(x,y,rx,ry,fill=mid,stroke=light,w=.025){ellipse(c,x,y,rx,ry,fill,stroke,w)}
+    function ray(points,color=light,w=.035){line(c,points,color,w)}
+    function ring(r,color=light,w=.04){disk(0,0,r,r,null,color,w)}
+    function orb(x=0,y=0,r=.85,hue=h){
+        const g=c.createRadialGradient(x-r*.30,y-r*.32,r*.06,x,y,r);
+        g.addColorStop(0,`hsl(${hue+28},72%,61%)`);
+        g.addColorStop(.42,`hsl(${hue+8},60%,32%)`);g.addColorStop(1,`hsl(${hue},52%,8%)`);
+        disk(x,y,r,r,g,light,.026);
     }
-
-    // The main shell retains the circular collision footprint.
-    ctx.save();ctx.scale(pulse,pulse);
-    if(variant===1){ellipse(ctx,0,0,1.12,1.12,null,`hsla(${hue+42},78%,63%,.65)`,.036);}
-    const core=ctx.createRadialGradient(-.27,-.32,.05,0,0,1);
-    core.addColorStop(0,`hsl(${hue+22},58%,40%)`);
-    core.addColorStop(.52,`hsl(${hue+10},53%,23%)`);
-    core.addColorStop(1,`hsl(${hue},48%,9%)`);
-    ellipse(ctx,0,0,1,1,core,`hsl(${hue+32},72%,58%)`,.027);
-    ellipse(ctx,0,0,.91,.91,null,`hsla(${hue+65},80%,72%,.23)`,.018);
-    for(let i=0;i<plates;i++){
-        ctx.save();ctx.rotate(i*TAU/plates+t*spin);
-        const armor=ctx.createLinearGradient(.4,-.23,.9,.28);
-        armor.addColorStop(0,`hsl(${hue+12},42%,18%)`);
-        armor.addColorStop(.42,`hsl(${hue+32},43%,42%)`);
-        armor.addColorStop(1,`hsl(${hue+10},52%,17%)`);
-        path(ctx,[[.46,-.20],[.70,-.28],[.92,-.16],[.98,0],[.88,.18],[.67,.24],[.46,.14],[.55,0]],armor,`hsl(${hue+30},66%,48%)`,.016);
-        path(ctx,[[.61,-.18],[.80,-.18],[.89,-.06],[.72,-.09]],`hsla(${hue+65},76%,80%,.34)`);
-        line(ctx,[[.58,.11],[.72,.17],[.86,.09]],`hsla(${hue+4},70%,6%,.8)`,.025);
-        ellipse(ctx,.82,0,.044,.052,`hsl(${hue+54},90%,${50+charge*26}%)`);
-        if(level>=6){
-            line(ctx,[[.58,-.12],[.67,-.05],[.79,-.08]],`hsl(${hue+70},85%,70%)`,.017);
-        }
-        ctx.restore();
+    function repeat(n,fn,offset=spin){for(let i=0;i<n;i++){c.save();c.rotate(offset+i*TAU/n);fn(i);c.restore()}}
+    function polygon(n,r=1,rotation=-Math.PI/2){return Array.from({length:n},(_,i)=>[Math.cos(rotation+i*TAU/n)*r,Math.sin(rotation+i*TAU/n)*r])}
+    function eye(x=0,y=0,rx=.42,ry=.23){
+        c.save();c.translate(x,y);c.rotate(aim);disk(0,0,rx,ry,"#dcebbf",dark,.045);disk(rx*.22,0,rx*.26,ry*.87,"#0a1421");disk(rx*.31,-ry*.35,rx*.075,rx*.075,"#fff");c.restore()
     }
-    if(variant===2||variant===4){
-        for(let i=0;i<plates;i++){
-            ctx.save();ctx.rotate(i*TAU/plates-t*spin*.6);
-            path(ctx,[[.68,-.08],[.43,-.14],[.33,0],[.43,.14],[.68,.08]],`hsl(${hue+20},52%,29%)`,`hsl(${hue+55},72%,52%)`,.014);
-            ctx.restore();
-        }
+    function vent(x,y,r=.09){disk(x,y,r,r,dark,light,.016);disk(x,y,r*.4,r*.4,hot,null)}
+    switch(id){
+      case 1: // Living spore colony
+        repeat(7,i=>{const sway=Math.sin(t*2+i)*.15;c.beginPath();c.moveTo(.55,0);c.bezierCurveTo(.8,-.25,1.3,sway-.16,1.34,sway);c.strokeStyle=mid;c.lineWidth=.21;c.stroke();c.lineWidth=.045;c.strokeStyle=light;c.stroke();disk(1.31,sway,.13,.13,hot,mid);});
+        orb();repeat(6,()=>disk(.69,0,.13,.19,mid,light));eye();break;
+      case 2: // Gyroscope
+        orb(0,0,.62);ring(.85,mid,.13);ring(1.18,light,.055);
+        repeat(4,()=>{poly([[.67,-.13],[1.28,-.10],[1.35,.10],[.67,.13]],mid);vent(1.12,0,.08)});
+        c.save();c.rotate(-spin*2);disk(0,0,.99,.38,null,hot,.065);c.restore();disk(0,0,.26,.26,hot,light);break;
+      case 3: // Predator with mandibles
+        c.rotate(aim);poly([[-1,-.38],[-.65,-.84],[.27,-.63],[.81,-.29],[1.17,0],[.81,.29],[.27,.63],[-.65,.84],[-1,.38]],mid);
+        for(const y of [-1,1]){poly([[.18,y*.37],[.85,y*.58],[1.42,y*.18],[.99,y*.13],[.48,y*.13]],dark,light);ray([[.32,y*.33],[.85,y*.40]],hot,.06)}
+        disk(.15,0,.4,.29,dark,light);disk(.27,0,.16,.17,hot,null);break;
+      case 4: // Artillery cross
+        repeat(4,()=>{poly([[.22,-.26],[1.15,-.29],[1.37,-.13],[1.37,.13],[1.15,.29],[.22,.26]],mid);poly([[.76,-.10],[1.38,-.1],[1.38,.1],[.76,.10]],dark);disk(1.37,0,.06,.10,hot,null)});
+        poly(polygon(4,.72),dark);poly(polygon(4,.43),light);poly(polygon(4,.19),hot,null);break;
+      case 5: // Resonator shell
+        orb();ring(1.02,light,.08);ring(.74,dark,.11);ring(.48,light,.04);
+        repeat(5,()=>{disk(1.01,0,.25,.16,mid,light);ray([[.78,-.1],[.99,0],[.78,.1]],hot,.03)});
+        c.save();c.rotate(spin);poly(polygon(5,.40),dark,light);c.restore();break;
+      case 6: // Twin spiral rotor
+        repeat(2,()=>{c.beginPath();c.moveTo(.12,.06);c.bezierCurveTo(.85,-.68,1.48,-.10,1.26,.66);c.bezierCurveTo(.69,.17,.58,.35,.12,.06);c.fillStyle=mid;c.fill();c.strokeStyle=light;c.lineWidth=.03;c.stroke();ray([[.48,-.14],[.92,-.10],[1.25,.25]],hot,.045)});
+        orb(0,0,.49);disk(0,0,.23,.23,hot,dark);break;
+      case 7: // Two opposing jaws
+        repeat(2,()=>{poly([[.08,-.29],[.56,-.63],[1.23,-.52],[1.34,-.16],[.73,-.22],[.55,.14],[.73,.22],[1.34,.16],[1.23,.52],[.56,.63],[.08,.29]],mid);ray([[.69,-.32],[1.18,-.34]],hot,.055);ray([[.69,.32],[1.18,.34]],hot,.055)});
+        disk(0,0,.40,.4,dark,light);disk(0,0,.15,.15,hot,null);break;
+      case 8: // Arrowhead interceptor
+        c.rotate(aim);poly([[1.28,0],[.24,-.58],[-.63,-.94],[-.92,-.65],[-.42,-.22],[-1.1,0],[-.42,.22],[-.92,.65],[-.63,.94],[.24,.58]],mid);
+        poly([[.95,0],[.07,-.24],[-.35,0],[.07,.24]],dark,hot);disk(.25,0,.16,.1,hot,null);ray([[-.62,-.54],[-.25,-.32]],light,.07);ray([[-.62,.54],[-.25,.32]],light,.07);break;
+      case 9: // Counter-rotating tidal rings
+        orb(0,0,.56);repeat(5,()=>{c.beginPath();c.arc(0,0,1.06,-.48,.15);c.strokeStyle=light;c.lineWidth=.24;c.stroke();disk(1.06,0,.14,.14,mid,hot)});
+        repeat(5,()=>{c.beginPath();c.arc(0,0,.77,-.32,.19);c.strokeStyle=mid;c.lineWidth=.17;c.stroke()},-spin*1.6);disk(0,0,.2,.2,hot,null);break;
+      case 10: // Triangular prism
+        c.rotate(spin);poly(polygon(3,1.23),mid,light,.055);poly(polygon(3,.86,Math.PI/2),dark,hot);poly(polygon(3,.46),light,dark);
+        repeat(3,()=>{vent(0,-.96,.14)},0);disk(0,0,.13,.13,hot,null);break;
+      case 11: // Drill / corkscrew
+        repeat(3,()=>{poly([[.17,-.2],[.54,-.58],[1.34,-.20],[.75,.12],[.45,.64],[.23,.27]],mid);ray([[.48,-.32],[.92,-.22],[1.15,-.18]],hot,.06)});
+        poly(polygon(6,.65),dark,light);ring(.43,light,.11);poly(polygon(3,.29,spin),hot,null);break;
+      case 12: // Hive cluster
+        orb(0,0,.53);repeat(6,i=>{c.translate(.78,0);poly(polygon(6,.40),mid,light);disk(0,0,.18,.18,dark,hot);disk(0,0,.07,.07,hot,null)},spin);
+        disk(0,0,.30,.30,dark,light);eye(0,0,.26,.13);break;
+      case 13: // Crescent
+        c.rotate(spin);c.beginPath();c.arc(0,0,1.13,-1.24,Math.PI*2-1.24);c.arc(.5,0,.86,Math.PI*2-1.24,-1.24,true);c.closePath();c.fillStyle=mid;c.fill("evenodd");c.strokeStyle=light;c.lineWidth=.035;c.stroke();
+        disk(-.36,0,.51,.51,dark,light);eye(-.36,0,.33,.18);repeat(5,()=>{vent(.9,0,.065)},0);break;
+      case 14: // Wave turbine
+        repeat(5,()=>{c.beginPath();c.moveTo(.3,-.25);c.quadraticCurveTo(.8,-.8,1.29,-.15);c.quadraticCurveTo(.78,-.09,.60,.59);c.quadraticCurveTo(.29,.26,.3,-.25);c.fillStyle=mid;c.fill();c.strokeStyle=light;c.lineWidth=.035;c.stroke();ray([[.61,-.32],[.94,-.29],[1.12,-.16]],hot,.04)});
+        ring(.51,dark,.20);disk(0,0,.43,.43,mid,light);disk(0,0,.18,.18,hot,null);break;
+      case 15: // Broodmother, egg sacs
+        orb(0,0,.76);repeat(7,()=>{disk(.91,0,.37,.25,mid,light);disk(.96,0,.20,.14,hot,dark);ray([[.65,-.11],[.87,0],[.65,.11]],dark,.04)});
+        eye(0,0,.39,.24);break;
+      case 16: // Pinwheel blades
+        repeat(4,()=>{poly([[.14,-.27],[.75,-.53],[1.4,-.17],[.97,.10],[.55,.51],[.22,.25]],mid,light);poly([[.55,-.24],[1.23,-.17],[.8,.03]],hot,null)});
+        poly(polygon(4,.48,spin),dark,light);vent(0,0,.23);break;
+      case 17: // Crab / pincers
+        c.rotate(aim);orb(0,0,.73);
+        for(const side of [-1,1]){poly([[-.44,side*.44],[.04,side*.91],[.71,side*1.06],[1.29,side*.65],[.84,side*.30],[.68,side*.59],[.28,side*.64]],mid,light);ray([[.72,side*.87],[1.1,side*.64]],hot,.065);disk(.15,side*.25,.13,.15,hot,dark)}
+        poly([[.20,-.26],[.71,0],[.20,.26]],dark,light);break;
+      case 18: // Burning comet crystal
+        c.rotate(spin);repeat(5,()=>{poly([[.42,-.12],[1.40,0],[.42,.12]],mid,light);poly([[.66,-.045],[1.28,0],[.66,.045]],hot,null)});
+        poly(polygon(5,.87),mid,light);poly(polygon(5,.60,.2),dark,hot);poly(polygon(5,.32,-.4),hot,null);break;
+      case 19: // Segmented gate
+        repeat(12,i=>{if(i===0||i===1)return;c.beginPath();c.arc(0,0,1.14,-.21,.21);c.strokeStyle=mid;c.lineWidth=.25;c.stroke();c.strokeStyle=light;c.lineWidth=.035;c.stroke();vent(1.14,0,.07)});
+        poly(polygon(8,.73,spin),dark,light);ring(.46,light,.055);poly(polygon(4,.28,spin),hot,null);break;
+      case 20: // Fractured, multi-core entity
+        repeat(6,i=>{c.translate(.78,0);poly(polygon(3,.63,spin+i*.22),mid,light,.04);disk(0,0,.13,.13,hot,dark)});
+        orb(0,0,.60);repeat(3,()=>{disk(.32,0,.14,.14,hot,dark)},-spin);poly(polygon(3,.18,spin),dark,hot);break;
     }
-    const cavity=ctx.createRadialGradient(0,0,.12,0,0,.57);
-    cavity.addColorStop(0,`hsl(${hue+12},54%,12%)`);
-    cavity.addColorStop(.78,`hsl(${hue+7},40%,9%)`);
-    cavity.addColorStop(1,`hsl(${hue+45},70%,45%)`);
-    ellipse(ctx,0,0,.59,.59,cavity,`hsl(${hue+45},80%,58%)`,.027);
-    ctx.save();ctx.rotate(preview?-.4:player.ang);
-    const blink=preview?1:Math.max(.08,Math.min(1,Math.sin(t*.78+1)*18+17));
-    ctx.scale(1,blink);
-    const eye=ctx.createRadialGradient(.12,-.09,.025,0,0,.40);
-    eye.addColorStop(0,"#fff9ce");eye.addColorStop(.42,attack?"#ffbb75":"#c3efaa");
-    eye.addColorStop(1,attack?"#b63c75":"#608f7b");
-    ctx.beginPath();ctx.moveTo(-.39,0);ctx.quadraticCurveTo(-.06,-.34,.40,0);
-    ctx.quadraticCurveTo(-.06,.34,-.39,0);ctx.closePath();
-    ctx.fillStyle=eye;ctx.fill();ctx.strokeStyle="#100f24";ctx.lineWidth=.024;ctx.stroke();
-    if(variant===3){
-        ellipse(ctx,.10,0,.17,.13,"#261335");
-        path(ctx,[[.09,-.10],[.21,0],[.09,.10],[-.015,0]],"#080b19");
-    }else{
-        ellipse(ctx,.14,0,variant===4?.17:.13,.18,"#261335");
-        ellipse(ctx,.16,0,variant===4?.105:.061,.14,"#080b19");
-    }
-    ellipse(ctx,.185,-.067,.037,.037,"#fffbea");
-    ctx.restore();
-    ctx.restore();
-    ctx.restore();
+    if(!preview&&hurt>.45){c.globalAlpha=hurt*.7;ring(.96,"#ffb2b6",.018);c.globalAlpha=1;}
+    c.restore();
 }
 
 function drawPlayer(px,py,ang){
@@ -593,10 +569,10 @@ function renderPreview(canvas,level){
 }
 function selectBoss(level){
     selectedBoss=level;const info=BOSS_TYPES[level-1];
-    document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / 20";
+    document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / 20 · Best cleared: "+(Number(bestLevels[level])||0);
     document.getElementById("bossName").textContent=info[0];
     document.getElementById("bossPattern").textContent=info[1];
-    document.getElementById("fightBoss").textContent="Fight "+info[0];
+    document.getElementById("fightBoss").textContent="Start level 1";
     document.querySelectorAll(".boss-choice").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.level)===level)));
     renderPreview(document.getElementById("bossPreview"),level);
 }
@@ -646,7 +622,7 @@ function draw(){
 addEventListener("blur",()=>{keyLocked=false;});
 document.addEventListener("visibilitychange",()=>{last=performance.now();keyLocked=false;});
 let last = performance.now();
-function loop(t){ update(document.hidden?0:Math.min(1/30, (t-last)/1000)); last=t; draw(); requestAnimationFrame(loop); }
+function loop(t){ update(document.hidden?0:Math.min(1/30, (t-last)/1000)); last=t; if(menu.classList.contains("hidden"))draw(); requestAnimationFrame(loop); }
 initLevel();buildBossMenu();requestAnimationFrame(loop);
 </script>
 <script src="./mobile-landscape-resize.js"></script>
