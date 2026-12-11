@@ -115,8 +115,20 @@ const BOSS_TYPES=[
 ];
 const bossType=()=>BOSS_TYPES[state.bossId-1]||BOSS_TYPES[0];
 function difficulty(level=state.lvl){
-    const d=Math.max(0,level-1),growth=Math.log2(1+d*.18);
-    return {hp:24+Math.round(d*5+growth*4),speed:1+Math.min(.85,growth*.22),interval:Math.max(.66,1.9/(1+growth*.36)),density:Math.min(5,Math.floor(growth)),beam:Math.max(.55,1-growth*.08)};
+    const stages=[
+        {hp:20,speed:.83,interval:2.05,density:0,beam:1.15,grace:1.5,shieldGrace:1.5},
+        {hp:33,speed:1.00,interval:1.45,density:1,beam:1.0,grace:1.15,shieldGrace:1.35},
+        {hp:49,speed:1.20,interval:.99,density:3,beam:.85,grace:.85,shieldGrace:1.15},
+        {hp:71,speed:1.43,interval:.71,density:5,beam:.71,grace:.65,shieldGrace:.95},
+        {hp:99,speed:1.67,interval:.48,density:7,beam:.59,grace:.45,shieldGrace:.8}
+    ];
+    const l=Math.max(1,Math.floor(level)||1);
+    if(l<=5)return stages[l-1];
+    const extra=l-5,growth=Math.log2(1+extra*.25);
+    return {hp:99+Math.round(extra*12+growth*9),speed:1.67+Math.min(.75,growth*.18),
+        interval:Math.max(.29,.48/(1+growth*.14)),density:7+Math.min(7,Math.floor(growth)),
+        beam:Math.max(.43,.59-growth*.035),grace:Math.max(.30,.45-growth*.04),
+        shieldGrace:Math.max(.65,.8-growth*.035)};
 }
 function signatureAttack(px,py){
     const l=state.bossId,n=boss.volley++,angle=state.time*.68+n*.21,d=difficulty();
@@ -129,7 +141,7 @@ function signatureAttack(px,py){
         count+=Math.floor(d.density/2)*2;for(let i=0;i<count;i++)shot(center+(i-(count-1)/2)*spread,s,kind,extra);
     };
     const gapRing=(count,center,skip,s=1)=>{
-        count+=d.density;for(let i=skip;i<count;i++)shot(center+(i-(count+skip-1)/2)*Math.PI*2/count,s);
+        const ratio=skip/count;count+=d.density;skip=Math.max(2,Math.ceil(count*ratio*.88));for(let i=skip;i<count;i++)shot(center+(i-(count+skip-1)/2)*Math.PI*2/count,s);
     };
     const egg=(a,s=.55)=>shot(a,s,"egg",{r:state.mobile?8.5:12,splitAt:player.r*.5,curve:.04,wobble:.04});
     switch(l){
@@ -138,16 +150,16 @@ function signatureAttack(px,py){
       case 3:fan(3,aim,.30,1.15,"seeker",{homingFor:.45,wobble:.06});ring(4,angle,.7);break;
       case 4:for(let i=0;i<4;i++)fan(2,angle+i*Math.PI/2,.12,1.02);break;
       case 5:ring(7,angle);ring(5,angle+.36,.55,"larva",{curve:.28});break;
-      case 6:for(let i=0;i<8+d.density;i++)shot(angle+i*.48,.86,"helix",{curve:n%2?.55:-.55});break;
+      case 6:for(let i=0;i<8+d.density;i++)shot(angle+i*TAU/(8+d.density),.86,"helix",{curve:n%2?.55:-.55});break;
       case 7:fan(5,angle,.20,1.04);fan(5,angle+Math.PI,.20,.88,"larva");break;
       case 8:fan(4,aim+player.dir*.72,.17,1.32,"seeker",{homingFor:.28});ring(4,angle,.6);break;
       case 9:ring(6,angle,.90,"helix",{curve:.56});ring(6,angle+.52,.70,"helix",{curve:-.56});break;
       case 10:for(let i=0;i<3;i++)fan(3,angle+i*2*Math.PI/3,.16,.76+i*.18);break;
       case 11:ring(10,angle,.85,"helix",{curve:n%2?1.08:-1.08,wobble:.35,wobbleSpeed:6});break;
-      case 12:for(let i=0;i<9+d.density;i++)shot(aim+(i-(8+d.density)/2)*.36,.62+(i%3)*.18,"seeker",{homingFor:.9,curve:0,wobble:.05});break;
+      case 12:for(let i=0;i<9+d.density;i++)shot(aim+(i-(8+d.density)/2)*Math.min(.36,3.8/(8+d.density)),.62+(i%3)*.18,"seeker",{homingFor:.9,curve:0,wobble:.05});break;
       case 13:fan(11,angle+(n%2)*Math.PI,.24,1.04);break;
       case 14:ring(7,angle,.48,"larva");ring(7,angle+.09,1.22);break;
-      case 15:egg(aim);egg(aim+1.6);egg(aim-1.6);ring(6,angle,.76);break;
+      case 15:{const count=3+Math.floor(d.density/3);for(let i=0;i<count;i++)egg(aim+i*TAU/count);ring(6,angle,.76);break;}
       case 16:for(let i=0;i<4;i++)for(let j=0;j<3+Math.floor(d.density/2);j++)shot(angle+i*Math.PI/2+j*.12,.57+j*.20,"helix",{curve:.36});break;
       case 17:fan(4,aim-.78,.13,1.15,"seeker",{curve:.85,homingFor:.32});fan(4,aim+.78,.13,1.15,"seeker",{curve:-.85,homingFor:.32});break;
       case 18:ring(11,angle,.38,"shard",{accel:1.75,curve:.12,wobble:0});break;
@@ -156,7 +168,7 @@ function signatureAttack(px,py){
         if(n%4===0)gapRing(18,angle,4);
         else if(n%4===1)ring(13,angle,.88,"helix",{curve:n%8===1?.8:-.8});
         else if(n%4===2){fan(5,aim-.55,.16,1.2,"seeker",{curve:.6});fan(5,aim+.55,.16,1.2,"seeker",{curve:-.6});}
-        else {egg(aim);egg(aim+2.1);egg(aim-2.1);ring(6,angle,.65);}
+        else {const count=3+Math.floor(d.density/3);for(let i=0;i<count;i++)egg(aim+i*TAU/count);ring(6,angle,.65);}
         break;
     }
 }
@@ -250,17 +262,17 @@ function initLevel(preserveEnemyShots=false){
     }else bullets.length = 0;
     lasers.length = 0;
     hearts.length = 0;
-    boss.attackDelay=1.5;
-    boss.fireT=-1;
+    boss.attackDelay=difficulty().grace;
+    boss.fireT=0;
     boss.aimT=0;
-    boss.laserT=[4,7,10].includes(state.bossId)?1.4:Infinity;
+    boss.laserT=[4,7,10].includes(state.bossId)?Math.max(.85,2.4*difficulty().beam):Infinity;
     boss.specialT=2.2;
     boss.spiralShots=0;
     boss.spiralIndex=0;
     boss.spiralShotT=0;
     boss.heavyT=2.8;
     boss.heartT=state.lvl%3===0?1.5:-1;
-    invincible=1.5;
+    invincible=difficulty().shieldGrace;
 
 }
 
@@ -277,7 +289,7 @@ function update(dt){
     state.time += dt; invincible=Math.max(0,invincible-dt);
     // Rotation begins deliberately slow and rises through all twenty bosses.
     // The player's automatic firing interval remains fixed at 0.22 seconds.
-    player.currentSpeed = (.78 + Math.min(.60,Math.log2(state.lvl)*.10)) * (state.mobile?1.08:1);
+    player.currentSpeed = (.86 + Math.min(.45,Math.log2(state.lvl)*.12)) * (state.mobile?1.08:1);
     player.ang += (player.currentSpeed * player.dir) * dt;
     player.r = player.maxRadius * (state.mobile?.93:.85);
 
@@ -329,7 +341,7 @@ function update(dt){
     boss.laserT -= dt;
     if(bossCanAttack && [4,7,10].includes(state.bossId) && boss.laserT<=0 && lasers.length===0){
         const count=state.bossId===10?3:state.bossId===7?2:1;
-        const tracking=count===1?3+Math.random()*2:1.45+Math.random()*.55;
+        const tracking=(count===1?3+Math.random()*2:1.45+Math.random()*.55)*Math.max(.65,difficulty().beam);
         const lockTime=(count===1?1:.65)*difficulty().beam,fireTime=count===1?.42:.62;
         const baseAngle=count===1?player.ang:Math.random()*Math.PI*2;
         const offsets=count===3?[0,1.5+Math.random()*.5,3.65+Math.random()*.6]:count===2?[0,2.35+Math.random()*1.15]:[0];
@@ -341,7 +353,7 @@ function update(dt){
             lockTime,
             fireTime
         });
-        boss.laserT=Math.max(4.5,9/difficulty().speed);
+        boss.laserT=Math.max(2.4,8*difficulty().beam);
     }
     for(let i=lasers.length-1;i>=0;i--){
         const l=lasers[i];
@@ -361,7 +373,7 @@ function update(dt){
             l.timer-=dt;
             const distance=Math.abs(Math.sin(player.ang-l.angle))*player.r;
             const facing=Math.cos(player.ang-l.angle)>0;
-            if(facing && distance<13*state.scale && invincible===0){shields--;invincible=1.5;if(shields===0){endGame();break;}}
+            if(facing && distance<13*state.scale && invincible===0){shields--;invincible=difficulty().shieldGrace;if(shields===0){endGame();break;}}
             if(l.timer<=0)lasers.splice(i,1);
         }
     }
@@ -398,7 +410,7 @@ function update(dt){
             continue;
         }
         if(!b.p && invincible===0 && (b.x-px)**2+(b.y-py)**2<((state.mobile?7:10)+(b.r||(state.mobile?3:4)))**2) {
-            bullets.splice(i,1);shields--;invincible=1.5;
+            bullets.splice(i,1);shields--;invincible=difficulty().shieldGrace;
             if(shields===0){endGame();break;}
             continue;
         }
@@ -464,18 +476,84 @@ function drawBoss(renderContext=ctx,id=state.bossId,radius=boss.r,cx=state.cx,cy
         c.save();c.translate(x,y);c.rotate(aim);disk(0,0,rx,ry,"#dcebbf",dark,.045);disk(rx*.22,0,rx*.26,ry*.87,"#0a1421");disk(rx*.31,-ry*.35,rx*.075,rx*.075,"#fff");c.restore()
     }
     function vent(x,y,r=.09){disk(x,y,r,r,dark,light,.016);disk(x,y,r*.4,r*.4,hot,null)}
+    const flesh=(x,y,r,saturation=46)=>{
+        const g=c.createRadialGradient(x-r*.32,y-r*.42,r*.04,x,y,r*1.25);
+        g.addColorStop(0,`hsl(${h+19},${saturation}%,69%)`);
+        g.addColorStop(.28,`hsl(${h+10},${saturation+8}%,43%)`);
+        g.addColorStop(.68,`hsl(${h-7},${saturation}%,25%)`);
+        g.addColorStop(1,`hsl(${h-15},42%,9%)`);return g;
+    };
+    const membrane=`hsla(${h+30},75%,66%,.55)`;
+    function tissue(x,y,rx,ry,phase=0){
+        c.save();c.translate(x,y);c.scale(rx,ry);
+        const n=48;c.beginPath();
+        for(let i=0;i<=n;i++){
+            const a=i/n*TAU,r=1+.07*Math.sin(a*3+phase)+.04*Math.sin(a*7-t*1.8+phase);
+            const px=Math.cos(a)*r,py=Math.sin(a)*r;i?c.lineTo(px,py):c.moveTo(px,py);
+        }
+        c.closePath();c.fillStyle=flesh(0,0,1);c.fill();c.strokeStyle=membrane;c.lineWidth=.024;c.stroke();c.restore();
+    }
+    function limb(points,width,phase=0){
+        const samples=[],n=22;
+        for(let i=0;i<=n;i++){
+            const u=i/n,v=1-u,[a,b,d,e]=points;
+            const x=v*v*v*a[0]+3*v*v*u*b[0]+3*v*u*u*d[0]+u*u*u*e[0];
+            const y=v*v*v*a[1]+3*v*v*u*b[1]+3*v*u*u*d[1]+u*u*u*e[1]+Math.sin(t*2.7+phase+u*5)*.11*u;
+            const r=width*(.08+.92*Math.pow(1-u,.82));
+            samples.push([x,y,r]);
+        }
+        const edges=[[],[]];
+        samples.forEach(([x,y,r],i)=>{
+            const a=samples[Math.max(0,i-1)],b=samples[Math.min(n,i+1)];
+            const d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/d,ny=(b[0]-a[0])/d;
+            edges[0].push([x+nx*r,y+ny*r]);edges[1].push([x-nx*r,y-ny*r]);
+        });
+        poly([...edges[0],...edges[1].reverse()],flesh(points[0][0],points[0][1],1),membrane,.015);
+        ray(samples.map(p=>[p[0],p[1]-.02]),`hsla(${h+35},82%,76%,.4)`,.025);
+        for(let i=5;i<n;i+=5){const [x,y,r]=samples[i];disk(x,y,r*.45,r*.36,dark,membrane,.009)}
+    }
+    function livingEye(x,y,rx,ry,look=aim){
+        c.save();c.translate(x,y);c.rotate(look);
+        const blink=preview?1:Math.max(.09,Math.min(1,Math.sin(t*.91+x*2+1)*18+17.6));
+        disk(0,0,rx*1.18,ry*1.28,dark,membrane,.022);
+        c.scale(1,blink);
+        const g=c.createRadialGradient(-rx*.28,-ry*.25,.015,0,0,rx);
+        g.addColorStop(0,"#fffde5");g.addColorStop(.42,`hsl(${h+65},72%,72%)`);g.addColorStop(1,`hsl(${h+35},48%,24%)`);
+        disk(0,0,rx,ry,g,dark,.018);disk(rx*.22,0,rx*.17,ry*.80,"#09131b",null);
+        disk(rx*.30,-ry*.36,rx*.10,rx*.10,"#f7ffff",null);c.restore();
+    }
+    function veins(n,r=.66){
+        repeat(n,i=>{c.beginPath();c.moveTo(.12,0);c.bezierCurveTo(.32,.08,.42,-.19,r,Math.sin(i*3)*.10);
+          c.strokeStyle=`hsla(${h+48},65%,71%,.38)`;c.lineWidth=.019;c.stroke();disk(r,Math.sin(i*3)*.10,.033,.027,hot,null);},.2);
+    }
     switch(id){
-      case 1: // Living spore colony
-        repeat(7,i=>{const sway=Math.sin(t*2+i)*.15;c.beginPath();c.moveTo(.55,0);c.bezierCurveTo(.8,-.25,1.3,sway-.16,1.34,sway);c.strokeStyle=mid;c.lineWidth=.21;c.stroke();c.lineWidth=.045;c.strokeStyle=light;c.stroke();disk(1.31,sway,.13,.13,hot,mid);});
-        orb();repeat(6,()=>disk(.69,0,.13,.19,mid,light));eye();break;
+      case 1: { // Pulsating spore anemone
+        c.scale(1+Math.sin(t*2.4)*.035,1-Math.sin(t*2.4)*.025);
+        repeat(9,i=>{limb([[.36,0],[.73,-.28],[1.14,.36],[1.40,.08]],.13,i*.8);
+            disk(1.09,.13,.10,.08,flesh(1.09,.13,.13),membrane);},spin*.34);
+        tissue(0,0,.84,.83,.4);
+        veins(10,.67);
+        repeat(9,i=>{disk(.66,0,.11,.13,flesh(.66,0,.15),membrane,.016);disk(.68,-.025,.036,.034,hot,null);},.36);
+        livingEye(0,0,.41,.26);break;
+      }
       case 2: // Gyroscope
         orb(0,0,.62);ring(.85,mid,.13);ring(1.18,light,.055);
         repeat(4,()=>{poly([[.67,-.13],[1.28,-.10],[1.35,.10],[.67,.13]],mid);vent(1.12,0,.08)});
         c.save();c.rotate(-spin*2);disk(0,0,.99,.38,null,hot,.065);c.restore();disk(0,0,.26,.26,hot,light);break;
-      case 3: // Predator with mandibles
-        c.rotate(aim);poly([[-1,-.38],[-.65,-.84],[.27,-.63],[.81,-.29],[1.17,0],[.81,.29],[.27,.63],[-.65,.84],[-1,.38]],mid);
-        for(const y of [-1,1]){poly([[.18,y*.37],[.85,y*.58],[1.42,y*.18],[.99,y*.13],[.48,y*.13]],dark,light);ray([[.32,y*.33],[.85,y*.40]],hot,.06)}
-        disk(.15,0,.4,.29,dark,light);disk(.27,0,.16,.17,hot,null);break;
+      case 3: { // Hunting insectoid with a breathing carapace
+        c.rotate(aim);const twitch=Math.sin(t*4)*.065;
+        for(const side of [-1,1]){
+          for(let i=0;i<3;i++){const x=.22-i*.35;limb([[x,side*.35],[x-.2,side*.76],[x-.36,side*.86],[x-.58,side*(1.06+twitch)]],.07,i+side);}
+          c.save();c.scale(1,side);
+          c.beginPath();c.moveTo(.28,.23);c.bezierCurveTo(.76,.52,1.22,.62,1.36,.10+twitch);
+          c.bezierCurveTo(1.11,.26,.88,.17,.60,.05);c.closePath();c.fillStyle=flesh(.65,.25,.65);c.fill();c.strokeStyle=membrane;c.lineWidth=.024;c.stroke();
+          c.restore();
+        }
+        tissue(-.31,0,.64,.65,1.1);tissue(.28,0,.55,.49,2.4);
+        for(const side of [-1,1]){livingEye(.30,side*.28,.19,.12,0);disk(.61,side*.20,.09,.08,hot,dark,.018);}
+        for(let i=0;i<5;i++){const x=-.77+i*.17;ray([[x,-.45],[x+.065,0],[x,.45]],`hsla(${h+35},58%,69%,.25)`,.025);}
+        disk(.63,0,.16,.17,dark,membrane);break;
+      }
       case 4: // Artillery cross
         repeat(4,()=>{poly([[.22,-.26],[1.15,-.29],[1.37,-.13],[1.37,.13],[1.15,.29],[.22,.26]],mid);poly([[.76,-.10],[1.38,-.1],[1.38,.1],[.76,.10]],dark);disk(1.37,0,.06,.10,hot,null)});
         poly(polygon(4,.72),dark);poly(polygon(4,.43),light);poly(polygon(4,.19),hot,null);break;
@@ -483,9 +561,16 @@ function drawBoss(renderContext=ctx,id=state.bossId,radius=boss.r,cx=state.cx,cy
         orb();ring(1.02,light,.08);ring(.74,dark,.11);ring(.48,light,.04);
         repeat(5,()=>{disk(1.01,0,.25,.16,mid,light);ray([[.78,-.1],[.99,0],[.78,.1]],hot,.03)});
         c.save();c.rotate(spin);poly(polygon(5,.40),dark,light);c.restore();break;
-      case 6: // Twin spiral rotor
-        repeat(2,()=>{c.beginPath();c.moveTo(.12,.06);c.bezierCurveTo(.85,-.68,1.48,-.10,1.26,.66);c.bezierCurveTo(.69,.17,.58,.35,.12,.06);c.fillStyle=mid;c.fill();c.strokeStyle=light;c.lineWidth=.03;c.stroke();ray([[.48,-.14],[.92,-.10],[1.25,.25]],hot,.045)});
-        orb(0,0,.49);disk(0,0,.23,.23,hot,dark);break;
+      case 6: { // Twin-armed swimming cephalopod
+        repeat(2,i=>{
+          limb([[.18,0],[.92,-.62],[1.60,.19],[.94,1.04]],.26,i*2.8);
+          limb([[.23,.20],[.71,.31],[1.27,.64],[.58,1.23]],.12,i+1);
+        },spin*.70);
+        tissue(0,0,.69,.65,1.2);veins(6,.57);
+        c.save();c.rotate(spin*.5);
+        livingEye(-.19,0,.25,.15,aim-spin*.5);livingEye(.22,0,.22,.14,aim-spin*.5);
+        c.restore();break;
+      }
       case 7: // Two opposing jaws
         repeat(2,()=>{poly([[.08,-.29],[.56,-.63],[1.23,-.52],[1.34,-.16],[.73,-.22],[.55,.14],[.73,.22],[1.34,.16],[1.23,.52],[.56,.63],[.08,.29]],mid);ray([[.69,-.32],[1.18,-.34]],hot,.055);ray([[.69,.32],[1.18,.34]],hot,.055)});
         disk(0,0,.40,.4,dark,light);disk(0,0,.15,.15,hot,null);break;
@@ -501,34 +586,79 @@ function drawBoss(renderContext=ctx,id=state.bossId,radius=boss.r,cx=state.cx,cy
       case 11: // Drill / corkscrew
         repeat(3,()=>{poly([[.17,-.2],[.54,-.58],[1.34,-.20],[.75,.12],[.45,.64],[.23,.27]],mid);ray([[.48,-.32],[.92,-.22],[1.15,-.18]],hot,.06)});
         poly(polygon(6,.65),dark,light);ring(.43,light,.11);poly(polygon(3,.29,spin),hot,null);break;
-      case 12: // Hive cluster
-        orb(0,0,.53);repeat(6,i=>{c.translate(.78,0);poly(polygon(6,.40),mid,light);disk(0,0,.18,.18,dark,hot);disk(0,0,.07,.07,hot,null)},spin);
-        disk(0,0,.30,.30,dark,light);eye(0,0,.26,.13);break;
+      case 12: { // Parasitic hive, connected by living stalks
+        repeat(6,i=>{
+          const r=.77+Math.sin(t*2+i)*.047;
+          limb([[.25,0],[.49,-.22],[r-.10,.12],[r,0]],.14,i);
+          c.translate(r,0);tissue(0,0,.35+(i%2)*.035,.31,i*2);
+          disk(.04,0,.18,.16,dark,membrane,.022);
+          repeat(5,j=>{disk(.15,0,.039,.045,flesh(.15,0,.09),membrane,.008)},i*.3);
+          disk(.04,0,.065,.065,hot,dark,.014);
+        },spin*.38);
+        tissue(0,0,.56,.58,2);veins(7,.42);livingEye(0,0,.26,.18);break;
+      }
       case 13: // Crescent
         c.rotate(spin);c.beginPath();c.arc(0,0,1.13,-1.24,Math.PI*2-1.24);c.arc(.5,0,.86,Math.PI*2-1.24,-1.24,true);c.closePath();c.fillStyle=mid;c.fill("evenodd");c.strokeStyle=light;c.lineWidth=.035;c.stroke();
         disk(-.36,0,.51,.51,dark,light);eye(-.36,0,.33,.18);repeat(5,()=>{vent(.9,0,.065)},0);break;
       case 14: // Wave turbine
         repeat(5,()=>{c.beginPath();c.moveTo(.3,-.25);c.quadraticCurveTo(.8,-.8,1.29,-.15);c.quadraticCurveTo(.78,-.09,.60,.59);c.quadraticCurveTo(.29,.26,.3,-.25);c.fillStyle=mid;c.fill();c.strokeStyle=light;c.lineWidth=.035;c.stroke();ray([[.61,-.32],[.94,-.29],[1.12,-.16]],hot,.04)});
         ring(.51,dark,.20);disk(0,0,.43,.43,mid,light);disk(0,0,.18,.18,hot,null);break;
-      case 15: // Broodmother, egg sacs
-        orb(0,0,.76);repeat(7,()=>{disk(.91,0,.37,.25,mid,light);disk(.96,0,.20,.14,hot,dark);ray([[.65,-.11],[.87,0],[.65,.11]],dark,.04)});
-        eye(0,0,.39,.24);break;
+      case 15: { // Gravid broodmother with translucent egg sacs
+        repeat(7,i=>{
+          const swell=1+.07*Math.sin(t*2.1+i);
+          limb([[.45,0],[.64,-.32],[.94,-.21],[1.16,.05]],.13,i);
+          c.translate(.93,0);c.scale(swell,swell);
+          const sac=c.createRadialGradient(-.12,-.14,.015,.02,0,.43);
+          sac.addColorStop(0,"#ffefd2");sac.addColorStop(.35,`hsl(${h+40},70%,57%)`);sac.addColorStop(1,`hsl(${h-5},52%,17%)`);
+          disk(0,0,.39,.30,sac,membrane,.025);
+          c.beginPath();c.moveTo(-.08,-.13);c.bezierCurveTo(.17,-.21,.19,.12,-.06,.15);c.strokeStyle=`hsla(${h+10},48%,20%,.75)`;c.lineWidth=.10;c.stroke();
+          disk(-.11,-.13,.061,.041,"#ffe7c0",null);
+        },spin*.22);
+        tissue(0,0,.79,.77,1.7);veins(9,.62);
+        livingEye(0,0,.36,.25);
+        disk(-.38,.33,.10,.075,flesh(-.38,.33,.12),membrane);break;
+      }
       case 16: // Pinwheel blades
         repeat(4,()=>{poly([[.14,-.27],[.75,-.53],[1.4,-.17],[.97,.10],[.55,.51],[.22,.25]],mid,light);poly([[.55,-.24],[1.23,-.17],[.8,.03]],hot,null)});
         poly(polygon(4,.48,spin),dark,light);vent(0,0,.23);break;
-      case 17: // Crab / pincers
-        c.rotate(aim);orb(0,0,.73);
-        for(const side of [-1,1]){poly([[-.44,side*.44],[.04,side*.91],[.71,side*1.06],[1.29,side*.65],[.84,side*.30],[.68,side*.59],[.28,side*.64]],mid,light);ray([[.72,side*.87],[1.1,side*.64]],hot,.065);disk(.15,side*.25,.13,.15,hot,dark)}
-        poly([[.20,-.26],[.71,0],[.20,.26]],dark,light);break;
+      case 17: { // Armored crustacean with articulated claws
+        c.rotate(aim);
+        for(const side of [-1,1]){
+          for(let i=0;i<3;i++){const x=.03-i*.25;limb([[x,side*.41],[x-.17,side*.68],[x-.24,side*.92],[x-.50,side*.98]],.085,side+i);}
+          c.save();c.scale(1,side);
+          limb([[-.20,.38],[.13,.82],[.50,.98],[.72,.77]],.21,side);
+          const snap=Math.sin(t*3.1+side)*.10;
+          c.translate(.70,.79);c.rotate(-.28+snap);
+          c.beginPath();c.moveTo(-.30,-.22);c.bezierCurveTo(.17,-.39,.59,-.15,.62,.06);
+          c.bezierCurveTo(.34,-.03,.15,.02,.08,.14);c.bezierCurveTo(.25,.23,.47,.23,.59,.12);
+          c.bezierCurveTo(.57,.50,-.13,.53,-.30,.20);c.closePath();
+          c.fillStyle=flesh(.05,0,.50);c.fill();c.strokeStyle=membrane;c.lineWidth=.025;c.stroke();c.restore();
+        }
+        tissue(-.17,0,.76,.62,1.5);
+        for(let i=0;i<4;i++){const x=-.67+i*.22;c.beginPath();c.moveTo(x,-.45);c.quadraticCurveTo(x+.24,0,x,.45);c.strokeStyle=membrane;c.lineWidth=.022;c.stroke();}
+        livingEye(.31,-.27,.19,.115,0);livingEye(.31,.27,.19,.115,0);
+        tissue(.45,0,.22,.20,3);break;
+      }
       case 18: // Burning comet crystal
         c.rotate(spin);repeat(5,()=>{poly([[.42,-.12],[1.40,0],[.42,.12]],mid,light);poly([[.66,-.045],[1.28,0],[.66,.045]],hot,null)});
         poly(polygon(5,.87),mid,light);poly(polygon(5,.60,.2),dark,hot);poly(polygon(5,.32,-.4),hot,null);break;
       case 19: // Segmented gate
         repeat(12,i=>{if(i===0||i===1)return;c.beginPath();c.arc(0,0,1.14,-.21,.21);c.strokeStyle=mid;c.lineWidth=.25;c.stroke();c.strokeStyle=light;c.lineWidth=.035;c.stroke();vent(1.14,0,.07)});
         poly(polygon(8,.73,spin),dark,light);ring(.46,light,.055);poly(polygon(4,.28,spin),hot,null);break;
-      case 20: // Fractured, multi-core entity
-        repeat(6,i=>{c.translate(.78,0);poly(polygon(3,.63,spin+i*.22),mid,light,.04);disk(0,0,.13,.13,hot,dark)});
-        orb(0,0,.60);repeat(3,()=>{disk(.32,0,.14,.14,hot,dark)},-spin);poly(polygon(3,.18,spin),dark,hot);break;
+      case 20: { // Alien hydra, a colony of linked living heads
+        repeat(5,i=>{
+          const twist=Math.sin(t*2.2+i)*.13;
+          limb([[.27,0],[.63,-.43],[.92,.17],[1.04,twist]],.18,i*1.9);
+          c.translate(1.02,twist);c.rotate(Math.sin(t*1.5+i)*.22);
+          tissue(0,0,.37,.31,i*.8);
+          livingEye(.07,0,.19,.13,0);
+          limb([[.14,-.12],[.36,-.31],[.40,-.22],[.43,-.07]],.07,i);
+          limb([[.14,.12],[.36,.31],[.40,.22],[.43,.07]],.07,i+2);
+        },spin*.45);
+        tissue(0,0,.62,.64,2);veins(8,.50);
+        repeat(3,i=>livingEye(.27,0,.14,.12,aim-spin),-spin);
+        disk(0,0,.12,.12,hot,dark,.02);break;
+      }
     }
     if(!preview&&hurt>.45){c.globalAlpha=hurt*.7;ring(.96,"#ffb2b6",.018);c.globalAlpha=1;}
     c.restore();
