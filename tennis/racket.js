@@ -45,11 +45,15 @@
   let calibrationUntil=0;
   let permissionPending=false;
   let sensorTimer;
-  const stick=createFloatingStick({
-    screen:racketScreen,
-    enabled:()=>racketScreen.classList.contains("active")&&ws?.confirmed&&ws.readyState===1,
+  const tilt=createTiltMovement({
+    enabled:()=>racketScreen.classList.contains("active")&&ws?.confirmed&&ws.readyState===1&&!document.hidden,
     send:(dir,depth)=>sendWs({type:"move",dir,depth,joystick:true})
   });
+  setInterval(()=>tilt.tick(),25);
+  window.addEventListener("blur",()=>tilt.stop());
+  window.addEventListener("pagehide",()=>tilt.stop());
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)tilt.stop();else tilt.calibrate()});
+
 
   function clamp(v, min, max) {
     return v < min ? min : v > max ? max : v;
@@ -115,6 +119,7 @@
     const now = performance.now();
     if (now - lastSwingAt < 250) return;
     lastSwingAt = now;
+    tilt.suppress(300);
 
     const p = clamp(power, 0.4, 1.4);
     const a = clamp(angle, -1, 1);
@@ -141,6 +146,7 @@
     if(st.revision!=null&&lastGameState.revision!=null&&st.revision<lastGameState.revision)return;
     lastGameState=st;
     if(st.paused){
+      tilt.stop();
       if(!wasPaused)showToast("Match paused");
     }else if(wasPaused){
       showToast("Match resumed");
@@ -182,6 +188,7 @@
 
       if (msg.type === "joined") {
         btnJoin.disabled=false;btnJoin.textContent="Connect racket";
+        const firstJoin=!racketScreen.classList.contains("active");
         mySlot = msg.slot;
         lastJoinName = msg.name || lastJoinName;
         const playerColor = mySlot === 1 ? "#2be4ff" : "#ff6b4a";
@@ -189,9 +196,11 @@
 
         joinScreen.style.display = "none";
         racketScreen.classList.add("active");
+        if(firstJoin)tilt.calibrate();
         sendWs({type:"move",dir:0,depth:0,joystick:true});
         requestWakeLock();
         if(!sensorSeen)showToast("Tap Recalibrate to enable motion");
+        else if(firstJoin)showToast("Tilt to move");
         if (msg.state) updateServeUi(msg.state);
       } else if (msg.type === "state") {
         updateServeUi(msg);
@@ -220,7 +229,7 @@
     };
 
     ws.onclose = () => {
-      stick.release();
+      tilt.stop();
       btnJoin.disabled=false;btnJoin.textContent="Retry connection";
       if (racketScreen.classList.contains("active")) {
         showToast("Reconnecting…");
@@ -257,6 +266,7 @@
   }
 
   function recalibrate(){
+    tilt.calibrate();
     orient.zeroBeta=orient.beta;orient.zeroGamma=orient.gamma;
     calibratePending=true;calibrationUntil=performance.now()+500;
     grav.init=false;gMeter.style.height="0%";
@@ -271,6 +281,8 @@
     orient.beta = e.beta;
     orient.gamma = e.gamma;
     orient.alpha = e.alpha || 0;
+    const screenAngle=screen.orientation?.angle ?? window.orientation ?? 0;
+    tilt.sample(e.beta,e.gamma,screenAngle);
     if(calibratePending){orient.zeroBeta=orient.beta;orient.zeroGamma=orient.gamma;calibratePending=false;}
 
     const relGamma = clamp((orient.gamma - orient.zeroGamma) / 45, -1, 1);
@@ -285,6 +297,7 @@
 
   function onDeviceMotion(e) {
     if (e.acceleration?.x == null && e.accelerationIncludingGravity?.x == null && e.rotationRate?.alpha == null) return;
+    tilt.sensorAlive();
     if (!sensorSeen) { sensorSeen = true; clearTimeout(sensorTimer); calibrationUntil=performance.now()+500; if(racketScreen.classList.contains("active"))showToast("Motion ready"); }
     let ax = 0, ay = 0, az = 0;
     const acc = e.acceleration;

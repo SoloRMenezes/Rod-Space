@@ -359,7 +359,7 @@
       p.joystickUpdated=performance.now();
       p.joystickTimeout=route==="online"?1800:550;
       let x=clamp(Number(dir)||0,-1,1),y=clamp(Number(depth)||0,-1,1);
-      const magnitude=Math.max(1,Math.hypot(x,y));
+      const magnitude=joystick?(Math.hypot(x,y)||1):Math.max(1,Math.hypot(x,y));
       p.moveInput=x/magnitude;p.moveDepth=y/magnitude;
       if(joystick&&!x&&!y){p.vx=p.vy=0;}
     }
@@ -632,7 +632,7 @@
         const manualDir = Math.abs(keyDir) > 0.05 ? keyDir : p.moveInput;
 
         let desiredVx = manualDir * 7.8;
-        let desiredVy = p.moveDepth * 6.8;
+        let desiredVy = p.moveDepth * 7.8;
 
         // Wii-style Auto-Footwork: guide player gently toward incoming ball on their half
         if (this.autoFootwork && !p.joystickMode && Math.abs(manualDir) < 0.15 && this.phase === "rally") {
