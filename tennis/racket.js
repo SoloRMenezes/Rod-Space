@@ -233,13 +233,6 @@
     };
   }
 
-  // Periodic latency ping
-  setInterval(() => {
-    if (ws && ws.readyState === WebSocket.OPEN && racketScreen.classList.contains("active")) {
-      sendWs({ type: "ping", t: performance.now() });
-    }
-  }, 2500);
-
   async function enableMotionSensors(){
     if(permissionPending)return;
     if(!window.isSecureContext||typeof DeviceMotionEvent==="undefined"){

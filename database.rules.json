@@ -1,0 +1,53 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "tennisRealtime": {
+      "$room": {
+        ".read": "auth != null && data.child('ownerUid').val() == auth.uid",
+        ".write": "auth != null && ((!data.exists() && newData.child('ownerUid').val() == auth.uid) || (data.child('ownerUid').val() == auth.uid && (!newData.exists() || newData.child('ownerUid').val() == auth.uid)))",
+        ".validate": "newData.hasChildren(['ownerUid','expiresAt']) && newData.child('expiresAt').isNumber() && newData.child('expiresAt').val() > now && newData.child('expiresAt').val() <= now + 120000",
+        "ownerUid": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "expiresAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "peers": {
+          "$peer": {
+            ".read": "auth != null && root.child('tennisRealtime').child($room).child('peers').child($peer).child('guestUid').val() == auth.uid && root.child('tennisRealtime').child($room).child('expiresAt').val() > now",
+            ".validate": "newData.hasChildren(['guestUid'])",
+            "guestUid": {
+              ".validate": "newData.isString() && newData.val().length <= 128"
+            },
+            "move": {
+              ".write": "auth != null && root.child('tennisRealtime').child($room).child('peers').child($peer).child('guestUid').val() == auth.uid && root.child('tennisRealtime').child($room).child('expiresAt').val() > now && newData.exists()",
+              ".validate": "newData.hasChildren(['moveSeq','dir','depth','sentAt']) && (!data.exists() || newData.child('moveSeq').val() > data.child('moveSeq').val())",
+              "moveSeq": {
+                ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 9007199254740991 && newData.val() % 1 == 0"
+              },
+              "dir": {
+                ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 1"
+              },
+              "depth": {
+                ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 1"
+              },
+              "sentAt": {
+                ".validate": "newData.isNumber() && newData.val() >= 0"
+              },
+              "$other": {
+                ".validate": false
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

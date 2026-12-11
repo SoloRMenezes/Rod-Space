@@ -1,4 +1,5 @@
-import {createRelayWriter,createRelayReader} from './relay-v2.js?v=1';
+import {createRealtimeHost,createRealtimeClient} from './realtime-movement.js?v=1';
+import {createRelayWriter,createRelayReader} from './relay-v2.js?v=2';
 /* Firebase room discovery and hidden WebRTC signaling for Rod Space party games. */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import {getAuth,signInAnonymously} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
@@ -64,6 +65,8 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
   const roomRef=roomId?doc(db,'rooms',roomId):doc(collection(db,'rooms'));
   const pinHash=pin?await hash(`${roomRef.id}:${pin}`):'';
   const lan=PartyLan.host();
+  const fastKey=game==='tennis'?crypto.randomUUID().replaceAll('-',''):'';
+  let fastHost=null;
   let warmOffer=null,warmAt=0;
   function prepareOffer(){
     if(warmOffer&&Date.now()-warmAt<30000)return warmOffer;
@@ -107,7 +110,7 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
   lan.send=(peer,type,payload)=>{const relay=relayPeers.get(peer?.meta?.id);if(relay)queueRelay(peer.meta.id,relay.ref,type,payload);else directSend(peer,type,payload)};
   let stopped=false,playerCountOverride=null;
   const currentPlayers=()=>playerCountOverride??(1+lan.guests.filter(guest=>guest.channel?.readyState==='open').length+relayPeers.size);
-  const roomData=()=>({game,name,...metadata,...(game==='tennis'?{tennisRelay:2}:{}),ownerUid:user.uid,locked:!!pin,pinHash,players:1,createdAt:serverTimestamp(),updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE});
+  const roomData=()=>({game,name,...metadata,...(game==='tennis'?{tennisRelay:2,fastKey}:{}),ownerUid:user.uid,locked:!!pin,pinHash,players:1,createdAt:serverTimestamp(),updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE});
   const publish=()=>setDoc(roomRef,roomData());
   if(roomId){
     await runTransaction(db,async transaction=>{
@@ -120,12 +123,16 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
     const oldPeers=await getDocs(collection(roomRef,'peers'));
     await Promise.all(oldPeers.docs.map(item=>deleteDoc(item.ref).catch(()=>{})));
   }else await publish();
-  const heartbeat=setInterval(()=>updateDoc(roomRef,{updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE,players:currentPlayers()}).catch(()=>{}),25_000);
+  if(fastKey)fastHost=createRealtimeHost(app,{key:fastKey,ownerUid:user.uid});
+  const heartbeat=setInterval(()=>{
+    fastHost?.renew();
+    updateDoc(roomRef,{updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE,players:currentPlayers()}).catch(()=>{});
+  },25_000);
   const stopPeers=onSnapshot(collection(roomRef,'peers'),snapshot=>{
     for(const change of snapshot.docChanges()){
       if(change.type!=='removed')continue;
       const id=change.doc.id,relay=relayPeers.get(id);
-      peerRefs.delete(id);onConnectionCancelled(id);
+      peerRefs.delete(id);onConnectionCancelled(id);fastHost?.removePeer(id);
       if(relay){relay.writer?.close();relayPeers.delete(id);relayPending.delete(id);relayReceived.delete(id);lan.disconnect?.(relay.peer);}
       for(const guest of lan.guests)if(guest.meta.id===id)guest.rtc.close();
       approved.delete(id);pending.delete(id);
@@ -170,6 +177,13 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
       onStatus(`${data.name} connected online`);
       onConnected(peer);
       await updateDoc(item.ref,{status:'connected',transport:'relay'});
+      if(fastHost&&data.relayVersion===2){
+        fastHost.allow(item.id,data.guestUid,move=>{
+          if(relayPeers.get(item.id)===relay)lan.receive(peer,'tennis',move);
+        }).then(ok=>{
+          if(ok&&!stopped&&relayPeers.get(item.id)===relay)updateDoc(item.ref,{fastReady:true}).catch(()=>{});
+        }).catch(()=>{});
+      }
     }
     const relay=relayPeers.get(item.id);
     if(relay?.read){relay.read(data.clientPacket);}
@@ -188,6 +202,7 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
   const stop=async()=>{
     if(stopped)return;stopped=true;clearInterval(heartbeat);stopPeers();
     for(const relay of relayPeers.values())relay.writer?.close();
+    fastHost?.close();
     lan.close();
     await Promise.allSettled([deleteDoc(roomRef),...Array.from(peerRefs.values(),ref=>deleteDoc(ref))]);
     peerRefs.clear();
@@ -210,17 +225,18 @@ async function join(room,{name,pin='',onStatus=()=>{},prepared=null}){
     const tennis=room.game==='tennis';
     const closePrepared=()=>{prepared?.close();prepared=null;};
     const relayListeners=new Map();
-    const writer=relayVersion===2?createRelayWriter(packet=>updateDoc(peerRef,{clientPacket:packet})):null;
-    let closed=false,joinTimer=0,stop=()=>{};
+    const writer=relayVersion===2?createRelayWriter(packet=>updateDoc(peerRef,{clientPacket:packet}),{interval:40,maxInFlight:2}):null;
+    let closed=false,joinTimer=0,stop=()=>{},fastClient=null;
     const readPacket=createRelayReader((type,payload)=>emitRelay('message',{data:{type,payload}}));
     const disconnect=()=>{
-      if(closed)return;closed=true;writer?.close();closePrepared();clearTimeout(fallbackTimer);clearTimeout(joinTimer);
+      if(closed)return;closed=true;fastClient?.close();writer?.close();closePrepared();clearTimeout(fallbackTimer);clearTimeout(joinTimer);
       stop();deleteDoc(peerRef).catch(()=>{});
     };
     const relayClient={
       meta:{peerId:peerRef.id,name},
+      get fastMovement(){return !!fastClient?.active;},
       on(type,handler){if(!relayListeners.has(type))relayListeners.set(type,new Set());relayListeners.get(type).add(handler);return()=>relayListeners.get(type)?.delete(handler)},
-      send(type,payload){if(closed)return;if(writer)writer.send(type,payload);else updateDoc(peerRef,{clientMessage:{type,payload,sequence:++clientSequence}}).catch(()=>{})},
+      send(type,payload){if(closed)return;if(type==='tennis'&&payload.type==='move'&&fastClient?.send(payload))return;if(writer)writer.send(type,payload);else updateDoc(peerRef,{clientMessage:{type,payload,sequence:++clientSequence}}).catch(()=>{})},
       close(){disconnect();relayListeners.get('close')?.forEach(handler=>handler())}
     };
     const emitRelay=(type,value)=>relayListeners.get(type)?.forEach(handler=>handler(value));
@@ -261,6 +277,9 @@ async function join(room,{name,pin='',onStatus=()=>{},prepared=null}){
         }catch(error){if(tennis)switchRelay();else fail(error)}
       }
       if(data.status==='connected'&&data.transport==='relay'&&!finished){finished=true;clearTimeout(fallbackTimer);clearTimeout(joinTimer);onStatus('Connected online');resolve({client:relayClient,room,peerRef,stop:disconnect,route:'online'})}
+      if(usingRelay&&data.fastReady&&room.fastKey&&writer&&!fastClient){
+        fastClient=createRealtimeClient(app,{key:room.fastKey,peerId:peerRef.id,uid:user.uid,onFallback:move=>writer.send('tennis',move)});
+      }
       if(relayVersion===2){readPacket(data.relayPacket);}
       else if(data.relayMessage?.sequence>lastRelaySequence){lastRelaySequence=data.relayMessage.sequence;emitRelay('message',{data:{type:data.relayMessage.type,payload:data.relayMessage.payload}})}
     },fail);

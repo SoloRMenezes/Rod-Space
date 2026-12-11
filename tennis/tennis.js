@@ -655,8 +655,13 @@
           }
         }
 
-        p.vx = lerp(p.vx, desiredVx, Math.min(1, dt * 11));
-        p.vy = lerp(p.vy, desiredVy, Math.min(1, dt * 8));
+        if (p.connected && p.joystickMode) {
+          p.vx = desiredVx;
+          p.vy = desiredVy;
+        } else {
+          p.vx = lerp(p.vx, desiredVx, Math.min(1, dt * 11));
+          p.vy = lerp(p.vy, desiredVy, Math.min(1, dt * 8));
+        }
         p.x = clamp(p.x + p.vx * dt, -5.6, 5.6);
         p.y = slot === 1 ? clamp(p.y + p.vy * dt, -13.6, -2.0) : clamp(p.y + p.vy * dt, 2.0, 13.6);
         if(this.phase==="awaiting_serve"&&this.score.server===slot){

@@ -1,36 +1,42 @@
 const REPLACEABLE = new Set(["move", "tilt", "state", "hello", "joined", "ack", "ping", "pong"]);
 const MAX_EVENTS = 24;
-export function createRelayWriter(write, { interval=80, now=()=>Date.now() }={}){
-  let sequence=0,latest={},events=[],dirty=false,busy=false,closed=false,timer=null,lastWrite=-Infinity;
+export function createRelayWriter(write, { interval=80, maxInFlight=1, now=()=>Date.now() }={}){
+  let sequence=0,latest={},events=[],dirty=false,busy=0,closed=false,timer=null,lastWrite=-Infinity,urgentPending=false;
   function schedule(urgent=false){
-    if(closed||busy||!dirty)return;
+    urgentPending ||= urgent;
+    urgent=urgentPending;
+    if(closed||busy>=maxInFlight||!dirty)return;
     if(timer!==null){if(!urgent)return;clearTimeout(timer);timer=null;}
     const wait=urgent?0:Math.max(0,interval-(now()-lastWrite));
     if(wait){timer=setTimeout(()=>{timer=null;flush()},wait);return;}
     flush();
   }
   async function flush(){
-    if(closed||busy||!dirty)return;
-    busy=true;dirty=false;lastWrite=now();
+    if(closed||busy>=maxInFlight||!dirty)return;
+    busy++;dirty=false;urgentPending=false;lastWrite=now();
     const packet={version:2,sequence,latest:{...latest},events:events.slice()};
     try{await write(packet)}
     catch{
       // Retain the newest position and bounded event history; a later input retries.
     }finally{
-      busy=false;schedule();
+      busy--;schedule();
     }
   }
   function send(type,payload){
     if(closed)return;
     const message={type,payload,sequence:++sequence};
     const kind=type==="tennis"?payload?.type:null;
+    const previous=latest[kind]?.payload;
+    const movementChanged=kind==="move"&&(!previous||
+      Math.hypot(payload.dir-previous.dir,payload.depth-previous.depth)>=.15||
+      (!!(previous.dir||previous.depth)!==!!(payload.dir||payload.depth)));
     if(REPLACEABLE.has(kind))latest[kind]=message;
     else{
       events.push(message);
       if(events.length>MAX_EVENTS)events=events.slice(-MAX_EVENTS);
     }
     dirty=true;
-    schedule(!REPLACEABLE.has(kind)||kind==="joined"||kind==="hello"||kind==="ack"||(kind==="move"&&!payload.dir&&!payload.depth));
+    schedule(movementChanged||!REPLACEABLE.has(kind)||kind==="joined"||kind==="hello"||kind==="ack"||(kind==="move"&&!payload.dir&&!payload.depth));
   }
   return {send,close(){closed=true;dirty=false;if(timer!==null)clearTimeout(timer);timer=null;}};
 }

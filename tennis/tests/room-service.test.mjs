@@ -32,7 +32,8 @@ globalThis.PartyLan={
 };
 const moduleSource=readFileSync(new URL('../room-service.js',import.meta.url),'utf8')
   .replace(/from 'https:\/\/www\.gstatic\.com\/firebasejs\/[^']+'/g,`from '${new URL('./firebase-mock.mjs',import.meta.url)}'`)
-  .replace("'./relay-v2.js?v=1'",`'${new URL('../relay-v2.js',import.meta.url)}'`);
+  .replace("'./relay-v2.js?v=2'",`'${new URL('../relay-v2.js',import.meta.url)}'`)
+  .replace("'./realtime-movement.js?v=1'",`'${new URL('../realtime-movement.js',import.meta.url)}'`);
 await import('data:text/javascript;base64,'+Buffer.from(moduleSource).toString('base64'));
 const api=globalThis.PartyRooms;
 const db=getFirestore();

@@ -6,7 +6,7 @@
     if(!library)library=new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(Error('Online room service did not load. Check your internet connection.')),20000);
       window.addEventListener('partyroomsready',()=>{clearTimeout(timer);resolve(window.PartyRooms)},{once:true});
-      const s=document.createElement('script');s.type='module';s.src='room-service.js?v=5';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
+      const s=document.createElement('script');s.type='module';s.src='room-service.js?v=7';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
     }).catch(e=>{library=null;throw e});
     return library;
   }
@@ -96,7 +96,13 @@
       }
       if(m.type==='ack'){e.confirmed=true;return}
       if(m.type==='ping'){e.confirmed=true;this.host.lan.send(peer,'tennis',{type:'pong',t:m.t,state:this.lastState});return}
-      if(['swing','tilt','move','action','rename'].includes(m.type)){e.confirmed=true;this.emit({...m,slot:e.slot,route:e.peer.relay?"online":"direct"})}
+      if(['swing','tilt','move','action','rename'].includes(m.type)){
+        if(m.type==='move'&&Number.isSafeInteger(m.moveSeq)){
+          if(m.moveSeq<=(e.lastMoveSeq||0))return;
+          e.lastMoveSeq=m.moveSeq;
+        }
+        e.confirmed=true;this.emit({...m,slot:e.slot,route:e.peer.relay?"online":"direct"});
+      }
     }
     send(raw){
       if(this.readyState!==1)return;const m=JSON.parse(raw);
@@ -106,7 +112,10 @@
           this.fingerprint=fingerprint;m.revision=(this.stateRevision=(this.stateRevision||0)+1);this.lastState=m;
         }
         for(const e of this.slots.values())if(e.confirmed&&(m.type==='state'||m.slot===e.slot||m.slot==='all'))this.host.lan.send(e.peer,'tennis',m)
-      }else this.joined?.client.send('tennis',m);
+      }else{
+        if(m.type==='move'){m.moveSeq=this.moveSeq=(this.moveSeq||0)+1;m.sentAt=Date.now();}
+        this.joined?.client.send('tennis',m);
+      }
     }
     close(){for(const id of this.approvals.keys())this.approveRequest(id,false);clearInterval(this.timer);clearTimeout(this.joinTimeout);this.readyState=3;this.host?.stop();this.joined?.stop?.();this.joined?.client.close?.()}
   }
