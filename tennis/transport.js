@@ -6,7 +6,7 @@
     if(!library)library=new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(Error('Online room service did not load. Check your internet connection.')),20000);
       window.addEventListener('partyroomsready',()=>{clearTimeout(timer);resolve(window.PartyRooms)},{once:true});
-      const s=document.createElement('script');s.type='module';s.src='room-service.js?v=4';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
+      const s=document.createElement('script');s.type='module';s.src='room-service.js?v=5';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
     }).catch(e=>{library=null;throw e});
     return library;
   }
@@ -27,14 +27,14 @@
           const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
           const code=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>alphabet[n%alphabet.length]).join('');
           const host=await r.createHost({game:'tennis',name:'Tennis '+code,roomId:'tennis-'+code,metadata:{maxPlayers:3,code},onStatus:s=>this.status(s),onConnectionRequest:async req=>{
-            for(const [id,t] of this.reserved)if(Date.now()-t>85000)this.reserved.delete(id);
+            for(const [id,t] of this.reserved)if(Date.now()-t>85000){this.reserved.delete(id);this.approved.delete(id);}
             if(this.slots.size+this.reserved.size+this.approvals.size>=2)return false;
             return new Promise(resolve=>{
               const timer=setTimeout(()=>this.approveRequest(req.id,false),45000);
               this.approvals.set(req.id,{resolve,timer});
               this.emit({type:"join_request",id:req.id,name:req.name||"Player"});
             });
-          },onConnected:p=>this.attach(p)});
+          },onConnectionCancelled:id=>{this.approveRequest(id,false);this.reserved.delete(id);this.approved.delete(id);const entry=this.slots.get(id);if(entry)this.drop(entry.peer);},onConnected:p=>this.attach(p)});
           if(this.readyState===3){host.stop();return}
           this.host=host;host.lan.on('message',({peer,data})=>this.receive(peer,data));host.lan.on('close',p=>this.drop(p));this.readyState=1;
           this.emit({type:'room_ready',room:code,players:{}});
@@ -53,14 +53,15 @@
           prepared=null;
           if(this.readyState===3){joined.stop?.();joined.client.close?.();return}
           this.joined=joined;this.readyState=1;this.route=joined.route;
+          this.lastInbound=Date.now();
           joined.client.on('message',({data})=>{
             if(data?.type!=='tennis')return;
-            const m=data.payload;if(m.type==='joined'){this.confirmed=true;clearTimeout(this.joinTimeout);joined.client.send('tennis',{type:'ack'});}
+            this.lastInbound=Date.now();const m=data.payload;if(m.type==='joined'){this.confirmed=true;clearTimeout(this.joinTimeout);joined.client.send('tennis',{type:'ack'});}
             this.emit(m);
           });
-          joined.client.on('close',()=>{if(this.readyState===3)return;this.readyState=3;clearInterval(this.timer);this.onclose?.()});
+          joined.client.on('close',()=>{if(this.readyState===3)return;this.close();this.onclose?.()});
           const hello=()=>joined.client.send('tennis',{type:'hello',name:this.params.get('name')||'Player',slot:this.params.get('slot')});
-          hello();this.timer=setInterval(()=>{if(!this.confirmed)hello();else if(performance.now()-(this.lastPing||0)>=1200){this.lastPing=performance.now();joined.client.send('tennis',{type:'ping',t:this.lastPing})}},joined.route==='online'?1200:400);
+          hello();this.timer=setInterval(()=>{if(this.confirmed&&Date.now()-this.lastInbound>15000){this.close();this.onclose?.();return;}if(!this.confirmed)hello();else if(performance.now()-(this.lastPing||0)>=1200){this.lastPing=performance.now();joined.client.send('tennis',{type:'ping',t:this.lastPing})}},joined.route==='online'?1200:400);
           this.joinTimeout=setTimeout(()=>{if(!this.confirmed){this.close();this.emit({type:'error',message:'Court did not confirm the connection. Please retry.'});this.onclose?.()}},30000);
         }
       }catch(e){prepared?.close();if(this.readyState===3)return;this.readyState=3;this.emit({type:'error',message:e.message});if(this.params.get('role')!=='host')this.onclose?.()}

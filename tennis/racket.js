@@ -151,6 +151,7 @@
     clearError();
     if (ws && (ws.readyState === WebSocket.CONNECTING || ws.readyState === WebSocket.OPEN)) return;
     clearTimeout(reconnectTimer);
+    lastGameState={phase:'idle'};
     lastJoinName = name || lastJoinName;
     roomCode = code.trim().toUpperCase();
     if (!/^[A-Z2-9]{6}$/.test(roomCode)) {
