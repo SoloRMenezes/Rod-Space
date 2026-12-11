@@ -217,6 +217,7 @@
         game.emitState();
       } else if (msg.type === "player_joined") {
         game.setPlayerConnected(msg.slot, true, msg.name);
+        if(game.phase==="idle"&&!paused&&!setupModal.classList.contains("hidden"))hideSetup();
         if (msg.slot === 2 && game.mode === "ai") {
           setModeUi("pvp");
         }
@@ -230,11 +231,11 @@
         game.setPlayerConnected(msg.slot, true, msg.name);
         refreshPairingUi();
       } else if (msg.type === "swing") {
-        if(!isBlocked())game.handleInputSwing(msg.slot, msg);
+        if(!isBlocked()){if(game.phase==="idle"||game.phase==="match_over")game.startNewMatch();game.handleInputSwing(msg.slot,msg);}
       } else if (msg.type === "tilt") {
         if(!isBlocked())game.handleTilt(msg.slot, msg);
       } else if (msg.type === "move") {
-        if(!isBlocked())game.handleMove(msg.slot, msg.dir, msg.depth, msg.joystick);
+        if(!isBlocked())game.handleMove(msg.slot, msg.dir, msg.depth, msg.joystick,msg.route);
       } else if (msg.type === "action") {
         if(!isBlocked())game.handleAction(msg.slot, msg.action);
       }

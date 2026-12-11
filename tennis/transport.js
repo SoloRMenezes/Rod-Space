@@ -95,14 +95,14 @@
       }
       if(m.type==='ack'){e.confirmed=true;return}
       if(m.type==='ping'){e.confirmed=true;this.host.lan.send(peer,'tennis',{type:'pong',t:m.t,state:this.lastState});return}
-      if(['swing','tilt','move','action','rename'].includes(m.type)){e.confirmed=true;this.emit({...m,slot:e.slot})}
+      if(['swing','tilt','move','action','rename'].includes(m.type)){e.confirmed=true;this.emit({...m,slot:e.slot,route:e.peer.relay?"online":"direct"})}
     }
     send(raw){
       if(this.readyState!==1)return;const m=JSON.parse(raw);
       if(this.host){
         if(m.type==='state'){
           const fingerprint=JSON.stringify(m);if(fingerprint===this.fingerprint)return;
-          this.fingerprint=fingerprint;this.lastState=m;
+          this.fingerprint=fingerprint;m.revision=(this.stateRevision=(this.stateRevision||0)+1);this.lastState=m;
         }
         for(const e of this.slots.values())if(e.confirmed&&(m.type==='state'||m.slot===e.slot||m.slot==='all'))this.host.lan.send(e.peer,'tennis',m)
       }else this.joined?.client.send('tennis',m);

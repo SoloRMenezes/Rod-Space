@@ -352,11 +352,12 @@
       p.tiltRoll = clamp(Number(data.roll ?? 0), -1, 1);
     }
 
-    handleMove(slot, dir, depth=0, joystick=false) {
+    handleMove(slot, dir, depth=0, joystick=false, route="direct") {
       const p = this.players[slot];
       if (!p) return;
       p.joystickMode=!!joystick;
       p.joystickUpdated=performance.now();
+      p.joystickTimeout=route==="online"?1800:550;
       let x=clamp(Number(dir)||0,-1,1),y=clamp(Number(depth)||0,-1,1);
       const magnitude=Math.max(1,Math.hypot(x,y));
       p.moveInput=x/magnitude;p.moveDepth=y/magnitude;
@@ -623,11 +624,11 @@
           }
         }
 
-        if (this.phase === "toss" || (this.phase === "awaiting_serve" && (this.score.server===slot || !p.joystickMode))) continue;
+        if (this.phase === "toss" || (this.phase === "awaiting_serve" && !p.joystickMode)) continue;
         if (slot === 2 && this.mode === "ai" && !p.connected) continue;
 
-        if(p.joystickMode && performance.now()-p.joystickUpdated>550){p.moveInput=p.moveDepth=0;p.vx=p.vy=0;}
-        const keyDir = slot === 1 ? p1KeyMove : p2KeyMove;
+        if(p.joystickMode && performance.now()-p.joystickUpdated>(p.joystickTimeout||550)){p.moveInput=p.moveDepth=0;p.vx=p.vy=0;}
+        const keyDir = p.connected ? 0 : (slot === 1 ? p1KeyMove : p2KeyMove);
         const manualDir = Math.abs(keyDir) > 0.05 ? keyDir : p.moveInput;
 
         let desiredVx = manualDir * 7.8;
@@ -658,6 +659,11 @@
         p.vy = lerp(p.vy, desiredVy, Math.min(1, dt * 8));
         p.x = clamp(p.x + p.vx * dt, -5.6, 5.6);
         p.y = slot === 1 ? clamp(p.y + p.vy * dt, -13.6, -2.0) : clamp(p.y + p.vy * dt, 2.0, 13.6);
+        if(this.phase==="awaiting_serve"&&this.score.server===slot){
+          p.y=slot===1?clamp(p.y,-13.6,-11.89):clamp(p.y,11.89,13.6);
+          this.ball.x=p.x+(slot===1?.35:-.35);
+          this.ball.y=p.y+(slot===1?.4:-.4);
+        }
       }
     }
 

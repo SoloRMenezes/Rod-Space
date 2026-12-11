@@ -47,7 +47,7 @@
   let sensorTimer;
   const stick=createFloatingStick({
     screen:racketScreen,
-    enabled:()=>racketScreen.classList.contains("active")&&ws?.confirmed&&ws.readyState===1&&!lastGameState.paused,
+    enabled:()=>racketScreen.classList.contains("active")&&ws?.confirmed&&ws.readyState===1,
     send:(dir,depth)=>sendWs({type:"move",dir,depth,joystick:true})
   });
 
@@ -111,7 +111,7 @@
   }
 
   function triggerSwing({ power, angle, spin, hand, kind }) {
-    if(lastGameState.paused||!ws?.confirmed||ws.readyState!==1||!racketScreen.classList.contains("active"))return;
+    if(!ws?.confirmed||ws.readyState!==1||!racketScreen.classList.contains("active"))return;
     const now = performance.now();
     if (now - lastSwingAt < 250) return;
     lastSwingAt = now;
@@ -138,9 +138,9 @@
   function updateServeUi(st) {
     if(!st)return;
     const wasPaused=lastGameState.paused;
+    if(st.revision!=null&&lastGameState.revision!=null&&st.revision<lastGameState.revision)return;
     lastGameState=st;
     if(st.paused){
-      stick.release();
       if(!wasPaused)showToast("Match paused");
     }else if(wasPaused){
       showToast("Match resumed");
