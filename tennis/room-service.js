@@ -126,7 +126,7 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
     }
     if(data.status==='answered'&&pending.get(item.id)?.accept){
       const invite=pending.get(item.id);pending.set(item.id,true);
-      try{onStatus('Trying LAN connection…');const guest=await invite.accept(data.answer);guest.meta.name=data.name;await updateDoc(item.ref,{status:'connecting'})}catch(error){if(game==='tennis')await updateDoc(item.ref,{status:'relay_ready'});else await updateDoc(item.ref,{status:'error',message:error.message})}
+      try{onStatus('Trying direct connection…');const guest=await invite.accept(data.answer);guest.meta.name=data.name}catch(error){if(game==='tennis')await updateDoc(item.ref,{status:'relay_ready'});else await updateDoc(item.ref,{status:'error',message:error.message})}
     }
     if(data.status==='relay'&&!relayPeers.has(item.id)&&(game!=='tennis'||approved.has(item.id))){
       const peer={meta:{id:item.id,name:data.name},channel:{readyState:'open'},relay:true};
@@ -140,7 +140,7 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
   lan.on('open',async guest=>{
     const peerId=guest.meta.id;
     if(relayPeers.has(peerId)){guest.rtc.close();return;}
-    onStatus(`${guest.meta.name} connected via LAN`);
+    onStatus(`${guest.meta.name} connected directly`);
     if(peerId)updateDoc(doc(roomRef,'peers',peerId),{status:'connected'}).catch(()=>{});
     updateDoc(roomRef,{players:currentPlayers(),updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE}).catch(()=>{});
     onConnected(guest);
@@ -172,7 +172,7 @@ async function join(room,{name,pin='',onStatus=()=>{}}){
     const switchRelay=()=>{
       if(finished||usingRelay)return;
       usingRelay=true;clearTimeout(fallbackTimer);client?.close();client=null;
-      onStatus('LAN unavailable. Connecting online…');
+      onStatus('Direct connection unavailable. Connecting online…');
       updateDoc(peerRef,{status:'relay'}).catch(error=>reject(error));
     };
     const stop=onSnapshot(peerRef,async snapshot=>{
@@ -183,14 +183,20 @@ async function join(room,{name,pin='',onStatus=()=>{}}){
       if(data.status==='offered'&&!client&&!negotiating&&!usingRelay&&!finished){
         negotiating=true;
         try{
-          onStatus('Trying LAN connection…');
+          onStatus('Trying direct connection…');
           client=await PartyLan.join(data.offer,{name,roomId:room.id,peerId:peerRef.id});
-          const opened=()=>{if(finished||usingRelay)return;finished=true;clearTimeout(fallbackTimer);onStatus('Connected via LAN');resolve({client,room,peerRef,stop,route:'lan'})};
+          const opened=async()=>{
+            if(finished||usingRelay)return;
+            finished=true;clearTimeout(fallbackTimer);
+            const route=await PartyLan.route(client.rtc);
+            onStatus(route==='lan'?'Connected via LAN':'Connected directly');
+            resolve({client,room,peerRef,stop,route});
+          };
           client.on('open',opened);
           client.ready.then(channel=>{if(channel.readyState==='open')opened()});
           await updateDoc(peerRef,{answer:client.answer,status:'answered'});
           client.on('close',()=>onStatus('Host disconnected'));
-          if(!finished)fallbackTimer=setTimeout(switchRelay,4_000);
+          if(!finished)fallbackTimer=setTimeout(switchRelay,12_000);
         }catch(error){if(tennis)switchRelay();else{stop();reject(error)}}
       }
       if(data.status==='connected'&&data.transport==='relay'&&!finished){finished=true;clearTimeout(fallbackTimer);onStatus('Connected online');resolve({client:relayClient,room,peerRef,stop,route:'online'})}

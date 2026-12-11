@@ -6,7 +6,7 @@
     if(!library)library=new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(Error('Online room service did not load. Check your internet connection.')),20000);
       window.addEventListener('partyroomsready',()=>{clearTimeout(timer);resolve(window.PartyRooms)},{once:true});
-      const s=document.createElement('script');s.type='module';s.src='room-service.js?v=2';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
+      const s=document.createElement('script');s.type='module';s.src='room-service.js?v=3';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
     }).catch(e=>{library=null;throw e});
     return library;
   }
@@ -78,7 +78,7 @@
       this.reserved.delete(id);
       const slot=[1,2].find(i=>![...this.slots.values()].some(e=>e.slot===i));
       this.slots.set(id,{peer,slot,name:peer.meta.name||'Player '+slot,seen:Date.now(),confirmed:false});
-      this.emit({type:'player_joined',slot,name:this.slots.get(id).name,route:peer.relay?'online':'lan'});this.host?.setPlayerCount(1+this.slots.size);
+      this.emit({type:'player_joined',slot,name:this.slots.get(id).name,route:peer.relay?'online':'direct'});this.host?.setPlayerCount(1+this.slots.size);
     }
     drop(peer){
       const id=peer?.meta?.id,e=this.slots.get(id);if(!e||e.peer!==peer)return;this.slots.delete(id);this.emit({type:'player_left',slot:e.slot});this.host?.setPlayerCount(1+this.slots.size);
