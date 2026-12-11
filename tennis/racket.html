@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Phone Racket — Court Pulse Tennis</title>
-  <link rel="stylesheet" href="racket.css?v=3" />
+  <link rel="stylesheet" href="racket.css?v=4" />
 </head>
 <body>
   <div class="app">
@@ -32,35 +32,8 @@
 
     <!-- Connected Racket Controller -->
     <section class="racket-screen" id="racketScreen">
-      <div class="top-bar" id="topBar">
-        <div class="player-pill">
-          <strong id="playerTitle">Player 1</strong>
-          <span id="connMeta">Room ---- · -- ms</span>
-        </div>
-        <div class="score-mini">
-          <strong id="miniScore">0 - 0</strong>
-          <span id="miniGames">Games 0 - 0</span>
-        </div>
-      </div>
-
-      <div class="serve-banner" id="serveBanner">
-        🎾 YOUR SERVE — SWING PHONE OR FLICK UP!
-      </div>
-
-      <div class="https-warn" id="httpsWarn">
-        Motion sensors require HTTPS on mobile browsers. You can play right now with <strong>Touch Flick</strong> below, or
-        <a id="httpsSwitchLink" href="#">switch to HTTPS for Motion Gyro</a>.
-      </div>
-
-      <div class="sensor-bar">
-        <button class="sensor-btn" id="btnMotion">📡 Enable Motion Sensors</button>
-        <button class="small-btn" id="btnCalibrate" title="Set current wrist angle as neutral">Zero</button>
-        <button class="small-btn" id="btnSens" title="Cycle swing sensitivity">Sens: Med</button>
-      </div>
-
-      <div class="control-mode"><button id="btnControlMode" class="small-btn" aria-pressed="true">Movement: joystick</button></div>
       <div class="racket-pad" id="racketPad">
-        <div class="feedback-toast" id="feedbackToast">PERFECT!</div>
+        <div class="feedback-toast" id="feedbackToast" role="status" aria-live="polite"></div>
 
         <div class="racket-svg-wrap" id="racketVisual">
           <svg viewBox="0 0 180 240" width="100%" height="100%">
@@ -97,27 +70,19 @@
           </svg>
         </div>
 
-        <div class="g-meter-wrap">
+        <div class="g-meter-wrap" role="meter" aria-label="Swing force" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="g-meter-fill" id="gMeter"></div>
         </div>
 
-        <div class="pad-hint" id="padHint">
-          Press and drag anywhere in the play area to move. Swing your phone or tap Hit.
-        </div>
       </div>
-
-      <div class="bottom-controls">
-        <button class="ctrl-btn" id="btnLeft">◀ Move</button>
-        <button class="ctrl-btn serve-action" id="btnServeAction">Toss / Start</button>
-        <button class="ctrl-btn" id="btnRight">Move ▶</button>
-      </div>
+      <button class="recalibrate" id="btnCalibrate" type="button" title="Enable motion access or reset your neutral grip">Recalibrate</button>
     </section>
   </div>
 
   <script src="../party-lan.js"></script>
-  <script src="transport.js?v=2"></script>
+  <script src="transport.js?v=4"></script>
   <script src="audio.js"></script>
   <script src="floating-stick.js?v=1"></script>
-  <script src="racket.js?v=3"></script>
+  <script src="racket.js?v=4"></script>
 </body>
 </html>

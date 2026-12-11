@@ -372,3 +372,14 @@ html,body{background:var(--bg);touch-action:auto;user-select:auto;font-family:sy
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .racket-screen{touch-action:none}.control-mode{display:flex;justify-content:center}.control-mode button{width:100%;min-height:44px;background:#172c2a;color:#f4f4e9;border:1px solid #526f65;font-weight:650}.control-mode button[aria-pressed=true]{border-color:#d9ec76}.floating-stick{position:fixed;z-index:1000;width:112px;height:112px;transform:translate(-50%,-50%);border:2px solid #f4f4e9;background:#172c2abf;border-radius:50%;pointer-events:none;box-shadow:0 0 0 4px #172c2a50}.floating-stick[hidden]{display:none}.floating-stick-knob{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);background:#d9ec76;border:2px solid #172c2a;border-radius:50%}.ctrl-btn.serve-action{background:#d9ec76;color:#172c2a}.ctrl-btn.serve-action:active{background:#f4f4e9;color:#172c2a}
+
+.racket-screen.active{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));height:100dvh;background:var(--bg);touch-action:none}
+.racket-screen .racket-pad{background:transparent;border:0;border-radius:0;min-height:0;overflow:hidden;padding:0 36px 0 0}
+.racket-screen .racket-pad.flash{box-shadow:none}
+.racket-screen .racket-svg-wrap{width:min(70vw,290px,49dvh);height:auto;aspect-ratio:3/4;max-height:none;flex:none}
+.racket-screen .g-meter-wrap{top:12%;bottom:12%;right:12px;width:10px;background:#48615a;border-radius:5px}
+.racket-screen .g-meter-fill{height:0;border-radius:5px;background:linear-gradient(to top,#74c9d1 0%,#d9ec76 65%,#f5a589 100%)}
+.recalibrate{justify-self:center;min-height:48px;width:min(100%,300px);border:1px solid #729087;border-radius:6px;color:var(--text);background:#203c36;font:inherit;font-weight:650;cursor:pointer}
+.recalibrate:active{background:#344f45}
+.racket-screen .feedback-toast{max-width:90%;text-align:center;z-index:2;border-radius:6px;font-size:13px;line-height:1.4;top:12px}
+@media (orientation:landscape) and (max-height:520px){.racket-screen.active{grid-template-rows:minmax(0,1fr) 48px}.racket-screen .racket-svg-wrap{width:min(40vw,52dvh)}}

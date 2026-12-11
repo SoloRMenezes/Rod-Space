@@ -28,3 +28,10 @@ button{min-height:44px}.room-badge{min-height:44px}.dot.online,.serve-pip.active
 .setup-card .title-row h1{background:none;color:#f4f4e9;-webkit-text-fill-color:currentColor}
 .qr-panel .phone-url{overflow-wrap:anywhere;width:100%;word-break:normal}
 @media(max-width:650px){.hud-actions{justify-content:space-between}.hud-actions .room-badge{display:none}.hud-actions .home-link,.hud-actions .pill-btn{flex:1;white-space:nowrap;min-width:0}.hud-bottom{bottom:8px}}
+
+button.room-code-big{font:inherit;font-size:30px;font-weight:800;letter-spacing:.14em;color:#74c9d1;border:0;background:transparent;min-height:44px;cursor:pointer}
+button.room-badge{color:inherit;cursor:pointer}button.room-code-big:hover,button.room-badge:hover{color:#d9ec76}
+#joinApproval{position:fixed;inset:0;margin:auto;padding:24px;width:min(380px,calc(100vw - 32px));border:1px solid #729087;border-radius:8px;background:#172c2a;color:#f4f4e9}
+#joinApproval[open]{display:flex;flex-direction:column;gap:14px}#joinApproval::backdrop{background:#10231f99}
+#joinApproval h2{font-size:22px}#joinApprovalName{overflow-wrap:anywhere;line-height:1.45;color:#c0d0c8}.approval-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.approval-actions button{min-height:44px}
+#copyFeedback{position:fixed;top:76px;right:16px;z-index:10000;background:#172c2a;color:#f4f4e9;border:1px solid #729087;padding:10px 16px;border-radius:6px}

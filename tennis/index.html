@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Court Pulse Tennis | Rod Space</title>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="broadcast.css?v=2" />
+  <link rel="stylesheet" href="broadcast.css?v=4" />
 </head>
 <body>
   <canvas id="courtCanvas" aria-label="Tennis court"></canvas><canvas id="court3D" aria-hidden="true"></canvas>
@@ -50,10 +50,10 @@
     </div>
 
     <div class="hud-actions"><a class="home-link" href="../index.html">Rod Space</a>
-      <div class="room-badge" title="Room code for phones">
+      <button class="room-badge" id="copyRoomBadge" type="button" title="Copy controller link" aria-label="Copy controller link">
         <span>Room</span>
         <strong id="roomCodeBadge">----</strong>
-      </div>
+      </button>
       <button class="pill-btn" id="btnMute" title="Toggle sound" aria-label="Toggle sound">Sound</button>
       <button class="pill-btn pause-button" id="btnPause" aria-keyshortcuts="Escape">Ⅱ Pause</button>
       <button class="pill-btn" id="btnSetup">Pair / Setup</button>
@@ -63,7 +63,6 @@
   <!-- Bottom contextual hint -->
   <div class="hud-bottom">
     <span id="statusPrompt">Connect a phone or press SPACE / Start Match</span>
-    <span class="kbd-hint">Keys P1: A/D Move · Space/Click Swing · Q Topspin · E Slice</span>
   </div>
 
   <!-- Pairing & Setup Overlay -->
@@ -74,24 +73,15 @@
           Scan With Phone Camera
         </div>
         <div class="qr-box" id="qrBox"></div>
-        <div class="room-code-big" id="roomCodeBig">----</div>
-        <div class="phone-url" id="phoneUrlText">Connecting to Rod Space rooms...</div>
+        <button class="room-code-big" id="roomCodeBig" type="button" title="Copy controller link" aria-label="Copy controller link">----</button>
         <p id="pairStatus" role="status">Creating online room…</p>
         <button class="secondary-btn" id="btnRetryRoom" hidden>Retry connection</button>
-        <div class="proto-toggle">
-          <button id="btnProtoHttps" class="active">HTTPS (Motion + Gyro)</button>
-          <button id="btnProtoHttp">HTTP (Touch Flick)</button>
-        </div>
-        <div class="cert-note" id="certNote">
-          <strong>Motion controls:</strong> Scan the code using your phone camera. Allow motion access, or use touch-flick controls.
-        </div>
       </div>
 
       <div class="options-panel">
         <div class="title-row">
           <div>
             <h1>Court Pulse Tennis</h1>
-            <p>Turn your phones into wireless motion rackets on the big screen.</p>
           </div>
           <button class="pill-btn" id="btnCloseModal" aria-label="Close setup" style="padding:7px 12px;">✕</button>
         </div>
@@ -163,15 +153,17 @@
     </div>
   </div>
 
+  <dialog id="joinApproval" aria-labelledby="joinApprovalTitle"><h2 id="joinApprovalTitle">Join request</h2><p id="joinApprovalName"></p><div class="approval-actions"><button class="secondary-btn" id="declineJoin">Decline</button><button class="primary-btn" id="allowJoin">Allow</button></div></dialog>
+  <div id="copyFeedback" role="status" hidden></div>
   <dialog id="pauseMenu" aria-labelledby="pauseTitle"><h2 id="pauseTitle">Match paused</h2><button id="pauseResume" class="primary-btn">Resume match</button><button id="pauseSettings" class="secondary-btn">Match settings</button><button id="pauseRestart" class="secondary-btn">Restart match</button><a href="../index.html" class="home-link">Exit to Rod Space</a></dialog>
   <script src="../assets/vendor/three-r128.min.js"></script>
   <script src="../party-lan.js"></script>
-  <script src="transport.js?v=2"></script>
+  <script src="transport.js?v=4"></script>
   <script src="court-3d.js"></script>
   <script src="qr.js"></script>
   <script src="audio.js"></script>
   <script src="tennis.js?v=3"></script>
-  <script src="host.js?v=3"></script>
+  <script src="host.js?v=4"></script>
 <script defer src="../rod-space-playtime.js" data-game="tennis"></script>
 </body>
 </html>

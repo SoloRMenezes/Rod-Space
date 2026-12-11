@@ -12,7 +12,7 @@
   }
   class TennisSocket{
     constructor(url){
-      this.readyState=0;this.slots=new Map();this.reserved=new Map();this.lastState={type:'state',phase:'idle'};this.params=new URL(url,location.href).searchParams;
+      this.readyState=0;this.slots=new Map();this.reserved=new Map();this.approvals=new Map();this.lastState={type:'state',phase:'idle'};this.params=new URL(url,location.href).searchParams;
       setTimeout(()=>this.connect(),0);
     }
     emit(msg){this.onmessage?.({data:JSON.stringify(msg)})}
@@ -26,8 +26,12 @@
           const code=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>alphabet[n%alphabet.length]).join('');
           const host=await r.createHost({game:'tennis',name:'Tennis '+code,roomId:'tennis-'+code,metadata:{maxPlayers:3,code},onStatus:s=>this.status(s),onConnectionRequest:async req=>{
             for(const [id,t] of this.reserved)if(Date.now()-t>40000)this.reserved.delete(id);
-            if(this.slots.size+this.reserved.size>=2)return false;
-            this.reserved.set(req.id,Date.now());return true;
+            if(this.slots.size+this.reserved.size+this.approvals.size>=2)return false;
+            return new Promise(resolve=>{
+              const timer=setTimeout(()=>this.approveRequest(req.id,false),19000);
+              this.approvals.set(req.id,{resolve,timer});
+              this.emit({type:"join_request",id:req.id,name:req.name||"Player"});
+            });
           },onConnected:p=>this.attach(p)});
           if(this.readyState===3){host.stop();return}
           this.host=host;host.lan.on('message',({peer,data})=>this.receive(peer,data));host.lan.on('close',p=>this.drop(p));this.readyState=1;
@@ -42,7 +46,7 @@
             const timer=setTimeout(()=>finish(null),15000);
             try{stop=await r.watch('tennis',list=>{const match=list.find(x=>x.id==='tennis-'+code);if(match)finish(match)},()=>finish(null));if(done)stop()}catch(e){clearTimeout(timer);reject(e)}
           });
-          this.status('Pairing with the court…');
+          this.status('Waiting for host approval…');
           const joined=await r.join(room,{name:this.params.get('name')||'Player',onStatus:s=>this.status(s)});
           if(this.readyState===3){joined.stop?.();joined.client.close?.();return}
           this.joined=joined;this.readyState=1;
@@ -58,9 +62,17 @@
         }
       }catch(e){if(this.readyState===3)return;this.readyState=3;this.emit({type:'error',message:e.message});if(this.params.get('role')!=='host')this.onclose?.()}
     }
+    approveRequest(id,allow){
+      const request=this.approvals.get(id);if(!request)return;
+      clearTimeout(request.timer);this.approvals.delete(id);
+      const accepted=!!allow&&this.slots.size+this.reserved.size<2;
+      if(accepted)this.reserved.set(id,Date.now());
+      request.resolve(accepted);
+      this.emit({type:"join_request_closed",id});
+    }
     attach(peer){
-      const id=peer?.meta?.id;if(!id)return;this.reserved.delete(id);
-      if(this.slots.has(id)||this.slots.size>=2)return;
+      const id=peer?.meta?.id;if(!id||this.slots.has(id)||!this.reserved.has(id)||this.slots.size>=2)return;
+      this.reserved.delete(id);
       const slot=[1,2].find(i=>![...this.slots.values()].some(e=>e.slot===i));
       this.slots.set(id,{peer,slot,name:peer.meta.name||'Player '+slot,seen:Date.now(),confirmed:false});
       this.emit({type:'player_joined',slot,name:this.slots.get(id).name});this.host?.setPlayerCount(1+this.slots.size);
@@ -89,7 +101,7 @@
         for(const e of this.slots.values())if(e.confirmed&&(m.type==='state'||m.slot===e.slot||m.slot==='all'))this.host.lan.send(e.peer,'tennis',m)
       }else this.joined?.client.send('tennis',m);
     }
-    close(){clearInterval(this.timer);clearTimeout(this.joinTimeout);this.readyState=3;this.host?.stop();this.joined?.stop?.();this.joined?.client.close?.()}
+    close(){for(const id of this.approvals.keys())this.approveRequest(id,false);clearInterval(this.timer);clearTimeout(this.joinTimeout);this.readyState=3;this.host?.stop();this.joined?.stop?.();this.joined?.client.close?.()}
   }
   window.TennisSocket=TennisSocket;
   window.tennisServerInfo=()=>Promise.resolve({httpsUrl:publicBase.replace(/\/$/,''),httpUrl:publicBase.replace(/\/$/,''),preferredPhoneUrl:publicBase});

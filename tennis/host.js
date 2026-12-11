@@ -6,8 +6,6 @@
   const qrBox = document.getElementById("qrBox");
   const roomCodeBadge = document.getElementById("roomCodeBadge");
   const roomCodeBig = document.getElementById("roomCodeBig");
-  const phoneUrlText = document.getElementById("phoneUrlText");
-  const certNote = document.getElementById("certNote");
 
   const p1Dot = document.getElementById("p1Dot");
   const p2Dot = document.getElementById("p2Dot");
@@ -33,12 +31,10 @@
   const btnCloseModal = document.getElementById("btnCloseModal");
   const btnStartMatch = document.getElementById("btnStartMatch");
   const btnResume = document.getElementById("btnResume");
-  const btnProtoHttps = document.getElementById("btnProtoHttps");
-  const btnProtoHttp = document.getElementById("btnProtoHttp");
 
   let serverInfo = null;
   let roomCode = "";
-  let useHttpsQr = true;
+  let controllerUrl="";
   let ws = null;
   let muted = false;
 
@@ -109,11 +105,11 @@
     speedVal.textContent = st.lastSpeedKmh > 0 ? `${st.lastSpeedKmh} KM/H` : "— KM/H";
 
     if (st.phase === "idle") {
-      statusPrompt.textContent = "Scan QR code with your phone or press START MATCH / SPACE";
+      statusPrompt.textContent = "Start a match";
     } else if (st.phase === "awaiting_serve" || st.phase === "toss") {
       const srvName = st.servingSlot === 1 ? st.p1Name : st.p2Name;
       const faultStr = st.faults === 1 ? " (2nd Serve)" : "";
-      statusPrompt.textContent = `${srvName.toUpperCase()} TO SERVE${faultStr} — Swing racket or press SPACE`;
+      statusPrompt.textContent = `${srvName.toUpperCase()} TO SERVE${faultStr} — ${(st.servingSlot===1?game.players[1]:game.players[2]).connected?"Swing your phone":"Press Space"}`;
     } else if (st.phase === "match_over") {
       const winnerName = st.winner === 1 ? st.p1Name : st.p2Name;
       statusPrompt.textContent = `🏆 ${winnerName.toUpperCase()} WINS! Press SPACE or START MATCH for a rematch`;
@@ -127,8 +123,8 @@
     const p2Conn = game.players[2].connected;
 
     p1Dot.classList.toggle("online", p1Conn);
-    p1Sub.textContent = p1Conn ? "Phone Racket Connected" : "Keyboard / Mouse Ready";
-    slot1Status.textContent = p1Conn ? `Connected: ${game.players[1].name}` : "Waiting for phone... (Keyboard ready)";
+    p1Sub.textContent = p1Conn ? "Racket connected" : "Keyboard / mouse";
+    slot1Status.textContent = p1Conn ? `Connected: ${game.players[1].name}` : "Waiting for racket";
     slot1Status.classList.toggle("connected", p1Conn);
 
     p2Dot.classList.toggle("online", p2Conn);
@@ -141,8 +137,8 @@
       slot2Status.textContent = `CPU (${game.aiLevel.toUpperCase()}) active`;
       slot2Status.classList.remove("connected");
     } else {
-      p2Sub.textContent = "Waiting for Phone 2 (or J/L/Enter)";
-      slot2Status.textContent = "Waiting for 2nd phone... (Keys J/L + Enter ready)";
+      p2Sub.textContent = "Waiting for racket";
+      slot2Status.textContent = "Waiting for racket";
       slot2Status.classList.remove("connected");
     }
   }
@@ -152,26 +148,9 @@
     roomCodeBadge.textContent = roomCode;
     roomCodeBig.textContent = roomCode;
 
-    let base = "";
-    if (serverInfo) {
-      base = useHttpsQr && serverInfo.httpsUrl ? serverInfo.httpsUrl : serverInfo.httpUrl;
-    } else {
-      base = window.location.origin;
-    }
-
-    if (useHttpsQr && serverInfo && !serverInfo.httpsUrl) {
-      useHttpsQr = false;
-    }
-
-    btnProtoHttps.parentElement.hidden=true;
-    btnProtoHttps.classList.toggle("active", useHttpsQr);
-    btnProtoHttp.classList.toggle("active", !useHttpsQr);
-    btnProtoHttps.disabled = !(serverInfo && serverInfo.httpsUrl);
-
-    certNote.style.display = useHttpsQr ? "block" : "none";
-
-    const fullUrl = `${base}/racket.html?room=${roomCode}`;
-    phoneUrlText.textContent = fullUrl;
+    if(!serverInfo?.httpsUrl)return;
+    const fullUrl=serverInfo.httpsUrl+"/racket.html?room="+encodeURIComponent(roomCode);
+    controllerUrl=fullUrl;
     try {
       qrBox.innerHTML = window.QRCodeGen.renderSvg(fullUrl, { margin: 2 });
     } catch (err) {
@@ -182,12 +161,26 @@
   async function loadServerInfo() {
     try {
       serverInfo = await tennisServerInfo();
-      useHttpsQr = Boolean(serverInfo.httpsUrl);
       renderQr();
     } catch (e) {
       console.warn("Could not fetch /api/info", e);
     }
   }
+
+  const approval=document.getElementById("joinApproval");
+  const joinQueue=[];
+  function renderApproval(){
+    if(!joinQueue.length){if(approval.open)approval.close();return;}
+    document.getElementById("joinApprovalName").textContent=joinQueue[0].name+" wants to connect a racket.";
+    if(!approval.open)approval.showModal();
+  }
+  function finishApproval(allow){
+    const req=joinQueue.shift();if(!req)return;
+    ws?.approveRequest(req.id,allow);renderApproval();
+  }
+  document.getElementById("allowJoin").addEventListener("click",()=>finishApproval(true));
+  document.getElementById("declineJoin").addEventListener("click",()=>finishApproval(false));
+  approval.addEventListener("cancel",e=>{e.preventDefault();finishApproval(false)});
 
   function connectHostWs() {
     const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
@@ -203,6 +196,8 @@
         return;
       }
 
+      if(msg.type==="join_request"){joinQueue.push(msg);renderApproval();return;}
+      if(msg.type==="join_request_closed"){const i=joinQueue.findIndex(r=>r.id===msg.id);if(i>=0)joinQueue.splice(i,1);renderApproval();return;}
       if(msg.type==="connection_status"){document.getElementById("pairStatus").textContent=msg.message;return;}
       if (msg.type === "error") { document.getElementById("pairStatus").textContent=msg.message;document.getElementById("btnRetryRoom").hidden=false;return; }
       if (msg.type === "room_ready") {
@@ -281,14 +276,19 @@
     });
   });
 
-  btnProtoHttps.addEventListener("click", () => {
-    useHttpsQr = true;
-    renderQr();
-  });
-  btnProtoHttp.addEventListener("click", () => {
-    useHttpsQr = false;
-    renderQr();
-  });
+  let copyTimer;
+  async function copyRoomLink(){
+    if(!controllerUrl)return;
+    let copied=false;
+    try{await navigator.clipboard.writeText(controllerUrl);copied=true}catch{
+      const field=document.createElement("textarea");field.value=controllerUrl;field.style.cssText="position:fixed;opacity:0";document.body.append(field);field.select();
+      try{copied=document.execCommand("copy")}catch{}field.remove();
+    }
+    const feedback=document.getElementById("copyFeedback");feedback.textContent=copied?"Link copied":"Could not copy link";feedback.hidden=false;
+    clearTimeout(copyTimer);copyTimer=setTimeout(()=>feedback.hidden=true,1800);
+  }
+  roomCodeBig.addEventListener("click",copyRoomLink);
+  document.getElementById("copyRoomBadge").addEventListener("click",copyRoomLink);
 
   btnMute.addEventListener("click", () => {
     muted = !muted;
@@ -327,6 +327,7 @@
         game.startNewMatch();
         return;
       }
+      if(game.players[1].connected)return;
       const aim = (game.keys["KeyD"] || game.keys["ArrowRight"] ? 0.65 : 0) -
                   (game.keys["KeyA"] || game.keys["ArrowLeft"] ? 0.65 : 0);
       const spin = game.keys["KeyQ"] ? 0.85 : game.keys["KeyE"] ? -0.65 : 0.25;
@@ -336,9 +337,9 @@
         spin,
         hand: game.ball.x < game.players[1].x ? "backhand" : "forehand",
       });
-    } else if (e.code === "KeyT") {
+    } else if (e.code === "KeyT"&&!game.players[1].connected) {
       game.handleAction(1, "toss");
-    } else if (e.code === "Enter" && game.mode === "pvp") {
+    } else if (e.code === "Enter" && game.mode === "pvp"&&!game.players[2].connected) {
       const aim = (game.keys["KeyL"] ? 0.65 : 0) - (game.keys["KeyJ"] ? 0.65 : 0);
       game.handleInputSwing(2, { power: 0.95, angle: aim, spin: 0.25 });
     }
@@ -355,6 +356,7 @@
       game.startNewMatch();
       return;
     }
+    if(game.players[1].connected)return;
     const nx = (e.clientX / window.innerWidth - 0.5) * 2;
     game.handleInputSwing(1, {
       power: 0.98,
