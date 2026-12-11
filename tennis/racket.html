@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Phone Racket — Court Pulse Tennis</title>
-  <link rel="stylesheet" href="racket.css?v=2" />
+  <link rel="stylesheet" href="racket.css?v=3" />
 </head>
 <body>
   <div class="app">
@@ -58,6 +58,7 @@
         <button class="small-btn" id="btnSens" title="Cycle swing sensitivity">Sens: Med</button>
       </div>
 
+      <div class="control-mode"><button id="btnControlMode" class="small-btn" aria-pressed="true">Movement: joystick</button></div>
       <div class="racket-pad" id="racketPad">
         <div class="feedback-toast" id="feedbackToast">PERFECT!</div>
 
@@ -101,13 +102,13 @@
         </div>
 
         <div class="pad-hint" id="padHint">
-          Swipe / flick across the racket to hit — or enable Motion Sensors above!
+          Press and drag anywhere in the play area to move. Swing your phone or tap Hit.
         </div>
       </div>
 
       <div class="bottom-controls">
         <button class="ctrl-btn" id="btnLeft">◀ Move</button>
-        <button class="ctrl-btn serve-action" id="btnServeAction">🎾 TOSS / START</button>
+        <button class="ctrl-btn serve-action" id="btnServeAction">Toss / Start</button>
         <button class="ctrl-btn" id="btnRight">Move ▶</button>
       </div>
     </section>
@@ -116,6 +117,7 @@
   <script src="../party-lan.js"></script>
   <script src="transport.js?v=2"></script>
   <script src="audio.js"></script>
-  <script src="racket.js?v=2"></script>
+  <script src="floating-stick.js?v=1"></script>
+  <script src="racket.js?v=3"></script>
 </body>
 </html>

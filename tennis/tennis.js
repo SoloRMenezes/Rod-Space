@@ -153,6 +153,9 @@
         vx: 0,
         vy: 0,
         moveInput: 0,
+        moveDepth: 0,
+        joystickMode: false,
+        joystickUpdated: 0,
         tiltRoll: 0,
         swingAnim: 0,
         swingDir: 1, // 1 forehand, -1 backhand
@@ -221,7 +224,7 @@
       const p = this.players[slot];
       if (!p) return;
       p.connected = connected;
-      if (!connected) { p.moveInput = 0; p.pendingSwing = null; p.swingBufferTimer = 0; }
+      if (!connected) { p.moveInput = 0; p.moveDepth=0; p.joystickMode=false; p.vx=p.vy=0; p.pendingSwing = null; p.swingBufferTimer = 0; }
       if (connected && name) {
         p.name = name;
       } else if (!connected) {
@@ -252,7 +255,7 @@
     }
 
     _setupServe() {
-      for(const p of Object.values(this.players)){p.hitCooldown=0;p.pendingSwing=null;p.swingBufferTimer=0;p.swingAnim=0;p.moveInput=0;}
+      for(const p of Object.values(this.players)){p.hitCooldown=0;p.pendingSwing=null;p.swingBufferTimer=0;p.swingAnim=0;p.moveInput=0;p.moveDepth=0;p.vx=p.vy=0;}
       const srv = this.score.server;
       const rcv = srv === 1 ? 2 : 1;
       const totalPts = this.score.p1Points + this.score.p2Points;
@@ -345,14 +348,19 @@
     handleTilt(slot, data) {
       const p = this.players[slot];
       if (!p) return;
-      p.moveInput = clamp(Number(data.move ?? 0), -1, 1);
+      if(!p.joystickMode)p.moveInput = clamp(Number(data.move ?? 0)||0, -1, 1);
       p.tiltRoll = clamp(Number(data.roll ?? 0), -1, 1);
     }
 
-    handleMove(slot, dir) {
+    handleMove(slot, dir, depth=0, joystick=false) {
       const p = this.players[slot];
       if (!p) return;
-      p.moveInput = clamp(Number(dir ?? 0), -1, 1);
+      p.joystickMode=!!joystick;
+      p.joystickUpdated=performance.now();
+      let x=clamp(Number(dir)||0,-1,1),y=clamp(Number(depth)||0,-1,1);
+      const magnitude=Math.max(1,Math.hypot(x,y));
+      p.moveInput=x/magnitude;p.moveDepth=y/magnitude;
+      if(joystick&&!x&&!y){p.vx=p.vy=0;}
     }
 
     _startToss(slot) {
@@ -615,17 +623,18 @@
           }
         }
 
-        if (this.phase === "awaiting_serve" || this.phase === "toss") continue;
+        if (this.phase === "toss" || (this.phase === "awaiting_serve" && (this.score.server===slot || !p.joystickMode))) continue;
         if (slot === 2 && this.mode === "ai" && !p.connected) continue;
 
+        if(p.joystickMode && performance.now()-p.joystickUpdated>550){p.moveInput=p.moveDepth=0;p.vx=p.vy=0;}
         const keyDir = slot === 1 ? p1KeyMove : p2KeyMove;
         const manualDir = Math.abs(keyDir) > 0.05 ? keyDir : p.moveInput;
 
         let desiredVx = manualDir * 7.8;
-        let desiredVy = 0;
+        let desiredVy = p.moveDepth * 6.8;
 
         // Wii-style Auto-Footwork: guide player gently toward incoming ball on their half
-        if (this.autoFootwork && Math.abs(manualDir) < 0.15 && this.phase === "rally") {
+        if (this.autoFootwork && !p.joystickMode && Math.abs(manualDir) < 0.15 && this.phase === "rally") {
           const isIncoming = this.ball.lastHitter !== slot;
           if (isIncoming) {
             const diffX = this.ball.x - p.x;

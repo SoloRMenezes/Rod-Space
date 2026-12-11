@@ -57,6 +57,11 @@
   const orient = { beta: 45, gamma: 0, alpha: 0, zeroBeta: 45, zeroGamma: 0 };
   let lastTiltSent = 0;
   let moveDir = 0;
+  let joystickMode=true;
+  const btnControlMode=document.getElementById("btnControlMode");
+  const stick=createFloatingStick({screen:racketScreen,enabled:()=>joystickMode&&racketScreen.classList.contains("active")&&ws?.confirmed&&!lastGameState.paused,send:(dir,depth)=>sendWs({type:"move",dir,depth,joystick:true})});
+  function updateControlMode(){btnControlMode.textContent=joystickMode?"Movement: joystick":"Touch: flick to hit";btnControlMode.setAttribute("aria-pressed",String(joystickMode));padHint.textContent=joystickMode?"Press and drag anywhere to move. Swing your phone or tap Hit.":"Flick or tap the racket to swing. Tilt or use the move buttons."}
+  btnControlMode.addEventListener("click",()=>{stick.release();joystickMode=!joystickMode;sendWs({type:"move",dir:0,depth:0,joystick:joystickMode});updateControlMode()});
 
   function clamp(v, min, max) {
     return v < min ? min : v > max ? max : v;
@@ -146,7 +151,7 @@
     lastGameState = st || lastGameState;
     if (!st) return;
     btnServeAction.disabled=!!st.paused;btnLeft.disabled=!!st.paused;btnRight.disabled=!!st.paused;
-    if(st.paused){serveBanner.textContent="Match paused on court";serveBanner.classList.add("active");btnServeAction.textContent="Paused";return;}
+    if(st.paused){stick.release();serveBanner.textContent="Match paused on court";serveBanner.classList.add("active");btnServeAction.textContent="Paused";return;}
     serveBanner.textContent="Your serve. Swing or flick up.";
 
     if (st.scoreDisplay) {
@@ -164,7 +169,7 @@
     } else if (isMyServe) {
       btnServeAction.textContent = st.phase === "toss" ? "💥 SMASH SERVE" : "🎾 TOSS BALL";
     } else {
-      btnServeAction.textContent = "🎾 READY";
+      btnServeAction.textContent = "Hit";
     }
   }
 
@@ -211,6 +216,7 @@
 
         joinScreen.style.display = "none";
         racketScreen.classList.add("active");
+        sendWs({type:"move",dir:0,depth:0,joystick:joystickMode});updateControlMode();
         requestWakeLock();
         checkHttpsSensorNotice();
         if (msg.state) updateServeUi(msg.state);
@@ -240,6 +246,7 @@
     };
 
     ws.onclose = () => {
+      stick.release();
       btnJoin.disabled=false;btnJoin.textContent="Retry connection";
       if (racketScreen.classList.contains("active")) {
         connMeta.textContent = `Room ${roomCode} · Reconnecting...`;
@@ -328,7 +335,7 @@
     }
 
     const now = performance.now();
-    if (now - lastTiltSent > 50) {
+    if (!joystickMode && now - lastTiltSent > 50) {
       lastTiltSent = now;
       const moveVal = moveDir !== 0 ? moveDir : Math.abs(relGamma) > 0.22 ? relGamma : 0;
       sendWs({
@@ -342,7 +349,7 @@
 
   function onDeviceMotion(e) {
     if (e.acceleration?.x == null && e.accelerationIncludingGravity?.x == null && e.rotationRate?.alpha == null) return;
-    if (!sensorSeen) { sensorSeen = true; btnMotion.classList.add("active"); btnMotion.textContent = "Motion Racket Active"; padHint.textContent = "Swing your phone like a racket. Touch-flick also works."; showToast("Motion ready", "#4ade80"); }
+    if (!sensorSeen) { sensorSeen = true; btnMotion.classList.add("active"); btnMotion.textContent = "Motion Racket Active"; updateControlMode(); showToast("Motion ready", "#4ade80"); }
     let ax = 0, ay = 0, az = 0;
     const acc = e.acceleration;
     if (acc && acc.x != null) {
@@ -446,7 +453,7 @@
   });
 
   racketPad.addEventListener("pointercancel", () => { touchStart = null; });
-  window.addEventListener("blur", () => { moveDir = 0; sendWs({type:"move",dir:0}); });
+  window.addEventListener("blur", () => { moveDir = 0; sendWs({type:"move",dir:0,depth:0,joystick:joystickMode}); });
 
   // UI Buttons
   btnJoin.addEventListener("click", () => {
@@ -491,13 +498,13 @@
       e.preventDefault();
       moveDir = dir;
       btn.classList.add("pressed");
-      sendWs({ type: "move", dir });
+      sendWs({ type: "move", dir:joystickMode?-dir:dir,depth:0,joystick:joystickMode });
     };
     const end = (e) => {
       e.preventDefault();
       if (moveDir === dir) moveDir = 0;
       btn.classList.remove("pressed");
-      sendWs({ type: "move", dir: 0 });
+      sendWs({ type: "move", dir: 0,depth:0,joystick:joystickMode });
     };
     btn.addEventListener("pointerdown", start);
     btn.addEventListener("pointerup", end);

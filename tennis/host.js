@@ -76,7 +76,7 @@
   const pauseMenu=document.getElementById("pauseMenu"),btnPause=document.getElementById("btnPause");
   const update=game.update.bind(game);
   game.update=dt=>{if(!isBlocked())update(dt)};
-  function syncPause(){game.keys={};for(const p of Object.values(game.players))p.moveInput=0;game.emitState()}
+  function syncPause(){game.keys={};for(const p of Object.values(game.players)){p.moveInput=p.moveDepth=0;p.vx=p.vy=0;}game.emitState()}
   function openPause(){paused=true;pauseMenu.showModal();syncPause()}
   function resumePause(){paused=false;pauseMenu.close();syncPause()}
   btnPause.addEventListener("click",openPause);
@@ -239,7 +239,7 @@
       } else if (msg.type === "tilt") {
         if(!isBlocked())game.handleTilt(msg.slot, msg);
       } else if (msg.type === "move") {
-        if(!isBlocked())game.handleMove(msg.slot, msg.dir);
+        if(!isBlocked())game.handleMove(msg.slot, msg.dir, msg.depth, msg.joystick);
       } else if (msg.type === "action") {
         if(!isBlocked())game.handleAction(msg.slot, msg.action);
       }
