@@ -148,7 +148,7 @@ const orbitHazards=[],attackQueue=[];
 const angleDiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 function arcHazard(angle,width=.18,warning=1.15,active=.72,spin=0,kind="arc"){
     if(orbitHazards.length>=6)return;
-    orbitHazards.push({angle,width:Math.min(.25,width),warning:Math.max(1,warning),active:Math.min(.95,active),spin:clamp(spin,-.6,.6),kind,age:0});
+    orbitHazards.push({angle,width:Math.min(.25,width),warning:Math.max(1,warning),active:Math.min(.95,active),spin:clamp(spin,-.6,.6),kind,age:0,sourceBoss:state.bossId});
 }
 const MAJOR_ATTACKS=[
   [["sweep","Root lash","root"],["nest","Spore garden","spore"]],
@@ -178,11 +178,109 @@ for(let i=0;i<MAJOR_ATTACKS.length;i++){
     ATTACK_NAMES[i][2]=MAJOR_ATTACKS[i][0][1];
     ATTACK_NAMES[i][4]=MAJOR_ATTACKS[i][1][1];
 }
+const ADVANCED_ATTACKS=[
+ [["web","Creeping roots","root"],["relay","Spore sanctuaries","spore"],["mirror","Mimic spores","seed"]],
+ [["tiles","Alternating halo sectors","halo"],["relay","Halo relay","laser"],["chord","Secant guillotine","laser"]],
+ [["mirror","Shadow stalker","fang"],["crossing","Predator interception","fang"],["pendulum","Reversing tongue","tongue"]],
+ [["chord","Cross-court guillotine","laser"],["tiles","Artillery grid","laser"],["crossing","Railcar barrage","rail"]],
+ [["mirror","Echo trail","echo"],["tiles","Resonant quadrants","echo"],["relay","Resonance stations","echo"]],
+ [["pendulum","Tentacle pendulum","tentacle"],["web","Grasping tendrils","root"],["crossing","Swimming leviathan","tentacle"]],
+ [["chord","Jaw bridge","jaw"],["pendulum","Reversing bite","jaw"],["tiles","Alternating jaws","jaw"]],
+ [["crossing","Interceptor flyby","drone"],["mirror","Decoy pursuit","drone"],["relay","Evacuation gates","drone"]],
+ [["web","Spreading undertow","water"],["crossing","Tidal surge","water"],["tiles","Breaking currents","water"]],
+ [["chord","Prism refraction","prism"],["tiles","Prismatic sectors","prism"],["relay","Triangular sanctuaries","prism"]],
+ [["pendulum","Oscillating drill","drill"],["crossing","Drill traversal","drill"],["chord","Boring bridge","drill"]],
+ [["web","Hive infestation","larva"],["mirror","Imitating swarm","larva"],["relay","Hatchery escape","larva"]],
+ [["tiles","Lunar phases","moon"],["relay","Moving moonlight","moon"],["chord","Lunar chord","moon"]],
+ [["crossing","Rip-current crossing","water"],["web","Creeping tide","water"],["mirror","Backwash","water"]],
+ [["web","Hatching tendrils","egg"],["mirror","Parasitic trail","larva"],["relay","Empty egg chambers","egg"]],
+ [["pendulum","Reversing scythe","blade"],["chord","Scissor cut","blade"],["tiles","Blade shutters","blade"]],
+ [["chord","Claw bridge","claw"],["web","Grasping claws","claw"],["pendulum","Crab feint","claw"]],
+ [["crossing","Comet flyby","comet"],["mirror","Comet afterimage","comet"],["tiles","Meteor sectors","comet"]],
+ [["relay","Jumping sanctuary","laser"],["tiles","Gate shutters","halo"],["chord","Security lattice","laser"]],
+ [["mirror","Hydra mimic","hydra"],["pendulum","Hydra head sweep","tongue"],["web","Living labyrinth","root"]]
+];
+const attackUnlock=[1,2,3,4,5,6,8,10];
+for(let i=0;i<ADVANCED_ATTACKS.length;i++)ATTACK_NAMES[i].push(...ADVANCED_ATTACKS[i].map(a=>a[1]));
+function unlockedAttacks(level){return attackUnlock.filter(l=>l<=level).length;}
+function initAdvanced(h){
+    const kind=h.kind,dir=h.dir,a=player.ang;
+    if(kind==="relay"){h.period=2.1;h.pulses=3;h.duration=h.period*h.pulses;h.gap=.70;}
+    if(kind==="tiles"){h.period=1.8;h.pulses=3;h.duration=h.period*h.pulses;h.count=6;h.offset=a+dir*.6;}
+    if(kind==="chord"){h.period=2.0;h.pulses=3;h.duration=h.period*h.pulses;h.width=.16;}
+    if(kind==="crossing"){h.period=2.35;h.pulses=3;h.duration=h.period*h.pulses;h.size=.085;}
+    if(kind==="web"){h.duration=5.4;h.offset=a+dir*1.65;h.count=3;h.width=.0;}
+    if(kind==="pendulum"){h.duration=5.8;h.angle=a-dir*.95;h.startAngle=h.angle;h.rate=player.currentSpeed*.72;}
+    if(kind==="mirror"){h.duration=5.6;h.history=[];h.echoAngle=a-dir*1.8;h.nextSample=0;}
+}
+function advancedUpdate(h,t,dt,margin){
+    const kind=h.kind,dir=h.dir;
+    if(kind==="relay"||kind==="tiles"||kind==="chord"||kind==="crossing"){
+        const pulse=Math.floor(t/h.period),u=t-pulse*h.period;
+        if(pulse!==h.pulse){
+            h.pulse=pulse;
+            const direction=pulse%2===0?player.dir:-player.dir;
+            h.target=player.ang+direction*player.currentSpeed*(kind==="relay"?1.10:kind==="crossing"?1.5:1.35);
+            if(kind==="tiles")h.offset=player.ang+direction*player.currentSpeed*1.20;
+            if(kind==="chord"){h.a=h.target;h.b=h.target+Math.PI*.78;}
+            if(kind==="crossing"){h.a=h.target;h.b=h.target+Math.PI*.82;}
+        }
+        h.u=u;
+        if(kind==="relay"){h.live=u>=1.35&&u<1.65;if(h.live&&Math.abs(angleDiff(player.ang,h.target))>h.gap-margin)majorHit();}
+        if(kind==="tiles"){
+            h.live=u>=1.20&&u<1.48;
+            const sector=Math.floor((((player.ang-h.offset+Math.PI/6)%TAU+TAU)%TAU)/(TAU/6));
+            if(h.live&&sector%2===1)majorHit();
+        }
+        if(kind==="chord"){h.live=u>=1.28&&u<1.62;if(h.live&&Math.min(Math.abs(angleDiff(player.ang,h.a)),Math.abs(angleDiff(player.ang,h.b)))<h.width+margin)majorHit();}
+        if(kind==="crossing"){
+            h.live=u>=1.1&&u<1.90;
+            const p=clamp((u-1.10)/.8,0,1),r=player.r;
+            const ax=Math.cos(h.a)*r*1.17,ay=Math.sin(h.a)*r*1.17,bx=Math.cos(h.b)*r*1.17,by=Math.sin(h.b)*r*1.17;
+            h.x=ax+(bx-ax)*p;h.y=ay+(by-ay)*p;
+            if(h.live&&Math.hypot(Math.cos(player.ang)*r-h.x,Math.sin(player.ang)*r-h.y)<r*h.size+margin*r)majorHit();
+        }
+        return true;
+    }
+    if(kind==="web"){
+        const cycle=t%1.8;h.live=cycle>=.85&&cycle<1.25;
+        h.width=.13+.33*clamp((cycle-.15)/.70,0,1);
+        h.offset+=dir*.16*dt;
+        for(let i=0;i<h.count;i++)if(h.live&&Math.abs(angleDiff(player.ang,h.offset+i*TAU/h.count))<h.width+margin)majorHit();
+        return true;
+    }
+    if(kind==="pendulum"){
+        const phase=t%2.9;
+        // Two moving passes, separated by a clearly harmless turn.
+        h.live=phase<1.05||phase>=1.85&&phase<2.65;
+        h.turning=!h.live;h.travel=phase<1.45?dir:-dir;
+        if(h.live)h.angle+=h.travel*h.rate*dt;
+        if(h.live&&Math.abs(angleDiff(player.ang,h.angle))<margin+.07)majorHit();
+        return true;
+    }
+    if(kind==="mirror"){
+        if(t>=h.nextSample){h.history.push({at:t,angle:player.ang});h.nextSample=t+.055;}
+        while(h.history.length>1&&h.history[1].at<=t-1.70)h.history.shift();
+        h.live=t>=1.70;
+        if(h.live&&h.history.length)h.echoAngle=h.history[0].angle;
+        if(h.live&&Math.abs(angleDiff(player.ang,h.echoAngle))<margin+.045)majorHit();
+        return true;
+    }
+    return false;
+}
+
+function minorAttacksActive(){
+    return lasers.length>0||orbitHazards.length>0||bullets.some(b=>!b.p);
+}
 function majorAttack(stage){
     if(majorHazards.length)return;
-    const variant=stage===4?1:0,[kind,name,skin]=MAJOR_ATTACKS[state.bossId-1][variant];
+    if(minorAttacksActive()){
+        boss.pendingMajor=stage;attackQueue.length=0;return;
+    }
+    boss.pendingMajor=null;
+    const variant=stage===4?1:0,[kind,name,skin]=stage>=5?ADVANCED_ATTACKS[state.bossId-1][stage-5]:MAJOR_ATTACKS[state.bossId-1][variant];
     const dir=player.dir,speed=player.currentSpeed;
-    const h={kind,name,skin,variant,age:0,warn:1.15,dir,speed,angle:player.ang,
+    const h={kind,name,skin,sourceBoss:state.bossId,variant,age:0,warn:1.15,dir,speed,angle:player.ang,
       center:player.ang+dir*.85,half:Math.PI*.86,pulse:-1,activated:false};
     if(kind==="cage"){h.duration=5.1;h.closeTime=3.35;h.drift=variant?dir*.17:0;}
     if(kind==="sweep"){h.duration=TAU/speed;h.arms=variant&&[6,16].includes(state.bossId)?2:1;}
@@ -190,9 +288,8 @@ function majorAttack(stage){
     if(kind==="hunter"){h.duration=4.6;h.angle=player.ang+dir*1.75;h.travel=-dir;}
     if(kind==="strike"){h.period=1.85;h.pulses=variant?3:2;h.duration=h.period*h.pulses;}
     if(kind==="nest"){h.duration=4.8;h.count=variant?4:3;h.nodes=Array.from({length:h.count},(_,i)=>player.ang+dir*1.65+i*TAU/h.count);}
-    // Give long attacks their own uninterrupted phrase.
-    for(let i=bullets.length-1;i>=0;i--)if(!bullets[i].p)bullets.splice(i,1);
-    lasers.length=0;orbitHazards.length=0;attackQueue.length=0;
+    initAdvanced(h);
+    attackQueue.length=0;
     boss.fireT=0;boss.moveName=name;
     majorHazards.push(h);
 }
@@ -219,19 +316,20 @@ function updateMajor(dt){
             h.angle=player.ang-h.dir*.72;h.startAngle=h.angle;h.swept=0;
         }
     }
-    if(t>=h.duration){
+    if(h.kind==="sweep"?h.swept>=TAU:t>=h.duration){
         if(h.kind==="sweep"){h.swept=TAU;h.angle=h.startAngle+h.dir*TAU;}
         majorHazards.length=0;boss.fireT=0;boss.attackDelay=.65;boss.moveName="";
         return;
     }
     const margin=(state.mobile?8:11)/player.r;
+    if(advancedUpdate(h,t,dt,margin))return;
     if(h.kind==="cage"){
         const p=clamp(t/h.closeTime,0,1);
         h.half=Math.PI/6+(Math.PI*.86-Math.PI/6)*(1-p);
         h.center+=h.drift*dt;
         if(Math.abs(angleDiff(player.ang,h.center))>h.half-margin)majorHit();
     }else if(h.kind==="sweep"){
-        h.swept=Math.min(TAU,t*h.speed);h.angle=h.startAngle+h.dir*h.swept;
+        h.speed=player.currentSpeed;h.swept=Math.min(TAU,(h.swept||0)+Math.min(dt,Math.max(0,t))*h.speed);h.angle=h.startAngle+h.dir*h.swept;
         for(let i=0;i<h.arms;i++)if(Math.abs(angleDiff(player.ang,h.angle+i*TAU/h.arms))<margin+.065)majorHit();
     }else if(h.kind==="wave"||h.kind==="strike"){
         const pulse=Math.floor(t/h.period),u=t-pulse*h.period;
@@ -265,11 +363,11 @@ function updateMajor(dt){
 }
 
 function signatureAttack(px,py){
-    const id=state.bossId,n=boss.volley++,d=difficulty(),unlocked=Math.min(5,state.lvl);
+    const id=state.bossId,n=boss.volley++,d=difficulty(),unlocked=unlockedAttacks(state.lvl);
     const advanced=state.lvl>5;
     const phrase=Math.max(0,state.lvl-5);
-    const order=advanced?[4,0,2,1,3].map(x=>(x+phrase-1)%5):Array.from({length:unlocked},(_,i)=>i);
-    const stage=advanced?order[n%5]:n===0?unlocked-1:(n-1)%unlocked;
+    const order=advanced?[4,0,2,1,3,5,6,7].filter(i=>i<unlocked).map((_,i,arr)=>arr[(i+phrase-1)%arr.length]):Array.from({length:unlocked},(_,i)=>i);
+    const stage=n===0?unlocked-1:advanced?order[(n-1)%order.length]:(n-1)%unlocked;
     const aim=Math.atan2(py-state.cy,px-state.cx),speed=player.maxRadius*.78*d.speed;
     const flight=Math.max(.35,(player.r-boss.r*.64)/speed);
     const lead=aim+player.dir*player.currentSpeed*flight;
@@ -286,7 +384,7 @@ function signatureAttack(px,py){
     const mines=(count,start=aim,width=.15,spin=0)=>{for(let i=0;i<count;i++)arcHazard(start+i*TAU/count,width,1.25,.78,spin,"mine")};
     const cutoff=aim+player.dir*player.currentSpeed*1.6;
     const wall=(a,w=.20,spin=0)=>arcHazard(a,w,1.15,.85,spin,"arc");
-    const beam=(a,spin=0,tracking=false)=>{if(lasers.length<4)lasers.push({angle:a,phase:tracking?"track":"divide",timer:tracking?.65:1.10,lockTime:.70,fireTime:.55,spin})};
+    const beam=(a,spin=0,tracking=false)=>{if(lasers.length<4)lasers.push({angle:a,phase:tracking?"track":"divide",timer:tracking?.65:1.10,lockTime:.70,fireTime:.55,spin,sourceBoss:state.bossId})};
     const hold={pauseAt:.32,pauseFor:.62};
     const returning={returnAtOrbit:true};
     const seek={homingFor:.7,curve:0,wobble:.05};
@@ -318,23 +416,24 @@ function signatureAttack(px,py){
     ][id-1];
     moves[2]=()=>majorAttack(2);
     moves[4]=()=>majorAttack(4);
+    for(let i=5;i<8;i++)moves[i]=()=>majorAttack(i);
     boss.moveName=ATTACK_NAMES[id-1][stage];
     moves[stage]();
-    if(majorHazards.length)return;
+    if(majorHazards.length||boss.pendingMajor!=null)return;
     const rebound=move=>[5,9,14].includes(id)&&(move===2||move===4);
-    const contrast=(move,previous)=>rebound(previous)&&rebound(move)?(move+1)%5:move;
+    const contrast=(move,previous)=>rebound(previous)&&rebound(move)?(move+1)%unlocked:move;
     // Higher levels rearrange familiar moves into phrases with recovery beats.
     if(state.lvl>=5&&n%3!==2){
-        const follow=contrast(advanced?order[(n+1+(phrase%2))%5]:(stage+1)%unlocked,stage);
+        const follow=contrast(advanced?order[(n+1+(phrase%2))%order.length]:(stage+1)%unlocked,stage);
         const delay=[1.42,1.15,1.65,1.30][(n+phrase)%4]+(rebound(stage)?.35:0);
         attackQueue.push({at:state.time+delay,run:moves[follow],name:ATTACK_NAMES[id-1][follow]});
     }
     if(state.lvl>=11&&n%4===1){
-        const finish=contrast(order[(n+3)%5],stage);
+        const finish=contrast(order[(n+3)%order.length],stage);
         attackQueue.push({at:state.time+2.55,run:moves[finish],name:ATTACK_NAMES[id-1][finish]});
     }
     if(state.lvl>=21&&n%4===3){
-        const finish=contrast(order[(n+4)%5],stage);
+        const finish=contrast(order[(n+4)%order.length],stage);
         attackQueue.push({at:state.time+2.65,run:moves[finish],name:ATTACK_NAMES[id-1][finish]});
     }
 }
@@ -378,7 +477,7 @@ function advanceLevel(){
         if(state.bossId>=BOSS_TYPES.length){completeGame();return;}
         state.bossId++;state.lvl=1;
     }else state.lvl++;
-    initLevel(false);
+    initLevel(true);
 }
 const menu=document.getElementById("centerMsg"),menuButton=document.getElementById("openBossMenu"),message=document.getElementById("msg"),resume=document.getElementById("resumeRun");
 function setMenu(open){
@@ -420,14 +519,16 @@ canvas.addEventListener("pointerdown",handleInteraction);
 canvas.addEventListener("touchend",e=>e.preventDefault(),{passive:false});
 
 function initLevel(preserveEnemyShots=false){
-    boss.maxHp = difficulty().hp; boss.hp = boss.maxHp;boss.volley=0;boss.moveName="";attackQueue.length=0;orbitHazards.length=0;majorHazards.length=0;
+    boss.maxHp=difficulty().hp;boss.hp=boss.maxHp;boss.volley=0;
+    boss.pendingMajor=null;attackQueue.length=0;
     if(preserveEnemyShots){
-        // Enemy hazards remain live between bosses; remove only player shots so
-        // the next boss cannot take damage from bullets fired at the last one.
         for(let i=bullets.length-1;i>=0;i--)if(bullets[i].p)bullets.splice(i,1);
-    }else bullets.length = 0;
-    lasers.length = 0;
-    hearts.length = 0;
+        boss.waitForClear=majorHazards.length>0||minorAttacksActive();
+        boss.moveName=majorHazards[0]?.name||"";
+    }else{
+        bullets.length=0;lasers.length=0;orbitHazards.length=0;majorHazards.length=0;hearts.length=0;
+        boss.waitForClear=false;boss.moveName="";
+    }
     boss.attackDelay=difficulty().grace;
     boss.fireT=Math.max(0,difficulty().interval-difficulty().grace);
     boss.aimT=0;
@@ -438,14 +539,14 @@ function initLevel(preserveEnemyShots=false){
     boss.spiralShotT=0;
     boss.heavyT=2.8;
     boss.heartT=state.lvl%3===0?1.5:-1;
-    invincible=difficulty().shieldGrace;
+    if(!preserveEnemyShots)invincible=difficulty().shieldGrace;
 
 }
 
 function spawnAlienShot(angle,speed,kind="spore",extra={}){
     const reach=boss.r*(.45+Math.random()*.38);
     bullets.push({x:state.cx+Math.cos(angle)*reach,y:state.cy+Math.sin(angle)*reach,
-        vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,p:false,kind,age:0,
+        vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,p:false,kind,age:0,sourceBoss:state.bossId,
         phase:Math.random()*Math.PI*2,curve:(Math.random()-.5)*.18,
         wobble:.12+Math.random()*.18,wobbleSpeed:3+Math.random()*3,...extra});
 }
@@ -471,8 +572,14 @@ function update(dt){
     boss.attackDelay=Math.max(0,boss.attackDelay-dt);
     const bossCanAttack=boss.attackDelay===0;
 
-    if(!majorHazards.length)boss.fireT += dt;
-    if(!majorHazards.length && bossCanAttack && boss.fireT > difficulty().interval+(state.bossId===9&&state.mobile?.45:0)){
+    if(boss.waitForClear&&!majorHazards.length&&!minorAttacksActive()){
+        boss.waitForClear=false;
+        boss.attackDelay=Math.max(boss.attackDelay,.65);
+    }
+    if(boss.pendingMajor!=null&&!majorHazards.length&&!minorAttacksActive())majorAttack(boss.pendingMajor);
+    const canLaunch=!majorHazards.length&&!boss.waitForClear&&boss.pendingMajor==null;
+    if(canLaunch)boss.fireT += dt;
+    if(canLaunch && bossCanAttack && boss.fireT > difficulty().interval+(state.bossId===9&&state.mobile?.45:0)){
         boss.fireT = 0;
         signatureAttack(px,py);
     }
@@ -502,9 +609,9 @@ function update(dt){
         if((hx-px)**2+(hy-py)**2<heartReach**2){shields=Math.min(3,shields+1);hearts.splice(i,1);}
     }
 
-    if(!majorHazards.length)for(let i=attackQueue.length-1;i>=0;i--){
+    if(!majorHazards.length&&boss.pendingMajor==null&&!boss.waitForClear)for(let i=attackQueue.length-1;i>=0;i--){
         const q=attackQueue[i];
-        if(state.time>=q.at){attackQueue.splice(i,1);boss.moveName=q.name;q.run();if(majorHazards.length)break;}
+        if(state.time>=q.at){attackQueue.splice(i,1);boss.moveName=q.name;q.run();if(majorHazards.length||boss.pendingMajor!=null)break;}
     }
     updateMajor(dt);
     if(!state.running)return;
@@ -567,12 +674,12 @@ function update(dt){
             const base=Math.atan2(b.vy,b.vx),pieces=3;
             for(let piece=0;piece<pieces;piece++){
                 const spread=(piece-(pieces-1)/2)*.22,speed=player.maxRadius*.92*difficulty().speed;
-                bullets.push({x:b.x,y:b.y,vx:Math.cos(base+spread)*speed,vy:Math.sin(base+spread)*speed,p:false,kind:b.hatchSeek?"seeker":"shard",homingFor:b.hatchSeek?.5:0,age:0,phase:piece*2.1,curve:spread*.55,wobble:.1,wobbleSpeed:6,r:state.mobile?3.5:5});
+                bullets.push({x:b.x,y:b.y,vx:Math.cos(base+spread)*speed,vy:Math.sin(base+spread)*speed,p:false,sourceBoss:b.sourceBoss,kind:b.hatchSeek?"seeker":"shard",homingFor:b.hatchSeek?.5:0,age:0,phase:piece*2.1,curve:spread*.55,wobble:.1,wobbleSpeed:6,r:state.mobile?3.5:5});
             }
             bullets.splice(i,1);continue;
         }
         if(b.p && (b.x-state.cx)**2+(b.y-state.cy)**2 < boss.r**2) {
-            bullets.splice(i,1);boss.hp=Math.max(majorHazards.length?1:0,boss.hp-1);
+            bullets.splice(i,1);boss.hp=Math.max(0,boss.hp-1);
             if(boss.hp<=0){
                 advanceLevel();
                 break;
@@ -590,8 +697,8 @@ function update(dt){
     boss.hue = bossType()[2] + (1 - boss.hp/boss.maxHp) * 28;
     const hp=Math.round((boss.hp/boss.maxHp)*1000)/10,pattern=bossType()[0].toUpperCase();
     const attackHud=document.getElementById("attackName");
-    const hazard=majorHazards[0],hint=hazard?hazard.kind==="cage"?" · Stay inside the light":hazard.kind==="sweep"?" · Keep moving in one direction":hazard.kind==="wave"?" · Find the opening":hazard.kind==="strike"?" · Avoid marked strikes":hazard.kind==="hunter"?" · Watch its turn":" · Pass the dim creatures":"";
-    const label=(boss.moveName||"")+hint;if(attackHud.textContent!==label)attackHud.textContent=label;
+    const hazard=majorHazards[0],hint=hazard?hazard.kind==="cage"?" · Stay inside the light":hazard.kind==="sweep"?" · Keep moving in one direction":hazard.kind==="wave"?" · Find the opening":hazard.kind==="strike"?" · Avoid marked strikes":hazard.kind==="hunter"?" · Watch its turn":hazard.kind==="relay"?" · Reach the lit refuge":hazard.kind==="tiles"?" · Stand in a clear sector":hazard.kind==="chord"?" · Avoid both endpoints":hazard.kind==="crossing"?" · Dodge the crossing body":hazard.kind==="web"?" · Avoid the spreading roots":hazard.kind==="pendulum"?" · Watch the reversal":hazard.kind==="mirror"?" · Avoid your delayed echo":" · Pass the dim creatures":"";
+    const label=(hazard?.name||boss.moveName||"")+hint;if(attackHud.textContent!==label)attackHud.textContent=label;
     if(hudCache.hp!==hp){hudCache.hp=hp;hud.hp.style.width=hp+"%"}
     if(hudCache.lvl!==state.lvl){hudCache.lvl=state.lvl;hud.lvl.innerText=state.lvl}
     if(hudCache.shields!==shields){hudCache.shields=shields;hud.shields.innerText=shields}
@@ -874,7 +981,7 @@ function selectBoss(level){
     selectedBoss=level;const info=BOSS_TYPES[level-1];
     document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / 20 · Best cleared: "+(Number(bestLevels[level])||0);
     document.getElementById("bossName").textContent=info[0];
-    document.getElementById("bossPattern").textContent=ATTACK_NAMES[level-1].map((name,i)=>(i+1)+". "+name).join(" · ");
+    document.getElementById("bossPattern").textContent=ATTACK_NAMES[level-1].map((name,i)=>"L"+attackUnlock[i]+" "+name).join(" · ");
     document.getElementById("fightBoss").textContent="Start level 1";
     document.querySelectorAll(".boss-choice").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.level)===level)));
     renderPreview(document.getElementById("bossPreview"),level);
@@ -896,7 +1003,7 @@ function drawLasers(){
     lasers.forEach(l=>{
         const length=Math.hypot(state.w,state.h), active=l.phase==="fire";
         ctx.save();ctx.translate(state.cx,state.cy);ctx.rotate(l.angle);
-        const hue=bossType()[2];ctx.strokeStyle=active?`hsl(${hue},95%,73%)`:l.phase==="lock"?`hsla(${hue},80%,65%,.76)`:"rgba(255,215,146,.42)";
+        const hue=BOSS_TYPES[(l.sourceBoss||state.bossId)-1][2];ctx.strokeStyle=active?`hsl(${hue},95%,73%)`:l.phase==="lock"?`hsla(${hue},80%,65%,.76)`:"rgba(255,215,146,.42)";
         ctx.lineWidth=(active?15:l.phase==="lock"?5:3)*state.scale;
         ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=active&&!state.mobile?15:0;
         ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(length,0);ctx.stroke();ctx.restore();
@@ -919,8 +1026,8 @@ function drawOrbitHazards(){
 function drawMajor(){
     const h=majorHazards[0];if(!h)return;
     const c=ctx,r=player.r,scale=state.scale,t=h.age-h.warn,warning=t<0;
-    const hue=bossType()[2],accent=`hsl(${hue+12},90%,74%)`,dark=`hsl(${hue},55%,24%)`;
-    const flesh=organicBosses.has(state.bossId)||["jaw","claw","tongue","root","tentacle","larva","egg","hydra","spore"].includes(h.skin);
+    const hue=BOSS_TYPES[(h.sourceBoss||state.bossId)-1][2],accent=`hsl(${hue+12},90%,74%)`,dark=`hsl(${hue},55%,24%)`;
+    const flesh=organicBosses.has(h.sourceBoss||state.bossId)||["jaw","claw","tongue","root","tentacle","larva","egg","hydra","spore"].includes(h.skin);
     c.save();c.translate(state.cx,state.cy);c.lineCap="round";c.lineJoin="round";
     const line=(a,color,width,dashed=false)=>{
         c.save();c.rotate(a);c.strokeStyle=color;c.lineWidth=width*scale;c.setLineDash(dashed?[9,7]:[]);
@@ -965,6 +1072,72 @@ function drawMajor(){
         c.strokeStyle="#f6f7ee";c.lineWidth=2*scale;c.beginPath();c.moveTo(base+8*scale,-w*.5);c.lineTo(length-5*scale,0);c.stroke();
         if(skin==="drill")for(let i=1;i<7;i++){const x=base+(length-base)*i/7;c.beginPath();c.moveTo(x-3*scale,-w);c.lineTo(x+7*scale,w);c.strokeStyle=accent;c.stroke();}
         c.restore();
+    }
+    if(["relay","tiles","chord","crossing","web","pendulum","mirror"].includes(h.kind)){
+        const active=!warning&&h.live,signal="#ffe2a1",safe="#a4ebd0",hot=active?accent:signal;
+        const target=h.target??player.ang+h.dir*player.currentSpeed*1.35;
+        const fillSector=(a,half,color)=>{
+            c.save();c.fillStyle=color;c.beginPath();c.arc(0,0,r+10*scale,a-half,a+half);
+            c.arc(0,0,r-10*scale,a+half,a-half,true);c.closePath();c.fill();c.restore();
+        };
+        function orbAt(x,y,a,size,ghost=false){
+            c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=ghost?.40:1;c.strokeStyle=hot;c.lineWidth=1.5*scale;c.fillStyle=dark;
+            if(flesh){
+                c.beginPath();c.ellipse(0,0,size*1.35,size*.75,0,0,TAU);c.fill();c.stroke();
+                c.fillStyle=accent;c.beginPath();c.ellipse(size*.45,0,size*.35,size*.42,0,0,TAU);c.fill();
+                for(let i=0;i<3;i++)for(const sign of [-1,1]){c.beginPath();c.moveTo(-size*i*.4,sign*size*.4);c.quadraticCurveTo(-size*(i*.4+.4),sign*size*1.1,-size*(i*.4+.7),sign*size*.8);c.stroke();}
+            }else{
+                c.beginPath();c.moveTo(size*1.4,0);c.lineTo(-size*.4,-size*.8);c.lineTo(-size,0);c.lineTo(-size*.4,size*.8);c.closePath();c.fill();c.stroke();
+                c.fillStyle=accent;c.fillRect(-size*.3,-size*.22,size*.65,size*.44);
+            }
+            c.restore();
+        }
+        if(h.kind==="relay"){
+            fillSector(target,h.gap,"rgba(130,234,193,.18)");
+            arc(target,h.gap,safe,8,false);
+            if(active){
+                fillSector(target+Math.PI,Math.PI-h.gap,`hsla(${hue},90%,58%,.38)`);
+                arc(target+Math.PI,Math.PI-h.gap,accent,12,false);
+            }else arc(target+Math.PI,Math.PI-h.gap,signal,3,true);
+            c.save();c.rotate(target);c.fillStyle=safe;c.beginPath();c.moveTo(r-25*scale,0);c.lineTo(r-43*scale,-8*scale);c.lineTo(r-43*scale,8*scale);c.closePath();c.fill();c.restore();
+        }else if(h.kind==="tiles"){
+            for(let i=0;i<6;i++){
+                const a=h.offset+i*TAU/6,bad=i%2===1;
+                fillSector(a,Math.PI/6-.018,bad?(active?`hsla(${hue},85%,55%,.35)`:"rgba(255,215,146,.10)"):"rgba(130,234,193,.10)");
+                arc(a,Math.PI/6-.025,bad?hot:safe,bad&&active?11:3,bad&&!active);
+            }
+        }else if(h.kind==="chord"||h.kind==="crossing"){
+            const a=h.a??target,b=h.b??target+Math.PI*.78;
+            const ax=Math.cos(a)*r,ay=Math.sin(a)*r,bx=Math.cos(b)*r,by=Math.sin(b)*r;
+            c.save();c.strokeStyle=hot;c.lineWidth=(h.kind==="chord"&&active?12:2)*scale;c.setLineDash(active&&h.kind==="chord"?[]:[8,7]);
+            c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();
+            if(h.kind==="chord"&&active){c.strokeStyle="#fff6de";c.lineWidth=2*scale;c.stroke();}
+            c.restore();
+            if(h.kind==="chord"){
+                arc(a,h.width,hot,active?12:5,!active);arc(b,h.width,hot,active?12:5,!active);
+            }else{
+                arc(a,.13,hot,4,true);arc(b,.13,hot,4,true);
+                const x=h.x??ax*1.17,y=h.y??ay*1.17;
+                orbAt(x,y,Math.atan2(by-ay,bx-ax),r*h.size,!active);
+            }
+        }else if(h.kind==="web"){
+            for(let i=0;i<h.count;i++){
+                const a=h.offset+i*TAU/h.count;
+                fillSector(a,h.width,active?`hsla(${hue},82%,55%,.27)`:"rgba(255,215,146,.09)");
+                arc(a,h.width,hot,active?10:4,!active);
+                if(flesh&&active){appendage(a-h.width*.65,r+6*scale,h.skin);appendage(a+h.width*.65,r+6*scale,h.skin);}
+                else if(active){line(a-h.width*.7,accent,5);line(a+h.width*.7,accent,5);}
+            }
+        }else if(h.kind==="pendulum"){
+            if(active){if(flesh)appendage(h.angle,r+12*scale,h.skin);else blade(h.angle,r+12*scale,h.skin);}
+            else{line(h.angle,signal,3,true);arrow(h.angle+(h.travel||h.dir)*.27,h.travel||h.dir);}
+        }else if(h.kind==="mirror"){
+            const a=h.echoAngle;
+            for(let i=0;i<h.history.length;i+=4){const point=h.history[i];arc(point.angle,.035,`hsla(${hue},80%,67%,.30)`,3);}
+            orbAt(Math.cos(a)*r,Math.sin(a)*r,a+h.dir*Math.PI/2,11*scale,!active);
+            arc(a,.09,hot,active?7:3,!active);
+        }
+        c.restore();return;
     }
     if(h.kind==="cage"){
         const half=h.half,a=h.center;
@@ -1047,7 +1220,7 @@ const PROJECTILE_STYLES=[
  ["blade",76],["fang",151],["comet",17],["hex",237],["seed",305]
 ];
 function drawEnemyProjectile(b){
-    const c=ctx,id=state.bossId,style=PROJECTILE_STYLES[id-1],r=b.r||(state.mobile?4:6);
+    const c=ctx,id=b.sourceBoss||state.bossId,style=PROJECTILE_STYLES[id-1],r=b.r||(state.mobile?4:6);
     const hue=style[1],type=b.kind==="egg"?"egg":b.kind==="shard"?(organicBosses.has(id)?"fang":"blade"):b.kind==="seeker"?(organicBosses.has(id)?"larva":"dart"):style[0];
     const held=b.pauseAt&&b.age>=b.pauseAt&&b.age<b.pauseAt+b.pauseFor;
     const waiting=held||b.returnAtOrbit&&b.returnDelay!=null&&!b.reversed;
