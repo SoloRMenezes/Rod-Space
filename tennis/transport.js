@@ -6,13 +6,13 @@
     if(!library)library=new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(Error('Online room service did not load. Check your internet connection.')),20000);
       window.addEventListener('partyroomsready',()=>{clearTimeout(timer);resolve(window.PartyRooms)},{once:true});
-      const s=document.createElement('script');s.type='module';s.src='../party-rooms.js';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
+      const s=document.createElement('script');s.type='module';s.src='room-service.js?v=1';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
     }).catch(e=>{library=null;throw e});
     return library;
   }
   class TennisSocket{
     constructor(url){
-      this.readyState=0;this.slots=new Map();this.reserved=new Map();this.approvals=new Map();this.lastState={type:'state',phase:'idle'};this.params=new URL(url,location.href).searchParams;
+      this.readyState=0;this.slots=new Map();this.reserved=new Map();this.approvals=new Map();this.approved=new Set();this.lastState={type:'state',phase:'idle'};this.params=new URL(url,location.href).searchParams;
       setTimeout(()=>this.connect(),0);
     }
     emit(msg){this.onmessage?.({data:JSON.stringify(msg)})}
@@ -25,10 +25,10 @@
           const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
           const code=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>alphabet[n%alphabet.length]).join('');
           const host=await r.createHost({game:'tennis',name:'Tennis '+code,roomId:'tennis-'+code,metadata:{maxPlayers:3,code},onStatus:s=>this.status(s),onConnectionRequest:async req=>{
-            for(const [id,t] of this.reserved)if(Date.now()-t>40000)this.reserved.delete(id);
+            for(const [id,t] of this.reserved)if(Date.now()-t>85000)this.reserved.delete(id);
             if(this.slots.size+this.reserved.size+this.approvals.size>=2)return false;
             return new Promise(resolve=>{
-              const timer=setTimeout(()=>this.approveRequest(req.id,false),19000);
+              const timer=setTimeout(()=>this.approveRequest(req.id,false),45000);
               this.approvals.set(req.id,{resolve,timer});
               this.emit({type:"join_request",id:req.id,name:req.name||"Player"});
             });
@@ -44,7 +44,7 @@
             let stop,done=false;
             const finish=(v)=>{if(done)return;done=true;clearTimeout(timer);stop?.();v?resolve(v):reject(Error('Room not found. Check the current six-character code.'))};
             const timer=setTimeout(()=>finish(null),15000);
-            try{stop=await r.watch('tennis',list=>{const match=list.find(x=>x.id==='tennis-'+code);if(match)finish(match)},()=>finish(null));if(done)stop()}catch(e){clearTimeout(timer);reject(e)}
+            try{stop=await r.watchRoom('tennis','tennis-'+code,match=>{if(match)finish(match)},error=>{if(done)return;done=true;clearTimeout(timer);stop?.();reject(error)});if(done)stop()}catch(e){clearTimeout(timer);reject(e)}
           });
           this.status('Waiting for host approval…');
           const joined=await r.join(room,{name:this.params.get('name')||'Player',onStatus:s=>this.status(s)});
@@ -52,13 +52,13 @@
           this.joined=joined;this.readyState=1;
           joined.client.on('message',({data})=>{
             if(data?.type!=='tennis')return;
-            const m=data.payload;if(m.type==='joined'){this.confirmed=true;joined.client.send('tennis',{type:'ack'});}
+            const m=data.payload;if(m.type==='joined'){this.confirmed=true;clearTimeout(this.joinTimeout);joined.client.send('tennis',{type:'ack'});}
             this.emit(m);
           });
           joined.client.on('close',()=>{if(this.readyState===3)return;this.readyState=3;clearInterval(this.timer);this.onclose?.()});
           const hello=()=>joined.client.send('tennis',{type:'hello',name:this.params.get('name')||'Player',slot:this.params.get('slot')});
           hello();this.timer=setInterval(()=>{if(!this.confirmed)hello();else joined.client.send('tennis',{type:'ping',t:performance.now()})},1200);
-          this.joinTimeout=setTimeout(()=>{if(!this.confirmed){this.emit({type:'error',message:'Court did not confirm the connection. Please retry.'});this.close()}},18000);
+          this.joinTimeout=setTimeout(()=>{if(!this.confirmed){this.close();this.emit({type:'error',message:'Court did not confirm the connection. Please retry.'});this.onclose?.()}},30000);
         }
       }catch(e){if(this.readyState===3)return;this.readyState=3;this.emit({type:'error',message:e.message});if(this.params.get('role')!=='host')this.onclose?.()}
     }
@@ -66,19 +66,22 @@
       const request=this.approvals.get(id);if(!request)return;
       clearTimeout(request.timer);this.approvals.delete(id);
       const accepted=!!allow&&this.slots.size+this.reserved.size<2;
-      if(accepted)this.reserved.set(id,Date.now());
+      if(accepted){this.reserved.set(id,Date.now());this.approved.add(id);}
       request.resolve(accepted);
       this.emit({type:"join_request_closed",id});
     }
     attach(peer){
-      const id=peer?.meta?.id;if(!id||this.slots.has(id)||!this.reserved.has(id)||this.slots.size>=2)return;
+      const id=peer?.meta?.id;if(!id||!this.approved.has(id))return;
+      const existing=this.slots.get(id);
+      if(existing){if(peer.relay||!existing.peer.relay){existing.peer=peer;existing.seen=Date.now();}return;}
+      if(this.slots.size>=2)return;
       this.reserved.delete(id);
       const slot=[1,2].find(i=>![...this.slots.values()].some(e=>e.slot===i));
       this.slots.set(id,{peer,slot,name:peer.meta.name||'Player '+slot,seen:Date.now(),confirmed:false});
       this.emit({type:'player_joined',slot,name:this.slots.get(id).name});this.host?.setPlayerCount(1+this.slots.size);
     }
     drop(peer){
-      const id=peer?.meta?.id,e=this.slots.get(id);if(!e)return;this.slots.delete(id);this.emit({type:'player_left',slot:e.slot});this.host?.setPlayerCount(1+this.slots.size);
+      const id=peer?.meta?.id,e=this.slots.get(id);if(!e||e.peer!==peer)return;this.slots.delete(id);this.emit({type:'player_left',slot:e.slot});this.host?.setPlayerCount(1+this.slots.size);
     }
     receive(peer,data){
       if(data?.type!=='tennis')return;
@@ -88,7 +91,7 @@
         this.host.lan.send(peer,'tennis',{type:'joined',room:this.host.roomId.slice(7),slot:e.slot,name:e.name,state:this.lastState});return;
       }
       if(m.type==='ack'){e.confirmed=true;return}
-      if(m.type==='ping'){e.confirmed=true;this.host.lan.send(peer,'tennis',{type:'pong',t:m.t});return}
+      if(m.type==='ping'){e.confirmed=true;this.host.lan.send(peer,'tennis',{type:'pong',t:m.t,state:this.lastState});return}
       if(['swing','tilt','move','action','rename'].includes(m.type)){e.confirmed=true;this.emit({...m,slot:e.slot})}
     }
     send(raw){

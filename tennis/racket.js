@@ -210,6 +210,7 @@
         }
       } else if (msg.type === "pong") {
         latencyMs = Math.max(1, Math.round(performance.now() - msg.t));
+        if(msg.state)updateServeUi(msg.state);
 
       } else if (msg.type === "host_disconnected") {
         showToast("Host disconnected", "#fb7185");

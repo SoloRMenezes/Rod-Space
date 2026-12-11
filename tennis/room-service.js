@@ -1,0 +1,202 @@
+/* Firebase room discovery and hidden WebRTC signaling for Rod Space party games. */
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
+import {getAuth,signInAnonymously} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,getDocs,onSnapshot,serverTimestamp,runTransaction} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+
+const firebaseConfig={
+  apiKey:'AIzaSyChsDKOZclM1DpQFaR8YQyS38y4uqK9Blc',
+  authDomain:'rod-space-rooms-2026.firebaseapp.com',
+  projectId:'rod-space-rooms-2026',
+  storageBucket:'rod-space-rooms-2026.firebasestorage.app',
+  messagingSenderId:'483176602236',
+  appId:'1:483176602236:web:e815f4cd8c6befe69c47f9'
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+let anonymousSignIn=null;
+async function ensureUser(){await auth.authStateReady();if(auth.currentUser)return auth.currentUser;if(!anonymousSignIn)anonymousSignIn=signInAnonymously(auth).then(result=>result.user).finally(()=>{anonymousSignIn=null});return anonymousSignIn}
+const ROOM_LIFE=90_000;
+
+async function hash(value){
+  if(!value)return'';
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+
+async function cleanOwnedRooms(game){
+  const user=await ensureUser();
+  const snapshot=await getDocs(collection(db,'rooms'));
+  await Promise.all(snapshot.docs.filter(item=>{const room=item.data();return room.game===game&&room.ownerUid===user.uid}).map(item=>deleteDoc(item.ref).catch(()=>{})));
+}
+
+async function watch(game,onRooms,onError=()=>{}){
+  await ensureUser();
+  let expiryTimer=0,matching=[];
+  const emitRooms=()=>{
+    clearTimeout(expiryTimer);
+    const now=Date.now();
+    onRooms(matching.filter(room=>room.expiresAt>now));
+    const nextExpiry=Math.min(...matching.filter(room=>room.expiresAt>now).map(room=>room.expiresAt));
+    if(Number.isFinite(nextExpiry))expiryTimer=setTimeout(emitRooms,Math.max(0,nextExpiry-now+50));
+  };
+  const stop=onSnapshot(collection(db,'rooms'),snapshot=>{
+    matching=snapshot.docs.map(item=>({id:item.id,...item.data()})).filter(room=>room.game===game).sort((a,b)=>b.updatedAt-a.updatedAt);
+    emitRooms();
+  },onError);
+  return()=>{clearTimeout(expiryTimer);stop()};
+}
+
+async function watchRoom(game,id,onRoom,onError=()=>{}){
+  await ensureUser();
+  return onSnapshot(doc(db,'rooms',id),snapshot=>{
+    const room=snapshot.exists()?{id:snapshot.id,...snapshot.data()}:null;
+    onRoom(room&&room.game===game&&room.expiresAt>Date.now()?room:null);
+  },onError);
+}
+async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()=>{},onStatus=()=>{},onConnectionRequest=async()=>true}){
+  const user=await ensureUser();
+  // A reload can leave the previous advertisement alive until its timeout.
+  // Remove this device's older rooms so it appears only once to the game host.
+  if(!roomId)await cleanOwnedRooms(game);
+  const roomRef=roomId?doc(db,'rooms',roomId):doc(collection(db,'rooms'));
+  const pinHash=pin?await hash(`${roomRef.id}:${pin}`):'';
+  const lan=PartyLan.host();
+  const pending=new Map(),approved=new Set();
+  const relayPeers=new Map(),relayPending=new Map(),relaySending=new Set(),relayReceived=new Map();
+  let relaySequence=0;
+  const flushRelay=async(peerId,peerRef)=>{
+    if(relaySending.has(peerId))return;
+    relaySending.add(peerId);
+    while(relayPending.has(peerId)){
+      const message=relayPending.get(peerId);
+      relayPending.delete(peerId);
+      try{await updateDoc(peerRef,{relayMessage:message})}catch{}
+    }
+    relaySending.delete(peerId);
+    if(relayPending.has(peerId))flushRelay(peerId,peerRef);
+  };
+  const queueRelay=(peerId,peerRef,type,payload)=>{relayPending.set(peerId,{type,payload,sequence:++relaySequence});flushRelay(peerId,peerRef)};
+  const directBroadcast=lan.broadcast.bind(lan),directSend=lan.send.bind(lan);
+  lan.broadcast=(type,payload)=>{
+    directBroadcast(type,payload);
+    relayPeers.forEach(({ref},peerId)=>{
+      // Movement only needs the newest state. Coalescing prevents a trail of
+      // stale joystick positions from adding seconds of controller latency.
+      queueRelay(peerId,ref,type,payload);
+    });
+  };
+  lan.send=(peer,type,payload)=>{const relay=relayPeers.get(peer?.meta?.id);if(relay)queueRelay(peer.meta.id,relay.ref,type,payload);else directSend(peer,type,payload)};
+  let stopped=false,playerCountOverride=null;
+  const currentPlayers=()=>playerCountOverride??(1+lan.guests.filter(guest=>guest.channel?.readyState==='open').length+relayPeers.size);
+  const roomData=()=>({game,name,...metadata,ownerUid:user.uid,locked:!!pin,pinHash,players:1,createdAt:serverTimestamp(),updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE});
+  const publish=()=>setDoc(roomRef,roomData());
+  if(roomId){
+    await runTransaction(db,async transaction=>{
+      const existing=await transaction.get(roomRef);
+      if(existing.exists()&&existing.data().expiresAt>Date.now())throw Error('The public room is already active. Joining it now…');
+      transaction.set(roomRef,roomData());
+    });
+    // A crashed host can leave stale signaling requests behind. Clear them
+    // only after this client has atomically claimed the expired public room.
+    const oldPeers=await getDocs(collection(roomRef,'peers'));
+    await Promise.all(oldPeers.docs.map(item=>deleteDoc(item.ref).catch(()=>{})));
+  }else await publish();
+  const heartbeat=setInterval(()=>updateDoc(roomRef,{updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE,players:currentPlayers()}).catch(()=>{}),25_000);
+  const stopPeers=onSnapshot(collection(roomRef,'peers'),snapshot=>snapshot.docs.forEach(async item=>{
+    const data=item.data();
+    if(data.status==='requesting'&&!pending.has(item.id)){
+      pending.set(item.id,true);
+      if(pinHash&&data.pinHash!==pinHash){await updateDoc(item.ref,{status:'rejected',message:'Wrong PIN'});return}
+      try{
+        onStatus(`${data.name} wants to connect`);
+        const accepted=await onConnectionRequest({id:item.id,name:data.name});
+        if(!accepted){await updateDoc(item.ref,{status:'rejected',message:'Declined by controller'});onStatus('Connection declined');return}
+        approved.add(item.id);
+        try{
+          const invite=await lan.invite({id:item.id,name:data.name});
+          pending.set(item.id,invite);
+          await updateDoc(item.ref,{offer:invite.code,status:'offered'});
+        }catch(error){
+          if(game!=='tennis')throw error;
+          await updateDoc(item.ref,{status:'relay_ready'});
+        }
+      }catch(error){await updateDoc(item.ref,{status:'error',message:error.message})}
+    }
+    if(data.status==='answered'&&pending.get(item.id)?.accept){
+      const invite=pending.get(item.id);pending.set(item.id,true);
+      try{onStatus(`${data.name} is connecting`);const guest=await invite.accept(data.answer);guest.meta.name=data.name;await updateDoc(item.ref,{status:'connecting'})}catch(error){if(game==='tennis')await updateDoc(item.ref,{status:'relay_ready'});else await updateDoc(item.ref,{status:'error',message:error.message})}
+    }
+    if(data.status==='relay'&&!relayPeers.has(item.id)&&(game!=='tennis'||approved.has(item.id))){
+      const peer={meta:{id:item.id,name:data.name},channel:{readyState:'open'},relay:true};
+      relayPeers.set(item.id,{ref:item.ref,peer});
+      onStatus(`${data.name} connected`);
+      onConnected(peer);
+      await updateDoc(item.ref,{status:'connected',transport:'relay'});
+    }
+    if(data.clientMessage?.sequence>(relayReceived.get(item.id)||0)){relayReceived.set(item.id,data.clientMessage.sequence);const relay=relayPeers.get(item.id);if(relay)lan.receive(relay.peer,data.clientMessage.type,data.clientMessage.payload)}
+  }));
+  lan.on('open',async guest=>{
+    const peerId=guest.meta.id;
+    if(peerId)updateDoc(doc(roomRef,'peers',peerId),{status:'connected'}).catch(()=>{});
+    updateDoc(roomRef,{players:currentPlayers(),updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE}).catch(()=>{});
+    onConnected(guest);
+  });
+  const stop=async()=>{if(stopped)return;stopped=true;clearInterval(heartbeat);stopPeers();lan.close();await deleteDoc(roomRef).catch(()=>{})};
+  addEventListener('pagehide',()=>{if(!stopped)deleteDoc(roomRef).catch(()=>{})},{once:true});
+  const setPlayerCount=count=>{playerCountOverride=Math.max(1,Number(count)||1);updateDoc(roomRef,{players:playerCountOverride,updatedAt:Date.now(),expiresAt:Date.now()+ROOM_LIFE}).catch(()=>{})};
+  return{roomId:roomRef.id,lan,stop,setPlayerCount};
+}
+
+async function join(room,{name,pin='',onStatus=()=>{}}){
+  const user=await ensureUser();
+  const supplied=room.locked?await hash(`${room.id}:${pin}`):'';
+  if(room.locked&&supplied!==room.pinHash)throw Error('Wrong PIN');
+  const roomRef=doc(db,'rooms',room.id);
+  const peerRef=doc(collection(roomRef,'peers'));
+  await setDoc(peerRef,{guestUid:user.uid,name,pinHash:supplied,status:'requesting',createdAt:serverTimestamp()});
+  return new Promise((resolve,reject)=>{
+    let client=null,finished=false,fallbackTimer=0,lastRelaySequence=0,clientSequence=0,negotiating=false,usingRelay=false;
+    const tennis=room.game==='tennis';
+    const relayListeners=new Map();
+    const relayClient={
+      meta:{peerId:peerRef.id,name},
+      on(type,handler){if(!relayListeners.has(type))relayListeners.set(type,new Set());relayListeners.get(type).add(handler);return()=>relayListeners.get(type)?.delete(handler)},
+      send(type,payload){updateDoc(peerRef,{clientMessage:{type,payload,sequence:++clientSequence}}).catch(()=>{})},
+      close(){relayListeners.get('close')?.forEach(handler=>handler())}
+    };
+    const emitRelay=(type,value)=>relayListeners.get(type)?.forEach(handler=>handler(value));
+    const switchRelay=()=>{
+      if(finished||usingRelay)return;
+      usingRelay=true;clearTimeout(fallbackTimer);client?.close();client=null;
+      onStatus('Switching connection route…');
+      updateDoc(peerRef,{status:'relay'}).catch(error=>reject(error));
+    };
+    const stop=onSnapshot(peerRef,async snapshot=>{
+      const data=snapshot.data();if(!data)return;
+      if(data.status==='rejected'){stop();deleteDoc(peerRef).catch(()=>{});reject(Error(data.message||'Connection declined'));return}
+      if(data.status==='error'){stop();reject(Error(data.message||'Could not connect'));return}
+      if(tennis&&data.status==='relay_ready'){switchRelay();return}
+      if(data.status==='offered'&&!client&&!negotiating&&!usingRelay&&!finished){
+        negotiating=true;
+        try{
+          onStatus('Connecting…');
+          client=await PartyLan.join(data.offer,{name,roomId:room.id,peerId:peerRef.id});
+          const opened=()=>{if(finished||usingRelay)return;finished=true;clearTimeout(fallbackTimer);onStatus(`Connected to ${room.name}`);resolve({client,room,peerRef,stop})};
+          client.on('open',opened);
+          client.ready.then(channel=>{if(channel.readyState==='open')opened()});
+          await updateDoc(peerRef,{answer:client.answer,status:'answered'});
+          client.on('close',()=>onStatus('Host disconnected'));
+          if(!finished)fallbackTimer=setTimeout(switchRelay,8_000);
+        }catch(error){if(tennis)switchRelay();else{stop();reject(error)}}
+      }
+      if(data.status==='connected'&&data.transport==='relay'&&!finished){finished=true;clearTimeout(fallbackTimer);onStatus(`Connected to ${room.name}`);resolve({client:relayClient,room,peerRef,stop})}
+      if(data.relayMessage?.sequence>lastRelaySequence){lastRelaySequence=data.relayMessage.sequence;emitRelay('message',{data:{type:data.relayMessage.type,payload:data.relayMessage.payload}})}
+    },error=>reject(error));
+    setTimeout(()=>{if(!finished){stop();client?.close();reject(Error('The controller did not finish connecting'))}},tennis?90_000:35_000);
+  });
+}
+
+globalThis.PartyRooms={watch,watchRoom,createHost,join,hash};
+dispatchEvent(new Event('partyroomsready'));
