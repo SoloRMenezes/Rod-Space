@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Court Pulse Tennis | Rod Space</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="broadcast.css" />
+</head>
+<body>
+  <canvas id="courtCanvas" aria-label="Tennis court"></canvas><canvas id="court3D" aria-hidden="true"></canvas>
+
+  <!-- Top Broadcast Scoreboard -->
+  <header class="hud-top">
+    <div class="scoreboard">
+      <div class="sb-player p1">
+        <div class="sb-meta">
+          <div class="sb-name-row">
+            <span class="dot" id="p1Dot"></span>
+            <span id="p1Name">Player 1</span>
+            <span class="serve-pip" id="p1ServePip"></span>
+          </div>
+          <div class="sb-sub" id="p1Sub">Phone or Keyboard</div>
+        </div>
+        <div class="sb-boxes">
+          <div class="sb-games" id="p1Games">0</div>
+          <div class="sb-pts" id="p1Pts">0</div>
+        </div>
+      </div>
+
+      <div class="sb-center">
+        <span class="label" id="rallyLabel">RALLY 0</span>
+        <span class="val" id="speedVal">— KM/H</span>
+      </div>
+
+      <div class="sb-player p2">
+        <div class="sb-meta">
+          <div class="sb-name-row">
+            <span class="dot" id="p2Dot"></span>
+            <span id="p2Name">CPU (PRO)</span>
+            <span class="serve-pip" id="p2ServePip"></span>
+          </div>
+          <div class="sb-sub" id="p2Sub">AI Opponent</div>
+        </div>
+        <div class="sb-boxes">
+          <div class="sb-games" id="p2Games">0</div>
+          <div class="sb-pts" id="p2Pts">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-actions"><a class="home-link" href="../index.html">Rod Space</a>
+      <div class="room-badge" title="Room code for phones">
+        <span>Room</span>
+        <strong id="roomCodeBadge">----</strong>
+      </div>
+      <button class="pill-btn" id="btnMute" title="Toggle sound" aria-label="Toggle sound">Sound</button>
+      <button class="pill-btn" id="btnSetup">Pair / Setup</button>
+    </div>
+  </header>
+
+  <!-- Bottom contextual hint -->
+  <div class="hud-bottom">
+    <span id="statusPrompt">Connect a phone or press SPACE / Start Match</span>
+    <span class="kbd-hint">Keys P1: A/D Move · Space/Click Swing · Q Topspin · E Slice</span>
+  </div>
+
+  <!-- Pairing & Setup Overlay -->
+  <div class="modal-backdrop" id="setupModal" role="dialog" aria-modal="true" aria-label="Match setup">
+    <div class="setup-card">
+      <div class="qr-panel">
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#94a3b8; font-weight:700;">
+          Scan With Phone Camera
+        </div>
+        <div class="qr-box" id="qrBox"></div>
+        <div class="room-code-big" id="roomCodeBig">----</div>
+        <div class="phone-url" id="phoneUrlText">Connecting to Rod Space rooms...</div>
+        <div class="proto-toggle">
+          <button id="btnProtoHttps" class="active">HTTPS (Motion + Gyro)</button>
+          <button id="btnProtoHttp">HTTP (Touch Flick)</button>
+        </div>
+        <div class="cert-note" id="certNote">
+          <strong>Motion controls:</strong> Scan the code using your phone camera. Allow motion access, or use touch-flick controls.
+        </div>
+      </div>
+
+      <div class="options-panel">
+        <div class="title-row">
+          <div>
+            <h1>Court Pulse Tennis</h1>
+            <p>Turn your phones into wireless motion rackets on the big screen.</p>
+          </div>
+          <button class="pill-btn" id="btnCloseModal" aria-label="Close setup" style="padding:7px 12px;">✕</button>
+        </div>
+
+        <div class="slots-grid">
+          <div class="slot-card p1">
+            <div>
+              <div style="font-weight:800; font-size:14px;">Racket 1 (Near Side)</div>
+              <div class="slot-status" id="slot1Status">Waiting for phone... (Keyboard ready)</div>
+            </div>
+            <span style="font-size:20px;">🎾</span>
+          </div>
+          <div class="slot-card p2">
+            <div>
+              <div style="font-weight:800; font-size:14px;">Racket 2 (Far Side)</div>
+              <div class="slot-status" id="slot2Status">CPU Opponent active</div>
+            </div>
+            <span style="font-size:20px;">🤖</span>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label">Match Mode</div>
+          <div class="chip-row" data-group="mode">
+            <button class="chip active" data-val="ai">1P vs CPU</button>
+            <button class="chip" data-val="pvp">2 players</button>
+          </div>
+        </div>
+
+        <div class="setting-group" id="aiDiffGroup">
+          <div class="setting-label">CPU Difficulty</div>
+          <div class="chip-row" data-group="ai">
+            <button class="chip" data-val="chill">Chill</button>
+            <button class="chip active" data-val="pro">Pro</button>
+            <button class="chip" data-val="slam">Grand Slam</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label">Court Surface</div>
+          <div class="chip-row" data-group="surface">
+            <button class="chip active" data-val="hard">Blue Hard</button>
+            <button class="chip" data-val="clay">Red Clay</button>
+            <button class="chip" data-val="grass">Grass court</button>
+            <button class="chip" data-val="neon">Neon Night</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label">Match Length &amp; Footwork</div>
+          <div class="chip-row">
+            <div class="chip-row" data-group="games" style="gap:6px;">
+              <button class="chip" data-val="1">1 Game</button>
+              <button class="chip active" data-val="3">First to 3</button>
+              <button class="chip" data-val="5">First to 5</button>
+            </div>
+            <div class="chip-row" data-group="footwork" style="gap:6px; margin-left:auto;">
+              <button class="chip active" data-val="auto">Auto footwork</button>
+              <button class="chip" data-val="manual">Manual Move</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="primary-btn" id="btnStartMatch">START MATCH</button>
+          <button class="secondary-btn" id="btnResume">Back to Court</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/vendor/three-r128.min.js"></script>
+  <script src="../party-lan.js"></script>
+  <script src="transport.js"></script>
+  <script src="court-3d.js"></script>
+  <script src="qr.js"></script>
+  <script src="audio.js"></script>
+  <script src="tennis.js"></script>
+  <script src="host.js"></script>
+<script defer src="../rod-space-playtime.js" data-game="tennis"></script>
+</body>
+</html>

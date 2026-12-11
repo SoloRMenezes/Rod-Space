@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Phone Racket — Court Pulse Tennis</title>
+  <link rel="stylesheet" href="racket.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Join Room Screen -->
+    <section class="join-screen" id="joinScreen">
+      <div class="brand">
+        <h1>Court Pulse Racket</h1>
+        <p>Hold your phone like a tennis racket — swing or flick to play!</p>
+      </div>
+
+      <div class="card">
+        <div class="error-box" id="joinError"></div>
+        <label>
+          Room Code (from TV/Laptop)
+          <input id="inputRoom" class="code-input" maxlength="6" placeholder="ABCD" autocomplete="off" />
+        </label>
+        <label>
+          Your Name
+          <input id="inputName" maxlength="16" placeholder="Player 1" />
+        </label>
+        <button class="btn-primary" id="btnJoin">CONNECT RACKET</button>
+      </div>
+    </section>
+
+    <!-- Connected Racket Controller -->
+    <section class="racket-screen" id="racketScreen">
+      <div class="top-bar" id="topBar">
+        <div class="player-pill">
+          <strong id="playerTitle">Player 1</strong>
+          <span id="connMeta">Room ---- · -- ms</span>
+        </div>
+        <div class="score-mini">
+          <strong id="miniScore">0 - 0</strong>
+          <span id="miniGames">Games 0 - 0</span>
+        </div>
+      </div>
+
+      <div class="serve-banner" id="serveBanner">
+        🎾 YOUR SERVE — SWING PHONE OR FLICK UP!
+      </div>
+
+      <div class="https-warn" id="httpsWarn">
+        Motion sensors require HTTPS on mobile browsers. You can play right now with <strong>Touch Flick</strong> below, or
+        <a id="httpsSwitchLink" href="#">switch to HTTPS for Motion Gyro</a>.
+      </div>
+
+      <div class="sensor-bar">
+        <button class="sensor-btn" id="btnMotion">📡 Enable Motion Sensors</button>
+        <button class="small-btn" id="btnCalibrate" title="Set current wrist angle as neutral">Zero</button>
+        <button class="small-btn" id="btnSens" title="Cycle swing sensitivity">Sens: Med</button>
+      </div>
+
+      <div class="racket-pad" id="racketPad">
+        <div class="feedback-toast" id="feedbackToast">PERFECT!</div>
+
+        <div class="racket-svg-wrap" id="racketVisual">
+          <svg viewBox="0 0 180 240" width="100%" height="100%">
+            <defs>
+              <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2be4ff" />
+                <stop offset="100%" stop-color="#c6ff2b" />
+              </linearGradient>
+            </defs>
+            <!-- Strings -->
+            <g stroke="rgba(255,255,255,0.22)" stroke-width="1.3">
+              <line x1="50" y1="30" x2="50" y2="132" />
+              <line x1="65" y1="20" x2="65" y2="140" />
+              <line x1="80" y1="16" x2="80" y2="144" />
+              <line x1="90" y1="16" x2="90" y2="144" />
+              <line x1="100" y1="16" x2="100" y2="144" />
+              <line x1="115" y1="20" x2="115" y2="140" />
+              <line x1="130" y1="30" x2="130" y2="132" />
+
+              <line x1="42" y1="42" x2="138" y2="42" />
+              <line x1="36" y1="60" x2="144" y2="60" />
+              <line x1="34" y1="78" x2="146" y2="78" />
+              <line x1="36" y1="96" x2="144" y2="96" />
+              <line x1="42" y1="114" x2="138" y2="114" />
+              <line x1="54" y1="130" x2="126" y2="130" />
+            </g>
+            <!-- Racket Head -->
+            <ellipse cx="90" cy="80" rx="58" ry="66" fill="none" stroke="url(#rimGrad)" stroke-width="10" />
+            <!-- Throat V -->
+            <path d="M62 138 L84 176 L96 176 L118 138" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-linejoin="round" />
+            <!-- Grip -->
+            <rect x="82" y="174" width="16" height="56" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+            <path d="M82 184 L98 190 M82 196 L98 202 M82 208 L98 214 M82 220 L98 226" stroke="#475569" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="g-meter-wrap">
+          <div class="g-meter-fill" id="gMeter"></div>
+        </div>
+
+        <div class="pad-hint" id="padHint">
+          Swipe / flick across the racket to hit — or enable Motion Sensors above!
+        </div>
+      </div>
+
+      <div class="bottom-controls">
+        <button class="ctrl-btn" id="btnLeft">◀ Move</button>
+        <button class="ctrl-btn serve-action" id="btnServeAction">🎾 TOSS / START</button>
+        <button class="ctrl-btn" id="btnRight">Move ▶</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="../party-lan.js"></script>
+  <script src="transport.js"></script>
+  <script src="audio.js"></script>
+  <script src="racket.js"></script>
+</body>
+</html>
