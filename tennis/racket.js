@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  window.prewarmTennisRooms?.();
 
   const joinScreen = document.getElementById("joinScreen");
   const racketScreen = document.getElementById("racketScreen");

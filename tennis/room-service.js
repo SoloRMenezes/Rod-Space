@@ -63,6 +63,18 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
   const roomRef=roomId?doc(db,'rooms',roomId):doc(collection(db,'rooms'));
   const pinHash=pin?await hash(`${roomRef.id}:${pin}`):'';
   const lan=PartyLan.host();
+  let warmOffer=null,warmAt=0;
+  function prepareOffer(){
+    if(warmOffer&&Date.now()-warmAt<30000)return warmOffer;
+    warmOffer?.then(invite=>invite?.guest.rtc.close());
+    warmAt=Date.now();
+    warmOffer=lan.invite({}).catch(()=>null);
+    return warmOffer;
+  }
+  function takeOffer(){
+    const offer=prepareOffer();warmOffer=null;return offer;
+  }
+  if(game==='tennis')prepareOffer();
   const pending=new Map(),approved=new Set();
   const relayPeers=new Map(),relayPending=new Map(),relaySending=new Set(),relayReceived=new Map();
   let relaySequence=0;
@@ -111,11 +123,14 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
       if(pinHash&&data.pinHash!==pinHash){await updateDoc(item.ref,{status:'rejected',message:'Wrong PIN'});return}
       try{
         onStatus(`${data.name} wants to connect`);
+        if(game==='tennis')prepareOffer();
         const accepted=await onConnectionRequest({id:item.id,name:data.name});
         if(!accepted){await updateDoc(item.ref,{status:'rejected',message:'Declined by controller'});onStatus('Connection declined');return}
         approved.add(item.id);
         try{
-          const invite=await lan.invite({id:item.id,name:data.name});
+          let invite=game==='tennis'?await takeOffer():null;
+          if(invite)Object.assign(invite.guest.meta,{id:item.id,name:data.name});
+          else invite=await lan.invite({id:item.id,name:data.name});
           pending.set(item.id,invite);
           await updateDoc(item.ref,{offer:invite.code,status:'offered'});
         }catch(error){
@@ -151,7 +166,7 @@ async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()
   return{roomId:roomRef.id,lan,stop,setPlayerCount};
 }
 
-async function join(room,{name,pin='',onStatus=()=>{}}){
+async function join(room,{name,pin='',onStatus=()=>{},prepared=null}){
   const user=await ensureUser();
   const supplied=room.locked?await hash(`${room.id}:${pin}`):'';
   if(room.locked&&supplied!==room.pinHash)throw Error('Wrong PIN');
@@ -161,6 +176,7 @@ async function join(room,{name,pin='',onStatus=()=>{}}){
   return new Promise((resolve,reject)=>{
     let client=null,finished=false,fallbackTimer=0,lastRelaySequence=0,clientSequence=0,negotiating=false,usingRelay=false;
     const tennis=room.game==='tennis';
+    const closePrepared=()=>{prepared?.close();prepared=null;};
     const relayListeners=new Map();
     const relayClient={
       meta:{peerId:peerRef.id,name},
@@ -171,20 +187,20 @@ async function join(room,{name,pin='',onStatus=()=>{}}){
     const emitRelay=(type,value)=>relayListeners.get(type)?.forEach(handler=>handler(value));
     const switchRelay=()=>{
       if(finished||usingRelay)return;
-      usingRelay=true;clearTimeout(fallbackTimer);client?.close();client=null;
+      usingRelay=true;clearTimeout(fallbackTimer);closePrepared();client?.close();client=null;
       onStatus('Direct connection unavailable. Connecting online…');
       updateDoc(peerRef,{status:'relay'}).catch(error=>reject(error));
     };
     const stop=onSnapshot(peerRef,async snapshot=>{
       const data=snapshot.data();if(!data)return;
-      if(data.status==='rejected'){stop();deleteDoc(peerRef).catch(()=>{});reject(Error(data.message||'Connection declined'));return}
-      if(data.status==='error'){stop();reject(Error(data.message||'Could not connect'));return}
+      if(data.status==='rejected'){closePrepared();stop();deleteDoc(peerRef).catch(()=>{});reject(Error(data.message||'Connection declined'));return}
+      if(data.status==='error'){closePrepared();stop();reject(Error(data.message||'Could not connect'));return}
       if(tennis&&data.status==='relay_ready'){switchRelay();return}
       if(data.status==='offered'&&!client&&!negotiating&&!usingRelay&&!finished){
         negotiating=true;
         try{
           onStatus('Trying direct connection…');
-          client=await PartyLan.join(data.offer,{name,roomId:room.id,peerId:peerRef.id});
+          client=await PartyLan.join(data.offer,{name,roomId:room.id,peerId:peerRef.id},prepared);prepared=null;
           const opened=async()=>{
             if(finished||usingRelay)return;
             finished=true;clearTimeout(fallbackTimer);
@@ -202,9 +218,9 @@ async function join(room,{name,pin='',onStatus=()=>{}}){
       if(data.status==='connected'&&data.transport==='relay'&&!finished){finished=true;clearTimeout(fallbackTimer);onStatus('Connected online');resolve({client:relayClient,room,peerRef,stop,route:'online'})}
       if(data.relayMessage?.sequence>lastRelaySequence){lastRelaySequence=data.relayMessage.sequence;emitRelay('message',{data:{type:data.relayMessage.type,payload:data.relayMessage.payload}})}
     },error=>reject(error));
-    setTimeout(()=>{if(!finished){stop();client?.close();reject(Error('The controller did not finish connecting'))}},tennis?90_000:35_000);
+    setTimeout(()=>{if(!finished){closePrepared();stop();client?.close();reject(Error('The controller did not finish connecting'))}},tennis?90_000:35_000);
   });
 }
 
-globalThis.PartyRooms={watch,watchRoom,createHost,join,hash};
+globalThis.PartyRooms={watch,watchRoom,createHost,join,hash,prepare:ensureUser};
 dispatchEvent(new Event('partyroomsready'));

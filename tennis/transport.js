@@ -6,7 +6,7 @@
     if(!library)library=new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(Error('Online room service did not load. Check your internet connection.')),20000);
       window.addEventListener('partyroomsready',()=>{clearTimeout(timer);resolve(window.PartyRooms)},{once:true});
-      const s=document.createElement('script');s.type='module';s.src='room-service.js?v=3';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
+      const s=document.createElement('script');s.type='module';s.src='room-service.js?v=4';s.onerror=()=>{clearTimeout(timer);reject(Error('Online room service unavailable.'))};document.head.append(s);
     }).catch(e=>{library=null;throw e});
     return library;
   }
@@ -18,7 +18,9 @@
     emit(msg){this.onmessage?.({data:JSON.stringify(msg)})}
     status(message){this.emit({type:'connection_status',message})}
     async connect(){
+      let prepared=null;
       try{
+        if(this.params.get('role')!=='host'){try{prepared=PartyLan.prepare()}catch{}}
         this.status('Connecting to online room service…');
         const r=await rooms();if(this.readyState===3)return;
         if(this.params.get('role')==='host'){
@@ -47,7 +49,8 @@
             try{stop=await r.watchRoom('tennis','tennis-'+code,match=>{if(match)finish(match)},error=>{if(done)return;done=true;clearTimeout(timer);stop?.();reject(error)});if(done)stop()}catch(e){clearTimeout(timer);reject(e)}
           });
           this.status('Waiting for host approval…');
-          const joined=await r.join(room,{name:this.params.get('name')||'Player',onStatus:s=>this.status(s)});
+          const joined=await r.join(room,{name:this.params.get('name')||'Player',onStatus:s=>this.status(s),prepared});
+          prepared=null;
           if(this.readyState===3){joined.stop?.();joined.client.close?.();return}
           this.joined=joined;this.readyState=1;this.route=joined.route;
           joined.client.on('message',({data})=>{
@@ -57,10 +60,10 @@
           });
           joined.client.on('close',()=>{if(this.readyState===3)return;this.readyState=3;clearInterval(this.timer);this.onclose?.()});
           const hello=()=>joined.client.send('tennis',{type:'hello',name:this.params.get('name')||'Player',slot:this.params.get('slot')});
-          hello();this.timer=setInterval(()=>{if(!this.confirmed)hello();else joined.client.send('tennis',{type:'ping',t:performance.now()})},1200);
+          hello();this.timer=setInterval(()=>{if(!this.confirmed)hello();else if(performance.now()-(this.lastPing||0)>=1200){this.lastPing=performance.now();joined.client.send('tennis',{type:'ping',t:this.lastPing})}},joined.route==='online'?1200:400);
           this.joinTimeout=setTimeout(()=>{if(!this.confirmed){this.close();this.emit({type:'error',message:'Court did not confirm the connection. Please retry.'});this.onclose?.()}},30000);
         }
-      }catch(e){if(this.readyState===3)return;this.readyState=3;this.emit({type:'error',message:e.message});if(this.params.get('role')!=='host')this.onclose?.()}
+      }catch(e){prepared?.close();if(this.readyState===3)return;this.readyState=3;this.emit({type:'error',message:e.message});if(this.params.get('role')!=='host')this.onclose?.()}
     }
     approveRequest(id,allow){
       const request=this.approvals.get(id);if(!request)return;
@@ -107,5 +110,6 @@
     close(){for(const id of this.approvals.keys())this.approveRequest(id,false);clearInterval(this.timer);clearTimeout(this.joinTimeout);this.readyState=3;this.host?.stop();this.joined?.stop?.();this.joined?.client.close?.()}
   }
   window.TennisSocket=TennisSocket;
+  window.prewarmTennisRooms=()=>rooms().then(r=>r.prepare()).catch(()=>{});
   window.tennisServerInfo=()=>Promise.resolve({httpsUrl:publicBase.replace(/\/$/,''),httpUrl:publicBase.replace(/\/$/,''),preferredPhoneUrl:publicBase});
 })();

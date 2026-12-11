@@ -14,7 +14,7 @@ const PartyLan=(()=>{
  function send(channel,type,payload){if(channel?.readyState==='open')channel.send(JSON.stringify({type,payload}))}
  const id=()=>crypto.randomUUID?.()||`${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
  function host(){const events=listeners(),guests=[];return{guests,on:events.on,async invite(meta={}){const rtc=peer(),channel=rtc.createDataChannel('rod-party',{ordered:true}),guest={id:id(),meta,rtc,channel};guests.push(guest);wire(channel,events,guest);await rtc.setLocalDescription(await rtc.createOffer());await gathered(rtc);return{guest,code:await encode(rtc.localDescription),async accept(answer){await rtc.setRemoteDescription(await decode(answer));return guest}}},send(guest,type,payload){send(guest.channel,type,payload)},broadcast(type,payload){guests.forEach(g=>send(g.channel,type,payload))},receive(guest,type,payload){events.emit('message',{peer:guest,data:{type,payload}})},close(){guests.forEach(g=>g.rtc.close())}}}
- async function join(code,meta={}){const events=listeners(),rtc=peer();let channel;const ready=new Promise(resolve=>rtc.addEventListener('datachannel',event=>{channel=event.channel;wire(channel,events,meta);resolve(channel)},{once:true}));await rtc.setRemoteDescription(await decode(code));await rtc.setLocalDescription(await rtc.createAnswer());await gathered(rtc);return{rtc,meta,on:events.on,ready,answer:await encode(rtc.localDescription),send(type,payload){send(channel,type,payload)},close(){rtc.close()}}}
+ async function join(code,meta={},prepared=null){const events=listeners(),rtc=prepared||peer();let channel;const ready=new Promise(resolve=>rtc.addEventListener('datachannel',event=>{channel=event.channel;wire(channel,events,meta);resolve(channel)},{once:true}));await rtc.setRemoteDescription(await decode(code));await rtc.setLocalDescription(await rtc.createAnswer());await gathered(rtc);return{rtc,meta,on:events.on,ready,answer:await encode(rtc.localDescription),send(type,payload){send(channel,type,payload)},close(){rtc.close()}}}
  async function route(rtc){
   try{
    const stats=await rtc.getStats();let pair;
@@ -26,7 +26,7 @@ const PartyLan=(()=>{
   }catch{}
   return'direct';
  }
- return{encode,decode,host,join,route};
+ return{encode,decode,host,join,route,prepare:peer};
 })();
 if(typeof module!=='undefined')module.exports=PartyLan;
 globalThis.PartyLan=PartyLan;
