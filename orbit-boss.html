@@ -200,7 +200,7 @@ const ADVANCED_ATTACKS=[
  [["relay","Jumping sanctuary","laser"],["tiles","Gate shutters","halo"],["chord","Security lattice","laser"]],
  [["mirror","Hydra mimic","hydra"],["pendulum","Hydra head sweep","tongue"],["web","Living labyrinth","root"]]
 ];
-const attackUnlock=[1,2,3,4,5,6,8,10];
+const attackUnlock=[1,2,3,4,5,6,8,10,12,15,19,23];
 for(let i=0;i<ADVANCED_ATTACKS.length;i++)ATTACK_NAMES[i].push(...ADVANCED_ATTACKS[i].map(a=>a[1]));
 function unlockedAttacks(level){return attackUnlock.filter(l=>l<=level).length;}
 function initAdvanced(h){
@@ -269,10 +269,140 @@ function advancedUpdate(h,t,dt,margin){
     return false;
 }
 
+// The late-game roster uses boss-specific timed set pieces, not denser versions of early volleys.
+// Each tuple describes a movement problem and its own choreography.
+const LATE_ATTACKS=[
+ [["Spore detonation",["bomb",3,.26,.88]],["Root carpet",["trail",1,.27,.68]],["Baited blooms",["bait",3,.25,.95]],["Forest awakening",["domino",4,.21,.56],["break",2,.25,1.3]]],
+ [["Halo transport",["train",3,.14,.53]],["Reverse halo",["inward",2,.81,.45]],["Fuse sequence",["domino",5,.16,.51]],["Gyroscope lockdown",["break",3,.20,1.4],["train",2,.14,.44]]],
+ [["Predator feint",["decoy",3,.23,1.35]],["Swooping jaws",["flight",2,.13,.95]],["Ambush sacs",["bait",2,.29,1.1]],["Hunting ritual",["trail",1,.22,.75],["decoy",4,.20,1.4]]],
+ [["Artillery minefield",["bomb",4,.19,.78]],["Shield generator array",["break",3,.22,1.4]],["Sequential bombardment",["domino",5,.19,.49]],["Battery rotation",["decoy",4,.18,1.4],["flight",3,.11,.84]]],
+ [["Resonance return",["inward",2,.77,.24]],["Echo scars",["trail",2,.17,.48]],["Harmonic fuse",["domino",4,.21,.65]],["Standing resonance",["bomb",3,.22,.82],["inward",2,.82,-.4]]],
+ [["Ink ribbon",["trail",1,.28,.62]],["Coiling swimmer",["flight",2,.14,1.25]],["Grabbing suckers",["bait",3,.22,1.0]],["Coiled embrace",["train",2,.18,.55],["trail",2,.16,.48]]],
+ [["Jaw decoys",["decoy",3,.26,1.45]],["Tooth barricade",["break",2,.28,1.35]],["Snap chain",["domino",4,.24,.63]],["Feeding frenzy",["bait",3,.25,.96],["flight",2,.16,1.1]]],
+ [["Interceptor squadron",["train",3,.13,.63]],["Staged flybys",["flight",3,.11,.83]],["Dummy missiles",["decoy",4,.19,1.45]],["Search and destroy",["break",2,.23,1.45],["flight",2,.15,1.0]]],
+ [["Receding water",["inward",2,.85,-.55]],["Foam trail",["trail",2,.18,.48]],["Wave crest explosions",["bomb",3,.23,.88]],["Tidal cycle",["flight",2,.12,1.1],["inward",2,.82,.4]]],
+ [["Prism nodes",["break",3,.21,1.35]],["False refraction",["decoy",3,.20,1.30]],["Refracted return",["inward",3,.85,.30]],["Spectrum cascade",["domino",5,.17,.50],["decoy",4,.18,1.38]]],
+ [["Drill convoy",["train",2,.17,.66]],["Boring charges",["bomb",3,.24,.86]],["Drilling fuse",["domino",4,.23,.52]],["Core breach",["flight",2,.15,1.07],["break",3,.22,1.35]]],
+ [["Egg minefield",["bait",4,.20,.9]],["Larval caravan",["train",4,.11,.40]],["Brood incubation",["bomb",3,.25,1.0]],["Hive migration",["trail",2,.18,.55],["bait",3,.22,.88]]],
+ [["Dark moon",["inward",2,.73,.60]],["Lunar impact",["bomb",2,.30,1.05]],["False moonrise",["decoy",3,.25,1.5]],["Lunar cycle",["domino",4,.20,.62],["inward",2,.82,-.45]]],
+ [["Rip-current scars",["trail",1,.30,.56]],["Incoming tide",["inward",2,.90,-.35]],["Surfacing predators",["flight",2,.14,1.22]],["Undercurrent",["bait",3,.24,.95],["trail",2,.16,.54]]],
+ [["Unstable hatchery",["bait",3,.30,.96]],["Incubation chain",["domino",4,.23,.65]],["Shoot the cocoons",["break",3,.25,1.45]],["Birth storm",["bomb",3,.25,.88],["train",3,.12,.48]]],
+ [["Blade procession",["train",3,.15,.57]],["Scythe flight",["flight",2,.15,1.18]],["Feinting blades",["decoy",4,.19,1.35]],["Windmill cascade",["domino",5,.17,.50],["train",2,.17,.65]]],
+ [["Snapping mines",["bait",3,.26,.95]],["Crab burrow",["flight",2,.16,1.3]],["Molting carapace",["break",2,.28,1.42]],["Claw ambush",["decoy",3,.25,1.45],["bait",2,.29,1.05]]],
+ [["Meteor craters",["bomb",4,.20,.72]],["Comet train",["train",3,.14,.65]],["Burning trail",["trail",1,.27,.75]],["Meteor shower",["flight",3,.11,.88],["domino",4,.21,.55]]],
+ [["Security capacitors",["break",3,.22,1.35]],["Gate procession",["train",2,.18,.45]],["False clearance",["decoy",4,.19,1.48]],["Last checkpoint",["inward",2,.78,.45],["break",2,.26,1.48]]],
+ [["Hydra scars",["trail",2,.20,.55]],["Dormant heads",["bait",3,.26,.95]],["Head severance",["break",3,.24,1.38]],["Hydra metamorphosis",["flight",2,.15,1.12],["domino",4,.22,.58]]]
+];
+const LATE_HINTS={bomb:"Leave the impact circles",trail:"Avoid the glowing trail",bait:"Trigger a mine, then escape",train:"Keep between the moving bodies",inward:"Follow the contracting ring's gap",domino:"Outrun the chain of explosions",break:"Shoot through the marked cores",decoy:"Wait for the real targets",flight:"Watch the curved flight path"};
+for(let i=0;i<LATE_ATTACKS.length;i++)ATTACK_NAMES[i].push(...LATE_ATTACKS[i].map(a=>a[0]));
+function initLatePart(h,index){
+    h.part=index;h.partAt=h.age;h.spec=h.parts[index];
+    const [kind,count,width,param]=h.spec;
+    h.lateKind=kind;h.count=count;h.width=kind==="inward"?width+.27:width;h.param=param;h.nodes=[];
+    h.offset=player.ang+player.dir*.95;h.dir=player.dir;
+    h.nextTrail=0;h.trail=[];h.live=false;
+    h.hint=LATE_HINTS[kind];h.pulse=-1;
+    const every=TAU/count;
+    if(kind==="bomb"||kind==="bait"||kind==="break"||kind==="domino"){
+        h.nodes=Array.from({length:count},(_,i)=>({angle:h.offset+h.dir*(kind==="domino"?i*.68:i*every),trigger:-1,hp:1}));
+    }
+    if(kind==="train")h.offset=player.ang-h.dir*.85;
+    h.target=undefined;h.gapAngle=undefined;h.rad=undefined;h.flightAngle=undefined;h.reveal=false;h.u=0;
+    h.partDuration=kind==="flight"?count*2.15:kind==="inward"?count*2.45:kind==="domino"?1.5+count*param:kind==="decoy"?5.0:5.15;
+}
+function lateAttack(stage){
+    if(majorHazards.length)return;
+    if(minorAttacksActive()){boss.pendingMajor=stage;attackQueue.length=0;return;}
+    boss.pendingMajor=null;attackQueue.length=0;boss.fireT=0;
+    const [name,...parts]=LATE_ATTACKS[state.bossId-1][stage-8];
+    const h={kind:"late",name,skin:"late",sourceBoss:state.bossId,parts,age:0,warn:1.15,duration:Infinity};
+    initLatePart(h,0);majorHazards.push(h);boss.moveName=name;
+}
+function updateLate(h,dt){
+    const t=h.age-h.partAt-h.warn,kind=h.lateKind,r=player.r;
+    const margin=(state.mobile?8:11)/r;
+    if(t<0&&kind!=="break")return;
+    if(t>=h.partDuration){
+        if(h.part+1<h.parts.length){initLatePart(h,h.part+1);return;}
+        majorHazards.length=0;boss.fireT=0;boss.attackDelay=.65;boss.moveName="";return;
+    }
+    const contact=(angle,width)=>Math.abs(angleDiff(player.ang,angle))<width+margin;
+    if(kind==="bomb"||kind==="domino"){
+        for(let i=0;i<h.nodes.length;i++){
+            const node=h.nodes[i],u=t-(kind==="domino"?i*h.param:1+i*.36);
+            node.grow=clamp(u/.30,0,1);node.live=u>=0&&u<.52;node.done=u>=.52;
+            if(node.live&&contact(node.angle,h.width*node.grow))majorHit();
+        }
+    }else if(kind==="bait"){
+        for(const node of h.nodes){
+            if(node.trigger<0&&contact(node.angle,.29))node.trigger=t;
+            const elapsed=t-node.trigger;
+            node.live=node.trigger>=0&&elapsed>=h.param&&elapsed<h.param+.48;
+            node.done=node.trigger>=0&&elapsed>=h.param+.48;
+            if(node.live&&contact(node.angle,h.width))majorHit();
+        }
+    }else if(kind==="break"){
+        for(const node of h.nodes){
+            if(!node.hp)continue;
+            // Auto-fire can break a core while the warning is still on.
+            for(let i=bullets.length-1;i>=0;i--){
+                const b=bullets[i];if(!b.p)continue;
+                const dx=b.x-state.cx,dy=b.y-state.cy,rad=Math.hypot(dx,dy);
+                if(rad>r*.68&&rad<r*.99&&Math.abs(angleDiff(Math.atan2(dy,dx),node.angle))<h.width+.10){
+                    node.hp=0;bullets.splice(i,1);break;
+                }
+            }
+            node.live=t>=h.param&&node.hp>0;
+            if(node.live&&contact(node.angle,h.width))majorHit();
+        }
+    }else if(kind==="trail"){
+        h.offset+=h.dir*player.currentSpeed*h.param*dt;
+        if(t>=h.nextTrail){
+            for(let i=0;i<h.count;i++)h.trail.push({angle:h.offset+i*TAU/h.count,at:t});
+            h.nextTrail=t+.22;
+        }
+        h.trail=h.trail.filter(n=>t-n.at<1.38);
+        for(const n of h.trail){n.live=t-n.at>=.38;if(n.live&&contact(n.angle,h.width*.53))majorHit();}
+    }else if(kind==="train"){
+        h.offset+=h.dir*player.currentSpeed*h.param*dt;
+        h.live=t>=.5&&t<h.partDuration-.4;
+        for(let i=0;i<h.count;i++)if(h.live&&contact(h.offset-i*h.dir*.35,h.width))majorHit();
+    }else if(kind==="inward"||kind==="flight"||kind==="decoy"){
+        const period=kind==="inward"?2.45:kind==="flight"?2.15:2.5;
+        const pulse=Math.floor(t/period),u=t-pulse*period;
+        if(pulse!==h.pulse){
+            h.pulse=pulse;
+            const dir=pulse%2? -player.dir:player.dir;
+            h.target=player.ang+dir*player.currentSpeed*(kind==="inward"?1.46:kind==="flight"?1.30:1.15);
+            h.gapDir=dir;
+            if(kind==="decoy"){
+                h.nodes=Array.from({length:h.count},(_,i)=>({angle:h.target+i*TAU/h.count,real:i===(pulse%h.count)}));
+            }
+        }
+        h.u=u;
+        if(kind==="inward"){
+            h.rad=r*(1.34-.72*clamp((u-.85)/1.30,0,1));
+            h.gapAngle=h.target+h.gapDir*h.param*.65*(u-1.46);
+            h.live=u>=.85&&u<=2.15&&Math.abs(h.rad-r)<10*state.scale;
+            if(h.live&&Math.abs(angleDiff(player.ang,h.gapAngle))>h.width-margin)majorHit();
+        }else if(kind==="flight"){
+            const p=clamp((u-.85)/1.1,0,1);
+            h.flightAngle=h.target+h.gapDir*(p-.5)*h.param;
+            h.rad=r*(1.24-.56*Math.sin(Math.PI*p));
+            h.live=u>=.85&&u<1.95;
+            if(h.live&&Math.hypot(Math.cos(player.ang)*r-Math.cos(h.flightAngle)*h.rad,Math.sin(player.ang)*r-Math.sin(h.flightAngle)*h.rad)<r*h.width+margin*r)majorHit();
+        }else{
+            h.reveal=u>=.62;h.live=u>=h.param&&u<h.param+.43;
+            for(const n of h.nodes)if(n.real&&h.live&&contact(n.angle,h.width))majorHit();
+        }
+    }
+}
+
 function minorAttacksActive(){
     return lasers.length>0||orbitHazards.length>0||bullets.some(b=>!b.p);
 }
 function majorAttack(stage){
+    if(stage>=8){lateAttack(stage);return;}
     if(majorHazards.length)return;
     if(minorAttacksActive()){
         boss.pendingMajor=stage;attackQueue.length=0;return;
@@ -282,7 +412,11 @@ function majorAttack(stage){
     const dir=player.dir,speed=player.currentSpeed;
     const h={kind,name,skin,sourceBoss:state.bossId,variant,age:0,warn:1.15,dir,speed,angle:player.ang,
       center:player.ang+dir*.85,half:Math.PI*.86,pulse:-1,activated:false};
-    if(kind==="cage"){h.duration=5.1;h.closeTime=3.35;h.drift=variant?dir*.17:0;}
+    if(kind==="cage"){
+        h.duration=5.1;h.closeTime=3.35;h.drift=variant?dir*.17:0;
+        const organic=organicBosses.has(h.sourceBoss)||["jaw","claw","tongue","root","tentacle","larva","egg","hydra","spore"].includes(skin);
+        h.safeHalf=organic?Math.PI/8:Math.PI/6;
+    }
     if(kind==="sweep"){h.duration=TAU/speed;h.arms=variant&&[6,16].includes(state.bossId)?2:1;}
     if(kind==="wave"){h.period=2.65;h.pulses=variant?3:2;h.duration=h.period*h.pulses;}
     if(kind==="hunter"){h.duration=4.6;h.angle=player.ang+dir*1.75;h.travel=-dir;}
@@ -301,6 +435,7 @@ function majorHit(){
 function updateMajor(dt){
     const h=majorHazards[0];if(!h)return;
     h.age+=dt;
+    if(h.kind==="late"){updateLate(h,dt);return;}
     const t=h.age-h.warn;
     if(t<0){
         if(h.kind==="sweep"){
@@ -325,7 +460,7 @@ function updateMajor(dt){
     if(advancedUpdate(h,t,dt,margin))return;
     if(h.kind==="cage"){
         const p=clamp(t/h.closeTime,0,1);
-        h.half=Math.PI/6+(Math.PI*.86-Math.PI/6)*(1-p);
+        h.half=h.safeHalf+(Math.PI*.86-h.safeHalf)*(1-p);
         h.center+=h.drift*dt;
         if(Math.abs(angleDiff(player.ang,h.center))>h.half-margin)majorHit();
     }else if(h.kind==="sweep"){
@@ -366,8 +501,10 @@ function signatureAttack(px,py){
     const id=state.bossId,n=boss.volley++,d=difficulty(),unlocked=unlockedAttacks(state.lvl);
     const advanced=state.lvl>5;
     const phrase=Math.max(0,state.lvl-5);
-    const order=advanced?[4,0,2,1,3,5,6,7].filter(i=>i<unlocked).map((_,i,arr)=>arr[(i+phrase-1)%arr.length]):Array.from({length:unlocked},(_,i)=>i);
-    const stage=n===0?unlocked-1:advanced?order[(n-1)%order.length]:(n-1)%unlocked;
+    const order=advanced?[4,0,2,1,3,5,6,7,8,9,10,11].filter(i=>i<unlocked).map((_,i,arr)=>arr[(i+phrase-1)%arr.length]):Array.from({length:unlocked},(_,i)=>i);
+    const first=attackUnlock.includes(state.lvl)?unlocked-1:order[0];
+    const rotation=[first,...order.filter(i=>i!==first)];
+    const stage=rotation[n%rotation.length];
     const aim=Math.atan2(py-state.cy,px-state.cx),speed=player.maxRadius*.78*d.speed;
     const flight=Math.max(.35,(player.r-boss.r*.64)/speed);
     const lead=aim+player.dir*player.currentSpeed*flight;
@@ -416,7 +553,7 @@ function signatureAttack(px,py){
     ][id-1];
     moves[2]=()=>majorAttack(2);
     moves[4]=()=>majorAttack(4);
-    for(let i=5;i<8;i++)moves[i]=()=>majorAttack(i);
+    for(let i=5;i<attackUnlock.length;i++)moves[i]=()=>majorAttack(i);
     boss.moveName=ATTACK_NAMES[id-1][stage];
     moves[stage]();
     if(majorHazards.length||boss.pendingMajor!=null)return;
@@ -697,7 +834,7 @@ function update(dt){
     boss.hue = bossType()[2] + (1 - boss.hp/boss.maxHp) * 28;
     const hp=Math.round((boss.hp/boss.maxHp)*1000)/10,pattern=bossType()[0].toUpperCase();
     const attackHud=document.getElementById("attackName");
-    const hazard=majorHazards[0],hint=hazard?hazard.kind==="cage"?" · Stay inside the light":hazard.kind==="sweep"?" · Keep moving in one direction":hazard.kind==="wave"?" · Find the opening":hazard.kind==="strike"?" · Avoid marked strikes":hazard.kind==="hunter"?" · Watch its turn":hazard.kind==="relay"?" · Reach the lit refuge":hazard.kind==="tiles"?" · Stand in a clear sector":hazard.kind==="chord"?" · Avoid both endpoints":hazard.kind==="crossing"?" · Dodge the crossing body":hazard.kind==="web"?" · Avoid the spreading roots":hazard.kind==="pendulum"?" · Watch the reversal":hazard.kind==="mirror"?" · Avoid your delayed echo":" · Pass the dim creatures":"";
+    const hazard=majorHazards[0],hint=hazard?hazard.kind==="late"?" · "+hazard.hint:hazard.kind==="cage"?" · Stay inside the light":hazard.kind==="sweep"?" · Keep moving in one direction":hazard.kind==="wave"?" · Find the opening":hazard.kind==="strike"?" · Avoid marked strikes":hazard.kind==="hunter"?" · Watch its turn":hazard.kind==="relay"?" · Reach the lit refuge":hazard.kind==="tiles"?" · Stand in a clear sector":hazard.kind==="chord"?" · Avoid both endpoints":hazard.kind==="crossing"?" · Dodge the crossing body":hazard.kind==="web"?" · Avoid the spreading roots":hazard.kind==="pendulum"?" · Watch the reversal":hazard.kind==="mirror"?" · Avoid your delayed echo":" · Pass the dim creatures":"";
     const label=(hazard?.name||boss.moveName||"")+hint;if(attackHud.textContent!==label)attackHud.textContent=label;
     if(hudCache.hp!==hp){hudCache.hp=hp;hud.hp.style.width=hp+"%"}
     if(hudCache.lvl!==state.lvl){hudCache.lvl=state.lvl;hud.lvl.innerText=state.lvl}
@@ -1023,8 +1160,104 @@ function drawOrbitHazards(){
         ctx.restore();
     }
 }
+function drawLate(h){
+    const c=ctx,r=player.r,scale=state.scale,t=h.age-h.partAt-h.warn,kind=h.lateKind;
+    const hue=BOSS_TYPES[h.sourceBoss-1][2],flesh=organicBosses.has(h.sourceBoss);
+    const color=`hsl(${hue+15},86%,67%)`,dark=`hsl(${hue},48%,24%)`,warn="#ffd89a";
+    c.save();c.translate(state.cx,state.cy);c.lineJoin="round";c.lineCap="round";
+    function arc(a,w,rad,col,thick=3,dash=false){
+        c.save();c.strokeStyle=col;c.lineWidth=thick*scale;c.setLineDash(dash?[7,7]:[]);
+        c.beginPath();c.arc(0,0,rad,a-w,a+w);c.stroke();c.restore();
+    }
+    function marker(a,rad,size,active=false,form="core"){
+        c.save();c.rotate(a);c.translate(rad,0);
+        c.strokeStyle=active?color:warn;c.lineWidth=1.6*scale;c.fillStyle=dark;
+        if(form==="core"){
+            const n=flesh?9:6;
+            c.beginPath();for(let i=0;i<n;i++){const a=i*TAU/n,rr=size*(flesh&&i%2?.83:1);const x=Math.cos(a)*rr,y=Math.sin(a)*rr;i?c.lineTo(x,y):c.moveTo(x,y);}c.closePath();c.fill();c.stroke();
+            c.fillStyle=active?color:"#e5d6b3";c.beginPath();c.arc(0,0,size*.38,0,TAU);c.fill();
+        }else if(form==="body"){
+            c.rotate(h.dir*Math.PI/2);
+            c.beginPath();
+            if(flesh){c.ellipse(0,0,size*1.35,size*.8,0,0,TAU);c.fill();c.stroke();for(const sign of [-1,1]){c.beginPath();c.moveTo(-size*.3,sign*size*.6);c.quadraticCurveTo(-size*.9,sign*size*1.2,-size*1.5,sign*size*.5);c.stroke();}}
+            else{c.moveTo(size*1.45,0);c.lineTo(-size*.5,-size*.8);c.lineTo(-size,0);c.lineTo(-size*.5,size*.8);c.closePath();c.fill();c.stroke();}
+            c.fillStyle=color;c.beginPath();c.arc(size*.25,0,size*.35,0,TAU);c.fill();
+        }
+        c.restore();
+    }
+    function explosion(a,width,grow,active){
+        const x=Math.cos(a)*r,y=Math.sin(a)*r;
+        const radius=Math.max(2,r*2*Math.sin(width/2)*grow);
+        c.save();c.translate(x,y);
+        const g=c.createRadialGradient(0,0,0,0,0,radius);
+        g.addColorStop(0,active?"rgba(255,244,198,.88)":"rgba(255,211,137,.12)");
+        g.addColorStop(.55,active?`hsla(${hue},90%,65%,.55)`:"rgba(255,211,137,.05)");
+        g.addColorStop(1,"rgba(255,211,137,0)");
+        c.fillStyle=g;c.beginPath();c.arc(0,0,radius,0,TAU);c.fill();
+        c.strokeStyle=active?color:warn;c.lineWidth=(active?3:1.5)*scale;c.setLineDash(active?[]:[4,5]);c.stroke();c.restore();
+    }
+    if(kind==="bomb"||kind==="domino"||kind==="bait"){
+        for(const n of h.nodes){
+            if(n.done)continue;
+            if(n.live){explosion(n.angle,h.width,kind==="bait"?1:n.grow,true);}
+            else{
+                marker(n.angle,r,8*scale,false);
+                explosion(n.angle,h.width,1,false);
+                if(kind==="bait"&&n.trigger>=0)arc(n.angle,.19,r+14*scale,warn,4);
+            }
+        }
+        if(kind==="domino")for(let i=0;i<h.nodes.length-1;i++){
+            const a=h.nodes[i],b=h.nodes[i+1];if(a.done&&b.done)continue;
+            arc((a.angle+b.angle)/2,Math.abs(b.angle-a.angle)/2,r+14*scale,warn,1.5,true);
+        }
+    }else if(kind==="break"){
+        for(const n of h.nodes){
+            if(!n.hp){arc(n.angle,.10,r,"#b2f3dc",4);continue;}
+            arc(n.angle,h.width,r,n.live?color:warn,n.live?12:5,!n.live);
+            marker(n.angle,r*.84,13*scale,!!n.live);
+            c.save();c.rotate(n.angle);c.strokeStyle=n.live?color:warn;c.setLineDash([3,5]);c.beginPath();c.moveTo(r*.86,0);c.lineTo(r,0);c.stroke();c.restore();
+        }
+    }else if(kind==="trail"){
+        for(const n of h.trail){
+            c.globalAlpha=clamp(1-(t-n.at)/1.6,.15,1);
+            arc(n.angle,h.width*.53,r,n.live?color:warn,n.live?13:5,!n.live);
+        }
+        c.globalAlpha=1;
+        for(let i=0;i<h.count;i++)marker(h.offset+i*TAU/h.count,r,11*scale,t>=0,"body");
+    }else if(kind==="train"){
+        for(let i=0;i<h.count;i++){
+            const a=h.offset-i*h.dir*.35;
+            arc(a,h.width,r,h.live?color:warn,h.live?10:4,!h.live);
+            marker(a,r,Math.min(14*scale,r*h.width),h.live,"body");
+        }
+    }else if(kind==="inward"){
+        const gap=h.gapAngle??h.offset,rr=h.rad??r*1.34;
+        arc(gap,h.width,r,"#b0f3db",5);
+        arc(gap+Math.PI,Math.PI-h.width,rr,color,12,false);
+        arc(gap+Math.PI,Math.PI-h.width,rr,"#fff4d9",2);
+        if(t<0||h.u<.85)arc(gap+Math.PI,Math.PI-h.width,r,warn,3,true);
+    }else if(kind==="flight"){
+        const a=h.target??h.offset,dir=h.gapDir||h.dir;
+        c.save();c.strokeStyle=warn;c.setLineDash([5,6]);c.lineWidth=1.5*scale;c.beginPath();
+        for(let i=0;i<=32;i++){
+            const p=i/32,aa=a+dir*(p-.5)*h.param,rr=r*(1.24-.56*Math.sin(Math.PI*p));
+            const x=Math.cos(aa)*rr,y=Math.sin(aa)*rr;i?c.lineTo(x,y):c.moveTo(x,y);
+        }c.stroke();c.restore();
+        marker(h.flightAngle??(a-dir*h.param*.5),h.rad??r*1.24,Math.min(r*h.width,17*scale),h.live,"body");
+    }else if(kind==="decoy"){
+        const nodes=h.nodes.length?h.nodes:Array.from({length:h.count},(_,i)=>({angle:h.offset+i*TAU/h.count}));
+        for(const n of nodes){
+            if(h.reveal&&!n.real){arc(n.angle,h.width,r,"rgba(185,196,211,.25)",2,true);continue;}
+            if(h.live&&n.real)explosion(n.angle,h.width,1,true);
+            else{arc(n.angle,h.width,r,warn,5,true);marker(n.angle,r,8*scale,false);}
+        }
+    }
+    c.restore();
+}
+
 function drawMajor(){
     const h=majorHazards[0];if(!h)return;
+    if(h.kind==="late"){drawLate(h);return;}
     const c=ctx,r=player.r,scale=state.scale,t=h.age-h.warn,warning=t<0;
     const hue=BOSS_TYPES[(h.sourceBoss||state.bossId)-1][2],accent=`hsl(${hue+12},90%,74%)`,dark=`hsl(${hue},55%,24%)`;
     const flesh=organicBosses.has(h.sourceBoss||state.bossId)||["jaw","claw","tongue","root","tentacle","larva","egg","hydra","spore"].includes(h.skin);
@@ -1153,7 +1386,7 @@ function drawMajor(){
                 line(edge,accent,12);line(edge,"#fff8e6",3);
             }
         }
-        if(!warning&&h.half<Math.PI/6+.005)arc(a,half,"#dbffef",8);
+        if(!warning&&h.half<h.safeHalf+.005)arc(a,half,"#dbffef",8);
     }else if(h.kind==="sweep"){
         for(let i=0;i<h.arms;i++){
             const a=h.angle+i*TAU/h.arms;
