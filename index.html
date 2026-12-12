@@ -36,6 +36,10 @@
 #site-loading{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:24px;background:#0d1117;color:#dbe5f3;transition:opacity .42s,visibility .42s,background-color .42s,backdrop-filter .42s,-webkit-backdrop-filter .42s}
 #site-loading.is-revealing{background:rgba(13,17,23,.38);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:none}
 #site-loading.is-hidden{opacity:0;visibility:hidden;pointer-events:none;background:rgba(13,17,23,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}
+#site-loading-skip{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:201;min-height:44px;padding:0 20px;transform:translateX(-50%);border:1px solid #42536a;border-radius:6px;background:#172231;color:#e5edf8;font:600 14px/1 system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;transition:opacity .2s,background-color .2s,border-color .2s}
+#site-loading-skip:hover{background:#22344a;border-color:#7890ad}
+#site-loading-skip:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+#site-loading.is-revealing #site-loading-skip{opacity:0;pointer-events:none}
 #site-loading-mark{position:relative;display:grid;place-items:center;width:clamp(104px,18vw,144px);aspect-ratio:1;border:5px solid #26364b;border-top-color:#60a5fa;border-right-color:#3b82f6;border-radius:50%;color:#dbeafe;font:800 clamp(48px,8vw,68px)/1 system-ui;animation:site-loading-spin 1.2s linear infinite;filter:drop-shadow(0 0 24px #3b82f633)}
 #site-loading-mark::after{position:absolute;inset:-5px;border:5px solid transparent;border-top-color:#bfdbfe;border-radius:50%;content:"";transform:rotate(32deg)}
 #site-loading-label{color:#94a3b8;font:600 14px system-ui;letter-spacing:.04em}
@@ -44,16 +48,27 @@
 </style>
 <script>(()=>{
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  let dismissed=false;
+  const reveal=()=>{
+    const screen=document.getElementById('site-loading');
+    if(!screen||dismissed)return;
+    dismissed=true;screen.classList.add('is-revealing');
+    setTimeout(()=>screen.classList.add('is-hidden'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:520);
+  };
+  document.addEventListener('click',event=>{
+    if(!(event.target instanceof Element)||!event.target.closest('#site-loading-skip'))return;
+    event.preventDefault();document.getElementById('site-loading-mark')?.style.setProperty('animation','none');reveal();
+  });
   const loaded=document.readyState==='complete'?Promise.resolve():new Promise(resolve=>addEventListener('load',resolve,{once:true}));
   const assets=loaded.then(()=>Promise.all([...document.images].filter(image=>{const box=image.getBoundingClientRect();return box.bottom>0&&box.top<innerHeight}).map(image=>image.decode?.().catch(()=>{})))).then(()=>document.fonts?.ready);
   const ready=Promise.race([assets.catch(()=>{}),wait(10000)]);
   Promise.all([ready,wait(500)]).then(()=>{
     const screen=document.getElementById('site-loading'),mark=document.getElementById('site-loading-mark');
-    if(!screen||!mark)return;
+    if(!screen||!mark||dismissed)return;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reveal=()=>{screen.classList.add('is-revealing');setTimeout(()=>screen.classList.add('is-hidden'),reduced?0:520)};
     if(reduced){mark.style.animation='none';reveal();return}
     mark.addEventListener('animationiteration',()=>{
+      if(dismissed)return;
       mark.style.animation='none';mark.style.transform='rotate(0deg)';
       const finalTurn=mark.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1200,easing:'cubic-bezier(.5,.5,.75,1)',fill:'forwards'});
       finalTurn.addEventListener('finish',()=>{mark.style.transform='rotate(360deg)';finalTurn.cancel();reveal()},{once:true});
@@ -110,7 +125,7 @@
       </div>
     </header>
 
-    <div id="site-loading" role="status" aria-live="polite" aria-label="Loading Rod Space"><span id="site-loading-mark" aria-hidden="true">R</span><span id="site-loading-label">Loading Rod Space</span></div>
+    <div id="site-loading" role="status" aria-live="polite" aria-label="Loading Rod Space"><span id="site-loading-mark" aria-hidden="true">R</span><span id="site-loading-label">Loading Rod Space</span><button id="site-loading-skip" type="button">Skip loading</button></div>
     <!-- Main Container -->
     <main class="relative z-10 mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 lg:py-12">
       
@@ -573,9 +588,9 @@
         },
         {
           id: "orbit-boss",
-          updatedAt: "2026-12-12T17:16:31Z",
+          updatedAt: "2026-12-12T17:23:08Z",
           name: "Orbit Boss",
-          cardImage: BASE_URL + "assets/game-art/orbit-boss-cover.jpg?v=20261212-gameplay",
+          cardImage: BASE_URL + "assets/game-art/orbit-boss-cover-v2.jpg?v=20261212",
           description: "Dodge, orbit, strike.",
           url: BASE_URL + "orbit-boss.html",
           icon: "🚀",
