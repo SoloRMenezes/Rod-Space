@@ -61,13 +61,49 @@
     #hud .stat{font-size:14px}
   }
 #attackName{font:600 12px system-ui,sans-serif;letter-spacing:.02em;color:#e3c18d;margin-top:8px;min-height:16px}
+#hp-container{height:12px;width:min(360px,78vw);margin:9px auto 4px;border-radius:3px;position:relative}
+#hpReadout{font:600 10px system-ui,sans-serif;letter-spacing:.06em;color:#b5c9d5;text-shadow:none}
+#turnReadout{font:600 10px system-ui,sans-serif;color:#c5d4dd;letter-spacing:.08em;margin-top:3px;text-shadow:none}
+#hangarTabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+#hangarTabs button[aria-pressed=true]{border-color:#a5f5ff;color:#a5f5ff}
+#salvageBalance{margin-left:auto;font:700 14px system-ui,sans-serif;color:#e3c18d}
+#hangarView[hidden],#bossView[hidden]{display:none}
+#hangarView{font-family:system-ui,sans-serif}
+.hangar-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;border-bottom:1px solid #293747;padding-bottom:20px;margin-bottom:20px}
+.hangar-preview{background:#08111a;border:1px solid #263645;min-width:0;padding:16px}
+#shipPreview{width:100%;height:auto;max-height:250px;object-fit:contain;display:block}
+.hangar-title{font-size:23px;margin:0 0 6px}
+#shipStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#shipStats div{border-top:1px solid #293747;padding-top:8px}
+#shipStats small{display:block;color:#9eb3c5;font-size:12px}
+#shipStats strong{font:700 20px 'Courier New',monospace;color:#eaf6ff}
+#shipList{display:grid;gap:7px}
+.ship-choice{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;width:100%;min-height:54px}
+.ship-choice small{display:block;color:#9fb4c5;font-weight:400;font-size:12px}
+.ship-choice[aria-pressed=true]{border-color:#a5f5ff;background:#18333d}
+button:disabled{opacity:.55;cursor:not-allowed}
+#paintOptions{display:flex;gap:8px;flex-wrap:wrap}
+.paint-choice{min-height:44px;min-width:44px;background:#0d1924;color:#eaf6ff;border:1px solid #344d63;border-radius:4px;padding:8px;font-size:12px;cursor:pointer}
+.paint-choice[aria-pressed=true]{border-color:#a5f5ff}
+.paint-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}
+#upgradeTree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.upgrade-branch{border-top:1px solid #344d63;padding-top:12px;min-width:0}
+.upgrade-branch h3{margin:0 0 4px;font-size:17px}
+.upgrade-branch p{margin:0 0 10px;font-size:12px;color:#a7bacb}
+.upgrade-nodes{display:flex;align-items:center;gap:4px;margin:10px 0}
+.upgrade-node{width:30px;height:30px;display:grid;place-items:center;border:1px solid #344d63;background:#0c1823;font:700 12px monospace;color:#91a9ba}
+.upgrade-node.on{background:#a5f5ff;border-color:#a5f5ff;color:#09222c}
+.upgrade-link{width:12px;height:1px;background:#344d63}
+.upgrade-branch button{width:100%;text-align:left}
+#hangarNote{font-size:13px;color:#a7bacb;line-height:1.5;margin:12px 0}
+@media(max-width:650px){.hangar-top,#upgradeTree{grid-template-columns:1fr}#shipPreview{max-height:170px}.hangar-top{gap:14px}#salvageBalance{margin-left:0}#hp-container{height:10px}}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
-  <div style="letter-spacing:4px"><span id="pattern">SPOREHEART</span> · LEVEL <span id="lvl" class="stat">1</span> · SHIELDS <span id="scr" class="stat">3</span></div>
-  <div id="hp-container"><div id="hp-bar"></div></div><div id="attackName" aria-live="off"></div>
+  <div style="letter-spacing:4px"><span id="pattern">SPOREHEART</span> · LEVEL <span id="lvl" class="stat">1</span> · SHIELDS <span id="scr" class="stat">1</span></div>
+  <div id="hp-container" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><div id="hp-bar"></div></div><div id="hpReadout"></div><div id="turnReadout">TURN READY</div><div id="attackName" aria-live="off"></div>
 </div>
 <button id="openBossMenu" type="button" hidden>Bosses</button>
 <div id="centerMsg" role="dialog" aria-modal="true" aria-label="Boss selection">
@@ -77,12 +113,17 @@
       <div><button id="resumeRun" class="menu-action" hidden>Resume</button> <button id="playCampaign" class="menu-action primary">Boss rush</button></div>
     </header>
     <p id="msg" role="status" hidden></p>
-    <section id="bossDossier" aria-label="Selected boss">
+    <nav id="hangarTabs" aria-label="Game menu"><button id="bossTab" class="menu-action" aria-pressed="true">Bosses</button><button id="hangarTab" class="menu-action" aria-pressed="false">Hangar & upgrades</button><span id="salvageBalance"></span></nav>
+    <div id="bossView"><section id="bossDossier" aria-label="Selected boss">
       <canvas id="bossPreview" width="320" height="320" aria-hidden="true"></canvas>
       <div><div id="bossNumber"></div><h2 id="bossName"></h2><p id="bossPattern"></p></div>
       <button id="fightBoss" class="menu-action primary">Fight boss</button>
     </section>
-    <div id="bossGrid" aria-label="Choose a boss"></div>
+    <div id="bossGrid" aria-label="Choose a boss"></div></div>
+    <section id="hangarView" hidden aria-label="Ship hangar">
+      <div class="hangar-top"><div class="hangar-preview"><h2 class="hangar-title" id="shipTitle"></h2><canvas id="shipPreview" width="480" height="270" aria-hidden="true"></canvas><div id="shipStats"></div><div id="paintOptions" aria-label="Ship paint"></div></div><div><h2 class="hangar-title">Fleet</h2><div id="shipList"></div></div></div>
+      <h2 class="hangar-title">Upgrade tree</h2><p id="hangarNote">Earn salvage by damaging bosses and clearing levels. Upgrades apply to every ship. Shield tiers 2–3 require corresponding thruster upgrades. Changes apply to the next run.</p><div id="upgradeTree"></div>
+    </section>
   </main>
 </div>
 
@@ -115,10 +156,56 @@ const BOSS_TYPES=[
  ["Rupture","Alternates a ring, spiral, pincer and splitting burst",305,10,.22]
 ];
 const bossType=()=>BOSS_TYPES[state.bossId-1]||BOSS_TYPES[0];
+const SHIPS=[
+ {id:"scout",name:"Scout",cost:0,desc:"Light starter hull",hp:1,damage:.65,fire:.44,turn:.48,hue:190,shape:0},
+ {id:"viper",name:"Viper",cost:180,desc:"Rapid-fire interceptor",hp:1,damage:.90,fire:.32,turn:.34,hue:42,shape:1},
+ {id:"warden",name:"Warden",cost:440,desc:"Reinforced defensive fighter",hp:2,damage:1.15,fire:.37,turn:.37,hue:148,shape:2},
+ {id:"spectre",name:"Spectre",cost:850,desc:"Agile precision fighter",hp:2,damage:1.55,fire:.29,turn:.23,hue:280,shape:3},
+ {id:"nova",name:"Nova",cost:1600,desc:"Heavy assault prototype",hp:3,damage:2.1,fire:.25,turn:.19,hue:12,shape:4}
+];
+const UPGRADES=[
+ {id:"damage",name:"Weapons",unit:"Damage / shot",cost:45,cap:5,step:.32,desc:"Improve the impact of every shot."},
+ {id:"fire",name:"Reactor",unit:"Firing interval",cost:55,cap:5,step:.032,desc:"Reduce the time between shots."},
+ {id:"turn",name:"Thrusters",unit:"Turn cooldown",cost:40,cap:5,step:.065,desc:"Reverse direction more frequently."},
+ {id:"hull",name:"Shielding",unit:"Lives",cost:110,cap:3,step:1,desc:"Add a starting shield."}
+];
+const PAINTS=[["Factory",null],["Ice",195],["Gold",42],["Crimson",5],["Verdant",140],["Violet",278]];
+function loadProgress(){
+    let raw={};try{raw=JSON.parse(localStorage.getItem("orbitBoss.hangar.v1")||"{}")||{}}catch{}
+    const owned=SHIPS.filter(s=>s.cost===0||Array.isArray(raw.owned)&&raw.owned.includes(s.id)).map(s=>s.id);
+    const upgrades={};for(const u of UPGRADES)upgrades[u.id]=Math.max(0,Math.min(u.cap,Math.floor(Number(raw.upgrades?.[u.id])||0)));
+    return {salvage:Math.max(0,Math.min(1e9,Math.floor(Number(raw.salvage)||0))),owned,ship:owned.includes(raw.ship)?raw.ship:"scout",upgrades,paint:Math.max(0,Math.min(PAINTS.length-1,Math.floor(Number(raw.paint)||0)))};
+}
+const progress=loadProgress();
+function saveProgress(){try{localStorage.setItem("orbitBoss.hangar.v1",JSON.stringify(progress))}catch{}}
+function equippedShip(){return SHIPS.find(s=>s.id===progress.ship)||SHIPS[0]}
+function shipStats(){
+    const s=equippedShip(),u=progress.upgrades;
+    return {hull:s.hp+u.hull,damage:s.damage+u.damage*.32,fire:Math.max(.15,s.fire-u.fire*.032),turn:Math.max(.10,s.turn-u.turn*.065),shape:s.shape,hue:PAINTS[progress.paint][1]??s.hue};
+}
+function upgradeCost(u){return Math.round(u.cost*Math.pow(1.65,progress.upgrades[u.id]))}
+function upgradeAvailable(u){return u.id!=="hull"||progress.upgrades.hull===0||progress.upgrades.turn>=progress.upgrades.hull}
+function buyUpgrade(id){
+    const u=UPGRADES.find(x=>x.id===id);if(!u||progress.upgrades[id]>=u.cap||!upgradeAvailable(u))return false;
+    const cost=upgradeCost(u);if(progress.salvage<cost)return false;
+    progress.salvage-=cost;progress.upgrades[id]++;saveProgress();return true;
+}
+function buyShip(id){
+    const s=SHIPS.find(x=>x.id===id);if(!s)return false;
+    if(!progress.owned.includes(id)){if(progress.salvage<s.cost)return false;progress.salvage-=s.cost;progress.owned.push(id)}
+    progress.ship=id;saveProgress();return true;
+}
+let runStats=shipStats(),turnReadyAt=0,runEarned=0,damageSalvage=0;
+function earnSalvage(n){n=Math.max(0,Math.floor(n));progress.salvage+=n;runEarned+=n;saveProgress()}
+function turnShip(){
+    if(!state.running||state.time+1e-8<turnReadyAt)return false;
+    player.dir*=-1;turnReadyAt=state.time+runStats.turn;return true;
+}
+
 function difficulty(level=state.lvl){
     const l=Math.max(1,Math.floor(level)||1),d=l-1;
     // Keep projectile velocity and fight duration bounded. Patterns carry the difficulty.
-    return {hp:24+Math.round(Math.min(d,29)*1.25+Math.max(0,d-29)*.4),
+    return {hp:Math.round((24+Math.min(d,29)*1.25+Math.max(0,d-29)*.4)*(1+(state.bossId-1)*.23+Math.pow(state.bossId-1,2)*.012)),
       speed:Math.min(1.20,.87+d*.012),interval:Math.max(3.1,4.2-d*.04),
       grace:Math.max(.8,1.5-d*.035),shieldGrace:1.25,beam:1,density:0};
 }
@@ -398,6 +485,23 @@ function updateLate(h,dt){
     }
 }
 
+function stackVolley(h,dt){
+    if(state.lvl<4||h.age<h.warn+.65||h.kind==="cage"&&h.half<.85)return;
+    h.supportT=(h.supportT||0)+dt;
+    const interval=Math.max(1.85,3.0-Math.min(20,state.lvl)*.045);
+    if(h.supportT<interval||bullets.filter(b=>!b.p).length>=16)return;
+    h.supportT=0;
+    const count=Math.min(5,2+Math.floor(state.lvl/8)),speed=player.maxRadius*.66*difficulty().speed;
+    const flight=Math.max(.4,(player.r-boss.r*.64)/speed),future=player.ang+player.dir*player.currentSpeed*flight;
+    const start=future+Math.PI*.63;
+    for(let i=0;i<count;i++){
+        const a=start+i*TAU/count;
+        // Don't force a collision where a sweep or cage restricts the only available route.
+        if(h.kind==="sweep"&&Math.abs(angleDiff(a,future))<.55)continue;
+        if(h.kind==="cage"&&Math.abs(angleDiff(a,h.center))<h.safeHalf+.24)continue;
+        spawnAlienShot(a,speed,"spore",{curve:0,wobble:0,sourceBoss:h.sourceBoss});
+    }
+}
 function minorAttacksActive(){
     return lasers.length>0||orbitHazards.length>0||bullets.some(b=>!b.p);
 }
@@ -575,7 +679,7 @@ function signatureAttack(px,py){
     }
 }
 
-let keyLocked = false, shields=3, invincible=0;
+let keyLocked = false, shields=1, invincible=0;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const hud={hp:document.getElementById("hp-bar"),lvl:document.getElementById("lvl"),shields:document.getElementById("scr"),pattern:document.getElementById("pattern")};
 const hudCache={hp:-1,lvl:-1,shields:-1,pattern:""};
@@ -609,7 +713,7 @@ function recordClear(){
     try{localStorage.setItem("orbitBoss.bestLevels.v1",JSON.stringify(bestLevels))}catch{}
 }
 function advanceLevel(){
-    recordClear();
+    recordClear();earnSalvage(10+state.bossId*3+Math.min(30,state.lvl)*2);
     if(runMode==="campaign"){
         if(state.bossId>=BOSS_TYPES.length){completeGame();return;}
         state.bossId++;state.lvl=1;
@@ -622,13 +726,13 @@ function setMenu(open){
     document.documentElement.classList.toggle("menu-open",open);
     menuButton.hidden=open;
     resume.hidden=!canResume;
-    if(open){menu.scrollTop=0;document.getElementById("fightBoss").focus({preventScroll:true});}
+    if(open){showMenuTab(false);menu.scrollTop=0;document.getElementById("fightBoss").focus({preventScroll:true});}
     else if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
 }
 function startRun(bossId=selectedBoss,mode="endless"){
     state.bossId=bossId;state.lvl=1;state.time=0;state.won=false;state.started=true;state.running=true;
     runMode=mode;runStart=bossId;canResume=false;
-    player.lastShot=0;player.ang=0;player.dir=1;shields=3;initLevel(false);
+    runStats=shipStats();runEarned=0;damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;shields=runStats.hull;initLevel(false);
     message.hidden=true;setMenu(false);
 }
 function openMenu(text="",paused=false){
@@ -638,7 +742,7 @@ function openMenu(text="",paused=false){
     setMenu(true);
 }
 function handleInteraction(){
-    if(state.running){player.dir*=-1;return;}
+    if(state.running){turnShip();return;}
     if(menu.classList.contains("hidden"))startRun(runStart,runMode);
 }
 document.getElementById("playCampaign").addEventListener("click",()=>startRun(1,"campaign"));
@@ -648,7 +752,7 @@ menuButton.addEventListener("click",()=>openMenu("",true));
 addEventListener("keydown",e=>{
     if(e.code==="Escape"&&state.running){e.preventDefault();openMenu("",true);return;}
     if(e.code!=="Space"&&e.code!=="Enter")return;
-    if(!state.running&&e.target instanceof Element&&e.target.closest("button"))return;
+    if(!state.running&&e.target instanceof Element&&e.target.closest("button,input,select"))return;
     if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else startRun();}
 });
 addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")keyLocked=false;});
@@ -701,9 +805,9 @@ function update(dt){
     const py = state.cy + Math.sin(player.ang)*player.r;
     const lookAngle = Math.atan2(state.cy-py, state.cx-px);
 
-    if(state.time - player.lastShot > 0.22){
+    if(state.time - player.lastShot >= runStats.fire){
         player.lastShot = state.time;
-        bullets.push({x:px, y:py, vx:Math.cos(lookAngle)*1000, vy:Math.sin(lookAngle)*1000, p:true});
+        bullets.push({x:px, y:py, vx:Math.cos(lookAngle)*1000, vy:Math.sin(lookAngle)*1000, p:true,damage:runStats.damage});
     }
 
     boss.attackDelay=Math.max(0,boss.attackDelay-dt);
@@ -743,7 +847,7 @@ function update(dt){
         }
         const hx=state.cx+Math.cos(h.angle)*h.radius,hy=state.cy+Math.sin(h.angle)*h.radius;
         const heartReach=state.mobile?16:22;
-        if((hx-px)**2+(hy-py)**2<heartReach**2){shields=Math.min(3,shields+1);hearts.splice(i,1);}
+        if((hx-px)**2+(hy-py)**2<heartReach**2){shields=Math.min(runStats.hull,shields+1);hearts.splice(i,1);}
     }
 
     if(!majorHazards.length&&boss.pendingMajor==null&&!boss.waitForClear)for(let i=attackQueue.length-1;i>=0;i--){
@@ -752,6 +856,7 @@ function update(dt){
     }
     updateMajor(dt);
     if(!state.running)return;
+    if(majorHazards.length)stackVolley(majorHazards[0],dt);
     for(let i=orbitHazards.length-1;i>=0;i--){
         const h=orbitHazards[i];h.age+=dt;
         if(h.age>=h.warning+h.active){orbitHazards.splice(i,1);continue;}
@@ -816,7 +921,7 @@ function update(dt){
             bullets.splice(i,1);continue;
         }
         if(b.p && (b.x-state.cx)**2+(b.y-state.cy)**2 < boss.r**2) {
-            bullets.splice(i,1);boss.hp=Math.max(0,boss.hp-1);
+            bullets.splice(i,1);const dealt=Math.min(boss.hp,b.damage??runStats.damage);boss.hp=Math.max(0,boss.hp-dealt);damageSalvage+=dealt;if(damageSalvage>=4){const earned=Math.floor(damageSalvage/4);damageSalvage-=earned*4;earnSalvage(earned);}
             if(boss.hp<=0){
                 advanceLevel();
                 break;
@@ -834,16 +939,17 @@ function update(dt){
     boss.hue = bossType()[2] + (1 - boss.hp/boss.maxHp) * 28;
     const hp=Math.round((boss.hp/boss.maxHp)*1000)/10,pattern=bossType()[0].toUpperCase();
     const attackHud=document.getElementById("attackName");
-    const hazard=majorHazards[0],hint=hazard?hazard.kind==="late"?" · "+hazard.hint:hazard.kind==="cage"?" · Stay inside the light":hazard.kind==="sweep"?" · Keep moving in one direction":hazard.kind==="wave"?" · Find the opening":hazard.kind==="strike"?" · Avoid marked strikes":hazard.kind==="hunter"?" · Watch its turn":hazard.kind==="relay"?" · Reach the lit refuge":hazard.kind==="tiles"?" · Stand in a clear sector":hazard.kind==="chord"?" · Avoid both endpoints":hazard.kind==="crossing"?" · Dodge the crossing body":hazard.kind==="web"?" · Avoid the spreading roots":hazard.kind==="pendulum"?" · Watch the reversal":hazard.kind==="mirror"?" · Avoid your delayed echo":" · Pass the dim creatures":"";
+    const hazard=majorHazards[0],hint=hazard?hazard.kind==="late"?" · "+hazard.hint:hazard.kind==="cage"?" · Stay inside the green sector":hazard.kind==="sweep"?" · Keep moving in one direction":hazard.kind==="wave"?" · Find the opening":hazard.kind==="strike"?" · Avoid marked strikes":hazard.kind==="hunter"?" · Watch its turn":hazard.kind==="relay"?" · Reach the lit refuge":hazard.kind==="tiles"?" · Stand in a clear sector":hazard.kind==="chord"?" · Avoid both endpoints":hazard.kind==="crossing"?" · Dodge the crossing body":hazard.kind==="web"?" · Avoid the spreading roots":hazard.kind==="pendulum"?" · Watch the reversal":hazard.kind==="mirror"?" · Avoid your delayed echo":" · Pass the dim creatures":"";
     const label=(hazard?.name||boss.moveName||"")+hint;if(attackHud.textContent!==label)attackHud.textContent=label;
-    if(hudCache.hp!==hp){hudCache.hp=hp;hud.hp.style.width=hp+"%"}
+    if(hudCache.hp!==hp||hudCache.maxHp!==boss.maxHp){hudCache.maxHp=boss.maxHp;hudCache.hp=hp;hud.hp.style.width=hp+"%";document.getElementById("hp-container").setAttribute?.("aria-valuenow",String(hp));document.getElementById("hpReadout").textContent=Math.ceil(boss.hp)+" / "+boss.maxHp+" HP"}
+    const turnText=state.time>=turnReadyAt?"TURN READY":"TURN "+Math.max(0,turnReadyAt-state.time).toFixed(1)+"s";const turnEl=document.getElementById("turnReadout");if(turnEl.textContent!==turnText)turnEl.textContent=turnText;
     if(hudCache.lvl!==state.lvl){hudCache.lvl=state.lvl;hud.lvl.innerText=state.lvl}
     if(hudCache.shields!==shields){hudCache.shields=shields;hud.shields.innerText=shields}
     if(hudCache.pattern!==pattern){hudCache.pattern=pattern;hud.pattern.innerText=pattern}
 }
 
 function endGame(){
-    openMenu(bossType()[0]+" · Reached level "+state.lvl+".",false);
+    openMenu(bossType()[0]+" · Reached level "+state.lvl+" · +"+runEarned+" salvage",false);
 }
 function completeGame(){
     state.won=true;
@@ -1081,34 +1187,98 @@ function drawBoss(renderContext=ctx,id=state.bossId,radius=boss.r,cx=state.cx,cy
     c.restore();
 }
 
-function drawPlayer(px,py,ang){
-    ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.scale(state.scale,state.scale);
+function drawPlayer(px,py,ang,renderContext=ctx,stats=runStats,scale=state.scale){
+    const ctx=renderContext;ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.scale(scale,scale);
     ctx.lineJoin="round";ctx.lineCap="round";
-    const flame=4+3*Math.sin(state.time*28);
+    const flame=4+3*Math.sin(state.time*28),hue=stats.hue,shape=stats.shape;
+    const trim=`hsl(${hue},90%,65%)`,light=`hsl(${hue},28%,90%)`,panel=`hsl(${hue},35%,47%)`;
     // Twin engine nacelles with a short plasma trail.
     for(const side of [-1,1]){
         const y=side*5.7;
         const exhaust=ctx.createLinearGradient(-24,0,-10,0);
         exhaust.addColorStop(0,"rgba(0,242,255,0)");
-        exhaust.addColorStop(.6,"#13b8ed");exhaust.addColorStop(1,"#e6ffff");
+        exhaust.addColorStop(.6,trim);exhaust.addColorStop(1,"#e6ffff");
         path(ctx,[[-11,y-2.2],[-20-flame*.55,y],[-11,y+2.2]],exhaust);
         const wing=ctx.createLinearGradient(0,y-7,0,y+7);
-        wing.addColorStop(0,"#eef5fa");wing.addColorStop(.55,"#8fa8bb");wing.addColorStop(1,"#304d67");
-        path(ctx,[[8,side*3.1],[-3,side*4.4],[-11,side*11],[-14,side*9.5],[-10,side*3.1],[-6,side*1.3]],wing,"#1b3850",.85);
+        wing.addColorStop(0,light);wing.addColorStop(.55,panel);wing.addColorStop(1,"#304d67");
+        const wings=[
+            [[8,3.1],[-3,4.4],[-11,11],[-14,9.5],[-10,3.1],[-6,1.3]],
+            [[12,2],[-1,4],[-15,7],[-7,1]],
+            [[7,3],[2,11],[-9,14],[-16,9],[-10,3]],
+            [[6,3],[-1,8],[-17,14],[-11,4]],
+            [[8,3],[5,11],[-5,15],[-17,12],[-14,3]]
+        ][shape];path(ctx,wings.map(([x,y])=>[x,y*side]),wing,"#1b3850",.85);
         path(ctx,[[-4,side*5.7],[-11,side*9.2],[-12,side*8.4],[-8,side*5]],"#173248");
-        line(ctx,[[-7,y],[-12,y]],"#63f6ff",1.3);
+        line(ctx,[[-7,y],[-12,y]],trim,1.3);
         path(ctx,[[-3,side*6.8],[-9,side*8.4],[-8,side*6.3]],"#fff2d6");
     }
     const hull=ctx.createLinearGradient(0,-5,0,5);
-    hull.addColorStop(0,"#ffffff");hull.addColorStop(.32,"#d4e5ed");
-    hull.addColorStop(.62,"#8daaba");hull.addColorStop(1,"#4d6c86");
+    hull.addColorStop(0,light);hull.addColorStop(.32,light);
+    hull.addColorStop(.62,panel);hull.addColorStop(1,"#4d6c86");
     path(ctx,[[19,0],[9,-4],[-3,-4.8],[-11,-3.6],[-14,0],[-11,3.6],[-3,4.8],[9,4]],hull,"#213a50",.85);
     path(ctx,[[15,0],[8,-1.7],[1,-1.6],[-3,0],[1,1.6],[8,1.7]],"#12394f","#5ea6bc",.55);
     path(ctx,[[10,-.6],[4,-1.2],[1,-.4]],"#d5ffff");
-    line(ctx,[[-8,-2.2],[-12,-1.3]],"#7ff9ff",1.2);
-    line(ctx,[[-8,2.2],[-12,1.3]],"#7ff9ff",1.2);
+    line(ctx,[[-8,-2.2],[-12,-1.3]],trim,1.2);
+    line(ctx,[[-8,2.2],[-12,1.3]],trim,1.2);
     ctx.restore();
 }
+
+function renderHangar(){
+    const stats=shipStats(),ship=equippedShip();
+    document.getElementById("salvageBalance").textContent=progress.salvage.toLocaleString()+" salvage";
+    document.getElementById("shipTitle").textContent=ship.name;
+    const c=document.getElementById("shipPreview"),g=c.getContext("2d");
+    g.clearRect(0,0,c.width,c.height);g.save();g.strokeStyle="#263645";g.lineWidth=1;
+    g.beginPath();g.ellipse(c.width/2,c.height/2,112,112,0,0,TAU);g.stroke();
+    g.beginPath();g.moveTo(c.width/2-140,c.height/2);g.lineTo(c.width/2+140,c.height/2);g.stroke();g.restore();
+    drawPlayer(c.width/2,c.height/2,-Math.PI/2,g,stats,6);
+    const stat=document.getElementById("shipStats");
+    stat.innerHTML="";
+    for(const [name,value] of [["Shields",stats.hull],["Damage / shot",stats.damage.toFixed(2)],["Fire interval",stats.fire.toFixed(2)+"s"],["Turn cooldown",stats.turn.toFixed(2)+"s"]]){
+        const d=document.createElement("div"),k=document.createElement("small"),v=document.createElement("strong");
+        k.textContent=name;v.textContent=value;d.append(k,v);stat.append(d);
+    }
+    const list=document.getElementById("shipList");list.replaceChildren();
+    for(const s of SHIPS){
+        const owned=progress.owned.includes(s.id),b=document.createElement("button");
+        b.type="button";b.className="menu-action ship-choice";b.setAttribute("aria-pressed",String(s.id===ship.id));
+        const text=document.createElement("span"),name=document.createElement("strong"),desc=document.createElement("small"),price=document.createElement("span");
+        name.textContent=s.name;desc.textContent=s.desc;text.append(name,desc);
+        price.textContent=s.id===ship.id?"Equipped":owned?"Equip":s.cost+" salvage";
+        b.disabled=!owned&&progress.salvage<s.cost;
+        b.append(text,price);b.addEventListener("click",()=>{if(buyShip(s.id))renderHangar()});list.append(b);
+    }
+    const paints=document.getElementById("paintOptions");paints.replaceChildren();
+    PAINTS.forEach(([name,hue],i)=>{
+        const b=document.createElement("button"),dot=document.createElement("span");b.type="button";b.className="paint-choice";
+        b.setAttribute("aria-pressed",String(i===progress.paint));dot.className="paint-dot";dot.style.backgroundColor="hsl("+(hue??ship.hue)+",70%,65%)";b.append(dot,name);
+        b.addEventListener("click",()=>{progress.paint=i;saveProgress();renderHangar()});paints.append(b);
+    });
+    const tree=document.getElementById("upgradeTree");tree.replaceChildren();
+    for(const u of UPGRADES){
+        const lv=progress.upgrades[u.id],branch=document.createElement("section");branch.className="upgrade-branch";
+        const title=document.createElement("h3"),desc=document.createElement("p"),nodes=document.createElement("div"),button=document.createElement("button");
+        title.textContent=u.name+" · "+lv+"/"+u.cap;desc.textContent=u.desc;nodes.className="upgrade-nodes";
+        for(let i=1;i<=u.cap;i++){
+            if(i>1){const line=document.createElement("span");line.className="upgrade-link";nodes.append(line)}
+            const n=document.createElement("span");n.className="upgrade-node"+(i<=lv?" on":"");n.textContent=i;nodes.append(n);
+        }
+        const cost=upgradeCost(u),available=upgradeAvailable(u);
+        button.type="button";button.className="menu-action";button.disabled=lv>=u.cap||!available||progress.salvage<cost;
+        button.textContent=lv>=u.cap?"Fully upgraded":!available?"Requires thrusters "+(lv):"Upgrade · "+cost+" salvage";
+        button.addEventListener("click",()=>{if(buyUpgrade(u.id))renderHangar()});branch.append(title,desc,nodes,button);tree.append(branch);
+    }
+}
+function showMenuTab(hangar){
+    document.getElementById("bossView").hidden=hangar;
+    document.getElementById("hangarView").hidden=!hangar;
+    document.getElementById("bossTab").setAttribute("aria-pressed",String(!hangar));
+    document.getElementById("hangarTab").setAttribute("aria-pressed",String(hangar));
+    document.getElementById("salvageBalance").textContent=progress.salvage.toLocaleString()+" salvage";
+    if(hangar)renderHangar();
+}
+document.getElementById("bossTab").addEventListener("click",()=>showMenuTab(false));
+document.getElementById("hangarTab").addEventListener("click",()=>showMenuTab(true));
 
 function renderPreview(canvas,level){
     const c=canvas.getContext("2d");c.clearRect(0,0,canvas.width,canvas.height);
@@ -1116,7 +1286,7 @@ function renderPreview(canvas,level){
 }
 function selectBoss(level){
     selectedBoss=level;const info=BOSS_TYPES[level-1];
-    document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / 20 · Best cleared: "+(Number(bestLevels[level])||0);
+    document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / 20 · Best cleared: "+(Number(bestLevels[level])||0)+" · "+Math.round(24*(1+(level-1)*.23+Math.pow(level-1,2)*.012))+" starting HP";
     document.getElementById("bossName").textContent=info[0];
     document.getElementById("bossPattern").textContent=ATTACK_NAMES[level-1].map((name,i)=>"L"+attackUnlock[i]+" "+name).join(" · ");
     document.getElementById("fightBoss").textContent="Start level 1";
@@ -1377,7 +1547,8 @@ function drawMajor(){
         // The entire unsafe sector is shown, so crossing a barrier is never ambiguous.
         c.fillStyle=warning?"rgba(255,178,82,.07)":`hsla(${hue+24},80%,48%,.13)`;
         c.beginPath();c.moveTo(0,0);c.arc(0,0,r+18*scale,a+half,a+TAU-half);c.closePath();c.fill();
-        arc(a,half,warning?"#f2d89a":"#b9eddf",5,warning);
+        arc(a,half,"#b9eddf",5,false);
+        arc(a+Math.PI,Math.PI-half,warning?"#ffd47d":accent,warning?3:7,warning);
         for(const sign of [-1,1]){
             const edge=a+sign*half;
             if(warning)line(edge,"#ffe7ad",2,true);
@@ -1495,7 +1666,7 @@ function draw(){
     const px = state.cx + Math.cos(player.ang)*player.r, py = state.cy + Math.sin(player.ang)*player.r;
     const lookAngle = Math.atan2(state.cy-py, state.cx-px);
     ctx.strokeStyle="#ffffff18";ctx.beginPath();ctx.arc(state.cx,state.cy,player.r,0,Math.PI*2);ctx.stroke();
-    drawBoss(); drawLasers(); drawOrbitHazards(); drawMajor(); if(invincible===0 || Math.floor(state.time*10)%2===0)drawPlayer(px, py, lookAngle);
+    drawBoss(); drawLasers(); drawOrbitHazards(); drawMajor(); ctx.save();ctx.globalAlpha=invincible>0?.55+.45*Math.abs(Math.sin(state.time*10)):1;drawPlayer(px,py,lookAngle);ctx.restore();
     hearts.forEach(h=>drawHeart(state.cx+Math.cos(h.angle)*h.radius,state.cy+Math.sin(h.angle)*h.radius,h.phase==="hold"?1+.12*Math.sin(state.time*8):.85));
     bullets.forEach(b=>{if(!b.p)drawEnemyProjectile(b);});
     ctx.beginPath(); bullets.forEach(b => { if(b.p){ const r=state.mobile?2:3;ctx.moveTo(b.x+r,b.y);ctx.arc(b.x,b.y,r,0,7); }});
