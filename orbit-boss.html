@@ -209,8 +209,8 @@ function difficulty(level=state.lvl){
     const l=Math.max(1,Math.floor(level)||1),d=l-1;
     // Keep projectile velocity and fight duration bounded. Patterns carry the difficulty.
     return {hp:Math.round((24+Math.min(d,29)*1.25+Math.max(0,d-29)*.4)*(1+(state.bossId-1)*.23+Math.pow(state.bossId-1,2)*.012)),
-      speed:Math.min(1.20,.87+d*.012),interval:Math.max(3.1,4.2-d*.04),
-      grace:Math.max(.8,1.5-d*.035),shieldGrace:1.25,beam:1,density:0};
+      speed:Math.min(1.20,.87+d*.012),interval:Math.max(2.85,3.55-d*.023),
+      grace:Math.max(.65,1.05-d*.014),shieldGrace:1.25,beam:1,density:0};
 }
 const ATTACK_NAMES=[
  ["Spore burst","Drifting seed fans","Germinating pods","Orbit infections","Spore bloom"],
@@ -489,7 +489,7 @@ function updateLate(h,dt){
 }
 
 function stackVolley(h,dt){
-    if(hearts.length||state.lvl<4||h.age<h.warn+.65||h.kind==="cage"&&h.half<.85)return;
+    if(state.lvl<4||h.age<h.warn+.65||h.kind==="cage"&&h.half<.85)return;
     h.supportT=(h.supportT||0)+dt;
     const interval=Math.max(1.85,3.0-Math.min(20,state.lvl)*.045);
     if(h.supportT<interval||bullets.filter(b=>!b.p).length>=16)return;
@@ -615,7 +615,7 @@ function signatureAttack(px,py){
     const aim=Math.atan2(py-state.cy,px-state.cx),speed=player.maxRadius*.78*d.speed;
     const flight=Math.max(.35,(player.r-boss.r*.64)/speed);
     const lead=aim+player.dir*player.currentSpeed*flight;
-    const angle=state.lvl>=5&&n%2===0?lead:n*.79+id*.43;
+    const angle=stage===0||n%2===0?lead:n*.79+id*.43;
     const shot=(a,s=1,kind="spore",extra={})=>spawnAlienShot(a,speed*s,kind,{curve:0,wobble:0,...extra});
     const ring=(count,start=angle,s=1,kind="spore",extra={})=>{
         // On a compact orbit, preserve angular breathing room for two-pass waves.
@@ -638,17 +638,17 @@ function signatureAttack(px,py){
     };
     const moves=[
       [()=>ring(6),()=>fan(5,aim,.30,.8,"larva",{curve:.42}),()=>{egg(aim);egg(aim+2.2);egg(aim-2.2)},()=>mines(3,cutoff),()=>{ring(7);mines(2,cutoff);egg(lead)}],
-      [()=>gate(10,angle,4),()=>{gate(10,angle,4);gate(9,angle+Math.PI,4,.65)},()=>{wall(angle,.20,.55);wall(angle+Math.PI,.20,.55)},()=>{gate(12,lead,5,.9);wall(cutoff,.22,-player.dir*.38)},()=>{gate(12,angle,5);gate(12,angle+Math.PI,5,.65);wall(angle+.7,.20,.48)}],
-      [()=>fan(3,aim,.30,1.05),()=>fan(5,aim+player.dir*.72,.19,1.05),()=>fan(5,aim,.32,.88,"seeker",seek),()=>{mines(2,cutoff,.18);fan(3,lead,.22)},()=>{fan(4,lead-.65,.18,1,"seeker",{...seek,curve:.6});fan(4,lead+.65,.18,1,"seeker",{...seek,curve:-.6});mines(2,cutoff)}],
+      [()=>gate(10,angle-4*TAU/10,4),()=>{gate(10,angle,4);gate(9,angle+Math.PI,4,.65)},()=>{wall(angle,.20,.55);wall(angle+Math.PI,.20,.55)},()=>{gate(12,lead,5,.9);wall(cutoff,.22,-player.dir*.38)},()=>{gate(12,angle,5);gate(12,angle+Math.PI,5,.65);wall(angle+.7,.20,.48)}],
+      [()=>fan(3,lead,.30,1.05),()=>fan(5,aim+player.dir*.72,.19,1.05),()=>fan(5,aim,.32,.88,"seeker",seek),()=>{mines(2,cutoff,.18);fan(3,lead,.22)},()=>{fan(4,lead-.65,.18,1,"seeker",{...seek,curve:.6});fan(4,lead+.65,.18,1,"seeker",{...seek,curve:-.6});mines(2,cutoff)}],
       [()=>{for(let i=0;i<4;i++)fan(2,angle+i*Math.PI/2,.12)},()=>beam(aim,0,true),()=>{beam(angle,.50);beam(angle+Math.PI,.50)},()=>{for(let i=0;i<4;i++)shot(angle+i*Math.PI/2,1.1,"shard",hold)},()=>{beam(angle,.40);beam(angle+Math.PI/2,-.40);ring(6,angle,.8,"shard",hold)}],
       [()=>ring(7),()=>{ring(6);ring(6,angle+.42,.52,"larva",hold)},()=>ring(7,angle,1.1,"larva",returning),()=>{mines(3,angle,.15);ring(5,angle,.8,"larva",hold)},()=>{ring(6,angle,1,"larva",returning);ring(6,angle+.3,.7,"larva",hold);mines(2,angle+.4)}],
       [()=>spiral(7,.55),()=>spiral(7,-.85),()=>{spiral(6,.85);spiral(6,-.85,.7,angle+.45)},()=>{wall(angle,.20,.55);spiral(7,-.7)},()=>{spiral(7,.95);spiral(7,-.95,.75,angle+.3);wall(angle,.18,.5)}],
       [()=>{fan(3,angle,.23);fan(3,angle+Math.PI,.23,.8)},()=>{beam(angle);beam(angle+Math.PI)},()=>{wall(cutoff-.65,.18,.5);wall(cutoff+.65,.18,-.5)},()=>{fan(5,aim,.22,.85,"larva",hold);fan(3,aim+Math.PI,.23)},()=>{beam(angle,.3);beam(angle+Math.PI,.3);fan(4,aim,.20,.9,"larva",hold)}],
-      [()=>fan(3,aim+player.dir*.6,.22,1.05),()=>fan(5,aim,.25,.85,"shard",hold),()=>fan(6,aim+player.dir*.85,.18,1.12,"seeker",{homingFor:.35}),()=>{mines(2,cutoff);fan(3,lead-player.dir*.5,.23)},()=>{fan(4,aim+player.dir*.8,.18,1.1,"seeker",{homingFor:.4});fan(4,aim-player.dir*.65,.22,.72,"shard",hold);mines(2,aim+1.3)}],
+      [()=>fan(3,lead,.22,1.05),()=>fan(5,aim,.25,.85,"shard",hold),()=>fan(6,aim+player.dir*.85,.18,1.12,"seeker",{homingFor:.35}),()=>{mines(2,cutoff);fan(3,lead-player.dir*.5,.23)},()=>{fan(4,aim+player.dir*.8,.18,1.1,"seeker",{homingFor:.4});fan(4,aim-player.dir*.65,.22,.72,"shard",hold);mines(2,aim+1.3)}],
       [()=>spiral(7,.36),()=>spiral(8,-.52),()=>ring(6,angle,.92,"larva",returning),()=>{wall(angle,.21,.53);wall(angle+Math.PI,.21,-.53)},()=>{spiral(5,.55);spiral(5,-.55,.65,angle+.45);ring(4,angle+.32,.78,"larva",returning)}],
       [()=>{for(let i=0;i<3;i++)fan(2,angle+i*TAU/3,.16)},()=>{for(let i=0;i<3;i++)beam(angle+i*TAU/3)},()=>{for(let i=0;i<3;i++)beam(angle+i*TAU/3,.42)},()=>{mines(3,angle,.18);ring(6,angle,.8,"shard",hold)},()=>{for(let i=0;i<3;i++)beam(angle+i*TAU/3,.3);ring(6,angle,.75)}],
       [()=>spiral(8,.85),()=>spiral(8,-1.05),()=>ring(8,angle,.73,"shard",{curve:.85,accel:.4}),()=>{wall(angle,.20,-.55);spiral(7,.85)},()=>{spiral(7,.95);spiral(7,-.95,.72,angle+.4);ring(4,angle,.65,"shard",hold)}],
-      [()=>fan(5,aim,.38,.72,"larva"),()=>fan(6,aim,.36,.78,"seeker",seek),()=>{egg(aim-.6,.62,{hatchSeek:true});egg(aim+.6,.62,{hatchSeek:true})},()=>{mines(3,cutoff);fan(4,lead,.3,.78,"seeker",seek)},()=>{egg(aim-.8,.6,{hatchSeek:true});egg(aim+.8,.6,{hatchSeek:true});fan(5,aim+Math.PI,.28,.8,"seeker",seek)}],
+      [()=>fan(5,aim+player.dir*player.currentSpeed*flight/.72,.38,.72,"larva"),()=>fan(6,aim,.36,.78,"seeker",seek),()=>{egg(aim-.6,.62,{hatchSeek:true});egg(aim+.6,.62,{hatchSeek:true})},()=>{mines(3,cutoff);fan(4,lead,.3,.78,"seeker",seek)},()=>{egg(aim-.8,.6,{hatchSeek:true});egg(aim+.8,.6,{hatchSeek:true});fan(5,aim+Math.PI,.28,.8,"seeker",seek)}],
       [()=>fan(7,angle,.24),()=>fan(7,angle+Math.PI,.24,.8,"larva",{curve:-.3}),()=>{fan(7,aim,.25,.62,"larva",hold)},()=>{wall(cutoff,.25,-player.dir*.35);fan(5,lead,.25)},()=>{fan(7,angle,.24);fan(7,angle+Math.PI,.24,.65,"larva",hold);wall(angle+1.5,.20,-.4)}],
       [()=>ring(7,angle,.65),()=>{ring(6,angle,.48,"larva");ring(6,angle+.22,1.08)},()=>ring(6,angle,.9,"larva",returning),()=>{ring(7,angle,.8,"larva",hold);wall(cutoff,.23,-player.dir*.35)},()=>{ring(5,angle,.65,"larva",returning);ring(6,angle+.42,1.05,"shard");mines(2,aim+.9)}],
       [()=>{egg(aim);egg(aim+Math.PI)},()=>{for(let i=0;i<3;i++)egg(angle+i*TAU/3)},()=>{egg(aim-.7,.62,{hatchSeek:true});egg(aim+.7,.62,{hatchSeek:true})},()=>{mines(3,angle,.17);egg(aim)},()=>{for(let i=0;i<3;i++)egg(angle+i*TAU/3,.62,{hatchSeek:i%2===0});ring(5,angle,.76)}],
@@ -662,6 +662,15 @@ function signatureAttack(px,py){
     moves[4]=()=>majorAttack(4);
     for(let i=5;i<attackUnlock.length;i++)moves[i]=()=>majorAttack(i);
     boss.moveName=ATTACK_NAMES[id-1][stage];
+    if(id===1&&stage===0&&state.lvl<=4&&n%2===0){
+        const warning=1.35,active=.88;
+        const intercept=aim+player.dir*player.currentSpeed*(warning+active*.35);
+        arcHazard(intercept,.21,warning,active,0,id===1?"mine":"arc");
+        boss.moveName=ATTACK_NAMES[id-1][stage]+" · Interception";
+        // Separate the marked cutoff and the normal volley so a reversal has a clear escape route.
+        attackQueue.push({at:state.time+warning+active+.22,run:moves[stage],name:ATTACK_NAMES[id-1][stage]});
+        return;
+    }
     moves[stage]();
     if(majorHazards.length||boss.pendingMajor!=null)return;
     const rebound=move=>[5,9,14].includes(id)&&(move===2||move===4);
@@ -782,8 +791,9 @@ function initLevel(preserveEnemyShots=false){
     boss.spiralIndex=0;
     boss.spiralShotT=0;
     boss.heavyT=2.8;
+    const carriedRepair=preserveEnemyShots&&(boss.repairPending||boss.heartT>0);
     boss.heartT=state.lvl%3===0?1.5:-1;
-    boss.repairPending=!!(preserveEnemyShots&&boss.repairPending);
+    boss.repairPending=!!carriedRepair;
     if(!preserveEnemyShots)invincible=difficulty().shieldGrace;
 
 }
@@ -794,6 +804,119 @@ function spawnAlienShot(angle,speed,kind="spore",extra={}){
         vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,p:false,kind,age:0,sourceBoss:state.bossId,
         phase:Math.random()*Math.PI*2,curve:(Math.random()-.5)*.18,
         wobble:.12+Math.random()*.18,wobbleSpeed:3+Math.random()*3,...extra});
+}
+
+function repairDanger(angle,eta=0){
+    const r=player.r,margin=(state.mobile?18:26)/r;
+    const near=(a,w)=>Number.isFinite(a)&&Math.abs(angleDiff(angle,a))<w+margin;
+    // Include warnings as well as active hazards; prefer a route that will remain clear.
+    for(const h of orbitHazards)if(h.age+eta<h.warning+h.active+.16&&near(h.angle+h.spin*eta,h.width))return true;
+    for(const l of lasers){
+        if(l.phase==="track")return true;
+        const remaining=l.timer+(l.phase==="divide"?l.lockTime+l.fireTime:l.phase==="lock"?l.fireTime:0);
+        if(eta<remaining+.16&&near(l.angle+(l.spin||0)*eta,.09))return true;
+    }
+    const h=majorHazards[0];
+    if(h){
+        const t=h.age+eta-h.warn;
+        if(h.kind==="cage"){
+            const half=h.safeHalf+(Math.PI*.86-h.safeHalf)*(1-clamp(t/h.closeTime,0,1));
+            if(Math.abs(angleDiff(angle,h.center+h.drift*eta))>half-margin)return true;
+        }else if(h.kind==="sweep"){
+            for(let i=0;i<h.arms;i++)if(near(h.angle+h.dir*h.speed*eta+i*TAU/h.arms,.16))return true;
+        }else if(h.kind==="wave"||h.kind==="relay"||h.kind==="late"&&h.lateKind==="inward"){
+            const target=h.kind==="late"?h.gapAngle:h.target;
+            if(!Number.isFinite(target)||Math.abs(angleDiff(angle,target))>(h.kind==="late"?h.width:h.gap||.72)-margin)return true;
+        }else if(h.kind==="strike"){
+            if(!Number.isFinite(h.target)||near(h.target,.25))return true;
+        }else if(h.kind==="hunter"){
+            if(near(h.angle,.28)||near(h.angle+(h.travel||1)*player.currentSpeed*.72*eta,.28)||near(h.angle-(h.travel||1)*player.currentSpeed*.72*eta,.28))return true;
+        }else if(h.kind==="nest"){
+            if(h.nodes.some(a=>near(a+h.dir*.29*eta,.15)))return true;
+        }else if(h.kind==="chord"){
+            if(!Number.isFinite(h.a)||near(h.a,h.width)||near(h.b,h.width))return true;
+        }else if(h.kind==="tiles"){
+            const sector=Math.floor((((angle-h.offset+Math.PI/6)%TAU+TAU)%TAU)/(TAU/6));
+            if(sector%2||Math.abs(angleDiff(angle,h.offset+sector*TAU/6))>Math.PI/6-margin)return true;
+        }else if(h.kind==="crossing"){
+            if(!Number.isFinite(h.a)||near(h.a,.25)||near(h.b,.25))return true;
+        }else if(h.kind==="web"){
+            for(let i=0;i<h.count;i++)if(near(h.offset+h.dir*.16*eta+i*TAU/h.count,.46))return true;
+        }else if(h.kind==="pendulum"){
+            if(near(h.angle,.15)||near(h.angle+h.rate*eta,.15)||near(h.angle-h.rate*eta,.15))return true;
+        }else if(h.kind==="mirror"){
+            if(near(h.echoAngle,.15)||h.history.some(p=>near(p.angle,.12)))return true;
+        }else if(h.kind==="late"){
+            const k=h.lateKind;
+            if(["bomb","domino","bait","break","decoy"].includes(k)){
+                if(h.nodes.some(n=>!n.done&&n.hp!==0&&near(n.angle,h.width)))return true;
+            }else if(k==="trail"){
+                if(h.trail.some(n=>near(n.angle,h.width)))return true;
+                for(let i=0;i<h.count;i++)if(near(h.offset+h.dir*player.currentSpeed*h.param*eta+i*TAU/h.count,h.width))return true;
+            }else if(k==="train"){
+                for(let i=0;i<h.count;i++)if(near(h.offset+h.dir*player.currentSpeed*h.param*eta-i*h.dir*.35,h.width))return true;
+            }else if(k==="flight"){
+                if(!Number.isFinite(h.target)||near(h.target,h.param*.5+.2))return true;
+            }
+        }
+    }
+    const x=state.cx+Math.cos(angle)*r,y=state.cy+Math.sin(angle)*r;
+    for(const b of bullets){
+        if(b.p)continue;
+        const dx=b.x-state.cx,dy=b.y-state.cy,rad=Math.hypot(dx,dy);
+        // Curving, seeking, splitting and returning shots need a wider exclusion region.
+        if(rad>r*.38&&(b.curve||b.homingFor||b.kind==="egg"||b.returnAtOrbit)&&near(Math.atan2(dy,dx),.34))return true;
+        const reach=(b.r||5)+(state.mobile?20:30);
+        const vx=b.vx||0,vy=b.vy||0,den=vx*vx+vy*vy;
+        const t=den?clamp(((x-b.x)*vx+(y-b.y)*vy)/den,0,eta+.42):0;
+        if(Math.hypot(x-b.x-vx*t,y-b.y-vy*t)<reach)return true;
+    }
+    return false;
+}
+function repairRoute(){
+    const speed=player.currentSpeed;
+    // Try forward first, then a legal reversal. Require the entire approach to be clear.
+    for(const dir of [player.dir,-player.dir]){
+        if(dir!==player.dir&&state.time<turnReadyAt)continue;
+        for(const eta of [.75,.95,1.15,.55]){
+            const a=player.ang+dir*speed*eta;
+            let safe=true;
+            for(let t=.15;t<=eta+.05;t+=.15)if(repairDanger(player.ang+dir*speed*Math.min(t,eta),t)){safe=false;break;}
+            if(safe&&!repairDanger(a,0)&&!repairDanger(a,eta+.2))return a;
+        }
+    }
+    return null;
+}
+function updateRepairs(dt,px,py){
+    if(boss.heartT>0){
+        boss.heartT-=dt;
+        if(boss.heartT<=0){boss.heartT=-1;boss.repairPending=true;}
+    }
+    if(boss.repairPending&&!hearts.length){
+        // No combat suspension: wait for a safe opening in the current pattern.
+        const angle=repairRoute();
+        if(angle!==null){
+            boss.repairPending=false;
+            hearts.push({angle,radius:player.r,phase:"hold",timer:2.6,hold:2.6});
+        }
+    }
+    for(let i=hearts.length-1;i>=0;i--){
+        const h=hearts[i];
+        h.timer-=dt;
+        if(h.timer<=0){hearts.splice(i,1);continue;}
+        // Re-evaluate when a new warning or moving hazard threatens the pickup.
+        if(repairDanger(h.angle,0)||repairDanger(h.angle,.28)||repairDanger(h.angle,.55)){
+            const angle=repairRoute();
+            if(angle===null){hearts.splice(i,1);boss.repairPending=true;continue;}
+            h.angle=angle;
+        }
+        h.radius=player.r;
+        const hx=state.cx+Math.cos(h.angle)*h.radius,hy=state.cy+Math.sin(h.angle)*h.radius;
+        const reach=state.mobile?16:22;
+        if((hx-px)**2+(hy-py)**2<reach**2&&!repairDanger(h.angle,0)){
+            shields=Math.min(runStats.hull,shields+1);hearts.splice(i,1);
+        }
+    }
 }
 
 function update(dt){
@@ -817,49 +940,19 @@ function update(dt){
     boss.attackDelay=Math.max(0,boss.attackDelay-dt);
     const bossCanAttack=boss.attackDelay===0;
 
-    // A repair is offered only after all hostile objects have naturally expired.
-    // Once offered, reserve a short attack-free window until the heart leaves.
-    if(boss.heartT>0){
-        boss.heartT-=dt;
-        if(boss.heartT<=0){boss.heartT=-1;if(shields<runStats.hull)boss.repairPending=true;}
-    }
-    if(boss.repairPending&&shields>=runStats.hull)boss.repairPending=false;
-    if(boss.repairPending&&!majorHazards.length&&!minorAttacksActive()&&!hearts.length){
-        boss.repairPending=false;
-        attackQueue.length=0;
-        hearts.push({angle:player.ang+player.dir*player.currentSpeed*1.15,radius:0,phase:"travel",timer:.65,hold:2.6});
-    }
-    const repairWindow=!!(boss.repairPending||hearts.length);
     if(boss.waitForClear&&!majorHazards.length&&!minorAttacksActive()){
         boss.waitForClear=false;
         boss.attackDelay=Math.max(boss.attackDelay,.65);
     }
-    if(!repairWindow&&boss.pendingMajor!=null&&!majorHazards.length&&!minorAttacksActive())majorAttack(boss.pendingMajor);
-    const canLaunch=!repairWindow&&!majorHazards.length&&!boss.waitForClear&&boss.pendingMajor==null;
+    if(boss.pendingMajor!=null&&!majorHazards.length&&!minorAttacksActive())majorAttack(boss.pendingMajor);
+    const canLaunch=!majorHazards.length&&!boss.waitForClear&&boss.pendingMajor==null;
     if(canLaunch)boss.fireT += dt;
-    if(canLaunch && bossCanAttack && boss.fireT > difficulty().interval+(state.bossId===9&&state.mobile?.45:0)){
+    if(canLaunch && !attackQueue.length && bossCanAttack && boss.fireT > difficulty().interval+(state.bossId===9&&state.mobile?.45:0)){
         boss.fireT = 0;
         signatureAttack(px,py);
     }
 
-    for(let i=hearts.length-1;i>=0;i--){
-        const h=hearts[i];
-        if(h.phase==="travel"){
-            h.timer-=dt;h.radius=player.r*(1-Math.max(0,h.timer)/.65);
-            if(h.timer<=0){h.phase="hold";h.radius=player.r;h.timer=h.hold;}
-        }else if(h.phase==="hold"){
-            h.timer-=dt;
-            if(h.timer<=0){h.phase="leave";h.timer=.8;}
-        }else{
-            h.timer-=dt;h.radius+=player.maxRadius*dt*1.2;
-            if(h.timer<=0){hearts.splice(i,1);continue;}
-        }
-        const hx=state.cx+Math.cos(h.angle)*h.radius,hy=state.cy+Math.sin(h.angle)*h.radius;
-        const heartReach=state.mobile?16:22;
-        if((hx-px)**2+(hy-py)**2<heartReach**2){shields=Math.min(runStats.hull,shields+1);hearts.splice(i,1);}
-    }
-
-    if(!repairWindow&&!majorHazards.length&&boss.pendingMajor==null&&!boss.waitForClear)for(let i=attackQueue.length-1;i>=0;i--){
+    if(!majorHazards.length&&boss.pendingMajor==null&&!boss.waitForClear)for(let i=attackQueue.length-1;i>=0;i--){
         const q=attackQueue[i];
         if(state.time>=q.at){attackQueue.splice(i,1);boss.moveName=q.name;q.run();if(majorHazards.length||boss.pendingMajor!=null)break;}
     }
@@ -945,11 +1038,12 @@ function update(dt){
         if((!b.p&&Math.hypot(b.x-state.cx,b.y-state.cy)>player.r+55)||(!b.returnAtOrbit&&(b.x<0||b.x>state.w||b.y<0||b.y>state.h)))bullets.splice(i,1);
     }
 
+    updateRepairs(dt,px,py);
     boss.hue = bossType()[2] + (1 - boss.hp/boss.maxHp) * 28;
     const hp=Math.round((boss.hp/boss.maxHp)*1000)/10,pattern=bossType()[0].toUpperCase();
     const attackHud=document.getElementById("attackName");
     const hazard=majorHazards[0],hint=hazard?hazard.kind==="late"?" · "+hazard.hint:hazard.kind==="cage"?" · Stay inside the green sector":hazard.kind==="sweep"?" · Keep moving in one direction":hazard.kind==="wave"?" · Find the opening":hazard.kind==="strike"?" · Avoid marked strikes":hazard.kind==="hunter"?" · Watch its turn":hazard.kind==="relay"?" · Reach the lit refuge":hazard.kind==="tiles"?" · Stand in a clear sector":hazard.kind==="chord"?" · Avoid both endpoints":hazard.kind==="crossing"?" · Dodge the crossing body":hazard.kind==="web"?" · Avoid the spreading roots":hazard.kind==="pendulum"?" · Watch the reversal":hazard.kind==="mirror"?" · Avoid your delayed echo":" · Pass the dim creatures":"";
-    const label=hearts.length?"Shield repair · Clear orbit":(hazard?.name||boss.moveName||"")+hint;if(attackHud.textContent!==label)attackHud.textContent=label;
+    const label=(hazard?.name||boss.moveName||"")+hint;if(attackHud.textContent!==label)attackHud.textContent=label;
     if(hudCache.hp!==hp||hudCache.maxHp!==boss.maxHp){hudCache.maxHp=boss.maxHp;hudCache.hp=hp;hud.hp.style.width=hp+"%";document.getElementById("hp-container").setAttribute?.("aria-valuenow",String(hp));document.getElementById("hpReadout").textContent=Math.ceil(boss.hp)+" / "+boss.maxHp+" HP"}
     const turnText=state.time>=turnReadyAt?"TURN READY":"TURN "+Math.max(0,turnReadyAt-state.time).toFixed(1)+"s";const turnEl=document.getElementById("turnReadout");if(turnEl.textContent!==turnText)turnEl.textContent=turnText;
     if(hudCache.lvl!==state.lvl){hudCache.lvl=state.lvl;hud.lvl.innerText=state.lvl}
