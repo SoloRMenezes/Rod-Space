@@ -1,0 +1,362 @@
+import Cocoa
+import Network
+import WebKit
+
+// The catalog, saved games, and camera share this loopback origin.
+private let appPort: UInt16 = 47321
+
+private final class LocalServer {
+    private let root: URL
+    private let queue = DispatchQueue(label: "com.rodspace.local-server")
+    private var listener: NWListener?
+
+    init(root: URL) {
+        self.root = root.standardizedFileURL
+    }
+
+    func start(ready: @escaping () -> Void, failed: @escaping (Error) -> Void) {
+        do {
+            let parameters = NWParameters.tcp
+            parameters.requiredLocalEndpoint = .hostPort(
+                host: NWEndpoint.Host("127.0.0.1"),
+                port: NWEndpoint.Port(rawValue: appPort)!
+            )
+            let listener = try NWListener(using: parameters)
+            self.listener = listener
+            listener.stateUpdateHandler = { state in
+                switch state {
+                case .ready:
+                    DispatchQueue.main.async(execute: ready)
+                case .failed(let error):
+                    DispatchQueue.main.async { failed(error) }
+                default:
+                    break
+                }
+            }
+            listener.newConnectionHandler = { [weak self] connection in
+                self?.handle(connection)
+            }
+            listener.start(queue: queue)
+        } catch {
+            failed(error)
+        }
+    }
+
+    func stop() {
+        listener?.cancel()
+    }
+
+    private func handle(_ connection: NWConnection) {
+        connection.start(queue: queue)
+        receiveRequest(connection, accumulated: Data())
+    }
+
+    private func receiveRequest(_ connection: NWConnection, accumulated: Data) {
+        connection.receive(minimumIncompleteLength: 1, maximumLength: 64 * 1024) { [weak self] data, _, complete, error in
+            guard let self else { return }
+            var requestData = accumulated
+            if let data { requestData.append(data) }
+            if requestData.range(of: Data("\r\n\r\n".utf8)) != nil {
+                self.respond(to: connection, requestData: requestData)
+            } else if complete || error != nil || requestData.count > 128 * 1024 {
+                connection.cancel()
+            } else {
+                self.receiveRequest(connection, accumulated: requestData)
+            }
+        }
+    }
+
+    private func respond(to connection: NWConnection, requestData: Data) {
+        guard let request = String(data: requestData, encoding: .utf8) else {
+            sendStatus(connection, code: 400, message: "Bad Request")
+            return
+        }
+
+        let lines = request.components(separatedBy: "\r\n")
+        let requestParts = lines.first?.split(separator: " ") ?? []
+        guard requestParts.count >= 2 else {
+            sendStatus(connection, code: 400, message: "Bad Request")
+            return
+        }
+
+        let method = String(requestParts[0])
+        guard method == "GET" || method == "HEAD" else {
+            sendStatus(connection, code: 405, message: "Method Not Allowed")
+            return
+        }
+
+        let rawTarget = String(requestParts[1])
+        let rawPath = rawTarget.split(separator: "?", maxSplits: 1).first.map(String.init) ?? "/"
+        let decodedPath = rawPath.removingPercentEncoding ?? rawPath
+        let relative = decodedPath == "/" ? "index.html" : String(decodedPath.drop(while: { $0 == "/" }))
+        let fileURL = root.appendingPathComponent(relative).standardizedFileURL
+        let rootPath = root.path.hasSuffix("/") ? root.path : root.path + "/"
+        guard fileURL.path.hasPrefix(rootPath) else {
+            sendStatus(connection, code: 403, message: "Forbidden")
+            return
+        }
+
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: fileURL.path),
+              let fileSizeNumber = attributes[.size] as? NSNumber,
+              FileManager.default.fileExists(atPath: fileURL.path) else {
+            sendNotFound(connection, method: method)
+            return
+        }
+
+        let fileSize = fileSizeNumber.intValue
+        let rangeHeader = lines.first { $0.lowercased().hasPrefix("range:") }
+        let requestedRange = rangeHeader.flatMap { parseRange($0, fileSize: fileSize) }
+        let start = requestedRange?.lowerBound ?? 0
+        let end = requestedRange?.upperBound ?? max(0, fileSize - 1)
+        let length = fileSize == 0 ? 0 : end - start + 1
+        let status = requestedRange == nil ? "200 OK" : "206 Partial Content"
+        var headers = [
+            "HTTP/1.1 \(status)",
+            "Content-Type: \(mimeType(for: fileURL.pathExtension))",
+            "Content-Length: \(length)",
+            "Accept-Ranges: bytes",
+            "Cache-Control: no-cache",
+            "Connection: close"
+        ]
+        if requestedRange != nil {
+            headers.append("Content-Range: bytes \(start)-\(end)/\(fileSize)")
+        }
+
+        var response = Data((headers.joined(separator: "\r\n") + "\r\n\r\n").utf8)
+        if method == "GET" && length > 0,
+           let handle = try? FileHandle(forReadingFrom: fileURL) {
+            try? handle.seek(toOffset: UInt64(start))
+            if let body = try? handle.read(upToCount: length) { response.append(body) }
+            try? handle.close()
+        }
+        send(connection, data: response)
+    }
+
+    private func parseRange(_ header: String, fileSize: Int) -> ClosedRange<Int>? {
+        guard fileSize > 0,
+              let value = header.split(separator: ":", maxSplits: 1).last?.trimmingCharacters(in: .whitespaces),
+              value.hasPrefix("bytes=") else { return nil }
+        let bounds = value.dropFirst(6).split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
+        guard bounds.count == 2 else { return nil }
+
+        if bounds[0].isEmpty, let suffix = Int(bounds[1]), suffix > 0 {
+            return max(0, fileSize - suffix)...(fileSize - 1)
+        }
+        guard let start = Int(bounds[0]), start >= 0, start < fileSize else { return nil }
+        let end = bounds[1].isEmpty ? fileSize - 1 : min(Int(bounds[1]) ?? fileSize - 1, fileSize - 1)
+        return start <= end ? start...end : nil
+    }
+
+    private func mimeType(for rawExtension: String) -> String {
+        let types: [String: String] = [
+            "css": "text/css; charset=utf-8", "gif": "image/gif", "glb": "model/gltf-binary",
+            "html": "text/html; charset=utf-8", "jpeg": "image/jpeg", "jpg": "image/jpeg",
+            "js": "text/javascript; charset=utf-8", "mjs": "text/javascript; charset=utf-8",
+            "json": "application/json; charset=utf-8",
+            "m4a": "audio/mp4", "mp3": "audio/mpeg", "mp4": "video/mp4", "ogg": "audio/ogg",
+            "otf": "font/otf", "png": "image/png", "svg": "image/svg+xml", "ttf": "font/ttf",
+            "txt": "text/plain; charset=utf-8", "wasm": "application/wasm", "wav": "audio/wav",
+            "webm": "video/webm", "webp": "image/webp", "woff": "font/woff", "woff2": "font/woff2"
+        ]
+        return types[rawExtension.lowercased()] ?? "application/octet-stream"
+    }
+
+    private func sendStatus(_ connection: NWConnection, code: Int, message: String) {
+        let body = Data(message.utf8)
+        let header = "HTTP/1.1 \(code) \(message)\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: \(body.count)\r\nConnection: close\r\n\r\n"
+        var response = Data(header.utf8)
+        response.append(body)
+        send(connection, data: response)
+    }
+
+    private func sendNotFound(_ connection: NWConnection, method: String) {
+        guard let body = try? Data(contentsOf: root.appendingPathComponent("404.html")) else {
+            sendStatus(connection, code: 404, message: "Not Found")
+            return
+        }
+        let header = "HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: \(body.count)\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n"
+        var response = Data(header.utf8)
+        if method == "GET" { response.append(body) }
+        send(connection, data: response)
+    }
+
+    private func send(_ connection: NWConnection, data: Data) {
+        connection.send(content: data, completion: .contentProcessed { _ in
+            connection.cancel()
+        })
+    }
+}
+
+// The native trackpad callback is process-wide, but updates every relevant window.
+private var currentRodSpaceApp: AppDelegate?
+private func rodSpaceTrackpadCallback(_ raw: UnsafePointer<CChar>?) {
+    guard let raw else { return }
+    let payload = String(cString: raw)
+    DispatchQueue.main.async {
+        currentRodSpaceApp?.forwardTrackpad(payload)
+    }
+}
+
+private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate {
+    private var windows: [NSWindow] = []
+    private var server: LocalServer!
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        guard let resources = Bundle.main.resourceURL else {
+            showFatal("Rod Space resources are missing.")
+            return
+        }
+
+        currentRodSpaceApp = self
+        RSStartTrackpad(rodSpaceTrackpadCallback)
+        installWindowMenu()
+        server = LocalServer(root: resources.appendingPathComponent("rod-space", isDirectory: true))
+        server.start(ready: { [weak self] in self?.createWindow() }, failed: { [weak self] error in
+            self?.showFatal("Rod Space could not start its local server.\n\n\(error.localizedDescription)")
+        })
+    }
+
+    func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
+        let menu = NSMenu()
+        let newWindow = NSMenuItem(title: "New Window", action: #selector(openNewWindow(_:)), keyEquivalent: "")
+        newWindow.target = self
+        menu.addItem(newWindow)
+        return menu
+    }
+
+    private func installWindowMenu() {
+        let mainMenu = NSApp.mainMenu ?? NSMenu()
+        let fileMenu = NSMenu(title: "File")
+        let fileMenuItem = NSMenuItem(title: "File", action: nil, keyEquivalent: "")
+        fileMenuItem.submenu = fileMenu
+
+        let newWindow = NSMenuItem(title: "New Window", action: #selector(openNewWindow(_:)), keyEquivalent: "n")
+        newWindow.keyEquivalentModifierMask = [.command]
+        newWindow.target = self
+        fileMenu.addItem(newWindow)
+        mainMenu.addItem(fileMenuItem)
+        NSApp.mainMenu = mainMenu
+    }
+
+    @objc private func openNewWindow(_ sender: Any?) {
+        createWindow()
+    }
+
+    @discardableResult
+    private func createWindow(url: URL? = nil, configuration supplied: WKWebViewConfiguration? = nil) -> WKWebView {
+        let configuration = supplied ?? WKWebViewConfiguration()
+        configuration.mediaTypesRequiringUserActionForPlayback = []
+        configuration.userContentController.addUserScript(
+            WKUserScript(source: "window.__rodSpaceMacApp = true;",
+                         injectionTime: .atDocumentStart, forMainFrameOnly: false)
+        )
+        let webView = WKWebView(frame: .zero, configuration: configuration)
+        webView.navigationDelegate = self
+        webView.uiDelegate = self
+
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 1440, height: 920),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "Rod Space"
+        window.minSize = NSSize(width: 760, height: 520)
+        window.contentView = webView
+        window.delegate = self
+        window.isReleasedWhenClosed = false
+        windows.append(window)
+        window.center()
+        if windows.count > 1 {
+            window.setFrameOrigin(NSPoint(x: window.frame.minX + CGFloat((windows.count - 1) * 26),
+                                          y: window.frame.minY - CGFloat((windows.count - 1) * 26)))
+        }
+        window.makeKeyAndOrderFront(nil)
+        webView.load(URLRequest(url: url ?? URL(string: "http://127.0.0.1:\(appPort)/")!))
+        NSApp.activate(ignoringOtherApps: true)
+        return webView
+    }
+
+    func forwardTrackpad(_ payload: String) {
+        let script = "window.__rodSpaceNativeTrackpad?.update(\(payload));window.__rodSpaceNativeScale?.update(\(payload));"
+        for window in windows {
+            guard let view = window.contentView as? WKWebView,
+                  let path = view.url?.path,
+                  path == "/fingerboard.html" || path == "/trackpad-scale.html" else { continue }
+            view.evaluateJavaScript(script, completionHandler: nil)
+        }
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        guard let closed = notification.object as? NSWindow else { return }
+        windows.removeAll { $0 === closed }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if windows.isEmpty { createWindow() }
+        else { windows.last?.makeKeyAndOrderFront(nil) }
+        return true
+    }
+
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        if let url = navigationAction.request.url,
+           url.host != "127.0.0.1",
+           navigationAction.navigationType == .linkActivated {
+            NSWorkspace.shared.open(url)
+            decisionHandler(.cancel)
+            return
+        }
+        decisionHandler(.allow)
+    }
+
+    func webView(_ webView: WKWebView,
+                 requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                 initiatedByFrame frame: WKFrameInfo,
+                 type: WKMediaCaptureType,
+                 decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+        guard origin.protocol == "http",
+              origin.host == "127.0.0.1",
+              origin.port == Int(appPort),
+              frame.isMainFrame,
+              frame.request.url?.path == "/tennis/camera.html",
+              type == .camera else {
+            decisionHandler(.deny)
+            return
+        }
+        decisionHandler(.prompt)
+    }
+
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        guard let url = navigationAction.request.url else { return nil }
+        if url.host == "127.0.0.1" {
+            return createWindow(url: url, configuration: configuration)
+        }
+        NSWorkspace.shared.open(url)
+        return nil
+    }
+
+    private func showFatal(_ message: String) {
+        let alert = NSAlert()
+        alert.messageText = "Rod Space couldn’t open"
+        alert.informativeText = message
+        alert.alertStyle = .critical
+        alert.runModal()
+        NSApp.terminate(nil)
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        RSStopTrackpad()
+        currentRodSpaceApp = nil
+        server?.stop()
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        false
+    }
+}
+
+let app = NSApplication.shared
+private let delegate = AppDelegate()
+app.delegate = delegate
+app.setActivationPolicy(.regular)
+app.run()
