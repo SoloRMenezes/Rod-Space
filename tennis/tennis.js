@@ -174,6 +174,7 @@
         const dt = Math.min(0.035, Math.max(0.001, (ts - this._lastTs) / 1000));
         this._lastTs = ts;
         this.update(dt);
+        if (!this._rafId) return;
         this.render();
         this._rafId = requestAnimationFrame(tick);
       };
@@ -362,7 +363,8 @@
       p.joystickUpdated=performance.now();
       p.joystickTimeout=route==="online"?1800:550;
       let x=clamp(Number(dir)||0,-1,1),y=clamp(Number(depth)||0,-1,1);
-      const magnitude=joystick?(Math.hypot(x,y)||1):Math.max(1,Math.hypot(x,y));
+      const directionOnly = joystick && route !== "pose";
+      const magnitude=directionOnly?(Math.hypot(x,y)||1):Math.max(1,Math.hypot(x,y));
       p.moveInput=x/magnitude;p.moveDepth=y/magnitude;
       if(joystick&&!x&&!y){p.vx=p.vy=0;}
     }

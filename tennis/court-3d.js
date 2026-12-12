@@ -59,11 +59,11 @@
       if(w!==oldW||h!==oldH){oldW=w;oldH=h;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
       if(surface!==game.surfaceKey){surface=game.surfaceKey;const s=window.TENNIS_SURFACES[surface];outer.color.set(s.outer);inner.color.set(s.inner);scene.background.set(surface==='neon'?0x141f32:0x9aafba);scene.fog.color.copy(scene.background)}
       const ratio=w/h;const back=ratio<.85?35:28;
-      camera.position.set(game.camX*.4,ratio<.85?20:14,-back);
+      camera.position.set(-game.camX*.4,ratio<.85?20:14,-back);
       camera.lookAt(0,0,ratio<.85?0:1.5);
       people[2].root.visible=game.mode!=="practice";ballMachine.visible=game.mode==="practice";
-      for(const slot of [1,2]){const p=game.players[slot],m=people[slot];if(slot===2&&game.mode==="practice")continue;m.root.position.set(p.x,0,p.y);m.root.rotation.y=slot===1?Math.PI:0;const swing=Math.sin(Math.PI*Math.max(0,p.swingAnim));m.arm.rotation.z=-.65-p.swingDir*swing*1.75;m.arm.rotation.x=swing*.8;m.legs.forEach((l,i)=>l.rotation.x=Math.sin(performance.now()*.012+i*Math.PI)*Math.min(.4,Math.abs(p.vx||0)*.05))}
-      ball.position.set(game.ball.x,Math.max(.105,game.ball.z),game.ball.y);
+      for(const slot of [1,2]){const p=game.players[slot],m=people[slot];if(slot===2&&game.mode==="practice")continue;m.root.position.set(-p.x,0,p.y);m.root.rotation.y=slot===1?Math.PI:0;const swing=Math.sin(Math.PI*Math.max(0,p.swingAnim));m.arm.rotation.z=-.65-p.swingDir*swing*1.75;m.arm.rotation.x=swing*.8;m.legs.forEach((l,i)=>l.rotation.x=Math.sin(performance.now()*.012+i*Math.PI)*Math.min(.4,Math.abs(p.vx||0)*.05))}
+      ball.position.set(-game.ball.x,Math.max(.105,game.ball.z),game.ball.y);
       renderer.render(scene,camera);
     }
     return draw;

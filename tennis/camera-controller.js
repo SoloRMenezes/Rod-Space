@@ -19,6 +19,7 @@
   const secondZone = document.getElementById("secondZone");
   const previewFrame = document.getElementById("previewFrame");
   const video = document.getElementById("cameraPreview");
+  const setupPreview = document.getElementById("setupPreview");
   const previewState = document.getElementById("previewState");
   const liveHint = document.getElementById("liveHint");
   const pauseButton = document.getElementById("pauseButton");
@@ -44,6 +45,17 @@
   let userPaused = false;
   let interrupted = false;
   let lastHint = "";
+  let cameraRequest = 0;
+  let requestingCamera = false;
+  let lastVideoTime = -1;
+  let screenLock = null;
+  async function keepScreenAwake() {
+    try {
+      const lock = await navigator.wakeLock?.request("screen");
+      if (activeGame && !document.hidden) screenLock = lock;
+      else await lock?.release();
+    } catch { /* Screen lock is optional on this device. */ }
+  }
 
   function createSlot(slot) {
     return {
@@ -69,6 +81,11 @@
 
   secondZone.hidden = mode !== "match";
   playerTwoState.hidden = mode !== "match";
+  if (mode === "practice") {
+    document.querySelector("#zonesGuide > div > span:last-child").textContent = "Stand in the center.";
+    document.querySelector(".preview-zones").hidden = true;
+    playerOneState.lastElementChild.textContent = "Waiting for your shoulders and hands";
+  }
   document.getElementById("dialogTitle").textContent = mode === "match" ? "Find your side." : "Get in frame.";
   document.getElementById("dialogCopy").textContent = mode === "match"
     ? "Stand back so both players’ shoulders and hands are visible. Hold one hand near your chest while the game finds your position."
@@ -83,6 +100,7 @@
     else if (state === "calibrating") message = `${name}: hold still for calibration`;
     else if (state === "missing") message = `${name}: step into the ${slot === 1 ? "left" : "right"} zone`;
     else message = `${name}: waiting in the ${slot === 1 ? "left" : "right"} zone`;
+    if (mode === "practice" && state !== "calibrating") message = state === "ready" ? "Player 1 is ready" : "Step into view with your shoulders and hands visible";
     element.classList.toggle("is-ready", state === "ready");
     element.lastElementChild.textContent = message;
   }
@@ -109,7 +127,7 @@
     } else {
       cameraMessage.textContent = mode === "match"
         ? "Move into the left and right halves. Face a light source so both players stay clear."
-        : "Move into the left half of the preview and face a light source.";
+        : "Stand in the center of the preview and face a light source.";
     }
     return ready;
   }
@@ -139,6 +157,7 @@
     const leftShoulder = pose[11];
     const rightShoulder = pose[12];
     if (!visible(leftShoulder) || !visible(rightShoulder)) return null;
+    if (mode === "practice") return 1;
     const left = displayedPoint(leftShoulder);
     const right = displayedPoint(rightShoulder);
     const center = ((left.x + right.x) / 2) / left.viewWidth;
@@ -170,7 +189,7 @@
 
   function setMovement(slot, x, y) {
     if (!activeGame || !slots[slot].present) return;
-    game.handleMove(slot, x, y, true, "direct");
+    game.handleMove(slot, x, y, true, "pose");
   }
 
   function canSwing(slot) {
@@ -248,7 +267,7 @@
       if (!seen.has(slot) && (!state.lastSeenAt || now - state.lastSeenAt > 450)) {
         state.present = false;
         state.swingFrames = 0;
-        if (activeGame) game.handleMove(slot, 0, 0, true, "direct");
+        if (activeGame) game.handleMove(slot, 0, 0, true, "pose");
       }
     }
     const ready = updateReadyUi(now);
@@ -256,12 +275,12 @@
     if (activeGame) {
       const hint = allPresent
         ? getActiveHint()
-        : mode === "match" ? "A player left the camera view. Step back into your side to resume." : "Step back into the left side of the camera view to resume.";
+        : mode === "match" ? "A player left the camera view. Step back into your side to resume." : "Step back into the camera view to resume.";
       setHint(hint);
       retryCameraButton.hidden = allPresent;
       previewState.textContent = allPresent ? "CAMERA ON" : "FINDING PLAYERS";
       if (!allPresent) {
-        for (const slot of requiredSlots) if (!slots[slot].present) game.handleMove(slot, 0, 0, true, "direct");
+        for (const slot of requiredSlots) if (!slots[slot].present) game.handleMove(slot, 0, 0, true, "pose");
       }
     }
     return ready;
@@ -298,8 +317,11 @@
 
   function inferenceTick(now) {
     if (!landmarker || !mediaStream) return;
+    if (video.readyState < 2 || lastVideoTime === video.currentTime) return;
+    lastVideoTime = video.currentTime;
+    const started = performance.now();
     const result = landmarker.detectForVideo(video, Math.floor(now));
-    const elapsed = performance.now() - now;
+    const elapsed = performance.now() - started;
     inferenceCount += 1;
     inferenceDuration += elapsed;
     processPoses(result, performance.now());
@@ -331,7 +353,7 @@
     const vision = await FilesetResolver.forVisionTasks(wasmUrl);
     const options = {
       runningMode: "VIDEO",
-      numPoses: 2,
+      numPoses: requiredSlots.length,
       minPoseDetectionConfidence: 0.45,
       minPosePresenceConfidence: 0.45,
       minTrackingConfidence: 0.45,
@@ -346,6 +368,12 @@
   }
 
   async function stopCamera() {
+    cameraRequest += 1;
+    requestingCamera = false;
+    lastVideoTime = -1;
+    for (const slot of requiredSlots) slots[slot] = createSlot(slot);
+    if (screenLock) screenLock.release().catch(() => {});
+    screenLock = null;
     cancelAnimationFrame(inferenceFrame);
     inferenceFrame = 0;
     if (landmarker) {
@@ -358,6 +386,8 @@
     }
     video.pause();
     video.srcObject = null;
+    setupPreview.srcObject = null;
+    setupPreview.hidden = true;
     previewFrame.hidden = true;
     performanceReadout.hidden = true;
   }
@@ -375,14 +405,19 @@
     }
     await stopCamera();
     previewState.textContent = "CAMERA OFF";
+    pauseButton.disabled = true;
     cameraButton.disabled = false;
     cameraButton.hidden = false;
     cameraButton.textContent = "Try camera again";
     startGameButton.hidden = true;
-    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    if (window.__rodSpaceMacApp && (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia)) {
+      cameraMessage.textContent = "Quit Rod Space and reopen the updated app. Then choose Start camera.";
+    } else if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
       cameraMessage.textContent = "Camera access needs HTTPS or the installed Mac app. Reopen Game Yard from Rod Space, then try again.";
     } else if (error?.name === "NotAllowedError" || error?.name === "SecurityError") {
-      cameraMessage.textContent = "Camera access was blocked. Allow camera access for this browser or app, then try again.";
+      cameraMessage.textContent = window.__rodSpaceMacApp
+        ? "Allow Rod Space in System Settings › Privacy & Security › Camera, then reopen the app and try again."
+        : "Camera access was blocked. Allow the camera in this site’s permissions, then try again.";
     } else if (error?.name === "NotFoundError" || error?.name === "OverconstrainedError") {
       cameraMessage.textContent = "No usable camera was found. Connect a camera, then try again.";
     } else {
@@ -391,6 +426,9 @@
   }
 
   async function startCamera() {
+    if (requestingCamera || mediaStream) return;
+    requestingCamera = true;
+    const request = ++cameraRequest;
     const reconnecting = userPaused || interrupted;
     const resumeMatch = reconnecting && gameStarted;
     cameraButton.disabled = true;
@@ -398,18 +436,38 @@
     cameraMessage.textContent = "Allow camera access when your browser asks. The tracker loads after the camera starts.";
     try {
       if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new DOMException("Camera needs a secure context", "SecurityError");
-      mediaStream = await navigator.mediaDevices.getUserMedia({
+      const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: cameraFacingMode, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24, max: 30 } },
         audio: false,
       });
+      if (request !== cameraRequest) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      mediaStream = stream;
+      const track = stream.getVideoTracks()[0];
+      track?.addEventListener("ended", () => {
+        if (request === cameraRequest) cameraFailure(new DOMException("Camera disconnected", "NotReadableError"));
+      }, { once: true });
       video.setAttribute("playsinline", "true");
       video.setAttribute("autoplay", "true");
       video.setAttribute("muted", "true");
       video.srcObject = mediaStream;
       await video.play();
+      if (request !== cameraRequest) return;
       previewFrame.hidden = false;
       cameraMessage.textContent = "Loading the on-device pose tracker…";
-      landmarker = await createLandmarker();
+      const tracker = await createLandmarker();
+      if (request !== cameraRequest) {
+        tracker.close();
+        return;
+      }
+      landmarker = tracker;
+      if (!resumeMatch) {
+        setupPreview.hidden = false;
+        setupPreview.srcObject = stream;
+        setupPreview.play().catch(() => {});
+      }
       lastInferenceAt = 0;
       statsStartedAt = 0;
       inferenceCount = 0;
@@ -424,9 +482,10 @@
         userPaused = false;
         interrupted = false;
         if (resumeMatch) {
-          if (!dialog.open) dialog.close();
+          if (dialog.open) dialog.close();
           activeGame = true;
           game.startLoop();
+          keepScreenAwake();
           setHint("Camera reconnected. Step into your side to resume.");
         } else {
           cameraButton.hidden = true;
@@ -434,7 +493,9 @@
         }
       }
     } catch (error) {
-      await cameraFailure(error);
+      if (request === cameraRequest) await cameraFailure(error);
+    } finally {
+      if (request === cameraRequest) requestingCamera = false;
     }
   }
 
@@ -458,22 +519,25 @@
     game.startNewMatch();
     gameStarted = true;
     activeGame = true;
+    setupPreview.srcObject = null;
+    setupPreview.hidden = true;
+    keepScreenAwake();
     dialog.close();
     game.startLoop();
     setHint(getActiveHint());
   }
 
   function updateScore(state) {
-    const pointText = (points) => ["0", "15", "30", "40"][Math.min(3, points)];
+    const pointText = (points, other) => points >= 4 && points > other ? "AD" : ["0", "15", "30", "40"][Math.min(3, points)];
     document.getElementById("scoreName1").textContent = mode === "practice" ? "PRACTICE" : "PLAYER 1";
     document.getElementById("scoreName2").textContent = mode === "practice" ? "BALL MACHINE" : "PLAYER 2";
-    document.getElementById("score1").textContent = `${state.p1Games} · ${pointText(state.p1Points)}`;
-    document.getElementById("score2").textContent = `${state.p2Games} · ${pointText(state.p2Points)}`;
+    document.getElementById("score1").textContent = `${state.p1Games} · ${pointText(state.p1Points, state.p2Points)}`;
+    document.getElementById("score2").textContent = `${state.p2Games} · ${pointText(state.p2Points, state.p1Points)}`;
     if (state.phase === "match_over" && mode === "match") endMatch(state.winner === 1 ? "Player 1 wins." : "Player 2 wins.");
   }
 
   async function pauseGame(reason = "paused") {
-    if (!activeGame && !mediaStream) return;
+    if (!activeGame && !mediaStream && !requestingCamera) return;
     activeGame = false;
     userPaused = reason === "paused";
     interrupted = reason === "background";
@@ -565,7 +629,7 @@
     location.href = "lobby.html";
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && (activeGame || mediaStream)) pauseGame("background");
+    if (document.hidden && (activeGame || mediaStream || requestingCamera)) pauseGame("background");
   });
   window.addEventListener("pagehide", () => {
     game.stopLoop();
