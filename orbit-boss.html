@@ -191,6 +191,19 @@ button:disabled{opacity:.55;cursor:not-allowed}
 #bossGrid{grid-template-columns:repeat(auto-fit,minmax(87px,1fr))}
 }
 @media(max-width:360px){#shipStats{grid-template-columns:repeat(2,minmax(0,1fr))}#paintOptions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#skillDialog{width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:auto;background:#0d1924;color:#eaf6ff;border:1px solid #405767;border-radius:10px;padding:24px;text-align:center;font-family:system-ui,sans-serif}
+#skillDialog::backdrop{background:rgba(3,8,14,.78)}
+.skill-close{position:absolute;top:8px;right:8px;width:44px;height:44px;background:transparent;color:#bacbd6;border:0;border-radius:4px;font-size:26px;cursor:pointer}
+.dialog-symbol{display:grid;place-items:center;width:68px;height:68px;margin:6px auto 16px;border:1px solid #81bec8;border-radius:50%;background:#10242e;color:#b8f5de;font-size:32px}
+#skillDialog h2{font-size:22px;margin:0 0 8px}
+.dialog-cost{display:block;color:#e8bd82;font-size:16px;margin-bottom:12px}
+#skillDialog p{font-size:14px;line-height:1.55;color:#bacbd6;margin:0 0 14px}
+#skillDialog .dialog-requirements{font-size:12px;color:#e8bd82}
+#skillDialogContent>.menu-action{width:100%;min-height:44px;margin-top:8px}
+#skillDialog button:focus-visible{outline:2px solid #eaf6ff;outline-offset:3px}
+.skill-node{min-height:68px}
+.skill-node[aria-pressed=true] .skill-symbol{outline-color:#a5f5ff;outline-width:2px}
+@media(max-width:850px){.skill-node{min-height:68px}.skill-filter{margin-top:0}}
 </style>
 </head>
 <body>
@@ -203,24 +216,28 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <div id="centerMsg" role="dialog" aria-modal="true" aria-label="Boss selection">
   <main id="menuPanel">
     <header class="orbit-heading">
-      <div><h1>ORBIT BOSS</h1><p>Choose a boss. Survive its increasingly difficult levels. Tap or Space to reverse.</p></div>
+      <div><h1>ORBIT BOSS</h1></div>
       <div><button id="resumeRun" class="menu-action" hidden>Resume</button> <button id="playCampaign" class="menu-action primary">Boss rush</button></div>
     </header>
     <p id="msg" role="status" hidden></p>
     <nav id="hangarTabs" aria-label="Game menu"><button id="bossTab" class="menu-action" aria-pressed="true">Bosses</button><button id="hangarTab" class="menu-action" aria-pressed="false">Hangar</button><button id="upgradeTab" class="menu-action" aria-pressed="false">Upgrade tree</button><span id="salvageBalance"></span></nav>
     <div id="bossView"><section id="bossDossier" aria-label="Selected boss">
       <canvas id="bossPreview" width="320" height="320" aria-hidden="true"></canvas>
-      <div><div id="bossNumber"></div><h2 id="bossName"></h2><p id="bossPattern"></p></div>
+      <div><div id="bossNumber"></div><h2 id="bossName"></h2></div>
       <button id="fightBoss" class="menu-action primary">Fight boss</button>
     </section>
     <div id="bossGrid" aria-label="Choose a boss"></div></div>
     <section id="hangarView" hidden aria-label="Ship hangar">
       <div class="hangar-top"><div class="hangar-preview"><h2 class="hangar-title" id="shipTitle"></h2><canvas id="shipPreview" width="480" height="270" aria-hidden="true"></canvas><div id="shipStats"></div><h3 class="paint-heading">Paint shop</h3><div id="paintOptions" aria-label="Ship paint"></div><button id="paintAction" class="menu-action primary"></button></div><div><h2 class="hangar-title">Fleet</h2><div id="shipList"></div><button id="fleetAction" class="menu-action primary"></button></div></div>
     </section><section id="upgradesView" hidden aria-label="Upgrade tree">
-      <div class="tree-heading"><h2>Upgrade tree</h2><span id="treeCount"></span></div><p id="hangarNote">Earn salvage by damaging bosses and clearing levels. Upgrades apply to every ship. Select a node to inspect its requirements. Upgrades apply to your next run.</p><div id="upgradeTree"></div>
+      <div id="upgradeTree"></div>
     </section>
   </main>
 </div>
+<dialog id="skillDialog" aria-labelledby="skillDialogTitle">
+  <button type="button" class="skill-close" aria-label="Close upgrade details">×</button>
+  <div id="skillDialogContent"></div>
+</dialog>
 
 <script>
 const canvas=document.getElementById("game"), ctx=canvas.getContext("2d");
@@ -926,6 +943,7 @@ document.getElementById("fightBoss").addEventListener("click",()=>startRun(selec
 resume.addEventListener("click",()=>{if(canResume){canResume=false;state.running=true;setMenu(false);}});
 menuButton.addEventListener("click",()=>openMenu("",true));
 addEventListener("keydown",e=>{
+    if(document.getElementById("skillDialog").open)return;
     if(e.code==="Escape"&&state.running){e.preventDefault();openMenu("",true);return;}
     if(e.code!=="Space"&&e.code!=="Enter")return;
     if(!state.running&&e.target instanceof Element&&e.target.closest("button,input,select"))return;
@@ -1458,42 +1476,80 @@ function drawBoss(renderContext=ctx,id=state.bossId,radius=boss.r,cx=state.cx,cy
 }
 
 function drawPlayer(px,py,ang,renderContext=ctx,stats=runStats,scale=state.scale){
-    const ctx=renderContext;ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.scale(scale,scale);
-    ctx.lineJoin="round";ctx.lineCap="round";
-    const flame=4+3*Math.sin(state.time*28),hue=stats.hue,shape=stats.shape;
-    const trim=`hsl(${hue},90%,65%)`,light=`hsl(${hue},28%,90%)`,panel=`hsl(${hue},35%,47%)`;
-    // Twin engine nacelles with a short plasma trail.
-    for(const side of [-1,1]){
-        const y=side*5.7;
-        const exhaust=ctx.createLinearGradient(-24,0,-10,0);
-        exhaust.addColorStop(0,"rgba(0,242,255,0)");
-        exhaust.addColorStop(.6,trim);exhaust.addColorStop(1,"#e6ffff");
-        path(ctx,[[-11,y-2.2],[-20-flame*.55,y],[-11,y+2.2]],exhaust);
-        const wing=ctx.createLinearGradient(0,y-7,0,y+7);
-        wing.addColorStop(0,light);wing.addColorStop(.55,panel);wing.addColorStop(1,"#304d67");
-        const wings=[
-            [[8,3.1],[-3,4.4],[-11,11],[-14,9.5],[-10,3.1],[-6,1.3]],
-            [[12,2],[-1,4],[-15,7],[-7,1]],
-            [[7,3],[2,11],[-9,14],[-16,9],[-10,3]],
-            [[6,3],[-1,8],[-17,14],[-11,4]],
-            [[8,3],[5,11],[-5,15],[-17,12],[-14,3]]
-        ][shape];path(ctx,wings.map(([x,y])=>[x,y*side]),wing,"#1b3850",.85);
-        path(ctx,[[-4,side*5.7],[-11,side*9.2],[-12,side*8.4],[-8,side*5]],"#173248");
-        line(ctx,[[-7,y],[-12,y]],trim,1.3);
-        path(ctx,[[-3,side*6.8],[-9,side*8.4],[-8,side*6.3]],"#fff2d6");
+    const c=renderContext;c.save();c.translate(px,py);c.rotate(ang);c.scale(scale,scale);
+    c.lineJoin="round";c.lineCap="round";
+    const hue=stats.hue,shape=stats.shape,trim=`hsl(${hue},86%,65%)`,light=`hsl(${hue},25%,88%)`,panel=`hsl(${hue},38%,42%)`,edge="#243b50",glass="#0d273b";
+    const metal=c.createLinearGradient(0,-12,0,12);metal.addColorStop(0,light);metal.addColorStop(.48,panel);metal.addColorStop(1,"#24394d");
+    const plate=(points,fill=metal)=>path(c,points,fill,edge,.75);
+    const seam=points=>line(c,points,"#24394d",.65);
+    const lit=points=>line(c,points,trim,1.15);
+    const mirrored=(points,side)=>points.map(([x,y])=>[x,y*side]);
+    function engine(x,y,w,length=8){
+        const g=c.createLinearGradient(x-length,0,x,0);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.6,trim);g.addColorStop(1,"#edffff");
+        path(c,[[x,y-w],[x-length-Math.sin(state.time*28)*1.3,y],[x,y+w]],g);
+        plate([[x+4,y-w-1],[x,y-w],[x,y+w],[x+4,y+w+1]],"#203849");
+        lit([[x+.7,y-w*.62],[x+.7,y+w*.62]]);
     }
-    const hull=ctx.createLinearGradient(0,-5,0,5);
-    hull.addColorStop(0,light);hull.addColorStop(.32,light);
-    hull.addColorStop(.62,panel);hull.addColorStop(1,"#4d6c86");
-    path(ctx,[[19,0],[9,-4],[-3,-4.8],[-11,-3.6],[-14,0],[-11,3.6],[-3,4.8],[9,4]],hull,"#213a50",.85);
-    path(ctx,[[15,0],[8,-1.7],[1,-1.6],[-3,0],[1,1.6],[8,1.7]],"#12394f","#5ea6bc",.55);
-    path(ctx,[[10,-.6],[4,-1.2],[1,-.4]],"#d5ffff");
-    line(ctx,[[-8,-2.2],[-12,-1.3]],trim,1.2);
-    line(ctx,[[-8,2.2],[-12,1.3]],trim,1.2);
-    ctx.restore();
+    function canopy(points){path(c,points,glass,trim,.55);}
+    if(shape===0){
+        // Narrow survey craft with small swept outriggers.
+        for(const side of [-1,1]){
+            engine(-11,side*5,1.8);
+            plate(mirrored([[4,3],[-4,5],[-11,10],[-14,7],[-9,3]],side));
+            lit(mirrored([[-7,5],[-11,7]],side));
+        }
+        plate([[19,0],[6,-4.5],[-8,-4.5],[-14,0],[-8,4.5],[6,4.5]]);
+        canopy([[12,0],[6,-1.7],[-1,-1.7],[-5,0],[-1,1.7],[6,1.7]]);
+        lit([[-6,-2.8],[-11,-1.5]]);lit([[-6,2.8],[-11,1.5]]);
+    }else if(shape===1){
+        // Twin-boom interceptor: two spear noses, an exposed central cockpit and open gaps.
+        for(const side of [-1,1]){
+            engine(-12,side*7.7,2.2,9);
+            plate(mirrored([[18,8],[6,4.8],[-8,4.2],[-15,7.8],[-9,11],[3,10]],side));
+            seam(mirrored([[10,7.4],[-8,8.1]],side));lit(mirrored([[1,9],[-8,9.3]],side));
+        }
+        plate([[1,-7],[-6,-7],[-6,7],[1,7]],"#344b59");
+        plate([[12,0],[4,-3.3],[-7,-3.6],[-10,0],[-7,3.6],[4,3.3]]);
+        canopy([[8,0],[3,-1.7],[-3,-1.4],[-5,0],[-3,1.4],[3,1.7]]);
+    }else if(shape===2){
+        // Broad armored shield carrier, blunt prow and thick side armor.
+        engine(-13,-6.8,2.9,6);engine(-13,6.8,2.9,6);
+        plate([[12,-7],[7,-12],[-7,-13],[-15,-8],[-15,8],[-7,13],[7,12],[12,7],[16,3],[16,-3]]);
+        for(const side of [-1,1]){
+            plate(mirrored([[9,7],[4,11],[-8,11],[-12,6],[-4,5]],side),"#344b60");
+            seam(mirrored([[4,7],[-6,8]],side));lit(mirrored([[3,10],[-4,10]],side));
+        }
+        plate([[13,-3.5],[7,-5],[-9,-5],[-12,0],[-9,5],[7,5],[13,3.5]],metal);
+        canopy([[9,-3],[3,-3],[-.5,0],[3,3],[9,3]]);
+        lit([[-6,-2],[-6,2]]);
+    }else if(shape===3){
+        // Crescent stealth wing, no long fuselage; split vector engines and angular forward sweep.
+        engine(-7,-8,2.1,10);engine(-7,8,2.1,10);
+        plate([[12,0],[-1,-5],[13,-16],[-6,-13],[-15,-7],[-8,0],[-15,7],[-6,13],[13,16],[-1,5]]);
+        for(const side of [-1,1]){
+            plate(mirrored([[7,13],[-5,11],[-10,6],[-3,5]],side),"#20394d");
+            lit(mirrored([[6,12],[-4,9]],side));
+        }
+        canopy([[7,0],[0,-3.2],[-6,0],[0,3.2]]);
+        seam([[0,-5],[-8,0],[0,5]]);
+    }else{
+        // Heavy assault gunship: three engines, central hammerhead and two gun pods.
+        engine(-12,0,3.2,9);
+        for(const side of [-1,1]){
+            engine(-11,side*11,2.6,7);
+            plate(mirrored([[11,8],[17,9],[17,13],[7,15],[-11,14],[-15,9],[-5,7]],side));
+            plate(mirrored([[20,9],[20,12],[7,12],[7,9]],side),"#41596a");
+            lit(mirrored([[14,10.5],[8,10.5]],side));seam(mirrored([[1,8],[-7,12]],side));
+        }
+        plate([[16,-5],[18,-3],[18,3],[16,5],[7,7],[-13,6],[-16,0],[-13,-6],[7,-7]]);
+        canopy([[13,-3],[7,-4],[2,-2],[2,2],[7,4],[13,3]]);
+        plate([[-4,-3],[-9,-4],[-12,0],[-9,4],[-4,3]],"#233b50");
+        lit([[-6,-2],[-10,0],[-6,2]]);
+    }
+    c.restore();
 }
 
-let selectedSkill="damage:1",mobileBranch="damage";
+let selectedSkill=null,mobileBranch="damage";
 const treeMedia=matchMedia("(max-width:850px)");
 const skillPositions={
  damage:[[36,34],[24,23],[12,37],[10,17],[26,7]],
@@ -1505,19 +1561,15 @@ const skillPositions={
 function renderSkillTree(){
     const tree=document.getElementById("upgradeTree");tree.replaceChildren();
     const mobile=treeMedia.matches;
-    const total=UPGRADES.reduce((a,u)=>a+u.cap,0),ownedCount=UPGRADES.reduce((a,u)=>a+progress.upgrades[u.id],0);
-    document.getElementById("treeCount").textContent=ownedCount+" / "+total+" unlocked";
     const filter=document.createElement("div");filter.className="skill-filter";
     filter.setAttribute("aria-label","Upgrade branches");
     for(const u of UPGRADES){
         const b=document.createElement("button");b.type="button";b.className="menu-action";
         b.textContent=u.id==="escort"?"Wingmen":u.name;
         b.setAttribute("aria-pressed",String(mobileBranch===u.id));
-        b.addEventListener("click",()=>{mobileBranch=u.id;selectedSkill=u.id+":"+Math.min(u.cap,progress.upgrades[u.id]+1);renderSkillTree()});
+        b.addEventListener("click",()=>{mobileBranch=u.id;selectedSkill=null;renderSkillTree()});
         filter.append(b);
     }
-    const legend=document.createElement("div");legend.className="skill-legend";
-    legend.innerHTML='<span><i style="background:#81d1b3"></i>Unlocked</span><span><i style="background:#a5f5ff"></i>Available</span><span><i style="border:1px dashed #8297a9"></i>Locked</span>';
     const map=document.createElement("div");map.className="skill-map";map.setAttribute("aria-label","Connected upgrade tree");
     const graph=document.createElement("div");graph.className="skill-graph";
     const ns="http://www.w3.org/2000/svg",wires=document.createElementNS(ns,"svg");wires.setAttribute("viewBox","0 0 1000 640");wires.setAttribute("preserveAspectRatio","none");wires.setAttribute("class","skill-wires");wires.setAttribute("aria-hidden","true");graph.append(wires);
@@ -1535,7 +1587,7 @@ function renderSkillTree(){
     }
     function wire(a,b,on){
         if(!a||!b)return;
-        const el=document.createElementNS(ns,"path"),x1=a.x*10,y1=a.y*6.4-(a.key?18:0),x2=b.x*10,y2=b.y*6.4-(b.key?18:0);
+        const el=document.createElementNS(ns,"path"),x1=a.x*10,y1=a.y*6.4-(a.key?11:0),x2=b.x*10,y2=b.y*6.4-(b.key?11:0);
         const dx=x2-x1,dy=y2-y1;
         el.setAttribute("d","M"+x1+" "+y1+" C"+(x1+dx*.38)+" "+(y1+dy*.08)+" "+(x1+dx*.62)+" "+(y1+dy*.92)+" "+x2+" "+y2);
         el.setAttribute("fill","none");el.setAttribute("stroke",on?"#81d1b3":"#405767");el.setAttribute("stroke-width",on?"2.5":"1.6");el.setAttribute("vector-effect","non-scaling-stroke");wires.append(el);
@@ -1551,28 +1603,44 @@ function renderSkillTree(){
         btn.setAttribute("aria-label",u.name+" "+tier+" "+(n.owned?"Unlocked":n.available?"Available":"Locked"));
         const icon=document.createElement("span");icon.className="skill-symbol";icon.textContent=symbols[u.id];
         const label=document.createElement("span");label.textContent=(u.id==="escort"?"Wingman":u.name)+" "+tier;
-        const cost=document.createElement("small");cost.textContent=n.owned?"Unlocked":Math.round(u.cost*Math.pow(1.65,tier-1))+" salvage";
-        btn.append(icon,label,cost);
-        btn.addEventListener("click",()=>{selectedSkill=n.key;mobileBranch=u.id;updateDetail()});graph.append(btn);
+        btn.append(icon,label);
+        btn.setAttribute("aria-pressed",String(n.key===selectedSkill));
+        btn.addEventListener("click",()=>{
+            if(selectedSkill===n.key){openSkillDialog(n,symbols[u.id]);return;}
+            selectedSkill=n.key;mobileBranch=u.id;
+            graph.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.skill===selectedSkill)));
+        });graph.append(btn);
     }
-    map.append(graph);const detail=document.createElement("div");detail.className="skill-detail";
-    function updateDetail(){
-        const n=nodes.find(n=>n.key===selectedSkill)||nodes[0],{u,tier}=n;selectedSkill=n.key;
-        graph.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.skill===n.key)));
-        detail.replaceChildren();const copy=document.createElement("div"),title=document.createElement("h3"),desc=document.createElement("p"),buy=document.createElement("button");
-        title.textContent=(u.id==="escort"?"Wingman":u.name)+" "+tier;
-        let requirement="";
-        if(tier>progress.upgrades[u.id]+1)requirement=" Requires previous tier.";
-        if(u.id==="escort")requirement+=" Requires Shielding "+tier+" and Reactor "+tier+".";
-        if(u.id==="hull"&&tier>1)requirement+=" Requires Thrusters "+(tier-1)+".";
-        desc.textContent=u.desc+requirement;copy.append(title,desc);
-        buy.type="button";buy.className="menu-action primary";buy.disabled=n.owned||!n.available||progress.salvage<upgradeCost(u);
-        buy.textContent=n.owned?"Unlocked":!n.available?"Locked":progress.salvage<upgradeCost(u)?"Need "+(upgradeCost(u)-progress.salvage)+" more salvage":"Unlock · "+upgradeCost(u)+" salvage";
-        buy.addEventListener("click",()=>{if(buyUpgrade(u.id)){updateBalance();renderSkillTree();tree.querySelector('[data-skill="'+selectedSkill+'"]')?.focus({preventScroll:true})}});
-        detail.append(copy,buy);
-    }
-    updateDetail();tree.append(filter,legend,detail,map);
+    map.append(graph);tree.append(filter,map);
 }
+const skillDialog=document.getElementById("skillDialog");
+function openSkillDialog(n,symbol){
+    const {u,tier}=n,content=document.getElementById("skillDialogContent");
+    const owned=progress.upgrades[u.id]>=tier;
+    const available=progress.upgrades[u.id]===tier-1&&upgradeAvailable(u);
+    const price=Math.round(u.cost*Math.pow(1.65,tier-1));
+    content.replaceChildren();
+    const icon=document.createElement("div");icon.className="dialog-symbol";icon.textContent=symbol;
+    const title=document.createElement("h2");title.id="skillDialogTitle";title.textContent=(u.id==="escort"?"Wingman":u.name)+" "+tier;
+    const desc=document.createElement("p");desc.textContent=u.desc;
+    const cost=document.createElement("strong");cost.className="dialog-cost";cost.textContent=price+" salvage";
+    const buy=document.createElement("button");buy.type="button";buy.className="menu-action primary";buy.disabled=owned||!available||progress.salvage<price;
+    buy.textContent=owned?"Unlocked":!available?"Locked":progress.salvage<price?"Need "+(price-progress.salvage)+" more salvage":"Buy upgrade";
+    content.append(icon,title,cost,desc);
+    const requirements=[];
+    if(!owned&&tier>progress.upgrades[u.id]+1)requirements.push("Previous tier");
+    if(!owned&&u.id==="escort"){if(progress.upgrades.hull<tier)requirements.push("Shielding "+tier);if(progress.upgrades.fire<tier)requirements.push("Reactor "+tier);}
+    if(!owned&&u.id==="hull"&&tier>1&&progress.upgrades.turn<tier-1)requirements.push("Thrusters "+(tier-1));
+    if(requirements.length){const p=document.createElement("p");p.className="dialog-requirements";p.textContent="Requires "+requirements.join(", ");content.append(p);}
+    buy.addEventListener("click",()=>{if(buyUpgrade(u.id)){skillDialog.close();updateBalance();renderSkillTree();}});
+    content.append(buy);
+    if(!skillDialog.open)skillDialog.showModal();
+    skillDialog.querySelector(".skill-close").focus();
+}
+skillDialog.querySelector(".skill-close").addEventListener("click",()=>skillDialog.close());
+skillDialog.addEventListener("click",e=>{if(e.target===skillDialog){const r=skillDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)skillDialog.close();}});
+skillDialog.addEventListener("close",()=>document.querySelector('[data-skill="'+selectedSkill+'"]')?.focus({preventScroll:true}));
+
 treeMedia.addEventListener("change",()=>{if(!document.getElementById("upgradesView").hidden)renderSkillTree()});
 
 let previewShip=progress.ship,previewPaint=progress.paint;
@@ -1650,7 +1718,6 @@ function selectBoss(level){
     selectedBoss=level;const info=BOSS_TYPES[level-1];
     document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / 20 · Best cleared: "+(Number(bestLevels[level])||0)+" · "+Math.round(24*(1+(level-1)*.23+Math.pow(level-1,2)*.012))+" starting HP";
     document.getElementById("bossName").textContent=info[0];
-    document.getElementById("bossPattern").textContent=ATTACK_NAMES[level-1].map((name,i)=>"L"+attackUnlock[i]+" "+name).join(" · ");
     document.getElementById("fightBoss").textContent="Start level 1";
     document.querySelectorAll(".boss-choice").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.level)===level)));
     renderPreview(document.getElementById("bossPreview"),level);
