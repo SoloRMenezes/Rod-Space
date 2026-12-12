@@ -60,10 +60,10 @@
     #hud>div:first-child{letter-spacing:1px!important}
     #hud .stat{font-size:14px}
   }
-#attackName{font:600 12px system-ui,sans-serif;letter-spacing:.02em;color:#e3c18d;margin-top:8px;min-height:16px}
+
 #hp-container{height:12px;width:min(360px,78vw);margin:9px auto 4px;border-radius:3px;position:relative}
 #hpReadout{font:600 10px system-ui,sans-serif;letter-spacing:.06em;color:#b5c9d5;text-shadow:none}
-#turnReadout{font:600 10px system-ui,sans-serif;color:#c5d4dd;letter-spacing:.08em;margin-top:3px;text-shadow:none}
+
 #hangarTabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 #hangarTabs button[aria-pressed=true]{border-color:#a5f5ff;color:#a5f5ff}
 #salvageBalance{margin-left:auto;font:700 14px system-ui,sans-serif;color:#e3c18d}
@@ -191,28 +191,78 @@ button:disabled{opacity:.55;cursor:not-allowed}
 #bossGrid{grid-template-columns:repeat(auto-fit,minmax(87px,1fr))}
 }
 @media(max-width:360px){#shipStats{grid-template-columns:repeat(2,minmax(0,1fr))}#paintOptions{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#skillDialog{width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:auto;background:#0d1924;color:#eaf6ff;border:1px solid #405767;border-radius:10px;padding:24px;text-align:center;font-family:system-ui,sans-serif}
-#skillDialog::backdrop{background:rgba(3,8,14,.78)}
-.skill-close{position:absolute;top:8px;right:8px;width:44px;height:44px;background:transparent;color:#bacbd6;border:0;border-radius:4px;font-size:26px;cursor:pointer}
 .dialog-symbol{display:grid;place-items:center;width:68px;height:68px;margin:6px auto 16px;border:1px solid #81bec8;border-radius:50%;background:#10242e;color:#b8f5de;font-size:32px}
-#skillDialog h2{font-size:22px;margin:0 0 8px}
+.skill-sidebar h2{font-size:22px;margin:0 0 8px}
 .dialog-cost{display:block;color:#e8bd82;font-size:16px;margin-bottom:12px}
-#skillDialog p{font-size:14px;line-height:1.55;color:#bacbd6;margin:0 0 14px}
-#skillDialog .dialog-requirements{font-size:12px;color:#e8bd82}
-#skillDialogContent>.menu-action{width:100%;min-height:44px;margin-top:8px}
-#skillDialog button:focus-visible{outline:2px solid #eaf6ff;outline-offset:3px}
+.skill-sidebar p{font-size:14px;line-height:1.55;color:#bacbd6;margin:0 0 14px}
+.skill-sidebar .dialog-requirements{font-size:12px;color:#e8bd82}
+.skill-sidebar>.menu-action{width:100%;min-height:44px;margin-top:8px}
+.skill-sidebar button:focus-visible{outline:2px solid #eaf6ff;outline-offset:3px}
 .skill-node{min-height:68px}
 .skill-node[aria-pressed=true] .skill-symbol{outline-color:#a5f5ff;outline-width:2px}
 @media(max-width:850px){.skill-node{min-height:68px}.skill-filter{margin-top:0}}
+#centerMsg.tree-mode{padding:0;background:#09121b;overflow:hidden}
+.tree-mode #menuPanel{height:100%;max-width:none;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;grid-template-rows:auto minmax(0,1fr);align-items:center}
+.tree-mode .orbit-heading{display:contents}
+.tree-mode .orbit-heading>div:first-child{grid-column:1;grid-row:1;padding:20px 24px}
+.tree-mode .orbit-heading h1{font-size:clamp(22px,2.4vw,36px);line-height:1}
+.tree-mode .orbit-heading>div:last-child{grid-column:3;grid-row:1;padding:12px 24px 12px 0;white-space:nowrap}
+.tree-mode #hangarTabs{grid-row:1;grid-column:2;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;border:0;margin:0;padding:4px 12px;min-width:0}
+.tree-mode #hangarTabs button{padding:10px 12px}
+.tree-mode #salvageBalance{margin:0 0 0 auto;padding:0;white-space:nowrap}
+.tree-mode #msg{position:absolute;z-index:3;left:24px;top:76px;margin:0}
+.tree-mode #upgradesView{grid-column:1/-1;grid-row:2;height:100%;min-height:0;min-width:0}
+.tree-mode #upgradeTree{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(218px,22vw,310px);grid-template-rows:minmax(0,1fr);gap:0;min-height:0}
+.tree-mode .skill-map{grid-column:1;grid-row:1;position:relative;border:0;border-radius:0;background:none;min-width:0;min-height:0;padding:16px 18px 24px}
+.tree-mode .skill-graph{height:100%;width:100%;max-width:none;min-width:0}
+.tree-mode .skill-node{width:96px;font-size:12px;line-height:1.2}
+.tree-mode .skill-root{width:66px;height:66px}
+.skill-sidebar{grid-column:2;grid-row:1;align-self:stretch;border-left:1px solid #293d4d;background:#0d1924;padding:24px 20px;box-sizing:border-box;overflow:auto;text-align:left;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.skill-sidebar .dialog-symbol{margin:0 0 18px;width:62px;height:62px}
+.skill-sidebar h2{font-size:23px;letter-spacing:-.025em;margin:0 0 10px}
+.skill-sidebar .dialog-cost{margin:0 0 16px}
+.skill-sidebar p{font-size:14px;line-height:1.55;color:#bacbd6;margin:0 0 14px}
+.skill-sidebar .dialog-requirements{font-size:12px;color:#e8bd82}
+.skill-sidebar button{width:100%;min-height:44px;margin-top:12px;white-space:normal}
+@media(min-width:1051px) and (max-height:650px){.tree-mode .skill-node{min-height:54px;font-size:10px}.tree-mode .skill-node .skill-symbol{width:38px;height:38px}.tree-mode .skill-root{width:56px;height:56px}}
+@media(max-width:1050px){
+ #centerMsg.tree-mode{overflow:auto;touch-action:pan-y}
+ .tree-mode #menuPanel{min-height:100%;height:auto;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr}
+ .tree-mode .orbit-heading>div:first-child{padding:16px}
+ .tree-mode .orbit-heading>div:last-child{grid-column:2;padding:8px 14px 8px 0}
+ .tree-mode #hangarTabs{grid-column:1/-1;grid-row:2;justify-content:flex-start;padding:0 10px 8px}
+ .tree-mode #hangarTabs button{padding:8px 10px;font-size:12px}
+ .tree-mode #upgradesView{grid-row:3;min-height:0;height:auto}
+ .tree-mode #upgradeTree{height:auto;display:flex;flex-direction:column;min-height:calc(100dvh - 112px)}
+ .tree-mode .skill-filter{display:flex;padding:8px 14px;gap:6px;flex-wrap:wrap;margin:0}
+ .tree-mode .skill-map{padding:4px 12px 14px;flex:1}
+ .tree-mode .skill-graph{height:var(--mobile-tree-height,520px)}
+ .skill-sidebar{border-left:0;border-top:1px solid #293d4d;padding:18px 20px max(18px,env(safe-area-inset-bottom));display:block}
+ .skill-sidebar .dialog-symbol{float:left;width:48px;height:48px;margin:0 12px 10px 0;font-size:24px}
+ .skill-sidebar h2{font-size:20px}
+ .skill-sidebar .dialog-cost{font-size:14px;margin-bottom:12px}
+ .skill-sidebar p{clear:both}
+}
+@media(max-width:420px){.tree-mode #hangarTabs button{padding:8px 6px}.tree-mode #salvageBalance{font-size:12px;margin-left:4px}.tree-mode .orbit-heading h1{font-size:24px}.tree-mode .orbit-heading>div:last-child .menu-action{padding:8px 10px;font-size:12px}}
+#pauseGame{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:6;display:grid;place-items:center;width:44px;height:44px;color:#d6e8f5;background:#0a1521dd;border:1px solid #344d63;border-radius:4px;cursor:pointer}
+#pauseGame[hidden]{display:none}
+#pauseGame:focus-visible{outline:2px solid #a5f5ff;outline-offset:3px}
+.boss-choice{position:relative}
+.boss-locked canvas{opacity:.42;filter:saturate(.6)}
+.boss-lock{position:absolute;top:7px;right:7px;color:#a6bbc9;line-height:0}
+.boss-lock[hidden]{display:none}
+#fightBoss:disabled{background:#14232f;color:#a7bac8;border-color:#344d63;opacity:1;max-width:230px;white-space:normal;line-height:1.35}
+@media(max-width:850px){#fightBoss:disabled{max-width:none}}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
   <div style="letter-spacing:4px"><span id="pattern">SPOREHEART</span> · LEVEL <span id="lvl" class="stat">1</span> · SHIELDS <span id="scr" class="stat">1</span></div>
-  <div id="hp-container" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><div id="hp-bar"></div></div><div id="hpReadout"></div><div id="turnReadout">TURN READY</div><div id="escortReadout"></div><div id="attackName" aria-live="off"></div>
+  <div id="hp-container" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><div id="hp-bar"></div></div><div id="hpReadout"></div><div id="escortReadout"></div>
 </div>
 <button id="openBossMenu" type="button" hidden>Bosses</button>
+<button id="pauseGame" type="button" aria-label="Pause game" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3v12M12 3v12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
 <div id="centerMsg" role="dialog" aria-modal="true" aria-label="Boss selection">
   <main id="menuPanel">
     <header class="orbit-heading">
@@ -234,10 +284,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </section>
   </main>
 </div>
-<dialog id="skillDialog" aria-labelledby="skillDialogTitle">
-  <button type="button" class="skill-close" aria-label="Close upgrade details">×</button>
-  <div id="skillDialogContent"></div>
-</dialog>
+
 
 <script>
 const canvas=document.getElementById("game"), ctx=canvas.getContext("2d");
@@ -269,16 +316,16 @@ const BOSS_TYPES=[
 ];
 const bossType=()=>BOSS_TYPES[state.bossId-1]||BOSS_TYPES[0];
 const SHIPS=[
- {id:"scout",name:"Scout",cost:0,desc:"Light starter hull",hp:1,damage:.65,fire:1,turn:.30,hue:190,shape:0},
- {id:"viper",name:"Viper",cost:180,desc:"Rapid-fire interceptor",hp:1,damage:.90,fire:.32,turn:.34,hue:42,shape:1},
- {id:"warden",name:"Warden",cost:440,desc:"Reinforced defensive fighter",hp:2,damage:1.15,fire:.37,turn:.37,hue:148,shape:2},
- {id:"spectre",name:"Spectre",cost:850,desc:"Agile precision fighter",hp:2,damage:1.55,fire:.29,turn:.23,hue:280,shape:3},
- {id:"nova",name:"Nova",cost:1600,desc:"Heavy assault prototype",hp:3,damage:2.1,fire:.25,turn:.19,hue:12,shape:4}
+ {id:"scout",name:"Scout",cost:0,desc:"Light starter hull",hp:1,damage:.65,fire:1,turn:2.30,hue:190,shape:0},
+ {id:"viper",name:"Viper",cost:180,desc:"Rapid-fire interceptor",hp:1,damage:.90,fire:.32,turn:2.80,hue:42,shape:1},
+ {id:"warden",name:"Warden",cost:440,desc:"Reinforced defensive fighter",hp:2,damage:1.15,fire:.37,turn:2.85,hue:148,shape:2},
+ {id:"spectre",name:"Spectre",cost:850,desc:"Agile precision fighter",hp:2,damage:1.55,fire:.29,turn:2.45,hue:280,shape:3},
+ {id:"nova",name:"Nova",cost:1600,desc:"Heavy assault prototype",hp:3,damage:2.1,fire:.25,turn:2.20,hue:12,shape:4}
 ];
 const UPGRADES=[
  {id:"damage",name:"Weapons",unit:"Damage / shot",cost:45,cap:5,step:.32,desc:"Improve the impact of every shot."},
  {id:"fire",name:"Reactor",unit:"Firing interval",cost:55,cap:5,step:.12,desc:"Reduce the firing interval by 12% per tier."},
- {id:"turn",name:"Thrusters",unit:"Turn cooldown",cost:40,cap:5,step:.065,desc:"Reverse direction more frequently."},
+ {id:"turn",name:"Thrusters",unit:"Turn cooldown",cost:40,cap:5,step:.18,desc:"Reduce the reversal cooldown. Higher tiers let you survive narrower closing barriers."},
  {id:"hull",name:"Shielding",unit:"Lives",cost:110,cap:3,step:1,desc:"Add a starting shield."}
 ,
  {id:"escort",name:"Escort fleet",unit:"Escort ships",cost:240,cap:2,step:1,desc:"Unlock defensive wingmen. Each intercepts up to five incoming projectiles in a 2s burst, then recharges for 8s."}
@@ -295,9 +342,10 @@ function loadProgress(){
 const progress=loadProgress();
 function saveProgress(){try{localStorage.setItem("orbitBoss.hangar.v1",JSON.stringify(progress))}catch{}}
 function equippedShip(){return SHIPS.find(s=>s.id===progress.ship)||SHIPS[0]}
+function turnCooldown(ship,tier){return ship.turn*[1,.88,.62,.40,.25,.11][tier]}
 function shipStats(){
     const s=equippedShip(),u=progress.upgrades;
-    return {hull:s.hp+u.hull,damage:s.damage+u.damage*.32,fire:Math.max(.15,s.fire*Math.pow(.88,u.fire)),turn:Math.max(.10,s.turn-u.turn*.065),escorts:u.escort||0,shape:s.shape,hue:PAINTS[progress.paint][1]??s.hue};
+    return {hull:s.hp+u.hull,damage:s.damage+u.damage*.32,fire:Math.max(.15,s.fire*Math.pow(.88,u.fire)),turn:turnCooldown(s,u.turn),escorts:u.escort||0,shape:s.shape,hue:PAINTS[progress.paint][1]??s.hue};
 }
 function upgradeCost(u){return Math.round(u.cost*Math.pow(1.65,progress.upgrades[u.id]))}
 function upgradeAvailable(u){
@@ -381,9 +429,7 @@ function earnSalvage(n){n=Math.max(0,Math.floor(n));progress.salvage+=n;runEarne
 function turnShip(){
     if(!state.running||state.time+1e-8<turnReadyAt)return false;
     player.dir*=-1;
-    const h=majorHazards[0],margin=(state.mobile?8:11)/Math.max(1,player.r);
-    const safeTurn=h?.kind==="cage"?Math.max(.10,(2*(h.safeHalf-margin)-.12)/(player.currentSpeed+Math.abs(h.drift))):Infinity;
-    turnReadyAt=state.time+Math.min(runStats.turn,safeTurn);return true;
+    turnReadyAt=state.time+runStats.turn;return true;
 }
 
 function difficulty(level=state.lvl){
@@ -471,9 +517,9 @@ const ADVANCED_ATTACKS=[
  [["relay","Jumping sanctuary","laser"],["tiles","Gate shutters","halo"],["chord","Security lattice","laser"]],
  [["mirror","Hydra mimic","hydra"],["pendulum","Hydra head sweep","tongue"],["web","Living labyrinth","root"]]
 ];
-const attackUnlock=[1,2,3,4,5,6,8,10,12,15,19,23];
+const attackCount=12;
 for(let i=0;i<ADVANCED_ATTACKS.length;i++)ATTACK_NAMES[i].push(...ADVANCED_ATTACKS[i].map(a=>a[1]));
-function unlockedAttacks(level){return attackUnlock.filter(l=>l<=level).length;}
+function unlockedAttacks(){return attackCount;}
 function initAdvanced(h){
     const kind=h.kind,dir=h.dir,a=player.ang;
     if(kind==="relay"){h.period=2.45;h.pulses=3;h.duration=h.period*h.pulses;h.gap=.70;}
@@ -582,12 +628,11 @@ function initLatePart(h,index){
     h.partDuration=kind==="flight"?count*2.15:kind==="inward"?count*2.45:kind==="domino"?1.5+count*param:kind==="decoy"?5.0:5.15;
 }
 function lateAttack(stage){
-    if(majorHazards.length)return;
-    if(minorAttacksActive()){boss.pendingMajor=stage;attackQueue.length=0;return;}
-    boss.pendingMajor=null;attackQueue.length=0;boss.fireT=0;
+    if(!canStartStage(stage))return false;
+    boss.pendingMajor=null;boss.fireT=0;
     const [name,...parts]=LATE_ATTACKS[state.bossId-1][stage-8];
-    const h={kind:"late",name,skin:"late",sourceBoss:state.bossId,parts,age:0,warn:1.15,duration:Infinity};
-    initLatePart(h,0);majorHazards.push(h);boss.moveName=name;
+    const h={kind:"late",name,skin:"late",sourceBoss:state.bossId,parts,age:0,warn:Math.max(1.15,Math.min(2.6,runStats.turn+.15)),duration:Infinity};
+    initLatePart(h,0);majorHazards.push(h);boss.moveName=name;return true;
 }
 function updateLate(h,dt){
     const t=h.age-h.partAt-h.warn,kind=h.lateKind,r=player.r;
@@ -595,7 +640,7 @@ function updateLate(h,dt){
     if(t<0&&kind!=="break")return;
     if(t>=h.partDuration){
         if(h.part+1<h.parts.length){initLatePart(h,h.part+1);return;}
-        majorHazards.length=0;boss.fireT=0;boss.attackDelay=.65;boss.moveName="";return;
+        finishMajor(h);return;
     }
     const contact=(angle,width)=>Math.abs(angleDiff(player.ang,angle))<width+margin;
     if(kind==="bomb"||kind==="domino"){
@@ -670,7 +715,7 @@ function updateLate(h,dt){
 }
 
 function stackVolley(h,dt){
-    if(state.lvl<4||h.age<h.warn+.65||h.kind==="cage"&&h.half<.85)return;
+    if(h.age<h.warn+.65||h.kind==="cage"||h.kind==="wave"||h.kind==="relay")return;
     h.supportT=(h.supportT||0)+dt;
     const interval=Math.max(1.85,3.0-Math.min(20,state.lvl)*.045);
     if(h.supportT<interval||bullets.filter(b=>!b.p).length>=16)return;
@@ -681,7 +726,7 @@ function stackVolley(h,dt){
     for(let i=0;i<count;i++){
         const a=start+i*TAU/count;
         // Don't force a collision where a sweep or cage restricts the only available route.
-        if(h.kind==="sweep"&&Math.abs(angleDiff(a,future))<.55)continue;
+        if(h.kind==="sweep"&&Math.abs(angleDiff(a,player.ang+h.dir*player.currentSpeed*flight))<1.05)continue;
         if(h.kind==="cage"&&Math.abs(angleDiff(a,h.center))<h.safeHalf+.24)continue;
         spawnAlienShot(a,speed,"spore",{curve:0,wobble:0,sourceBoss:h.sourceBoss});
     }
@@ -689,16 +734,35 @@ function stackVolley(h,dt){
 function minorAttacksActive(){
     return lasers.length>0||orbitHazards.length>0||bullets.some(b=>!b.p);
 }
-function majorAttack(stage){
-    if(stage>=8){lateAttack(stage);return;}
-    if(majorHazards.length)return;
-    if(minorAttacksActive()){
-        boss.pendingMajor=stage;attackQueue.length=0;return;
+function stageKind(stage){
+    if(stage>=8)return "late";
+    if(stage>=5)return ADVANCED_ATTACKS[state.bossId-1][stage-5][0];
+    if(stage===2||stage===4)return MAJOR_ATTACKS[state.bossId-1][stage===4?1:0][0];
+    return "minor";
+}
+const localizedKinds=new Set(["strike","crossing","chord","nest","hunter"]);
+function canStartStage(stage){
+    const kind=stageKind(stage),active=majorHazards;
+    if(kind==="minor")return !active.some(h=>["cage","sweep","wave","relay"].includes(h.kind))&&bullets.filter(b=>!b.p).length<20&&orbitHazards.length<5&&lasers.length<3;
+    if(active.length>=2)return false;
+    if(active.length){
+        return localizedKinds.has(kind)&&active.every(h=>localizedKinds.has(h.kind)&&h.kind!==kind&&h.age>=h.warn+.65)&&runStats.turn<=1.65;
     }
+    // A closing cage needs a clear path, not old attacks already occupying its refuge.
+    if(["cage","sweep","wave","relay"].includes(kind)&&minorAttacksActive())return false;
+    return true;
+}
+function finishMajor(h){
+    const index=majorHazards.indexOf(h);if(index>=0)majorHazards.splice(index,1);
+    if(!majorHazards.length){boss.fireT=0;boss.attackDelay=.65;boss.moveName="";}
+}
+function majorAttack(stage){
+    if(!canStartStage(stage))return false;
+    if(stage>=8)return lateAttack(stage);
     boss.pendingMajor=null;
     const variant=stage===4?1:0,[kind,name,skin]=stage>=5?ADVANCED_ATTACKS[state.bossId-1][stage-5]:MAJOR_ATTACKS[state.bossId-1][variant];
     const dir=player.dir,speed=player.currentSpeed;
-    const h={kind,name,skin,sourceBoss:state.bossId,variant,age:0,warn:1.15,dir,speed,angle:player.ang,
+    const h={kind,name,skin,sourceBoss:state.bossId,variant,age:0,warn:Math.max(1.15,Math.min(2.6,runStats.turn+.15)),dir,speed,angle:player.ang,
       center:player.ang+dir*.85,half:Math.PI*.86,pulse:-1,activated:false};
     if(kind==="cage"){
         h.duration=5.1;h.closeTime=3.35;h.drift=variant?dir*.17:0;
@@ -711,9 +775,8 @@ function majorAttack(stage){
     if(kind==="strike"){h.period=1.85;h.pulses=variant?3:2;h.duration=h.period*h.pulses;}
     if(kind==="nest"){h.duration=4.8;h.count=variant?4:3;h.nodes=Array.from({length:h.count},(_,i)=>player.ang+dir*1.65+i*TAU/h.count);}
     initAdvanced(h);
-    attackQueue.length=0;
     boss.fireT=0;boss.moveName=name;
-    majorHazards.push(h);
+    majorHazards.push(h);return true;
 }
 function majorHit(){
     if(invincible>0)return;
@@ -721,11 +784,14 @@ function majorHit(){
     if(shields<=0)endGame();
 }
 function updateMajor(dt){
-    const h=majorHazards[0];if(!h)return;
+    for(const h of [...majorHazards]){if(!state.running)break;updateMajorOne(h,dt);}
+}
+function updateMajorOne(h,dt){
     h.age+=dt;
     if(h.kind==="late"){updateLate(h,dt);return;}
     const t=h.age-h.warn;
     if(t<0){
+        if(h.kind==="cage"){h.center=player.ang+player.dir*.50;}
         if(h.kind==="sweep"){
             h.dir=player.dir;h.speed=player.currentSpeed;h.duration=TAU/h.speed;
             h.angle=player.ang-h.dir*.72;
@@ -734,6 +800,7 @@ function updateMajor(dt){
     }
     if(!h.activated){
         h.activated=true;
+        if(h.kind==="cage")h.center=player.ang+player.dir*.5;
         if(h.kind==="sweep"){
             h.dir=player.dir;h.speed=player.currentSpeed;h.duration=TAU/h.speed;
             h.angle=player.ang-h.dir*.72;h.startAngle=h.angle;h.swept=0;
@@ -741,7 +808,7 @@ function updateMajor(dt){
     }
     if(h.kind==="sweep"?h.swept>=TAU:t>=h.duration){
         if(h.kind==="sweep"){h.swept=TAU;h.angle=h.startAngle+h.dir*TAU;}
-        majorHazards.length=0;boss.fireT=0;boss.attackDelay=.65;boss.moveName="";
+        finishMajor(h);
         return;
     }
     const margin=(state.mobile?8:11)/player.r;
@@ -787,16 +854,23 @@ function updateMajor(dt){
 
 function signatureAttack(px,py){
     const id=state.bossId,n=boss.volley++,d=difficulty(),unlocked=unlockedAttacks(state.lvl);
-    const advanced=state.lvl>5;
-    const phrase=Math.max(0,state.lvl-5);
-    const order=advanced?[4,0,2,1,3,5,6,7,8,9,10,11].filter(i=>i<unlocked).map((_,i,arr)=>arr[(i+phrase-1)%arr.length]):Array.from({length:unlocked},(_,i)=>i);
-    const first=attackUnlock.includes(state.lvl)?unlocked-1:order[0];
-    const rotation=[first,...order.filter(i=>i!==first)];
-    const stage=rotation[n%rotation.length];
+    const advanced=state.lvl>5,phrase=Math.max(0,state.lvl-5);
+    if(!boss.attackOrder||boss.attackOrder.length!==unlocked||boss.attackCursor>=unlocked){
+        boss.attackOrder=shuffledAttackOrder(state.lvl);boss.attackCursor=0;
+        if(unlocked>1&&boss.attackOrder[0]===boss.lastStage)[boss.attackOrder[0],boss.attackOrder[1]]=[boss.attackOrder[1],boss.attackOrder[0]];
+    }
+    const order=boss.attackOrder,eligible=stage=>canStartStage(stage);
+    let stage=-1;
+    for(let tries=0;tries<unlocked;tries++){
+        const candidate=order[boss.attackCursor++%unlocked];
+        if(eligible(candidate)){stage=candidate;break;}
+    }
+    if(stage<0)return;
+    boss.lastStage=stage;
     const aim=Math.atan2(py-state.cy,px-state.cx),speed=player.maxRadius*.78*d.speed;
     const flight=Math.max(.35,(player.r-boss.r*.64)/speed);
     const lead=aim+player.dir*player.currentSpeed*flight;
-    const angle=stage===0||n%2===0?lead:n*.79+id*.43;
+    const angle=stage===0||n%2===0?lead+(state.lvl===1&&n>0?Math.sin(boss.openingPhase+n)*.16:0):n*.79+id*.43+boss.openingPhase;
     const shot=(a,s=1,kind="spore",extra={})=>spawnAlienShot(a,speed*s,kind,{curve:0,wobble:0,...extra});
     const ring=(count,start=angle,s=1,kind="spore",extra={})=>{
         // On a compact orbit, preserve angular breathing room for two-pass waves.
@@ -841,7 +915,7 @@ function signatureAttack(px,py){
     ][id-1];
     moves[2]=()=>majorAttack(2);
     moves[4]=()=>majorAttack(4);
-    for(let i=5;i<attackUnlock.length;i++)moves[i]=()=>majorAttack(i);
+    for(let i=5;i<attackCount;i++)moves[i]=()=>majorAttack(i);
     boss.moveName=ATTACK_NAMES[id-1][stage];
     if(id===1&&stage===0&&state.lvl<=4&&n%2===0){
         const warning=1.35,active=.88;
@@ -849,26 +923,26 @@ function signatureAttack(px,py){
         arcHazard(intercept,.21,warning,active,0,id===1?"mine":"arc");
         boss.moveName=ATTACK_NAMES[id-1][stage]+" · Interception";
         // Separate the marked cutoff and the normal volley so a reversal has a clear escape route.
-        attackQueue.push({at:state.time+warning+active+.22,run:moves[stage],name:ATTACK_NAMES[id-1][stage]});
+        attackQueue.push({at:state.time+warning+active+.22,run:moves[stage],stage,name:ATTACK_NAMES[id-1][stage]});
         return;
     }
     moves[stage]();
-    if(majorHazards.length||boss.pendingMajor!=null)return;
+    
     const rebound=move=>[5,9,14].includes(id)&&(move===2||move===4);
     const contrast=(move,previous)=>rebound(previous)&&rebound(move)?(move+1)%unlocked:move;
     // Higher levels rearrange familiar moves into phrases with recovery beats.
     if(state.lvl>=5&&n%3!==2){
         const follow=contrast(advanced?order[(n+1+(phrase%2))%order.length]:(stage+1)%unlocked,stage);
         const delay=[1.42,1.15,1.65,1.30][(n+phrase)%4]+(rebound(stage)?.35:0);
-        attackQueue.push({at:state.time+delay,run:moves[follow],name:ATTACK_NAMES[id-1][follow]});
+        attackQueue.push({at:state.time+delay,run:moves[follow],stage:follow,name:ATTACK_NAMES[id-1][follow]});
     }
     if(state.lvl>=11&&n%4===1){
         const finish=contrast(order[(n+3)%order.length],stage);
-        attackQueue.push({at:state.time+2.55,run:moves[finish],name:ATTACK_NAMES[id-1][finish]});
+        attackQueue.push({at:state.time+2.55,run:moves[finish],stage:finish,name:ATTACK_NAMES[id-1][finish]});
     }
     if(state.lvl>=21&&n%4===3){
         const finish=contrast(order[(n+4)%order.length],stage);
-        attackQueue.push({at:state.time+2.65,run:moves[finish],name:ATTACK_NAMES[id-1][finish]});
+        attackQueue.push({at:state.time+2.65,run:moves[finish],stage:finish,name:ATTACK_NAMES[id-1][finish]});
     }
 }
 
@@ -900,6 +974,7 @@ addEventListener("resize",resize); resize();
 
 let selectedBoss=1,runMode="endless",runStart=1,canResume=false;
 const bestLevels=(()=>{try{const v=JSON.parse(localStorage.getItem("orbitBoss.bestLevels.v1")||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}})();
+function bossUnlocked(id){return id===1||Number(bestLevels[id-1]||0)>=19;}
 function recordClear(){
     const id=state.bossId;
     bestLevels[id]=Math.max(Number(bestLevels[id])||0,state.lvl);
@@ -909,7 +984,7 @@ function advanceLevel(){
     recordClear();earnSalvage(10+state.bossId*3+Math.min(30,state.lvl)*2);
     if(runMode==="campaign"){
         if(state.bossId>=BOSS_TYPES.length){completeGame();return;}
-        state.bossId++;state.lvl=1;
+        if(bossUnlocked(state.bossId+1)){state.bossId++;state.lvl=1;}else state.lvl++;
     }else state.lvl++;
     initLevel(true);
 }
@@ -917,12 +992,13 @@ const menu=document.getElementById("centerMsg"),menuButton=document.getElementBy
 function setMenu(open){
     menu.classList.toggle("hidden",!open);
     document.documentElement.classList.toggle("menu-open",open);
-    menuButton.hidden=open;
+    menuButton.hidden=open;document.getElementById("pauseGame").hidden=open;
     resume.hidden=!canResume;
     if(open){showMenuTab(false);menu.scrollTop=0;document.getElementById("fightBoss").focus({preventScroll:true});}
     else if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
 }
 function startRun(bossId=selectedBoss,mode="endless"){
+    if(!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId))return false;
     state.bossId=bossId;state.lvl=1;state.time=0;state.won=false;state.started=true;state.running=true;
     runMode=mode;runStart=bossId;canResume=false;
     runStats=shipStats();resetEscorts();runEarned=0;damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;shields=runStats.hull;initLevel(false);
@@ -942,18 +1018,29 @@ document.getElementById("playCampaign").addEventListener("click",()=>startRun(1,
 document.getElementById("fightBoss").addEventListener("click",()=>startRun(selectedBoss,"endless"));
 resume.addEventListener("click",()=>{if(canResume){canResume=false;state.running=true;setMenu(false);}});
 menuButton.addEventListener("click",()=>openMenu("",true));
+function togglePause(){
+    if(state.running){openMenu("",true);return;}
+    if(canResume){canResume=false;state.running=true;setMenu(false);}
+}
+document.getElementById("pauseGame").addEventListener("click",togglePause);
 addEventListener("keydown",e=>{
-    if(document.getElementById("skillDialog").open)return;
+    if(e.code==="KeyP"){if(!e.repeat&&(state.running||canResume)){e.preventDefault();togglePause();}return;}
     if(e.code==="Escape"&&state.running){e.preventDefault();openMenu("",true);return;}
     if(e.code!=="Space"&&e.code!=="Enter")return;
     if(!state.running&&e.target instanceof Element&&e.target.closest("button,input,select"))return;
-    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else startRun();}
+    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else if(canResume)togglePause();else if(menu.classList.contains("hidden"))startRun();}
 });
 addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")keyLocked=false;});
 canvas.addEventListener("pointerdown",handleInteraction);
 canvas.addEventListener("touchend",e=>e.preventDefault(),{passive:false});
 
+function shuffledAttackOrder(level){
+    const order=Array.from({length:unlockedAttacks(level)},(_,i)=>i);
+    for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+    return order;
+}
 function initLevel(preserveEnemyShots=false){
+    boss.attackOrder=shuffledAttackOrder(state.lvl);boss.attackCursor=0;boss.lastStage=-1;boss.openingPhase=Math.random()*TAU;
     boss.maxHp=difficulty().hp;boss.hp=boss.maxHp;boss.volley=0;
     boss.pendingMajor=null;attackQueue.length=0;
     if(preserveEnemyShots){
@@ -998,8 +1085,7 @@ function repairDanger(angle,eta=0){
         const remaining=l.timer+(l.phase==="divide"?l.lockTime+l.fireTime:l.phase==="lock"?l.fireTime:0);
         if(eta<remaining+.16&&near(l.angle+(l.spin||0)*eta,.09))return true;
     }
-    const h=majorHazards[0];
-    if(h){
+    for(const h of majorHazards){
         const t=h.age+eta-h.warn;
         if(h.kind==="cage"){
             const half=h.safeHalf+(Math.PI*.86-h.safeHalf)*(1-clamp(t/h.closeTime,0,1));
@@ -1126,17 +1212,15 @@ function update(dt){
         boss.waitForClear=false;
         boss.attackDelay=Math.max(boss.attackDelay,.65);
     }
-    if(boss.pendingMajor!=null&&!majorHazards.length&&!minorAttacksActive())majorAttack(boss.pendingMajor);
-    const canLaunch=!majorHazards.length&&!boss.waitForClear&&boss.pendingMajor==null;
-    if(canLaunch)boss.fireT += dt;
-    if(canLaunch && !attackQueue.length && bossCanAttack && boss.fireT > difficulty().interval+(state.bossId===9&&state.mobile?.45:0)){
-        boss.fireT = 0;
-        signatureAttack(px,py);
+    const canLaunch=!boss.waitForClear;
+    if(canLaunch)boss.fireT+=dt;
+    const interval=difficulty().interval+(state.bossId===9&&state.mobile?.45:0);
+    if(canLaunch&&!attackQueue.length&&bossCanAttack&&boss.fireT>interval){
+        boss.fireT=0;signatureAttack(px,py);
     }
-
-    if(!majorHazards.length&&boss.pendingMajor==null&&!boss.waitForClear)for(let i=attackQueue.length-1;i>=0;i--){
+    if(!boss.waitForClear)for(let i=attackQueue.length-1;i>=0;i--){
         const q=attackQueue[i];
-        if(state.time>=q.at){attackQueue.splice(i,1);boss.moveName=q.name;q.run();if(majorHazards.length||boss.pendingMajor!=null)break;}
+        if(state.time>=q.at){attackQueue.splice(i,1);if(canStartStage(q.stage??0)){boss.moveName=q.name;q.run();}}
     }
     updateMajor(dt);
     if(!state.running)return;
@@ -1224,13 +1308,9 @@ function update(dt){
     updateRepairs(dt,px,py);
     boss.hue = bossType()[2] + (1 - boss.hp/boss.maxHp) * 28;
     const hp=Math.round((boss.hp/boss.maxHp)*1000)/10,pattern=bossType()[0].toUpperCase();
-    const attackHud=document.getElementById("attackName");
-    const hazard=majorHazards[0],hint=hazard?hazard.kind==="late"?" · "+hazard.hint:hazard.kind==="cage"?" · Stay inside the green sector":hazard.kind==="sweep"?" · Keep moving in one direction":hazard.kind==="wave"?" · Find the opening":hazard.kind==="strike"?" · Avoid marked strikes":hazard.kind==="hunter"?" · Watch its turn":hazard.kind==="relay"?" · Reach the lit refuge":hazard.kind==="tiles"?" · Stand in a clear sector":hazard.kind==="chord"?" · Avoid both endpoints":hazard.kind==="crossing"?" · Dodge the crossing body":hazard.kind==="web"?" · Avoid the spreading roots":hazard.kind==="pendulum"?" · Watch the reversal":hazard.kind==="mirror"?" · Avoid your delayed echo":" · Pass the dim creatures":"";
-    const label=(hazard?.name||boss.moveName||"")+hint;if(attackHud.textContent!==label)attackHud.textContent=label;
     if(hudCache.hp!==hp||hudCache.maxHp!==boss.maxHp){hudCache.maxHp=boss.maxHp;hudCache.hp=hp;hud.hp.style.width=hp+"%";document.getElementById("hp-container").setAttribute?.("aria-valuenow",String(hp));document.getElementById("hpReadout").textContent=Math.ceil(boss.hp)+" / "+boss.maxHp+" HP"}
     const escortLabel=escorts.map((e,i)=>"E"+(i+1)+" "+(e.mode==="ready"?"READY":e.mode==="burst"?(5-e.shots)+"/5":Math.max(0,e.until-state.time).toFixed(1)+"s")).join("  ·  ");
     const escortHud=document.getElementById("escortReadout");if(escortHud.textContent!==escortLabel)escortHud.textContent=escortLabel;
-    const turnText=state.time>=turnReadyAt?"TURN READY":"TURN "+Math.max(0,turnReadyAt-state.time).toFixed(1)+"s";const turnEl=document.getElementById("turnReadout");if(turnEl.textContent!==turnText)turnEl.textContent=turnText;
     if(hudCache.lvl!==state.lvl){hudCache.lvl=state.lvl;hud.lvl.innerText=state.lvl}
     if(hudCache.shields!==shields){hudCache.shields=shields;hud.shields.innerText=shields}
     if(hudCache.pattern!==pattern){hudCache.pattern=pattern;hud.pattern.innerText=pattern}
@@ -1549,8 +1629,8 @@ function drawPlayer(px,py,ang,renderContext=ctx,stats=runStats,scale=state.scale
     c.restore();
 }
 
-let selectedSkill=null,mobileBranch="damage";
-const treeMedia=matchMedia("(max-width:850px)");
+let selectedSkill="damage:1",mobileBranch="damage";
+const treeMedia=matchMedia("(max-width:1050px)");
 const skillPositions={
  damage:[[36,34],[24,23],[12,37],[10,17],[26,7]],
  fire:[[62,32],[68,14],[84,7],[92,24],[79,37]],
@@ -1567,7 +1647,7 @@ function renderSkillTree(){
         const b=document.createElement("button");b.type="button";b.className="menu-action";
         b.textContent=u.id==="escort"?"Wingmen":u.name;
         b.setAttribute("aria-pressed",String(mobileBranch===u.id));
-        b.addEventListener("click",()=>{mobileBranch=u.id;selectedSkill=null;renderSkillTree()});
+        b.addEventListener("click",()=>{mobileBranch=u.id;selectedSkill=u.id+":"+Math.min(u.cap,progress.upgrades[u.id]+1);renderSkillTree()});
         filter.append(b);
     }
     const map=document.createElement("div");map.className="skill-map";map.setAttribute("aria-label","Connected upgrade tree");
@@ -1606,23 +1686,28 @@ function renderSkillTree(){
         btn.append(icon,label);
         btn.setAttribute("aria-pressed",String(n.key===selectedSkill));
         btn.addEventListener("click",()=>{
-            if(selectedSkill===n.key){openSkillDialog(n,symbols[u.id]);return;}
             selectedSkill=n.key;mobileBranch=u.id;
             graph.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.skill===selectedSkill)));
+            renderSkillInspector(n,symbols[u.id]);
         });graph.append(btn);
     }
-    map.append(graph);tree.append(filter,map);
+    map.append(graph);
+    const inspector=document.createElement("aside");inspector.id="skillInspector";inspector.className="skill-sidebar";inspector.setAttribute("aria-label","Selected upgrade");
+    tree.append(filter,map,inspector);
+    const chosen=nodes.find(n=>n.key===selectedSkill)||nodes[0];
+    selectedSkill=chosen.key;
+    graph.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.skill===selectedSkill)));
+    renderSkillInspector(chosen,symbols[chosen.u.id]);
 }
-const skillDialog=document.getElementById("skillDialog");
-function openSkillDialog(n,symbol){
-    const {u,tier}=n,content=document.getElementById("skillDialogContent");
+function renderSkillInspector(n,symbol){
+    const {u,tier}=n,content=document.getElementById("skillInspector");
     const owned=progress.upgrades[u.id]>=tier;
     const available=progress.upgrades[u.id]===tier-1&&upgradeAvailable(u);
     const price=Math.round(u.cost*Math.pow(1.65,tier-1));
     content.replaceChildren();
     const icon=document.createElement("div");icon.className="dialog-symbol";icon.textContent=symbol;
-    const title=document.createElement("h2");title.id="skillDialogTitle";title.textContent=(u.id==="escort"?"Wingman":u.name)+" "+tier;
-    const desc=document.createElement("p");desc.textContent=u.desc;
+    const title=document.createElement("h2");title.id="skillInspectorTitle";title.textContent=(u.id==="escort"?"Wingman":u.name)+" "+tier;
+    const desc=document.createElement("p");desc.textContent=u.id==="turn"?u.desc+" "+turnCooldown(equippedShip(),tier-1).toFixed(2)+"s → "+turnCooldown(equippedShip(),tier).toFixed(2)+"s.":u.desc;
     const cost=document.createElement("strong");cost.className="dialog-cost";cost.textContent=price+" salvage";
     const buy=document.createElement("button");buy.type="button";buy.className="menu-action primary";buy.disabled=owned||!available||progress.salvage<price;
     buy.textContent=owned?"Unlocked":!available?"Locked":progress.salvage<price?"Need "+(price-progress.salvage)+" more salvage":"Buy upgrade";
@@ -1632,15 +1717,9 @@ function openSkillDialog(n,symbol){
     if(!owned&&u.id==="escort"){if(progress.upgrades.hull<tier)requirements.push("Shielding "+tier);if(progress.upgrades.fire<tier)requirements.push("Reactor "+tier);}
     if(!owned&&u.id==="hull"&&tier>1&&progress.upgrades.turn<tier-1)requirements.push("Thrusters "+(tier-1));
     if(requirements.length){const p=document.createElement("p");p.className="dialog-requirements";p.textContent="Requires "+requirements.join(", ");content.append(p);}
-    buy.addEventListener("click",()=>{if(buyUpgrade(u.id)){skillDialog.close();updateBalance();renderSkillTree();}});
+    buy.addEventListener("click",()=>{if(buyUpgrade(u.id)){updateBalance();renderSkillTree();document.querySelector('[data-skill="'+selectedSkill+'"]')?.focus({preventScroll:true});}});
     content.append(buy);
-    if(!skillDialog.open)skillDialog.showModal();
-    skillDialog.querySelector(".skill-close").focus();
 }
-skillDialog.querySelector(".skill-close").addEventListener("click",()=>skillDialog.close());
-skillDialog.addEventListener("click",e=>{if(e.target===skillDialog){const r=skillDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)skillDialog.close();}});
-skillDialog.addEventListener("close",()=>document.querySelector('[data-skill="'+selectedSkill+'"]')?.focus({preventScroll:true}));
-
 treeMedia.addEventListener("change",()=>{if(!document.getElementById("upgradesView").hidden)renderSkillTree()});
 
 let previewShip=progress.ship,previewPaint=progress.paint;
@@ -1655,7 +1734,7 @@ function buyPaint(i){
 }
 function renderHangar(){
     const ship=SHIPS.find(s=>s.id===previewShip)||equippedShip(),u=progress.upgrades;
-    const stats={hull:ship.hp+u.hull,damage:ship.damage+u.damage*.32,fire:Math.max(.15,ship.fire*Math.pow(.88,u.fire)),turn:Math.max(.10,ship.turn-u.turn*.065),escorts:u.escort||0,shape:ship.shape,hue:PAINTS[previewPaint][1]??ship.hue};
+    const stats={hull:ship.hp+u.hull,damage:ship.damage+u.damage*.32,fire:Math.max(.15,ship.fire*Math.pow(.88,u.fire)),turn:turnCooldown(ship,u.turn),escorts:u.escort||0,shape:ship.shape,hue:PAINTS[previewPaint][1]??ship.hue};
     updateBalance();
     document.getElementById("shipTitle").textContent=ship.name;
     const c=document.getElementById("shipPreview"),g=c.getContext("2d");
@@ -1702,9 +1781,11 @@ function showMenuTab(tab){
     for(const [key,view,button] of [["boss","bossView","bossTab"],["hangar","hangarView","hangarTab"],["upgrade","upgradesView","upgradeTab"]]){
         document.getElementById(view).hidden=key!==tab;document.getElementById(button).setAttribute("aria-pressed",String(key===tab));
     }
+    menu.classList.toggle("tree-mode",tab==="upgrade");menu.scrollTop=0;
     updateBalance();
     if(tab==="hangar"){previewShip=progress.ship;previewPaint=progress.paint;renderHangar()}
     if(tab==="upgrade")renderSkillTree();
+    if(tab==="boss")selectBoss(selectedBoss);
 }
 document.getElementById("bossTab").addEventListener("click",()=>showMenuTab("boss"));
 document.getElementById("hangarTab").addEventListener("click",()=>showMenuTab("hangar"));
@@ -1718,7 +1799,15 @@ function selectBoss(level){
     selectedBoss=level;const info=BOSS_TYPES[level-1];
     document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / 20 · Best cleared: "+(Number(bestLevels[level])||0)+" · "+Math.round(24*(1+(level-1)*.23+Math.pow(level-1,2)*.012))+" starting HP";
     document.getElementById("bossName").textContent=info[0];
-    document.getElementById("fightBoss").textContent="Start level 1";
+    const available=bossUnlocked(level),fight=document.getElementById("fightBoss");
+    fight.disabled=!available;
+    fight.textContent=available?"Start level 1":"Reach level 20 · "+BOSS_TYPES[level-2][0];
+    document.querySelectorAll(".boss-choice").forEach(b=>{
+        const id=Number(b.dataset.level),locked=!bossUnlocked(id);
+        b.classList.toggle("boss-locked",locked);
+        b.setAttribute("aria-label",BOSS_TYPES[id-1][0]+(locked?" — Locked, reach level 20 on "+BOSS_TYPES[id-2][0]:" — Unlocked"));
+        b.querySelector(".boss-lock").hidden=!locked;
+    });
     document.querySelectorAll(".boss-choice").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.level)===level)));
     renderPreview(document.getElementById("bossPreview"),level);
 }
@@ -1730,7 +1819,8 @@ function buildBossMenu(){
         const art=document.createElement("canvas");art.width=art.height=120;art.setAttribute("aria-hidden","true");
         const name=document.createElement("span");name.textContent=info[0];
         const num=document.createElement("small");num.textContent=String(i+1).padStart(2,"0");
-        btn.append(art,num,name);btn.addEventListener("click",()=>selectBoss(i+1));grid.append(btn);renderPreview(art,i+1);
+        const lock=document.createElement("span");lock.className="boss-lock";lock.setAttribute("aria-hidden","true");lock.innerHTML='<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg>';
+        btn.append(art,num,name,lock);btn.addEventListener("click",()=>selectBoss(i+1));grid.append(btn);renderPreview(art,i+1);
     });
     selectBoss(1);setMenu(true);
 }
@@ -1854,8 +1944,8 @@ function drawLate(h){
     c.restore();
 }
 
-function drawMajor(){
-    const h=majorHazards[0];if(!h)return;
+function drawMajor(){for(const h of majorHazards)drawMajorOne(h);}
+function drawMajorOne(h){
     if(h.kind==="late"){drawLate(h);return;}
     const c=ctx,r=player.r,scale=state.scale,t=h.age-h.warn,warning=t<0;
     const hue=BOSS_TYPES[(h.sourceBoss||state.bossId)-1][2],accent=`hsl(${hue+12},90%,74%)`,dark=`hsl(${hue},55%,24%)`;
@@ -2089,13 +2179,21 @@ function drawHeart(x,y,scale=1){
     ctx.beginPath();ctx.moveTo(0,10);ctx.bezierCurveTo(-18,-2,-12,-16,0,-8);ctx.bezierCurveTo(12,-16,18,-2,0,10);ctx.fill();ctx.restore();
 }
 
+function drawTurnCooldown(){
+    const s=state.scale,r=7.5*s,x=state.cx,y=state.cy-boss.r*1.65-12*s;
+    const fraction=clamp(1-(turnReadyAt-state.time)/Math.max(.001,runStats.turn),0,1);
+    ctx.save();ctx.lineWidth=1.8*s;ctx.lineCap="round";
+    ctx.strokeStyle="rgba(255,255,255,.23)";ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();
+    if(fraction>0){ctx.strokeStyle="#fff";ctx.beginPath();ctx.arc(x,y,r,-Math.PI/2,-Math.PI/2+fraction*TAU);ctx.stroke();}
+    ctx.restore();
+}
 function draw(){
     ctx.fillStyle="#02050a"; ctx.fillRect(0,0,state.w,state.h);
     drawStars();
     const px = state.cx + Math.cos(player.ang)*player.r, py = state.cy + Math.sin(player.ang)*player.r;
     const lookAngle = Math.atan2(state.cy-py, state.cx-px);
     ctx.strokeStyle="#ffffff18";ctx.beginPath();ctx.arc(state.cx,state.cy,player.r,0,Math.PI*2);ctx.stroke();
-    drawBoss(); drawLasers(); drawOrbitHazards(); drawMajor(); ctx.save();ctx.globalAlpha=invincible>0?.55+.45*Math.abs(Math.sin(state.time*10)):1;drawPlayer(px,py,lookAngle);ctx.restore();drawEscorts();
+    drawBoss(); drawLasers(); drawOrbitHazards(); drawMajor(); ctx.save();ctx.globalAlpha=invincible>0?.55+.45*Math.abs(Math.sin(state.time*10)):1;drawPlayer(px,py,lookAngle);ctx.restore();drawEscorts();drawTurnCooldown();
     hearts.forEach(h=>drawHeart(state.cx+Math.cos(h.angle)*h.radius,state.cy+Math.sin(h.angle)*h.radius,h.phase==="hold"?1+.12*Math.sin(state.time*8):.85));
     bullets.forEach(b=>{if(!b.p)drawEnemyProjectile(b);});
     ctx.beginPath(); bullets.forEach(b => { if(b.p){ const r=state.mobile?2:3;ctx.moveTo(b.x+r,b.y);ctx.arc(b.x,b.y,r,0,7); }});
