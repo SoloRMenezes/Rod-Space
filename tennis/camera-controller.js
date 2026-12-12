@@ -546,7 +546,17 @@
   startGameButton.addEventListener("click", startGame);
   pauseButton.addEventListener("click", () => pauseGame("paused"));
   retryCameraButton.addEventListener("click", () => pauseGame("paused"));
-  document.getElementById("closeDialog").addEventListener("click", () => { location.href = "lobby.html"; });
+  function returnToLobby() {
+    activeGame = false;
+    game.stopLoop();
+    stopCamera();
+    location.href = "lobby.html";
+  }
+  document.getElementById("closeDialog").addEventListener("click", returnToLobby);
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    returnToLobby();
+  });
   document.getElementById("backLink").addEventListener("click", async (event) => {
     event.preventDefault();
     activeGame = false;
