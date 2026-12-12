@@ -252,13 +252,27 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .boss-lock{position:absolute;top:7px;right:7px;color:#a6bbc9;line-height:0}
 .boss-lock[hidden]{display:none}
 #fightBoss:disabled{background:#14232f;color:#a7bac8;border-color:#344d63;opacity:1;max-width:230px;white-space:normal;line-height:1.35}
-@media(max-width:850px){#fightBoss:disabled{max-width:none}}
+#difficultyView[hidden]{display:none}
+.difficulty-mode .orbit-heading>div:last-child,.difficulty-mode #hangarTabs,.difficulty-mode #bossView,.difficulty-mode #hangarView,.difficulty-mode #upgradesView{display:none!important}
+#difficultyView{max-width:760px;margin:12px auto 0}
+.difficulty-back{margin-bottom:20px}
+.difficulty-heading{margin:0 0 7px;font:700 clamp(25px,4vw,36px)/1.1 system-ui,sans-serif;color:#eaf6ff}
+.difficulty-copy{margin:0 0 22px;color:#acbdc9;font:14px/1.5 system-ui,sans-serif}
+.difficulty-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.difficulty-choice{min-height:152px;padding:18px 14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;background:#0b1520;border:1px solid #344d63;color:#edfaff;cursor:pointer;border-radius:6px}
+.difficulty-choice:hover{border-color:#81bec8;background:#10202c}
+.difficulty-choice:focus-visible{outline:2px solid #a5f5ff;outline-offset:3px}
+.difficulty-choice:active{filter:brightness(.85)}
+.difficulty-choice strong{font:700 19px/1.2 system-ui,sans-serif}
+.difficulty-lives{font:800 clamp(32px,5vw,46px)/1 system-ui,sans-serif;color:#a5f5ff;letter-spacing:-.04em}
+.difficulty-note{font:12px/1.4 system-ui,sans-serif;color:#acbdc9}
+@media(max-width:600px){.difficulty-options{grid-template-columns:1fr;gap:8px}.difficulty-choice{min-height:92px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:4px 12px;padding:14px 16px}.difficulty-choice strong{grid-column:1;grid-row:1}.difficulty-lives{grid-column:2;grid-row:1/3}.difficulty-note{grid-column:1;grid-row:2}}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
-  <div style="letter-spacing:4px"><span id="pattern">SPOREHEART</span> · LEVEL <span id="lvl" class="stat">1</span> · SHIELDS <span id="scr" class="stat">1</span></div>
+  <div style="letter-spacing:4px"><span id="pattern">SPOREHEART</span> · LEVEL <span id="lvl" class="stat">1</span> · LIVES <span id="scr" class="stat">1</span></div>
   <div id="hp-container" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><div id="hp-bar"></div></div><div id="hpReadout"></div><div id="escortReadout"></div>
 </div>
 <button id="openBossMenu" type="button" hidden>Bosses</button>
@@ -281,6 +295,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <div class="hangar-top"><div class="hangar-preview"><h2 class="hangar-title" id="shipTitle"></h2><canvas id="shipPreview" width="480" height="270" aria-hidden="true"></canvas><div id="shipStats"></div><h3 class="paint-heading">Paint shop</h3><div id="paintOptions" aria-label="Ship paint"></div><button id="paintAction" class="menu-action primary"></button></div><div><h2 class="hangar-title">Fleet</h2><div id="shipList"></div><button id="fleetAction" class="menu-action primary"></button></div></div>
     </section><section id="upgradesView" hidden aria-label="Upgrade tree">
       <div id="upgradeTree"></div>
+    </section>
+    <section id="difficultyView" hidden aria-labelledby="difficultyHeading">
+      <button id="difficultyBack" class="menu-action difficulty-back" type="button">← Back</button>
+      <h2 id="difficultyHeading" class="difficulty-heading">Choose your difficulty</h2>
+      <p class="difficulty-copy">Pick how many lives you get for this run.</p>
+      <div class="difficulty-options">
+        <button class="difficulty-choice" type="button" data-difficulty="easy" aria-label="Easy, start with 5 lives"><strong>Easy</strong><span class="difficulty-lives">5</span><span class="difficulty-note">Lives</span></button>
+        <button class="difficulty-choice" type="button" data-difficulty="normal" aria-label="Normal, start with 3 lives"><strong>Normal</strong><span class="difficulty-lives">3</span><span class="difficulty-note">Lives</span></button>
+        <button class="difficulty-choice" type="button" data-difficulty="hardcore" aria-label="Hardcore, start with 1 life"><strong>Hardcore</strong><span class="difficulty-lives">1</span><span class="difficulty-note">Life</span></button>
+      </div>
     </section>
   </main>
 </div>
@@ -326,7 +350,7 @@ const UPGRADES=[
  {id:"damage",name:"Weapons",unit:"Damage / shot",cost:45,cap:5,step:.32,desc:"Improve the impact of every shot."},
  {id:"fire",name:"Reactor",unit:"Firing interval",cost:55,cap:5,step:.12,desc:"Reduce the firing interval by 12% per tier."},
  {id:"turn",name:"Thrusters",unit:"Turn cooldown",cost:40,cap:5,step:.18,desc:"Reduce the reversal cooldown. Higher tiers let you survive narrower closing barriers."},
- {id:"hull",name:"Shielding",unit:"Lives",cost:110,cap:3,step:1,desc:"Add a starting shield."}
+ {id:"hull",name:"Life support",unit:"Repair cap",cost:110,cap:3,step:1,desc:"Increase the maximum lives restored by repair pickups. Difficulty sets your starting lives."}
 ,
  {id:"escort",name:"Escort fleet",unit:"Escort ships",cost:240,cap:2,step:1,desc:"Unlock defensive wingmen. Each intercepts up to five incoming projectiles in a 2s burst, then recharges for 8s."}
 ];
@@ -780,8 +804,8 @@ function majorAttack(stage){
 }
 function majorHit(){
     if(invincible>0)return;
-    shields--;invincible=difficulty().shieldGrace;
-    if(shields<=0)endGame();
+    lives--;invincible=difficulty().shieldGrace;
+    if(lives<=0)endGame();
 }
 function updateMajor(dt){
     for(const h of [...majorHazards]){if(!state.running)break;updateMajorOne(h,dt);}
@@ -946,10 +970,10 @@ function signatureAttack(px,py){
     }
 }
 
-let keyLocked = false, shields=1, invincible=0;
+let keyLocked = false, lives=1, invincible=0, runDifficulty="normal", pendingRun=null;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-const hud={hp:document.getElementById("hp-bar"),lvl:document.getElementById("lvl"),shields:document.getElementById("scr"),pattern:document.getElementById("pattern")};
-const hudCache={hp:-1,lvl:-1,shields:-1,pattern:""};
+const hud={hp:document.getElementById("hp-bar"),lvl:document.getElementById("lvl"),lives:document.getElementById("scr"),pattern:document.getElementById("pattern")};
+const hudCache={hp:-1,lvl:-1,lives:-1,pattern:""};
 
 const resize=()=>{
     canvas.width=state.w=innerWidth; canvas.height=state.h=innerHeight;
@@ -997,11 +1021,27 @@ function setMenu(open){
     if(open){showMenuTab(false);menu.scrollTop=0;document.getElementById("fightBoss").focus({preventScroll:true});}
     else if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
 }
-function startRun(bossId=selectedBoss,mode="endless"){
+const DIFFICULTIES=Object.freeze({easy:{label:"Easy",lives:5},normal:{label:"Normal",lives:3},hardcore:{label:"Hardcore",lives:1}});
+function showDifficulty(bossId,mode){
     if(!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId))return false;
+    pendingRun={bossId,mode};message.hidden=true;showMenuTab("boss");
+    document.getElementById("difficultyView").hidden=false;menu.classList.add("difficulty-mode");menu.scrollTop=0;
+    document.getElementById("difficultyBack").focus({preventScroll:true});return true;
+}
+function cancelDifficulty(){
+    pendingRun=null;menu.classList.remove("difficulty-mode");document.getElementById("difficultyView").hidden=true;
+    showMenuTab("boss");message.hidden=!message.textContent;document.getElementById("fightBoss").focus({preventScroll:true});
+}
+function chooseDifficulty(id){
+    if(!pendingRun||!DIFFICULTIES[id])return false;
+    const next={...pendingRun,difficulty:id};pendingRun=null;return startRun(next.bossId,next.mode,next.difficulty);
+}
+function startRun(bossId=selectedBoss,mode="endless",difficultyId="normal"){
+    if(!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId)||!DIFFICULTIES[difficultyId])return false;
     state.bossId=bossId;state.lvl=1;state.time=0;state.won=false;state.started=true;state.running=true;
-    runMode=mode;runStart=bossId;canResume=false;
-    runStats=shipStats();resetEscorts();runEarned=0;damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;shields=runStats.hull;initLevel(false);
+    runMode=mode;runStart=bossId;runDifficulty=difficultyId;canResume=false;
+    runStats=shipStats();runStats.hull=Math.max(runStats.hull,DIFFICULTIES[runDifficulty].lives);
+    resetEscorts();runEarned=0;damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;lives=DIFFICULTIES[runDifficulty].lives;initLevel(false);
     message.hidden=true;setMenu(false);
 }
 function openMenu(text="",paused=false){
@@ -1012,10 +1052,12 @@ function openMenu(text="",paused=false){
 }
 function handleInteraction(){
     if(state.running){turnShip();return;}
-    if(menu.classList.contains("hidden"))startRun(runStart,runMode);
+    if(menu.classList.contains("hidden"))showDifficulty(runStart,runMode);
 }
-document.getElementById("playCampaign").addEventListener("click",()=>startRun(1,"campaign"));
-document.getElementById("fightBoss").addEventListener("click",()=>startRun(selectedBoss,"endless"));
+document.getElementById("playCampaign").addEventListener("click",()=>showDifficulty(1,"campaign"));
+document.getElementById("fightBoss").addEventListener("click",()=>showDifficulty(selectedBoss,"endless"));
+document.getElementById("difficultyBack").addEventListener("click",cancelDifficulty);
+document.querySelectorAll("[data-difficulty]").forEach(button=>button.addEventListener("click",()=>chooseDifficulty(button.dataset.difficulty)));
 resume.addEventListener("click",()=>{if(canResume){canResume=false;state.running=true;setMenu(false);}});
 menuButton.addEventListener("click",()=>openMenu("",true));
 function togglePause(){
@@ -1025,10 +1067,11 @@ function togglePause(){
 document.getElementById("pauseGame").addEventListener("click",togglePause);
 addEventListener("keydown",e=>{
     if(e.code==="KeyP"){if(!e.repeat&&(state.running||canResume)){e.preventDefault();togglePause();}return;}
+    if(e.code==="Escape"&&menu.classList.contains("difficulty-mode")){e.preventDefault();cancelDifficulty();return;}
     if(e.code==="Escape"&&state.running){e.preventDefault();openMenu("",true);return;}
     if(e.code!=="Space"&&e.code!=="Enter")return;
     if(!state.running&&e.target instanceof Element&&e.target.closest("button,input,select"))return;
-    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else if(canResume)togglePause();else if(menu.classList.contains("hidden"))startRun();}
+    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else if(canResume)togglePause();else if(menu.classList.contains("hidden"))showDifficulty(runStart,runMode);}
 });
 addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")keyLocked=false;});
 canvas.addEventListener("pointerdown",handleInteraction);
@@ -1182,7 +1225,7 @@ function updateRepairs(dt,px,py){
         const hx=state.cx+Math.cos(h.angle)*h.radius,hy=state.cy+Math.sin(h.angle)*h.radius;
         const reach=state.mobile?16:22;
         if((hx-px)**2+(hy-py)**2<reach**2&&!repairDanger(h.angle,0)){
-            shields=Math.min(runStats.hull,shields+1);hearts.splice(i,1);
+            lives=Math.min(runStats.hull,lives+1);hearts.splice(i,1);
         }
     }
 }
@@ -1230,7 +1273,7 @@ function update(dt){
         if(h.age>=h.warning+h.active){orbitHazards.splice(i,1);continue;}
         h.angle+=h.spin*dt;
         if(h.age>=h.warning&&Math.abs(angleDiff(player.ang,h.angle))<h.width+(state.mobile?7:10)/player.r&&invincible===0){
-            shields--;invincible=difficulty().shieldGrace;if(shields<=0){endGame();return;}
+            lives--;invincible=difficulty().shieldGrace;if(lives<=0){endGame();return;}
         }
     }
     for(let i=lasers.length-1;i>=0;i--){
@@ -1252,7 +1295,7 @@ function update(dt){
             l.timer-=dt;
             const distance=Math.abs(Math.sin(player.ang-l.angle))*player.r;
             const facing=Math.cos(player.ang-l.angle)>0;
-            if(facing && distance<13*state.scale && invincible===0){shields--;invincible=difficulty().shieldGrace;if(shields<=0){endGame();return;}}
+            if(facing && distance<13*state.scale && invincible===0){lives--;invincible=difficulty().shieldGrace;if(lives<=0){endGame();return;}}
             if(l.timer<=0)lasers.splice(i,1);
         }
     }
@@ -1298,8 +1341,8 @@ function update(dt){
             continue;
         }
         if(!b.p && invincible===0 && (b.x-px)**2+(b.y-py)**2<((state.mobile?7:10)+(b.r||(state.mobile?3:4)))**2) {
-            bullets.splice(i,1);shields--;invincible=difficulty().shieldGrace;
-            if(shields<=0){endGame();return;}
+            bullets.splice(i,1);lives--;invincible=difficulty().shieldGrace;
+            if(lives<=0){endGame();return;}
             continue;
         }
         if((!b.p&&Math.hypot(b.x-state.cx,b.y-state.cy)>player.r+55)||(!b.returnAtOrbit&&(b.x<0||b.x>state.w||b.y<0||b.y>state.h)))bullets.splice(i,1);
@@ -1312,7 +1355,7 @@ function update(dt){
     const escortLabel=escorts.map((e,i)=>"E"+(i+1)+" "+(e.mode==="ready"?"READY":e.mode==="burst"?(5-e.shots)+"/5":Math.max(0,e.until-state.time).toFixed(1)+"s")).join("  ·  ");
     const escortHud=document.getElementById("escortReadout");if(escortHud.textContent!==escortLabel)escortHud.textContent=escortLabel;
     if(hudCache.lvl!==state.lvl){hudCache.lvl=state.lvl;hud.lvl.innerText=state.lvl}
-    if(hudCache.shields!==shields){hudCache.shields=shields;hud.shields.innerText=shields}
+    if(hudCache.lives!==lives){hudCache.lives=lives;hud.lives.innerText=lives}
     if(hudCache.pattern!==pattern){hudCache.pattern=pattern;hud.pattern.innerText=pattern}
 }
 
@@ -1714,7 +1757,7 @@ function renderSkillInspector(n,symbol){
     content.append(icon,title,cost,desc);
     const requirements=[];
     if(!owned&&tier>progress.upgrades[u.id]+1)requirements.push("Previous tier");
-    if(!owned&&u.id==="escort"){if(progress.upgrades.hull<tier)requirements.push("Shielding "+tier);if(progress.upgrades.fire<tier)requirements.push("Reactor "+tier);}
+    if(!owned&&u.id==="escort"){if(progress.upgrades.hull<tier)requirements.push("Life support "+tier);if(progress.upgrades.fire<tier)requirements.push("Reactor "+tier);}
     if(!owned&&u.id==="hull"&&tier>1&&progress.upgrades.turn<tier-1)requirements.push("Thrusters "+(tier-1));
     if(requirements.length){const p=document.createElement("p");p.className="dialog-requirements";p.textContent="Requires "+requirements.join(", ");content.append(p);}
     buy.addEventListener("click",()=>{if(buyUpgrade(u.id)){updateBalance();renderSkillTree();document.querySelector('[data-skill="'+selectedSkill+'"]')?.focus({preventScroll:true});}});
@@ -1743,7 +1786,7 @@ function renderHangar(){
     g.beginPath();g.moveTo(c.width/2-140,c.height/2);g.lineTo(c.width/2+140,c.height/2);g.stroke();g.restore();
     drawPlayer(c.width/2,c.height/2,-Math.PI/2,g,stats,6);
     const stat=document.getElementById("shipStats");stat.replaceChildren();
-    for(const [name,value] of [["Shields",stats.hull],["Damage / shot",stats.damage.toFixed(2)],["Fire interval",stats.fire.toFixed(2)+"s"],["Turn cooldown",stats.turn.toFixed(2)+"s"],["Escorts",stats.escorts+"/2"]]){
+    for(const [name,value] of [["Repair cap",stats.hull],["Damage / shot",stats.damage.toFixed(2)],["Fire interval",stats.fire.toFixed(2)+"s"],["Turn cooldown",stats.turn.toFixed(2)+"s"],["Escorts",stats.escorts+"/2"]]){
         const d=document.createElement("div"),k=document.createElement("small"),v=document.createElement("strong");
         k.textContent=name;v.textContent=value;d.append(k,v);stat.append(d);
     }
@@ -1778,6 +1821,7 @@ function renderHangar(){
 }
 function showMenuTab(tab){
     tab=tab===true?"hangar":tab===false?"boss":tab;
+    menu.classList.remove("difficulty-mode");document.getElementById("difficultyView").hidden=true;
     for(const [key,view,button] of [["boss","bossView","bossTab"],["hangar","hangarView","hangarTab"],["upgrade","upgradesView","upgradeTab"]]){
         document.getElementById(view).hidden=key!==tab;document.getElementById(button).setAttribute("aria-pressed",String(key===tab));
     }
