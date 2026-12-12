@@ -97,13 +97,35 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .upgrade-branch button{width:100%;text-align:left}
 #hangarNote{font-size:13px;color:#a7bacb;line-height:1.5;margin:12px 0}
 @media(max-width:650px){.hangar-top,#upgradeTree{grid-template-columns:1fr}#shipPreview{max-height:170px}.hangar-top{gap:14px}#salvageBalance{margin-left:0}#hp-container{height:10px}}
+#upgradeTree{display:block}
+.skill-map{touch-action:pan-x pan-y;overscroll-behavior-x:contain;position:relative;background:radial-gradient(ellipse at 50% 0,#152734 0,#09121b 60%);border:1px solid #293c4b;border-radius:8px;overflow-x:auto;padding:20px 14px 24px}
+.skill-graph{position:relative;min-width:650px;max-width:970px;margin:auto;height:580px}
+.skill-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skill-node{touch-action:pan-x pan-y;position:absolute;transform:translate(-50%,-50%);width:116px;min-height:48px;display:grid;grid-template-columns:24px 1fr;align-items:center;text-align:left;gap:7px;padding:7px;border:1px solid #405669;border-radius:5px;background:#101d29;color:#dceaf3;font:600 11px/1.2 system-ui,sans-serif;cursor:pointer}
+.skill-node small{display:block;font:10px/1.3 system-ui,sans-serif;color:#9eb3c5;margin-top:3px}
+.skill-node.owned{border-color:#5ac8bd;background:#173631}
+.skill-node.available{border-color:#a5f5ff;background:#18333d}
+.skill-node.locked{border-style:dashed;color:#a6b7c5}
+.skill-node[aria-pressed=true]{outline:2px solid #e8faff;outline-offset:3px}
+.skill-node:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.skill-symbol{font:700 16px monospace;text-align:center;color:#8ce4e4}
+.skill-root{border:1px solid #75c9d4;background:#17303d;padding:8px 18px;position:absolute;left:50%;top:4%;transform:translate(-50%,-50%);border-radius:4px;font:700 12px system-ui;color:#dffaff;white-space:nowrap}
+.skill-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#a7bacb;margin:10px 0}
+.skill-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.skill-detail{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:14px;padding:16px;border:1px solid #344d63;background:#0d1924;border-radius:5px}
+.skill-detail h3{margin:0 0 5px;font-size:17px}
+.skill-detail p{margin:0;color:#a7bacb;font-size:13px;line-height:1.45}
+.skill-detail button{flex-shrink:0}
+#escortReadout{font:600 11px system-ui,sans-serif;color:#a4e7cf;min-height:0;margin-top:3px}
+#escortReadout:empty{display:none}
+@media(max-width:650px){.skill-map{padding:14px 8px}.skill-detail{align-items:stretch;flex-direction:column}.skill-graph{height:560px}}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
   <div style="letter-spacing:4px"><span id="pattern">SPOREHEART</span> · LEVEL <span id="lvl" class="stat">1</span> · SHIELDS <span id="scr" class="stat">1</span></div>
-  <div id="hp-container" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><div id="hp-bar"></div></div><div id="hpReadout"></div><div id="turnReadout">TURN READY</div><div id="attackName" aria-live="off"></div>
+  <div id="hp-container" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><div id="hp-bar"></div></div><div id="hpReadout"></div><div id="turnReadout">TURN READY</div><div id="escortReadout"></div><div id="attackName" aria-live="off"></div>
 </div>
 <button id="openBossMenu" type="button" hidden>Bosses</button>
 <div id="centerMsg" role="dialog" aria-modal="true" aria-label="Boss selection">
@@ -122,7 +144,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div id="bossGrid" aria-label="Choose a boss"></div></div>
     <section id="hangarView" hidden aria-label="Ship hangar">
       <div class="hangar-top"><div class="hangar-preview"><h2 class="hangar-title" id="shipTitle"></h2><canvas id="shipPreview" width="480" height="270" aria-hidden="true"></canvas><div id="shipStats"></div><div id="paintOptions" aria-label="Ship paint"></div></div><div><h2 class="hangar-title">Fleet</h2><div id="shipList"></div></div></div>
-      <h2 class="hangar-title">Upgrade tree</h2><p id="hangarNote">Earn salvage by damaging bosses and clearing levels. Upgrades apply to every ship. Shield tiers 2–3 require corresponding thruster upgrades. Changes apply to the next run.</p><div id="upgradeTree"></div>
+      <h2 class="hangar-title">Upgrade tree</h2><p id="hangarNote">Earn salvage by damaging bosses and clearing levels. Upgrades apply to every ship. Select a connected node to inspect its cost and requirements. Escorts unlock through defense and reactor upgrades. Changes apply to the next run.</p><div id="upgradeTree"></div>
     </section>
   </main>
 </div>
@@ -168,6 +190,8 @@ const UPGRADES=[
  {id:"fire",name:"Reactor",unit:"Firing interval",cost:55,cap:5,step:.12,desc:"Reduce the firing interval by 12% per tier."},
  {id:"turn",name:"Thrusters",unit:"Turn cooldown",cost:40,cap:5,step:.065,desc:"Reverse direction more frequently."},
  {id:"hull",name:"Shielding",unit:"Lives",cost:110,cap:3,step:1,desc:"Add a starting shield."}
+,
+ {id:"escort",name:"Escort fleet",unit:"Escort ships",cost:240,cap:2,step:1,desc:"Unlock defensive wingmen. Each intercepts up to five incoming projectiles in a 2s burst, then recharges for 8s."}
 ];
 const PAINTS=[["Factory",null],["Ice",195],["Gold",42],["Crimson",5],["Verdant",140],["Violet",278]];
 function loadProgress(){
@@ -181,10 +205,14 @@ function saveProgress(){try{localStorage.setItem("orbitBoss.hangar.v1",JSON.stri
 function equippedShip(){return SHIPS.find(s=>s.id===progress.ship)||SHIPS[0]}
 function shipStats(){
     const s=equippedShip(),u=progress.upgrades;
-    return {hull:s.hp+u.hull,damage:s.damage+u.damage*.32,fire:Math.max(.15,s.fire*Math.pow(.88,u.fire)),turn:Math.max(.10,s.turn-u.turn*.065),shape:s.shape,hue:PAINTS[progress.paint][1]??s.hue};
+    return {hull:s.hp+u.hull,damage:s.damage+u.damage*.32,fire:Math.max(.15,s.fire*Math.pow(.88,u.fire)),turn:Math.max(.10,s.turn-u.turn*.065),escorts:u.escort||0,shape:s.shape,hue:PAINTS[progress.paint][1]??s.hue};
 }
 function upgradeCost(u){return Math.round(u.cost*Math.pow(1.65,progress.upgrades[u.id]))}
-function upgradeAvailable(u){return u.id!=="hull"||progress.upgrades.hull===0||progress.upgrades.turn>=progress.upgrades.hull}
+function upgradeAvailable(u){
+    const lv=progress.upgrades[u.id];
+    if(u.id==="escort")return progress.upgrades.hull>=lv+1&&progress.upgrades.fire>=lv+1;
+    return u.id!=="hull"||lv===0||progress.upgrades.turn>=lv;
+}
 function buyUpgrade(id){
     const u=UPGRADES.find(x=>x.id===id);if(!u||progress.upgrades[id]>=u.cap||!upgradeAvailable(u))return false;
     const cost=upgradeCost(u);if(progress.salvage<cost)return false;
@@ -196,6 +224,67 @@ function buyShip(id){
     progress.ship=id;saveProgress();return true;
 }
 let runStats=shipStats(),turnReadyAt=0,runEarned=0,damageSalvage=0;
+const escorts=[],interceptFX=[];
+function resetEscorts(){
+    escorts.length=0;interceptFX.length=0;
+    for(let i=0;i<runStats.escorts;i++)escorts.push({side:i===0?-1:1,mode:"ready",until:0,shots:0,next:0});
+}
+function escortPosition(e){
+    const a=player.ang+e.side*.11;
+    const r=player.r-25*state.scale;
+    return {x:state.cx+Math.cos(a)*r,y:state.cy+Math.sin(a)*r,a};
+}
+function escortTarget(e){
+    const pos=escortPosition(e),r=player.r;
+    let best=null,score=Infinity;
+    for(const b of bullets){
+        if(b.p)continue;
+        const distance=Math.hypot(b.x-pos.x,b.y-pos.y);
+        if(distance>Math.max(58,r*.58))continue;
+        let risk=Infinity;
+        for(let t=0;t<=.95;t+=.095){
+            const a=player.ang+player.dir*player.currentSpeed*t;
+            const x=state.cx+Math.cos(a)*r,y=state.cy+Math.sin(a)*r;
+            risk=Math.min(risk,Math.hypot(b.x+(b.vx||0)*t-x,b.y+(b.vy||0)*t-y));
+        }
+        if(risk>Math.max(25,38*state.scale))continue;
+        const rank=risk+distance*.18;
+        if(rank<score){score=rank;best=b;}
+    }
+    return best;
+}
+function updateEscorts(){
+    const t=state.time;
+    for(let i=interceptFX.length-1;i>=0;i--)if(t>=interceptFX[i].until)interceptFX.splice(i,1);
+    for(const e of escorts){
+        if(e.mode==="burst"&&t>=e.until-1e-8){e.mode="cooldown";e.until+=8;}
+        if(e.mode==="cooldown"&&t>=e.until-1e-8)e.mode="ready";
+        if(e.mode==="cooldown")continue;
+        if(e.mode==="burst"&&(e.shots>=5||t<e.next))continue;
+        const b=escortTarget(e);if(!b)continue;
+        if(e.mode==="ready"){e.mode="burst";e.until=t+2;e.shots=0;}
+        const pos=escortPosition(e);
+        const index=bullets.indexOf(b);if(index<0)continue;
+        bullets.splice(index,1);
+        e.shots++;e.next=t+.36;
+        interceptFX.push({x:pos.x,y:pos.y,tx:b.x,ty:b.y,until:t+.16});
+    }
+}
+function drawEscorts(){
+    for(const e of escorts){
+        const p=escortPosition(e),s=state.scale;
+        drawPlayer(p.x,p.y,p.a+Math.PI,ctx,{shape:1,hue:155},s*.57);
+        ctx.save();ctx.translate(p.x,p.y);
+        ctx.strokeStyle=e.mode==="cooldown"?"#657585":"#8cf2c9";ctx.lineWidth=1.5*s;
+        ctx.beginPath();ctx.arc(0,0,13*s,-Math.PI/2,-Math.PI/2+TAU*(e.mode==="cooldown"?clamp(1-(e.until-state.time)/8,0,1):1));ctx.stroke();ctx.restore();
+    }
+    for(const f of interceptFX){
+        ctx.save();ctx.globalAlpha=clamp((f.until-state.time)/.16,0,1);ctx.strokeStyle="#b4ffe1";ctx.lineWidth=2*state.scale;
+        ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.tx,f.ty);ctx.stroke();
+        ctx.beginPath();ctx.arc(f.tx,f.ty,5*state.scale,0,TAU);ctx.stroke();ctx.restore();
+    }
+}
+
 function earnSalvage(n){n=Math.max(0,Math.floor(n));progress.salvage+=n;runEarned+=n;saveProgress()}
 function turnShip(){
     if(!state.running||state.time+1e-8<turnReadyAt)return false;
@@ -744,7 +833,7 @@ function setMenu(open){
 function startRun(bossId=selectedBoss,mode="endless"){
     state.bossId=bossId;state.lvl=1;state.time=0;state.won=false;state.started=true;state.running=true;
     runMode=mode;runStart=bossId;canResume=false;
-    runStats=shipStats();runEarned=0;damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;shields=runStats.hull;initLevel(false);
+    runStats=shipStats();resetEscorts();runEarned=0;damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;shields=runStats.hull;initLevel(false);
     message.hidden=true;setMenu(false);
 }
 function openMenu(text="",paused=false){
@@ -991,6 +1080,7 @@ function update(dt){
         }
     }
 
+    updateEscorts();
     for(let i=bullets.length-1;i>=0;i--) {
         const b=bullets[i];
         if(!b.p){
@@ -1045,6 +1135,8 @@ function update(dt){
     const hazard=majorHazards[0],hint=hazard?hazard.kind==="late"?" · "+hazard.hint:hazard.kind==="cage"?" · Stay inside the green sector":hazard.kind==="sweep"?" · Keep moving in one direction":hazard.kind==="wave"?" · Find the opening":hazard.kind==="strike"?" · Avoid marked strikes":hazard.kind==="hunter"?" · Watch its turn":hazard.kind==="relay"?" · Reach the lit refuge":hazard.kind==="tiles"?" · Stand in a clear sector":hazard.kind==="chord"?" · Avoid both endpoints":hazard.kind==="crossing"?" · Dodge the crossing body":hazard.kind==="web"?" · Avoid the spreading roots":hazard.kind==="pendulum"?" · Watch the reversal":hazard.kind==="mirror"?" · Avoid your delayed echo":" · Pass the dim creatures":"";
     const label=(hazard?.name||boss.moveName||"")+hint;if(attackHud.textContent!==label)attackHud.textContent=label;
     if(hudCache.hp!==hp||hudCache.maxHp!==boss.maxHp){hudCache.maxHp=boss.maxHp;hudCache.hp=hp;hud.hp.style.width=hp+"%";document.getElementById("hp-container").setAttribute?.("aria-valuenow",String(hp));document.getElementById("hpReadout").textContent=Math.ceil(boss.hp)+" / "+boss.maxHp+" HP"}
+    const escortLabel=escorts.map((e,i)=>"E"+(i+1)+" "+(e.mode==="ready"?"READY":e.mode==="burst"?(5-e.shots)+"/5":Math.max(0,e.until-state.time).toFixed(1)+"s")).join("  ·  ");
+    const escortHud=document.getElementById("escortReadout");if(escortHud.textContent!==escortLabel)escortHud.textContent=escortLabel;
     const turnText=state.time>=turnReadyAt?"TURN READY":"TURN "+Math.max(0,turnReadyAt-state.time).toFixed(1)+"s";const turnEl=document.getElementById("turnReadout");if(turnEl.textContent!==turnText)turnEl.textContent=turnText;
     if(hudCache.lvl!==state.lvl){hudCache.lvl=state.lvl;hud.lvl.innerText=state.lvl}
     if(hudCache.shields!==shields){hudCache.shields=shields;hud.shields.innerText=shields}
@@ -1326,6 +1418,67 @@ function drawPlayer(px,py,ang,renderContext=ctx,stats=runStats,scale=state.scale
     ctx.restore();
 }
 
+let selectedSkill="damage:1";
+function renderSkillTree(){
+    const tree=document.getElementById("upgradeTree");tree.replaceChildren();
+    const legend=document.createElement("div");legend.className="skill-legend";
+    legend.innerHTML='<span><i style="background:#5ac8bd"></i>Unlocked</span><span><i style="background:#a5f5ff"></i>Available</span><span><i style="border:1px dashed #8297a9"></i>Locked</span>';
+    const map=document.createElement("div");map.className="skill-map";map.setAttribute("aria-label","Connected upgrade tree");
+    const graph=document.createElement("div");graph.className="skill-graph";
+    const ns="http://www.w3.org/2000/svg",wires=document.createElementNS(ns,"svg");wires.setAttribute("viewBox","0 0 1000 580");wires.setAttribute("preserveAspectRatio","none");wires.setAttribute("class","skill-wires");wires.setAttribute("aria-hidden","true");graph.append(wires);
+    const root=document.createElement("div");root.className="skill-root";root.textContent="SHIP CORE";graph.append(root);
+    const nodes=[];
+    const cols={damage:11,fire:30.5,turn:50,hull:69.5,escort:89};
+    const symbols={damage:"✦",fire:"ϟ",turn:"↻",hull:"◇",escort:"▲"};
+    for(const u of UPGRADES)for(let tier=1;tier<=u.cap;tier++){
+        const key=u.id+":"+tier,x=cols[u.id],y=u.id==="escort"?31+(tier-1)*32:18+(tier-1)*19;
+        const owned=progress.upgrades[u.id]>=tier;
+        const next=progress.upgrades[u.id]===tier-1;
+        const available=next&&upgradeAvailable(u);
+        const node={key,u,tier,x,y,owned,available};nodes.push(node);
+    }
+    function wire(a,b,on){
+        const el=document.createElementNS(ns,"path");
+        const x1=a.x*10,y1=a.y*5.8,x2=b.x*10,y2=b.y*5.8,mid=(y1+y2)/2;
+        el.setAttribute("d","M"+x1+" "+y1+" V"+mid+" H"+x2+" V"+y2);
+        el.setAttribute("fill","none");el.setAttribute("stroke",on?"#5ac8bd":"#344d63");el.setAttribute("stroke-width",on?"2.5":"1.6");wires.append(el);
+    }
+    for(const n of nodes){
+        const {u,tier}=n,previous=nodes.find(x=>x.key===u.id+":"+(tier-1));
+        if(previous)wire(previous,n,n.owned);
+        else if(u.id!=="escort")wire({x:50,y:4},n,n.owned);
+        if(u.id==="escort"){
+            for(const id of ["hull","fire"])wire(nodes.find(x=>x.key===id+":"+tier),n,n.owned);
+        }
+        if(u.id==="hull"&&tier>1)wire(nodes.find(x=>x.key==="turn:"+(tier-1)),n,n.owned);
+        const btn=document.createElement("button");btn.type="button";btn.className="skill-node "+(n.owned?"owned":n.available?"available":"locked");
+        btn.style.left=n.x+"%";btn.style.top=n.y+"%";btn.dataset.skill=n.key;
+        btn.setAttribute("aria-pressed",String(n.key===selectedSkill));
+        btn.setAttribute("aria-label",u.name+" "+tier+" — "+(n.owned?"Unlocked":n.available?"Available":"Locked"));
+        const icon=document.createElement("span");icon.className="skill-symbol";icon.textContent=symbols[u.id];
+        const text=document.createElement("span");text.textContent=(u.id==="escort"?"Wingman":u.name)+" "+tier;
+        const sub=document.createElement("small");sub.textContent=n.owned?"Unlocked":Math.round(u.cost*Math.pow(1.65,tier-1))+" salvage";text.append(sub);
+        btn.append(icon,text);btn.addEventListener("click",()=>{selectedSkill=n.key;updateDetail()});graph.append(btn);
+    }
+    map.append(graph);const detail=document.createElement("div");detail.className="skill-detail";
+    function updateDetail(){
+        const n=nodes.find(n=>n.key===selectedSkill)||nodes[0],{u,tier}=n;
+        graph.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.skill===n.key)));
+        detail.replaceChildren();const copy=document.createElement("div"),title=document.createElement("h3"),desc=document.createElement("p"),buy=document.createElement("button");
+        title.textContent=(u.id==="escort"?"Wingman":u.name)+" "+tier;
+        let requirement="";
+        if(tier>progress.upgrades[u.id]+1)requirement=" Requires previous tier.";
+        if(u.id==="escort")requirement+=" Requires Shielding "+tier+" and Reactor "+tier+".";
+        if(u.id==="hull"&&tier>1)requirement+=" Requires Thrusters "+(tier-1)+".";
+        desc.textContent=u.desc+requirement;copy.append(title,desc);
+        buy.type="button";buy.className="menu-action primary";buy.disabled=n.owned||!n.available||progress.salvage<upgradeCost(u);
+        buy.textContent=n.owned?"Unlocked":!n.available?"Locked":progress.salvage<upgradeCost(u)?"Need "+(upgradeCost(u)-progress.salvage)+" more salvage":"Unlock · "+upgradeCost(u)+" salvage";
+        buy.addEventListener("click",()=>{if(buyUpgrade(u.id)){const scroll=map.scrollLeft;renderHangar();document.querySelector(".skill-map").scrollLeft=scroll}});
+        detail.append(copy,buy);
+    }
+    updateDetail();tree.append(legend,map,detail);
+}
+
 function renderHangar(){
     const stats=shipStats(),ship=equippedShip();
     document.getElementById("salvageBalance").textContent=progress.salvage.toLocaleString()+" salvage";
@@ -1337,7 +1490,7 @@ function renderHangar(){
     drawPlayer(c.width/2,c.height/2,-Math.PI/2,g,stats,6);
     const stat=document.getElementById("shipStats");
     stat.innerHTML="";
-    for(const [name,value] of [["Shields",stats.hull],["Damage / shot",stats.damage.toFixed(2)],["Fire interval",stats.fire.toFixed(2)+"s"],["Turn cooldown",stats.turn.toFixed(2)+"s"]]){
+    for(const [name,value] of [["Shields",stats.hull],["Damage / shot",stats.damage.toFixed(2)],["Fire interval",stats.fire.toFixed(2)+"s"],["Turn cooldown",stats.turn.toFixed(2)+"s"],["Escorts",stats.escorts+"/2"]]){
         const d=document.createElement("div"),k=document.createElement("small"),v=document.createElement("strong");
         k.textContent=name;v.textContent=value;d.append(k,v);stat.append(d);
     }
@@ -1357,20 +1510,7 @@ function renderHangar(){
         b.setAttribute("aria-pressed",String(i===progress.paint));dot.className="paint-dot";dot.style.backgroundColor="hsl("+(hue??ship.hue)+",70%,65%)";b.append(dot,name);
         b.addEventListener("click",()=>{progress.paint=i;saveProgress();renderHangar()});paints.append(b);
     });
-    const tree=document.getElementById("upgradeTree");tree.replaceChildren();
-    for(const u of UPGRADES){
-        const lv=progress.upgrades[u.id],branch=document.createElement("section");branch.className="upgrade-branch";
-        const title=document.createElement("h3"),desc=document.createElement("p"),nodes=document.createElement("div"),button=document.createElement("button");
-        title.textContent=u.name+" · "+lv+"/"+u.cap;desc.textContent=u.desc;nodes.className="upgrade-nodes";
-        for(let i=1;i<=u.cap;i++){
-            if(i>1){const line=document.createElement("span");line.className="upgrade-link";nodes.append(line)}
-            const n=document.createElement("span");n.className="upgrade-node"+(i<=lv?" on":"");n.textContent=i;nodes.append(n);
-        }
-        const cost=upgradeCost(u),available=upgradeAvailable(u);
-        button.type="button";button.className="menu-action";button.disabled=lv>=u.cap||!available||progress.salvage<cost;
-        button.textContent=lv>=u.cap?"Fully upgraded":!available?"Requires thrusters "+(lv):"Upgrade · "+cost+" salvage";
-        button.addEventListener("click",()=>{if(buyUpgrade(u.id))renderHangar()});branch.append(title,desc,nodes,button);tree.append(branch);
-    }
+    renderSkillTree();
 }
 function showMenuTab(hangar){
     document.getElementById("bossView").hidden=hangar;
@@ -1769,7 +1909,7 @@ function draw(){
     const px = state.cx + Math.cos(player.ang)*player.r, py = state.cy + Math.sin(player.ang)*player.r;
     const lookAngle = Math.atan2(state.cy-py, state.cx-px);
     ctx.strokeStyle="#ffffff18";ctx.beginPath();ctx.arc(state.cx,state.cy,player.r,0,Math.PI*2);ctx.stroke();
-    drawBoss(); drawLasers(); drawOrbitHazards(); drawMajor(); ctx.save();ctx.globalAlpha=invincible>0?.55+.45*Math.abs(Math.sin(state.time*10)):1;drawPlayer(px,py,lookAngle);ctx.restore();
+    drawBoss(); drawLasers(); drawOrbitHazards(); drawMajor(); ctx.save();ctx.globalAlpha=invincible>0?.55+.45*Math.abs(Math.sin(state.time*10)):1;drawPlayer(px,py,lookAngle);ctx.restore();drawEscorts();
     hearts.forEach(h=>drawHeart(state.cx+Math.cos(h.angle)*h.radius,state.cy+Math.sin(h.angle)*h.radius,h.phase==="hold"?1+.12*Math.sin(state.time*8):.85));
     bullets.forEach(b=>{if(!b.p)drawEnemyProjectile(b);});
     ctx.beginPath(); bullets.forEach(b => { if(b.p){ const r=state.mobile?2:3;ctx.moveTo(b.x+r,b.y);ctx.arc(b.x,b.y,r,0,7); }});
