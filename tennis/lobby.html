@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8ed8f4">
+  <title>Game Yard | Rod Space</title>
+  <link rel="stylesheet" href="lobby.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="../index.html" aria-label="Back to Rod Space">← <span>Rod Space</span></a>
+    <a class="wordmark" href="lobby.html" aria-label="Game Yard home"><span class="mark-ball" aria-hidden="true"></span>GAME YARD</a>
+    <span class="top-note">MOVE TO PLAY</span>
+  </header>
+
+  <main class="yard-shell">
+    <section class="yard-intro" aria-labelledby="page-title">
+      <p class="handwritten">Your camera is the controller</p>
+      <h1 id="page-title">Game Yard</h1>
+      <p class="intro-copy">A little space to play. Start with a rally, then see where the games take us.</p>
+    </section>
+
+    <section class="court-scene" aria-label="Tennis court illustration">
+      <div class="sun-disc" aria-hidden="true"></div>
+      <div class="cloud cloud-one" aria-hidden="true"></div>
+      <div class="cloud cloud-two" aria-hidden="true"></div>
+      <div class="hill hill-back" aria-hidden="true"></div>
+      <div class="hill hill-front" aria-hidden="true"></div>
+      <div class="court-mark court-arc" aria-hidden="true"></div>
+      <div class="court-mark court-circle" aria-hidden="true"></div>
+      <svg class="yard-player" viewBox="0 0 310 420" role="img" aria-labelledby="player-title player-desc">
+        <title id="player-title">Game Yard tennis player</title>
+        <desc id="player-desc">A cheerful player in a green shirt holding a yellow racket on the court.</desc>
+        <ellipse cx="156" cy="400" rx="103" ry="15" fill="#174f48" opacity=".18"/>
+        <path d="M90 254 73 345q-4 22 17 26l27-1 35-90z" fill="#f5bb78" stroke="#173c43" stroke-width="8" stroke-linejoin="round"/>
+        <path d="m155 276 12 70q4 21 24 22l27-3q17-2 12-19l-26-96z" fill="#f5bb78" stroke="#173c43" stroke-width="8" stroke-linejoin="round"/>
+        <path d="m82 356 44-1 7 28q2 11-10 13l-57 2q-15 0-10-12zM181 357l48-4 19 23q8 11-5 17l-51 9q-13 2-17-12z" fill="#fff1d2" stroke="#173c43" stroke-width="8" stroke-linejoin="round"/>
+        <path d="m70 159 32-19 87 4 39 30-10 92q-44 24-128 8l-24-9z" fill="#1e7565" stroke="#173c43" stroke-width="9" stroke-linejoin="round"/>
+        <path d="m75 168-40 48q-12 15 2 28l44 29 18-21-26-25 34-34z" fill="#f5bb78" stroke="#173c43" stroke-width="8" stroke-linejoin="round"/>
+        <path d="m209 165 29 47q11 18-4 30l-32 24-17-21 18-22-25-37z" fill="#f5bb78" stroke="#173c43" stroke-width="8" stroke-linejoin="round"/>
+        <path d="m184 235 44-18 17 28-45 27z" fill="#173c43"/>
+        <path d="m236 222 35-45" stroke="#f2c83f" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="286" cy="155" rx="31" ry="42" transform="rotate(32 286 155)" fill="none" stroke="#f2c83f" stroke-width="9"/>
+        <path d="m263 133 45 45m-52-28 46 46" stroke="#fff1d2" stroke-width="2" opacity=".85"/>
+        <path d="M112 108q6-39 49-41 45 0 49 45l-10 56-83-7z" fill="#f5bb78" stroke="#173c43" stroke-width="8"/>
+        <path d="M99 117Q71 72 112 39q19-16 51-11 38-20 57 16 21 41-15 70l-10-33q-18 12-34 7-24 0-45 23z" fill="#3e344c" stroke="#173c43" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M118 109q14-7 25 0m34 0q13-7 24 0" fill="none" stroke="#173c43" stroke-width="6" stroke-linecap="round"/>
+        <path d="M151 132q12 11 25-1" fill="none" stroke="#a64942" stroke-width="5" stroke-linecap="round"/>
+        <path d="m101 76 16-14m38-33 10 18m46 2 12 17m-92-28 3 19" stroke="#f2c83f" stroke-width="8" stroke-linecap="round"/>
+        <path d="M112 165q44 18 92 0" fill="none" stroke="#a6d7a4" stroke-width="8"/>
+      </svg>
+      <div class="scene-caption"><span>01</span> FIRST UP: TENNIS</div>
+    </section>
+
+    <section class="play-panel" aria-labelledby="game-title">
+      <div class="selected-game">
+        <div class="game-icon" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><path d="m17 53 24-24" stroke="#f7d34d" stroke-width="8" stroke-linecap="round"/><ellipse cx="56" cy="22" rx="12" ry="17" transform="rotate(42 56 22)" fill="none" stroke="#f7d34d" stroke-width="6"/><path d="m47 12 18 19m-23-8 17 18" stroke="#fff2ce" stroke-width="1.7"/><circle cx="23" cy="59" r="11" fill="#fff2ce"/><path d="M17 53q8 4 12 12" fill="none" stroke="#77bf61" stroke-width="3"/></svg>
+        </div>
+        <div>
+          <p class="game-kicker">THE FIRST GAME</p>
+          <h2 id="game-title">Tennis</h2>
+          <p>Reach from your chest. Swing when the ball comes close.</p>
+        </div>
+        <span class="game-number">01</span>
+      </div>
+
+      <fieldset class="mode-picker">
+        <legend>Choose your court</legend>
+        <div class="mode-options">
+          <button type="button" class="mode-choice is-selected" data-mode="practice" aria-pressed="true">
+            <span class="mode-name">Practice</span><span class="mode-detail">1 player · ball machine</span>
+          </button>
+          <button type="button" class="mode-choice" data-mode="match" aria-pressed="false">
+            <span class="mode-name">Match</span><span class="mode-detail">2 players · same camera</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <div class="play-footer">
+        <p class="camera-note"><span class="camera-dot" aria-hidden="true"></span> Mac camera · no phone or controller</p>
+        <button class="play-button" id="playButton" type="button">PLAY TENNIS <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <details class="setup-help">
+      <summary>Make room for a rally</summary>
+      <p>Set your MacBook a few steps back so your shoulders and hands stay in view. Face a light source, not a bright window behind you. For a match, one player stands in each half of the camera view.</p>
+    </details>
+  </main>
+  <script src="lobby.js"></script>
+</body>
+</html>

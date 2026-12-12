@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183530">
+  <title>Tennis | Game Yard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="broadcast.css?v=4">
+  <link rel="stylesheet" href="camera.css">
+</head>
+<body class="camera-game">
+  <canvas id="courtCanvas" aria-label="Tennis court"></canvas>
+  <canvas id="court3D" aria-hidden="true"></canvas>
+
+  <header class="game-topbar">
+    <a class="yard-link" href="lobby.html"><span aria-hidden="true">‹</span> GAME YARD <b>/</b> TENNIS</a>
+    <div class="match-score" aria-label="Match score">
+      <span class="score-person"><i class="score-dot p1-dot" aria-hidden="true"></i><span id="scoreName1">PLAYER 1</span><strong id="score1">0</strong></span>
+      <span class="score-divider" aria-hidden="true">:</span>
+      <span class="score-person"><strong id="score2">0</strong><span id="scoreName2">PLAYER 2</span><i class="score-dot p2-dot" aria-hidden="true"></i></span>
+    </div>
+    <button class="hud-button" id="pauseButton" type="button" disabled>Pause</button>
+  </header>
+
+  <div class="live-banner" id="liveBanner">
+    <p class="live-hint" id="liveHint" role="status" aria-live="polite">Camera is off</p>
+    <button class="retry-camera" id="retryCameraButton" type="button" hidden>Retry camera</button>
+  </div>
+  <aside class="camera-preview" id="previewFrame" hidden aria-label="Mirrored camera view">
+    <video id="cameraPreview" width="640" height="480" autoplay muted playsinline aria-label="Live camera preview"></video>
+    <div class="preview-zones" aria-hidden="true"><span>PLAYER 1</span><span>PLAYER 2</span></div>
+    <span class="preview-state" id="previewState">CAMERA ON</span>
+  </aside>
+  <div class="performance-readout" id="performanceReadout" hidden aria-live="off"></div>
+
+  <dialog class="setup-dialog" id="setupDialog" aria-labelledby="dialogTitle" aria-describedby="dialogCopy">
+    <button class="dialog-close" id="closeDialog" type="button" aria-label="Close and return to Game Yard">×</button>
+    <p class="dialog-kicker" id="dialogKicker">GAME YARD · TENNIS</p>
+    <h1 id="dialogTitle">Get in frame.</h1>
+    <p id="dialogCopy">Stand back so your shoulders and hands are visible. Hold one hand near your chest while the game finds your position.</p>
+    <div class="zones-guide" id="zonesGuide">
+      <div><span class="zone-number">1</span><strong>Player 1</strong><span>Stand in the left half.</span></div>
+      <div id="secondZone"><span class="zone-number">2</span><strong>Player 2</strong><span>Stand in the right half.</span></div>
+    </div>
+    <p class="lighting-tip">Face a light source. A bright window behind you makes tracking harder.</p>
+    <ul class="ready-list" aria-label="Player tracking status">
+      <li id="playerOneState"><span class="ready-mark" aria-hidden="true"></span><span>Player 1: waiting in the left zone</span></li>
+      <li id="playerTwoState"><span class="ready-mark" aria-hidden="true"></span><span>Player 2: waiting in the right zone</span></li>
+    </ul>
+    <p class="camera-message" id="cameraMessage" role="status" aria-live="polite">Your camera starts only when you tap below. Video is processed on this device.</p>
+    <div class="dialog-actions">
+      <button class="start-camera-button" id="cameraButton" type="button">Start camera</button>
+      <button class="start-game-button" id="startGameButton" type="button" disabled hidden>Start practice</button>
+      <a class="back-to-yard" id="backLink" href="lobby.html">Back to Game Yard</a>
+    </div>
+  </dialog>
+
+  <script src="../assets/vendor/three-r128.min.js"></script>
+  <script src="court-3d.js"></script>
+  <script src="audio.js"></script>
+  <script src="tennis.js"></script>
+  <script src="camera-controller.js"></script>
+</body>
+</html>

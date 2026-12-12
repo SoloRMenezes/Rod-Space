@@ -46,6 +46,12 @@
       return{root,arm,legs};
     }
     const people={1:player(0x187e91),2:player(0xc15b3e)};
+    const ballMachine=new T.Group();scene.add(ballMachine);ballMachine.position.set(0,0,13.2);
+    box(ballMachine,.86,.72,.72,0,.62,0,0xe6bf3d);
+    box(ballMachine,1.08,.12,.88,0,.22,0,0x263839);
+    for(const x of [-.42,.42]){const wheel=new T.Mesh(new T.CylinderGeometry(.14,.14,.12,16),material(0x263839));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.16,0);wheel.castShadow=true;ballMachine.add(wheel)}
+    const launcher=new T.Mesh(new T.CylinderGeometry(.15,.23,.62,16),material(0x193d43));launcher.position.set(0,1.13,-.29);launcher.rotation.x=-Math.PI/2;launcher.castShadow=true;ballMachine.add(launcher);
+    sphere(ballMachine,.13,0,1.17,-.55,0xd5ee45);
     const ball=sphere(scene,.105,0,1,0,0xd5ee45);
     let surface='',oldW=0,oldH=0;
     function draw(){
@@ -55,7 +61,8 @@
       const ratio=w/h;const back=ratio<.85?35:28;
       camera.position.set(game.camX*.4,ratio<.85?20:14,-back);
       camera.lookAt(0,0,ratio<.85?0:1.5);
-      for(const slot of [1,2]){const p=game.players[slot],m=people[slot];m.root.position.set(p.x,0,p.y);m.root.rotation.y=slot===1?Math.PI:0;const swing=Math.sin(Math.PI*Math.max(0,p.swingAnim));m.arm.rotation.z=-.65-p.swingDir*swing*1.75;m.arm.rotation.x=swing*.8;m.legs.forEach((l,i)=>l.rotation.x=Math.sin(performance.now()*.012+i*Math.PI)*Math.min(.4,Math.abs(p.vx||0)*.05))}
+      people[2].root.visible=game.mode!=="practice";ballMachine.visible=game.mode==="practice";
+      for(const slot of [1,2]){const p=game.players[slot],m=people[slot];if(slot===2&&game.mode==="practice")continue;m.root.position.set(p.x,0,p.y);m.root.rotation.y=slot===1?Math.PI:0;const swing=Math.sin(Math.PI*Math.max(0,p.swingAnim));m.arm.rotation.z=-.65-p.swingDir*swing*1.75;m.arm.rotation.x=swing*.8;m.legs.forEach((l,i)=>l.rotation.x=Math.sin(performance.now()*.012+i*Math.PI)*Math.min(.4,Math.abs(p.vx||0)*.05))}
       ball.position.set(game.ball.x,Math.max(.105,game.ball.z),game.ball.y);
       renderer.render(scene,camera);
     }

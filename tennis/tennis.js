@@ -84,7 +84,7 @@
       this.cb = callbacks;
 
       this.surfaceKey = "hard";
-      this.mode = "ai"; // "ai" | "pvp"
+      this.mode = "ai"; // "ai" | "pvp" | "practice"
       this.aiLevel = "pro";
       this.targetGames = 3; // First to 3 games wins set
       this.autoFootwork = true;
@@ -192,9 +192,11 @@
     }
 
     setMode(mode) {
-      this.mode = mode === "pvp" ? "pvp" : "ai";
+      this.mode = ["pvp", "practice"].includes(mode) ? mode : "ai";
       if (!this.players[2].connected && this.mode === "ai") {
         this.players[2].name = `CPU (${this.aiLevel.toUpperCase()})`;
+      } else if (this.mode === "practice") {
+        this.players[2].name = "Ball Machine";
       } else if (this.players[2].connected) {
         // Keep connected phone name
       } else {
@@ -255,6 +257,7 @@
     }
 
     _setupServe() {
+      if (this.mode === "practice") this.score.server = 2;
       for(const p of Object.values(this.players)){p.hitCooldown=0;p.pendingSwing=null;p.swingBufferTimer=0;p.swingAnim=0;p.moveInput=0;p.moveDepth=0;p.vx=p.vy=0;}
       const srv = this.score.server;
       const rcv = srv === 1 ? 2 : 1;
@@ -560,6 +563,18 @@
       this._updatePlayers(dt);
 
       if (this.phase === "awaiting_serve") {
+        if (this.mode === "practice" && this.score.server === 2) {
+          this.aiServeTimer -= dt;
+          if (this.aiServeTimer <= 0) {
+            this.aiServeTimer = 1.15 + Math.random() * 0.3;
+            this.handleInputSwing(2, {
+              power: 0.72 + Math.random() * 0.22,
+              angle: (Math.random() - 0.5) * 0.74,
+              spin: 0.12,
+              kind: "serve",
+            });
+          }
+        }
         // AI auto-serves
         if (this.mode === "ai" && this.score.server === 2 && !this.players[2].connected) {
           this.aiServeTimer -= dt;
@@ -625,7 +640,7 @@
         }
 
         if (this.phase === "toss" || (this.phase === "awaiting_serve" && !p.joystickMode)) continue;
-        if (slot === 2 && this.mode === "ai" && !p.connected) continue;
+        if (slot === 2 && (this.mode === "practice" || (this.mode === "ai" && !p.connected))) continue;
 
         if(p.joystickMode && performance.now()-p.joystickUpdated>(p.joystickTimeout||550)){p.moveInput=p.moveDepth=0;p.vx=p.vy=0;}
         const keyDir = p.connected ? 0 : (slot === 1 ? p1KeyMove : p2KeyMove);
