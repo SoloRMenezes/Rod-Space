@@ -99,10 +99,10 @@ dialog{width:min(390px,calc(100% - 32px));padding:25px;border:3px solid var(--in
   .profile-card{font-size:clamp(17px,1.9vw,24px)}
   .mode{font-size:clamp(15px,1.7vw,22px)}
   .guides{top:32%;gap:clamp(10px,1.8vh,14px)}
-  .guides .side{width:clamp(68px,7vw,90px)}
+  .guides .side{width:clamp(68px,6.6vw,84px)}
   .social-guides{top:39%;gap:clamp(16px,3.2vh,26px)}
-  .social-guides .side{width:clamp(72px,7.2vw,92px)}
-  .game-dock{width:min(43vw,550px);bottom:18px}
+  .social-guides .side{width:clamp(72px,6.7vw,86px)}
+  .game-dock{width:min(42vw,520px);bottom:18px}
   .game-option,.play{min-height:64px}
   .game-option b{font-size:clamp(15px,1.5vw,20px)}
   .game-option small{font-size:clamp(9px,.8vw,11px)}
