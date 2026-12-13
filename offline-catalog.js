@@ -780,8 +780,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 15303,
-        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
+        "bytes": 23431,
+        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
       },
       {
         "path": "tennis/host.js",
@@ -810,13 +810,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 14593,
-        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
+        "bytes": 15545,
+        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 12392,
-        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+        "bytes": 14876,
+        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
       },
       {
         "path": "tennis/model-face.js",
@@ -1459,8 +1459,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 142336333,
-    "version": "2bb900bf46530b34"
+    "bytes": 142347897,
+    "version": "9ce72e57826776dd"
   },
   "headsup": {
     "name": "Heads Up",
@@ -3929,8 +3929,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 15303,
-        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
+        "bytes": 23431,
+        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
       },
       {
         "path": "tennis/host.js",
@@ -3959,13 +3959,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 14593,
-        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
+        "bytes": 15545,
+        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 12392,
-        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+        "bytes": 14876,
+        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
       },
       {
         "path": "tennis/model-face.js",
@@ -4608,8 +4608,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 142399469,
-    "version": "773c7d91501e3d3d"
+    "bytes": 142411033,
+    "version": "607ff3f246b2a8af"
   },
   "shit-spiral": {
     "name": "Shit Spiral",
@@ -5674,8 +5674,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/home-polish.css",
-        "bytes": 15303,
-        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
+        "bytes": 23431,
+        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
       },
       {
         "path": "Tennis/host.js",
@@ -5704,13 +5704,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/lobby.html",
-        "bytes": 14593,
-        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
+        "bytes": 15545,
+        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
       },
       {
         "path": "Tennis/lobby.js",
-        "bytes": 12392,
-        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+        "bytes": 14876,
+        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
       },
       {
         "path": "Tennis/model-face.js",
@@ -13420,7 +13420,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 703624,
-        "sha256": "af10ebede663489827d3f79398f82d7183dedf2a0a0684e8cc811b43dec48577"
+        "sha256": "c8b4672382e5ec1a4db7b89d3b8b6d41342429a9c62062abce604a648bb7049d"
       },
       {
         "path": "offline.js",
@@ -13675,7 +13675,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9897,
-        "sha256": "0eef2c748617427d0294ed49f53faba272d51f6379ebe02dba763595c5af420c"
+        "sha256": "29e2d4c4ae41d4290c057fe13627b3e68d493f7a639579d39ac97b2d14c22475"
       },
       {
         "path": "tennis/art/avatar-motions.outfit.stream.webp",
@@ -14404,8 +14404,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 15303,
-        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
+        "bytes": 23431,
+        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
       },
       {
         "path": "tennis/host.js",
@@ -14434,13 +14434,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 14593,
-        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
+        "bytes": 15545,
+        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 12392,
-        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+        "bytes": 14876,
+        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
       },
       {
         "path": "tennis/model-face.js",
@@ -15153,8 +15153,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 609065967,
-    "version": "c2d5f45fec4124e5"
+    "bytes": 609089095,
+    "version": "c773216692af140b"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -16595,8 +16595,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/home-polish.css",
-        "bytes": 15303,
-        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
+        "bytes": 23431,
+        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
       },
       {
         "path": "Tennis/host.js",
@@ -16625,13 +16625,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/lobby.html",
-        "bytes": 14593,
-        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
+        "bytes": 15545,
+        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
       },
       {
         "path": "Tennis/lobby.js",
-        "bytes": 12392,
-        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+        "bytes": 14876,
+        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
       },
       {
         "path": "Tennis/model-face.js",
@@ -18060,8 +18060,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 15303,
-        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
+        "bytes": 23431,
+        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
       },
       {
         "path": "tennis/lobby.css",
@@ -18070,13 +18070,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 14593,
-        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
+        "bytes": 15545,
+        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 12392,
-        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+        "bytes": 14876,
+        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
       },
       {
         "path": "tennis/model-face.js",
@@ -18124,8 +18124,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
       }
     ],
-    "bytes": 171927107,
-    "version": "1224d28674b6f71b"
+    "bytes": 171950235,
+    "version": "bfbb3eaf2f6b0f78"
   },
   "sidequests": {
     "name": "Side Quests",

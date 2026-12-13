@@ -61,6 +61,8 @@ import { characters, skins } from './character-catalog.js';
     $('#splitButton').setAttribute('aria-label', pair ? 'Switch back to single player' : 'Split screen: two players on this screen');
     $('#splitButton').innerHTML = pair ? '<span class="solo-label">Switch back to<br>single player</span>' : '<img class="mode-art" src="art/split-two-v1.webp" alt="" width="160" height="140"><img class="mode-word" src="art/word-split-screen-v2-w.webp" alt="Split screen" width="420" height="70">';
     for (const button of document.querySelectorAll('button[data-mode]')) button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+    $('#gameSoloTab').setAttribute('aria-pressed',String(mode!=='match'));
+    $('#gamePlayersTab').setAttribute('aria-pressed',String(mode==='match'));
     $('#modeMenu').close();
     window.dispatchEvent(new CustomEvent('yard-mode',{detail:mode}));
   }
@@ -80,7 +82,24 @@ import { characters, skins } from './character-catalog.js';
     $('#gameMenu').close();
     window.dispatchEvent(new CustomEvent('yard-game',{detail:game}));
   }
+  function showGamePicker(){
+    const dialog=$('#gameMenu');dialog.classList.add('game-picker');
+    $('#gameSoloTab').setAttribute('aria-pressed',String(mode!=='match'));
+    $('#gamePlayersTab').setAttribute('aria-pressed',String(mode==='match'));
+    for(const card of dialog.querySelectorAll('[data-pick-game]'))card.classList.toggle('selected',card.dataset.pickGame===game);
+    dialog.showModal();
+  }
+  function showTwoPlayerGuide(){
+    const dialog=$('#guide');dialog.classList.add('two-player-guide');
+    $('#guideTitle').textContent='2 Players';
+    $('#guideBody').innerHTML='Two of you, one camera. You both play on this device, standing side by side in front of the same camera.<br><br>You’ll need a friend right next to you, and room for both of you to move.';
+    $('#guideAction').textContent='Got it';dialog.showModal();
+  }
   function openPanel(name) {
+    if(name==='profile') {
+      const progress=state.launches%3;
+      show('Profile',`<section class="profile-progress"><div class="profile-summary"><img src="art/${characters.find(c=>c.id===skins.find(s=>s.id===state.skin)?.character)?.icon||'stream-icon.webp'}" alt=""><div><h3>Solormenezes</h3><b>Level 1</b><span>${state.launches?`${Math.min(state.launches,7)}-day activity`:'New player'}</span></div></div><div class="mp-bar"><i style="width:${Math.round(progress/3*100)}%"></i><b>${progress}/3 games</b></div><p>${3-progress} game${3-progress===1?'':'s'} to your next level</p><h3>How to earn progress</h3>${[['Rail Runner','Every metre you run, and every jump and roll','About 18 MP'],['Boxing','Every punch you land, and more for a counter','About 17 MP'],['Moon Jump','Every hop','About 15 MP'],['Flappy Arms','Every pipe you flap past','About 9 MP'],['Tennis','Every ball you hit back','About 8 MP']].map(([g,d,v])=>`<div class="progress-row"><b>${g}</b><span>${d}</span><strong>${v}<small>a game</small></strong></div>`).join('')}</section>`);return;
+    }
     if(name==='store'||name==='locker'){previewSkin=state.skin;wardrobe(name);}
     if(name==='coins') {
       const today=new Date().toLocaleDateString('en-CA');
@@ -93,9 +112,11 @@ import { characters, skins } from './character-catalog.js';
     if(name==='settings') show('Menu',`<div class="panel-actions">${action('Choose game','games')}${action('Game mode','modes')}${action('Camera setup','camera')}<a class="panel-action" href="../index.html">Rod Space</a></div>`);
     if(name==='camera') show('Camera setup','<p>Prop up your screen and step back until your hands and shoulders fit in view. Face a light source. Your camera starts only after you select Play and Start camera.</p>');
   }
-  $('#splitButton').addEventListener('click',()=>chooseMode(mode==='match'?'practice':'match'));
+  $('#splitButton').addEventListener('click',()=>{if(mode==='match')chooseMode('practice');else showTwoPlayerGuide();});
   $('#joinSlot').addEventListener('click',()=>chooseMode('match'));
-  $('#gamePicker').addEventListener('click',()=>$('#gameMenu').showModal());
+  $('#gamePicker').addEventListener('click',showGamePicker);
+  $('#gameSoloTab').addEventListener('click',()=>chooseMode('practice'));
+  $('#gamePlayersTab').addEventListener('click',()=>mode==='match'?chooseMode('match'):showTwoPlayerGuide());
   for(const button of document.querySelectorAll('[data-pick-game]')) button.addEventListener('click',()=>chooseGame(button.dataset.pickGame));
   for(const button of document.querySelectorAll('button[data-mode]')) button.addEventListener('click',()=>chooseMode(button.dataset.mode));
   for(const button of document.querySelectorAll('[data-panel]')) button.addEventListener('click',()=>openPanel(button.dataset.panel));
@@ -118,8 +139,8 @@ import { characters, skins } from './character-catalog.js';
     if(kind==='coins')openPanel('coins');
     if(kind==='daily') {const today=new Date().toLocaleDateString('en-CA');if(state.daily!==today){state.daily=today;state.coins+=200;save();}openPanel('coins');}
     if(kind?.startsWith('claim-')) {const id=kind.slice(6),target=id==='first'?1:3;if(state.launches>=target&&!state.claims.includes(id)){state.claims.push(id);state.coins+=id==='first'?50:100;save();}openPanel('missions');}
-    if(kind==='party'||kind==='local'){chooseGame('tennis');chooseMode(kind==='local'||mode!=='match'?'match':'practice');panel.close();}
-    if(kind==='games'){panel.close();$('#gameMenu').showModal();}
+    if(kind==='party'||kind==='local'){chooseGame('tennis');panel.close();mode==='match'?chooseMode('practice'):showTwoPlayerGuide();}
+    if(kind==='games'){panel.close();showGamePicker();}
     if(kind==='modes'){panel.close();$('#modeMenu').showModal();}
     if(kind==='camera')openPanel('camera');
     if(kind==='copy'||kind==='share') {
@@ -127,6 +148,8 @@ import { characters, skins } from './character-catalog.js';
       try {if(kind==='share'&&navigator.share)await navigator.share({title:'Game Yard',url:url.href});else{await navigator.clipboard.writeText(url.href);toast('Game Yard link copied.');}}catch(error){if(error.name!=='AbortError')toast('Could not share. Open Game Yard in your browser and copy its address.');}
     }
   });
+  $('#profileCard').addEventListener('click',()=>openPanel('profile'));
+  $('#guideAction').addEventListener('click',()=>{const dialog=$('#guide');dialog.close();if(dialog.classList.contains('two-player-guide'))chooseMode('match');});
   $('#playButton').addEventListener('click',()=>{state.launches++;save();location.assign(game==='tennis'?'camera.html?mode='+mode:'../beat-saber/play.html');});
   save();equip();chooseGame(state.game);chooseMode(game === 'tennis' && initialMode === 'match' ? 'match' : 'practice');
 })();
