@@ -9714,8 +9714,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 455370,
-        "sha256": "5cc48661a3190175f0070088b0d39b8d1476f5accf4f54894f43ac6224c52a3e"
+        "bytes": 455371,
+        "sha256": "da1fae09a59128c9ebec46eedebecea736ea64a1b4f2297e63a0aebab4726ba1"
       },
       {
         "path": "offline.js",
@@ -9965,7 +9965,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "eeb01403d1601e7b9353eeca7901f2db47fc750881d9cf1f7b70508a491df175"
+        "sha256": "137eede76146c9a5f9fd81f4b9a91ef793ce9935e38a9d0f36a49948aa3f51a5"
       },
       {
         "path": "tennis/audio.js",
@@ -10223,13 +10223,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-<<<<<<< HEAD
-    "bytes": 379816106,
-    "version": "4b4c6a7414f08de1"
-=======
-    "bytes": 380283339,
-    "version": "3d712753d950c4cf"
->>>>>>> origin/main
+    "bytes": 379824651,
+    "version": "72e2f1efe25ddff9"
   },
   "would-you-rather": {
     "name": "Would You Rather",
