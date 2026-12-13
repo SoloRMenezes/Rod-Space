@@ -9,6 +9,21 @@ self.OFFLINE_CATALOG = {
         "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
       },
       {
+        "path": "assets/vendor/three160/loaders/GLTFLoader.js",
+        "bytes": 108535,
+        "sha256": "0fec32c41d0cd912f38ccfcd87b003f83e984c22ed3ac54aaa73d91cc1a418a5"
+      },
+      {
+        "path": "assets/vendor/three160/three.module.js",
+        "bytes": 1272971,
+        "sha256": "505fa5d00047c76ecfc8947c67c82922508b263e76f9b25e64948130e783b0a2"
+      },
+      {
+        "path": "assets/vendor/three160/utils/BufferGeometryUtils.js",
+        "bytes": 31919,
+        "sha256": "6f7a59439dd3f4399b25e9214aef65e5969422ed467083f406272b9b1fcef48c"
+      },
+      {
         "path": "beat-saber/game-core.js",
         "bytes": 919,
         "sha256": "f97cbe5d911caf17ec3efb437fe626e80f240cad0df1306b116d4321d8625219"
@@ -59,9 +74,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "56b9c3dd8fe4ef3edadb3791061f12cc1408c5210598025e2724d0bb63519687"
       },
       {
+        "path": "tennis/art/court-icon.webp",
+        "bytes": 67612,
+        "sha256": "4252991e528b03c232dd6dfcda2933f15db894a103e391728d4f65cabad44e40"
+      },
+      {
         "path": "tennis/art/friends-v2.webp",
         "bytes": 68770,
         "sha256": "6a10925af36d28a88d38c5776b3c07718f6c130afcc458638d3c093cbd64fa30"
+      },
+      {
+        "path": "tennis/art/jay-icon.webp",
+        "bytes": 61752,
+        "sha256": "711ce85dc7a0ccdd8d3d9fc7a6644d93ab876c891bc40c4343e483ebde3d6617"
       },
       {
         "path": "tennis/art/league-v2.webp",
@@ -72,6 +97,11 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/locker-v2.webp",
         "bytes": 15494,
         "sha256": "178860dd3e9495b4bf68adc1fbcf80fac795311c71857bb68c414299289a2384"
+      },
+      {
+        "path": "tennis/art/luna-icon.webp",
+        "bytes": 57638,
+        "sha256": "17a93443b4213ca5d27dda1b44b7490094745d4911663d5fab05d0a9af5eb9e9"
       },
       {
         "path": "tennis/art/missions-v2.webp",
@@ -104,9 +134,149 @@ self.OFFLINE_CATALOG = {
         "sha256": "e06a634e5635a808434d11accef6bbe4e0ad22780e735de902a03e3a8d741b5c"
       },
       {
+        "path": "tennis/art/motions.outfit.court.webp",
+        "bytes": 25338,
+        "sha256": "e41538a8e6bdd40b6661a2edf5c769a62b8c975c1c88678056595432b20165ed"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_after_hours.webp",
+        "bytes": 22768,
+        "sha256": "92312184ee84dece7467a1f92e222655f039924b230a371af3b718ee11c2dca0"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_charcoal.webp",
+        "bytes": 22366,
+        "sha256": "c8b229bd1584a3db6541a2b66805ed9b849e12d98aed9729fff561840868dfe3"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_patchwork_denim.webp",
+        "bytes": 26264,
+        "sha256": "ae73df1decb56d2456acd065577f449ab43eb4430e5ff6f9df5ebb430ab5f3d4"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_porcelain_club.webp",
+        "bytes": 23890,
+        "sha256": "52c81f60d0c419a822c0d36d492c9cf7417829286eaa342077a9e019e2d9b967"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_retro.webp",
+        "bytes": 27094,
+        "sha256": "03942d0bf82762b3f4a60e6607cb5f940b92b19e5610c46c00df02e0cd92a2bb"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay.webp",
+        "bytes": 30456,
+        "sha256": "ee6b43f96824dd574ba9f9638e05b4f538cff8ee2427f9c59556be408d30069b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_after_hours.webp",
+        "bytes": 26770,
+        "sha256": "b86f55221c1c3d6f859fec3bfaf55da271eba11fba3bd677530f957c2a56035b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_charcoal.webp",
+        "bytes": 22594,
+        "sha256": "35619172dc3542aecea3a784c93e21bafedb38b24f99d1b97214945caf4c9401"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_patchwork_denim.webp",
+        "bytes": 31898,
+        "sha256": "944a4521fc53c5f02d01b8162fa074f13f197efc7bafbb8f3c2b9ab74b902597"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_porcelain_club.webp",
+        "bytes": 27032,
+        "sha256": "a5442f8c484feebd3950fce61c5682e4dad351f4b869740ee52d6b4110c12859"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_retro.webp",
+        "bytes": 33072,
+        "sha256": "38d91a199f4a38c243e109969df91b272ee01709e7152e6f56dfee8fc5720c26"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna.webp",
+        "bytes": 29632,
+        "sha256": "b3ff095056f895ef715894fbb1a1618f97674b588ec50f5592a394f8aaa574c2"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_after_hours.webp",
+        "bytes": 25910,
+        "sha256": "2e4fbe66d93261b3bb9e3eb7c165413cf502db51244d82088010b24553fb0c35"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_charcoal.webp",
+        "bytes": 23740,
+        "sha256": "400b2fa776bc2fef724511ca875af66453415aac1b2efbf9dd219258101ef3c9"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_patchwork_denim.webp",
+        "bytes": 32990,
+        "sha256": "d69db8160ec9b1458dc8020a071f0e17e4a1959c8a49f9a6137b0d77c6309c01"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_porcelain_club.webp",
+        "bytes": 29058,
+        "sha256": "5d75cbc344fc425c3040a7c2b1fe4b89e60045e5f06e47d22cb841d14cca8fab"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_retro.webp",
+        "bytes": 30896,
+        "sha256": "45d892b1a37202c4a4747976d42cb2f985d2800c447522f8b402f9036c1ae6a3"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex.webp",
+        "bytes": 27986,
+        "sha256": "21dcbb8905d63e7f8da97cf22b705ce8d6c0058a5746213c61d0094bb0d38b2e"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_after_hours.webp",
+        "bytes": 24760,
+        "sha256": "1cff731266c37640bb3ea8ff9abd8f4bee41ee29b0b280e25e9151feb69d01c6"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_charcoal.webp",
+        "bytes": 19884,
+        "sha256": "e074c6867dfc998292203fb1df67b1e3b7755ca99f7413317a6b659a86081218"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_patchwork_denim.webp",
+        "bytes": 30958,
+        "sha256": "0bd80056693ccc95311f5923a74f7b653f1288e744d04f38c2ec331249ad4cb2"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_porcelain_club.webp",
+        "bytes": 25704,
+        "sha256": "65a29fd0c7466c2a3063c8f7d7af4516ec19ba1d11b577b81cbcd5389edb58c7"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_retro.webp",
+        "bytes": 30194,
+        "sha256": "fdf1b48762141d53e88a3d4e90365976fc1a271efa316af83962a6a6669bd898"
+      },
+      {
         "path": "tennis/art/motions.outfit.rio.webp",
         "bytes": 26202,
         "sha256": "c3e4a09988b921fa0ff60536c3291d1bd380311f3320a00999f5fc41d62f65fe"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_after_hours.webp",
+        "bytes": 21934,
+        "sha256": "a4f216ca38d44ce23122ca88ca24dd734313615a688fe3657ddd3cfbc0deef0f"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_charcoal.webp",
+        "bytes": 19386,
+        "sha256": "fbf5c568aef0fc43f11c95e9223995f7a0c90c9763845b1394a3e885eb9c95f9"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_patchwork_denim.webp",
+        "bytes": 29248,
+        "sha256": "e47ef5fab50a151d7e4f985e05804d0b392d125277e99b9e6c626089584df9cf"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_porcelain_club.webp",
+        "bytes": 25144,
+        "sha256": "acb517bd8622fe5dbf40f11908114f88fd3170a051262460839a23a915dc7a9e"
       },
       {
         "path": "tennis/art/motions.outfit.rio_retro.webp",
@@ -114,9 +284,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "b23d82c12b9df6b178c8a901103d3b87d0f0c5bcd8801b0c0f29061714386420"
       },
       {
+        "path": "tennis/art/motions.outfit.stream.webp",
+        "bytes": 32400,
+        "sha256": "289c023a02ab9a45a9c190371262c302b19c207bf3f765df386ceba142184fe5"
+      },
+      {
         "path": "tennis/art/motions.outfit.stream_after_hours.webp",
         "bytes": 25902,
         "sha256": "d7bb36c60d71bea70f5f04a00b7e5a0b51d08967e281aab7c544fd20a353b2a6"
+      },
+      {
+        "path": "tennis/art/motions.outfit.stream_charcoal.webp",
+        "bytes": 23214,
+        "sha256": "9447606848f6e676c61ad09012f540075e413975f963d40014c1a9d3a4fa184f"
       },
       {
         "path": "tennis/art/motions.outfit.stream_patchwork_denim.webp",
@@ -129,6 +309,41 @@ self.OFFLINE_CATALOG = {
         "sha256": "7b7edbdecef91dd7e11a37dbbdcd38e5b45ab5fdc976b9f1db1e828638918341"
       },
       {
+        "path": "tennis/art/motions.outfit.stream_retro.webp",
+        "bytes": 33546,
+        "sha256": "810ae8a9a36e5ab9e740fecec803a3dadbc36e418327dd37e2ab7376c5aaf17b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen.webp",
+        "bytes": 28676,
+        "sha256": "afca3191edbdccc8a6bc73f111361044976f15d306cc32c7d480636555589940"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_after_hours.webp",
+        "bytes": 24442,
+        "sha256": "b4fbc4c2e6521813108f84e088b506da449acb9eee5a955f7b473e585bd063c8"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_charcoal.webp",
+        "bytes": 21674,
+        "sha256": "582388bb3dcb77f6a6986cfac306a2afeadba9816271675169fab7507febcb31"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_patchwork_denim.webp",
+        "bytes": 32382,
+        "sha256": "fc37787f3504c68bc3bff46c9db7ba08a5acdfb7c8a18e566dd50cd7c3ed7c89"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_porcelain_club.webp",
+        "bytes": 25266,
+        "sha256": "bf9086dcd5d1c226cfd4a374fc8081965a5ecd13c69186c4e2230ccb7ae211da"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_retro.webp",
+        "bytes": 30230,
+        "sha256": "9573177379d4771046ac860a5d7bf46ef9e6d21480e57cf8b74b191422386c10"
+      },
+      {
         "path": "tennis/art/online-v1.webp",
         "bytes": 12756,
         "sha256": "5b8c6152ee414d685c787fc255b69605ec2e6b07a7d06f24be9598aa4e01a511"
@@ -137,6 +352,16 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/party-v2.webp",
         "bytes": 69640,
         "sha256": "9a12619b83a5e3a9632c86c9c77040333369a53f3be5b01f22071036b7d3dda0"
+      },
+      {
+        "path": "tennis/art/rex-icon.webp",
+        "bytes": 57578,
+        "sha256": "fd19ebe24df498d007b4d038c6c714cd72d049b7e11f0a756b1dd9c61d455b7b"
+      },
+      {
+        "path": "tennis/art/rio-icon.webp",
+        "bytes": 60426,
+        "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
       },
       {
         "path": "tennis/art/set-ball-rack-v2.webp",
@@ -324,6 +549,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "78df72384353c5cac76de945a657d4689f016420ce308002af67ea13b81cc1b3"
       },
       {
+        "path": "tennis/art/stream-icon.webp",
+        "bytes": 55740,
+        "sha256": "7de9fbdb232e49c9e6270affacf84888ab5fc80c3a34f41a27747d017862ee34"
+      },
+      {
         "path": "tennis/art/word-bang-g.webp",
         "bytes": 6304,
         "sha256": "1e315291693947132b7f473650dc7121ecd1a80b94f1e8f8fde2689924c979f2"
@@ -489,6 +719,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "a03199c1cf3b214714a0a091ba98c2e3b88785389d09c6e456992a251c2b00ea"
       },
       {
+        "path": "tennis/art/zen-icon.webp",
+        "bytes": 51502,
+        "sha256": "ef47e135b1f7502e13e30528ef5efe558d514fbfcce3e6e3f5d2f71a715af418"
+      },
+      {
         "path": "tennis/audio.js",
         "bytes": 6226,
         "sha256": "7d3b4b9e2fc0974fdbf095019a05883fa919637a37e56a1aca3574c378738bfc"
@@ -514,6 +749,16 @@ self.OFFLINE_CATALOG = {
         "sha256": "e812d06652b9e8b81698d84a45afd6b7ef7f5b0983e74b97ea10c58d23134f44"
       },
       {
+        "path": "tennis/character-catalog.js",
+        "bytes": 7456,
+        "sha256": "574b7d0458b6d0ec77cfd005b587c720ddf62797a8a808b48d200437ad7e0949"
+      },
+      {
+        "path": "tennis/character-stage.js",
+        "bytes": 8666,
+        "sha256": "c2aa6cc0d4a358f6c354a07932701417280ef92d9f039501101cdd6852864795"
+      },
+      {
         "path": "tennis/court-3d.js",
         "bytes": 5846,
         "sha256": "5e2a9a65eea83410d58552c8b454c0334d7fcda2dba367b5a1d506beca605e12"
@@ -535,8 +780,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 8200,
-        "sha256": "e94e8665ba220439d2b1a05ccbff583db7bedea8a1c4ef9b0bd0ac4ef4072259"
+        "bytes": 15303,
+        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
       },
       {
         "path": "tennis/host.js",
@@ -565,13 +810,543 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 14615,
-        "sha256": "126159d1a6d4d31ad8136edbb15529dd43f9b6eb3a4865bbd6fb6e7e41372dc9"
+        "bytes": 14593,
+        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 10059,
-        "sha256": "9eb61a262fc966419e327e137ebc7fe1dc94c827a95c15d8100d7fef98aa7e38"
+        "bytes": 12392,
+        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+      },
+      {
+        "path": "tennis/model-face.js",
+        "bytes": 29611,
+        "sha256": "bd4bcfcaaba3b57f19d189787f85f7ff9102c970fb8eb8c67c6dc81832b02fc1"
+      },
+      {
+        "path": "tennis/models/court-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/court-face-v3/brows.png",
+        "bytes": 95638,
+        "sha256": "29efa944d7a8bf4eeb808bdab45c86c9e40bbd7dd6391b1ce09bfa08814dcb46"
+      },
+      {
+        "path": "tennis/models/court-face-v3/eyes.png",
+        "bytes": 58622,
+        "sha256": "4fab1e86f87e1fd1297b75f007a8f4ad6e289f75d0f01a6b794c6eba96c5b512"
+      },
+      {
+        "path": "tennis/models/court-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "757cd72c88365600dd59ac285fabbcac36f57c3ac8a7f723c71110775ba6d76a"
+      },
+      {
+        "path": "tennis/models/court-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "tennis/models/court-face-v3/maps.png",
+        "bytes": 242919,
+        "sha256": "c38bff6d931551b76f3960a9c4c2c3e83c4eea64f52d13ba4c8c690f272c6ba2"
+      },
+      {
+        "path": "tennis/models/court-face-v3/mouth.png",
+        "bytes": 312131,
+        "sha256": "21527fdf2760a7d1c0cee195fded54457e10d53a99e6fa8afffe0d55fe0f4fc3"
+      },
+      {
+        "path": "tennis/models/court-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/court-idle.glb",
+        "bytes": 77564,
+        "sha256": "e5e753511e92fa1b09b444dabe6cc586fbf1b92eda0a140a630ab6eae6bc5674"
+      },
+      {
+        "path": "tennis/models/court-v2.glb",
+        "bytes": 8973968,
+        "sha256": "358b76accdaa96484c4bdf0190b94a401e90101e915bf587fba4687e761bb133"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/brows.png",
+        "bytes": 67558,
+        "sha256": "5f169f0a2d3673462967218393c7801cd61f424fbf5f3b7e9dde9d4277d2ac6f"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/eyes.png",
+        "bytes": 48778,
+        "sha256": "4e5361ff57d146a98bd838ec0045d2a1b5ac1d9dcb9b1d86f3f9388f3b96cf5e"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "a3da5e26446875a390589589b68ed2c24735457e82855c3e7e45ac06796357da"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/iris.png",
+        "bytes": 15273,
+        "sha256": "8fe0e215974712c0cf99f3c0bcba900413d122ec3d50ff1191b520f6519504eb"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/maps.png",
+        "bytes": 136202,
+        "sha256": "978884650ff7d04c78b5b029acbda6fea084a446e52d7f9baa76f4a03c6e42c9"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/mouth.png",
+        "bytes": 270601,
+        "sha256": "ecfe6cbc3207b12c031b05c77d7ae8232408fa8cb9ba9773b6c28fa5eb009093"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/luna-idle.glb",
+        "bytes": 77516,
+        "sha256": "d5f98a5e5b0187f685c0409b28bfd796069bee7f715205e3a768e5ea6c527b38"
+      },
+      {
+        "path": "tennis/models/luna-v2.glb",
+        "bytes": 9150736,
+        "sha256": "61a156395458fbeb5e5f98423359d9e5aded43c67f718328db97f424668df7e8"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/brows.png",
+        "bytes": 75915,
+        "sha256": "ccc937e21a1e9b9883cbbd12cd44bcc944b6844c993ed9ff0eff6c5ec8b03ec1"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/eyes.png",
+        "bytes": 49946,
+        "sha256": "d600735fe17e82f860c92d01affc28d59ab48299cda661cf904e0f34e4099e7b"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "0b5a5e1a17e4ef2b12990fec183d4df79c4c54ca7b56ebdc6a8f061df5c321e1"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/iris.png",
+        "bytes": 19504,
+        "sha256": "f4adcbe2df47dd872310c7c57d22455bcbf66780e9d63aae7797eba4f20a8d5f"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/maps.png",
+        "bytes": 121544,
+        "sha256": "170dd144ff54ede25967613c62a3cf553b08cb3e0eac613035d47139365b824f"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/mouth.png",
+        "bytes": 297307,
+        "sha256": "c4fb50bd9c7fe44da2544bcd013ce780a25f7733e19b734b7893493f6c8dc75f"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rex-idle.glb",
+        "bytes": 32408,
+        "sha256": "d0419e9ab8c3104c37d5939fd354fd79e3f92b601d35a99c8b79c87ef43c3e22"
+      },
+      {
+        "path": "tennis/models/rex-v2.glb",
+        "bytes": 8837440,
+        "sha256": "46aa5a515b00bb3480c55d1157903a378d81a81e74ddfb35a904e03c8281ccba"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/brows.png",
+        "bytes": 66615,
+        "sha256": "cfbca2f729be9a86ed3595fc87a39ef46ad552bf8e9d33afe60c977b54a15190"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/eyes.png",
+        "bytes": 47580,
+        "sha256": "54f5aad70a4b21a15792ac5f19298c603ecf51c93ff69ebe156a22ee6a3cb698"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/face.json",
+        "bytes": 4979,
+        "sha256": "28efc4021b821c3dedd71348c319d16218e3d83d0dd1872159d76631ff72f9f0"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/iris.png",
+        "bytes": 15347,
+        "sha256": "9b5c916ff3721f4b6231f13e98bce66284b65ae2514645718635c70dc9ef9e3d"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/maps.png",
+        "bytes": 126164,
+        "sha256": "53e2585951c18cf1bdc46349f7b34daff53946360762d2d709d2addae8081117"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/mouth.png",
+        "bytes": 260613,
+        "sha256": "f74c166318c6ce39b458858e1347bae3d6481e56cbcd56594fe6cea291134cac"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/ria-idle.glb",
+        "bytes": 77724,
+        "sha256": "fee2a0f1370dfa42d0555da72ab3e63861df5a46a41d8dda858524125c8a4f04"
+      },
+      {
+        "path": "tennis/models/ria-v2.glb",
+        "bytes": 9289916,
+        "sha256": "9eb669cf53f44b710293b65ffb8e7991a661d46a7b5abbd1786fbd077c427338"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/brows.png",
+        "bytes": 104389,
+        "sha256": "3050c88741bfe9c420bbf00ba9f40d2de86df14f6d6f41d7aff5711154e66049"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/eyes.png",
+        "bytes": 55380,
+        "sha256": "4f2496b15ee58285e4787463abec9694fcad2a88471500054b37d1c23b080d8d"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/face.json",
+        "bytes": 4850,
+        "sha256": "02b5b0345adb8871b5ac18396b519b4474169c0d5f789d33a978a68d7439ee5a"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/iris.png",
+        "bytes": 38689,
+        "sha256": "462a4e958ca93ed9d44a0ab52f886afc8a1b198408dc67e63eedd6ace8c9e89c"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/maps.png",
+        "bytes": 182636,
+        "sha256": "6ac0a605058b3549cb92a38805db160824369b9f992cfb74126aa9e9942ca5de"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/mouth.png",
+        "bytes": 482870,
+        "sha256": "a8d07a0cf7c3999c0c8e5f4a7769eafe55c6c7443b7f05eb40cf5e4488ce0a62"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rio-idle.glb",
+        "bytes": 32168,
+        "sha256": "6b479bb582b9cbbb23b166165d2cc129324fcca01f6e2f9669aa947b09c45051"
+      },
+      {
+        "path": "tennis/models/rio-v2.glb",
+        "bytes": 8732672,
+        "sha256": "f6c04eb790dcf6cf0e72287f253fa9990bff9a87c40c9cd89c7eda05f1551ce4"
+      },
+      {
+        "path": "tennis/models/skins/court_after_hours.jpg",
+        "bytes": 1221503,
+        "sha256": "80485c73560e7e47db5da30f07afc0500399ad01333bc10a7196a2fc6459d976"
+      },
+      {
+        "path": "tennis/models/skins/court_charcoal.jpg",
+        "bytes": 1165117,
+        "sha256": "368a9c9c9c43091170595615184e821a84f99bf7aac702ed1f153b59ad9b093e"
+      },
+      {
+        "path": "tennis/models/skins/court_patchwork_denim.jpg",
+        "bytes": 1415293,
+        "sha256": "0679796f2f376e7a58d0583e46084f7e2d588f83248100d6e955bc6703e0a5e9"
+      },
+      {
+        "path": "tennis/models/skins/court_porcelain_club.jpg",
+        "bytes": 1271513,
+        "sha256": "d8234140405627a56d3e840293906a39f630dce090d3c643e408e0ea8fff7b97"
+      },
+      {
+        "path": "tennis/models/skins/court_retro.jpg",
+        "bytes": 1539860,
+        "sha256": "37ec97ec7aa42ce1a72d801a1235a68b85194b686c909da6fd46ad7f7d963b07"
+      },
+      {
+        "path": "tennis/models/skins/jay_after_hours.jpg",
+        "bytes": 1113906,
+        "sha256": "57bd9b9bb08f7ae4a97b9912c47af342ae66ec9f14391d5c3dc6bbe0799a4264"
+      },
+      {
+        "path": "tennis/models/skins/jay_charcoal.jpg",
+        "bytes": 997739,
+        "sha256": "8202c1830163766e7d6ef991d07cc14d0cf993663a4044a29554a48d04d4ca7d"
+      },
+      {
+        "path": "tennis/models/skins/jay_patchwork_denim.jpg",
+        "bytes": 1351472,
+        "sha256": "70e12ba80f213d856500ec1f2e0cb2ae943c39c60e3529af34c119a31c80f7d5"
+      },
+      {
+        "path": "tennis/models/skins/jay_porcelain_club.jpg",
+        "bytes": 1204117,
+        "sha256": "fefd7b406a23f36ca270430d436795dd3361786bd9cdc281b7b033b6c070eb16"
+      },
+      {
+        "path": "tennis/models/skins/jay_retro.jpg",
+        "bytes": 1454226,
+        "sha256": "e77288a3e542c4a746b66a681a45317401b0b77f84488e9e6893e4b1923f7056"
+      },
+      {
+        "path": "tennis/models/skins/luna_after_hours.jpg",
+        "bytes": 1066394,
+        "sha256": "d1c50052cd3dc50513a5b058865f7a3480b241ae95e548d3cf179647c53ab32f"
+      },
+      {
+        "path": "tennis/models/skins/luna_charcoal.jpg",
+        "bytes": 984995,
+        "sha256": "1bcd17f77d9a47388878f5de09d51781a0e9c4142a46907a474b17579fe38fb6"
+      },
+      {
+        "path": "tennis/models/skins/luna_patchwork_denim.jpg",
+        "bytes": 1365418,
+        "sha256": "adbca89eb84b83bf1fe0e079116d80da9cc9528f00f075b129bcb399e42091fc"
+      },
+      {
+        "path": "tennis/models/skins/luna_porcelain_club.jpg",
+        "bytes": 1229933,
+        "sha256": "41fea1da2e3d19ae3ff24e46db972b3533b78706f045f34c044d01d17ac5b8c6"
+      },
+      {
+        "path": "tennis/models/skins/luna_retro.jpg",
+        "bytes": 1280841,
+        "sha256": "1a70b1ec48d43c982d52c8006468054dae0b21735c3b824340fda9b099498035"
+      },
+      {
+        "path": "tennis/models/skins/rex_after_hours.jpg",
+        "bytes": 1012295,
+        "sha256": "4ce511ea7d5ee0eb0a0bc827ba0e937d3ff8fdabd445edafc48698642225a4d2"
+      },
+      {
+        "path": "tennis/models/skins/rex_charcoal.jpg",
+        "bytes": 856044,
+        "sha256": "94a73b5369e83e5733ee46ff0b24c92324d1a9382e9e51d08bbcf6521ea778b5"
+      },
+      {
+        "path": "tennis/models/skins/rex_patchwork_denim.jpg",
+        "bytes": 1325362,
+        "sha256": "776d6f66a0e04aba014c3a2d909404d99431e598d805890d2c37b84b94f4b944"
+      },
+      {
+        "path": "tennis/models/skins/rex_porcelain_club.jpg",
+        "bytes": 1080202,
+        "sha256": "b321d41723797484b713a931029015eb248a6cb9a05056035c478fce8c259b3d"
+      },
+      {
+        "path": "tennis/models/skins/rex_retro.jpg",
+        "bytes": 1315334,
+        "sha256": "8ed3ca1ec42ed61dadb3bcb7c46b7cebed74a391b1e3533c85b243cd0bd1ad77"
+      },
+      {
+        "path": "tennis/models/skins/rio_after_hours.jpg",
+        "bytes": 1041400,
+        "sha256": "41d15e053cab7d839a41c594748371a650762bacf801eab96e5e7f81dbd9a390"
+      },
+      {
+        "path": "tennis/models/skins/rio_charcoal.jpg",
+        "bytes": 987460,
+        "sha256": "60d411e1b5af696939e969ffb539d6cbd9a6561cb3288ba2aa3db28f74e5075f"
+      },
+      {
+        "path": "tennis/models/skins/rio_patchwork_denim.jpg",
+        "bytes": 1365238,
+        "sha256": "bb12bdceb7234e3e1067c4d8a98f5fb9903e2c09683381b96e1c24fd6daeaf48"
+      },
+      {
+        "path": "tennis/models/skins/rio_porcelain_club.jpg",
+        "bytes": 1216728,
+        "sha256": "00795c6df4e0531561ce7ef7d1134947b068060c2cb45e2b6c47cd5483dd0bfa"
+      },
+      {
+        "path": "tennis/models/skins/rio_retro.jpg",
+        "bytes": 1426217,
+        "sha256": "e55311889f72a71972898111b5de48e1108892213fe392465015acbbc08dd05a"
+      },
+      {
+        "path": "tennis/models/skins/stream_after_hours.jpg",
+        "bytes": 1142205,
+        "sha256": "cdadf7d750a00b25e69b3ab9cd9f04c53d282265a9680fbc70ccec9e25c1e549"
+      },
+      {
+        "path": "tennis/models/skins/stream_charcoal.jpg",
+        "bytes": 1081526,
+        "sha256": "b4170303a9d27d448794e43f29b11bcb3eb605266b1a53320a8c936f5615c32c"
+      },
+      {
+        "path": "tennis/models/skins/stream_patchwork_denim.jpg",
+        "bytes": 1591327,
+        "sha256": "6a16409b204b27ab9dfe6fba55862177ce30a4de5b86f8da266f718270fd164a"
+      },
+      {
+        "path": "tennis/models/skins/stream_porcelain_club.jpg",
+        "bytes": 1192661,
+        "sha256": "fd3f40ab662d59323248a17a9e7bbed841dfcc34c753542ba797fd8fda9d54a3"
+      },
+      {
+        "path": "tennis/models/skins/stream_retro.jpg",
+        "bytes": 1479283,
+        "sha256": "b481e0bd32a067f853eb830aabd21b499cfaf30cb7be9e38f7cf16b9cbba054a"
+      },
+      {
+        "path": "tennis/models/skins/zen_after_hours.jpg",
+        "bytes": 1106988,
+        "sha256": "d64931fad9738dee1ae57b5afe17e00e9118e97e43da19b5366559d2989e1643"
+      },
+      {
+        "path": "tennis/models/skins/zen_charcoal.jpg",
+        "bytes": 1012772,
+        "sha256": "fc88f79b9251412703a0324a8178f36b2b622e45dd08253e28036cf0a972b51e"
+      },
+      {
+        "path": "tennis/models/skins/zen_patchwork_denim.jpg",
+        "bytes": 1401968,
+        "sha256": "72014ef23d8c31759b2270879db4beeaf5bb7d981da49f7e76a064d9089a77b3"
+      },
+      {
+        "path": "tennis/models/skins/zen_porcelain_club.jpg",
+        "bytes": 1162599,
+        "sha256": "075a6fef7f7e5065a9972e38c85e9283138cb0ca3775b2d38039a4bdb534b210"
+      },
+      {
+        "path": "tennis/models/skins/zen_retro.jpg",
+        "bytes": 1339136,
+        "sha256": "c19c1571fb5f090f668cc831af6c26624b33483fbe08f552ce97a09e1ee66280"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/brows.png",
+        "bytes": 85051,
+        "sha256": "d7bcfc8cd41c012d7e15714c7687cb7ef651116a896cf2df71faedc8f4395bb5"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/eyes.png",
+        "bytes": 57141,
+        "sha256": "4ad18cf9c2f052de3e7afe5635cacad2bcf164fec22cb1fa4038da22d68f84ef"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/face.json",
+        "bytes": 4968,
+        "sha256": "688c50c2d66bdc1dbee7e2f7159fa96f0bbd26356cdc4dfc820be859f6dd3712"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/maps.png",
+        "bytes": 130425,
+        "sha256": "dd71cf1d77c414fea6a56636d2a104b3d426979d5f9b2c380dff5f358720c872"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/mouth.png",
+        "bytes": 314459,
+        "sha256": "e9e885323d74d8bbf0115def7500bb8911ffc583861102314babb91948e82955"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/stream-idle.glb",
+        "bytes": 32424,
+        "sha256": "dfb607d68f12ec0b05a12ac83ac8621a4bc654e65efb932ccea287d8f9bae344"
+      },
+      {
+        "path": "tennis/models/stream-v2.glb",
+        "bytes": 9698416,
+        "sha256": "0154ec5c2edbbd9af5e8821db347a2a53cc53b461ca54ce427864b1ec45f2c6f"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/brows.png",
+        "bytes": 71719,
+        "sha256": "e57f75dc8ac83c32868c8153358aad2a59567b3f114b7ade150dfe44659ccbb6"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/eyes.png",
+        "bytes": 53785,
+        "sha256": "5f56b681d80fa207327c4a5d3002df96dfdf5abbf3b47c0fb7c400a501b62770"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/face.json",
+        "bytes": 4970,
+        "sha256": "67269036ce0185dc69b4975f82662c71d74320076c610d908bf050e0d844e606"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/iris.png",
+        "bytes": 20763,
+        "sha256": "24d8ab220c4e5b0b02b3dffecb227c1cf4e76227f5bcd57d0ee8c6a6298f1349"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/maps.png",
+        "bytes": 136795,
+        "sha256": "b2242b7b8f399ff0aa7b75edc6910274f7b49d0c019ccaa6cd6a5f18234513dd"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/mouth.png",
+        "bytes": 296424,
+        "sha256": "4cf9c0dca2695b14de0f26ba24bda00637bed8f5eef3b1563beff96378bcd948"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/zen-idle.glb",
+        "bytes": 78004,
+        "sha256": "6fa5af0a14b88c14c71268e311c22131c094a0873b1f5eb46e4947af91d8ba47"
+      },
+      {
+        "path": "tennis/models/zen-v2.glb",
+        "bytes": 8667184,
+        "sha256": "cc6bdd09a04d89fe2b1a68cc43278fbf243c2088507922d1a0b3c1b87fde3f59"
       },
       {
         "path": "tennis/qr.js",
@@ -684,8 +1459,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 28465280,
-    "version": "1ba0146363ca64fc"
+    "bytes": 142336333,
+    "version": "2bb900bf46530b34"
   },
   "headsup": {
     "name": "Heads Up",
@@ -2373,6 +3148,21 @@ self.OFFLINE_CATALOG = {
         "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
       },
       {
+        "path": "assets/vendor/three160/loaders/GLTFLoader.js",
+        "bytes": 108535,
+        "sha256": "0fec32c41d0cd912f38ccfcd87b003f83e984c22ed3ac54aaa73d91cc1a418a5"
+      },
+      {
+        "path": "assets/vendor/three160/three.module.js",
+        "bytes": 1272971,
+        "sha256": "505fa5d00047c76ecfc8947c67c82922508b263e76f9b25e64948130e783b0a2"
+      },
+      {
+        "path": "assets/vendor/three160/utils/BufferGeometryUtils.js",
+        "bytes": 31919,
+        "sha256": "6f7a59439dd3f4399b25e9214aef65e5969422ed467083f406272b9b1fcef48c"
+      },
+      {
         "path": "beat-saber/game-core.js",
         "bytes": 919,
         "sha256": "f97cbe5d911caf17ec3efb437fe626e80f240cad0df1306b116d4321d8625219"
@@ -2433,9 +3223,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "56b9c3dd8fe4ef3edadb3791061f12cc1408c5210598025e2724d0bb63519687"
       },
       {
+        "path": "tennis/art/court-icon.webp",
+        "bytes": 67612,
+        "sha256": "4252991e528b03c232dd6dfcda2933f15db894a103e391728d4f65cabad44e40"
+      },
+      {
         "path": "tennis/art/friends-v2.webp",
         "bytes": 68770,
         "sha256": "6a10925af36d28a88d38c5776b3c07718f6c130afcc458638d3c093cbd64fa30"
+      },
+      {
+        "path": "tennis/art/jay-icon.webp",
+        "bytes": 61752,
+        "sha256": "711ce85dc7a0ccdd8d3d9fc7a6644d93ab876c891bc40c4343e483ebde3d6617"
       },
       {
         "path": "tennis/art/league-v2.webp",
@@ -2446,6 +3246,11 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/locker-v2.webp",
         "bytes": 15494,
         "sha256": "178860dd3e9495b4bf68adc1fbcf80fac795311c71857bb68c414299289a2384"
+      },
+      {
+        "path": "tennis/art/luna-icon.webp",
+        "bytes": 57638,
+        "sha256": "17a93443b4213ca5d27dda1b44b7490094745d4911663d5fab05d0a9af5eb9e9"
       },
       {
         "path": "tennis/art/missions-v2.webp",
@@ -2478,9 +3283,149 @@ self.OFFLINE_CATALOG = {
         "sha256": "e06a634e5635a808434d11accef6bbe4e0ad22780e735de902a03e3a8d741b5c"
       },
       {
+        "path": "tennis/art/motions.outfit.court.webp",
+        "bytes": 25338,
+        "sha256": "e41538a8e6bdd40b6661a2edf5c769a62b8c975c1c88678056595432b20165ed"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_after_hours.webp",
+        "bytes": 22768,
+        "sha256": "92312184ee84dece7467a1f92e222655f039924b230a371af3b718ee11c2dca0"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_charcoal.webp",
+        "bytes": 22366,
+        "sha256": "c8b229bd1584a3db6541a2b66805ed9b849e12d98aed9729fff561840868dfe3"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_patchwork_denim.webp",
+        "bytes": 26264,
+        "sha256": "ae73df1decb56d2456acd065577f449ab43eb4430e5ff6f9df5ebb430ab5f3d4"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_porcelain_club.webp",
+        "bytes": 23890,
+        "sha256": "52c81f60d0c419a822c0d36d492c9cf7417829286eaa342077a9e019e2d9b967"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_retro.webp",
+        "bytes": 27094,
+        "sha256": "03942d0bf82762b3f4a60e6607cb5f940b92b19e5610c46c00df02e0cd92a2bb"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay.webp",
+        "bytes": 30456,
+        "sha256": "ee6b43f96824dd574ba9f9638e05b4f538cff8ee2427f9c59556be408d30069b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_after_hours.webp",
+        "bytes": 26770,
+        "sha256": "b86f55221c1c3d6f859fec3bfaf55da271eba11fba3bd677530f957c2a56035b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_charcoal.webp",
+        "bytes": 22594,
+        "sha256": "35619172dc3542aecea3a784c93e21bafedb38b24f99d1b97214945caf4c9401"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_patchwork_denim.webp",
+        "bytes": 31898,
+        "sha256": "944a4521fc53c5f02d01b8162fa074f13f197efc7bafbb8f3c2b9ab74b902597"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_porcelain_club.webp",
+        "bytes": 27032,
+        "sha256": "a5442f8c484feebd3950fce61c5682e4dad351f4b869740ee52d6b4110c12859"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_retro.webp",
+        "bytes": 33072,
+        "sha256": "38d91a199f4a38c243e109969df91b272ee01709e7152e6f56dfee8fc5720c26"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna.webp",
+        "bytes": 29632,
+        "sha256": "b3ff095056f895ef715894fbb1a1618f97674b588ec50f5592a394f8aaa574c2"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_after_hours.webp",
+        "bytes": 25910,
+        "sha256": "2e4fbe66d93261b3bb9e3eb7c165413cf502db51244d82088010b24553fb0c35"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_charcoal.webp",
+        "bytes": 23740,
+        "sha256": "400b2fa776bc2fef724511ca875af66453415aac1b2efbf9dd219258101ef3c9"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_patchwork_denim.webp",
+        "bytes": 32990,
+        "sha256": "d69db8160ec9b1458dc8020a071f0e17e4a1959c8a49f9a6137b0d77c6309c01"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_porcelain_club.webp",
+        "bytes": 29058,
+        "sha256": "5d75cbc344fc425c3040a7c2b1fe4b89e60045e5f06e47d22cb841d14cca8fab"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_retro.webp",
+        "bytes": 30896,
+        "sha256": "45d892b1a37202c4a4747976d42cb2f985d2800c447522f8b402f9036c1ae6a3"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex.webp",
+        "bytes": 27986,
+        "sha256": "21dcbb8905d63e7f8da97cf22b705ce8d6c0058a5746213c61d0094bb0d38b2e"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_after_hours.webp",
+        "bytes": 24760,
+        "sha256": "1cff731266c37640bb3ea8ff9abd8f4bee41ee29b0b280e25e9151feb69d01c6"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_charcoal.webp",
+        "bytes": 19884,
+        "sha256": "e074c6867dfc998292203fb1df67b1e3b7755ca99f7413317a6b659a86081218"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_patchwork_denim.webp",
+        "bytes": 30958,
+        "sha256": "0bd80056693ccc95311f5923a74f7b653f1288e744d04f38c2ec331249ad4cb2"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_porcelain_club.webp",
+        "bytes": 25704,
+        "sha256": "65a29fd0c7466c2a3063c8f7d7af4516ec19ba1d11b577b81cbcd5389edb58c7"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_retro.webp",
+        "bytes": 30194,
+        "sha256": "fdf1b48762141d53e88a3d4e90365976fc1a271efa316af83962a6a6669bd898"
+      },
+      {
         "path": "tennis/art/motions.outfit.rio.webp",
         "bytes": 26202,
         "sha256": "c3e4a09988b921fa0ff60536c3291d1bd380311f3320a00999f5fc41d62f65fe"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_after_hours.webp",
+        "bytes": 21934,
+        "sha256": "a4f216ca38d44ce23122ca88ca24dd734313615a688fe3657ddd3cfbc0deef0f"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_charcoal.webp",
+        "bytes": 19386,
+        "sha256": "fbf5c568aef0fc43f11c95e9223995f7a0c90c9763845b1394a3e885eb9c95f9"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_patchwork_denim.webp",
+        "bytes": 29248,
+        "sha256": "e47ef5fab50a151d7e4f985e05804d0b392d125277e99b9e6c626089584df9cf"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_porcelain_club.webp",
+        "bytes": 25144,
+        "sha256": "acb517bd8622fe5dbf40f11908114f88fd3170a051262460839a23a915dc7a9e"
       },
       {
         "path": "tennis/art/motions.outfit.rio_retro.webp",
@@ -2488,9 +3433,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "b23d82c12b9df6b178c8a901103d3b87d0f0c5bcd8801b0c0f29061714386420"
       },
       {
+        "path": "tennis/art/motions.outfit.stream.webp",
+        "bytes": 32400,
+        "sha256": "289c023a02ab9a45a9c190371262c302b19c207bf3f765df386ceba142184fe5"
+      },
+      {
         "path": "tennis/art/motions.outfit.stream_after_hours.webp",
         "bytes": 25902,
         "sha256": "d7bb36c60d71bea70f5f04a00b7e5a0b51d08967e281aab7c544fd20a353b2a6"
+      },
+      {
+        "path": "tennis/art/motions.outfit.stream_charcoal.webp",
+        "bytes": 23214,
+        "sha256": "9447606848f6e676c61ad09012f540075e413975f963d40014c1a9d3a4fa184f"
       },
       {
         "path": "tennis/art/motions.outfit.stream_patchwork_denim.webp",
@@ -2503,6 +3458,41 @@ self.OFFLINE_CATALOG = {
         "sha256": "7b7edbdecef91dd7e11a37dbbdcd38e5b45ab5fdc976b9f1db1e828638918341"
       },
       {
+        "path": "tennis/art/motions.outfit.stream_retro.webp",
+        "bytes": 33546,
+        "sha256": "810ae8a9a36e5ab9e740fecec803a3dadbc36e418327dd37e2ab7376c5aaf17b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen.webp",
+        "bytes": 28676,
+        "sha256": "afca3191edbdccc8a6bc73f111361044976f15d306cc32c7d480636555589940"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_after_hours.webp",
+        "bytes": 24442,
+        "sha256": "b4fbc4c2e6521813108f84e088b506da449acb9eee5a955f7b473e585bd063c8"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_charcoal.webp",
+        "bytes": 21674,
+        "sha256": "582388bb3dcb77f6a6986cfac306a2afeadba9816271675169fab7507febcb31"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_patchwork_denim.webp",
+        "bytes": 32382,
+        "sha256": "fc37787f3504c68bc3bff46c9db7ba08a5acdfb7c8a18e566dd50cd7c3ed7c89"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_porcelain_club.webp",
+        "bytes": 25266,
+        "sha256": "bf9086dcd5d1c226cfd4a374fc8081965a5ecd13c69186c4e2230ccb7ae211da"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_retro.webp",
+        "bytes": 30230,
+        "sha256": "9573177379d4771046ac860a5d7bf46ef9e6d21480e57cf8b74b191422386c10"
+      },
+      {
         "path": "tennis/art/online-v1.webp",
         "bytes": 12756,
         "sha256": "5b8c6152ee414d685c787fc255b69605ec2e6b07a7d06f24be9598aa4e01a511"
@@ -2511,6 +3501,16 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/party-v2.webp",
         "bytes": 69640,
         "sha256": "9a12619b83a5e3a9632c86c9c77040333369a53f3be5b01f22071036b7d3dda0"
+      },
+      {
+        "path": "tennis/art/rex-icon.webp",
+        "bytes": 57578,
+        "sha256": "fd19ebe24df498d007b4d038c6c714cd72d049b7e11f0a756b1dd9c61d455b7b"
+      },
+      {
+        "path": "tennis/art/rio-icon.webp",
+        "bytes": 60426,
+        "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
       },
       {
         "path": "tennis/art/set-ball-rack-v2.webp",
@@ -2698,6 +3698,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "78df72384353c5cac76de945a657d4689f016420ce308002af67ea13b81cc1b3"
       },
       {
+        "path": "tennis/art/stream-icon.webp",
+        "bytes": 55740,
+        "sha256": "7de9fbdb232e49c9e6270affacf84888ab5fc80c3a34f41a27747d017862ee34"
+      },
+      {
         "path": "tennis/art/word-bang-g.webp",
         "bytes": 6304,
         "sha256": "1e315291693947132b7f473650dc7121ecd1a80b94f1e8f8fde2689924c979f2"
@@ -2863,6 +3868,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "a03199c1cf3b214714a0a091ba98c2e3b88785389d09c6e456992a251c2b00ea"
       },
       {
+        "path": "tennis/art/zen-icon.webp",
+        "bytes": 51502,
+        "sha256": "ef47e135b1f7502e13e30528ef5efe558d514fbfcce3e6e3f5d2f71a715af418"
+      },
+      {
         "path": "tennis/audio.js",
         "bytes": 6226,
         "sha256": "7d3b4b9e2fc0974fdbf095019a05883fa919637a37e56a1aca3574c378738bfc"
@@ -2888,6 +3898,16 @@ self.OFFLINE_CATALOG = {
         "sha256": "e812d06652b9e8b81698d84a45afd6b7ef7f5b0983e74b97ea10c58d23134f44"
       },
       {
+        "path": "tennis/character-catalog.js",
+        "bytes": 7456,
+        "sha256": "574b7d0458b6d0ec77cfd005b587c720ddf62797a8a808b48d200437ad7e0949"
+      },
+      {
+        "path": "tennis/character-stage.js",
+        "bytes": 8666,
+        "sha256": "c2aa6cc0d4a358f6c354a07932701417280ef92d9f039501101cdd6852864795"
+      },
+      {
         "path": "tennis/court-3d.js",
         "bytes": 5846,
         "sha256": "5e2a9a65eea83410d58552c8b454c0334d7fcda2dba367b5a1d506beca605e12"
@@ -2909,8 +3929,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 8200,
-        "sha256": "e94e8665ba220439d2b1a05ccbff583db7bedea8a1c4ef9b0bd0ac4ef4072259"
+        "bytes": 15303,
+        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
       },
       {
         "path": "tennis/host.js",
@@ -2939,13 +3959,543 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 14615,
-        "sha256": "126159d1a6d4d31ad8136edbb15529dd43f9b6eb3a4865bbd6fb6e7e41372dc9"
+        "bytes": 14593,
+        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 10059,
-        "sha256": "9eb61a262fc966419e327e137ebc7fe1dc94c827a95c15d8100d7fef98aa7e38"
+        "bytes": 12392,
+        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+      },
+      {
+        "path": "tennis/model-face.js",
+        "bytes": 29611,
+        "sha256": "bd4bcfcaaba3b57f19d189787f85f7ff9102c970fb8eb8c67c6dc81832b02fc1"
+      },
+      {
+        "path": "tennis/models/court-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/court-face-v3/brows.png",
+        "bytes": 95638,
+        "sha256": "29efa944d7a8bf4eeb808bdab45c86c9e40bbd7dd6391b1ce09bfa08814dcb46"
+      },
+      {
+        "path": "tennis/models/court-face-v3/eyes.png",
+        "bytes": 58622,
+        "sha256": "4fab1e86f87e1fd1297b75f007a8f4ad6e289f75d0f01a6b794c6eba96c5b512"
+      },
+      {
+        "path": "tennis/models/court-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "757cd72c88365600dd59ac285fabbcac36f57c3ac8a7f723c71110775ba6d76a"
+      },
+      {
+        "path": "tennis/models/court-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "tennis/models/court-face-v3/maps.png",
+        "bytes": 242919,
+        "sha256": "c38bff6d931551b76f3960a9c4c2c3e83c4eea64f52d13ba4c8c690f272c6ba2"
+      },
+      {
+        "path": "tennis/models/court-face-v3/mouth.png",
+        "bytes": 312131,
+        "sha256": "21527fdf2760a7d1c0cee195fded54457e10d53a99e6fa8afffe0d55fe0f4fc3"
+      },
+      {
+        "path": "tennis/models/court-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/court-idle.glb",
+        "bytes": 77564,
+        "sha256": "e5e753511e92fa1b09b444dabe6cc586fbf1b92eda0a140a630ab6eae6bc5674"
+      },
+      {
+        "path": "tennis/models/court-v2.glb",
+        "bytes": 8973968,
+        "sha256": "358b76accdaa96484c4bdf0190b94a401e90101e915bf587fba4687e761bb133"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/brows.png",
+        "bytes": 67558,
+        "sha256": "5f169f0a2d3673462967218393c7801cd61f424fbf5f3b7e9dde9d4277d2ac6f"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/eyes.png",
+        "bytes": 48778,
+        "sha256": "4e5361ff57d146a98bd838ec0045d2a1b5ac1d9dcb9b1d86f3f9388f3b96cf5e"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "a3da5e26446875a390589589b68ed2c24735457e82855c3e7e45ac06796357da"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/iris.png",
+        "bytes": 15273,
+        "sha256": "8fe0e215974712c0cf99f3c0bcba900413d122ec3d50ff1191b520f6519504eb"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/maps.png",
+        "bytes": 136202,
+        "sha256": "978884650ff7d04c78b5b029acbda6fea084a446e52d7f9baa76f4a03c6e42c9"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/mouth.png",
+        "bytes": 270601,
+        "sha256": "ecfe6cbc3207b12c031b05c77d7ae8232408fa8cb9ba9773b6c28fa5eb009093"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/luna-idle.glb",
+        "bytes": 77516,
+        "sha256": "d5f98a5e5b0187f685c0409b28bfd796069bee7f715205e3a768e5ea6c527b38"
+      },
+      {
+        "path": "tennis/models/luna-v2.glb",
+        "bytes": 9150736,
+        "sha256": "61a156395458fbeb5e5f98423359d9e5aded43c67f718328db97f424668df7e8"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/brows.png",
+        "bytes": 75915,
+        "sha256": "ccc937e21a1e9b9883cbbd12cd44bcc944b6844c993ed9ff0eff6c5ec8b03ec1"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/eyes.png",
+        "bytes": 49946,
+        "sha256": "d600735fe17e82f860c92d01affc28d59ab48299cda661cf904e0f34e4099e7b"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "0b5a5e1a17e4ef2b12990fec183d4df79c4c54ca7b56ebdc6a8f061df5c321e1"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/iris.png",
+        "bytes": 19504,
+        "sha256": "f4adcbe2df47dd872310c7c57d22455bcbf66780e9d63aae7797eba4f20a8d5f"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/maps.png",
+        "bytes": 121544,
+        "sha256": "170dd144ff54ede25967613c62a3cf553b08cb3e0eac613035d47139365b824f"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/mouth.png",
+        "bytes": 297307,
+        "sha256": "c4fb50bd9c7fe44da2544bcd013ce780a25f7733e19b734b7893493f6c8dc75f"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rex-idle.glb",
+        "bytes": 32408,
+        "sha256": "d0419e9ab8c3104c37d5939fd354fd79e3f92b601d35a99c8b79c87ef43c3e22"
+      },
+      {
+        "path": "tennis/models/rex-v2.glb",
+        "bytes": 8837440,
+        "sha256": "46aa5a515b00bb3480c55d1157903a378d81a81e74ddfb35a904e03c8281ccba"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/brows.png",
+        "bytes": 66615,
+        "sha256": "cfbca2f729be9a86ed3595fc87a39ef46ad552bf8e9d33afe60c977b54a15190"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/eyes.png",
+        "bytes": 47580,
+        "sha256": "54f5aad70a4b21a15792ac5f19298c603ecf51c93ff69ebe156a22ee6a3cb698"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/face.json",
+        "bytes": 4979,
+        "sha256": "28efc4021b821c3dedd71348c319d16218e3d83d0dd1872159d76631ff72f9f0"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/iris.png",
+        "bytes": 15347,
+        "sha256": "9b5c916ff3721f4b6231f13e98bce66284b65ae2514645718635c70dc9ef9e3d"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/maps.png",
+        "bytes": 126164,
+        "sha256": "53e2585951c18cf1bdc46349f7b34daff53946360762d2d709d2addae8081117"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/mouth.png",
+        "bytes": 260613,
+        "sha256": "f74c166318c6ce39b458858e1347bae3d6481e56cbcd56594fe6cea291134cac"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/ria-idle.glb",
+        "bytes": 77724,
+        "sha256": "fee2a0f1370dfa42d0555da72ab3e63861df5a46a41d8dda858524125c8a4f04"
+      },
+      {
+        "path": "tennis/models/ria-v2.glb",
+        "bytes": 9289916,
+        "sha256": "9eb669cf53f44b710293b65ffb8e7991a661d46a7b5abbd1786fbd077c427338"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/brows.png",
+        "bytes": 104389,
+        "sha256": "3050c88741bfe9c420bbf00ba9f40d2de86df14f6d6f41d7aff5711154e66049"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/eyes.png",
+        "bytes": 55380,
+        "sha256": "4f2496b15ee58285e4787463abec9694fcad2a88471500054b37d1c23b080d8d"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/face.json",
+        "bytes": 4850,
+        "sha256": "02b5b0345adb8871b5ac18396b519b4474169c0d5f789d33a978a68d7439ee5a"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/iris.png",
+        "bytes": 38689,
+        "sha256": "462a4e958ca93ed9d44a0ab52f886afc8a1b198408dc67e63eedd6ace8c9e89c"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/maps.png",
+        "bytes": 182636,
+        "sha256": "6ac0a605058b3549cb92a38805db160824369b9f992cfb74126aa9e9942ca5de"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/mouth.png",
+        "bytes": 482870,
+        "sha256": "a8d07a0cf7c3999c0c8e5f4a7769eafe55c6c7443b7f05eb40cf5e4488ce0a62"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rio-idle.glb",
+        "bytes": 32168,
+        "sha256": "6b479bb582b9cbbb23b166165d2cc129324fcca01f6e2f9669aa947b09c45051"
+      },
+      {
+        "path": "tennis/models/rio-v2.glb",
+        "bytes": 8732672,
+        "sha256": "f6c04eb790dcf6cf0e72287f253fa9990bff9a87c40c9cd89c7eda05f1551ce4"
+      },
+      {
+        "path": "tennis/models/skins/court_after_hours.jpg",
+        "bytes": 1221503,
+        "sha256": "80485c73560e7e47db5da30f07afc0500399ad01333bc10a7196a2fc6459d976"
+      },
+      {
+        "path": "tennis/models/skins/court_charcoal.jpg",
+        "bytes": 1165117,
+        "sha256": "368a9c9c9c43091170595615184e821a84f99bf7aac702ed1f153b59ad9b093e"
+      },
+      {
+        "path": "tennis/models/skins/court_patchwork_denim.jpg",
+        "bytes": 1415293,
+        "sha256": "0679796f2f376e7a58d0583e46084f7e2d588f83248100d6e955bc6703e0a5e9"
+      },
+      {
+        "path": "tennis/models/skins/court_porcelain_club.jpg",
+        "bytes": 1271513,
+        "sha256": "d8234140405627a56d3e840293906a39f630dce090d3c643e408e0ea8fff7b97"
+      },
+      {
+        "path": "tennis/models/skins/court_retro.jpg",
+        "bytes": 1539860,
+        "sha256": "37ec97ec7aa42ce1a72d801a1235a68b85194b686c909da6fd46ad7f7d963b07"
+      },
+      {
+        "path": "tennis/models/skins/jay_after_hours.jpg",
+        "bytes": 1113906,
+        "sha256": "57bd9b9bb08f7ae4a97b9912c47af342ae66ec9f14391d5c3dc6bbe0799a4264"
+      },
+      {
+        "path": "tennis/models/skins/jay_charcoal.jpg",
+        "bytes": 997739,
+        "sha256": "8202c1830163766e7d6ef991d07cc14d0cf993663a4044a29554a48d04d4ca7d"
+      },
+      {
+        "path": "tennis/models/skins/jay_patchwork_denim.jpg",
+        "bytes": 1351472,
+        "sha256": "70e12ba80f213d856500ec1f2e0cb2ae943c39c60e3529af34c119a31c80f7d5"
+      },
+      {
+        "path": "tennis/models/skins/jay_porcelain_club.jpg",
+        "bytes": 1204117,
+        "sha256": "fefd7b406a23f36ca270430d436795dd3361786bd9cdc281b7b033b6c070eb16"
+      },
+      {
+        "path": "tennis/models/skins/jay_retro.jpg",
+        "bytes": 1454226,
+        "sha256": "e77288a3e542c4a746b66a681a45317401b0b77f84488e9e6893e4b1923f7056"
+      },
+      {
+        "path": "tennis/models/skins/luna_after_hours.jpg",
+        "bytes": 1066394,
+        "sha256": "d1c50052cd3dc50513a5b058865f7a3480b241ae95e548d3cf179647c53ab32f"
+      },
+      {
+        "path": "tennis/models/skins/luna_charcoal.jpg",
+        "bytes": 984995,
+        "sha256": "1bcd17f77d9a47388878f5de09d51781a0e9c4142a46907a474b17579fe38fb6"
+      },
+      {
+        "path": "tennis/models/skins/luna_patchwork_denim.jpg",
+        "bytes": 1365418,
+        "sha256": "adbca89eb84b83bf1fe0e079116d80da9cc9528f00f075b129bcb399e42091fc"
+      },
+      {
+        "path": "tennis/models/skins/luna_porcelain_club.jpg",
+        "bytes": 1229933,
+        "sha256": "41fea1da2e3d19ae3ff24e46db972b3533b78706f045f34c044d01d17ac5b8c6"
+      },
+      {
+        "path": "tennis/models/skins/luna_retro.jpg",
+        "bytes": 1280841,
+        "sha256": "1a70b1ec48d43c982d52c8006468054dae0b21735c3b824340fda9b099498035"
+      },
+      {
+        "path": "tennis/models/skins/rex_after_hours.jpg",
+        "bytes": 1012295,
+        "sha256": "4ce511ea7d5ee0eb0a0bc827ba0e937d3ff8fdabd445edafc48698642225a4d2"
+      },
+      {
+        "path": "tennis/models/skins/rex_charcoal.jpg",
+        "bytes": 856044,
+        "sha256": "94a73b5369e83e5733ee46ff0b24c92324d1a9382e9e51d08bbcf6521ea778b5"
+      },
+      {
+        "path": "tennis/models/skins/rex_patchwork_denim.jpg",
+        "bytes": 1325362,
+        "sha256": "776d6f66a0e04aba014c3a2d909404d99431e598d805890d2c37b84b94f4b944"
+      },
+      {
+        "path": "tennis/models/skins/rex_porcelain_club.jpg",
+        "bytes": 1080202,
+        "sha256": "b321d41723797484b713a931029015eb248a6cb9a05056035c478fce8c259b3d"
+      },
+      {
+        "path": "tennis/models/skins/rex_retro.jpg",
+        "bytes": 1315334,
+        "sha256": "8ed3ca1ec42ed61dadb3bcb7c46b7cebed74a391b1e3533c85b243cd0bd1ad77"
+      },
+      {
+        "path": "tennis/models/skins/rio_after_hours.jpg",
+        "bytes": 1041400,
+        "sha256": "41d15e053cab7d839a41c594748371a650762bacf801eab96e5e7f81dbd9a390"
+      },
+      {
+        "path": "tennis/models/skins/rio_charcoal.jpg",
+        "bytes": 987460,
+        "sha256": "60d411e1b5af696939e969ffb539d6cbd9a6561cb3288ba2aa3db28f74e5075f"
+      },
+      {
+        "path": "tennis/models/skins/rio_patchwork_denim.jpg",
+        "bytes": 1365238,
+        "sha256": "bb12bdceb7234e3e1067c4d8a98f5fb9903e2c09683381b96e1c24fd6daeaf48"
+      },
+      {
+        "path": "tennis/models/skins/rio_porcelain_club.jpg",
+        "bytes": 1216728,
+        "sha256": "00795c6df4e0531561ce7ef7d1134947b068060c2cb45e2b6c47cd5483dd0bfa"
+      },
+      {
+        "path": "tennis/models/skins/rio_retro.jpg",
+        "bytes": 1426217,
+        "sha256": "e55311889f72a71972898111b5de48e1108892213fe392465015acbbc08dd05a"
+      },
+      {
+        "path": "tennis/models/skins/stream_after_hours.jpg",
+        "bytes": 1142205,
+        "sha256": "cdadf7d750a00b25e69b3ab9cd9f04c53d282265a9680fbc70ccec9e25c1e549"
+      },
+      {
+        "path": "tennis/models/skins/stream_charcoal.jpg",
+        "bytes": 1081526,
+        "sha256": "b4170303a9d27d448794e43f29b11bcb3eb605266b1a53320a8c936f5615c32c"
+      },
+      {
+        "path": "tennis/models/skins/stream_patchwork_denim.jpg",
+        "bytes": 1591327,
+        "sha256": "6a16409b204b27ab9dfe6fba55862177ce30a4de5b86f8da266f718270fd164a"
+      },
+      {
+        "path": "tennis/models/skins/stream_porcelain_club.jpg",
+        "bytes": 1192661,
+        "sha256": "fd3f40ab662d59323248a17a9e7bbed841dfcc34c753542ba797fd8fda9d54a3"
+      },
+      {
+        "path": "tennis/models/skins/stream_retro.jpg",
+        "bytes": 1479283,
+        "sha256": "b481e0bd32a067f853eb830aabd21b499cfaf30cb7be9e38f7cf16b9cbba054a"
+      },
+      {
+        "path": "tennis/models/skins/zen_after_hours.jpg",
+        "bytes": 1106988,
+        "sha256": "d64931fad9738dee1ae57b5afe17e00e9118e97e43da19b5366559d2989e1643"
+      },
+      {
+        "path": "tennis/models/skins/zen_charcoal.jpg",
+        "bytes": 1012772,
+        "sha256": "fc88f79b9251412703a0324a8178f36b2b622e45dd08253e28036cf0a972b51e"
+      },
+      {
+        "path": "tennis/models/skins/zen_patchwork_denim.jpg",
+        "bytes": 1401968,
+        "sha256": "72014ef23d8c31759b2270879db4beeaf5bb7d981da49f7e76a064d9089a77b3"
+      },
+      {
+        "path": "tennis/models/skins/zen_porcelain_club.jpg",
+        "bytes": 1162599,
+        "sha256": "075a6fef7f7e5065a9972e38c85e9283138cb0ca3775b2d38039a4bdb534b210"
+      },
+      {
+        "path": "tennis/models/skins/zen_retro.jpg",
+        "bytes": 1339136,
+        "sha256": "c19c1571fb5f090f668cc831af6c26624b33483fbe08f552ce97a09e1ee66280"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/brows.png",
+        "bytes": 85051,
+        "sha256": "d7bcfc8cd41c012d7e15714c7687cb7ef651116a896cf2df71faedc8f4395bb5"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/eyes.png",
+        "bytes": 57141,
+        "sha256": "4ad18cf9c2f052de3e7afe5635cacad2bcf164fec22cb1fa4038da22d68f84ef"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/face.json",
+        "bytes": 4968,
+        "sha256": "688c50c2d66bdc1dbee7e2f7159fa96f0bbd26356cdc4dfc820be859f6dd3712"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/maps.png",
+        "bytes": 130425,
+        "sha256": "dd71cf1d77c414fea6a56636d2a104b3d426979d5f9b2c380dff5f358720c872"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/mouth.png",
+        "bytes": 314459,
+        "sha256": "e9e885323d74d8bbf0115def7500bb8911ffc583861102314babb91948e82955"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/stream-idle.glb",
+        "bytes": 32424,
+        "sha256": "dfb607d68f12ec0b05a12ac83ac8621a4bc654e65efb932ccea287d8f9bae344"
+      },
+      {
+        "path": "tennis/models/stream-v2.glb",
+        "bytes": 9698416,
+        "sha256": "0154ec5c2edbbd9af5e8821db347a2a53cc53b461ca54ce427864b1ec45f2c6f"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/brows.png",
+        "bytes": 71719,
+        "sha256": "e57f75dc8ac83c32868c8153358aad2a59567b3f114b7ade150dfe44659ccbb6"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/eyes.png",
+        "bytes": 53785,
+        "sha256": "5f56b681d80fa207327c4a5d3002df96dfdf5abbf3b47c0fb7c400a501b62770"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/face.json",
+        "bytes": 4970,
+        "sha256": "67269036ce0185dc69b4975f82662c71d74320076c610d908bf050e0d844e606"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/iris.png",
+        "bytes": 20763,
+        "sha256": "24d8ab220c4e5b0b02b3dffecb227c1cf4e76227f5bcd57d0ee8c6a6298f1349"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/maps.png",
+        "bytes": 136795,
+        "sha256": "b2242b7b8f399ff0aa7b75edc6910274f7b49d0c019ccaa6cd6a5f18234513dd"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/mouth.png",
+        "bytes": 296424,
+        "sha256": "4cf9c0dca2695b14de0f26ba24bda00637bed8f5eef3b1563beff96378bcd948"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/zen-idle.glb",
+        "bytes": 78004,
+        "sha256": "6fa5af0a14b88c14c71268e311c22131c094a0873b1f5eb46e4947af91d8ba47"
+      },
+      {
+        "path": "tennis/models/zen-v2.glb",
+        "bytes": 8667184,
+        "sha256": "cc6bdd09a04d89fe2b1a68cc43278fbf243c2088507922d1a0b3c1b87fde3f59"
       },
       {
         "path": "tennis/qr.js",
@@ -3058,8 +4608,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 28528416,
-    "version": "2990715a86cca97e"
+    "bytes": 142399469,
+    "version": "773c7d91501e3d3d"
   },
   "shit-spiral": {
     "name": "Shit Spiral",
@@ -3418,9 +4968,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "56b9c3dd8fe4ef3edadb3791061f12cc1408c5210598025e2724d0bb63519687"
       },
       {
+        "path": "Tennis/art/court-icon.webp",
+        "bytes": 67612,
+        "sha256": "4252991e528b03c232dd6dfcda2933f15db894a103e391728d4f65cabad44e40"
+      },
+      {
         "path": "Tennis/art/friends-v2.webp",
         "bytes": 68770,
         "sha256": "6a10925af36d28a88d38c5776b3c07718f6c130afcc458638d3c093cbd64fa30"
+      },
+      {
+        "path": "Tennis/art/jay-icon.webp",
+        "bytes": 61752,
+        "sha256": "711ce85dc7a0ccdd8d3d9fc7a6644d93ab876c891bc40c4343e483ebde3d6617"
       },
       {
         "path": "Tennis/art/league-v2.webp",
@@ -3431,6 +4991,11 @@ self.OFFLINE_CATALOG = {
         "path": "Tennis/art/locker-v2.webp",
         "bytes": 15494,
         "sha256": "178860dd3e9495b4bf68adc1fbcf80fac795311c71857bb68c414299289a2384"
+      },
+      {
+        "path": "Tennis/art/luna-icon.webp",
+        "bytes": 57638,
+        "sha256": "17a93443b4213ca5d27dda1b44b7490094745d4911663d5fab05d0a9af5eb9e9"
       },
       {
         "path": "Tennis/art/missions-v2.webp",
@@ -3463,9 +5028,149 @@ self.OFFLINE_CATALOG = {
         "sha256": "e06a634e5635a808434d11accef6bbe4e0ad22780e735de902a03e3a8d741b5c"
       },
       {
+        "path": "Tennis/art/motions.outfit.court.webp",
+        "bytes": 25338,
+        "sha256": "e41538a8e6bdd40b6661a2edf5c769a62b8c975c1c88678056595432b20165ed"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_after_hours.webp",
+        "bytes": 22768,
+        "sha256": "92312184ee84dece7467a1f92e222655f039924b230a371af3b718ee11c2dca0"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_charcoal.webp",
+        "bytes": 22366,
+        "sha256": "c8b229bd1584a3db6541a2b66805ed9b849e12d98aed9729fff561840868dfe3"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_patchwork_denim.webp",
+        "bytes": 26264,
+        "sha256": "ae73df1decb56d2456acd065577f449ab43eb4430e5ff6f9df5ebb430ab5f3d4"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_porcelain_club.webp",
+        "bytes": 23890,
+        "sha256": "52c81f60d0c419a822c0d36d492c9cf7417829286eaa342077a9e019e2d9b967"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_retro.webp",
+        "bytes": 27094,
+        "sha256": "03942d0bf82762b3f4a60e6607cb5f940b92b19e5610c46c00df02e0cd92a2bb"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay.webp",
+        "bytes": 30456,
+        "sha256": "ee6b43f96824dd574ba9f9638e05b4f538cff8ee2427f9c59556be408d30069b"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_after_hours.webp",
+        "bytes": 26770,
+        "sha256": "b86f55221c1c3d6f859fec3bfaf55da271eba11fba3bd677530f957c2a56035b"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_charcoal.webp",
+        "bytes": 22594,
+        "sha256": "35619172dc3542aecea3a784c93e21bafedb38b24f99d1b97214945caf4c9401"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_patchwork_denim.webp",
+        "bytes": 31898,
+        "sha256": "944a4521fc53c5f02d01b8162fa074f13f197efc7bafbb8f3c2b9ab74b902597"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_porcelain_club.webp",
+        "bytes": 27032,
+        "sha256": "a5442f8c484feebd3950fce61c5682e4dad351f4b869740ee52d6b4110c12859"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_retro.webp",
+        "bytes": 33072,
+        "sha256": "38d91a199f4a38c243e109969df91b272ee01709e7152e6f56dfee8fc5720c26"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna.webp",
+        "bytes": 29632,
+        "sha256": "b3ff095056f895ef715894fbb1a1618f97674b588ec50f5592a394f8aaa574c2"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_after_hours.webp",
+        "bytes": 25910,
+        "sha256": "2e4fbe66d93261b3bb9e3eb7c165413cf502db51244d82088010b24553fb0c35"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_charcoal.webp",
+        "bytes": 23740,
+        "sha256": "400b2fa776bc2fef724511ca875af66453415aac1b2efbf9dd219258101ef3c9"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_patchwork_denim.webp",
+        "bytes": 32990,
+        "sha256": "d69db8160ec9b1458dc8020a071f0e17e4a1959c8a49f9a6137b0d77c6309c01"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_porcelain_club.webp",
+        "bytes": 29058,
+        "sha256": "5d75cbc344fc425c3040a7c2b1fe4b89e60045e5f06e47d22cb841d14cca8fab"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_retro.webp",
+        "bytes": 30896,
+        "sha256": "45d892b1a37202c4a4747976d42cb2f985d2800c447522f8b402f9036c1ae6a3"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex.webp",
+        "bytes": 27986,
+        "sha256": "21dcbb8905d63e7f8da97cf22b705ce8d6c0058a5746213c61d0094bb0d38b2e"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_after_hours.webp",
+        "bytes": 24760,
+        "sha256": "1cff731266c37640bb3ea8ff9abd8f4bee41ee29b0b280e25e9151feb69d01c6"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_charcoal.webp",
+        "bytes": 19884,
+        "sha256": "e074c6867dfc998292203fb1df67b1e3b7755ca99f7413317a6b659a86081218"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_patchwork_denim.webp",
+        "bytes": 30958,
+        "sha256": "0bd80056693ccc95311f5923a74f7b653f1288e744d04f38c2ec331249ad4cb2"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_porcelain_club.webp",
+        "bytes": 25704,
+        "sha256": "65a29fd0c7466c2a3063c8f7d7af4516ec19ba1d11b577b81cbcd5389edb58c7"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_retro.webp",
+        "bytes": 30194,
+        "sha256": "fdf1b48762141d53e88a3d4e90365976fc1a271efa316af83962a6a6669bd898"
+      },
+      {
         "path": "Tennis/art/motions.outfit.rio.webp",
         "bytes": 26202,
         "sha256": "c3e4a09988b921fa0ff60536c3291d1bd380311f3320a00999f5fc41d62f65fe"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rio_after_hours.webp",
+        "bytes": 21934,
+        "sha256": "a4f216ca38d44ce23122ca88ca24dd734313615a688fe3657ddd3cfbc0deef0f"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rio_charcoal.webp",
+        "bytes": 19386,
+        "sha256": "fbf5c568aef0fc43f11c95e9223995f7a0c90c9763845b1394a3e885eb9c95f9"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rio_patchwork_denim.webp",
+        "bytes": 29248,
+        "sha256": "e47ef5fab50a151d7e4f985e05804d0b392d125277e99b9e6c626089584df9cf"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rio_porcelain_club.webp",
+        "bytes": 25144,
+        "sha256": "acb517bd8622fe5dbf40f11908114f88fd3170a051262460839a23a915dc7a9e"
       },
       {
         "path": "Tennis/art/motions.outfit.rio_retro.webp",
@@ -3473,9 +5178,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "b23d82c12b9df6b178c8a901103d3b87d0f0c5bcd8801b0c0f29061714386420"
       },
       {
+        "path": "Tennis/art/motions.outfit.stream.webp",
+        "bytes": 32400,
+        "sha256": "289c023a02ab9a45a9c190371262c302b19c207bf3f765df386ceba142184fe5"
+      },
+      {
         "path": "Tennis/art/motions.outfit.stream_after_hours.webp",
         "bytes": 25902,
         "sha256": "d7bb36c60d71bea70f5f04a00b7e5a0b51d08967e281aab7c544fd20a353b2a6"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.stream_charcoal.webp",
+        "bytes": 23214,
+        "sha256": "9447606848f6e676c61ad09012f540075e413975f963d40014c1a9d3a4fa184f"
       },
       {
         "path": "Tennis/art/motions.outfit.stream_patchwork_denim.webp",
@@ -3488,6 +5203,41 @@ self.OFFLINE_CATALOG = {
         "sha256": "7b7edbdecef91dd7e11a37dbbdcd38e5b45ab5fdc976b9f1db1e828638918341"
       },
       {
+        "path": "Tennis/art/motions.outfit.stream_retro.webp",
+        "bytes": 33546,
+        "sha256": "810ae8a9a36e5ab9e740fecec803a3dadbc36e418327dd37e2ab7376c5aaf17b"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen.webp",
+        "bytes": 28676,
+        "sha256": "afca3191edbdccc8a6bc73f111361044976f15d306cc32c7d480636555589940"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_after_hours.webp",
+        "bytes": 24442,
+        "sha256": "b4fbc4c2e6521813108f84e088b506da449acb9eee5a955f7b473e585bd063c8"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_charcoal.webp",
+        "bytes": 21674,
+        "sha256": "582388bb3dcb77f6a6986cfac306a2afeadba9816271675169fab7507febcb31"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_patchwork_denim.webp",
+        "bytes": 32382,
+        "sha256": "fc37787f3504c68bc3bff46c9db7ba08a5acdfb7c8a18e566dd50cd7c3ed7c89"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_porcelain_club.webp",
+        "bytes": 25266,
+        "sha256": "bf9086dcd5d1c226cfd4a374fc8081965a5ecd13c69186c4e2230ccb7ae211da"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_retro.webp",
+        "bytes": 30230,
+        "sha256": "9573177379d4771046ac860a5d7bf46ef9e6d21480e57cf8b74b191422386c10"
+      },
+      {
         "path": "Tennis/art/online-v1.webp",
         "bytes": 12756,
         "sha256": "5b8c6152ee414d685c787fc255b69605ec2e6b07a7d06f24be9598aa4e01a511"
@@ -3496,6 +5246,16 @@ self.OFFLINE_CATALOG = {
         "path": "Tennis/art/party-v2.webp",
         "bytes": 69640,
         "sha256": "9a12619b83a5e3a9632c86c9c77040333369a53f3be5b01f22071036b7d3dda0"
+      },
+      {
+        "path": "Tennis/art/rex-icon.webp",
+        "bytes": 57578,
+        "sha256": "fd19ebe24df498d007b4d038c6c714cd72d049b7e11f0a756b1dd9c61d455b7b"
+      },
+      {
+        "path": "Tennis/art/rio-icon.webp",
+        "bytes": 60426,
+        "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
       },
       {
         "path": "Tennis/art/set-ball-rack-v2.webp",
@@ -3683,6 +5443,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "78df72384353c5cac76de945a657d4689f016420ce308002af67ea13b81cc1b3"
       },
       {
+        "path": "Tennis/art/stream-icon.webp",
+        "bytes": 55740,
+        "sha256": "7de9fbdb232e49c9e6270affacf84888ab5fc80c3a34f41a27747d017862ee34"
+      },
+      {
         "path": "Tennis/art/word-bang-g.webp",
         "bytes": 6304,
         "sha256": "1e315291693947132b7f473650dc7121ecd1a80b94f1e8f8fde2689924c979f2"
@@ -3848,6 +5613,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "a03199c1cf3b214714a0a091ba98c2e3b88785389d09c6e456992a251c2b00ea"
       },
       {
+        "path": "Tennis/art/zen-icon.webp",
+        "bytes": 51502,
+        "sha256": "ef47e135b1f7502e13e30528ef5efe558d514fbfcce3e6e3f5d2f71a715af418"
+      },
+      {
         "path": "Tennis/audio.js",
         "bytes": 6226,
         "sha256": "7d3b4b9e2fc0974fdbf095019a05883fa919637a37e56a1aca3574c378738bfc"
@@ -3873,6 +5643,16 @@ self.OFFLINE_CATALOG = {
         "sha256": "e812d06652b9e8b81698d84a45afd6b7ef7f5b0983e74b97ea10c58d23134f44"
       },
       {
+        "path": "Tennis/character-catalog.js",
+        "bytes": 7456,
+        "sha256": "574b7d0458b6d0ec77cfd005b587c720ddf62797a8a808b48d200437ad7e0949"
+      },
+      {
+        "path": "Tennis/character-stage.js",
+        "bytes": 8666,
+        "sha256": "c2aa6cc0d4a358f6c354a07932701417280ef92d9f039501101cdd6852864795"
+      },
+      {
         "path": "Tennis/court-3d.js",
         "bytes": 5846,
         "sha256": "5e2a9a65eea83410d58552c8b454c0334d7fcda2dba367b5a1d506beca605e12"
@@ -3894,8 +5674,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/home-polish.css",
-        "bytes": 8200,
-        "sha256": "e94e8665ba220439d2b1a05ccbff583db7bedea8a1c4ef9b0bd0ac4ef4072259"
+        "bytes": 15303,
+        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
       },
       {
         "path": "Tennis/host.js",
@@ -3924,13 +5704,543 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/lobby.html",
-        "bytes": 14615,
-        "sha256": "126159d1a6d4d31ad8136edbb15529dd43f9b6eb3a4865bbd6fb6e7e41372dc9"
+        "bytes": 14593,
+        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
       },
       {
         "path": "Tennis/lobby.js",
-        "bytes": 10059,
-        "sha256": "9eb61a262fc966419e327e137ebc7fe1dc94c827a95c15d8100d7fef98aa7e38"
+        "bytes": 12392,
+        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+      },
+      {
+        "path": "Tennis/model-face.js",
+        "bytes": 29611,
+        "sha256": "bd4bcfcaaba3b57f19d189787f85f7ff9102c970fb8eb8c67c6dc81832b02fc1"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/brows.png",
+        "bytes": 95638,
+        "sha256": "29efa944d7a8bf4eeb808bdab45c86c9e40bbd7dd6391b1ce09bfa08814dcb46"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/eyes.png",
+        "bytes": 58622,
+        "sha256": "4fab1e86f87e1fd1297b75f007a8f4ad6e289f75d0f01a6b794c6eba96c5b512"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "757cd72c88365600dd59ac285fabbcac36f57c3ac8a7f723c71110775ba6d76a"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/maps.png",
+        "bytes": 242919,
+        "sha256": "c38bff6d931551b76f3960a9c4c2c3e83c4eea64f52d13ba4c8c690f272c6ba2"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/mouth.png",
+        "bytes": 312131,
+        "sha256": "21527fdf2760a7d1c0cee195fded54457e10d53a99e6fa8afffe0d55fe0f4fc3"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/court-idle.glb",
+        "bytes": 77564,
+        "sha256": "e5e753511e92fa1b09b444dabe6cc586fbf1b92eda0a140a630ab6eae6bc5674"
+      },
+      {
+        "path": "Tennis/models/court-v2.glb",
+        "bytes": 8973968,
+        "sha256": "358b76accdaa96484c4bdf0190b94a401e90101e915bf587fba4687e761bb133"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/brows.png",
+        "bytes": 67558,
+        "sha256": "5f169f0a2d3673462967218393c7801cd61f424fbf5f3b7e9dde9d4277d2ac6f"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/eyes.png",
+        "bytes": 48778,
+        "sha256": "4e5361ff57d146a98bd838ec0045d2a1b5ac1d9dcb9b1d86f3f9388f3b96cf5e"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "a3da5e26446875a390589589b68ed2c24735457e82855c3e7e45ac06796357da"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/iris.png",
+        "bytes": 15273,
+        "sha256": "8fe0e215974712c0cf99f3c0bcba900413d122ec3d50ff1191b520f6519504eb"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/maps.png",
+        "bytes": 136202,
+        "sha256": "978884650ff7d04c78b5b029acbda6fea084a446e52d7f9baa76f4a03c6e42c9"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/mouth.png",
+        "bytes": 270601,
+        "sha256": "ecfe6cbc3207b12c031b05c77d7ae8232408fa8cb9ba9773b6c28fa5eb009093"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/luna-idle.glb",
+        "bytes": 77516,
+        "sha256": "d5f98a5e5b0187f685c0409b28bfd796069bee7f715205e3a768e5ea6c527b38"
+      },
+      {
+        "path": "Tennis/models/luna-v2.glb",
+        "bytes": 9150736,
+        "sha256": "61a156395458fbeb5e5f98423359d9e5aded43c67f718328db97f424668df7e8"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/brows.png",
+        "bytes": 75915,
+        "sha256": "ccc937e21a1e9b9883cbbd12cd44bcc944b6844c993ed9ff0eff6c5ec8b03ec1"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/eyes.png",
+        "bytes": 49946,
+        "sha256": "d600735fe17e82f860c92d01affc28d59ab48299cda661cf904e0f34e4099e7b"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "0b5a5e1a17e4ef2b12990fec183d4df79c4c54ca7b56ebdc6a8f061df5c321e1"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/iris.png",
+        "bytes": 19504,
+        "sha256": "f4adcbe2df47dd872310c7c57d22455bcbf66780e9d63aae7797eba4f20a8d5f"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/maps.png",
+        "bytes": 121544,
+        "sha256": "170dd144ff54ede25967613c62a3cf553b08cb3e0eac613035d47139365b824f"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/mouth.png",
+        "bytes": 297307,
+        "sha256": "c4fb50bd9c7fe44da2544bcd013ce780a25f7733e19b734b7893493f6c8dc75f"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/rex-idle.glb",
+        "bytes": 32408,
+        "sha256": "d0419e9ab8c3104c37d5939fd354fd79e3f92b601d35a99c8b79c87ef43c3e22"
+      },
+      {
+        "path": "Tennis/models/rex-v2.glb",
+        "bytes": 8837440,
+        "sha256": "46aa5a515b00bb3480c55d1157903a378d81a81e74ddfb35a904e03c8281ccba"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/brows.png",
+        "bytes": 66615,
+        "sha256": "cfbca2f729be9a86ed3595fc87a39ef46ad552bf8e9d33afe60c977b54a15190"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/eyes.png",
+        "bytes": 47580,
+        "sha256": "54f5aad70a4b21a15792ac5f19298c603ecf51c93ff69ebe156a22ee6a3cb698"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/face.json",
+        "bytes": 4979,
+        "sha256": "28efc4021b821c3dedd71348c319d16218e3d83d0dd1872159d76631ff72f9f0"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/iris.png",
+        "bytes": 15347,
+        "sha256": "9b5c916ff3721f4b6231f13e98bce66284b65ae2514645718635c70dc9ef9e3d"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/maps.png",
+        "bytes": 126164,
+        "sha256": "53e2585951c18cf1bdc46349f7b34daff53946360762d2d709d2addae8081117"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/mouth.png",
+        "bytes": 260613,
+        "sha256": "f74c166318c6ce39b458858e1347bae3d6481e56cbcd56594fe6cea291134cac"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/ria-idle.glb",
+        "bytes": 77724,
+        "sha256": "fee2a0f1370dfa42d0555da72ab3e63861df5a46a41d8dda858524125c8a4f04"
+      },
+      {
+        "path": "Tennis/models/ria-v2.glb",
+        "bytes": 9289916,
+        "sha256": "9eb669cf53f44b710293b65ffb8e7991a661d46a7b5abbd1786fbd077c427338"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/brows.png",
+        "bytes": 104389,
+        "sha256": "3050c88741bfe9c420bbf00ba9f40d2de86df14f6d6f41d7aff5711154e66049"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/eyes.png",
+        "bytes": 55380,
+        "sha256": "4f2496b15ee58285e4787463abec9694fcad2a88471500054b37d1c23b080d8d"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/face.json",
+        "bytes": 4850,
+        "sha256": "02b5b0345adb8871b5ac18396b519b4474169c0d5f789d33a978a68d7439ee5a"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/iris.png",
+        "bytes": 38689,
+        "sha256": "462a4e958ca93ed9d44a0ab52f886afc8a1b198408dc67e63eedd6ace8c9e89c"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/maps.png",
+        "bytes": 182636,
+        "sha256": "6ac0a605058b3549cb92a38805db160824369b9f992cfb74126aa9e9942ca5de"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/mouth.png",
+        "bytes": 482870,
+        "sha256": "a8d07a0cf7c3999c0c8e5f4a7769eafe55c6c7443b7f05eb40cf5e4488ce0a62"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/rio-idle.glb",
+        "bytes": 32168,
+        "sha256": "6b479bb582b9cbbb23b166165d2cc129324fcca01f6e2f9669aa947b09c45051"
+      },
+      {
+        "path": "Tennis/models/rio-v2.glb",
+        "bytes": 8732672,
+        "sha256": "f6c04eb790dcf6cf0e72287f253fa9990bff9a87c40c9cd89c7eda05f1551ce4"
+      },
+      {
+        "path": "Tennis/models/skins/court_after_hours.jpg",
+        "bytes": 1221503,
+        "sha256": "80485c73560e7e47db5da30f07afc0500399ad01333bc10a7196a2fc6459d976"
+      },
+      {
+        "path": "Tennis/models/skins/court_charcoal.jpg",
+        "bytes": 1165117,
+        "sha256": "368a9c9c9c43091170595615184e821a84f99bf7aac702ed1f153b59ad9b093e"
+      },
+      {
+        "path": "Tennis/models/skins/court_patchwork_denim.jpg",
+        "bytes": 1415293,
+        "sha256": "0679796f2f376e7a58d0583e46084f7e2d588f83248100d6e955bc6703e0a5e9"
+      },
+      {
+        "path": "Tennis/models/skins/court_porcelain_club.jpg",
+        "bytes": 1271513,
+        "sha256": "d8234140405627a56d3e840293906a39f630dce090d3c643e408e0ea8fff7b97"
+      },
+      {
+        "path": "Tennis/models/skins/court_retro.jpg",
+        "bytes": 1539860,
+        "sha256": "37ec97ec7aa42ce1a72d801a1235a68b85194b686c909da6fd46ad7f7d963b07"
+      },
+      {
+        "path": "Tennis/models/skins/jay_after_hours.jpg",
+        "bytes": 1113906,
+        "sha256": "57bd9b9bb08f7ae4a97b9912c47af342ae66ec9f14391d5c3dc6bbe0799a4264"
+      },
+      {
+        "path": "Tennis/models/skins/jay_charcoal.jpg",
+        "bytes": 997739,
+        "sha256": "8202c1830163766e7d6ef991d07cc14d0cf993663a4044a29554a48d04d4ca7d"
+      },
+      {
+        "path": "Tennis/models/skins/jay_patchwork_denim.jpg",
+        "bytes": 1351472,
+        "sha256": "70e12ba80f213d856500ec1f2e0cb2ae943c39c60e3529af34c119a31c80f7d5"
+      },
+      {
+        "path": "Tennis/models/skins/jay_porcelain_club.jpg",
+        "bytes": 1204117,
+        "sha256": "fefd7b406a23f36ca270430d436795dd3361786bd9cdc281b7b033b6c070eb16"
+      },
+      {
+        "path": "Tennis/models/skins/jay_retro.jpg",
+        "bytes": 1454226,
+        "sha256": "e77288a3e542c4a746b66a681a45317401b0b77f84488e9e6893e4b1923f7056"
+      },
+      {
+        "path": "Tennis/models/skins/luna_after_hours.jpg",
+        "bytes": 1066394,
+        "sha256": "d1c50052cd3dc50513a5b058865f7a3480b241ae95e548d3cf179647c53ab32f"
+      },
+      {
+        "path": "Tennis/models/skins/luna_charcoal.jpg",
+        "bytes": 984995,
+        "sha256": "1bcd17f77d9a47388878f5de09d51781a0e9c4142a46907a474b17579fe38fb6"
+      },
+      {
+        "path": "Tennis/models/skins/luna_patchwork_denim.jpg",
+        "bytes": 1365418,
+        "sha256": "adbca89eb84b83bf1fe0e079116d80da9cc9528f00f075b129bcb399e42091fc"
+      },
+      {
+        "path": "Tennis/models/skins/luna_porcelain_club.jpg",
+        "bytes": 1229933,
+        "sha256": "41fea1da2e3d19ae3ff24e46db972b3533b78706f045f34c044d01d17ac5b8c6"
+      },
+      {
+        "path": "Tennis/models/skins/luna_retro.jpg",
+        "bytes": 1280841,
+        "sha256": "1a70b1ec48d43c982d52c8006468054dae0b21735c3b824340fda9b099498035"
+      },
+      {
+        "path": "Tennis/models/skins/rex_after_hours.jpg",
+        "bytes": 1012295,
+        "sha256": "4ce511ea7d5ee0eb0a0bc827ba0e937d3ff8fdabd445edafc48698642225a4d2"
+      },
+      {
+        "path": "Tennis/models/skins/rex_charcoal.jpg",
+        "bytes": 856044,
+        "sha256": "94a73b5369e83e5733ee46ff0b24c92324d1a9382e9e51d08bbcf6521ea778b5"
+      },
+      {
+        "path": "Tennis/models/skins/rex_patchwork_denim.jpg",
+        "bytes": 1325362,
+        "sha256": "776d6f66a0e04aba014c3a2d909404d99431e598d805890d2c37b84b94f4b944"
+      },
+      {
+        "path": "Tennis/models/skins/rex_porcelain_club.jpg",
+        "bytes": 1080202,
+        "sha256": "b321d41723797484b713a931029015eb248a6cb9a05056035c478fce8c259b3d"
+      },
+      {
+        "path": "Tennis/models/skins/rex_retro.jpg",
+        "bytes": 1315334,
+        "sha256": "8ed3ca1ec42ed61dadb3bcb7c46b7cebed74a391b1e3533c85b243cd0bd1ad77"
+      },
+      {
+        "path": "Tennis/models/skins/rio_after_hours.jpg",
+        "bytes": 1041400,
+        "sha256": "41d15e053cab7d839a41c594748371a650762bacf801eab96e5e7f81dbd9a390"
+      },
+      {
+        "path": "Tennis/models/skins/rio_charcoal.jpg",
+        "bytes": 987460,
+        "sha256": "60d411e1b5af696939e969ffb539d6cbd9a6561cb3288ba2aa3db28f74e5075f"
+      },
+      {
+        "path": "Tennis/models/skins/rio_patchwork_denim.jpg",
+        "bytes": 1365238,
+        "sha256": "bb12bdceb7234e3e1067c4d8a98f5fb9903e2c09683381b96e1c24fd6daeaf48"
+      },
+      {
+        "path": "Tennis/models/skins/rio_porcelain_club.jpg",
+        "bytes": 1216728,
+        "sha256": "00795c6df4e0531561ce7ef7d1134947b068060c2cb45e2b6c47cd5483dd0bfa"
+      },
+      {
+        "path": "Tennis/models/skins/rio_retro.jpg",
+        "bytes": 1426217,
+        "sha256": "e55311889f72a71972898111b5de48e1108892213fe392465015acbbc08dd05a"
+      },
+      {
+        "path": "Tennis/models/skins/stream_after_hours.jpg",
+        "bytes": 1142205,
+        "sha256": "cdadf7d750a00b25e69b3ab9cd9f04c53d282265a9680fbc70ccec9e25c1e549"
+      },
+      {
+        "path": "Tennis/models/skins/stream_charcoal.jpg",
+        "bytes": 1081526,
+        "sha256": "b4170303a9d27d448794e43f29b11bcb3eb605266b1a53320a8c936f5615c32c"
+      },
+      {
+        "path": "Tennis/models/skins/stream_patchwork_denim.jpg",
+        "bytes": 1591327,
+        "sha256": "6a16409b204b27ab9dfe6fba55862177ce30a4de5b86f8da266f718270fd164a"
+      },
+      {
+        "path": "Tennis/models/skins/stream_porcelain_club.jpg",
+        "bytes": 1192661,
+        "sha256": "fd3f40ab662d59323248a17a9e7bbed841dfcc34c753542ba797fd8fda9d54a3"
+      },
+      {
+        "path": "Tennis/models/skins/stream_retro.jpg",
+        "bytes": 1479283,
+        "sha256": "b481e0bd32a067f853eb830aabd21b499cfaf30cb7be9e38f7cf16b9cbba054a"
+      },
+      {
+        "path": "Tennis/models/skins/zen_after_hours.jpg",
+        "bytes": 1106988,
+        "sha256": "d64931fad9738dee1ae57b5afe17e00e9118e97e43da19b5366559d2989e1643"
+      },
+      {
+        "path": "Tennis/models/skins/zen_charcoal.jpg",
+        "bytes": 1012772,
+        "sha256": "fc88f79b9251412703a0324a8178f36b2b622e45dd08253e28036cf0a972b51e"
+      },
+      {
+        "path": "Tennis/models/skins/zen_patchwork_denim.jpg",
+        "bytes": 1401968,
+        "sha256": "72014ef23d8c31759b2270879db4beeaf5bb7d981da49f7e76a064d9089a77b3"
+      },
+      {
+        "path": "Tennis/models/skins/zen_porcelain_club.jpg",
+        "bytes": 1162599,
+        "sha256": "075a6fef7f7e5065a9972e38c85e9283138cb0ca3775b2d38039a4bdb534b210"
+      },
+      {
+        "path": "Tennis/models/skins/zen_retro.jpg",
+        "bytes": 1339136,
+        "sha256": "c19c1571fb5f090f668cc831af6c26624b33483fbe08f552ce97a09e1ee66280"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/brows.png",
+        "bytes": 85051,
+        "sha256": "d7bcfc8cd41c012d7e15714c7687cb7ef651116a896cf2df71faedc8f4395bb5"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/eyes.png",
+        "bytes": 57141,
+        "sha256": "4ad18cf9c2f052de3e7afe5635cacad2bcf164fec22cb1fa4038da22d68f84ef"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/face.json",
+        "bytes": 4968,
+        "sha256": "688c50c2d66bdc1dbee7e2f7159fa96f0bbd26356cdc4dfc820be859f6dd3712"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/maps.png",
+        "bytes": 130425,
+        "sha256": "dd71cf1d77c414fea6a56636d2a104b3d426979d5f9b2c380dff5f358720c872"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/mouth.png",
+        "bytes": 314459,
+        "sha256": "e9e885323d74d8bbf0115def7500bb8911ffc583861102314babb91948e82955"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/stream-idle.glb",
+        "bytes": 32424,
+        "sha256": "dfb607d68f12ec0b05a12ac83ac8621a4bc654e65efb932ccea287d8f9bae344"
+      },
+      {
+        "path": "Tennis/models/stream-v2.glb",
+        "bytes": 9698416,
+        "sha256": "0154ec5c2edbbd9af5e8821db347a2a53cc53b461ca54ce427864b1ec45f2c6f"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/brows.png",
+        "bytes": 71719,
+        "sha256": "e57f75dc8ac83c32868c8153358aad2a59567b3f114b7ade150dfe44659ccbb6"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/eyes.png",
+        "bytes": 53785,
+        "sha256": "5f56b681d80fa207327c4a5d3002df96dfdf5abbf3b47c0fb7c400a501b62770"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/face.json",
+        "bytes": 4970,
+        "sha256": "67269036ce0185dc69b4975f82662c71d74320076c610d908bf050e0d844e606"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/iris.png",
+        "bytes": 20763,
+        "sha256": "24d8ab220c4e5b0b02b3dffecb227c1cf4e76227f5bcd57d0ee8c6a6298f1349"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/maps.png",
+        "bytes": 136795,
+        "sha256": "b2242b7b8f399ff0aa7b75edc6910274f7b49d0c019ccaa6cd6a5f18234513dd"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/mouth.png",
+        "bytes": 296424,
+        "sha256": "4cf9c0dca2695b14de0f26ba24bda00637bed8f5eef3b1563beff96378bcd948"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/zen-idle.glb",
+        "bytes": 78004,
+        "sha256": "6fa5af0a14b88c14c71268e311c22131c094a0873b1f5eb46e4947af91d8ba47"
+      },
+      {
+        "path": "Tennis/models/zen-v2.glb",
+        "bytes": 8667184,
+        "sha256": "cc6bdd09a04d89fe2b1a68cc43278fbf243c2088507922d1a0b3c1b87fde3f59"
       },
       {
         "path": "Tennis/qr.js",
@@ -11109,8 +13419,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1325230,
-        "sha256": "c0f17f2fb8ecada91616e28d53732e1238e17601b535c0b5ac32ebd2c482b1f7"
+        "bytes": 703624,
+        "sha256": "af10ebede663489827d3f79398f82d7183dedf2a0a0684e8cc811b43dec48577"
       },
       {
         "path": "offline.js",
@@ -11365,7 +13675,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9897,
-        "sha256": "2e26dc2b403ef17284e3c0b25873874dccf648b4356cc486826f70d27f8ce65d"
+        "sha256": "0eef2c748617427d0294ed49f53faba272d51f6379ebe02dba763595c5af420c"
       },
       {
         "path": "tennis/art/avatar-motions.outfit.stream.webp",
@@ -11388,9 +13698,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "56b9c3dd8fe4ef3edadb3791061f12cc1408c5210598025e2724d0bb63519687"
       },
       {
+        "path": "tennis/art/court-icon.webp",
+        "bytes": 67612,
+        "sha256": "4252991e528b03c232dd6dfcda2933f15db894a103e391728d4f65cabad44e40"
+      },
+      {
         "path": "tennis/art/friends-v2.webp",
         "bytes": 68770,
         "sha256": "6a10925af36d28a88d38c5776b3c07718f6c130afcc458638d3c093cbd64fa30"
+      },
+      {
+        "path": "tennis/art/jay-icon.webp",
+        "bytes": 61752,
+        "sha256": "711ce85dc7a0ccdd8d3d9fc7a6644d93ab876c891bc40c4343e483ebde3d6617"
       },
       {
         "path": "tennis/art/league-v2.webp",
@@ -11401,6 +13721,11 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/locker-v2.webp",
         "bytes": 15494,
         "sha256": "178860dd3e9495b4bf68adc1fbcf80fac795311c71857bb68c414299289a2384"
+      },
+      {
+        "path": "tennis/art/luna-icon.webp",
+        "bytes": 57638,
+        "sha256": "17a93443b4213ca5d27dda1b44b7490094745d4911663d5fab05d0a9af5eb9e9"
       },
       {
         "path": "tennis/art/missions-v2.webp",
@@ -11433,9 +13758,149 @@ self.OFFLINE_CATALOG = {
         "sha256": "e06a634e5635a808434d11accef6bbe4e0ad22780e735de902a03e3a8d741b5c"
       },
       {
+        "path": "tennis/art/motions.outfit.court.webp",
+        "bytes": 25338,
+        "sha256": "e41538a8e6bdd40b6661a2edf5c769a62b8c975c1c88678056595432b20165ed"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_after_hours.webp",
+        "bytes": 22768,
+        "sha256": "92312184ee84dece7467a1f92e222655f039924b230a371af3b718ee11c2dca0"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_charcoal.webp",
+        "bytes": 22366,
+        "sha256": "c8b229bd1584a3db6541a2b66805ed9b849e12d98aed9729fff561840868dfe3"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_patchwork_denim.webp",
+        "bytes": 26264,
+        "sha256": "ae73df1decb56d2456acd065577f449ab43eb4430e5ff6f9df5ebb430ab5f3d4"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_porcelain_club.webp",
+        "bytes": 23890,
+        "sha256": "52c81f60d0c419a822c0d36d492c9cf7417829286eaa342077a9e019e2d9b967"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_retro.webp",
+        "bytes": 27094,
+        "sha256": "03942d0bf82762b3f4a60e6607cb5f940b92b19e5610c46c00df02e0cd92a2bb"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay.webp",
+        "bytes": 30456,
+        "sha256": "ee6b43f96824dd574ba9f9638e05b4f538cff8ee2427f9c59556be408d30069b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_after_hours.webp",
+        "bytes": 26770,
+        "sha256": "b86f55221c1c3d6f859fec3bfaf55da271eba11fba3bd677530f957c2a56035b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_charcoal.webp",
+        "bytes": 22594,
+        "sha256": "35619172dc3542aecea3a784c93e21bafedb38b24f99d1b97214945caf4c9401"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_patchwork_denim.webp",
+        "bytes": 31898,
+        "sha256": "944a4521fc53c5f02d01b8162fa074f13f197efc7bafbb8f3c2b9ab74b902597"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_porcelain_club.webp",
+        "bytes": 27032,
+        "sha256": "a5442f8c484feebd3950fce61c5682e4dad351f4b869740ee52d6b4110c12859"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_retro.webp",
+        "bytes": 33072,
+        "sha256": "38d91a199f4a38c243e109969df91b272ee01709e7152e6f56dfee8fc5720c26"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna.webp",
+        "bytes": 29632,
+        "sha256": "b3ff095056f895ef715894fbb1a1618f97674b588ec50f5592a394f8aaa574c2"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_after_hours.webp",
+        "bytes": 25910,
+        "sha256": "2e4fbe66d93261b3bb9e3eb7c165413cf502db51244d82088010b24553fb0c35"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_charcoal.webp",
+        "bytes": 23740,
+        "sha256": "400b2fa776bc2fef724511ca875af66453415aac1b2efbf9dd219258101ef3c9"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_patchwork_denim.webp",
+        "bytes": 32990,
+        "sha256": "d69db8160ec9b1458dc8020a071f0e17e4a1959c8a49f9a6137b0d77c6309c01"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_porcelain_club.webp",
+        "bytes": 29058,
+        "sha256": "5d75cbc344fc425c3040a7c2b1fe4b89e60045e5f06e47d22cb841d14cca8fab"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_retro.webp",
+        "bytes": 30896,
+        "sha256": "45d892b1a37202c4a4747976d42cb2f985d2800c447522f8b402f9036c1ae6a3"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex.webp",
+        "bytes": 27986,
+        "sha256": "21dcbb8905d63e7f8da97cf22b705ce8d6c0058a5746213c61d0094bb0d38b2e"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_after_hours.webp",
+        "bytes": 24760,
+        "sha256": "1cff731266c37640bb3ea8ff9abd8f4bee41ee29b0b280e25e9151feb69d01c6"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_charcoal.webp",
+        "bytes": 19884,
+        "sha256": "e074c6867dfc998292203fb1df67b1e3b7755ca99f7413317a6b659a86081218"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_patchwork_denim.webp",
+        "bytes": 30958,
+        "sha256": "0bd80056693ccc95311f5923a74f7b653f1288e744d04f38c2ec331249ad4cb2"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_porcelain_club.webp",
+        "bytes": 25704,
+        "sha256": "65a29fd0c7466c2a3063c8f7d7af4516ec19ba1d11b577b81cbcd5389edb58c7"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_retro.webp",
+        "bytes": 30194,
+        "sha256": "fdf1b48762141d53e88a3d4e90365976fc1a271efa316af83962a6a6669bd898"
+      },
+      {
         "path": "tennis/art/motions.outfit.rio.webp",
         "bytes": 26202,
         "sha256": "c3e4a09988b921fa0ff60536c3291d1bd380311f3320a00999f5fc41d62f65fe"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_after_hours.webp",
+        "bytes": 21934,
+        "sha256": "a4f216ca38d44ce23122ca88ca24dd734313615a688fe3657ddd3cfbc0deef0f"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_charcoal.webp",
+        "bytes": 19386,
+        "sha256": "fbf5c568aef0fc43f11c95e9223995f7a0c90c9763845b1394a3e885eb9c95f9"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_patchwork_denim.webp",
+        "bytes": 29248,
+        "sha256": "e47ef5fab50a151d7e4f985e05804d0b392d125277e99b9e6c626089584df9cf"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_porcelain_club.webp",
+        "bytes": 25144,
+        "sha256": "acb517bd8622fe5dbf40f11908114f88fd3170a051262460839a23a915dc7a9e"
       },
       {
         "path": "tennis/art/motions.outfit.rio_retro.webp",
@@ -11443,9 +13908,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "b23d82c12b9df6b178c8a901103d3b87d0f0c5bcd8801b0c0f29061714386420"
       },
       {
+        "path": "tennis/art/motions.outfit.stream.webp",
+        "bytes": 32400,
+        "sha256": "289c023a02ab9a45a9c190371262c302b19c207bf3f765df386ceba142184fe5"
+      },
+      {
         "path": "tennis/art/motions.outfit.stream_after_hours.webp",
         "bytes": 25902,
         "sha256": "d7bb36c60d71bea70f5f04a00b7e5a0b51d08967e281aab7c544fd20a353b2a6"
+      },
+      {
+        "path": "tennis/art/motions.outfit.stream_charcoal.webp",
+        "bytes": 23214,
+        "sha256": "9447606848f6e676c61ad09012f540075e413975f963d40014c1a9d3a4fa184f"
       },
       {
         "path": "tennis/art/motions.outfit.stream_patchwork_denim.webp",
@@ -11458,6 +13933,41 @@ self.OFFLINE_CATALOG = {
         "sha256": "7b7edbdecef91dd7e11a37dbbdcd38e5b45ab5fdc976b9f1db1e828638918341"
       },
       {
+        "path": "tennis/art/motions.outfit.stream_retro.webp",
+        "bytes": 33546,
+        "sha256": "810ae8a9a36e5ab9e740fecec803a3dadbc36e418327dd37e2ab7376c5aaf17b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen.webp",
+        "bytes": 28676,
+        "sha256": "afca3191edbdccc8a6bc73f111361044976f15d306cc32c7d480636555589940"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_after_hours.webp",
+        "bytes": 24442,
+        "sha256": "b4fbc4c2e6521813108f84e088b506da449acb9eee5a955f7b473e585bd063c8"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_charcoal.webp",
+        "bytes": 21674,
+        "sha256": "582388bb3dcb77f6a6986cfac306a2afeadba9816271675169fab7507febcb31"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_patchwork_denim.webp",
+        "bytes": 32382,
+        "sha256": "fc37787f3504c68bc3bff46c9db7ba08a5acdfb7c8a18e566dd50cd7c3ed7c89"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_porcelain_club.webp",
+        "bytes": 25266,
+        "sha256": "bf9086dcd5d1c226cfd4a374fc8081965a5ecd13c69186c4e2230ccb7ae211da"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_retro.webp",
+        "bytes": 30230,
+        "sha256": "9573177379d4771046ac860a5d7bf46ef9e6d21480e57cf8b74b191422386c10"
+      },
+      {
         "path": "tennis/art/online-v1.webp",
         "bytes": 12756,
         "sha256": "5b8c6152ee414d685c787fc255b69605ec2e6b07a7d06f24be9598aa4e01a511"
@@ -11466,6 +13976,16 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/party-v2.webp",
         "bytes": 69640,
         "sha256": "9a12619b83a5e3a9632c86c9c77040333369a53f3be5b01f22071036b7d3dda0"
+      },
+      {
+        "path": "tennis/art/rex-icon.webp",
+        "bytes": 57578,
+        "sha256": "fd19ebe24df498d007b4d038c6c714cd72d049b7e11f0a756b1dd9c61d455b7b"
+      },
+      {
+        "path": "tennis/art/rio-icon.webp",
+        "bytes": 60426,
+        "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
       },
       {
         "path": "tennis/art/set-ball-rack-v2.webp",
@@ -11653,6 +14173,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "78df72384353c5cac76de945a657d4689f016420ce308002af67ea13b81cc1b3"
       },
       {
+        "path": "tennis/art/stream-icon.webp",
+        "bytes": 55740,
+        "sha256": "7de9fbdb232e49c9e6270affacf84888ab5fc80c3a34f41a27747d017862ee34"
+      },
+      {
         "path": "tennis/art/word-bang-g.webp",
         "bytes": 6304,
         "sha256": "1e315291693947132b7f473650dc7121ecd1a80b94f1e8f8fde2689924c979f2"
@@ -11818,6 +14343,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "a03199c1cf3b214714a0a091ba98c2e3b88785389d09c6e456992a251c2b00ea"
       },
       {
+        "path": "tennis/art/zen-icon.webp",
+        "bytes": 51502,
+        "sha256": "ef47e135b1f7502e13e30528ef5efe558d514fbfcce3e6e3f5d2f71a715af418"
+      },
+      {
         "path": "tennis/audio.js",
         "bytes": 6226,
         "sha256": "7d3b4b9e2fc0974fdbf095019a05883fa919637a37e56a1aca3574c378738bfc"
@@ -11843,6 +14373,16 @@ self.OFFLINE_CATALOG = {
         "sha256": "e812d06652b9e8b81698d84a45afd6b7ef7f5b0983e74b97ea10c58d23134f44"
       },
       {
+        "path": "tennis/character-catalog.js",
+        "bytes": 7456,
+        "sha256": "574b7d0458b6d0ec77cfd005b587c720ddf62797a8a808b48d200437ad7e0949"
+      },
+      {
+        "path": "tennis/character-stage.js",
+        "bytes": 8666,
+        "sha256": "c2aa6cc0d4a358f6c354a07932701417280ef92d9f039501101cdd6852864795"
+      },
+      {
         "path": "tennis/court-3d.js",
         "bytes": 5846,
         "sha256": "5e2a9a65eea83410d58552c8b454c0334d7fcda2dba367b5a1d506beca605e12"
@@ -11864,8 +14404,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 8200,
-        "sha256": "e94e8665ba220439d2b1a05ccbff583db7bedea8a1c4ef9b0bd0ac4ef4072259"
+        "bytes": 15303,
+        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
       },
       {
         "path": "tennis/host.js",
@@ -11894,13 +14434,543 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 14615,
-        "sha256": "126159d1a6d4d31ad8136edbb15529dd43f9b6eb3a4865bbd6fb6e7e41372dc9"
+        "bytes": 14593,
+        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 10059,
-        "sha256": "9eb61a262fc966419e327e137ebc7fe1dc94c827a95c15d8100d7fef98aa7e38"
+        "bytes": 12392,
+        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+      },
+      {
+        "path": "tennis/model-face.js",
+        "bytes": 29611,
+        "sha256": "bd4bcfcaaba3b57f19d189787f85f7ff9102c970fb8eb8c67c6dc81832b02fc1"
+      },
+      {
+        "path": "tennis/models/court-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/court-face-v3/brows.png",
+        "bytes": 95638,
+        "sha256": "29efa944d7a8bf4eeb808bdab45c86c9e40bbd7dd6391b1ce09bfa08814dcb46"
+      },
+      {
+        "path": "tennis/models/court-face-v3/eyes.png",
+        "bytes": 58622,
+        "sha256": "4fab1e86f87e1fd1297b75f007a8f4ad6e289f75d0f01a6b794c6eba96c5b512"
+      },
+      {
+        "path": "tennis/models/court-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "757cd72c88365600dd59ac285fabbcac36f57c3ac8a7f723c71110775ba6d76a"
+      },
+      {
+        "path": "tennis/models/court-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "tennis/models/court-face-v3/maps.png",
+        "bytes": 242919,
+        "sha256": "c38bff6d931551b76f3960a9c4c2c3e83c4eea64f52d13ba4c8c690f272c6ba2"
+      },
+      {
+        "path": "tennis/models/court-face-v3/mouth.png",
+        "bytes": 312131,
+        "sha256": "21527fdf2760a7d1c0cee195fded54457e10d53a99e6fa8afffe0d55fe0f4fc3"
+      },
+      {
+        "path": "tennis/models/court-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/court-idle.glb",
+        "bytes": 77564,
+        "sha256": "e5e753511e92fa1b09b444dabe6cc586fbf1b92eda0a140a630ab6eae6bc5674"
+      },
+      {
+        "path": "tennis/models/court-v2.glb",
+        "bytes": 8973968,
+        "sha256": "358b76accdaa96484c4bdf0190b94a401e90101e915bf587fba4687e761bb133"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/brows.png",
+        "bytes": 67558,
+        "sha256": "5f169f0a2d3673462967218393c7801cd61f424fbf5f3b7e9dde9d4277d2ac6f"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/eyes.png",
+        "bytes": 48778,
+        "sha256": "4e5361ff57d146a98bd838ec0045d2a1b5ac1d9dcb9b1d86f3f9388f3b96cf5e"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "a3da5e26446875a390589589b68ed2c24735457e82855c3e7e45ac06796357da"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/iris.png",
+        "bytes": 15273,
+        "sha256": "8fe0e215974712c0cf99f3c0bcba900413d122ec3d50ff1191b520f6519504eb"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/maps.png",
+        "bytes": 136202,
+        "sha256": "978884650ff7d04c78b5b029acbda6fea084a446e52d7f9baa76f4a03c6e42c9"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/mouth.png",
+        "bytes": 270601,
+        "sha256": "ecfe6cbc3207b12c031b05c77d7ae8232408fa8cb9ba9773b6c28fa5eb009093"
+      },
+      {
+        "path": "tennis/models/luna-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/luna-idle.glb",
+        "bytes": 77516,
+        "sha256": "d5f98a5e5b0187f685c0409b28bfd796069bee7f715205e3a768e5ea6c527b38"
+      },
+      {
+        "path": "tennis/models/luna-v2.glb",
+        "bytes": 9150736,
+        "sha256": "61a156395458fbeb5e5f98423359d9e5aded43c67f718328db97f424668df7e8"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/brows.png",
+        "bytes": 75915,
+        "sha256": "ccc937e21a1e9b9883cbbd12cd44bcc944b6844c993ed9ff0eff6c5ec8b03ec1"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/eyes.png",
+        "bytes": 49946,
+        "sha256": "d600735fe17e82f860c92d01affc28d59ab48299cda661cf904e0f34e4099e7b"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "0b5a5e1a17e4ef2b12990fec183d4df79c4c54ca7b56ebdc6a8f061df5c321e1"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/iris.png",
+        "bytes": 19504,
+        "sha256": "f4adcbe2df47dd872310c7c57d22455bcbf66780e9d63aae7797eba4f20a8d5f"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/maps.png",
+        "bytes": 121544,
+        "sha256": "170dd144ff54ede25967613c62a3cf553b08cb3e0eac613035d47139365b824f"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/mouth.png",
+        "bytes": 297307,
+        "sha256": "c4fb50bd9c7fe44da2544bcd013ce780a25f7733e19b734b7893493f6c8dc75f"
+      },
+      {
+        "path": "tennis/models/rex-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rex-idle.glb",
+        "bytes": 32408,
+        "sha256": "d0419e9ab8c3104c37d5939fd354fd79e3f92b601d35a99c8b79c87ef43c3e22"
+      },
+      {
+        "path": "tennis/models/rex-v2.glb",
+        "bytes": 8837440,
+        "sha256": "46aa5a515b00bb3480c55d1157903a378d81a81e74ddfb35a904e03c8281ccba"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/brows.png",
+        "bytes": 66615,
+        "sha256": "cfbca2f729be9a86ed3595fc87a39ef46ad552bf8e9d33afe60c977b54a15190"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/eyes.png",
+        "bytes": 47580,
+        "sha256": "54f5aad70a4b21a15792ac5f19298c603ecf51c93ff69ebe156a22ee6a3cb698"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/face.json",
+        "bytes": 4979,
+        "sha256": "28efc4021b821c3dedd71348c319d16218e3d83d0dd1872159d76631ff72f9f0"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/iris.png",
+        "bytes": 15347,
+        "sha256": "9b5c916ff3721f4b6231f13e98bce66284b65ae2514645718635c70dc9ef9e3d"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/maps.png",
+        "bytes": 126164,
+        "sha256": "53e2585951c18cf1bdc46349f7b34daff53946360762d2d709d2addae8081117"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/mouth.png",
+        "bytes": 260613,
+        "sha256": "f74c166318c6ce39b458858e1347bae3d6481e56cbcd56594fe6cea291134cac"
+      },
+      {
+        "path": "tennis/models/ria-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/ria-idle.glb",
+        "bytes": 77724,
+        "sha256": "fee2a0f1370dfa42d0555da72ab3e63861df5a46a41d8dda858524125c8a4f04"
+      },
+      {
+        "path": "tennis/models/ria-v2.glb",
+        "bytes": 9289916,
+        "sha256": "9eb669cf53f44b710293b65ffb8e7991a661d46a7b5abbd1786fbd077c427338"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/brows.png",
+        "bytes": 104389,
+        "sha256": "3050c88741bfe9c420bbf00ba9f40d2de86df14f6d6f41d7aff5711154e66049"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/eyes.png",
+        "bytes": 55380,
+        "sha256": "4f2496b15ee58285e4787463abec9694fcad2a88471500054b37d1c23b080d8d"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/face.json",
+        "bytes": 4850,
+        "sha256": "02b5b0345adb8871b5ac18396b519b4474169c0d5f789d33a978a68d7439ee5a"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/iris.png",
+        "bytes": 38689,
+        "sha256": "462a4e958ca93ed9d44a0ab52f886afc8a1b198408dc67e63eedd6ace8c9e89c"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/maps.png",
+        "bytes": 182636,
+        "sha256": "6ac0a605058b3549cb92a38805db160824369b9f992cfb74126aa9e9942ca5de"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/mouth.png",
+        "bytes": 482870,
+        "sha256": "a8d07a0cf7c3999c0c8e5f4a7769eafe55c6c7443b7f05eb40cf5e4488ce0a62"
+      },
+      {
+        "path": "tennis/models/rio-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/rio-idle.glb",
+        "bytes": 32168,
+        "sha256": "6b479bb582b9cbbb23b166165d2cc129324fcca01f6e2f9669aa947b09c45051"
+      },
+      {
+        "path": "tennis/models/rio-v2.glb",
+        "bytes": 8732672,
+        "sha256": "f6c04eb790dcf6cf0e72287f253fa9990bff9a87c40c9cd89c7eda05f1551ce4"
+      },
+      {
+        "path": "tennis/models/skins/court_after_hours.jpg",
+        "bytes": 1221503,
+        "sha256": "80485c73560e7e47db5da30f07afc0500399ad01333bc10a7196a2fc6459d976"
+      },
+      {
+        "path": "tennis/models/skins/court_charcoal.jpg",
+        "bytes": 1165117,
+        "sha256": "368a9c9c9c43091170595615184e821a84f99bf7aac702ed1f153b59ad9b093e"
+      },
+      {
+        "path": "tennis/models/skins/court_patchwork_denim.jpg",
+        "bytes": 1415293,
+        "sha256": "0679796f2f376e7a58d0583e46084f7e2d588f83248100d6e955bc6703e0a5e9"
+      },
+      {
+        "path": "tennis/models/skins/court_porcelain_club.jpg",
+        "bytes": 1271513,
+        "sha256": "d8234140405627a56d3e840293906a39f630dce090d3c643e408e0ea8fff7b97"
+      },
+      {
+        "path": "tennis/models/skins/court_retro.jpg",
+        "bytes": 1539860,
+        "sha256": "37ec97ec7aa42ce1a72d801a1235a68b85194b686c909da6fd46ad7f7d963b07"
+      },
+      {
+        "path": "tennis/models/skins/jay_after_hours.jpg",
+        "bytes": 1113906,
+        "sha256": "57bd9b9bb08f7ae4a97b9912c47af342ae66ec9f14391d5c3dc6bbe0799a4264"
+      },
+      {
+        "path": "tennis/models/skins/jay_charcoal.jpg",
+        "bytes": 997739,
+        "sha256": "8202c1830163766e7d6ef991d07cc14d0cf993663a4044a29554a48d04d4ca7d"
+      },
+      {
+        "path": "tennis/models/skins/jay_patchwork_denim.jpg",
+        "bytes": 1351472,
+        "sha256": "70e12ba80f213d856500ec1f2e0cb2ae943c39c60e3529af34c119a31c80f7d5"
+      },
+      {
+        "path": "tennis/models/skins/jay_porcelain_club.jpg",
+        "bytes": 1204117,
+        "sha256": "fefd7b406a23f36ca270430d436795dd3361786bd9cdc281b7b033b6c070eb16"
+      },
+      {
+        "path": "tennis/models/skins/jay_retro.jpg",
+        "bytes": 1454226,
+        "sha256": "e77288a3e542c4a746b66a681a45317401b0b77f84488e9e6893e4b1923f7056"
+      },
+      {
+        "path": "tennis/models/skins/luna_after_hours.jpg",
+        "bytes": 1066394,
+        "sha256": "d1c50052cd3dc50513a5b058865f7a3480b241ae95e548d3cf179647c53ab32f"
+      },
+      {
+        "path": "tennis/models/skins/luna_charcoal.jpg",
+        "bytes": 984995,
+        "sha256": "1bcd17f77d9a47388878f5de09d51781a0e9c4142a46907a474b17579fe38fb6"
+      },
+      {
+        "path": "tennis/models/skins/luna_patchwork_denim.jpg",
+        "bytes": 1365418,
+        "sha256": "adbca89eb84b83bf1fe0e079116d80da9cc9528f00f075b129bcb399e42091fc"
+      },
+      {
+        "path": "tennis/models/skins/luna_porcelain_club.jpg",
+        "bytes": 1229933,
+        "sha256": "41fea1da2e3d19ae3ff24e46db972b3533b78706f045f34c044d01d17ac5b8c6"
+      },
+      {
+        "path": "tennis/models/skins/luna_retro.jpg",
+        "bytes": 1280841,
+        "sha256": "1a70b1ec48d43c982d52c8006468054dae0b21735c3b824340fda9b099498035"
+      },
+      {
+        "path": "tennis/models/skins/rex_after_hours.jpg",
+        "bytes": 1012295,
+        "sha256": "4ce511ea7d5ee0eb0a0bc827ba0e937d3ff8fdabd445edafc48698642225a4d2"
+      },
+      {
+        "path": "tennis/models/skins/rex_charcoal.jpg",
+        "bytes": 856044,
+        "sha256": "94a73b5369e83e5733ee46ff0b24c92324d1a9382e9e51d08bbcf6521ea778b5"
+      },
+      {
+        "path": "tennis/models/skins/rex_patchwork_denim.jpg",
+        "bytes": 1325362,
+        "sha256": "776d6f66a0e04aba014c3a2d909404d99431e598d805890d2c37b84b94f4b944"
+      },
+      {
+        "path": "tennis/models/skins/rex_porcelain_club.jpg",
+        "bytes": 1080202,
+        "sha256": "b321d41723797484b713a931029015eb248a6cb9a05056035c478fce8c259b3d"
+      },
+      {
+        "path": "tennis/models/skins/rex_retro.jpg",
+        "bytes": 1315334,
+        "sha256": "8ed3ca1ec42ed61dadb3bcb7c46b7cebed74a391b1e3533c85b243cd0bd1ad77"
+      },
+      {
+        "path": "tennis/models/skins/rio_after_hours.jpg",
+        "bytes": 1041400,
+        "sha256": "41d15e053cab7d839a41c594748371a650762bacf801eab96e5e7f81dbd9a390"
+      },
+      {
+        "path": "tennis/models/skins/rio_charcoal.jpg",
+        "bytes": 987460,
+        "sha256": "60d411e1b5af696939e969ffb539d6cbd9a6561cb3288ba2aa3db28f74e5075f"
+      },
+      {
+        "path": "tennis/models/skins/rio_patchwork_denim.jpg",
+        "bytes": 1365238,
+        "sha256": "bb12bdceb7234e3e1067c4d8a98f5fb9903e2c09683381b96e1c24fd6daeaf48"
+      },
+      {
+        "path": "tennis/models/skins/rio_porcelain_club.jpg",
+        "bytes": 1216728,
+        "sha256": "00795c6df4e0531561ce7ef7d1134947b068060c2cb45e2b6c47cd5483dd0bfa"
+      },
+      {
+        "path": "tennis/models/skins/rio_retro.jpg",
+        "bytes": 1426217,
+        "sha256": "e55311889f72a71972898111b5de48e1108892213fe392465015acbbc08dd05a"
+      },
+      {
+        "path": "tennis/models/skins/stream_after_hours.jpg",
+        "bytes": 1142205,
+        "sha256": "cdadf7d750a00b25e69b3ab9cd9f04c53d282265a9680fbc70ccec9e25c1e549"
+      },
+      {
+        "path": "tennis/models/skins/stream_charcoal.jpg",
+        "bytes": 1081526,
+        "sha256": "b4170303a9d27d448794e43f29b11bcb3eb605266b1a53320a8c936f5615c32c"
+      },
+      {
+        "path": "tennis/models/skins/stream_patchwork_denim.jpg",
+        "bytes": 1591327,
+        "sha256": "6a16409b204b27ab9dfe6fba55862177ce30a4de5b86f8da266f718270fd164a"
+      },
+      {
+        "path": "tennis/models/skins/stream_porcelain_club.jpg",
+        "bytes": 1192661,
+        "sha256": "fd3f40ab662d59323248a17a9e7bbed841dfcc34c753542ba797fd8fda9d54a3"
+      },
+      {
+        "path": "tennis/models/skins/stream_retro.jpg",
+        "bytes": 1479283,
+        "sha256": "b481e0bd32a067f853eb830aabd21b499cfaf30cb7be9e38f7cf16b9cbba054a"
+      },
+      {
+        "path": "tennis/models/skins/zen_after_hours.jpg",
+        "bytes": 1106988,
+        "sha256": "d64931fad9738dee1ae57b5afe17e00e9118e97e43da19b5366559d2989e1643"
+      },
+      {
+        "path": "tennis/models/skins/zen_charcoal.jpg",
+        "bytes": 1012772,
+        "sha256": "fc88f79b9251412703a0324a8178f36b2b622e45dd08253e28036cf0a972b51e"
+      },
+      {
+        "path": "tennis/models/skins/zen_patchwork_denim.jpg",
+        "bytes": 1401968,
+        "sha256": "72014ef23d8c31759b2270879db4beeaf5bb7d981da49f7e76a064d9089a77b3"
+      },
+      {
+        "path": "tennis/models/skins/zen_porcelain_club.jpg",
+        "bytes": 1162599,
+        "sha256": "075a6fef7f7e5065a9972e38c85e9283138cb0ca3775b2d38039a4bdb534b210"
+      },
+      {
+        "path": "tennis/models/skins/zen_retro.jpg",
+        "bytes": 1339136,
+        "sha256": "c19c1571fb5f090f668cc831af6c26624b33483fbe08f552ce97a09e1ee66280"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/brows.png",
+        "bytes": 85051,
+        "sha256": "d7bcfc8cd41c012d7e15714c7687cb7ef651116a896cf2df71faedc8f4395bb5"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/eyes.png",
+        "bytes": 57141,
+        "sha256": "4ad18cf9c2f052de3e7afe5635cacad2bcf164fec22cb1fa4038da22d68f84ef"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/face.json",
+        "bytes": 4968,
+        "sha256": "688c50c2d66bdc1dbee7e2f7159fa96f0bbd26356cdc4dfc820be859f6dd3712"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/maps.png",
+        "bytes": 130425,
+        "sha256": "dd71cf1d77c414fea6a56636d2a104b3d426979d5f9b2c380dff5f358720c872"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/mouth.png",
+        "bytes": 314459,
+        "sha256": "e9e885323d74d8bbf0115def7500bb8911ffc583861102314babb91948e82955"
+      },
+      {
+        "path": "tennis/models/stream-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/stream-idle.glb",
+        "bytes": 32424,
+        "sha256": "dfb607d68f12ec0b05a12ac83ac8621a4bc654e65efb932ccea287d8f9bae344"
+      },
+      {
+        "path": "tennis/models/stream-v2.glb",
+        "bytes": 9698416,
+        "sha256": "0154ec5c2edbbd9af5e8821db347a2a53cc53b461ca54ce427864b1ec45f2c6f"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/brows.png",
+        "bytes": 71719,
+        "sha256": "e57f75dc8ac83c32868c8153358aad2a59567b3f114b7ade150dfe44659ccbb6"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/eyes.png",
+        "bytes": 53785,
+        "sha256": "5f56b681d80fa207327c4a5d3002df96dfdf5abbf3b47c0fb7c400a501b62770"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/face.json",
+        "bytes": 4970,
+        "sha256": "67269036ce0185dc69b4975f82662c71d74320076c610d908bf050e0d844e606"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/iris.png",
+        "bytes": 20763,
+        "sha256": "24d8ab220c4e5b0b02b3dffecb227c1cf4e76227f5bcd57d0ee8c6a6298f1349"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/maps.png",
+        "bytes": 136795,
+        "sha256": "b2242b7b8f399ff0aa7b75edc6910274f7b49d0c019ccaa6cd6a5f18234513dd"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/mouth.png",
+        "bytes": 296424,
+        "sha256": "4cf9c0dca2695b14de0f26ba24bda00637bed8f5eef3b1563beff96378bcd948"
+      },
+      {
+        "path": "tennis/models/zen-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "tennis/models/zen-idle.glb",
+        "bytes": 78004,
+        "sha256": "6fa5af0a14b88c14c71268e311c22131c094a0873b1f5eb46e4947af91d8ba47"
+      },
+      {
+        "path": "tennis/models/zen-v2.glb",
+        "bytes": 8667184,
+        "sha256": "cc6bdd09a04d89fe2b1a68cc43278fbf243c2088507922d1a0b3c1b87fde3f59"
       },
       {
         "path": "tennis/qr.js",
@@ -12083,8 +15153,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 384772317,
-    "version": "01025da2fff5797b"
+    "bytes": 609065967,
+    "version": "c2d5f45fec4124e5"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -12819,9 +15889,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "56b9c3dd8fe4ef3edadb3791061f12cc1408c5210598025e2724d0bb63519687"
       },
       {
+        "path": "Tennis/art/court-icon.webp",
+        "bytes": 67612,
+        "sha256": "4252991e528b03c232dd6dfcda2933f15db894a103e391728d4f65cabad44e40"
+      },
+      {
         "path": "Tennis/art/friends-v2.webp",
         "bytes": 68770,
         "sha256": "6a10925af36d28a88d38c5776b3c07718f6c130afcc458638d3c093cbd64fa30"
+      },
+      {
+        "path": "Tennis/art/jay-icon.webp",
+        "bytes": 61752,
+        "sha256": "711ce85dc7a0ccdd8d3d9fc7a6644d93ab876c891bc40c4343e483ebde3d6617"
       },
       {
         "path": "Tennis/art/league-v2.webp",
@@ -12832,6 +15912,11 @@ self.OFFLINE_CATALOG = {
         "path": "Tennis/art/locker-v2.webp",
         "bytes": 15494,
         "sha256": "178860dd3e9495b4bf68adc1fbcf80fac795311c71857bb68c414299289a2384"
+      },
+      {
+        "path": "Tennis/art/luna-icon.webp",
+        "bytes": 57638,
+        "sha256": "17a93443b4213ca5d27dda1b44b7490094745d4911663d5fab05d0a9af5eb9e9"
       },
       {
         "path": "Tennis/art/missions-v2.webp",
@@ -12864,9 +15949,149 @@ self.OFFLINE_CATALOG = {
         "sha256": "e06a634e5635a808434d11accef6bbe4e0ad22780e735de902a03e3a8d741b5c"
       },
       {
+        "path": "Tennis/art/motions.outfit.court.webp",
+        "bytes": 25338,
+        "sha256": "e41538a8e6bdd40b6661a2edf5c769a62b8c975c1c88678056595432b20165ed"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_after_hours.webp",
+        "bytes": 22768,
+        "sha256": "92312184ee84dece7467a1f92e222655f039924b230a371af3b718ee11c2dca0"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_charcoal.webp",
+        "bytes": 22366,
+        "sha256": "c8b229bd1584a3db6541a2b66805ed9b849e12d98aed9729fff561840868dfe3"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_patchwork_denim.webp",
+        "bytes": 26264,
+        "sha256": "ae73df1decb56d2456acd065577f449ab43eb4430e5ff6f9df5ebb430ab5f3d4"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_porcelain_club.webp",
+        "bytes": 23890,
+        "sha256": "52c81f60d0c419a822c0d36d492c9cf7417829286eaa342077a9e019e2d9b967"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.court_retro.webp",
+        "bytes": 27094,
+        "sha256": "03942d0bf82762b3f4a60e6607cb5f940b92b19e5610c46c00df02e0cd92a2bb"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay.webp",
+        "bytes": 30456,
+        "sha256": "ee6b43f96824dd574ba9f9638e05b4f538cff8ee2427f9c59556be408d30069b"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_after_hours.webp",
+        "bytes": 26770,
+        "sha256": "b86f55221c1c3d6f859fec3bfaf55da271eba11fba3bd677530f957c2a56035b"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_charcoal.webp",
+        "bytes": 22594,
+        "sha256": "35619172dc3542aecea3a784c93e21bafedb38b24f99d1b97214945caf4c9401"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_patchwork_denim.webp",
+        "bytes": 31898,
+        "sha256": "944a4521fc53c5f02d01b8162fa074f13f197efc7bafbb8f3c2b9ab74b902597"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_porcelain_club.webp",
+        "bytes": 27032,
+        "sha256": "a5442f8c484feebd3950fce61c5682e4dad351f4b869740ee52d6b4110c12859"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.jay_retro.webp",
+        "bytes": 33072,
+        "sha256": "38d91a199f4a38c243e109969df91b272ee01709e7152e6f56dfee8fc5720c26"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna.webp",
+        "bytes": 29632,
+        "sha256": "b3ff095056f895ef715894fbb1a1618f97674b588ec50f5592a394f8aaa574c2"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_after_hours.webp",
+        "bytes": 25910,
+        "sha256": "2e4fbe66d93261b3bb9e3eb7c165413cf502db51244d82088010b24553fb0c35"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_charcoal.webp",
+        "bytes": 23740,
+        "sha256": "400b2fa776bc2fef724511ca875af66453415aac1b2efbf9dd219258101ef3c9"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_patchwork_denim.webp",
+        "bytes": 32990,
+        "sha256": "d69db8160ec9b1458dc8020a071f0e17e4a1959c8a49f9a6137b0d77c6309c01"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_porcelain_club.webp",
+        "bytes": 29058,
+        "sha256": "5d75cbc344fc425c3040a7c2b1fe4b89e60045e5f06e47d22cb841d14cca8fab"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.luna_retro.webp",
+        "bytes": 30896,
+        "sha256": "45d892b1a37202c4a4747976d42cb2f985d2800c447522f8b402f9036c1ae6a3"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex.webp",
+        "bytes": 27986,
+        "sha256": "21dcbb8905d63e7f8da97cf22b705ce8d6c0058a5746213c61d0094bb0d38b2e"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_after_hours.webp",
+        "bytes": 24760,
+        "sha256": "1cff731266c37640bb3ea8ff9abd8f4bee41ee29b0b280e25e9151feb69d01c6"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_charcoal.webp",
+        "bytes": 19884,
+        "sha256": "e074c6867dfc998292203fb1df67b1e3b7755ca99f7413317a6b659a86081218"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_patchwork_denim.webp",
+        "bytes": 30958,
+        "sha256": "0bd80056693ccc95311f5923a74f7b653f1288e744d04f38c2ec331249ad4cb2"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_porcelain_club.webp",
+        "bytes": 25704,
+        "sha256": "65a29fd0c7466c2a3063c8f7d7af4516ec19ba1d11b577b81cbcd5389edb58c7"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rex_retro.webp",
+        "bytes": 30194,
+        "sha256": "fdf1b48762141d53e88a3d4e90365976fc1a271efa316af83962a6a6669bd898"
+      },
+      {
         "path": "Tennis/art/motions.outfit.rio.webp",
         "bytes": 26202,
         "sha256": "c3e4a09988b921fa0ff60536c3291d1bd380311f3320a00999f5fc41d62f65fe"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rio_after_hours.webp",
+        "bytes": 21934,
+        "sha256": "a4f216ca38d44ce23122ca88ca24dd734313615a688fe3657ddd3cfbc0deef0f"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rio_charcoal.webp",
+        "bytes": 19386,
+        "sha256": "fbf5c568aef0fc43f11c95e9223995f7a0c90c9763845b1394a3e885eb9c95f9"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rio_patchwork_denim.webp",
+        "bytes": 29248,
+        "sha256": "e47ef5fab50a151d7e4f985e05804d0b392d125277e99b9e6c626089584df9cf"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.rio_porcelain_club.webp",
+        "bytes": 25144,
+        "sha256": "acb517bd8622fe5dbf40f11908114f88fd3170a051262460839a23a915dc7a9e"
       },
       {
         "path": "Tennis/art/motions.outfit.rio_retro.webp",
@@ -12874,9 +16099,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "b23d82c12b9df6b178c8a901103d3b87d0f0c5bcd8801b0c0f29061714386420"
       },
       {
+        "path": "Tennis/art/motions.outfit.stream.webp",
+        "bytes": 32400,
+        "sha256": "289c023a02ab9a45a9c190371262c302b19c207bf3f765df386ceba142184fe5"
+      },
+      {
         "path": "Tennis/art/motions.outfit.stream_after_hours.webp",
         "bytes": 25902,
         "sha256": "d7bb36c60d71bea70f5f04a00b7e5a0b51d08967e281aab7c544fd20a353b2a6"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.stream_charcoal.webp",
+        "bytes": 23214,
+        "sha256": "9447606848f6e676c61ad09012f540075e413975f963d40014c1a9d3a4fa184f"
       },
       {
         "path": "Tennis/art/motions.outfit.stream_patchwork_denim.webp",
@@ -12889,6 +16124,41 @@ self.OFFLINE_CATALOG = {
         "sha256": "7b7edbdecef91dd7e11a37dbbdcd38e5b45ab5fdc976b9f1db1e828638918341"
       },
       {
+        "path": "Tennis/art/motions.outfit.stream_retro.webp",
+        "bytes": 33546,
+        "sha256": "810ae8a9a36e5ab9e740fecec803a3dadbc36e418327dd37e2ab7376c5aaf17b"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen.webp",
+        "bytes": 28676,
+        "sha256": "afca3191edbdccc8a6bc73f111361044976f15d306cc32c7d480636555589940"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_after_hours.webp",
+        "bytes": 24442,
+        "sha256": "b4fbc4c2e6521813108f84e088b506da449acb9eee5a955f7b473e585bd063c8"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_charcoal.webp",
+        "bytes": 21674,
+        "sha256": "582388bb3dcb77f6a6986cfac306a2afeadba9816271675169fab7507febcb31"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_patchwork_denim.webp",
+        "bytes": 32382,
+        "sha256": "fc37787f3504c68bc3bff46c9db7ba08a5acdfb7c8a18e566dd50cd7c3ed7c89"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_porcelain_club.webp",
+        "bytes": 25266,
+        "sha256": "bf9086dcd5d1c226cfd4a374fc8081965a5ecd13c69186c4e2230ccb7ae211da"
+      },
+      {
+        "path": "Tennis/art/motions.outfit.zen_retro.webp",
+        "bytes": 30230,
+        "sha256": "9573177379d4771046ac860a5d7bf46ef9e6d21480e57cf8b74b191422386c10"
+      },
+      {
         "path": "Tennis/art/online-v1.webp",
         "bytes": 12756,
         "sha256": "5b8c6152ee414d685c787fc255b69605ec2e6b07a7d06f24be9598aa4e01a511"
@@ -12897,6 +16167,16 @@ self.OFFLINE_CATALOG = {
         "path": "Tennis/art/party-v2.webp",
         "bytes": 69640,
         "sha256": "9a12619b83a5e3a9632c86c9c77040333369a53f3be5b01f22071036b7d3dda0"
+      },
+      {
+        "path": "Tennis/art/rex-icon.webp",
+        "bytes": 57578,
+        "sha256": "fd19ebe24df498d007b4d038c6c714cd72d049b7e11f0a756b1dd9c61d455b7b"
+      },
+      {
+        "path": "Tennis/art/rio-icon.webp",
+        "bytes": 60426,
+        "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
       },
       {
         "path": "Tennis/art/set-ball-rack-v2.webp",
@@ -13084,6 +16364,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "78df72384353c5cac76de945a657d4689f016420ce308002af67ea13b81cc1b3"
       },
       {
+        "path": "Tennis/art/stream-icon.webp",
+        "bytes": 55740,
+        "sha256": "7de9fbdb232e49c9e6270affacf84888ab5fc80c3a34f41a27747d017862ee34"
+      },
+      {
         "path": "Tennis/art/word-bang-g.webp",
         "bytes": 6304,
         "sha256": "1e315291693947132b7f473650dc7121ecd1a80b94f1e8f8fde2689924c979f2"
@@ -13249,6 +16534,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "a03199c1cf3b214714a0a091ba98c2e3b88785389d09c6e456992a251c2b00ea"
       },
       {
+        "path": "Tennis/art/zen-icon.webp",
+        "bytes": 51502,
+        "sha256": "ef47e135b1f7502e13e30528ef5efe558d514fbfcce3e6e3f5d2f71a715af418"
+      },
+      {
         "path": "Tennis/audio.js",
         "bytes": 6226,
         "sha256": "7d3b4b9e2fc0974fdbf095019a05883fa919637a37e56a1aca3574c378738bfc"
@@ -13274,6 +16564,16 @@ self.OFFLINE_CATALOG = {
         "sha256": "e812d06652b9e8b81698d84a45afd6b7ef7f5b0983e74b97ea10c58d23134f44"
       },
       {
+        "path": "Tennis/character-catalog.js",
+        "bytes": 7456,
+        "sha256": "574b7d0458b6d0ec77cfd005b587c720ddf62797a8a808b48d200437ad7e0949"
+      },
+      {
+        "path": "Tennis/character-stage.js",
+        "bytes": 8666,
+        "sha256": "c2aa6cc0d4a358f6c354a07932701417280ef92d9f039501101cdd6852864795"
+      },
+      {
         "path": "Tennis/court-3d.js",
         "bytes": 5846,
         "sha256": "5e2a9a65eea83410d58552c8b454c0334d7fcda2dba367b5a1d506beca605e12"
@@ -13295,8 +16595,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/home-polish.css",
-        "bytes": 8200,
-        "sha256": "e94e8665ba220439d2b1a05ccbff583db7bedea8a1c4ef9b0bd0ac4ef4072259"
+        "bytes": 15303,
+        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
       },
       {
         "path": "Tennis/host.js",
@@ -13325,13 +16625,543 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/lobby.html",
-        "bytes": 14615,
-        "sha256": "126159d1a6d4d31ad8136edbb15529dd43f9b6eb3a4865bbd6fb6e7e41372dc9"
+        "bytes": 14593,
+        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
       },
       {
         "path": "Tennis/lobby.js",
-        "bytes": 10059,
-        "sha256": "9eb61a262fc966419e327e137ebc7fe1dc94c827a95c15d8100d7fef98aa7e38"
+        "bytes": 12392,
+        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+      },
+      {
+        "path": "Tennis/model-face.js",
+        "bytes": 29611,
+        "sha256": "bd4bcfcaaba3b57f19d189787f85f7ff9102c970fb8eb8c67c6dc81832b02fc1"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/brows.png",
+        "bytes": 95638,
+        "sha256": "29efa944d7a8bf4eeb808bdab45c86c9e40bbd7dd6391b1ce09bfa08814dcb46"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/eyes.png",
+        "bytes": 58622,
+        "sha256": "4fab1e86f87e1fd1297b75f007a8f4ad6e289f75d0f01a6b794c6eba96c5b512"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "757cd72c88365600dd59ac285fabbcac36f57c3ac8a7f723c71110775ba6d76a"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/maps.png",
+        "bytes": 242919,
+        "sha256": "c38bff6d931551b76f3960a9c4c2c3e83c4eea64f52d13ba4c8c690f272c6ba2"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/mouth.png",
+        "bytes": 312131,
+        "sha256": "21527fdf2760a7d1c0cee195fded54457e10d53a99e6fa8afffe0d55fe0f4fc3"
+      },
+      {
+        "path": "Tennis/models/court-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/court-idle.glb",
+        "bytes": 77564,
+        "sha256": "e5e753511e92fa1b09b444dabe6cc586fbf1b92eda0a140a630ab6eae6bc5674"
+      },
+      {
+        "path": "Tennis/models/court-v2.glb",
+        "bytes": 8973968,
+        "sha256": "358b76accdaa96484c4bdf0190b94a401e90101e915bf587fba4687e761bb133"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/brows.png",
+        "bytes": 67558,
+        "sha256": "5f169f0a2d3673462967218393c7801cd61f424fbf5f3b7e9dde9d4277d2ac6f"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/eyes.png",
+        "bytes": 48778,
+        "sha256": "4e5361ff57d146a98bd838ec0045d2a1b5ac1d9dcb9b1d86f3f9388f3b96cf5e"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "a3da5e26446875a390589589b68ed2c24735457e82855c3e7e45ac06796357da"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/iris.png",
+        "bytes": 15273,
+        "sha256": "8fe0e215974712c0cf99f3c0bcba900413d122ec3d50ff1191b520f6519504eb"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/maps.png",
+        "bytes": 136202,
+        "sha256": "978884650ff7d04c78b5b029acbda6fea084a446e52d7f9baa76f4a03c6e42c9"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/mouth.png",
+        "bytes": 270601,
+        "sha256": "ecfe6cbc3207b12c031b05c77d7ae8232408fa8cb9ba9773b6c28fa5eb009093"
+      },
+      {
+        "path": "Tennis/models/luna-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/luna-idle.glb",
+        "bytes": 77516,
+        "sha256": "d5f98a5e5b0187f685c0409b28bfd796069bee7f715205e3a768e5ea6c527b38"
+      },
+      {
+        "path": "Tennis/models/luna-v2.glb",
+        "bytes": 9150736,
+        "sha256": "61a156395458fbeb5e5f98423359d9e5aded43c67f718328db97f424668df7e8"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/brows.png",
+        "bytes": 75915,
+        "sha256": "ccc937e21a1e9b9883cbbd12cd44bcc944b6844c993ed9ff0eff6c5ec8b03ec1"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/eyes.png",
+        "bytes": 49946,
+        "sha256": "d600735fe17e82f860c92d01affc28d59ab48299cda661cf904e0f34e4099e7b"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/face.json",
+        "bytes": 4835,
+        "sha256": "0b5a5e1a17e4ef2b12990fec183d4df79c4c54ca7b56ebdc6a8f061df5c321e1"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/iris.png",
+        "bytes": 19504,
+        "sha256": "f4adcbe2df47dd872310c7c57d22455bcbf66780e9d63aae7797eba4f20a8d5f"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/maps.png",
+        "bytes": 121544,
+        "sha256": "170dd144ff54ede25967613c62a3cf553b08cb3e0eac613035d47139365b824f"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/mouth.png",
+        "bytes": 297307,
+        "sha256": "c4fb50bd9c7fe44da2544bcd013ce780a25f7733e19b734b7893493f6c8dc75f"
+      },
+      {
+        "path": "Tennis/models/rex-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/rex-idle.glb",
+        "bytes": 32408,
+        "sha256": "d0419e9ab8c3104c37d5939fd354fd79e3f92b601d35a99c8b79c87ef43c3e22"
+      },
+      {
+        "path": "Tennis/models/rex-v2.glb",
+        "bytes": 8837440,
+        "sha256": "46aa5a515b00bb3480c55d1157903a378d81a81e74ddfb35a904e03c8281ccba"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/brows.png",
+        "bytes": 66615,
+        "sha256": "cfbca2f729be9a86ed3595fc87a39ef46ad552bf8e9d33afe60c977b54a15190"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/eyes.png",
+        "bytes": 47580,
+        "sha256": "54f5aad70a4b21a15792ac5f19298c603ecf51c93ff69ebe156a22ee6a3cb698"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/face.json",
+        "bytes": 4979,
+        "sha256": "28efc4021b821c3dedd71348c319d16218e3d83d0dd1872159d76631ff72f9f0"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/iris.png",
+        "bytes": 15347,
+        "sha256": "9b5c916ff3721f4b6231f13e98bce66284b65ae2514645718635c70dc9ef9e3d"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/maps.png",
+        "bytes": 126164,
+        "sha256": "53e2585951c18cf1bdc46349f7b34daff53946360762d2d709d2addae8081117"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/mouth.png",
+        "bytes": 260613,
+        "sha256": "f74c166318c6ce39b458858e1347bae3d6481e56cbcd56594fe6cea291134cac"
+      },
+      {
+        "path": "Tennis/models/ria-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/ria-idle.glb",
+        "bytes": 77724,
+        "sha256": "fee2a0f1370dfa42d0555da72ab3e63861df5a46a41d8dda858524125c8a4f04"
+      },
+      {
+        "path": "Tennis/models/ria-v2.glb",
+        "bytes": 9289916,
+        "sha256": "9eb669cf53f44b710293b65ffb8e7991a661d46a7b5abbd1786fbd077c427338"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/brows.png",
+        "bytes": 104389,
+        "sha256": "3050c88741bfe9c420bbf00ba9f40d2de86df14f6d6f41d7aff5711154e66049"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/eyes.png",
+        "bytes": 55380,
+        "sha256": "4f2496b15ee58285e4787463abec9694fcad2a88471500054b37d1c23b080d8d"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/face.json",
+        "bytes": 4850,
+        "sha256": "02b5b0345adb8871b5ac18396b519b4474169c0d5f789d33a978a68d7439ee5a"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/iris.png",
+        "bytes": 38689,
+        "sha256": "462a4e958ca93ed9d44a0ab52f886afc8a1b198408dc67e63eedd6ace8c9e89c"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/maps.png",
+        "bytes": 182636,
+        "sha256": "6ac0a605058b3549cb92a38805db160824369b9f992cfb74126aa9e9942ca5de"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/mouth.png",
+        "bytes": 482870,
+        "sha256": "a8d07a0cf7c3999c0c8e5f4a7769eafe55c6c7443b7f05eb40cf5e4488ce0a62"
+      },
+      {
+        "path": "Tennis/models/rio-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/rio-idle.glb",
+        "bytes": 32168,
+        "sha256": "6b479bb582b9cbbb23b166165d2cc129324fcca01f6e2f9669aa947b09c45051"
+      },
+      {
+        "path": "Tennis/models/rio-v2.glb",
+        "bytes": 8732672,
+        "sha256": "f6c04eb790dcf6cf0e72287f253fa9990bff9a87c40c9cd89c7eda05f1551ce4"
+      },
+      {
+        "path": "Tennis/models/skins/court_after_hours.jpg",
+        "bytes": 1221503,
+        "sha256": "80485c73560e7e47db5da30f07afc0500399ad01333bc10a7196a2fc6459d976"
+      },
+      {
+        "path": "Tennis/models/skins/court_charcoal.jpg",
+        "bytes": 1165117,
+        "sha256": "368a9c9c9c43091170595615184e821a84f99bf7aac702ed1f153b59ad9b093e"
+      },
+      {
+        "path": "Tennis/models/skins/court_patchwork_denim.jpg",
+        "bytes": 1415293,
+        "sha256": "0679796f2f376e7a58d0583e46084f7e2d588f83248100d6e955bc6703e0a5e9"
+      },
+      {
+        "path": "Tennis/models/skins/court_porcelain_club.jpg",
+        "bytes": 1271513,
+        "sha256": "d8234140405627a56d3e840293906a39f630dce090d3c643e408e0ea8fff7b97"
+      },
+      {
+        "path": "Tennis/models/skins/court_retro.jpg",
+        "bytes": 1539860,
+        "sha256": "37ec97ec7aa42ce1a72d801a1235a68b85194b686c909da6fd46ad7f7d963b07"
+      },
+      {
+        "path": "Tennis/models/skins/jay_after_hours.jpg",
+        "bytes": 1113906,
+        "sha256": "57bd9b9bb08f7ae4a97b9912c47af342ae66ec9f14391d5c3dc6bbe0799a4264"
+      },
+      {
+        "path": "Tennis/models/skins/jay_charcoal.jpg",
+        "bytes": 997739,
+        "sha256": "8202c1830163766e7d6ef991d07cc14d0cf993663a4044a29554a48d04d4ca7d"
+      },
+      {
+        "path": "Tennis/models/skins/jay_patchwork_denim.jpg",
+        "bytes": 1351472,
+        "sha256": "70e12ba80f213d856500ec1f2e0cb2ae943c39c60e3529af34c119a31c80f7d5"
+      },
+      {
+        "path": "Tennis/models/skins/jay_porcelain_club.jpg",
+        "bytes": 1204117,
+        "sha256": "fefd7b406a23f36ca270430d436795dd3361786bd9cdc281b7b033b6c070eb16"
+      },
+      {
+        "path": "Tennis/models/skins/jay_retro.jpg",
+        "bytes": 1454226,
+        "sha256": "e77288a3e542c4a746b66a681a45317401b0b77f84488e9e6893e4b1923f7056"
+      },
+      {
+        "path": "Tennis/models/skins/luna_after_hours.jpg",
+        "bytes": 1066394,
+        "sha256": "d1c50052cd3dc50513a5b058865f7a3480b241ae95e548d3cf179647c53ab32f"
+      },
+      {
+        "path": "Tennis/models/skins/luna_charcoal.jpg",
+        "bytes": 984995,
+        "sha256": "1bcd17f77d9a47388878f5de09d51781a0e9c4142a46907a474b17579fe38fb6"
+      },
+      {
+        "path": "Tennis/models/skins/luna_patchwork_denim.jpg",
+        "bytes": 1365418,
+        "sha256": "adbca89eb84b83bf1fe0e079116d80da9cc9528f00f075b129bcb399e42091fc"
+      },
+      {
+        "path": "Tennis/models/skins/luna_porcelain_club.jpg",
+        "bytes": 1229933,
+        "sha256": "41fea1da2e3d19ae3ff24e46db972b3533b78706f045f34c044d01d17ac5b8c6"
+      },
+      {
+        "path": "Tennis/models/skins/luna_retro.jpg",
+        "bytes": 1280841,
+        "sha256": "1a70b1ec48d43c982d52c8006468054dae0b21735c3b824340fda9b099498035"
+      },
+      {
+        "path": "Tennis/models/skins/rex_after_hours.jpg",
+        "bytes": 1012295,
+        "sha256": "4ce511ea7d5ee0eb0a0bc827ba0e937d3ff8fdabd445edafc48698642225a4d2"
+      },
+      {
+        "path": "Tennis/models/skins/rex_charcoal.jpg",
+        "bytes": 856044,
+        "sha256": "94a73b5369e83e5733ee46ff0b24c92324d1a9382e9e51d08bbcf6521ea778b5"
+      },
+      {
+        "path": "Tennis/models/skins/rex_patchwork_denim.jpg",
+        "bytes": 1325362,
+        "sha256": "776d6f66a0e04aba014c3a2d909404d99431e598d805890d2c37b84b94f4b944"
+      },
+      {
+        "path": "Tennis/models/skins/rex_porcelain_club.jpg",
+        "bytes": 1080202,
+        "sha256": "b321d41723797484b713a931029015eb248a6cb9a05056035c478fce8c259b3d"
+      },
+      {
+        "path": "Tennis/models/skins/rex_retro.jpg",
+        "bytes": 1315334,
+        "sha256": "8ed3ca1ec42ed61dadb3bcb7c46b7cebed74a391b1e3533c85b243cd0bd1ad77"
+      },
+      {
+        "path": "Tennis/models/skins/rio_after_hours.jpg",
+        "bytes": 1041400,
+        "sha256": "41d15e053cab7d839a41c594748371a650762bacf801eab96e5e7f81dbd9a390"
+      },
+      {
+        "path": "Tennis/models/skins/rio_charcoal.jpg",
+        "bytes": 987460,
+        "sha256": "60d411e1b5af696939e969ffb539d6cbd9a6561cb3288ba2aa3db28f74e5075f"
+      },
+      {
+        "path": "Tennis/models/skins/rio_patchwork_denim.jpg",
+        "bytes": 1365238,
+        "sha256": "bb12bdceb7234e3e1067c4d8a98f5fb9903e2c09683381b96e1c24fd6daeaf48"
+      },
+      {
+        "path": "Tennis/models/skins/rio_porcelain_club.jpg",
+        "bytes": 1216728,
+        "sha256": "00795c6df4e0531561ce7ef7d1134947b068060c2cb45e2b6c47cd5483dd0bfa"
+      },
+      {
+        "path": "Tennis/models/skins/rio_retro.jpg",
+        "bytes": 1426217,
+        "sha256": "e55311889f72a71972898111b5de48e1108892213fe392465015acbbc08dd05a"
+      },
+      {
+        "path": "Tennis/models/skins/stream_after_hours.jpg",
+        "bytes": 1142205,
+        "sha256": "cdadf7d750a00b25e69b3ab9cd9f04c53d282265a9680fbc70ccec9e25c1e549"
+      },
+      {
+        "path": "Tennis/models/skins/stream_charcoal.jpg",
+        "bytes": 1081526,
+        "sha256": "b4170303a9d27d448794e43f29b11bcb3eb605266b1a53320a8c936f5615c32c"
+      },
+      {
+        "path": "Tennis/models/skins/stream_patchwork_denim.jpg",
+        "bytes": 1591327,
+        "sha256": "6a16409b204b27ab9dfe6fba55862177ce30a4de5b86f8da266f718270fd164a"
+      },
+      {
+        "path": "Tennis/models/skins/stream_porcelain_club.jpg",
+        "bytes": 1192661,
+        "sha256": "fd3f40ab662d59323248a17a9e7bbed841dfcc34c753542ba797fd8fda9d54a3"
+      },
+      {
+        "path": "Tennis/models/skins/stream_retro.jpg",
+        "bytes": 1479283,
+        "sha256": "b481e0bd32a067f853eb830aabd21b499cfaf30cb7be9e38f7cf16b9cbba054a"
+      },
+      {
+        "path": "Tennis/models/skins/zen_after_hours.jpg",
+        "bytes": 1106988,
+        "sha256": "d64931fad9738dee1ae57b5afe17e00e9118e97e43da19b5366559d2989e1643"
+      },
+      {
+        "path": "Tennis/models/skins/zen_charcoal.jpg",
+        "bytes": 1012772,
+        "sha256": "fc88f79b9251412703a0324a8178f36b2b622e45dd08253e28036cf0a972b51e"
+      },
+      {
+        "path": "Tennis/models/skins/zen_patchwork_denim.jpg",
+        "bytes": 1401968,
+        "sha256": "72014ef23d8c31759b2270879db4beeaf5bb7d981da49f7e76a064d9089a77b3"
+      },
+      {
+        "path": "Tennis/models/skins/zen_porcelain_club.jpg",
+        "bytes": 1162599,
+        "sha256": "075a6fef7f7e5065a9972e38c85e9283138cb0ca3775b2d38039a4bdb534b210"
+      },
+      {
+        "path": "Tennis/models/skins/zen_retro.jpg",
+        "bytes": 1339136,
+        "sha256": "c19c1571fb5f090f668cc831af6c26624b33483fbe08f552ce97a09e1ee66280"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/brows.png",
+        "bytes": 85051,
+        "sha256": "d7bcfc8cd41c012d7e15714c7687cb7ef651116a896cf2df71faedc8f4395bb5"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/eyes.png",
+        "bytes": 57141,
+        "sha256": "4ad18cf9c2f052de3e7afe5635cacad2bcf164fec22cb1fa4038da22d68f84ef"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/face.json",
+        "bytes": 4968,
+        "sha256": "688c50c2d66bdc1dbee7e2f7159fa96f0bbd26356cdc4dfc820be859f6dd3712"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/iris.png",
+        "bytes": 20102,
+        "sha256": "edd078b234296e949c17f794ac38c00253f93557ffaf6648d9bca90385a4930a"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/maps.png",
+        "bytes": 130425,
+        "sha256": "dd71cf1d77c414fea6a56636d2a104b3d426979d5f9b2c380dff5f358720c872"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/mouth.png",
+        "bytes": 314459,
+        "sha256": "e9e885323d74d8bbf0115def7500bb8911ffc583861102314babb91948e82955"
+      },
+      {
+        "path": "Tennis/models/stream-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/stream-idle.glb",
+        "bytes": 32424,
+        "sha256": "dfb607d68f12ec0b05a12ac83ac8621a4bc654e65efb932ccea287d8f9bae344"
+      },
+      {
+        "path": "Tennis/models/stream-v2.glb",
+        "bytes": 9698416,
+        "sha256": "0154ec5c2edbbd9af5e8821db347a2a53cc53b461ca54ce427864b1ec45f2c6f"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/base.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/brows.png",
+        "bytes": 71719,
+        "sha256": "e57f75dc8ac83c32868c8153358aad2a59567b3f114b7ade150dfe44659ccbb6"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/eyes.png",
+        "bytes": 53785,
+        "sha256": "5f56b681d80fa207327c4a5d3002df96dfdf5abbf3b47c0fb7c400a501b62770"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/face.json",
+        "bytes": 4970,
+        "sha256": "67269036ce0185dc69b4975f82662c71d74320076c610d908bf050e0d844e606"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/iris.png",
+        "bytes": 20763,
+        "sha256": "24d8ab220c4e5b0b02b3dffecb227c1cf4e76227f5bcd57d0ee8c6a6298f1349"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/maps.png",
+        "bytes": 136795,
+        "sha256": "b2242b7b8f399ff0aa7b75edc6910274f7b49d0c019ccaa6cd6a5f18234513dd"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/mouth.png",
+        "bytes": 296424,
+        "sha256": "4cf9c0dca2695b14de0f26ba24bda00637bed8f5eef3b1563beff96378bcd948"
+      },
+      {
+        "path": "Tennis/models/zen-face-v3/skin.png",
+        "bytes": 69,
+        "sha256": "6fa466e21df6bf014ed03517399a711777f572b1f0be6a561b947790cda9f634"
+      },
+      {
+        "path": "Tennis/models/zen-idle.glb",
+        "bytes": 78004,
+        "sha256": "6fa5af0a14b88c14c71268e311c22131c094a0873b1f5eb46e4947af91d8ba47"
+      },
+      {
+        "path": "Tennis/models/zen-v2.glb",
+        "bytes": 8667184,
+        "sha256": "cc6bdd09a04d89fe2b1a68cc43278fbf243c2088507922d1a0b3c1b87fde3f59"
       },
       {
         "path": "Tennis/qr.js",
@@ -13454,6 +17284,21 @@ self.OFFLINE_CATALOG = {
         "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
       },
       {
+        "path": "assets/vendor/three160/loaders/GLTFLoader.js",
+        "bytes": 108535,
+        "sha256": "0fec32c41d0cd912f38ccfcd87b003f83e984c22ed3ac54aaa73d91cc1a418a5"
+      },
+      {
+        "path": "assets/vendor/three160/three.module.js",
+        "bytes": 1272971,
+        "sha256": "505fa5d00047c76ecfc8947c67c82922508b263e76f9b25e64948130e783b0a2"
+      },
+      {
+        "path": "assets/vendor/three160/utils/BufferGeometryUtils.js",
+        "bytes": 31919,
+        "sha256": "6f7a59439dd3f4399b25e9214aef65e5969422ed467083f406272b9b1fcef48c"
+      },
+      {
         "path": "beat-saber/game-core.js",
         "bytes": 919,
         "sha256": "f97cbe5d911caf17ec3efb437fe626e80f240cad0df1306b116d4321d8625219"
@@ -13514,9 +17359,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "56b9c3dd8fe4ef3edadb3791061f12cc1408c5210598025e2724d0bb63519687"
       },
       {
+        "path": "tennis/art/court-icon.webp",
+        "bytes": 67612,
+        "sha256": "4252991e528b03c232dd6dfcda2933f15db894a103e391728d4f65cabad44e40"
+      },
+      {
         "path": "tennis/art/friends-v2.webp",
         "bytes": 68770,
         "sha256": "6a10925af36d28a88d38c5776b3c07718f6c130afcc458638d3c093cbd64fa30"
+      },
+      {
+        "path": "tennis/art/jay-icon.webp",
+        "bytes": 61752,
+        "sha256": "711ce85dc7a0ccdd8d3d9fc7a6644d93ab876c891bc40c4343e483ebde3d6617"
       },
       {
         "path": "tennis/art/league-v2.webp",
@@ -13527,6 +17382,11 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/locker-v2.webp",
         "bytes": 15494,
         "sha256": "178860dd3e9495b4bf68adc1fbcf80fac795311c71857bb68c414299289a2384"
+      },
+      {
+        "path": "tennis/art/luna-icon.webp",
+        "bytes": 57638,
+        "sha256": "17a93443b4213ca5d27dda1b44b7490094745d4911663d5fab05d0a9af5eb9e9"
       },
       {
         "path": "tennis/art/missions-v2.webp",
@@ -13559,9 +17419,149 @@ self.OFFLINE_CATALOG = {
         "sha256": "e06a634e5635a808434d11accef6bbe4e0ad22780e735de902a03e3a8d741b5c"
       },
       {
+        "path": "tennis/art/motions.outfit.court.webp",
+        "bytes": 25338,
+        "sha256": "e41538a8e6bdd40b6661a2edf5c769a62b8c975c1c88678056595432b20165ed"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_after_hours.webp",
+        "bytes": 22768,
+        "sha256": "92312184ee84dece7467a1f92e222655f039924b230a371af3b718ee11c2dca0"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_charcoal.webp",
+        "bytes": 22366,
+        "sha256": "c8b229bd1584a3db6541a2b66805ed9b849e12d98aed9729fff561840868dfe3"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_patchwork_denim.webp",
+        "bytes": 26264,
+        "sha256": "ae73df1decb56d2456acd065577f449ab43eb4430e5ff6f9df5ebb430ab5f3d4"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_porcelain_club.webp",
+        "bytes": 23890,
+        "sha256": "52c81f60d0c419a822c0d36d492c9cf7417829286eaa342077a9e019e2d9b967"
+      },
+      {
+        "path": "tennis/art/motions.outfit.court_retro.webp",
+        "bytes": 27094,
+        "sha256": "03942d0bf82762b3f4a60e6607cb5f940b92b19e5610c46c00df02e0cd92a2bb"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay.webp",
+        "bytes": 30456,
+        "sha256": "ee6b43f96824dd574ba9f9638e05b4f538cff8ee2427f9c59556be408d30069b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_after_hours.webp",
+        "bytes": 26770,
+        "sha256": "b86f55221c1c3d6f859fec3bfaf55da271eba11fba3bd677530f957c2a56035b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_charcoal.webp",
+        "bytes": 22594,
+        "sha256": "35619172dc3542aecea3a784c93e21bafedb38b24f99d1b97214945caf4c9401"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_patchwork_denim.webp",
+        "bytes": 31898,
+        "sha256": "944a4521fc53c5f02d01b8162fa074f13f197efc7bafbb8f3c2b9ab74b902597"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_porcelain_club.webp",
+        "bytes": 27032,
+        "sha256": "a5442f8c484feebd3950fce61c5682e4dad351f4b869740ee52d6b4110c12859"
+      },
+      {
+        "path": "tennis/art/motions.outfit.jay_retro.webp",
+        "bytes": 33072,
+        "sha256": "38d91a199f4a38c243e109969df91b272ee01709e7152e6f56dfee8fc5720c26"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna.webp",
+        "bytes": 29632,
+        "sha256": "b3ff095056f895ef715894fbb1a1618f97674b588ec50f5592a394f8aaa574c2"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_after_hours.webp",
+        "bytes": 25910,
+        "sha256": "2e4fbe66d93261b3bb9e3eb7c165413cf502db51244d82088010b24553fb0c35"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_charcoal.webp",
+        "bytes": 23740,
+        "sha256": "400b2fa776bc2fef724511ca875af66453415aac1b2efbf9dd219258101ef3c9"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_patchwork_denim.webp",
+        "bytes": 32990,
+        "sha256": "d69db8160ec9b1458dc8020a071f0e17e4a1959c8a49f9a6137b0d77c6309c01"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_porcelain_club.webp",
+        "bytes": 29058,
+        "sha256": "5d75cbc344fc425c3040a7c2b1fe4b89e60045e5f06e47d22cb841d14cca8fab"
+      },
+      {
+        "path": "tennis/art/motions.outfit.luna_retro.webp",
+        "bytes": 30896,
+        "sha256": "45d892b1a37202c4a4747976d42cb2f985d2800c447522f8b402f9036c1ae6a3"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex.webp",
+        "bytes": 27986,
+        "sha256": "21dcbb8905d63e7f8da97cf22b705ce8d6c0058a5746213c61d0094bb0d38b2e"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_after_hours.webp",
+        "bytes": 24760,
+        "sha256": "1cff731266c37640bb3ea8ff9abd8f4bee41ee29b0b280e25e9151feb69d01c6"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_charcoal.webp",
+        "bytes": 19884,
+        "sha256": "e074c6867dfc998292203fb1df67b1e3b7755ca99f7413317a6b659a86081218"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_patchwork_denim.webp",
+        "bytes": 30958,
+        "sha256": "0bd80056693ccc95311f5923a74f7b653f1288e744d04f38c2ec331249ad4cb2"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_porcelain_club.webp",
+        "bytes": 25704,
+        "sha256": "65a29fd0c7466c2a3063c8f7d7af4516ec19ba1d11b577b81cbcd5389edb58c7"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rex_retro.webp",
+        "bytes": 30194,
+        "sha256": "fdf1b48762141d53e88a3d4e90365976fc1a271efa316af83962a6a6669bd898"
+      },
+      {
         "path": "tennis/art/motions.outfit.rio.webp",
         "bytes": 26202,
         "sha256": "c3e4a09988b921fa0ff60536c3291d1bd380311f3320a00999f5fc41d62f65fe"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_after_hours.webp",
+        "bytes": 21934,
+        "sha256": "a4f216ca38d44ce23122ca88ca24dd734313615a688fe3657ddd3cfbc0deef0f"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_charcoal.webp",
+        "bytes": 19386,
+        "sha256": "fbf5c568aef0fc43f11c95e9223995f7a0c90c9763845b1394a3e885eb9c95f9"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_patchwork_denim.webp",
+        "bytes": 29248,
+        "sha256": "e47ef5fab50a151d7e4f985e05804d0b392d125277e99b9e6c626089584df9cf"
+      },
+      {
+        "path": "tennis/art/motions.outfit.rio_porcelain_club.webp",
+        "bytes": 25144,
+        "sha256": "acb517bd8622fe5dbf40f11908114f88fd3170a051262460839a23a915dc7a9e"
       },
       {
         "path": "tennis/art/motions.outfit.rio_retro.webp",
@@ -13569,9 +17569,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "b23d82c12b9df6b178c8a901103d3b87d0f0c5bcd8801b0c0f29061714386420"
       },
       {
+        "path": "tennis/art/motions.outfit.stream.webp",
+        "bytes": 32400,
+        "sha256": "289c023a02ab9a45a9c190371262c302b19c207bf3f765df386ceba142184fe5"
+      },
+      {
         "path": "tennis/art/motions.outfit.stream_after_hours.webp",
         "bytes": 25902,
         "sha256": "d7bb36c60d71bea70f5f04a00b7e5a0b51d08967e281aab7c544fd20a353b2a6"
+      },
+      {
+        "path": "tennis/art/motions.outfit.stream_charcoal.webp",
+        "bytes": 23214,
+        "sha256": "9447606848f6e676c61ad09012f540075e413975f963d40014c1a9d3a4fa184f"
       },
       {
         "path": "tennis/art/motions.outfit.stream_patchwork_denim.webp",
@@ -13584,6 +17594,41 @@ self.OFFLINE_CATALOG = {
         "sha256": "7b7edbdecef91dd7e11a37dbbdcd38e5b45ab5fdc976b9f1db1e828638918341"
       },
       {
+        "path": "tennis/art/motions.outfit.stream_retro.webp",
+        "bytes": 33546,
+        "sha256": "810ae8a9a36e5ab9e740fecec803a3dadbc36e418327dd37e2ab7376c5aaf17b"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen.webp",
+        "bytes": 28676,
+        "sha256": "afca3191edbdccc8a6bc73f111361044976f15d306cc32c7d480636555589940"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_after_hours.webp",
+        "bytes": 24442,
+        "sha256": "b4fbc4c2e6521813108f84e088b506da449acb9eee5a955f7b473e585bd063c8"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_charcoal.webp",
+        "bytes": 21674,
+        "sha256": "582388bb3dcb77f6a6986cfac306a2afeadba9816271675169fab7507febcb31"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_patchwork_denim.webp",
+        "bytes": 32382,
+        "sha256": "fc37787f3504c68bc3bff46c9db7ba08a5acdfb7c8a18e566dd50cd7c3ed7c89"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_porcelain_club.webp",
+        "bytes": 25266,
+        "sha256": "bf9086dcd5d1c226cfd4a374fc8081965a5ecd13c69186c4e2230ccb7ae211da"
+      },
+      {
+        "path": "tennis/art/motions.outfit.zen_retro.webp",
+        "bytes": 30230,
+        "sha256": "9573177379d4771046ac860a5d7bf46ef9e6d21480e57cf8b74b191422386c10"
+      },
+      {
         "path": "tennis/art/online-v1.webp",
         "bytes": 12756,
         "sha256": "5b8c6152ee414d685c787fc255b69605ec2e6b07a7d06f24be9598aa4e01a511"
@@ -13592,6 +17637,16 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/party-v2.webp",
         "bytes": 69640,
         "sha256": "9a12619b83a5e3a9632c86c9c77040333369a53f3be5b01f22071036b7d3dda0"
+      },
+      {
+        "path": "tennis/art/rex-icon.webp",
+        "bytes": 57578,
+        "sha256": "fd19ebe24df498d007b4d038c6c714cd72d049b7e11f0a756b1dd9c61d455b7b"
+      },
+      {
+        "path": "tennis/art/rio-icon.webp",
+        "bytes": 60426,
+        "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
       },
       {
         "path": "tennis/art/set-ball-rack-v2.webp",
@@ -13779,6 +17834,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "78df72384353c5cac76de945a657d4689f016420ce308002af67ea13b81cc1b3"
       },
       {
+        "path": "tennis/art/stream-icon.webp",
+        "bytes": 55740,
+        "sha256": "7de9fbdb232e49c9e6270affacf84888ab5fc80c3a34f41a27747d017862ee34"
+      },
+      {
         "path": "tennis/art/word-bang-g.webp",
         "bytes": 6304,
         "sha256": "1e315291693947132b7f473650dc7121ecd1a80b94f1e8f8fde2689924c979f2"
@@ -13944,6 +18004,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "a03199c1cf3b214714a0a091ba98c2e3b88785389d09c6e456992a251c2b00ea"
       },
       {
+        "path": "tennis/art/zen-icon.webp",
+        "bytes": 51502,
+        "sha256": "ef47e135b1f7502e13e30528ef5efe558d514fbfcce3e6e3f5d2f71a715af418"
+      },
+      {
         "path": "tennis/audio.js",
         "bytes": 6226,
         "sha256": "7d3b4b9e2fc0974fdbf095019a05883fa919637a37e56a1aca3574c378738bfc"
@@ -13969,6 +18034,16 @@ self.OFFLINE_CATALOG = {
         "sha256": "e812d06652b9e8b81698d84a45afd6b7ef7f5b0983e74b97ea10c58d23134f44"
       },
       {
+        "path": "tennis/character-catalog.js",
+        "bytes": 7456,
+        "sha256": "574b7d0458b6d0ec77cfd005b587c720ddf62797a8a808b48d200437ad7e0949"
+      },
+      {
+        "path": "tennis/character-stage.js",
+        "bytes": 8666,
+        "sha256": "c2aa6cc0d4a358f6c354a07932701417280ef92d9f039501101cdd6852864795"
+      },
+      {
         "path": "tennis/court-3d.js",
         "bytes": 5846,
         "sha256": "5e2a9a65eea83410d58552c8b454c0334d7fcda2dba367b5a1d506beca605e12"
@@ -13985,8 +18060,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 8200,
-        "sha256": "e94e8665ba220439d2b1a05ccbff583db7bedea8a1c4ef9b0bd0ac4ef4072259"
+        "bytes": 15303,
+        "sha256": "fdb2cfd6728860689205530dde7dc89aaa46ea1eae998db62c124bd1e555a387"
       },
       {
         "path": "tennis/lobby.css",
@@ -13995,13 +18070,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 14615,
-        "sha256": "126159d1a6d4d31ad8136edbb15529dd43f9b6eb3a4865bbd6fb6e7e41372dc9"
+        "bytes": 14593,
+        "sha256": "b7b1658b9e484ac5ef7d9a0dc1414c0ae13a4594192c7b71be150970a94b923c"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 10059,
-        "sha256": "9eb61a262fc966419e327e137ebc7fe1dc94c827a95c15d8100d7fef98aa7e38"
+        "bytes": 12392,
+        "sha256": "6141e4d61de9f126115e2a8f12dc6467be6313cbbd84ba0605530f8729168e37"
+      },
+      {
+        "path": "tennis/model-face.js",
+        "bytes": 29611,
+        "sha256": "bd4bcfcaaba3b57f19d189787f85f7ff9102c970fb8eb8c67c6dc81832b02fc1"
       },
       {
         "path": "tennis/styles.css",
@@ -14044,8 +18124,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
       }
     ],
-    "bytes": 56589863,
-    "version": "4fd3d3d179fc4b38"
+    "bytes": 171927107,
+    "version": "1224d28674b6f71b"
   },
   "sidequests": {
     "name": "Side Quests",

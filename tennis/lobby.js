@@ -1,3 +1,4 @@
+import { characters, skins } from './character-catalog.js';
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
@@ -8,16 +9,18 @@
   state.coins = Number.isFinite(state.coins) ? Math.max(0, Math.floor(state.coins)) : 0;
   state.owned = Array.isArray(state.owned) ? state.owned : ['stream', 'rio'];
   state.claims = Array.isArray(state.claims) ? state.claims : [];
+  if(!state.castVersion){
+    const legacy={stream:'stream_porcelain_club',denim:'stream_patchwork_denim',night:'stream_after_hours',retro:'rio_retro'};
+    state.skin=legacy[state.skin]||state.skin;state.owned=state.owned.map(id=>legacy[id]||id);state.castVersion=1;
+  }
+  state.owned=[...new Set([...state.owned,...characters.map(c=>c.id)])];
+  if(!skins.some(s=>s.id===state.skin))state.skin='stream_porcelain_club';
   const initialMode = state.mode;
-  const skins = [
-    {id:'stream',name:'Stream',file:'motions.outfit.stream_porcelain_club.webp',cost:0},
-    {id:'rio',name:'Rio',file:'motions.outfit.rio.webp',cost:0},
-    {id:'denim',name:'Patchwork Denim',file:'motions.outfit.stream_patchwork_denim.webp',cost:150},
-    {id:'night',name:'After Hours',file:'motions.outfit.stream_after_hours.webp',cost:200},
-    {id:'retro',name:'Retro Track Club',file:'motions.outfit.rio_retro.webp',cost:150}
-  ];
   let game = 'tennis', mode = 'practice', toastTimer;
-  const panel = $('#yardPanel');
+  const panel = $('#yardPanel'), stage=$('.cast');
+  let previewSkin=state.skin, wardrobeName='locker';
+  function restoreStage(){ $('.yard').append(stage);$('.yard').dataset.preview='false';window.dispatchEvent(new CustomEvent('yard-preview',{detail:state.skin})); }
+  panel.addEventListener('close',restoreStage);
   function save() {
     try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
     $('#coinBalance').textContent = state.coins;
@@ -27,33 +30,37 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('#yardToast').hidden = true; }, 3200);
   }
   function show(title, html) {
+    if(panel.contains(stage))restoreStage();
+    panel.className='';
     $('#panelTitle').textContent = title; $('#panelBody').innerHTML = html;
     if (!panel.open) panel.showModal();
   }
   function action(label, name, disabled=false) {
     return `<button type="button" class="panel-action" data-action="${name}" ${disabled?'disabled':''}>${label}</button>`;
   }
-  function skinCards(store=false) {
-    return `<div class="skin-grid">${skins.filter(s => store || state.owned.includes(s.id)).map(s => {
-      const owned=state.owned.includes(s.id);
-      return `<button class="skin-choice" data-skin="${s.id}" aria-pressed="${state.skin===s.id}" type="button"><img src="art/${s.file}" alt="${s.name}" width="512" height="640"><b>${s.name}</b><span>${owned?(state.skin===s.id?'In use':'Wear'):`${s.cost} coins`}</span></button>`;
-    }).join('')}</div>`;
+  function wardrobe(name){
+    wardrobeName=name;
+    const skin=skins.find(s=>s.id===previewSkin)||skins[0],person=characters.find(c=>c.id===skin.character);
+    const owned=state.owned.includes(skin.id),equipped=state.skin===skin.id;
+    show(name==='store'?'Store':'Locker',`<section class="wardrobe-preview"><div class="preview-set" aria-hidden="true">${$('.yard-set').innerHTML}</div><div class="preview-stage"></div><div class="preview-plaque" style="--accent:${person.color}"><strong>${person.name}</strong><span>Motion <b>${person.motion}</b></span>${skin.name!=='Default'?`<small>${skin.name}</small>`:''}</div><div class="preview-actions">${action(equipped?'In use':owned?'Use':`Buy now · ${skin.cost}`,'wear',equipped||(!owned&&state.coins<skin.cost))}${!owned&&state.coins<skin.cost?`<p>Need ${skin.cost-state.coins} more coins.<br><button data-action="coins">Play games or collect your daily reward.</button></p>`:''}</div></section><section class="wardrobe-shelf"><h3><img src="art/word-characters-w.webp" alt="Characters"></h3><div class="character-row">${characters.map(c=>`<button class="character-choice" data-character="${c.id}" aria-label="Preview ${c.name}" aria-pressed="${c.id===person.id}" style="--accent:${c.color}"><img src="art/${c.icon}" alt="" width="240" height="180"><b>${c.name}</b>${(skins.find(s=>s.id===state.skin)?.character===c.id)?'<span class="in-use">In use</span>':''}</button>`).join('')}</div><h3>Skins for <span>${person.name}</span></h3><div class="skin-grid">${skins.filter(s=>s.character===person.id).map(s=>`<button class="skin-choice" data-skin="${s.id}" aria-label="Preview ${s.name}" aria-pressed="${previewSkin===s.id}"><img src="art/${s.file}" alt="" width="512" height="640" loading="lazy"><b>${s.name}</b>${state.skin===s.id?'<span class="in-use">In use</span>':!state.owned.includes(s.id)?`<span class="skin-price"><img src="art/coin-v2.webp" alt=""> ${s.cost}</span><span class="skin-lock" aria-label="Locked">▣</span>`:''}</button>`).join('')}</div><p class="device-note">${state.coins} coins · Saved on this device</p></section>`);
+    panel.className='wardrobe';$('.yard').dataset.preview='true';$('.preview-stage').append(stage);
+    window.dispatchEvent(new CustomEvent('yard-preview',{detail:previewSkin}));
   }
   function equip() {
     const skin=skins.find(s=>s.id===state.skin)||skins[0];
-    $('#playerOne').src='art/'+skin.file;
-    $('#playerOne').alt='Player one, '+skin.name;
+    $('.yard').dataset.skin=skin.id;
+    $('.profile-card .portrait').src='art/'+characters.find(c=>c.id===skin.character).icon;
+    window.dispatchEvent(new CustomEvent('yard-skin',{detail:skin.id}));
   }
   function chooseMode(next) {
     mode = next; state.mode = mode; save();
     $('.yard').dataset.mode = mode;
     const pair = mode === 'match';
-    $('#playerTwo').hidden = !pair;
     $('#playersBadge').hidden = !pair;
     $('#joinSlot').hidden = pair || game !== 'tennis';
     $('#splitButton').setAttribute('aria-label', pair ? 'Switch back to single player' : 'Split screen: two players on this screen');
     $('#splitButton').innerHTML = pair ? '<span class="solo-label">Switch back to<br>single player</span>' : '<img class="mode-art" src="art/split-two-v1.webp" alt="" width="160" height="140"><img class="mode-word" src="art/word-split-screen-v2-w.webp" alt="Split screen" width="420" height="70">';
-    for (const button of document.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+    for (const button of document.querySelectorAll('button[data-mode]')) button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
     $('#modeMenu').close();
     window.dispatchEvent(new CustomEvent('yard-mode',{detail:mode}));
   }
@@ -74,8 +81,7 @@
     window.dispatchEvent(new CustomEvent('yard-game',{detail:game}));
   }
   function openPanel(name) {
-    if(name==='store') show('Store',`<p>Spend coins earned in Game Yard on character looks. Balance: <strong>${state.coins}</strong>. Saved on this device.</p>${skinCards(true)}`);
-    if(name==='locker') show('Locker',`<p>Choose your character.</p>${skinCards()}`);
+    if(name==='store'||name==='locker'){previewSkin=state.skin;wardrobe(name);}
     if(name==='coins') {
       const today=new Date().toLocaleDateString('en-CA');
       show('Free coins',`<p>Collect 200 Game Yard coins once each day. Coins and cosmetics are saved on this device.</p><div class="panel-actions">${action(state.daily===today?'Collected today':'Collect 200 coins','daily',state.daily===today)}</div>`);
@@ -91,7 +97,7 @@
   $('#joinSlot').addEventListener('click',()=>chooseMode('match'));
   $('#gamePicker').addEventListener('click',()=>$('#gameMenu').showModal());
   for(const button of document.querySelectorAll('[data-pick-game]')) button.addEventListener('click',()=>chooseGame(button.dataset.pickGame));
-  for(const button of document.querySelectorAll('[data-mode]')) button.addEventListener('click',()=>chooseMode(button.dataset.mode));
+  for(const button of document.querySelectorAll('button[data-mode]')) button.addEventListener('click',()=>chooseMode(button.dataset.mode));
   for(const button of document.querySelectorAll('[data-panel]')) button.addEventListener('click',()=>openPanel(button.dataset.panel));
   for(const button of document.querySelectorAll('[data-guide]')) button.addEventListener('click',()=>openPanel(button.dataset.guide));
   for(const dialog of document.querySelectorAll('dialog')) {
@@ -99,16 +105,17 @@
     dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
   }
   $('#panelBody').addEventListener('click',async event=>{
-    const skinButton=event.target.closest('[data-skin]');
-    if(skinButton){
-      const skin=skins.find(s=>s.id===skinButton.dataset.skin);
-      if(!state.owned.includes(skin.id)) {
-        if(state.coins<skin.cost){toast('Not enough coins. Collect your daily reward or complete a mission.');return;}
-        state.coins-=skin.cost;state.owned.push(skin.id);
-      }
-      state.skin=skin.id;save();equip();openPanel('locker');return;
-    }
+    const characterButton=event.target.closest('button[data-character]');
+    if(characterButton){const id=characterButton.dataset.character;previewSkin=skins.find(s=>s.id===state.skin)?.character===id?state.skin:id;wardrobe(wardrobeName);return;}
+    const skinButton=event.target.closest('button[data-skin]');
+    if(skinButton){previewSkin=skinButton.dataset.skin;wardrobe(wardrobeName);return;}
     const kind=event.target.closest('[data-action]')?.dataset.action;
+    if(kind==='wear'){
+      const skin=skins.find(s=>s.id===previewSkin);
+      if(!state.owned.includes(skin.id)){if(state.coins<skin.cost)return;state.coins-=skin.cost;state.owned.push(skin.id);}
+      state.skin=skin.id;save();equip();wardrobe(wardrobeName);return;
+    }
+    if(kind==='coins')openPanel('coins');
     if(kind==='daily') {const today=new Date().toLocaleDateString('en-CA');if(state.daily!==today){state.daily=today;state.coins+=200;save();}openPanel('coins');}
     if(kind?.startsWith('claim-')) {const id=kind.slice(6),target=id==='first'?1:3;if(state.launches>=target&&!state.claims.includes(id)){state.claims.push(id);state.coins+=id==='first'?50:100;save();}openPanel('missions');}
     if(kind==='party'||kind==='local'){chooseGame('tennis');chooseMode(kind==='local'||mode!=='match'?'match':'practice');panel.close();}

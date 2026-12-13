@@ -1,1 +1,3 @@
 Visual reference assets exported from the rendered motions.games page supplied by the user. Original source: https://motions.games/next/assets/hub/ and https://motions.games/next/_/assets/cosmetics/motions/.
+
+Rigged GLB meshes, idle clips and facial packs in ../models/ were obtained from the public cast-v1/ pack identified by scene.json on the reference page. Skin maps come from the skins-v1/ and skins-v2/ paths in that metadata; JPG skin maps are reduced to 2048 pixels for this build. Character names, thumbnails and icon paths come from the public cosmetics-6c6cc378c5.json catalog. ../model-face.js preserves the original public face-rig-v4.js implementation with its Three.js import changed to the existing pinned r160 dependency.
