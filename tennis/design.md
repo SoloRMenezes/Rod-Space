@@ -1,13 +1,11 @@
-# Game Yard lobby
+# Game Yard reference and current implementation
 
-The second supplied screenshot is the visual target. Relative positions below use the game area, excluding browser chrome and the sponsor bar.
+Visual target: the Motion Sports home and tennis setup screenshots supplied by the user. The home uses flat yard layers with a rendered character preview; gameplay keeps its 3D renderer.
 
-| Part | Reference | Game Yard |
-| --- | --- | --- |
-| Avatar | Center at 50% width, head at 20% height, shoes at 78% | Original full-body 3D tennis player, with a sculpted visor, warm face, teal track jacket, plum trousers and thick-soled trainers. |
-| Yard | Pale blue sky, pink horizon, lavender hills, a clock tower, bench, hoop and chalk marks | The court fills the viewport. The player and equipment have depth, directional light and contact shadows. |
-| Upper controls | Angled profile tile at left, mode tiles across the top | Game Yard identity and a catalog exit at left. Practice and Match show their player counts and active state. |
-| Side controls | Illustrated tiles on the outer edges | Camera setup and swing instructions on the left. The group tile on the right selects the number of players. |
-| Lower controls | Green Tennis tile beside a larger yellow Play action, bottom right | Sport details and Play open the selected mode. A join position on the court adds a second local player. |
+Home controls use the reference artwork stored in `art/`. The source is recorded in `art/SOURCE.md`. Profile, side controls and the selected-game tile scale with the viewport. The Play button and game selection remain real controls. Portrait layouts preserve the aspect of the yard and retain the menu.
 
-Use compact Bungee lettering and dark violet edges to keep controls readable against the scene. The yellow action leads directly to camera setup. Keep the center clear. On narrow screens bring the side controls into a strip without cropping the model. Energy 3, rhythm 3, motion 2. Limit motion to short reactions when entering or switching modes.
+Store, Locker, Free Coins, Missions, Invite and Party open inside the lobby. Coins, unlocked looks, selected character, selected game and local player mode persist on the device. Daily rewards cannot be collected twice on the same local calendar day. Adding the second player renders the second character, changes the selected-game badge and turns the split-screen button into the single-player action.
+
+Online camera matches are not connected in this build. The Online panel states that limitation and offers local play. Invite shares the game page and explicitly does not claim to create an online room. Tennis and Beat Saber retain their existing gameplay and camera tracking; their setup and HUD visual treatment now follows the violet, white, blue and yellow home controls. Full gameplay parity with the reference has not been achieved.
+
+Energy 3, rhythm 3, motion 1. No perpetual animation. Keyboard focus, Escape dismissal, camera loading, error and disabled states remain visible.

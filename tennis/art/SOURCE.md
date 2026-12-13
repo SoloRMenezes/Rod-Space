@@ -1,0 +1,1 @@
+Visual reference assets exported from the rendered motions.games page supplied by the user. Original source: https://motions.games/next/assets/hub/ and https://motions.games/next/_/assets/cosmetics/motions/.
