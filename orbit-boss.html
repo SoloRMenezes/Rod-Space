@@ -350,7 +350,7 @@ const UPGRADES=[
  {id:"damage",name:"Weapons",unit:"Damage / shot",cost:45,cap:5,step:.32,desc:"Improve the impact of every shot."},
  {id:"fire",name:"Reactor",unit:"Firing interval",cost:55,cap:5,step:.12,desc:"Reduce the firing interval by 12% per tier."},
  {id:"turn",name:"Thrusters",unit:"Turn cooldown",cost:40,cap:5,step:.18,desc:"Reduce the reversal cooldown. Higher tiers let you survive narrower closing barriers."},
- {id:"hull",name:"Life support",unit:"Repair cap",cost:110,cap:3,step:1,desc:"Increase the maximum lives restored by repair pickups. Difficulty sets your starting lives."}
+ {id:"hull",name:"Repair cap",unit:"Extra repair lives",cost:110,cap:3,step:1,desc:"Each tier adds one life to your repair cap. Difficulty sets your starting lives."}
 ,
  {id:"escort",name:"Escort fleet",unit:"Escort ships",cost:240,cap:2,step:1,desc:"Unlock defensive wingmen. Each intercepts up to five incoming projectiles in a 2s burst, then recharges for 8s."}
 ];
@@ -369,7 +369,7 @@ function equippedShip(){return SHIPS.find(s=>s.id===progress.ship)||SHIPS[0]}
 function turnCooldown(ship,tier){return ship.turn*[1,.88,.62,.40,.25,.11][tier]}
 function shipStats(){
     const s=equippedShip(),u=progress.upgrades;
-    return {hull:s.hp+u.hull,damage:s.damage+u.damage*.32,fire:Math.max(.15,s.fire*Math.pow(.88,u.fire)),turn:turnCooldown(s,u.turn),escorts:u.escort||0,shape:s.shape,hue:PAINTS[progress.paint][1]??s.hue};
+    return {hull:u.hull,damage:s.damage+u.damage*.32,fire:Math.max(.15,s.fire*Math.pow(.88,u.fire)),turn:turnCooldown(s,u.turn),escorts:u.escort||0,shape:s.shape,hue:PAINTS[progress.paint][1]??s.hue};
 }
 function upgradeCost(u){return Math.round(u.cost*Math.pow(1.65,progress.upgrades[u.id]))}
 function upgradeAvailable(u){
@@ -1040,7 +1040,7 @@ function startRun(bossId=selectedBoss,mode="endless",difficultyId="normal"){
     if(!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId)||!DIFFICULTIES[difficultyId])return false;
     state.bossId=bossId;state.lvl=1;state.time=0;state.won=false;state.started=true;state.running=true;
     runMode=mode;runStart=bossId;runDifficulty=difficultyId;canResume=false;
-    runStats=shipStats();runStats.hull=Math.max(runStats.hull,DIFFICULTIES[runDifficulty].lives);
+    runStats=shipStats();runStats.hull=DIFFICULTIES[runDifficulty].lives+progress.upgrades.hull;
     resetEscorts();runEarned=0;damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;lives=DIFFICULTIES[runDifficulty].lives;initLevel(false);
     message.hidden=true;setMenu(false);
 }
@@ -1699,7 +1699,7 @@ function renderSkillTree(){
     const mobileHeight=210+(UPGRADES.find(u=>u.id===mobileBranch).cap-1)*91;
     const rootPos=mobile?{x:50,y:55/mobileHeight*100}:{x:49,y:48};
     const root=document.createElement("div");root.className="skill-root";root.style.left=rootPos.x+"%";root.style.top=rootPos.y+"%";root.textContent="SHIP CORE";graph.append(root);
-    const nodes=[],symbols={damage:"✦",fire:"ϟ",turn:"↻",hull:"◇",escort:"▲"};
+    const nodes=[],symbols={damage:"✦",fire:"ϟ",turn:"↻",hull:"✚",escort:"▲"};
     for(const u of UPGRADES){
         if(mobile&&u.id!==mobileBranch)continue;
         if(mobile)graph.style.setProperty("--mobile-tree-height",mobileHeight+"px");
@@ -1757,7 +1757,7 @@ function renderSkillInspector(n,symbol){
     content.append(icon,title,cost,desc);
     const requirements=[];
     if(!owned&&tier>progress.upgrades[u.id]+1)requirements.push("Previous tier");
-    if(!owned&&u.id==="escort"){if(progress.upgrades.hull<tier)requirements.push("Life support "+tier);if(progress.upgrades.fire<tier)requirements.push("Reactor "+tier);}
+    if(!owned&&u.id==="escort"){if(progress.upgrades.hull<tier)requirements.push("Repair cap "+tier);if(progress.upgrades.fire<tier)requirements.push("Reactor "+tier);}
     if(!owned&&u.id==="hull"&&tier>1&&progress.upgrades.turn<tier-1)requirements.push("Thrusters "+(tier-1));
     if(requirements.length){const p=document.createElement("p");p.className="dialog-requirements";p.textContent="Requires "+requirements.join(", ");content.append(p);}
     buy.addEventListener("click",()=>{if(buyUpgrade(u.id)){updateBalance();renderSkillTree();document.querySelector('[data-skill="'+selectedSkill+'"]')?.focus({preventScroll:true});}});
@@ -1777,7 +1777,7 @@ function buyPaint(i){
 }
 function renderHangar(){
     const ship=SHIPS.find(s=>s.id===previewShip)||equippedShip(),u=progress.upgrades;
-    const stats={hull:ship.hp+u.hull,damage:ship.damage+u.damage*.32,fire:Math.max(.15,ship.fire*Math.pow(.88,u.fire)),turn:turnCooldown(ship,u.turn),escorts:u.escort||0,shape:ship.shape,hue:PAINTS[previewPaint][1]??ship.hue};
+    const stats={hull:u.hull,damage:ship.damage+u.damage*.32,fire:Math.max(.15,ship.fire*Math.pow(.88,u.fire)),turn:turnCooldown(ship,u.turn),escorts:u.escort||0,shape:ship.shape,hue:PAINTS[previewPaint][1]??ship.hue};
     updateBalance();
     document.getElementById("shipTitle").textContent=ship.name;
     const c=document.getElementById("shipPreview"),g=c.getContext("2d");
@@ -1786,7 +1786,7 @@ function renderHangar(){
     g.beginPath();g.moveTo(c.width/2-140,c.height/2);g.lineTo(c.width/2+140,c.height/2);g.stroke();g.restore();
     drawPlayer(c.width/2,c.height/2,-Math.PI/2,g,stats,6);
     const stat=document.getElementById("shipStats");stat.replaceChildren();
-    for(const [name,value] of [["Repair cap",stats.hull],["Damage / shot",stats.damage.toFixed(2)],["Fire interval",stats.fire.toFixed(2)+"s"],["Turn cooldown",stats.turn.toFixed(2)+"s"],["Escorts",stats.escorts+"/2"]]){
+    for(const [name,value] of [["Repair bonus","+"+stats.hull],["Damage / shot",stats.damage.toFixed(2)],["Fire interval",stats.fire.toFixed(2)+"s"],["Turn cooldown",stats.turn.toFixed(2)+"s"],["Escorts",stats.escorts+"/2"]]){
         const d=document.createElement("div"),k=document.createElement("small"),v=document.createElement("strong");
         k.textContent=name;v.textContent=value;d.append(k,v);stat.append(d);
     }

@@ -7943,8 +7943,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 20983,
-        "sha256": "54bf77542d7025bef91b07933974f9a1a3e23498ce87e76f4b9e2389f491db6a"
+        "bytes": 150575,
+        "sha256": "7aecf7e96b357d3e979ece908a959373e0d0f4baa68e5f07d843e3549b26ffc4"
       },
       {
         "path": "pac-man-3d.html",
@@ -8257,8 +8257,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327784041,
-    "version": "dc5577358cc40e26"
+    "bytes": 327913633,
+    "version": "33401ed8471da287"
   },
   "double-take": {
     "name": "Double Take",
@@ -15231,8 +15231,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 20983,
-        "sha256": "54bf77542d7025bef91b07933974f9a1a3e23498ce87e76f4b9e2389f491db6a"
+        "bytes": 150575,
+        "sha256": "7aecf7e96b357d3e979ece908a959373e0d0f4baa68e5f07d843e3549b26ffc4"
       },
       {
         "path": "pac-man-3d.html",
@@ -15545,8 +15545,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327784041,
-    "version": "317595ad4933cb4f"
+    "bytes": 327913633,
+    "version": "6bb89c191ddb7d49"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -16967,8 +16967,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 20983,
-        "sha256": "54bf77542d7025bef91b07933974f9a1a3e23498ce87e76f4b9e2389f491db6a"
+        "bytes": 150575,
+        "sha256": "7aecf7e96b357d3e979ece908a959373e0d0f4baa68e5f07d843e3549b26ffc4"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -16981,8 +16981,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 38595,
-    "version": "d8c4d587882ae95f"
+    "bytes": 168187,
+    "version": "769e7e5c8c857f7f"
   },
   "pac-man-3d": {
     "name": "Pac-Man 3D",
@@ -23818,8 +23818,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 20983,
-        "sha256": "54bf77542d7025bef91b07933974f9a1a3e23498ce87e76f4b9e2389f491db6a"
+        "bytes": 150575,
+        "sha256": "7aecf7e96b357d3e979ece908a959373e0d0f4baa68e5f07d843e3549b26ffc4"
       },
       {
         "path": "pac-man-3d.html",
@@ -24132,8 +24132,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327784041,
-    "version": "da4bf6410d2f7160"
+    "bytes": 327913633,
+    "version": "4ebafc80099f5650"
   },
   "backrooms": {
     "name": "The Backrooms",
