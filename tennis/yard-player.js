@@ -6,9 +6,9 @@ window.createYardPlayer = function createYardPlayer(T) {
   const root=new T.Group();
   const lower=group(root);lower.scale.x=.9;
   const cloth=color=>new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),roughness:.8});
-  const skin=cloth(0xe49a65), innerEar=cloth(0xc67652), hair=cloth(0x392340), curl=cloth(0x54314e);
-  const teal=cloth(0x16877c), jade=cloth(0x30a58a), rib=cloth(0x146e66), gold=cloth(0xffc64a);
-  const plum=cloth(0x513b58), seam=cloth(0x704f70), sole=cloth(0xffe6bc), white=cloth(0xfff6df), ink=cloth(0x2a2335);
+  const skin=cloth(0xe49a65), innerEar=cloth(0xc67652), hair=cloth(0x35203f), curl=cloth(0x67377d);
+  const teal=cloth(0x155fc4), jade=cloth(0x347fe0), rib=cloth(0x174a98), gold=cloth(0xffc64a);
+  const plum=cloth(0x172b52), seam=cloth(0x29416d), sole=cloth(0xffe6bc), white=cloth(0xfff6df), ink=cloth(0x2a2335);
   const eyeWhite=cloth(0xfff8eb), iris=cloth(0x65523b), glint=new T.MeshBasicMaterial({color:0xffffff});
   const unitSphere=new T.SphereGeometry(1,32,24);
   function part(parent,geo,material,x,y,z) {
@@ -46,9 +46,9 @@ window.createYardPlayer = function createYardPlayer(T) {
   oval(upper,skin,0,2,.014,.19,.23,.17);
   for(const s of [-1,1]){
     const arm=group(upper,s*.405,1.81,0);arm.rotation.z=s*.23;arm.rotation.x=-.1;
-    spun(arm,teal,0,-.7,0,[[.105,0],[.146,.035],[.15,.11],[.182,.23],[.153,.34],[.181,.46],[.183,.61],[.143,.72],[0,.79]]);
-    spun(arm,gold,0,-.37,0,[[.16,0],[.17,.08],[.18,.13]]);
-    spun(arm,rib,0,-.71,0,[[.099,0],[.142,.02],[.145,.09],[.14,.11]]);
+    spun(arm,white,0,-.7,0,[[.105,0],[.146,.035],[.15,.11],[.182,.23],[.153,.34],[.181,.46],[.183,.61],[.143,.72],[0,.79]]);
+    spun(arm,jade,0,-.37,0,[[.16,0],[.17,.08],[.18,.13]]);
+    spun(arm,white,0,-.71,0,[[.099,0],[.142,.02],[.145,.09],[.14,.11]]);
     oval(arm,skin,0,-.78,.018,.121,.155,.112);
     oval(arm,skin,-s*.079,-.765,.093,.057,.086,.055);
     cord(upper,sole,[[s*.12,1.96,.16],[s*.11,1.84,.337],[s*.13,1.69,.384]],.015);
@@ -74,13 +74,23 @@ window.createYardPlayer = function createYardPlayer(T) {
     const a=2*Math.PI*i/13;
     oval(head,i%3?hair:curl,.43*Math.sin(a),.30+.055*Math.cos(3*a),.305*Math.cos(a)-.07,.15,.13,.16);
   }
-  const cap=group(head,0,.30,-.015);cap.rotation.z=-.065;
-  spun(cap,jade,0,0,0,[[.50,0],[.56,.04],[.56,.11],[.51,.24],[.39,.35],[.24,.40],[0,.42]],.86);
-  spun(cap,rib,0,0,0,[[.53,-.01],[.56,.015],[.56,.08]],.87);
-  oval(cap,teal,0,.018,.365,.54,.049,.29).rotation.x=.06;
-  oval(cap,gold,0,.425,0,.056,.029,.052);
-  cord(cap,white,[[-.09,.23,.451],[0,.16,.475],[.096,.239,.45]],.024);
-  cord(cap,white,[[0,.165,.475],[0,.111,.490]],.022);
+  for(let i=0;i<18;i++){
+    const a=2*Math.PI*i/18;
+    oval(head,i%4===0?curl:hair,.43*Math.sin(a),.28+.045*Math.cos(2*a),.31*Math.cos(a)-.065,.16,.14,.15);
+  }
+  for(let i=0;i<9;i++){
+    const a=2*Math.PI*i/9;
+    oval(head,i%3===0?curl:hair,.27*Math.sin(a),.46,.20*Math.cos(a)-.06,.15,.13,.15);
+  }
+  oval(head,curl,0,.51,-.04,.16,.13,.15);
+  for(let i=0;i<7;i++) oval(head,i%3?curl:hair,-.34+i*.113,.285+Math.sin(i*.8)*.035,.437,.145,.145,.105);
+  for(const s of [-1,1]){
+    const cup=oval(upper,cloth(0xb9c7d7),s*.39,1.96,.21,.115,.20,.12);
+    cup.rotation.z=s*.2;
+    const pad=oval(upper,cloth(0xdce5ee),s*.39,1.96,.305,.08,.15,.045);
+    pad.rotation.z=s*.2;
+  }
+
   const racket=group(upper,.66,1.03,.13);racket.rotation.z=-.52;racket.rotation.y=-.12;
   spun(racket,ink,0,-.12,0,[[.044,0],[.055,.035],[.05,.37],[.039,.40]]);
   for(let i=0;i<5;i++)spun(racket,sole,0,-.09+i*.055,0,[[.053,0],[.053,.013]]);
