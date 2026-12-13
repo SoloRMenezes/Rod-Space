@@ -318,7 +318,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
               origin.host == "127.0.0.1",
               origin.port == Int(appPort),
               frame.isMainFrame,
-              frame.request.url?.path == "/tennis/camera.html",
+              ["/tennis/camera.html", "/beat-saber/play.html"].contains(frame.request.url?.path ?? ""),
               type == .camera else {
             decisionHandler(.deny)
             return

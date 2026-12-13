@@ -4,8 +4,8 @@ from urllib.parse import unquote,urlsplit
 import json,hashlib,re
 root=Path(__file__).resolve().parents[1]
 source=(root/'index.html').read_text().split('const PROJECTS_DATA = [')[1].split('\n      ];')[0]
-text_ext={'.html','.js','.css','.json'}
-asset_ext=text_ext|{'.png','.jpg','.jpeg','.webp','.svg','.gif','.mp3','.wav','.ogg','.mp4','.webm','.ttf','.woff','.woff2','.ico','.glb','.gltf','.bin'}
+text_ext={'.html','.js','.mjs','.css','.json'}
+asset_ext=text_ext|{'.png','.jpg','.jpeg','.webp','.svg','.gif','.mp3','.wav','.ogg','.mp4','.webm','.ttf','.woff','.woff2','.ico','.glb','.gltf','.bin','.task','.wasm'}
 def gather(page):
  if page=='arcade.html':
   # One small shared bundle, not a recursive crawl through linked catalog pages.
@@ -22,6 +22,9 @@ def gather(page):
    if len(raw)>220 or raw.startswith(('data:','http:','https:','#')) or any(c in raw for c in '{};\n'):continue
    ref=unquote(urlsplit(raw).path)
    candidate=(p.parent/ref).resolve()
+   # A game's "back to Rod Space" link must not pull the entire home catalogue
+   # and every other game into this game's offline download.
+   if candidate==(root/'index.html').resolve() and p!=(root/'index.html').resolve():continue
    if candidate.is_file() and candidate.suffix.lower() in asset_ext:todo.append(candidate)
    elif candidate.is_dir() and candidate.is_relative_to(root.resolve()) and ref not in ('','.','./','..','../'):
     todo.extend(x for x in candidate.rglob('*') if x.is_file() and x.suffix.lower() in asset_ext)

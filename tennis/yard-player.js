@@ -89,5 +89,14 @@ window.createYardPlayer = function createYardPlayer(T) {
     cord(racket,white,[[u,.81-len*1.35,0],[u,.81+len*1.35,0]],.006);
     cord(racket,white,[[-len,.81+u*1.35,.007],[len,.81+u*1.35,.007]],.006);
   }
-  return {root,head,upper};
+  const sabers=[];
+  for(const [side,color] of [[-1,0x55eaff],[1,0xff579d]]){
+    const saber=group(upper,side*.66,1.04,.48);saber.rotation.z=side*.43;
+    const hilt=part(saber,new T.CylinderGeometry(.036,.05,.22,10),ink,0,-.08,0);
+    const bladeMaterial=new T.MeshBasicMaterial({color:new T.Color(color).convertSRGBToLinear(),toneMapped:false});
+    part(saber,new T.CylinderGeometry(.028,.06,.82,10),bladeMaterial,0,.39,0);
+    const pommel=part(saber,new T.SphereGeometry(.067,12,8),gold,0,-.205,0);
+    sabers.push(saber);
+  }
+  return {root,head,upper,racket,sabers};
 };

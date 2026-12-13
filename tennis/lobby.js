@@ -2,8 +2,9 @@
   "use strict";
   const gameRegistry = Object.freeze([
     { id: "tennis", name: "Tennis", playType: "real-time", minPlayers: 1, maxPlayers: 2, route: "camera.html" },
+    { id: "beat-saber", name: "Beat Saber", playType: "real-time", minPlayers: 1, maxPlayers: 1, route: "../beat-saber/play.html" },
   ]);
-  const tennis = gameRegistry[0];
+  let selectedGame = gameRegistry[0];
   const choices = document.querySelectorAll("[data-mode]");
   const join = document.querySelector("#joinSlot");
   const guide = document.querySelector("#guide");
@@ -15,6 +16,26 @@
     moves: ["How to swing", "Hold your playing hand near your chest to stand still. Reach left or right to move across the court. Swing quickly when the ball comes within reach."],
     sport: ["Tennis", "Practice returns against the ball machine, or play a local match to three games. Both players share one camera."],
   };
+  function chooseGame(game) {
+    selectedGame = game;
+    const saber = game.id === "beat-saber";
+    document.querySelector("#gameName").textContent = game.name;
+    for (const option of document.querySelectorAll("[data-pick-game]")) option.setAttribute("aria-pressed", String(option.dataset.pickGame === game.id));
+    document.querySelector("#tennisModes").hidden = saber;
+    document.querySelector("#joinSlot").hidden = saber;
+    document.querySelector(".party").hidden = saber;
+    document.querySelector(".yard").dataset.game = game.id;
+    document.querySelector("#yardWorld").setAttribute("aria-label", saber ? "A player ready for a camera controlled rhythm game" : "A tennis player on the Game Yard practice court");
+    document.querySelector("#playButton span").textContent = saber ? "Start" : "Play";
+    guides.moves = saber
+      ? ["How to slice", "Each hand controls its own saber. Swipe up, down, left, or right to slice a matching arrow block when it reaches you. Cyan is your left hand; pink is your right."]
+      : ["How to swing", "Hold your playing hand near your chest to stand still. Reach left or right to move across the court. Swing quickly when the ball comes within reach."];
+    document.querySelector(".swing use").setAttribute("href", saber ? "#saber" : "#racket");
+    window.dispatchEvent(new CustomEvent("yard-game", { detail: game.id }));
+  }
+  for (const button of document.querySelectorAll("[data-pick-game]")) button.addEventListener("click", () => {
+    chooseGame(gameRegistry.find(game => game.id === button.dataset.pickGame));
+  });
   function choose(mode) {
     selectedMode = mode;
     const pair = mode === "match";
@@ -45,5 +66,5 @@
     guide.close();
   });
   guide.querySelector(".close").addEventListener("click", () => guide.close());
-  document.querySelector("#playButton").addEventListener("click", () => location.assign(tennis.route + "?mode=" + selectedMode));
+  document.querySelector("#playButton").addEventListener("click", () => location.assign(selectedGame.route + (selectedGame.id === "tennis" ? "?mode=" + selectedMode : "")));
 })();

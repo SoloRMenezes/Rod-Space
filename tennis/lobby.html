@@ -18,12 +18,13 @@
     <symbol id="lens" viewBox="0 0 80 80"><g stroke="#251b4c" stroke-width="4" stroke-linejoin="round"><path d="m26 17 4-7h20l5 8 11 3q5 1 5 7l-4 30q-1 6-7 6L11 58q-6-1-5-7l4-29q1-6 7-5z" fill="#ffd570"/><path d="m9 31 60 8-3 17q-1 6-7 6L12 56q-5-1-4-7z" fill="#8155bf"/><circle cx="40" cy="39" r="18" fill="#fff3ba"/><circle cx="40" cy="39" r="11" fill="#345879"/></g><circle cx="44" cy="34" r="4" fill="white"/><path d="m17 23 8 1" stroke="white" stroke-width="4" stroke-linecap="round"/></symbol>
     <symbol id="group" viewBox="0 0 80 80"><g stroke="#261d49" stroke-width="3.6" stroke-linejoin="round"><path fill="#8155c6" d="M36 67q0-24 17-25 21-2 23 23z"/><circle cx="55" cy="33" r="13" fill="#bd774f"/><path d="M41 32q-3-18 13-18 15-1 16 13l-11-3-6 6-3-4z" fill="#3e2d54"/><path d="M5 70q0-24 19-28 22-4 27 25z" fill="#f3a828"/><ellipse cx="27" cy="31" rx="14" ry="16" fill="#f1ae72"/><path d="M12 32q-7-17 8-18 1-10 15-4l-3 4q13-2 14 8l-12-1-7 7-3-4-8 9z" fill="#4a305b"/></g></symbol>
     <symbol id="ball" viewBox="0 0 80 80"><circle cx="40" cy="40" r="31" fill="#ffce29" stroke="#261b49" stroke-width="5"/><path d="M12 33q32 2 38-21M28 68q3-28 38-33" fill="none" stroke="#fff6c1" stroke-width="5"/><path d="M21 25q4-6 12-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="saber" viewBox="0 0 80 80"><g stroke="#241b49" stroke-width="4" stroke-linejoin="round"><path d="m18 59 10 5 35-49-9-6z" fill="#5de8ff"/><path d="m14 67 11 8 12-15-12-8z" fill="#f7cb59"/><path d="m22 57 8 5" fill="none" stroke="#fff" stroke-width="3"/><path d="m39 61 24-34" fill="none" stroke="#ff579d" stroke-width="5"/></g><path d="m55 9 11-2-2 12" fill="#fff"/></symbol>
   </defs></svg>
   <main class="yard" aria-labelledby="yard-title">
     <canvas id="yardWorld" class="world" aria-label="A tennis player on the Game Yard practice court"></canvas>
     <header class="top">
       <a class="brand tile" href="../index.html" aria-label="Game Yard, back to Rod Space"><svg aria-hidden="true"><use href="#ball"/></svg><span><b id="yard-title">Game Yard</b><small>‹ Rod Space</small></span></a>
-      <div class="modes" role="group" aria-label="Tennis mode">
+      <div class="modes" id="tennisModes" role="group" aria-label="Tennis mode">
         <button class="tile mode" type="button" data-mode="practice" aria-pressed="true"><svg aria-hidden="true"><use href="#racket"/></svg><span>Practice<small>1 player</small></span></button>
         <button class="tile mode" type="button" data-mode="match" aria-pressed="false"><svg aria-hidden="true"><use href="#group"/></svg><span>Match<small>2 players</small></span></button>
       </div>
@@ -34,7 +35,13 @@
     </nav>
     <button class="slot" id="joinSlot" type="button" aria-label="Add player two"><b aria-hidden="true">+</b><span>Join</span></button>
     <button class="tile side party" type="button" data-guide="players"><svg aria-hidden="true"><use href="#group"/></svg><span>Players</span></button>
-    <footer class="dock"><button type="button" class="tile sport" data-guide="sport"><svg aria-hidden="true"><use href="#racket"/></svg><span>Tennis</span></button><button type="button" class="tile play" id="playButton"><span>Play</span><i aria-hidden="true"></i></button></footer>
+    <section class="game-dock" aria-label="Choose and start a game">
+      <div class="game-options" role="group" aria-label="Available games">
+        <button type="button" class="game-option tennis-option" data-pick-game="tennis" aria-pressed="true"><svg aria-hidden="true"><use href="#racket"/></svg><span><b>Tennis</b><small>Camera match · up to 2 players</small></span></button>
+        <button type="button" class="game-option saber-option" data-pick-game="beat-saber" aria-pressed="false"><svg aria-hidden="true"><use href="#saber"/></svg><span><b>Beat Saber</b><small>Rhythm game · 1 player</small></span></button>
+      </div>
+      <button type="button" class="tile play" id="playButton"><span>Play</span><i aria-hidden="true"></i></button>
+    </section>
     <dialog id="guide" aria-labelledby="guideTitle"><button class="close" type="button" aria-label="Close guide">×</button><h2 id="guideTitle"></h2><p id="guideBody"></p><button class="dialog-action" id="guideAction" type="button">Got it</button></dialog>
     <noscript>Enable JavaScript to enter Game Yard.</noscript>
   </main>
