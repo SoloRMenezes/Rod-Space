@@ -2984,8 +2984,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "assets/game-art/sidequests-cover.jpg",
-        "bytes": 358541,
-        "sha256": "2454f2d02fefe3967e214d22d52b2dafde52ce6e864398fb68f41b20265a782b"
+        "bytes": 224907,
+        "sha256": "7aeddb6b1c08b506260aedd60dde0b394f3da89df64828be6b57339555d16d70"
       },
       {
         "path": "assets/game-art/sling-champ-cover.jpg",
@@ -9715,7 +9715,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 455370,
-        "sha256": "13959da67b5cf2018e1818450982cb670af364fa85b40609b3c8aaa6268ebc21"
+        "sha256": "2c75a01aefe9c24888dc0ff5fe5928bc72186f3f6292ec44874ed4981a6906e5"
       },
       {
         "path": "offline.js",
@@ -9965,7 +9965,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "f241b7d62d2c927cbd3f819738ddfa7ca2890b63ee3e2f7c7c49651e58466846"
+        "sha256": "d84f8d4561a8d1106c0ace92f4f7340565c42c3b68e2cf113b4de052c1fbef3f"
       },
       {
         "path": "tennis/audio.js",
@@ -10223,8 +10223,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 379838426,
-    "version": "9b6f836704ed648a"
+    "bytes": 379704792,
+    "version": "b17fc5298fc3670a"
   },
   "would-you-rather": {
     "name": "Would You Rather",
