@@ -7,7 +7,7 @@ window.createYardPlayer = function createYardPlayer(T) {
   const lower=group(root);lower.scale.x=.86;
   const cloth=color=>new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),roughness:.8});
   const skin=new T.MeshPhysicalMaterial({color:new T.Color(0xe09464).convertSRGBToLinear(),roughness:.72,clearcoat:.08});
-  const innerEar=cloth(0xc37a55), hair=cloth(0x34203e), curl=cloth(0x754184);
+  const innerEar=cloth(0xc37a55), hair=cloth(0x34203e), curl=cloth(0x754184), curlLine=cloth(0x9456a4);
   const teal=cloth(0x155fc4), jade=cloth(0x347fe0), rib=cloth(0x174a98), gold=cloth(0xffc64a);
   const plum=cloth(0x172b52), seam=cloth(0x29416d), sole=cloth(0xffe6bc), white=cloth(0xfff6df), ink=cloth(0x2a2335);
   const eyeWhite=cloth(0xfff8eb), iris=cloth(0x65523b), glint=new T.MeshBasicMaterial({color:0xffffff});
@@ -83,6 +83,17 @@ window.createYardPlayer = function createYardPlayer(T) {
     const mat=i%4===0?curl:hair;
     const clump=oval(head,mat,x,y,z,size,size*.94,size*.9);
     clump.rotation.z=.18*Math.sin(angle);
+    const normal=new T.Vector3(x/(.49*.49),(y-.25)/(.33*.33),(z+.072)/(.435*.435)).normalize();
+    if(normal.z>.16){
+      const groove=group(head,x,y,z);
+      groove.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),normal);
+      const points=[];
+      for(let j=0;j<10;j++){
+        const t=j/9*Math.PI*3.1, r=.006+.036*j/9;
+        points.push(new T.Vector3(Math.cos(t)*r,Math.sin(t)*r,.075));
+      }
+      part(groove,new T.TubeGeometry(new T.CatmullRomCurve3(points),18,.006,5,false),curlLine,0,0,0);
+    }
   }
   for(const s of [-1,1]){
     const cup=oval(upper,cloth(0x7895b4),s*.30,1.91,.24,.115,.135,.11);

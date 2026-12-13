@@ -340,8 +340,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/yard-player.js",
-        "bytes": 6535,
-        "sha256": "03ba68200686163716d1c082f348108dc2a64bcb04bc1ac6a929d73a1eb06d53"
+        "bytes": 7078,
+        "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       },
       {
         "path": "Who Wants to be a Millionaire.html",
@@ -7406,7 +7406,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 1325230,
-        "sha256": "737c641e0595795e2ff83e82a9d5613110a50e4e5b8cefc4a2a023d52bfeeceb"
+        "sha256": "e2b4e0a992abc44c8bee09adc22507ccd8209ee4ba34513a259dab7a08c59eef"
       },
       {
         "path": "offline.js",
@@ -7661,7 +7661,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9897,
-        "sha256": "b43efcc891f9e7f5ae028f15c81082b12cc1623042d1e7aec8d8781b56deb644"
+        "sha256": "a5e6c6a6163c8f416a56fe8ef04e5cd4d64a20de368ef05ba1ae09c98853f54f"
       },
       {
         "path": "tennis/audio.js",
@@ -7845,8 +7845,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/yard-player.js",
-        "bytes": 6535,
-        "sha256": "03ba68200686163716d1c082f348108dc2a64bcb04bc1ac6a929d73a1eb06d53"
+        "bytes": 7078,
+        "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       },
       {
         "path": "the-monthly-grind.html",
@@ -7919,8 +7919,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 380619841,
-    "version": "a58d85a4eda1dd8b"
+    "bytes": 380620927,
+    "version": "a685ddf599b5bb96"
   },
   "headsup": {
     "name": "Heads Up",
@@ -9939,8 +9939,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/yard-player.js",
-        "bytes": 6535,
-        "sha256": "03ba68200686163716d1c082f348108dc2a64bcb04bc1ac6a929d73a1eb06d53"
+        "bytes": 7078,
+        "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       },
       {
         "path": "Who Wants to be a Millionaire.html",
@@ -17005,7 +17005,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 1325230,
-        "sha256": "737c641e0595795e2ff83e82a9d5613110a50e4e5b8cefc4a2a023d52bfeeceb"
+        "sha256": "e2b4e0a992abc44c8bee09adc22507ccd8209ee4ba34513a259dab7a08c59eef"
       },
       {
         "path": "offline.js",
@@ -17260,7 +17260,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9897,
-        "sha256": "b43efcc891f9e7f5ae028f15c81082b12cc1623042d1e7aec8d8781b56deb644"
+        "sha256": "a5e6c6a6163c8f416a56fe8ef04e5cd4d64a20de368ef05ba1ae09c98853f54f"
       },
       {
         "path": "tennis/audio.js",
@@ -17444,8 +17444,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/yard-player.js",
-        "bytes": 6535,
-        "sha256": "03ba68200686163716d1c082f348108dc2a64bcb04bc1ac6a929d73a1eb06d53"
+        "bytes": 7078,
+        "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       },
       {
         "path": "the-monthly-grind.html",
@@ -17518,8 +17518,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 380619841,
-    "version": "13eafcfa0c454c85"
+    "bytes": 380620927,
+    "version": "81e21119cac64631"
   },
   "shit-spiral": {
     "name": "Shit Spiral",
@@ -18039,8 +18039,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/yard-player.js",
-        "bytes": 6535,
-        "sha256": "03ba68200686163716d1c082f348108dc2a64bcb04bc1ac6a929d73a1eb06d53"
+        "bytes": 7078,
+        "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       },
       {
         "path": "Who Wants to be a Millionaire.html",
@@ -25105,7 +25105,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 1325230,
-        "sha256": "737c641e0595795e2ff83e82a9d5613110a50e4e5b8cefc4a2a023d52bfeeceb"
+        "sha256": "e2b4e0a992abc44c8bee09adc22507ccd8209ee4ba34513a259dab7a08c59eef"
       },
       {
         "path": "offline.js",
@@ -25360,7 +25360,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9897,
-        "sha256": "b43efcc891f9e7f5ae028f15c81082b12cc1623042d1e7aec8d8781b56deb644"
+        "sha256": "a5e6c6a6163c8f416a56fe8ef04e5cd4d64a20de368ef05ba1ae09c98853f54f"
       },
       {
         "path": "tennis/audio.js",
@@ -25544,8 +25544,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/yard-player.js",
-        "bytes": 6535,
-        "sha256": "03ba68200686163716d1c082f348108dc2a64bcb04bc1ac6a929d73a1eb06d53"
+        "bytes": 7078,
+        "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       },
       {
         "path": "the-monthly-grind.html",
@@ -25618,8 +25618,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 380619841,
-    "version": "e6b3bca542be3494"
+    "bytes": 380620927,
+    "version": "1c890ad9cbc745e5"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -26670,8 +26670,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/yard-player.js",
-        "bytes": 6535,
-        "sha256": "03ba68200686163716d1c082f348108dc2a64bcb04bc1ac6a929d73a1eb06d53"
+        "bytes": 7078,
+        "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       },
       {
         "path": "Who Wants to be a Millionaire.html",
@@ -33736,7 +33736,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 1325230,
-        "sha256": "737c641e0595795e2ff83e82a9d5613110a50e4e5b8cefc4a2a023d52bfeeceb"
+        "sha256": "e2b4e0a992abc44c8bee09adc22507ccd8209ee4ba34513a259dab7a08c59eef"
       },
       {
         "path": "offline.js",
@@ -33991,7 +33991,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9897,
-        "sha256": "b43efcc891f9e7f5ae028f15c81082b12cc1623042d1e7aec8d8781b56deb644"
+        "sha256": "a5e6c6a6163c8f416a56fe8ef04e5cd4d64a20de368ef05ba1ae09c98853f54f"
       },
       {
         "path": "tennis/audio.js",
@@ -34175,8 +34175,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/yard-player.js",
-        "bytes": 6535,
-        "sha256": "03ba68200686163716d1c082f348108dc2a64bcb04bc1ac6a929d73a1eb06d53"
+        "bytes": 7078,
+        "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       },
       {
         "path": "the-monthly-grind.html",
@@ -34249,8 +34249,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 380619841,
-    "version": "79ce4f3aaaadc60d"
+    "bytes": 380620927,
+    "version": "dc23c9f991d89c24"
   },
   "sidequests": {
     "name": "Side Quests",
