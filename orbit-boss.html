@@ -19,6 +19,7 @@
   }
   canvas{display:block;width:100vw;height:100vh}
   #hud{position:fixed;top:25px;width:100%;text-align:center;pointer-events:none;z-index:5;text-shadow: 0 0 10px rgba(0,242,255,0.5)}
+  #runSalvage{font:600 11px system-ui,sans-serif;letter-spacing:.08em;color:#e3c18d;text-shadow:0 0 8px #000;margin-top:3px}
   #centerMsg{position:fixed;inset:0;display:grid;place-items:center;background:rgba(1,2,5,0.9);transition:opacity .3s;z-index:10; text-align: center;}
   .hidden{opacity:0;pointer-events:none}
   .stat{color:#00f2ff; font-weight:bold; font-size: 1.2rem}
@@ -59,6 +60,7 @@
     #hud{top:14px;font-size:10px}
     #hud>div:first-child{letter-spacing:1px!important}
     #hud .stat{font-size:14px}
+    #runSalvage{font-size:10px}
   }
 
 #hp-container{height:12px;width:min(360px,78vw);margin:9px auto 4px;border-radius:3px;position:relative}
@@ -266,13 +268,31 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .difficulty-choice strong{font:700 19px/1.2 system-ui,sans-serif}
 .difficulty-lives{font:800 clamp(32px,5vw,46px)/1 system-ui,sans-serif;color:#a5f5ff;letter-spacing:-.04em}
 .difficulty-note{font:12px/1.4 system-ui,sans-serif;color:#acbdc9}
+#scoreView[hidden]{display:none}
+#scoreView{max-width:760px;margin:12px auto 0;font-family:system-ui,sans-serif}
+.run-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.run-results div{padding:14px;background:#0b1520;border:1px solid #293c4b}
+.run-results small{display:block;color:#9eb3c5;font-size:12px}
+.run-results strong{display:block;margin-top:5px;color:#a5f5ff;font-size:clamp(18px,3vw,27px)}
+.score-entry{padding:16px;border:1px solid #75c9d4;background:#10202c;margin:18px 0}
+.score-entry label{display:block;font-weight:700;margin-bottom:8px}
+.score-entry form{display:flex;gap:8px}
+.score-entry input{min-width:0;flex:1;background:#07111a;border:1px solid #405669;color:#f5fbff;padding:10px;font:16px system-ui,sans-serif;border-radius:4px}
+.score-entry input:focus-visible{outline:2px solid #a5f5ff;outline-offset:2px}
+.leaderboard{width:100%;border-collapse:collapse;font-size:14px}
+.leaderboard th,.leaderboard td{padding:9px 7px;text-align:left;border-bottom:1px solid #293747}
+.leaderboard th{color:#9eb3c5;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.leaderboard td:first-child{color:#e3c18d;width:42px}
+.leaderboard td:last-child,.leaderboard th:last-child{text-align:right}
+#scoreBack{margin-top:20px}
+@media(max-width:600px){.run-results{grid-template-columns:repeat(2,minmax(0,1fr))}.score-entry form{flex-direction:column}.leaderboard{font-size:12px}.leaderboard th,.leaderboard td{padding:8px 4px}}
 @media(max-width:600px){.difficulty-options{grid-template-columns:1fr;gap:8px}.difficulty-choice{min-height:92px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:4px 12px;padding:14px 16px}.difficulty-choice strong{grid-column:1;grid-row:1}.difficulty-lives{grid-column:2;grid-row:1/3}.difficulty-note{grid-column:1;grid-row:2}}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
-  <div style="letter-spacing:4px"><span id="pattern">SPOREHEART</span> · LEVEL <span id="lvl" class="stat">1</span> · LIVES <span id="scr" class="stat">1</span></div>
+  <div style="letter-spacing:4px"><span id="pattern">SPOREHEART</span> · LEVEL <span id="lvl" class="stat">1</span> · LIVES <span id="scr" class="stat">1</span></div><div id="runSalvage" aria-live="polite">RUN SALVAGE · 0</div>
   <div id="hp-container" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><div id="hp-bar"></div></div><div id="hpReadout"></div><div id="escortReadout"></div>
 </div>
 <button id="openBossMenu" type="button" hidden>Bosses</button>
@@ -284,7 +304,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <div><button id="resumeRun" class="menu-action" hidden>Resume</button> <button id="playCampaign" class="menu-action primary">Boss rush</button></div>
     </header>
     <p id="msg" role="status" hidden></p>
-    <nav id="hangarTabs" aria-label="Game menu"><button id="bossTab" class="menu-action" aria-pressed="true">Bosses</button><button id="hangarTab" class="menu-action" aria-pressed="false">Hangar</button><button id="upgradeTab" class="menu-action" aria-pressed="false">Upgrade tree</button><span id="salvageBalance"></span></nav>
+    <nav id="hangarTabs" aria-label="Game menu"><button id="bossTab" class="menu-action" aria-pressed="true">Bosses</button><button id="hangarTab" class="menu-action" aria-pressed="false">Hangar</button><button id="upgradeTab" class="menu-action" aria-pressed="false">Upgrade tree</button><button id="scoresTab" class="menu-action" aria-pressed="false">High scores</button><span id="salvageBalance"></span></nav>
     <div id="bossView"><section id="bossDossier" aria-label="Selected boss">
       <canvas id="bossPreview" width="320" height="320" aria-hidden="true"></canvas>
       <div><div id="bossNumber"></div><h2 id="bossName"></h2></div>
@@ -305,6 +325,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
         <button class="difficulty-choice" type="button" data-difficulty="normal" aria-label="Normal, start with 3 lives"><strong>Normal</strong><span class="difficulty-lives">3</span><span class="difficulty-note">Lives</span></button>
         <button class="difficulty-choice" type="button" data-difficulty="hardcore" aria-label="Hardcore, start with 1 life"><strong>Hardcore</strong><span class="difficulty-lives">1</span><span class="difficulty-note">Life</span></button>
       </div>
+    </section>
+    <section id="scoreView" hidden aria-labelledby="scoreHeading">
+      <h2 id="scoreHeading" class="difficulty-heading">High scores</h2>
+      <p id="scoreSummary" class="difficulty-copy"></p>
+      <div id="runResults" class="run-results" hidden></div>
+      <div id="scoreEntry" class="score-entry" hidden><label for="scoreName">Top 10! Enter a name for this run.</label><form id="scoreForm"><input id="scoreName" name="name" maxlength="20" autocomplete="off" required aria-describedby="scoreNameHelp"><button class="menu-action primary" type="submit">Save score</button></form><small id="scoreNameHelp" class="difficulty-note">This name is saved only on this device.</small></div>
+      <h3>Top 10</h3><div id="scoreTable"></div>
+      <button id="scoreBack" class="menu-action" type="button">Back to bosses</button>
     </section>
   </main>
 </div>
@@ -387,7 +415,7 @@ function buyShip(id){
     if(!progress.owned.includes(id)){if(progress.salvage<s.cost)return false;progress.salvage-=s.cost;progress.owned.push(id)}
     progress.ship=id;saveProgress();return true;
 }
-let runStats=shipStats(),turnReadyAt=0,runEarned=0,damageSalvage=0;
+let runStats=shipStats(),turnReadyAt=0,runEarned=0,runScore=0,damageSalvage=0,runResult=null,scorePending=false;
 const escorts=[],interceptFX=[];
 function resetEscorts(){
     escorts.length=0;interceptFX.length=0;
@@ -449,7 +477,7 @@ function drawEscorts(){
     }
 }
 
-function earnSalvage(n){n=Math.max(0,Math.floor(n));progress.salvage+=n;runEarned+=n;saveProgress()}
+function earnSalvage(n){n=Math.max(0,Math.floor(n));progress.salvage+=n;runEarned+=n;document.getElementById("runSalvage").textContent="RUN SALVAGE · "+runEarned.toLocaleString();saveProgress()}
 function turnShip(){
     if(!state.running||state.time+1e-8<turnReadyAt)return false;
     player.dir*=-1;
@@ -997,6 +1025,39 @@ function generateStars(){
 addEventListener("resize",resize); resize();
 
 let selectedBoss=1,runMode="endless",runStart=1,canResume=false;
+const SCORE_KEY="orbitBoss.highScores.v1";
+function loadScores(){try{const data=JSON.parse(localStorage.getItem(SCORE_KEY)||"[]");return Array.isArray(data)?data.filter(x=>x&&typeof x.name==="string"&&Number.isFinite(x.score)&&Number.isFinite(x.time)&&Number.isFinite(x.level)&&Number.isFinite(x.salvage)).map(x=>({name:x.name.trim().slice(0,20)||"Pilot",score:Math.max(0,Math.floor(x.score)),time:Math.max(0,x.time),level:Math.max(1,Math.floor(x.level)),salvage:Math.max(0,Math.floor(x.salvage)),date:typeof x.date==="string"?x.date:""})).sort(compareScores).slice(0,10):[]}catch{return []}}
+function compareScores(a,b){return b.score-a.score||b.level-a.level||a.time-b.time}
+let highScores=loadScores();
+function qualifiesScore(result){return highScores.length<10||compareScores(result,highScores[highScores.length-1])<0}
+function renderScores(){
+    const table=document.getElementById("scoreTable"),rows=document.createElement("table");rows.className="leaderboard";
+    const head=document.createElement("thead"),hr=document.createElement("tr");["#","Pilot","Score","Level","Time","Salvage"].forEach(label=>{const th=document.createElement("th");th.textContent=label;hr.append(th)});head.append(hr);rows.append(head);
+    const body=document.createElement("tbody");highScores.forEach((entry,i)=>{const tr=document.createElement("tr");[String(i+1),entry.name,entry.score.toLocaleString(),String(entry.level),formatRunTime(entry.time),entry.salvage.toLocaleString()].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.append(td)});body.append(tr)});
+    if(!highScores.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="No scores yet. Be the first in the top 10.";tr.append(td);body.append(tr)}
+    rows.append(body);table.replaceChildren(rows);
+}
+function formatRunTime(seconds){const total=Math.floor(Math.max(0,seconds)),m=Math.floor(total/60),s=total%60;return m+":"+String(s).padStart(2,"0")}
+function openScores(result=null){
+    runResult=result;scorePending=!!result&&qualifiesScore(result);
+    menu.classList.remove("hidden");document.documentElement.classList.add("menu-open");menuButton.hidden=true;document.getElementById("pauseGame").hidden=true;resume.hidden=true;
+    const summary=document.getElementById("scoreSummary"),stats=document.getElementById("runResults"),entry=document.getElementById("scoreEntry");
+    stats.hidden=!result;entry.hidden=!scorePending;
+    if(result){summary.textContent=scorePending?"This run reached the top 10. Add a name for the leaderboard.":state.won?"Boss rush cleared! This run did not make the top 10.":"Run over. This run did not make the top 10.";stats.replaceChildren();[["Score",result.score.toLocaleString()],["Time",formatRunTime(result.time)],["Level",String(result.level)],["Salvage won",result.salvage.toLocaleString()]].forEach(([label,value])=>{const cell=document.createElement("div"),small=document.createElement("small"),strong=document.createElement("strong");small.textContent=label;strong.textContent=value;cell.append(small,strong);stats.append(cell)})}
+    document.getElementById("scoreHeading").textContent=result?(state.won?"Boss rush cleared":"Run over"):"High scores";
+    document.getElementById("scoresTab").setAttribute("aria-pressed","true");document.getElementById("bossTab").setAttribute("aria-pressed","false");document.getElementById("hangarTab").setAttribute("aria-pressed","false");document.getElementById("upgradeTab").setAttribute("aria-pressed","false");
+    for(const id of ["bossView","hangarView","upgradesView","difficultyView"])document.getElementById(id).hidden=true;
+    document.getElementById("scoreView").hidden=false;menu.classList.remove("tree-mode","difficulty-mode");renderScores();menu.scrollTop=0;
+    if(scorePending)document.getElementById("scoreName").focus({preventScroll:true});else document.getElementById("scoreBack").focus({preventScroll:true});
+}
+function saveRunScore(name){
+    if(!scorePending||!runResult)return false;const clean=name.trim().replace(/\s+/g," ").slice(0,20);if(!clean)return false;
+    highScores.push({...runResult,name:clean,date:new Date().toISOString()});highScores.sort(compareScores);highScores=highScores.slice(0,10);
+    try{localStorage.setItem(SCORE_KEY,JSON.stringify(highScores))}catch{}
+    scorePending=false;document.getElementById("scoreEntry").hidden=true;document.getElementById("scoreSummary").textContent="Score saved to the local top 10.";renderScores();document.getElementById("scoreBack").focus({preventScroll:true});return true;
+}
+document.getElementById("scoreForm").addEventListener("submit",event=>{event.preventDefault();saveRunScore(document.getElementById("scoreName").value)});
+document.getElementById("scoreBack").addEventListener("click",()=>{runResult=null;showMenuTab("boss");document.getElementById("fightBoss").focus({preventScroll:true})});
 const bestLevels=(()=>{try{const v=JSON.parse(localStorage.getItem("orbitBoss.bestLevels.v1")||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}})();
 function bossUnlocked(id){return id===1||Number(bestLevels[id-1]||0)>=19;}
 function recordClear(){
@@ -1005,6 +1066,7 @@ function recordClear(){
     try{localStorage.setItem("orbitBoss.bestLevels.v1",JSON.stringify(bestLevels))}catch{}
 }
 function advanceLevel(){
+    runScore+=1000+state.lvl*100+state.bossId*100;
     recordClear();earnSalvage(10+state.bossId*3+Math.min(30,state.lvl)*2);
     if(runMode==="campaign"){
         if(state.bossId>=BOSS_TYPES.length){completeGame();return;}
@@ -1041,7 +1103,7 @@ function startRun(bossId=selectedBoss,mode="endless",difficultyId="normal"){
     state.bossId=bossId;state.lvl=1;state.time=0;state.won=false;state.started=true;state.running=true;
     runMode=mode;runStart=bossId;runDifficulty=difficultyId;canResume=false;
     runStats=shipStats();runStats.hull=DIFFICULTIES[runDifficulty].lives+progress.upgrades.hull;
-    resetEscorts();runEarned=0;damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;lives=DIFFICULTIES[runDifficulty].lives;initLevel(false);
+    resetEscorts();runEarned=0;runScore=0;runResult=null;scorePending=false;document.getElementById("runSalvage").textContent="RUN SALVAGE · 0";damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;lives=DIFFICULTIES[runDifficulty].lives;initLevel(false);
     message.hidden=true;setMenu(false);
 }
 function openMenu(text="",paused=false){
@@ -1360,11 +1422,13 @@ function update(dt){
 }
 
 function endGame(){
-    openMenu(bossType()[0]+" · Reached level "+state.lvl+" · +"+runEarned+" salvage",false);
+    state.running=false;canResume=false;selectedBoss=state.bossId;selectBoss(selectedBoss);
+    const result={score:runScore,time:state.time,level:state.lvl,salvage:runEarned};openScores(result);
 }
 function completeGame(){
     state.won=true;
-    openMenu("Boss rush cleared · All 20 bosses defeated.",false);
+    state.running=false;canResume=false;selectedBoss=state.bossId;selectBoss(selectedBoss);
+    const result={score:runScore,time:state.time,level:state.lvl,salvage:runEarned};openScores(result);
 }
 function drawStars(){
     ctx.fillStyle = "#fff";
@@ -1822,7 +1886,8 @@ function renderHangar(){
 function showMenuTab(tab){
     tab=tab===true?"hangar":tab===false?"boss":tab;
     menu.classList.remove("difficulty-mode");document.getElementById("difficultyView").hidden=true;
-    for(const [key,view,button] of [["boss","bossView","bossTab"],["hangar","hangarView","hangarTab"],["upgrade","upgradesView","upgradeTab"]]){
+    document.getElementById("scoreView").hidden=tab!=="scores";
+    for(const [key,view,button] of [["boss","bossView","bossTab"],["hangar","hangarView","hangarTab"],["upgrade","upgradesView","upgradeTab"],["scores","scoreView","scoresTab"]]){
         document.getElementById(view).hidden=key!==tab;document.getElementById(button).setAttribute("aria-pressed",String(key===tab));
     }
     menu.classList.toggle("tree-mode",tab==="upgrade");menu.scrollTop=0;
@@ -1830,10 +1895,12 @@ function showMenuTab(tab){
     if(tab==="hangar"){previewShip=progress.ship;previewPaint=progress.paint;renderHangar()}
     if(tab==="upgrade")renderSkillTree();
     if(tab==="boss")selectBoss(selectedBoss);
+    if(tab==="scores"){runResult=null;document.getElementById("scoreHeading").textContent="High scores";document.getElementById("scoreSummary").textContent="Best runs on this device.";document.getElementById("runResults").hidden=true;document.getElementById("scoreEntry").hidden=true;renderScores()}
 }
 document.getElementById("bossTab").addEventListener("click",()=>showMenuTab("boss"));
 document.getElementById("hangarTab").addEventListener("click",()=>showMenuTab("hangar"));
 document.getElementById("upgradeTab").addEventListener("click",()=>showMenuTab("upgrade"));
+document.getElementById("scoresTab").addEventListener("click",()=>showMenuTab("scores"));
 
 function renderPreview(canvas,level){
     const c=canvas.getContext("2d");c.clearRect(0,0,canvas.width,canvas.height);

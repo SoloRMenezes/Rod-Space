@@ -1,4 +1,5 @@
 import Cocoa
+import CoreGraphics
 import Network
 import WebKit
 
@@ -197,9 +198,14 @@ private func rodSpaceTrackpadCallback(_ raw: UnsafePointer<CChar>?) {
     }
 }
 
-private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate {
+private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private var windows: [NSWindow] = []
     private var server: LocalServer!
+    private weak var mouseLockedWebView: WKWebView?
+    private var mouseMoveMonitor: Any?
+    private var mouseFlushTimer: DispatchSourceTimer?
+    private var pendingMouseDeltaX: CGFloat = 0
+    private var pendingMouseDeltaY: CGFloat = 0
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard let resources = Bundle.main.resourceURL else {
@@ -234,6 +240,12 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
         newWindow.keyEquivalentModifierMask = [.command]
         newWindow.target = self
         fileMenu.addItem(newWindow)
+
+        // App-only: keep this native refresh control out of the website menus.
+        let refresh = NSMenuItem(title: "Refresh", action: #selector(refreshCurrentWindow(_:)), keyEquivalent: "r")
+        refresh.keyEquivalentModifierMask = [.command]
+        refresh.target = self
+        fileMenu.addItem(refresh)
         mainMenu.addItem(fileMenuItem)
         NSApp.mainMenu = mainMenu
     }
@@ -242,12 +254,20 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
         createWindow()
     }
 
+    @objc private func refreshCurrentWindow(_ sender: Any?) {
+        let targetWindow = NSApp.keyWindow ?? windows.last(where: { $0.isVisible })
+        guard let webView = targetWindow?.contentView as? WKWebView else { return }
+        webView.reload()
+    }
+
     @discardableResult
     private func createWindow(url: URL? = nil, configuration supplied: WKWebViewConfiguration? = nil) -> WKWebView {
         let configuration = supplied ?? WKWebViewConfiguration()
         configuration.mediaTypesRequiringUserActionForPlayback = []
+        configuration.userContentController.removeScriptMessageHandler(forName: "rodSpaceControls")
+        configuration.userContentController.add(self, name: "rodSpaceControls")
         configuration.userContentController.addUserScript(
-            WKUserScript(source: "window.__rodSpaceMacApp = true;",
+            WKUserScript(source: Self.macAppBootstrap,
                          injectionTime: .atDocumentStart, forMainFrameOnly: false)
         )
         let webView = WKWebView(frame: .zero, configuration: configuration)
@@ -287,8 +307,95 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
         }
     }
 
+    private static let macAppBootstrap = """
+    window.__rodSpaceMacApp = true;
+    (()=>{
+      if(window.__rodSpaceMacPointerLockInstalled)return;
+      window.__rodSpaceMacPointerLockInstalled=true;
+      let lockedElement=null;
+      Object.defineProperty(document,'pointerLockElement',{configurable:true,get:()=>lockedElement});
+      Element.prototype.requestPointerLock=function(){
+        lockedElement=this;
+        window.webkit?.messageHandlers?.rodSpaceControls?.postMessage({type:'mouseLock',enabled:true});
+        document.dispatchEvent(new Event('pointerlockchange'));
+        return Promise.resolve();
+      };
+      document.exitPointerLock=function(){
+        if(!lockedElement)return;
+        lockedElement=null;
+        window.webkit?.messageHandlers?.rodSpaceControls?.postMessage({type:'mouseLock',enabled:false});
+        document.dispatchEvent(new Event('pointerlockchange'));
+      };
+      window.__rodSpaceNativePointerInput={move(dx,dy){
+        const handler=window.__rodSpaceNativeMouse;
+        if(handler&&typeof handler.move==='function'){handler.move(dx,dy);return;}
+        if(lockedElement)lockedElement.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:dx,movementY:dy,clientX:innerWidth/2,clientY:innerHeight/2}));
+      }};
+    })();
+    """
+
+    func userContentController(_ userContentController: WKUserContentController,
+                               didReceive message: WKScriptMessage) {
+        guard message.name == "rodSpaceControls",
+              let body = message.body as? [String: Any],
+              body["type"] as? String == "mouseLock" else { return }
+        guard let url = message.frameInfo.request.url else { return }
+        let webView = windows.compactMap { $0.contentView as? WKWebView }
+            .first { $0.url?.absoluteString == url.absoluteString }
+        setMouseLocked(body["enabled"] as? Bool == true, for: webView)
+    }
+
+    private func setMouseLocked(_ locked: Bool, for webView: WKWebView?) {
+        if locked {
+            guard let webView else { return }
+            if mouseLockedWebView === webView { return }
+            setMouseLocked(false, for: mouseLockedWebView)
+            mouseLockedWebView = webView
+            pendingMouseDeltaX = 0
+            pendingMouseDeltaY = 0
+            CGAssociateMouseAndMouseCursorPosition(0)
+            NSCursor.hide()
+            mouseMoveMonitor = NSEvent.addLocalMonitorForEvents(matching: .mouseMoved) { [weak self] event in
+                guard let self, self.mouseLockedWebView != nil else { return event }
+                self.pendingMouseDeltaX += event.deltaX
+                self.pendingMouseDeltaY += event.deltaY
+                return nil
+            }
+            let timer = DispatchSource.makeTimerSource(queue: .main)
+            timer.schedule(deadline: .now(), repeating: .milliseconds(16), leeway: .milliseconds(2))
+            timer.setEventHandler { [weak self] in self?.flushNativeMouseMovement() }
+            mouseFlushTimer = timer
+            timer.resume()
+        } else {
+            guard mouseLockedWebView != nil else { return }
+            mouseLockedWebView = nil
+            if let mouseMoveMonitor { NSEvent.removeMonitor(mouseMoveMonitor) }
+            mouseMoveMonitor = nil
+            mouseFlushTimer?.cancel()
+            mouseFlushTimer = nil
+            pendingMouseDeltaX = 0
+            pendingMouseDeltaY = 0
+            CGAssociateMouseAndMouseCursorPosition(1)
+            NSCursor.unhide()
+        }
+    }
+
+    private func flushNativeMouseMovement() {
+        guard let webView = mouseLockedWebView,
+              pendingMouseDeltaX != 0 || pendingMouseDeltaY != 0 else { return }
+        let dx = pendingMouseDeltaX
+        let dy = pendingMouseDeltaY
+        pendingMouseDeltaX = 0
+        pendingMouseDeltaY = 0
+        let script = String(format: "window.__rodSpaceNativePointerInput?.move(%.4f, %.4f);", dx, dy)
+        webView.evaluateJavaScript(script, completionHandler: nil)
+    }
+
     func windowWillClose(_ notification: Notification) {
         guard let closed = notification.object as? NSWindow else { return }
+        if let webView = closed.contentView as? WKWebView, mouseLockedWebView === webView {
+            setMouseLocked(false, for: nil)
+        }
         windows.removeAll { $0 === closed }
     }
 
@@ -345,6 +452,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        setMouseLocked(false, for: nil)
         RSStopTrackpad()
         currentRodSpaceApp = nil
         server?.stop()
