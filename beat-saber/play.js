@@ -15,7 +15,7 @@
   const retryButton = document.querySelector("#retry");
   const Core = window.RhythmGameCore;
   const BPM = 105, BEAT = 60 / BPM, SPACING = BEAT * 1.45, TRAVEL = 19 / 6, LEAD_IN = 6 * BEAT, NOTE_COUNT = 22, DURATION = LEAD_IN + NOTE_COUNT * SPACING;
-  const state = { running:false, ended:false, disposed:false, cameraAttempt:0, songStarted:false, pausedElapsed:0, lastPoseAt:0, landmarker:null, stream:null, visionRaf:0, gameRaf:0, lastInference:0, lastFrame:-1, hands:[], targets:[], score:0, combo:0, misses:0, startedAt:0, audio:null, wakeLock:null, songTime:0, mode:"song", lastPoke:[0,0] };
+  const state = { running:false, ended:false, disposed:false, cameraAttempt:0, songStarted:false, pausedElapsed:0, lastPoseAt:0, landmarker:null, stream:null, visionRaf:0, gameRaf:0, lastInference:0, lastFrame:-1, hands:[], targets:[], score:0, combo:0, misses:0, startedAt:0, audio:null, audioStartAt:0, nextMusicBeat:0, wakeLock:null, songTime:0, mode:"song", lastPoke:[0,0] };
 
   const T = window.THREE, canvas = document.querySelector("#stage");
   let renderer = null, scene = null, camera = null, clock = null, lane = null, sabers = [];
@@ -143,7 +143,17 @@
   function playTone(freq,duration=.12,type="sine",when=0){
     if(!state.audio)return;const ctx=state.audio,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,ctx.currentTime+when);gain.gain.exponentialRampToValueAtTime(.07,ctx.currentTime+when+.012);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+when+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+when);osc.stop(ctx.currentTime+when+duration+.02);
   }
-  function musicBeat(beat){const root=[110,98,123,82][Math.floor(beat/4)%4];playTone(root,.2,"triangle");playTone(root*2,.14,"sine",.02);if(beat%4===0)playTone(55,.17,"sine");else playTone(220,.055,"square");}
+  function musicBeat(beat,when=0){const root=[110,98,123,82][Math.floor(beat/4)%4];playTone(root,.2,"triangle",when);playTone(root*2,.14,"sine",when+.02);playTone(880,.035,"square",when);if(beat%4===0)playTone(55,.17,"sine",when);else if(beat%4===2)playTone(146,.09,"square",when);}
+  function scheduleMusic(){
+    if(!state.running||!state.audio)return;
+    const elapsed=(performance.now()-state.startedAt)/1000,now=state.audio.currentTime;
+    const dueBeat=Math.ceil(Math.max(0,elapsed)/BEAT);
+    state.nextMusicBeat=Math.max(state.nextMusicBeat,dueBeat);
+    while(state.audioStartAt+state.nextMusicBeat*BEAT<=now+.12){
+      const when=Math.max(0,state.audioStartAt+state.nextMusicBeat*BEAT-now);
+      musicBeat(state.nextMusicBeat,when);state.nextMusicBeat++;
+    }
+  }
   function startSong(){
     if(!state.hands.every(h=>h.ready))return;
     const resume=state.songStarted&&!state.ended;
@@ -151,7 +161,7 @@
     if(!resume){state.targets=[];scene.children.filter(c=>c.userData?.rhythmTarget).forEach(c=>scene.remove(c));state.score=0;state.combo=0;state.misses=0;setText("#score",0);setText("#combo",0);setText("#misses",0);state.songStarted=true;}
     state.ended=false;startButton.hidden=true;cameraButton.hidden=true;pauseButton.disabled=false;dialog.close();retryButton.hidden=true;preview.hidden=false;
     try {
-      ensureAudio().then(()=>{if(!state.running)return;const beat=Math.floor((performance.now()-state.startedAt)/1000/BEAT);musicBeat(beat);state.songTimer=window.setInterval(()=>{if(!state.running)return;const beat=Math.floor((performance.now()-state.startedAt)/1000/BEAT);musicBeat(beat);},BEAT*1000);}).catch(()=>pauseGame("Audio could not start. Check browser sound settings, then reconnect to resume."));
+      ensureAudio().then(()=>{if(!state.running)return;const elapsed=(performance.now()-state.startedAt)/1000;state.audioStartAt=state.audio.currentTime-elapsed;state.nextMusicBeat=Math.ceil(Math.max(0,elapsed)/BEAT);scheduleMusic();state.songTimer=window.setInterval(scheduleMusic,25);}).catch(()=>pauseGame("Audio could not start. Check browser sound settings, then reconnect to resume."));
     } catch { pauseGame("Audio is unavailable. Enable browser audio, then reconnect to resume.");return; }
     if(navigator.wakeLock?.request)navigator.wakeLock.request("screen").then(lock=>{state.wakeLock=lock;}).catch(()=>{});
     setFeedback("Follow the arrows. Cyan is your left hand; pink is your right.");
