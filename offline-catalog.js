@@ -7748,8 +7748,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "hood-brawlers.js",
-        "bytes": 47955,
-        "sha256": "0099700e8c293e980554e6c14a61819a5936b3b10e36f76667d115fc25cac48a"
+        "bytes": 48062,
+        "sha256": "251b437845ac3f364dd3c21f3ff704958b3b943f118a6f6f5d6204d4e83680e2"
       },
       {
         "path": "hood_brawlers.html",
@@ -7968,8 +7968,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-lan.js",
-        "bytes": 3922,
-        "sha256": "89aceef3a7aed82931c786c0c7c67e5dde09ddbc708c6fb5257c9fb27732992d"
+        "bytes": 3987,
+        "sha256": "89c350759ef1249db4da8a8f63b13f1088f4c775c807b96603a3f086d5ea2eec"
       },
       {
         "path": "party-menu-refresh.css",
@@ -7993,8 +7993,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-rooms.js",
-        "bytes": 10942,
-        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
+        "bytes": 10971,
+        "sha256": "3d2ee59a1143194b976bf0d1e01b8c1d09a73a84f0a4c442964cd79acf848242"
       },
       {
         "path": "party-table-refresh.css",
@@ -8257,8 +8257,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327913633,
-    "version": "2f083d565c559353"
+    "bytes": 327913834,
+    "version": "4854a6bf7b2d0d48"
   },
   "double-take": {
     "name": "Double Take",
@@ -8387,13 +8387,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-lan.js",
-        "bytes": 3922,
-        "sha256": "89aceef3a7aed82931c786c0c7c67e5dde09ddbc708c6fb5257c9fb27732992d"
+        "bytes": 3987,
+        "sha256": "89c350759ef1249db4da8a8f63b13f1088f4c775c807b96603a3f086d5ea2eec"
       },
       {
         "path": "party-rooms.js",
-        "bytes": 10942,
-        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
+        "bytes": 10971,
+        "sha256": "3d2ee59a1143194b976bf0d1e01b8c1d09a73a84f0a4c442964cd79acf848242"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -8406,8 +8406,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 1111377,
-    "version": "7fb0ba2344a90ce2"
+    "bytes": 1111471,
+    "version": "10fd897f62045735"
   },
   "piano": {
     "name": "Virtual Piano",
@@ -15036,8 +15036,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "hood-brawlers.js",
-        "bytes": 47955,
-        "sha256": "0099700e8c293e980554e6c14a61819a5936b3b10e36f76667d115fc25cac48a"
+        "bytes": 48062,
+        "sha256": "251b437845ac3f364dd3c21f3ff704958b3b943f118a6f6f5d6204d4e83680e2"
       },
       {
         "path": "hood_brawlers.html",
@@ -15256,8 +15256,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-lan.js",
-        "bytes": 3922,
-        "sha256": "89aceef3a7aed82931c786c0c7c67e5dde09ddbc708c6fb5257c9fb27732992d"
+        "bytes": 3987,
+        "sha256": "89c350759ef1249db4da8a8f63b13f1088f4c775c807b96603a3f086d5ea2eec"
       },
       {
         "path": "party-menu-refresh.css",
@@ -15281,8 +15281,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-rooms.js",
-        "bytes": 10942,
-        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
+        "bytes": 10971,
+        "sha256": "3d2ee59a1143194b976bf0d1e01b8c1d09a73a84f0a4c442964cd79acf848242"
       },
       {
         "path": "party-table-refresh.css",
@@ -15545,8 +15545,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327913633,
-    "version": "66d291fa29469baa"
+    "bytes": 327913834,
+    "version": "dd77c037780a5abe"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -16851,8 +16851,8 @@ self.OFFLINE_CATALOG = {
     "files": [
       {
         "path": "hood-brawlers.js",
-        "bytes": 47955,
-        "sha256": "0099700e8c293e980554e6c14a61819a5936b3b10e36f76667d115fc25cac48a"
+        "bytes": 48062,
+        "sha256": "251b437845ac3f364dd3c21f3ff704958b3b943f118a6f6f5d6204d4e83680e2"
       },
       {
         "path": "hood_brawlers.html",
@@ -16871,13 +16871,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-lan.js",
-        "bytes": 3922,
-        "sha256": "89aceef3a7aed82931c786c0c7c67e5dde09ddbc708c6fb5257c9fb27732992d"
+        "bytes": 3987,
+        "sha256": "89c350759ef1249db4da8a8f63b13f1088f4c775c807b96603a3f086d5ea2eec"
       },
       {
         "path": "party-rooms.js",
-        "bytes": 10942,
-        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
+        "bytes": 10971,
+        "sha256": "3d2ee59a1143194b976bf0d1e01b8c1d09a73a84f0a4c442964cd79acf848242"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -16890,8 +16890,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 143886,
-    "version": "84421d92afbc021f"
+    "bytes": 144087,
+    "version": "9d8daabfe52ef27a"
   },
   "planet-architect": {
     "name": "Planet Architect",
@@ -23623,8 +23623,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "hood-brawlers.js",
-        "bytes": 47955,
-        "sha256": "0099700e8c293e980554e6c14a61819a5936b3b10e36f76667d115fc25cac48a"
+        "bytes": 48062,
+        "sha256": "251b437845ac3f364dd3c21f3ff704958b3b943f118a6f6f5d6204d4e83680e2"
       },
       {
         "path": "hood_brawlers.html",
@@ -23843,8 +23843,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-lan.js",
-        "bytes": 3922,
-        "sha256": "89aceef3a7aed82931c786c0c7c67e5dde09ddbc708c6fb5257c9fb27732992d"
+        "bytes": 3987,
+        "sha256": "89c350759ef1249db4da8a8f63b13f1088f4c775c807b96603a3f086d5ea2eec"
       },
       {
         "path": "party-menu-refresh.css",
@@ -23868,8 +23868,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "party-rooms.js",
-        "bytes": 10942,
-        "sha256": "158a54dc577d3a1326a4f50e20f48f57ec425d77dc3e29c966853b707b9f6c55"
+        "bytes": 10971,
+        "sha256": "3d2ee59a1143194b976bf0d1e01b8c1d09a73a84f0a4c442964cd79acf848242"
       },
       {
         "path": "party-table-refresh.css",
@@ -24132,8 +24132,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 327913633,
-    "version": "4f1f1a39ef32061b"
+    "bytes": 327913834,
+    "version": "bf1f00b7c78884e1"
   },
   "backrooms": {
     "name": "The Backrooms",

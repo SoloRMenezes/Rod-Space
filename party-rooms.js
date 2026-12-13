@@ -48,14 +48,14 @@ async function watch(game,onRooms,onError=()=>{}){
   return()=>{clearTimeout(expiryTimer);stop()};
 }
 
-async function createHost({game,name,pin='',metadata={},roomId='',onConnected=()=>{},onStatus=()=>{},onConnectionRequest=async()=>true}){
+async function createHost({game,name,pin='',metadata={},roomId='',lowLatency=false,onConnected=()=>{},onStatus=()=>{},onConnectionRequest=async()=>true}){
   const user=await ensureUser();
   // A reload can leave the previous advertisement alive until its timeout.
   // Remove this device's older rooms so it appears only once to the game host.
   if(!roomId)await cleanOwnedRooms(game);
   const roomRef=roomId?doc(db,'rooms',roomId):doc(collection(db,'rooms'));
   const pinHash=pin?await hash(`${roomRef.id}:${pin}`):'';
-  const lan=PartyLan.host();
+  const lan=PartyLan.host({lowLatency});
   const pending=new Map();
   const relayPeers=new Map(),relayPending=new Map(),relaySending=new Set(),relayReceived=new Map();
   let relaySequence=0;
