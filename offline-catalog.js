@@ -7405,8 +7405,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 455370,
-        "sha256": "445f4b2b52bef72e4f3515ab2b4eda13cc4f1ae34e5506621746ef02875418bf"
+        "bytes": 1324235,
+        "sha256": "550e893f3d28d506273e4f1a76449c771806cd88cebc5b1bec883f1153f37dea"
       },
       {
         "path": "offline.js",
@@ -7415,8 +7415,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 169648,
-        "sha256": "9932d9e932201627496ea39b80da876f93e600192d9b9e6b9e5c1056bf6d08ea"
+        "bytes": 172239,
+        "sha256": "d96afaf3e98dcca5c040382357d3b324c79982642efd05a95407e3efe69ea7cd"
       },
       {
         "path": "pac-man-3d.html",
@@ -7656,7 +7656,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "533d9d8e600b881d5ba7adef3409ad22bfc8f3e7aceca73384b84dddb80de23a"
+        "sha256": "62249b28f066bb5ba4ef7ef363d6db44b11d76380b851d09a5fea23b7b9dd472"
       },
       {
         "path": "tennis/audio.js",
@@ -7914,8 +7914,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 379724304,
-    "version": "9e7ae99af200558b"
+    "bytes": 380595760,
+    "version": "64dd710c10eed2dd"
   },
   "headsup": {
     "name": "Heads Up",
@@ -16999,8 +16999,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 455370,
-        "sha256": "445f4b2b52bef72e4f3515ab2b4eda13cc4f1ae34e5506621746ef02875418bf"
+        "bytes": 1324235,
+        "sha256": "550e893f3d28d506273e4f1a76449c771806cd88cebc5b1bec883f1153f37dea"
       },
       {
         "path": "offline.js",
@@ -17009,8 +17009,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 169648,
-        "sha256": "9932d9e932201627496ea39b80da876f93e600192d9b9e6b9e5c1056bf6d08ea"
+        "bytes": 172239,
+        "sha256": "d96afaf3e98dcca5c040382357d3b324c79982642efd05a95407e3efe69ea7cd"
       },
       {
         "path": "pac-man-3d.html",
@@ -17250,7 +17250,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "533d9d8e600b881d5ba7adef3409ad22bfc8f3e7aceca73384b84dddb80de23a"
+        "sha256": "62249b28f066bb5ba4ef7ef363d6db44b11d76380b851d09a5fea23b7b9dd472"
       },
       {
         "path": "tennis/audio.js",
@@ -17508,8 +17508,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 379724304,
-    "version": "a2c0ef3c35fbad5d"
+    "bytes": 380595760,
+    "version": "c7441e89347eb717"
   },
   "shit-spiral": {
     "name": "Shit Spiral",
@@ -25094,8 +25094,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 455370,
-        "sha256": "445f4b2b52bef72e4f3515ab2b4eda13cc4f1ae34e5506621746ef02875418bf"
+        "bytes": 1324235,
+        "sha256": "550e893f3d28d506273e4f1a76449c771806cd88cebc5b1bec883f1153f37dea"
       },
       {
         "path": "offline.js",
@@ -25104,8 +25104,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 169648,
-        "sha256": "9932d9e932201627496ea39b80da876f93e600192d9b9e6b9e5c1056bf6d08ea"
+        "bytes": 172239,
+        "sha256": "d96afaf3e98dcca5c040382357d3b324c79982642efd05a95407e3efe69ea7cd"
       },
       {
         "path": "pac-man-3d.html",
@@ -25345,7 +25345,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "533d9d8e600b881d5ba7adef3409ad22bfc8f3e7aceca73384b84dddb80de23a"
+        "sha256": "62249b28f066bb5ba4ef7ef363d6db44b11d76380b851d09a5fea23b7b9dd472"
       },
       {
         "path": "tennis/audio.js",
@@ -25603,8 +25603,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 379724304,
-    "version": "46a99dcef0720635"
+    "bytes": 380595760,
+    "version": "f4eeef51a1f7a7f4"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -33720,8 +33720,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 455370,
-        "sha256": "445f4b2b52bef72e4f3515ab2b4eda13cc4f1ae34e5506621746ef02875418bf"
+        "bytes": 1324235,
+        "sha256": "550e893f3d28d506273e4f1a76449c771806cd88cebc5b1bec883f1153f37dea"
       },
       {
         "path": "offline.js",
@@ -33730,8 +33730,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 169648,
-        "sha256": "9932d9e932201627496ea39b80da876f93e600192d9b9e6b9e5c1056bf6d08ea"
+        "bytes": 172239,
+        "sha256": "d96afaf3e98dcca5c040382357d3b324c79982642efd05a95407e3efe69ea7cd"
       },
       {
         "path": "pac-man-3d.html",
@@ -33971,7 +33971,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "533d9d8e600b881d5ba7adef3409ad22bfc8f3e7aceca73384b84dddb80de23a"
+        "sha256": "62249b28f066bb5ba4ef7ef363d6db44b11d76380b851d09a5fea23b7b9dd472"
       },
       {
         "path": "tennis/audio.js",
@@ -34229,8 +34229,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 379724304,
-    "version": "de936192ea1c4cf5"
+    "bytes": 380595760,
+    "version": "544a29bb87ed4f00"
   },
   "sidequests": {
     "name": "Side Quests",
@@ -34930,8 +34930,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 169648,
-        "sha256": "9932d9e932201627496ea39b80da876f93e600192d9b9e6b9e5c1056bf6d08ea"
+        "bytes": 172239,
+        "sha256": "d96afaf3e98dcca5c040382357d3b324c79982642efd05a95407e3efe69ea7cd"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -34944,8 +34944,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 186717,
-    "version": "d1a4dfd6832641a4"
+    "bytes": 189308,
+    "version": "926f1d20e2b4a43e"
   },
   "pac-man-3d": {
     "name": "Pac-Man 3D",

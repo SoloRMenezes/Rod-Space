@@ -397,7 +397,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <h2 id="scoreHeading" class="difficulty-heading">High scores</h2>
       <p id="scoreSummary" class="difficulty-copy"></p>
       <div id="runResults" class="run-results" hidden></div>
-      <div id="scoreEntry" class="score-entry" hidden><label for="scoreName">Top 10! Enter a name for this run.</label><form id="scoreForm"><input id="scoreName" name="name" maxlength="20" autocomplete="off" required aria-describedby="scoreNameHelp"><button class="menu-action primary" type="submit">Save score</button></form><small id="scoreNameHelp" class="difficulty-note">This name is saved only on this device.</small></div>
+      <div id="scoreEntry" class="score-entry" hidden><label for="scoreName">Top 10! Enter a name for this run.</label><form id="scoreForm"><input id="scoreName" name="name" maxlength="20" autocomplete="off" required aria-describedby="scoreNameHelp"><button class="menu-action primary" type="submit">Save score</button></form><small id="scoreNameHelp" class="difficulty-note">Your score will be shared online.</small></div>
       <h3>Top 10</h3><div id="scoreTable"></div>
       <button id="scoreBack" class="menu-action" type="button">Back to bosses</button>
     </section>
@@ -1096,34 +1096,46 @@ const SCORE_KEY="orbitBoss.highScores.v1";
 function loadScores(){try{const data=JSON.parse(localStorage.getItem(SCORE_KEY)||"[]");return Array.isArray(data)?data.filter(x=>x&&typeof x.name==="string"&&Number.isFinite(x.score)&&Number.isFinite(x.time)&&Number.isFinite(x.level)&&Number.isFinite(x.salvage)).map(x=>({name:x.name.trim().slice(0,20)||"Pilot",score:Math.max(0,Math.floor(x.score)),time:Math.max(0,x.time),level:Math.max(1,Math.floor(x.level)),salvage:Math.max(0,Math.floor(x.salvage)),date:typeof x.date==="string"?x.date:""})).sort(compareScores).slice(0,10):[]}catch{return []}}
 function compareScores(a,b){return b.score-a.score||b.level-a.level||a.time-b.time}
 let highScores=loadScores();
+let scoresOnline=false,scoreCloud=null;
+const onlineScores=import("https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js").then(async appSdk=>{
+    const [authSdk,dbSdk]=await Promise.all([import("https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js"),import("https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js")]);
+    const config={apiKey:"AIzaSyChsDKOZclM1DpQFaR8YQyS38y4uqK9Blc",authDomain:"rod-space-rooms-2026.firebaseapp.com",projectId:"rod-space-rooms-2026",storageBucket:"rod-space-rooms-2026.firebasestorage.app",messagingSenderId:"483176602236",appId:"1:483176602236:web:e815f4cd8c6befe69c47f9"};
+    const app=appSdk.getApps().length?appSdk.getApp():appSdk.initializeApp(config),auth=authSdk.getAuth(app),db=dbSdk.getFirestore(app);
+    await auth.authStateReady();if(!auth.currentUser)await authSdk.signInAnonymously(auth);
+    scoreCloud={db,dbSdk};return scoreCloud;
+}).catch(error=>{console.warn("Orbit Boss online scores unavailable",error);return null});
+async function refreshOnlineScores(){
+    const cloud=await onlineScores;if(!cloud){scoresOnline=false;return false}
+    try{const snapshot=await cloud.dbSdk.getDocs(cloud.dbSdk.query(cloud.dbSdk.collection(cloud.db,"orbitBossScores"),cloud.dbSdk.orderBy("score","desc"),cloud.dbSdk.limit(10)));highScores=snapshot.docs.map(item=>({id:item.id,...item.data()})).sort(compareScores);scoresOnline=true;renderScores();return true}catch(error){scoresOnline=false;console.warn("Could not load Orbit Boss online scores",error);return false}
+}
 function qualifiesScore(result){return highScores.length<10||compareScores(result,highScores[highScores.length-1])<0}
 function renderScores(){
     const table=document.getElementById("scoreTable"),rows=document.createElement("table");rows.className="leaderboard";
     const head=document.createElement("thead"),hr=document.createElement("tr");["#","Pilot","Score","Level","Time","Salvage"].forEach(label=>{const th=document.createElement("th");th.textContent=label;hr.append(th)});head.append(hr);rows.append(head);
     const body=document.createElement("tbody");highScores.forEach((entry,i)=>{const tr=document.createElement("tr");[String(i+1),entry.name,entry.score.toLocaleString(),String(entry.level),formatRunTime(entry.time),entry.salvage.toLocaleString()].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.append(td)});body.append(tr)});
-    if(!highScores.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="No scores yet. Be the first in the top 10.";tr.append(td);body.append(tr)}
+    if(!highScores.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent=scoresOnline?"No scores yet. Be the first in the top 10.":"Online scores could not load. Showing scores saved on this device.";tr.append(td);body.append(tr)}
     rows.append(body);table.replaceChildren(rows);
 }
 function formatRunTime(seconds){const total=Math.floor(Math.max(0,seconds)),m=Math.floor(total/60),s=total%60;return m+":"+String(s).padStart(2,"0")}
 function openScores(result=null){
-    runResult=result;scorePending=!!result&&qualifiesScore(result);
+    runResult=result;scorePending=false;
     menu.classList.remove("hidden");document.documentElement.classList.add("menu-open");menuButton.hidden=true;document.getElementById("pauseGame").hidden=true;resume.hidden=true;
     const summary=document.getElementById("scoreSummary"),stats=document.getElementById("runResults"),entry=document.getElementById("scoreEntry");
     stats.hidden=!result;entry.hidden=!scorePending;
-    if(result){summary.textContent=scorePending?"This run reached the top 10. Add a name for the leaderboard.":state.won?"Boss rush cleared! This run did not make the top 10.":"Run over. This run did not make the top 10.";stats.replaceChildren();[["Score",result.score.toLocaleString()],["Time",formatRunTime(result.time)],["Level",String(result.level)],["Salvage won",result.salvage.toLocaleString()]].forEach(([label,value])=>{const cell=document.createElement("div"),small=document.createElement("small"),strong=document.createElement("strong");small.textContent=label;strong.textContent=value;cell.append(small,strong);stats.append(cell)})}
+    if(result){summary.textContent="Checking the online top 10…";stats.replaceChildren();[["Score",result.score.toLocaleString()],["Time",formatRunTime(result.time)],["Level",String(result.level)],["Salvage won",result.salvage.toLocaleString()]].forEach(([label,value])=>{const cell=document.createElement("div"),small=document.createElement("small"),strong=document.createElement("strong");small.textContent=label;strong.textContent=value;cell.append(small,strong);stats.append(cell)})}
     document.getElementById("scoreHeading").textContent=result?(state.won?"Boss rush cleared":"Run over"):"High scores";
     document.getElementById("scoresTab").setAttribute("aria-pressed","true");document.getElementById("bossTab").setAttribute("aria-pressed","false");document.getElementById("hangarTab").setAttribute("aria-pressed","false");document.getElementById("upgradeTab").setAttribute("aria-pressed","false");
     for(const id of ["bossView","hangarView","upgradesView","difficultyView"])document.getElementById(id).hidden=true;
     document.getElementById("scoreView").hidden=false;menu.classList.add("menu-screen");menu.classList.remove("tree-mode","difficulty-mode");renderScores();menu.scrollTop=0;
+    refreshOnlineScores().then(()=>{if(!result)return;scorePending=scoresOnline&&qualifiesScore(result);summary.textContent=scorePending?"This run reached the online top 10. Add a name for the leaderboard.":scoresOnline?(state.won?"Boss rush cleared! This run did not make the online top 10.":"Run over. This run did not make the online top 10."):"Online leaderboard unavailable. Your run stats are shown; score was not submitted.";entry.hidden=!scorePending;if(scorePending)document.getElementById("scoreName").focus({preventScroll:true})});
     if(scorePending)document.getElementById("scoreName").focus({preventScroll:true});else document.getElementById("scoreBack").focus({preventScroll:true});
 }
-function saveRunScore(name){
+async function saveRunScore(name){
     if(!scorePending||!runResult)return false;const clean=name.trim().replace(/\s+/g," ").slice(0,20);if(!clean)return false;
-    highScores.push({...runResult,name:clean,date:new Date().toISOString()});highScores.sort(compareScores);highScores=highScores.slice(0,10);
-    try{localStorage.setItem(SCORE_KEY,JSON.stringify(highScores))}catch{}
-    scorePending=false;document.getElementById("scoreEntry").hidden=true;document.getElementById("scoreSummary").textContent="Score saved to the local top 10.";renderScores();document.getElementById("scoreBack").focus({preventScroll:true});return true;
+    const cloud=await onlineScores;if(!cloud){document.getElementById("scoreSummary").textContent="Could not connect. Your score was not submitted; try again when online.";return false}
+    try{await cloud.dbSdk.addDoc(cloud.dbSdk.collection(cloud.db,"orbitBossScores"),{name:clean,score:runResult.score,level:runResult.level,time:runResult.time,salvage:runResult.salvage,createdAt:cloud.dbSdk.serverTimestamp()});scorePending=false;document.getElementById("scoreEntry").hidden=true;document.getElementById("scoreSummary").textContent="Score saved to the online top 10.";await refreshOnlineScores();document.getElementById("scoreBack").focus({preventScroll:true});return true}catch(error){console.warn("Could not save Orbit Boss online score",error);document.getElementById("scoreSummary").textContent="Could not save score online. Try again when connected.";return false}
 }
-document.getElementById("scoreForm").addEventListener("submit",event=>{event.preventDefault();saveRunScore(document.getElementById("scoreName").value)});
+document.getElementById("scoreForm").addEventListener("submit",event=>{event.preventDefault();void saveRunScore(document.getElementById("scoreName").value)});
 document.getElementById("scoreBack").addEventListener("click",()=>{runResult=null;showMenuTab("boss");document.getElementById("fightBoss").focus({preventScroll:true})});
 const bestLevels=(()=>{try{const v=JSON.parse(localStorage.getItem("orbitBoss.bestLevels.v1")||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}})();
 function bossUnlocked(id){return id===1||Number(bestLevels[id-1]||0)>=19;}
@@ -1986,7 +1998,7 @@ function showMenuTab(tab){
     if(tab==="hangar"){previewShip=progress.ship;previewPaint=progress.paint;renderHangar()}
     if(tab==="upgrade")renderSkillTree();
     if(tab==="boss")selectBoss(selectedBoss);
-    if(tab==="scores"){runResult=null;document.getElementById("scoreHeading").textContent="High scores";document.getElementById("scoreSummary").textContent="Best runs on this device.";document.getElementById("runResults").hidden=true;document.getElementById("scoreEntry").hidden=true;renderScores()}
+    if(tab==="scores"){runResult=null;document.getElementById("scoreHeading").textContent="High scores";document.getElementById("scoreSummary").textContent="Loading online top 10…";document.getElementById("runResults").hidden=true;document.getElementById("scoreEntry").hidden=true;renderScores();void refreshOnlineScores().then(()=>{document.getElementById("scoreSummary").textContent=scoresOnline?"Best runs across all devices.":"Online leaderboard unavailable. Showing scores saved on this device."})}
 }
 document.getElementById("bossTab").addEventListener("click",()=>showMenuTab("boss"));
 document.getElementById("hangarTab").addEventListener("click",()=>showMenuTab("hangar"));
