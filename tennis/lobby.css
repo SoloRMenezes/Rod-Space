@@ -35,3 +35,76 @@ dialog{width:min(390px,calc(100% - 32px));padding:25px;border:3px solid var(--in
 #gamePicker{position:relative;pointer-events:auto}
 #gamePicker::after{pointer-events:none}
 @media(min-width:901px){.guides{top:32%;gap:clamp(10px,1.7vh,24px)}.guides .side{width:clamp(86px,8.5vw,154px);aspect-ratio:1.04}.guides .side svg{width:70%;height:68%}.guides .side span{bottom:-.22em;font-size:clamp(14px,1.55vw,30px)}.social-guides{top:39%;gap:clamp(18px,3.8vh,56px)}.social-guides .side{width:clamp(90px,9vw,162px);aspect-ratio:1.1}.game-dock{width:min(46vw,1120px)}}
+
+/* Match the supplied 2880px wide reference: viewport scaling currently doubles control size. */
+@media(min-width:1500px){
+  :root{--edge:clamp(18px,1.7vw,34px)}
+  .top{top:clamp(28px,3.2vh,58px);grid-template-columns:minmax(0,27vw) minmax(0,1fr);gap:clamp(18px,1.3vw,38px)}
+  .profile-card{min-height:clamp(104px,9.3vh,168px);font-size:clamp(21px,1.25vw,36px);gap:clamp(12px,.9vw,26px);padding:clamp(10px,.65vw,19px)}
+  .profile-card .portrait{width:clamp(58px,3.4vw,98px);height:clamp(58px,3.4vw,98px)}
+  .profile-card small{font-size:clamp(15px,.75vw,22px);margin-top:7px}
+  .top-actions{grid-template-columns:minmax(0,1.35fr) minmax(0,.95fr) minmax(112px,.48fr) minmax(70px,.3fr);gap:clamp(12px,.8vw,23px)}
+  .mode{min-height:clamp(96px,8.5vh,154px);font-size:clamp(22px,1.45vw,42px);gap:clamp(12px,.8vw,23px);padding-inline:clamp(12px,.9vw,26px)}
+  .mode svg{width:clamp(48px,3.4vw,98px);height:clamp(48px,3.4vw,98px)}
+  .balance,.menu-button{min-height:clamp(96px,8.5vh,154px)}
+  .balance svg{width:clamp(56px,3.8vw,108px);height:clamp(56px,3.8vw,108px)}
+  .balance b{font-size:clamp(28px,1.75vw,50px)}
+  .guides{top:32%;gap:clamp(20px,2.2vh,40px)}
+  .guides .side{width:clamp(122px,8.3vw,238px);aspect-ratio:1.04}
+  .guides .side svg{width:72%;height:72%}
+  .guides .side span{font-size:clamp(18px,1.2vw,35px);bottom:-.25em}
+  .social-guides{top:39%;gap:clamp(26px,4vh,72px)}
+  .social-guides .side{width:clamp(140px,8.6vw,248px);aspect-ratio:1.12}
+  .social-guides .side span{font-size:clamp(18px,1.2vw,35px)}
+  .game-dock{width:min(46vw,1330px);gap:clamp(18px,1.35vw,39px);bottom:clamp(24px,3.4vh,62px)}
+  .game-option,.play{min-height:clamp(102px,9.5vh,172px)}
+  .game-option{padding:10px clamp(14px,1.25vw,36px);gap:clamp(12px,1vw,29px)}
+  .game-option svg{width:clamp(62px,4.4vw,126px);height:clamp(62px,4.4vw,126px)}
+  .game-option b{font-size:clamp(24px,1.55vw,45px)}
+  .game-option small{font-size:clamp(13px,.9vw,26px)}
+  .play span{font-size:clamp(44px,3vw,86px)}
+  .slot{bottom:25%;left:30%;transform:translateX(-50%) scale(.82);transform-origin:center bottom}
+}
+@media(min-width:901px) and (max-width:1499px){
+  .top{top:clamp(14px,3vh,28px);gap:clamp(12px,1.4vw,20px);grid-template-columns:minmax(260px,28vw) minmax(0,1fr)}
+  .profile-card{min-height:clamp(72px,10vh,90px);font-size:clamp(17px,2vw,27px);gap:10px;padding:7px}
+  .profile-card .portrait{width:clamp(50px,5.1vw,68px);height:clamp(50px,5.1vw,68px)}
+  .profile-card small{font-size:clamp(13px,1vw,16px);margin-top:5px}
+  .profile-card small strong{padding:5px 8px}
+  .top-actions{gap:clamp(8px,1vw,13px);grid-template-columns:minmax(0,1.3fr) minmax(0,.95fr) minmax(78px,.48fr) minmax(54px,.32fr)}
+  .mode{min-height:clamp(64px,8vh,78px);font-size:clamp(16px,1.75vw,24px);gap:8px;padding:4px 9px}
+  .mode svg{width:clamp(34px,4vw,50px);height:clamp(34px,4vw,50px)}
+  .balance,.menu-button{min-height:clamp(64px,8vh,78px)}
+  .balance svg{width:clamp(35px,3.8vw,48px);height:clamp(35px,3.8vw,48px)}
+  .balance b{font-size:clamp(19px,1.8vw,24px)}
+  .guides{top:32%;gap:clamp(12px,2.1vh,18px)}
+  .guides .side{width:clamp(74px,7vw,90px);aspect-ratio:1.04}
+  .guides .side svg{width:67%;height:68%}
+  .guides .side span{font-size:clamp(12px,1.45vw,18px);bottom:-.22em}
+  .social-guides{top:40%;gap:clamp(20px,4vh,36px)}
+  .social-guides .side{width:clamp(78px,7.2vw,92px);aspect-ratio:1.1}
+  .social-guides .side span{font-size:clamp(12px,1.4vw,18px)}
+  .game-dock{width:min(43vw,550px);gap:clamp(10px,1.35vw,17px);bottom:clamp(18px,3.4vh,26px)}
+  .game-option,.play{min-height:clamp(62px,8.5vh,72px)}
+  .game-option{padding:7px clamp(8px,1.1vw,14px);gap:clamp(7px,.9vw,11px)}
+  .game-option svg{width:clamp(36px,3.8vw,48px);height:clamp(36px,3.8vw,48px)}
+  .game-option b{font-size:clamp(16px,1.6vw,22px)}
+  .game-option small{font-size:clamp(10px,.95vw,13px);margin-top:3px}
+  .play span{font-size:clamp(29px,3vw,40px)}
+  .slot{bottom:25%;left:30%;transform:translateX(-50%) scale(.78);transform-origin:center bottom}
+}
+/* Larger display pixels: keep the full menu in the comfortable visual scale. */
+@media(min-resolution:1.5dppx) and (min-width:1100px) and (max-width:1499px){
+  .top{top:18px}
+  .profile-card{font-size:clamp(17px,1.9vw,24px)}
+  .mode{font-size:clamp(15px,1.7vw,22px)}
+  .guides{top:32%;gap:clamp(10px,1.8vh,14px)}
+  .guides .side{width:clamp(68px,7vw,90px)}
+  .social-guides{top:39%;gap:clamp(16px,3.2vh,26px)}
+  .social-guides .side{width:clamp(72px,7.2vw,92px)}
+  .game-dock{width:min(43vw,550px);bottom:18px}
+  .game-option,.play{min-height:64px}
+  .game-option b{font-size:clamp(15px,1.5vw,20px)}
+  .game-option small{font-size:clamp(9px,.8vw,11px)}
+  .play span{font-size:clamp(28px,2.7vw,36px)}
+}

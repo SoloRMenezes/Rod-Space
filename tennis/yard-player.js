@@ -4,9 +4,9 @@ window.createYardPlayer = function createYardPlayer(T) {
     const node=new T.Group(); node.position.set(x,y,z); parent.add(node); return node;
   };
   const root=new T.Group();
-  const lower=group(root);lower.scale.x=.9;
+  const lower=group(root);lower.scale.x=.86;
   const cloth=color=>new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),roughness:.8});
-  const skin=cloth(0xe49a65), innerEar=cloth(0xc67652), hair=cloth(0x35203f), curl=cloth(0x67377d);
+  const skin=cloth(0xd38a5b), innerEar=cloth(0xb9704c), hair=cloth(0x34203e), curl=cloth(0x6a367e);
   const teal=cloth(0x155fc4), jade=cloth(0x347fe0), rib=cloth(0x174a98), gold=cloth(0xffc64a);
   const plum=cloth(0x172b52), seam=cloth(0x29416d), sole=cloth(0xffe6bc), white=cloth(0xfff6df), ink=cloth(0x2a2335);
   const eyeWhite=cloth(0xfff8eb), iris=cloth(0x65523b), glint=new T.MeshBasicMaterial({color:0xffffff});
@@ -38,12 +38,12 @@ window.createYardPlayer = function createYardPlayer(T) {
     oval(foot,gold,s*.217,.19,.07,.017,.024,.115);
   }
   oval(lower,plum,0,1.06,0,.408,.29,.298);
-  upper.scale.x=.88;
+  upper.scale.x=.82;
   spun(upper,teal,0,1.03,0,[[0,0],[.35,.015],[.41,.06],[.435,.18],[.405,.32],[.397,.49],[.45,.66],[.405,.79],[.27,.9],[.145,.94],[0,.94]],.73);
   spun(upper,rib,0,1.04,0,[[.355,0],[.405,.02],[.408,.085],[.39,.1]],.74);
   spun(upper,gold,0,1.44,0,[[.405,0],[.408,.075],[.414,.127]],.75);
-  oval(upper,jade,0,1.89,-.065,.33,.19,.30);
-  oval(upper,skin,0,2,.014,.19,.23,.17);
+  oval(upper,jade,0,1.89,-.065,.315,.18,.285);
+  oval(upper,skin,0,2,.014,.18,.22,.16);
   for(const s of [-1,1]){
     const arm=group(upper,s*.405,1.81,0);arm.rotation.z=s*.23;arm.rotation.x=-.1;
     spun(arm,white,0,-.7,0,[[.105,0],[.146,.035],[.15,.11],[.182,.23],[.153,.34],[.181,.46],[.183,.61],[.143,.72],[0,.79]]);
@@ -56,39 +56,45 @@ window.createYardPlayer = function createYardPlayer(T) {
   }
   cord(upper,rib,[[-.19,1.30,.30],[-.12,1.355,.326],[.12,1.355,.326],[.19,1.30,.30]],.014);
   const head=group(upper,0,2.49,.015);
-  spun(head,skin,0,0,0,[[0,-.52],[.19,-.49],[.33,-.415],[.455,-.27],[.51,-.08],[.53,.1],[.50,.27],[.41,.4],[.23,.49],[0,.52]],.85);
+  const face=group(head,0,0,.025);
+  spun(face,skin,0,0,0,[[0,-.49],[.17,-.48],[.31,-.42],[.43,-.29],[.48,-.10],[.49,.08],[.46,.24],[.38,.37],[.22,.46],[0,.49]],.82);
   for(const s of [-1,1]){
-    oval(head,skin,s*.50,-.05,-.005,.124,.147,.089);
-    oval(head,innerEar,s*.542,-.053,.066,.059,.091,.022);
-    const eye=group(head,s*.191,.026,.394);eye.rotation.y=s*.28;eye.rotation.z=s*.04;
-    oval(eye,eyeWhite,0,0,0,.121,.152,.036);
-    oval(eye,iris,-.012,-.008,.027,.077,.11,.025);
-    oval(eye,ink,-.016,-.006,.049,.045,.081,.013);
-    oval(eye,glint,.008,.047,.061,.022,.026,.007);
-    cord(head,hair,[[s*.098,.21,.398],[s*.188,.242,.377],[s*.279,.211,.341]],.029);
+    oval(face,skin,s*.48,-.05,-.005,.112,.14,.08);
+    oval(face,innerEar,s*.512,-.053,.06,.053,.084,.02);
+    const eye=group(face,s*.184,.026,.394);eye.rotation.y=s*.28;eye.rotation.z=s*.04;
+    oval(eye,eyeWhite,0,0,0,.111,.145,.034);
+    oval(eye,iris,-.012,-.008,.027,.069,.102,.024);
+    oval(eye,ink,-.016,-.006,.049,.04,.074,.012);
+    oval(eye,glint,.008,.047,.061,.02,.024,.007);
+    cord(head,hair,[[s*.098,.21,.398],[s*.18,.235,.377],[s*.26,.207,.341]],.026);
   }
-  oval(head,skin,0,-.10,.425,.072,.089,.08);
-  cord(head,cloth(0x9e5146),[[-.135,-.226,.387],[-.056,-.254,.408],[.041,-.251,.408],[.136,-.211,.401]],.018);
-  oval(head,hair,0,.26,-.072,.548,.374,.47);
-  for(let i=0;i<13;i++){
-    const a=2*Math.PI*i/13;
-    oval(head,i%3?hair:curl,.43*Math.sin(a),.30+.055*Math.cos(3*a),.305*Math.cos(a)-.07,.15,.13,.16);
+  oval(face,skin,0,-.10,.425,.058,.075,.066);
+  cord(face,cloth(0x9e5146),[[-.13,-.226,.387],[-.052,-.254,.408],[.04,-.251,.408],[.13,-.211,.401]],.016);
+  oval(head,hair,0,.25,-.072,.52,.34,.45);
+  for(let i=0;i<17;i++){
+    const a=2*Math.PI*i/17;
+    const curlMat=i%3?hair:curl;
+    const clump=oval(head,curlMat,.43*Math.sin(a),.30+.055*Math.cos(3*a),.31*Math.cos(a)-.07,.135,.125,.15);
+    clump.rotation.z=.14*Math.sin(a);
+    const ridge=oval(head,curlMat,.43*Math.sin(a)-.025,.32+.055*Math.cos(3*a),.31*Math.cos(a)+.045,.045,.095,.038);
+    ridge.rotation.z=.32*Math.cos(a);
   }
-  for(let i=0;i<18;i++){
-    const a=2*Math.PI*i/18;
-    oval(head,i%4===0?curl:hair,.43*Math.sin(a),.28+.045*Math.cos(2*a),.31*Math.cos(a)-.065,.16,.14,.15);
+  for(let i=0;i<11;i++){
+    const a=2*Math.PI*i/11;
+    const curlMat=i%3?curl:hair;
+    oval(head,curlMat,.29*Math.sin(a),.43+.018*Math.cos(2*a),.22*Math.cos(a)-.065,.12,.11,.12);
   }
-  for(let i=0;i<9;i++){
-    const a=2*Math.PI*i/9;
-    oval(head,i%3===0?curl:hair,.27*Math.sin(a),.46,.20*Math.cos(a)-.06,.15,.13,.15);
+  oval(head,curl,0,.48,-.04,.13,.11,.12);
+  for(let i=0;i<7;i++){
+    const x=-.31+i*.103;
+    oval(head,i%2?curl:hair,x,.245+Math.sin(i*.8)*.03,.456,.12,.105,.085);
+    oval(head,i%2?curl:hair,x-.018,.275+Math.sin(i*.8)*.03,.494,.036,.078,.024);
   }
-  oval(head,curl,0,.51,-.04,.16,.13,.15);
-  for(let i=0;i<7;i++) oval(head,i%3?curl:hair,-.34+i*.113,.285+Math.sin(i*.8)*.035,.437,.145,.145,.105);
   for(const s of [-1,1]){
-    const cup=oval(upper,cloth(0xb9c7d7),s*.39,1.96,.21,.115,.20,.12);
-    cup.rotation.z=s*.2;
-    const pad=oval(upper,cloth(0xdce5ee),s*.39,1.96,.305,.08,.15,.045);
-    pad.rotation.z=s*.2;
+    const cup=oval(upper,cloth(0x9caec4),s*.31,1.91,.24,.13,.16,.12);
+    cup.rotation.z=s*.22;
+    const pad=oval(upper,cloth(0xc0cede),s*.31,1.91,.315,.09,.12,.045);
+    pad.rotation.z=s*.22;
   }
 
   const racket=group(upper,.66,1.03,.13);racket.rotation.z=-.52;racket.rotation.y=-.12;
