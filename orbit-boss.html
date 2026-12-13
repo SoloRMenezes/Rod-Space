@@ -22,6 +22,7 @@
   #runSalvage{font:600 11px system-ui,sans-serif;letter-spacing:.08em;color:#e3c18d;text-shadow:0 0 8px #000;margin-top:3px}
   #centerMsg{position:fixed;inset:0;display:grid;place-items:center;background:rgba(1,2,5,0.9);transition:opacity .3s;z-index:10; text-align: center;}
   .hidden{opacity:0;pointer-events:none}
+  [hidden]{display:none!important}
   .stat{color:#00f2ff; font-weight:bold; font-size: 1.2rem}
   #hp-container{width:min(280px,80vw);height:4px;background:rgba(255,255,255,0.05);margin:12px auto;border-radius:2px;overflow:hidden;border: 1px solid rgba(0,242,255,0.2)}
   #hp-bar{height:100%;background:#00f2ff;width:100%;transition: width 0.3s;box-shadow: 0 0 8px #00f2ff}
@@ -33,8 +34,11 @@
   .orbit-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #293747;padding-bottom:18px;margin-bottom:20px}
   .orbit-heading h1{font:800 clamp(32px,5vw,58px)/.95 system-ui,sans-serif;letter-spacing:-.05em;margin:0;color:#eaf6ff}
   .orbit-heading p{color:#a7bacb;font-size:13px;margin:9px 0 0;line-height:1.5}
-  .menu-action{font:700 14px system-ui,sans-serif;min-height:44px;border:1px solid #344d63;background:#152838;color:#edfaff;padding:10px 18px;cursor:pointer;border-radius:4px}
+  .menu-action{font:700 14px system-ui,sans-serif;min-height:44px;border:1px solid #344d63;background:#152838;color:#edfaff;padding:10px 18px;cursor:pointer;border-radius:4px;transition:background-color .14s,border-color .14s,color .14s,transform .14s}
   .menu-action.primary{background:#a5f5ff;color:#09222c;border-color:#a5f5ff}
+  .menu-action:not(:disabled):hover{background:#1b3343;border-color:#81bec8;color:#f5fbff}
+  .menu-action.primary:not(:disabled):hover{background:#8eeaf5;border-color:#8eeaf5;color:#09222c}
+  .menu-action:not(:disabled):active{transform:translateY(1px)}
   .menu-action:focus-visible,.boss-choice:focus-visible,#openBossMenu:focus-visible{outline:2px solid #a5f5ff;outline-offset:3px}
   .menu-action:active,.boss-choice:active{filter:brightness(.85)}
   #bossDossier{display:grid;grid-template-columns:160px minmax(0,1fr) auto;align-items:center;gap:22px;border-bottom:1px solid #293747;margin-bottom:16px;padding:0 0 16px}
@@ -44,6 +48,7 @@
   #msg{margin:0 0 14px;color:#a5f5ff}
   #bossGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:7px;touch-action:pan-y}
   .boss-choice{min-height:98px;padding:5px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 11px/1.2 system-ui,sans-serif;color:#dbe9f5;background:#0b1520;border:1px solid #263645;border-radius:4px;cursor:pointer;min-width:0;touch-action:pan-y}
+  .boss-choice:hover{border-color:#81bec8;background:#132634;color:#f5fbff}
   .boss-choice[aria-pressed=true]{border-color:#a5f5ff;background:#152d3a}
   .boss-choice canvas{display:block;width:60px;height:60px;pointer-events:none}
   .boss-choice small{font:10px 'Courier New',monospace;color:#91a9ba}
@@ -83,10 +88,12 @@
 .ship-choice{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;width:100%;min-height:54px}
 .ship-choice small{display:block;color:#9fb4c5;font-weight:400;font-size:12px}
 .ship-choice[aria-pressed=true]{border-color:#a5f5ff;background:#18333d}
+.ship-choice:hover{color:#f5fbff;background:#152838;border-bottom-color:#81bec8}
 button:disabled{opacity:.55;cursor:not-allowed}
 #paintOptions{display:flex;gap:8px;flex-wrap:wrap}
 .paint-choice{min-height:44px;min-width:44px;background:#0d1924;color:#eaf6ff;border:1px solid #344d63;border-radius:4px;padding:8px;font-size:12px;cursor:pointer}
 .paint-choice[aria-pressed=true]{border-color:#a5f5ff}
+.paint-choice:hover{border-color:#81bec8;background:#18333d;color:#f5fbff}
 .paint-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}
 #hangarNote{font-size:13px;color:#a7bacb;line-height:1.5;margin:12px 0}
 @media(max-width:650px){.hangar-top,#upgradeTree{grid-template-columns:1fr}#shipPreview{max-height:170px}.hangar-top{gap:14px}#salvageBalance{margin-left:0}#hp-container{height:10px}}
@@ -116,7 +123,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .orbit-heading{align-items:center;margin-bottom:12px;padding-bottom:15px}
 .orbit-heading h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.045em}
 .orbit-heading p{font:13px/1.5 system-ui,sans-serif;max-width:48ch;color:#acbdc9}
-#hangarTabs{display:grid;grid-template-columns:repeat(3,max-content) 1fr;gap:4px;align-items:center;border-bottom:1px solid #293747;margin-bottom:24px}
+#hangarTabs{display:grid;grid-template-columns:repeat(4,max-content) 1fr;gap:4px;align-items:center;border-bottom:1px solid #293747;margin-bottom:24px}
 #hangarTabs button{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:#a8b8c5;padding:12px 18px;font-weight:600}
 #hangarTabs button[aria-pressed=true]{border-bottom-color:#a5f5ff;color:#e8faff;background:transparent}
 #salvageBalance{justify-self:end;margin:0;color:#e8bd82;font-variant-numeric:tabular-nums}
@@ -145,7 +152,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .paint-heading{font-size:14px;margin:22px 0 8px}
 #upgradeTree{display:block}
 .skill-map{overflow:visible;padding:0;border:1px solid #263645;border-radius:10px;background:#09121b}
-.skill-graph{height:640px;min-width:0;width:100%;max-width:none;isolation:isolate}
+.skill-graph{height:640px;min-width:0;width:100%;max-width:none;isolation:isolate;transform-origin:50% 50%;will-change:transform;transition:transform .12s ease-out}
 .skill-wires{z-index:-1}
 .skill-root{display:grid;place-items:center;width:76px;height:76px;padding:0;border-radius:50%;border:1px solid #81bec8;background:#10242e;font-size:11px;text-align:center;white-space:normal;line-height:1.25}
 .skill-node{display:flex;flex-direction:column;justify-content:center;align-items:center;width:106px;min-height:80px;text-align:center;border:0;background:transparent;border-radius:0;padding:0;gap:3px;font-size:11px;box-sizing:border-box}
@@ -198,11 +205,49 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .dialog-cost{display:block;color:#e8bd82;font-size:16px;margin-bottom:12px}
 .skill-sidebar p{font-size:14px;line-height:1.55;color:#bacbd6;margin:0 0 14px}
 .skill-sidebar .dialog-requirements{font-size:12px;color:#e8bd82}
-.skill-sidebar>.menu-action{width:100%;min-height:44px;margin-top:8px}
+.skill-sidebar>.menu-action{width:auto;min-width:148px;max-width:100%;min-height:44px;margin-top:8px}
 .skill-sidebar button:focus-visible{outline:2px solid #eaf6ff;outline-offset:3px}
 .skill-node{min-height:68px}
 .skill-node[aria-pressed=true] .skill-symbol{outline-color:#a5f5ff;outline-width:2px}
 @media(max-width:850px){.skill-node{min-height:68px}.skill-filter{margin-top:0}}
+#centerMsg.menu-screen{padding:0;background:#09121b;overflow:hidden}
+.menu-screen #menuPanel{width:100%;height:100%;max-width:none;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;grid-template-rows:auto minmax(0,1fr);align-items:center}
+.menu-screen .orbit-heading{display:contents}
+.menu-screen .orbit-heading>div:first-child{grid-column:1;grid-row:1;padding:20px 24px}
+.menu-screen .orbit-heading h1{font-size:clamp(22px,2.4vw,36px);line-height:1}
+.menu-screen .orbit-heading>div:last-child{grid-column:3;grid-row:1;padding:12px 24px 12px 0;white-space:nowrap}
+.menu-screen #hangarTabs{grid-row:1;grid-column:2;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;border:0;margin:0;padding:4px 12px;min-width:0}
+.menu-screen #hangarTabs button{padding:10px 12px}
+.menu-screen #hangarTabs button:not([aria-pressed=true]):hover{color:#e8faff;border-bottom-color:#526c7c}
+.menu-screen #salvageBalance{margin:0 0 0 auto;padding:0;white-space:nowrap}
+.menu-screen #msg{position:absolute;z-index:3;left:24px;top:76px;margin:0}
+.menu-screen #bossView,.menu-screen #hangarView,.menu-screen #upgradesView,.menu-screen #scoreView{grid-column:1/-1;grid-row:2;min-width:0;min-height:0;width:100%;height:100%;max-width:none;box-sizing:border-box;overflow:auto}
+.menu-screen #bossView{display:grid;grid-template-rows:auto minmax(0,1fr);padding:0 clamp(18px,3vw,48px) 28px}
+.menu-screen #bossDossier{margin:0;padding:10px 0 18px}
+.menu-screen #bossGrid{grid-template-columns:repeat(auto-fit,minmax(124px,1fr));align-content:start;gap:10px}
+.menu-screen #hangarView{padding:0 clamp(18px,4vw,64px) 32px}
+.menu-screen .hangar-top{min-height:100%;align-items:start;gap:clamp(18px,3vw,44px)}
+.menu-screen #shipPreview{max-height:34vh}
+.menu-screen #upgradesView{padding:0}
+.menu-screen #upgradeTree{height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(218px,22vw,310px);grid-template-rows:minmax(0,1fr);gap:0}
+.menu-screen .skill-map{grid-column:1;grid-row:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;border:0;border-radius:0;background:none;min-width:0;min-height:0;padding:18px 22px 26px}
+.menu-screen .skill-map.is-panning{cursor:grabbing}
+.menu-screen .skill-node{width:96px;font-size:12px;line-height:1.2}
+.menu-screen .skill-root{width:66px;height:66px}
+.menu-screen .skill-node:hover{color:#f3fbff}
+.menu-screen .skill-node:hover .skill-symbol{border-color:#a5f5ff;color:#e5faff;transform:translateY(-2px)}
+.menu-screen .skill-map-controls{position:absolute;z-index:2;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:5px;background:#08121ddf;border:1px solid #344d63;border-radius:5px}
+.menu-screen .skill-map-controls button{min-width:36px;min-height:36px;padding:4px 9px;border:1px solid #405669;border-radius:3px;background:#152838;color:#edfaff;font:700 16px system-ui,sans-serif;cursor:pointer}
+.menu-screen .skill-map-controls button:hover{border-color:#a5f5ff;color:#e8faff;background:#1b3343}
+.menu-screen .skill-map-controls button:focus-visible{outline:2px solid #a5f5ff;outline-offset:2px}
+.menu-screen .skill-map-controls button:disabled{opacity:.5;cursor:not-allowed}
+.menu-screen #treeZoomReadout{min-width:42px;text-align:center;color:#b6c8d8;font:600 11px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.menu-screen #skillInspector{grid-column:2;grid-row:1}
+.menu-screen #skillInspector .menu-action{width:auto;min-width:148px;max-width:100%;align-self:flex-start}
+.menu-screen #scoreView{margin:0;padding:8px clamp(18px,8vw,140px) 32px}
+.menu-screen #scoreTable{max-width:1400px}
+.menu-screen .run-results{max-width:1400px}
+.menu-screen #scoreBack{width:auto;min-width:0;padding-inline:16px}
 #centerMsg.tree-mode{padding:0;background:#09121b;overflow:hidden}
 .tree-mode #menuPanel{height:100%;max-width:none;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;grid-template-rows:auto minmax(0,1fr);align-items:center}
 .tree-mode .orbit-heading{display:contents}
@@ -228,6 +273,26 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .skill-sidebar button{width:100%;min-height:44px;margin-top:12px;white-space:normal}
 @media(min-width:1051px) and (max-height:650px){.tree-mode .skill-node{min-height:54px;font-size:10px}.tree-mode .skill-node .skill-symbol{width:38px;height:38px}.tree-mode .skill-root{width:56px;height:56px}}
 @media(max-width:1050px){
+ #centerMsg.menu-screen{overflow:auto;touch-action:pan-y}
+ .menu-screen #menuPanel{min-height:100%;height:auto;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr}
+ .menu-screen .orbit-heading>div:first-child{padding:16px}
+ .menu-screen .orbit-heading>div:last-child{grid-column:2;padding:8px 14px 8px 0}
+ .menu-screen #hangarTabs{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch;padding:0 10px 8px}
+ .menu-screen #hangarTabs button{padding:8px 5px;font-size:12px;min-height:44px;white-space:normal}
+ .menu-screen #salvageBalance{grid-column:1/-1;justify-self:start;margin:0 0 0 5px;font-size:12px}
+ .menu-screen #bossView,.menu-screen #hangarView,.menu-screen #upgradesView,.menu-screen #scoreView{grid-row:3;height:auto;min-height:calc(100dvh - 160px);overflow:visible}
+ .menu-screen #bossView{padding:0 14px 22px;grid-template-rows:auto auto}
+ .menu-screen #bossGrid{align-content:start;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+ .menu-screen #hangarView{padding:0 16px 24px}
+ .menu-screen #upgradeTree{height:auto;display:flex;flex-direction:column;min-height:calc(100dvh - 160px)}
+ .menu-screen .skill-map{padding:42px 12px 14px;flex:1;min-height:400px}
+ .menu-screen .skill-map-controls button{min-width:44px;min-height:44px}
+ .menu-screen .skill-graph{height:var(--mobile-tree-height,520px)}
+ .menu-screen #skillInspector{border-left:0;border-top:1px solid #293d4d;padding:18px 20px max(18px,env(safe-area-inset-bottom));display:block}
+ .menu-screen #skillInspector .dialog-symbol{float:left;width:48px;height:48px;margin:0 12px 10px 0;font-size:24px}
+ .menu-screen #skillInspector p{clear:both}
+ .menu-screen #scoreView{padding:8px 18px 24px}
+ .menu-screen #scoreBack{margin-bottom:14px}
  #centerMsg.tree-mode{overflow:auto;touch-action:pan-y}
  .tree-mode #menuPanel{min-height:100%;height:auto;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr}
  .tree-mode .orbit-heading>div:first-child{padding:16px}
@@ -237,7 +302,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .tree-mode #upgradesView{grid-row:3;min-height:0;height:auto}
  .tree-mode #upgradeTree{height:auto;display:flex;flex-direction:column;min-height:calc(100dvh - 112px)}
  .tree-mode .skill-filter{display:flex;padding:8px 14px;gap:6px;flex-wrap:wrap;margin:0}
- .tree-mode .skill-map{padding:4px 12px 14px;flex:1}
+ .tree-mode .skill-map{padding:42px 12px 14px;flex:1}
  .tree-mode .skill-graph{height:var(--mobile-tree-height,520px)}
  .skill-sidebar{border-left:0;border-top:1px solid #293d4d;padding:18px 20px max(18px,env(safe-area-inset-bottom));display:block}
  .skill-sidebar .dialog-symbol{float:left;width:48px;height:48px;margin:0 12px 10px 0;font-size:24px}
@@ -284,8 +349,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .leaderboard th{color:#9eb3c5;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .leaderboard td:first-child{color:#e3c18d;width:42px}
 .leaderboard td:last-child,.leaderboard th:last-child{text-align:right}
+.leaderboard tbody tr:hover{background:#101f2b}
 #scoreBack{margin-top:20px}
 @media(max-width:600px){.run-results{grid-template-columns:repeat(2,minmax(0,1fr))}.score-entry form{flex-direction:column}.leaderboard{font-size:12px}.leaderboard th,.leaderboard td{padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){.menu-action,.skill-graph{transition:none!important}.menu-screen .skill-node:hover .skill-symbol{transform:none}}
 @media(max-width:600px){.difficulty-options{grid-template-columns:1fr;gap:8px}.difficulty-choice{min-height:92px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:4px 12px;padding:14px 16px}.difficulty-choice strong{grid-column:1;grid-row:1}.difficulty-lives{grid-column:2;grid-row:1/3}.difficulty-note{grid-column:1;grid-row:2}}
 </style>
 </head>
@@ -1047,7 +1114,7 @@ function openScores(result=null){
     document.getElementById("scoreHeading").textContent=result?(state.won?"Boss rush cleared":"Run over"):"High scores";
     document.getElementById("scoresTab").setAttribute("aria-pressed","true");document.getElementById("bossTab").setAttribute("aria-pressed","false");document.getElementById("hangarTab").setAttribute("aria-pressed","false");document.getElementById("upgradeTab").setAttribute("aria-pressed","false");
     for(const id of ["bossView","hangarView","upgradesView","difficultyView"])document.getElementById(id).hidden=true;
-    document.getElementById("scoreView").hidden=false;menu.classList.remove("tree-mode","difficulty-mode");renderScores();menu.scrollTop=0;
+    document.getElementById("scoreView").hidden=false;menu.classList.add("menu-screen");menu.classList.remove("tree-mode","difficulty-mode");renderScores();menu.scrollTop=0;
     if(scorePending)document.getElementById("scoreName").focus({preventScroll:true});else document.getElementById("scoreBack").focus({preventScroll:true});
 }
 function saveRunScore(name){
@@ -1736,7 +1803,7 @@ function drawPlayer(px,py,ang,renderContext=ctx,stats=runStats,scale=state.scale
     c.restore();
 }
 
-let selectedSkill="damage:1",mobileBranch="damage";
+let selectedSkill="damage:1",mobileBranch="damage",treeZoom=1.08,treePanX=0,treePanY=0;
 const treeMedia=matchMedia("(max-width:1050px)");
 const skillPositions={
  damage:[[36,34],[24,23],[12,37],[10,17],[26,7]],
@@ -1757,8 +1824,32 @@ function renderSkillTree(){
         b.addEventListener("click",()=>{mobileBranch=u.id;selectedSkill=u.id+":"+Math.min(u.cap,progress.upgrades[u.id]+1);renderSkillTree()});
         filter.append(b);
     }
-    const map=document.createElement("div");map.className="skill-map";map.setAttribute("aria-label","Connected upgrade tree");
+    const map=document.createElement("div");map.className="skill-map";map.tabIndex=0;map.setAttribute("role","region");map.setAttribute("aria-label","Upgrade tree map. Drag to move. Use the zoom buttons or plus and minus keys to change zoom.");
+    const controls=document.createElement("div");controls.className="skill-map-controls";controls.setAttribute("aria-label","Tree zoom controls");
+    const zoomOut=document.createElement("button");zoomOut.type="button";zoomOut.textContent="−";zoomOut.setAttribute("aria-label","Zoom out");
+    const zoomReadout=document.createElement("span");zoomReadout.id="treeZoomReadout";zoomReadout.setAttribute("aria-live","polite");
+    const zoomIn=document.createElement("button");zoomIn.type="button";zoomIn.textContent="+";zoomIn.setAttribute("aria-label","Zoom in");
+    const resetView=document.createElement("button");resetView.type="button";resetView.textContent="Reset";resetView.setAttribute("aria-label","Reset tree position and zoom");controls.append(zoomOut,zoomReadout,zoomIn,resetView);map.append(controls);
     const graph=document.createElement("div");graph.className="skill-graph";
+    const renderTreeView=()=>{
+        const rect=map.getBoundingClientRect(),maxX=Math.max(42,rect.width*(treeZoom-1)/2+42),maxY=Math.max(42,rect.height*(treeZoom-1)/2+42);
+        treePanX=clamp(treePanX,-maxX,maxX);treePanY=clamp(treePanY,-maxY,maxY);
+        graph.style.transform="translate3d("+treePanX+"px,"+treePanY+"px,0) scale("+treeZoom+")";
+        zoomReadout.textContent=Math.round(treeZoom*100)+"%";zoomOut.disabled=treeZoom<=.8;zoomIn.disabled=treeZoom>=1.55;
+    };
+    const zoomTree=(next,x=null,y=null)=>{
+        next=clamp(next,.8,1.55);if(x!==null&&y!==null&&next!==treeZoom){const rect=map.getBoundingClientRect(),px=x-rect.left-rect.width/2,py=y-rect.top-rect.height/2,factor=next/treeZoom;treePanX=px-(px-treePanX)*factor;treePanY=py-(py-treePanY)*factor;}
+        treeZoom=next;renderTreeView();
+    };
+    zoomOut.addEventListener("click",()=>zoomTree(treeZoom-.1));zoomIn.addEventListener("click",()=>zoomTree(treeZoom+.1));resetView.addEventListener("click",()=>{treeZoom=1.08;treePanX=0;treePanY=0;renderTreeView();map.focus({preventScroll:true})});
+    map.addEventListener("wheel",event=>{if(event.target.closest(".skill-map-controls"))return;event.preventDefault();zoomTree(treeZoom+(event.deltaY<0?.08:-.08),event.clientX,event.clientY)},{passive:false});
+    let drag=null;
+    map.addEventListener("pointerdown",event=>{if(event.target.closest(".skill-map-controls")||(event.pointerType==="mouse"&&event.button!==0))return;drag={id:event.pointerId,x:event.clientX,y:event.clientY,panX:treePanX,panY:treePanY,moved:false};const target=event.target;if(target instanceof Element&&target.setPointerCapture)target.setPointerCapture(event.pointerId);else map.setPointerCapture(event.pointerId)});
+    map.addEventListener("pointermove",event=>{if(!drag||drag.id!==event.pointerId)return;const dx=event.clientX-drag.x,dy=event.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<4)return;drag.moved=true;treePanX=drag.panX+dx;treePanY=drag.panY+dy;map.classList.add("is-panning");renderTreeView()});
+    const finishDrag=event=>{if(!drag||drag.id!==event.pointerId)return;if(drag.moved){map.dataset.suppressClick="true";requestAnimationFrame(()=>delete map.dataset.suppressClick)}drag=null;map.classList.remove("is-panning")};
+    map.addEventListener("pointerup",finishDrag);map.addEventListener("pointercancel",finishDrag);
+    map.addEventListener("click",event=>{if(map.dataset.suppressClick==="true"){event.preventDefault();event.stopImmediatePropagation()}},true);
+    map.addEventListener("keydown",event=>{if(event.target!==map)return;if(event.key==="ArrowLeft"||event.key==="ArrowRight"||event.key==="ArrowUp"||event.key==="ArrowDown"){event.preventDefault();treePanX+=event.key==="ArrowLeft"?28:event.key==="ArrowRight"?-28:0;treePanY+=event.key==="ArrowUp"?28:event.key==="ArrowDown"?-28:0;renderTreeView()}else if(event.key==="+"||event.key==="="){event.preventDefault();zoomTree(treeZoom+.1)}else if(event.key==="-"){event.preventDefault();zoomTree(treeZoom-.1)}});
     const ns="http://www.w3.org/2000/svg",wires=document.createElementNS(ns,"svg");wires.setAttribute("viewBox","0 0 1000 640");wires.setAttribute("preserveAspectRatio","none");wires.setAttribute("class","skill-wires");wires.setAttribute("aria-hidden","true");graph.append(wires);
     const mobileHeight=210+(UPGRADES.find(u=>u.id===mobileBranch).cap-1)*91;
     const rootPos=mobile?{x:50,y:55/mobileHeight*100}:{x:49,y:48};
@@ -1798,7 +1889,7 @@ function renderSkillTree(){
             renderSkillInspector(n,symbols[u.id]);
         });graph.append(btn);
     }
-    map.append(graph);
+    map.append(graph);renderTreeView();
     const inspector=document.createElement("aside");inspector.id="skillInspector";inspector.className="skill-sidebar";inspector.setAttribute("aria-label","Selected upgrade");
     tree.append(filter,map,inspector);
     const chosen=nodes.find(n=>n.key===selectedSkill)||nodes[0];
@@ -1890,7 +1981,7 @@ function showMenuTab(tab){
     for(const [key,view,button] of [["boss","bossView","bossTab"],["hangar","hangarView","hangarTab"],["upgrade","upgradesView","upgradeTab"],["scores","scoreView","scoresTab"]]){
         document.getElementById(view).hidden=key!==tab;document.getElementById(button).setAttribute("aria-pressed",String(key===tab));
     }
-    menu.classList.toggle("tree-mode",tab==="upgrade");menu.scrollTop=0;
+    menu.classList.add("menu-screen");menu.classList.toggle("tree-mode",tab==="upgrade");menu.scrollTop=0;
     updateBalance();
     if(tab==="hangar"){previewShip=progress.ship;previewPaint=progress.paint;renderHangar()}
     if(tab==="upgrade")renderSkillTree();

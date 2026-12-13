@@ -9715,7 +9715,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 455370,
-        "sha256": "73aa085103394e44ee28ae66d8a0a8a3d7a7b70f813a551ed046f606a6b8f545"
+        "sha256": "13959da67b5cf2018e1818450982cb670af364fa85b40609b3c8aaa6268ebc21"
       },
       {
         "path": "offline.js",
@@ -9724,8 +9724,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 159119,
-        "sha256": "bb2d81e11285ee99521f7e92c00b1bcf81e78749653d21c9ab94c83e94d04922"
+        "bytes": 169648,
+        "sha256": "9932d9e932201627496ea39b80da876f93e600192d9b9e6b9e5c1056bf6d08ea"
       },
       {
         "path": "pac-man-3d.html",
@@ -9965,7 +9965,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "c549f9454264afad49f37031229e58126c30e80307e66f4b940bef584184ca0c"
+        "sha256": "f241b7d62d2c927cbd3f819738ddfa7ca2890b63ee3e2f7c7c49651e58466846"
       },
       {
         "path": "tennis/audio.js",
@@ -10223,8 +10223,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 379827897,
-    "version": "853bba7233e4dd95"
+    "bytes": 379838426,
+    "version": "9b6f836704ed648a"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -11970,8 +11970,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 159119,
-        "sha256": "bb2d81e11285ee99521f7e92c00b1bcf81e78749653d21c9ab94c83e94d04922"
+        "bytes": 169648,
+        "sha256": "9932d9e932201627496ea39b80da876f93e600192d9b9e6b9e5c1056bf6d08ea"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -11984,8 +11984,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 176188,
-    "version": "e5fa9a48323ae44c"
+    "bytes": 186717,
+    "version": "d1a4dfd6832641a4"
   },
   "pac-man-3d": {
     "name": "Pac-Man 3D",
