@@ -30,18 +30,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 5353,
-        "sha256": "2b8df349d36a6b31b138bb28e9f1209bafd4f5d6d307562e6c2386dfff2fe444"
+        "bytes": 5737,
+        "sha256": "2e27d9fa91b2b0ac386a98b1345cf87be74a08c5dbc43e4dcdccd2f0c1eb877c"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 2870,
-        "sha256": "ae0449133ec2984dd573f2bb462dbd8f221973769865b9c570cd90ba3c02e035"
+        "bytes": 2874,
+        "sha256": "9519b635dc3ac27d576540308a31a871d0a7570fcfa310716b285e37dcfe55ea"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 21173,
-        "sha256": "ff979ce5bd64a59b3566008834e48648497b5c8941ee1baa7b3f409f2ef1790e"
+        "bytes": 21758,
+        "sha256": "6e8322122bca68be2030290c21837f7459d1808b4493399094a814dd5c9ffe7e"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -362,6 +362,11 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/rio-icon.webp",
         "bytes": 60426,
         "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
+      },
+      {
+        "path": "tennis/art/saber-emblem.svg",
+        "bytes": 435,
+        "sha256": "3bcd9219e846c42d69a7c65f680e37d742d68775127a7ed8ff6c10d7248c6bef"
       },
       {
         "path": "tennis/art/set-ball-rack-v2.webp",
@@ -780,8 +785,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 23431,
-        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
+        "bytes": 24586,
+        "sha256": "b098a06613940e39440a0cfce4d06d2272ccee9365304a58cf189c4b0f01e1b7"
       },
       {
         "path": "tennis/host.js",
@@ -810,13 +815,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 15545,
-        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
+        "bytes": 15425,
+        "sha256": "88f71cd7bc29d6e1b4cde5827b2d7a00fd63137e304f7e5465dc9c86fa5ab1b9"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 14876,
-        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
+        "bytes": 15077,
+        "sha256": "7e9aa1acbd19737d2a1993fcc6f40783b769e9eb183d0c50b5eb634ce95199e3"
       },
       {
         "path": "tennis/model-face.js",
@@ -1459,8 +1464,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 142347897,
-    "version": "9ce72e57826776dd"
+    "bytes": 142350541,
+    "version": "33290ea3287724cb"
   },
   "headsup": {
     "name": "Heads Up",
@@ -3169,18 +3174,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 5353,
-        "sha256": "2b8df349d36a6b31b138bb28e9f1209bafd4f5d6d307562e6c2386dfff2fe444"
+        "bytes": 5737,
+        "sha256": "2e27d9fa91b2b0ac386a98b1345cf87be74a08c5dbc43e4dcdccd2f0c1eb877c"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 2870,
-        "sha256": "ae0449133ec2984dd573f2bb462dbd8f221973769865b9c570cd90ba3c02e035"
+        "bytes": 2874,
+        "sha256": "9519b635dc3ac27d576540308a31a871d0a7570fcfa310716b285e37dcfe55ea"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 21173,
-        "sha256": "ff979ce5bd64a59b3566008834e48648497b5c8941ee1baa7b3f409f2ef1790e"
+        "bytes": 21758,
+        "sha256": "6e8322122bca68be2030290c21837f7459d1808b4493399094a814dd5c9ffe7e"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -3511,6 +3516,11 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/rio-icon.webp",
         "bytes": 60426,
         "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
+      },
+      {
+        "path": "tennis/art/saber-emblem.svg",
+        "bytes": 435,
+        "sha256": "3bcd9219e846c42d69a7c65f680e37d742d68775127a7ed8ff6c10d7248c6bef"
       },
       {
         "path": "tennis/art/set-ball-rack-v2.webp",
@@ -3929,8 +3939,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 23431,
-        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
+        "bytes": 24586,
+        "sha256": "b098a06613940e39440a0cfce4d06d2272ccee9365304a58cf189c4b0f01e1b7"
       },
       {
         "path": "tennis/host.js",
@@ -3959,13 +3969,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 15545,
-        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
+        "bytes": 15425,
+        "sha256": "88f71cd7bc29d6e1b4cde5827b2d7a00fd63137e304f7e5465dc9c86fa5ab1b9"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 14876,
-        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
+        "bytes": 15077,
+        "sha256": "7e9aa1acbd19737d2a1993fcc6f40783b769e9eb183d0c50b5eb634ce95199e3"
       },
       {
         "path": "tennis/model-face.js",
@@ -4608,8 +4618,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 142411033,
-    "version": "607ff3f246b2a8af"
+    "bytes": 142413677,
+    "version": "dfe1d5c87f13d359"
   },
   "shit-spiral": {
     "name": "Shit Spiral",
@@ -5258,6 +5268,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
       },
       {
+        "path": "Tennis/art/saber-emblem.svg",
+        "bytes": 435,
+        "sha256": "3bcd9219e846c42d69a7c65f680e37d742d68775127a7ed8ff6c10d7248c6bef"
+      },
+      {
         "path": "Tennis/art/set-ball-rack-v2.webp",
         "bytes": 27086,
         "sha256": "5076100e4720fb2f83ad7d66e5c5a46e668237706b4bd9778b3c80612a51eec5"
@@ -5674,8 +5689,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/home-polish.css",
-        "bytes": 23431,
-        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
+        "bytes": 24586,
+        "sha256": "b098a06613940e39440a0cfce4d06d2272ccee9365304a58cf189c4b0f01e1b7"
       },
       {
         "path": "Tennis/host.js",
@@ -5704,13 +5719,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/lobby.html",
-        "bytes": 15545,
-        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
+        "bytes": 15425,
+        "sha256": "88f71cd7bc29d6e1b4cde5827b2d7a00fd63137e304f7e5465dc9c86fa5ab1b9"
       },
       {
         "path": "Tennis/lobby.js",
-        "bytes": 14876,
-        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
+        "bytes": 15077,
+        "sha256": "7e9aa1acbd19737d2a1993fcc6f40783b769e9eb183d0c50b5eb634ce95199e3"
       },
       {
         "path": "Tennis/model-face.js",
@@ -7529,18 +7544,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 5353,
-        "sha256": "2b8df349d36a6b31b138bb28e9f1209bafd4f5d6d307562e6c2386dfff2fe444"
+        "bytes": 5737,
+        "sha256": "2e27d9fa91b2b0ac386a98b1345cf87be74a08c5dbc43e4dcdccd2f0c1eb877c"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 2870,
-        "sha256": "ae0449133ec2984dd573f2bb462dbd8f221973769865b9c570cd90ba3c02e035"
+        "bytes": 2874,
+        "sha256": "9519b635dc3ac27d576540308a31a871d0a7570fcfa310716b285e37dcfe55ea"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 21173,
-        "sha256": "ff979ce5bd64a59b3566008834e48648497b5c8941ee1baa7b3f409f2ef1790e"
+        "bytes": 21758,
+        "sha256": "6e8322122bca68be2030290c21837f7459d1808b4493399094a814dd5c9ffe7e"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -13420,7 +13435,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 703624,
-        "sha256": "c8b4672382e5ec1a4db7b89d3b8b6d41342429a9c62062abce604a648bb7049d"
+        "sha256": "39f43a2687363250c455e749aa3f072a0df69a52ad5cee773475b911e2c80192"
       },
       {
         "path": "offline.js",
@@ -13675,7 +13690,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9897,
-        "sha256": "29e2d4c4ae41d4290c057fe13627b3e68d493f7a639579d39ac97b2d14c22475"
+        "sha256": "91cfbad23c7519a56f45158d0832e58d638ed500953b89755c72483fc8980cf1"
       },
       {
         "path": "tennis/art/avatar-motions.outfit.stream.webp",
@@ -13986,6 +14001,11 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/rio-icon.webp",
         "bytes": 60426,
         "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
+      },
+      {
+        "path": "tennis/art/saber-emblem.svg",
+        "bytes": 435,
+        "sha256": "3bcd9219e846c42d69a7c65f680e37d742d68775127a7ed8ff6c10d7248c6bef"
       },
       {
         "path": "tennis/art/set-ball-rack-v2.webp",
@@ -14404,8 +14424,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 23431,
-        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
+        "bytes": 24586,
+        "sha256": "b098a06613940e39440a0cfce4d06d2272ccee9365304a58cf189c4b0f01e1b7"
       },
       {
         "path": "tennis/host.js",
@@ -14434,13 +14454,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 15545,
-        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
+        "bytes": 15425,
+        "sha256": "88f71cd7bc29d6e1b4cde5827b2d7a00fd63137e304f7e5465dc9c86fa5ab1b9"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 14876,
-        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
+        "bytes": 15077,
+        "sha256": "7e9aa1acbd19737d2a1993fcc6f40783b769e9eb183d0c50b5eb634ce95199e3"
       },
       {
         "path": "tennis/model-face.js",
@@ -15153,8 +15173,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 609089095,
-    "version": "c773216692af140b"
+    "bytes": 609093410,
+    "version": "eaae1a26d1c34f00"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -16179,6 +16199,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
       },
       {
+        "path": "Tennis/art/saber-emblem.svg",
+        "bytes": 435,
+        "sha256": "3bcd9219e846c42d69a7c65f680e37d742d68775127a7ed8ff6c10d7248c6bef"
+      },
+      {
         "path": "Tennis/art/set-ball-rack-v2.webp",
         "bytes": 27086,
         "sha256": "5076100e4720fb2f83ad7d66e5c5a46e668237706b4bd9778b3c80612a51eec5"
@@ -16595,8 +16620,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/home-polish.css",
-        "bytes": 23431,
-        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
+        "bytes": 24586,
+        "sha256": "b098a06613940e39440a0cfce4d06d2272ccee9365304a58cf189c4b0f01e1b7"
       },
       {
         "path": "Tennis/host.js",
@@ -16625,13 +16650,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/lobby.html",
-        "bytes": 15545,
-        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
+        "bytes": 15425,
+        "sha256": "88f71cd7bc29d6e1b4cde5827b2d7a00fd63137e304f7e5465dc9c86fa5ab1b9"
       },
       {
         "path": "Tennis/lobby.js",
-        "bytes": 14876,
-        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
+        "bytes": 15077,
+        "sha256": "7e9aa1acbd19737d2a1993fcc6f40783b769e9eb183d0c50b5eb634ce95199e3"
       },
       {
         "path": "Tennis/model-face.js",
@@ -17305,18 +17330,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 5353,
-        "sha256": "2b8df349d36a6b31b138bb28e9f1209bafd4f5d6d307562e6c2386dfff2fe444"
+        "bytes": 5737,
+        "sha256": "2e27d9fa91b2b0ac386a98b1345cf87be74a08c5dbc43e4dcdccd2f0c1eb877c"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 2870,
-        "sha256": "ae0449133ec2984dd573f2bb462dbd8f221973769865b9c570cd90ba3c02e035"
+        "bytes": 2874,
+        "sha256": "9519b635dc3ac27d576540308a31a871d0a7570fcfa310716b285e37dcfe55ea"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 21173,
-        "sha256": "ff979ce5bd64a59b3566008834e48648497b5c8941ee1baa7b3f409f2ef1790e"
+        "bytes": 21758,
+        "sha256": "6e8322122bca68be2030290c21837f7459d1808b4493399094a814dd5c9ffe7e"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -17647,6 +17672,11 @@ self.OFFLINE_CATALOG = {
         "path": "tennis/art/rio-icon.webp",
         "bytes": 60426,
         "sha256": "67b71684eceb92d0ee6340d8ea9acfccfaa71e1b2760fcfd2b4684e7edc51d06"
+      },
+      {
+        "path": "tennis/art/saber-emblem.svg",
+        "bytes": 435,
+        "sha256": "3bcd9219e846c42d69a7c65f680e37d742d68775127a7ed8ff6c10d7248c6bef"
       },
       {
         "path": "tennis/art/set-ball-rack-v2.webp",
@@ -18060,8 +18090,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/home-polish.css",
-        "bytes": 23431,
-        "sha256": "2e4f7dd5229cbc456b067a53ae10276feb4af1f70324c909d55280e235a76b2d"
+        "bytes": 24586,
+        "sha256": "b098a06613940e39440a0cfce4d06d2272ccee9365304a58cf189c4b0f01e1b7"
       },
       {
         "path": "tennis/lobby.css",
@@ -18070,13 +18100,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/lobby.html",
-        "bytes": 15545,
-        "sha256": "04993806b8848c45ddeb95129abf0f7d0a87c0991ce0b8bc2e7c66ad182eeeb7"
+        "bytes": 15425,
+        "sha256": "88f71cd7bc29d6e1b4cde5827b2d7a00fd63137e304f7e5465dc9c86fa5ab1b9"
       },
       {
         "path": "tennis/lobby.js",
-        "bytes": 14876,
-        "sha256": "89b34191d1cfeff4352db1f5fe235706195475f7c7be131a7dfeb87c49354bff"
+        "bytes": 15077,
+        "sha256": "7e9aa1acbd19737d2a1993fcc6f40783b769e9eb183d0c50b5eb634ce95199e3"
       },
       {
         "path": "tennis/model-face.js",
@@ -18124,8 +18154,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
       }
     ],
-    "bytes": 171950235,
-    "version": "bfbb3eaf2f6b0f78"
+    "bytes": 171954550,
+    "version": "8c9a133571b4bd8c"
   },
   "sidequests": {
     "name": "Side Quests",
