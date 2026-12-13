@@ -368,7 +368,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <main id="menuPanel">
     <header class="orbit-heading">
       <div><h1>ORBIT BOSS</h1></div>
-      <div><button id="resumeRun" class="menu-action" hidden>Resume</button> <button id="playCampaign" class="menu-action primary">Boss rush</button></div>
+      <div><div id="rodSpaceAccountMount"></div> <button id="resumeRun" class="menu-action" hidden>Resume</button> <button id="playCampaign" class="menu-action primary">Boss rush</button></div>
     </header>
     <p id="msg" role="status" hidden></p>
     <nav id="hangarTabs" aria-label="Game menu"><button id="bossTab" class="menu-action" aria-pressed="true">Bosses</button><button id="hangarTab" class="menu-action" aria-pressed="false">Hangar</button><button id="upgradeTab" class="menu-action" aria-pressed="false">Upgrade tree</button><button id="scoresTab" class="menu-action" aria-pressed="false">High scores</button><span id="salvageBalance"></span></nav>
@@ -405,6 +405,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </div>
 
 
+<script src="./rod-space-account.js?v=11"></script>
+<script src="orbit-boss-saves.js?v=20261213-account-sync"></script>
 <script>
 const canvas=document.getElementById("game"), ctx=canvas.getContext("2d");
 const state={w:0,h:0,lvl:1,bossId:1,running:false,started:false,time:0,cx:0,cy:0,mobile:false,scale:1};
@@ -459,7 +461,11 @@ function loadProgress(){
     return {salvage:Math.max(0,Math.min(1e9,Math.floor(Number(raw.salvage)||0))),owned,ship:owned.includes(raw.ship)?raw.ship:"scout",upgrades,paint:ownedPaints.includes(paint)?paint:0,ownedPaints};
 }
 const progress=loadProgress();
-function saveProgress(){try{localStorage.setItem("orbitBoss.hangar.v1",JSON.stringify(progress))}catch{}}
+let progressReady=false,accountScope=0,accountUid=null,accountStatus="Connecting…",bossSaveStore=null;
+function saveProgress(operation){
+    if(bossSaveStore){if(progressReady){bossSaveStore.dispatch(accountScope,operation);if(!accountUid){try{localStorage.setItem("orbitBoss.hangar.v1",JSON.stringify(progress))}catch{}}}return}
+    try{localStorage.setItem("orbitBoss.hangar.v1",JSON.stringify(progress))}catch{}
+}
 function equippedShip(){return SHIPS.find(s=>s.id===progress.ship)||SHIPS[0]}
 function turnCooldown(ship,tier){return ship.turn*[1,.88,.62,.40,.25,.11][tier]}
 function shipStats(){
@@ -475,12 +481,13 @@ function upgradeAvailable(u){
 function buyUpgrade(id){
     const u=UPGRADES.find(x=>x.id===id);if(!u||progress.upgrades[id]>=u.cap||!upgradeAvailable(u))return false;
     const cost=upgradeCost(u);if(progress.salvage<cost)return false;
-    progress.salvage-=cost;progress.upgrades[id]++;saveProgress();return true;
+    if(!progressReady)return false;progress.salvage-=cost;progress.upgrades[id]++;saveProgress({type:"upgrade",id,cost});return true;
 }
 function buyShip(id){
+    if(!progressReady)return false;
     const s=SHIPS.find(x=>x.id===id);if(!s)return false;
     if(!progress.owned.includes(id)){if(progress.salvage<s.cost)return false;progress.salvage-=s.cost;progress.owned.push(id)}
-    progress.ship=id;saveProgress();return true;
+    progress.ship=id;saveProgress({type:"ship",id,cost:s.cost});return true;
 }
 let runStats=shipStats(),turnReadyAt=0,runEarned=0,runScore=0,damageSalvage=0,runResult=null,scorePending=false;
 const escorts=[],interceptFX=[];
@@ -544,7 +551,7 @@ function drawEscorts(){
     }
 }
 
-function earnSalvage(n){n=Math.max(0,Math.floor(n));progress.salvage+=n;runEarned+=n;document.getElementById("runSalvage").textContent="RUN SALVAGE · "+runEarned.toLocaleString();saveProgress()}
+function earnSalvage(n){if(!progressReady)return;n=Math.max(0,Math.floor(n));progress.salvage+=n;runEarned+=n;document.getElementById("runSalvage").textContent="RUN SALVAGE · "+runEarned.toLocaleString();saveProgress({type:"earn",amount:n})}
 function turnShip(){
     if(!state.running||state.time+1e-8<turnReadyAt)return false;
     player.dir*=-1;
@@ -1138,12 +1145,25 @@ async function saveRunScore(name){
 document.getElementById("scoreForm").addEventListener("submit",event=>{event.preventDefault();void saveRunScore(document.getElementById("scoreName").value)});
 document.getElementById("scoreBack").addEventListener("click",()=>{runResult=null;showMenuTab("boss");document.getElementById("fightBoss").focus({preventScroll:true})});
 const bestLevels=(()=>{try{const v=JSON.parse(localStorage.getItem("orbitBoss.bestLevels.v1")||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}})();
+let guestProgress=JSON.parse(JSON.stringify({...progress,bestLevels}));
 function bossUnlocked(id){return id===1||Number(bestLevels[id-1]||0)>=19;}
 function recordClear(){
     const id=state.bossId;
     bestLevels[id]=Math.max(Number(bestLevels[id])||0,state.lvl);
-    try{localStorage.setItem("orbitBoss.bestLevels.v1",JSON.stringify(bestLevels))}catch{}
+    saveProgress({type:"clear",bossId:id,level:state.lvl});
 }
+bossSaveStore=globalThis.OrbitBossSaves?.connect({ships:SHIPS,upgrades:UPGRADES,paints:PAINTS,bossCount:BOSS_TYPES.length},()=>guestProgress,next=>{
+    if(!next.ready){progressReady=false;accountStatus=next.status;updateBalance();return}
+    if(accountUid!==next.uid&&state.running){state.running=false;canResume=true;menu.classList.remove("hidden");document.documentElement.classList.add("menu-open");menuButton.hidden=true;document.getElementById("pauseGame").hidden=true;resume.hidden=false;message.textContent="Run paused because the Rod Space account changed.";message.hidden=false}
+    accountUid=next.uid;accountScope=next.scope;accountStatus=next.status;progressReady=true;
+    Object.assign(progress,{salvage:next.data.salvage,owned:next.data.owned,ship:next.data.ship,upgrades:next.data.upgrades,paint:next.data.paint,ownedPaints:next.data.ownedPaints});
+    for(let id=1;id<=BOSS_TYPES.length;id++)bestLevels[id]=next.data.bestLevels[id]||0;
+    if(!accountUid){guestProgress=JSON.parse(JSON.stringify(next.data));try{localStorage.setItem("orbitBoss.hangar.v1",JSON.stringify(progress));localStorage.setItem("orbitBoss.bestLevels.v1",JSON.stringify(bestLevels))}catch{}}
+    updateBalance();
+    if(!document.getElementById("hangarView").hidden)renderHangar();
+    if(!document.getElementById("upgradesView").hidden)renderSkillTree();
+    if(!document.getElementById("bossView").hidden)selectBoss(selectedBoss);
+});
 function advanceLevel(){
     runScore+=1000+state.lvl*100+state.bossId*100;
     recordClear();earnSalvage(10+state.bossId*3+Math.min(30,state.lvl)*2);
@@ -1164,7 +1184,7 @@ function setMenu(open){
 }
 const DIFFICULTIES=Object.freeze({easy:{label:"Easy",lives:5},normal:{label:"Normal",lives:3},hardcore:{label:"Hardcore",lives:1}});
 function showDifficulty(bossId,mode){
-    if(!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId))return false;
+    if(!progressReady||!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId))return false;
     pendingRun={bossId,mode};message.hidden=true;showMenuTab("boss");
     document.getElementById("difficultyView").hidden=false;menu.classList.add("difficulty-mode");menu.scrollTop=0;
     document.getElementById("difficultyBack").focus({preventScroll:true});return true;
@@ -1178,7 +1198,7 @@ function chooseDifficulty(id){
     const next={...pendingRun,difficulty:id};pendingRun=null;return startRun(next.bossId,next.mode,next.difficulty);
 }
 function startRun(bossId=selectedBoss,mode="endless",difficultyId="normal"){
-    if(!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId)||!DIFFICULTIES[difficultyId])return false;
+    if(!progressReady||!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId)||!DIFFICULTIES[difficultyId])return false;
     state.bossId=bossId;state.lvl=1;state.time=0;state.won=false;state.started=true;state.running=true;
     runMode=mode;runStart=bossId;runDifficulty=difficultyId;canResume=false;
     runStats=shipStats();runStats.hull=DIFFICULTIES[runDifficulty].lives+progress.upgrades.hull;
@@ -1933,14 +1953,15 @@ function renderSkillInspector(n,symbol){
 treeMedia.addEventListener("change",()=>{if(!document.getElementById("upgradesView").hidden)renderSkillTree()});
 
 let previewShip=progress.ship,previewPaint=progress.paint;
-function updateBalance(){document.getElementById("salvageBalance").textContent=progress.salvage.toLocaleString()+" salvage"}
+function updateBalance(){const balance=document.getElementById("salvageBalance");balance.textContent=progressReady?progress.salvage.toLocaleString()+" salvage · "+accountStatus:"Syncing save…";balance.title=accountStatus;balance.setAttribute("aria-label",balance.textContent);document.getElementById("playCampaign").disabled=!progressReady}
 function buyPaint(i){
+    if(!progressReady)return false;
     const paint=PAINTS[i];if(!paint)return false;
     if(!progress.ownedPaints.includes(i)){
         if(progress.salvage<paint[2])return false;
         progress.salvage-=paint[2];progress.ownedPaints.push(i);
     }
-    progress.paint=i;saveProgress();return true;
+    progress.paint=i;saveProgress({type:"paint",id:i,cost:paint[2]});return true;
 }
 function renderHangar(){
     const ship=SHIPS.find(s=>s.id===previewShip)||equippedShip(),u=progress.upgrades;
@@ -2014,7 +2035,7 @@ function selectBoss(level){
     document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / 20 · Best cleared: "+(Number(bestLevels[level])||0)+" · "+Math.round(24*(1+(level-1)*.23+Math.pow(level-1,2)*.012))+" starting HP";
     document.getElementById("bossName").textContent=info[0];
     const available=bossUnlocked(level),fight=document.getElementById("fightBoss");
-    fight.disabled=!available;
+    fight.disabled=!available||!progressReady;
     fight.textContent=available?"Start level 1":"Reach level 20 · "+BOSS_TYPES[level-2][0];
     document.querySelectorAll(".boss-choice").forEach(b=>{
         const id=Number(b.dataset.level),locked=!bossUnlocked(id);
