@@ -362,7 +362,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
                 return nil
             }
             let timer = DispatchSource.makeTimerSource(queue: .main)
-            timer.schedule(deadline: .now(), repeating: .milliseconds(16), leeway: .milliseconds(2))
+            timer.schedule(deadline: .now(), repeating: .milliseconds(8), leeway: .milliseconds(1))
             timer.setEventHandler { [weak self] in self?.flushNativeMouseMovement() }
             mouseFlushTimer = timer
             timer.resume()

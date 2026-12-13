@@ -3769,23 +3769,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 29267,
-        "sha256": "e45809d038819cb876503c85b9c9a724db8548014a0b3bbe94c209bd85981ad6"
+        "bytes": 30086,
+        "sha256": "64d9bb3e6ef86143ef50884745be0574254edc855575fd433709b92435930505"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 19458,
-        "sha256": "8e16330f937e9cd6ead7f706809f08152502ebbde6f3ac4207032e711976389b"
+        "bytes": 20214,
+        "sha256": "075fe2ce9b38e9691a9936290fc0c2e6585dea6ea394f1600909f94f7e8369b5"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 23034,
-        "sha256": "bd1b6cca99021e2e3c24b89c007dba325ee71ba23b591bd8212b9b98fcac65af"
+        "bytes": 23851,
+        "sha256": "b9993ebfb33602dea8c85d02ee4ff24af5609cc5ffb9f5f516fa5032c381fb2a"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 19288,
-        "sha256": "72f6024dddb39549f476e4ebfba25af20b6d52a7c291a21c5f49b3ff5f92b697"
+        "bytes": 20096,
+        "sha256": "2f144b011892414e6e8f8512382103786da267d118d403c60e14869c14e5089d"
       },
       {
         "path": "backrooms-polish.css",
@@ -3819,8 +3819,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.js",
-        "bytes": 29031,
-        "sha256": "e50281404c3de7b964ae84124e9e36d2e33b5ad0d6d0eb332eebc59c00dc5375"
+        "bytes": 29078,
+        "sha256": "891f0a7b037aa0fbfcac3c4725762c31a613ceccbe262d45863a625c5346a6f7"
       },
       {
         "path": "beat-saber/game-core.js",
@@ -9714,8 +9714,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 455371,
-        "sha256": "da1fae09a59128c9ebec46eedebecea736ea64a1b4f2297e63a0aebab4726ba1"
+        "bytes": 455370,
+        "sha256": "73aa085103394e44ee28ae66d8a0a8a3d7a7b70f813a551ed046f606a6b8f545"
       },
       {
         "path": "offline.js",
@@ -9965,7 +9965,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9875,
-        "sha256": "137eede76146c9a5f9fd81f4b9a91ef793ce9935e38a9d0f36a49948aa3f51a5"
+        "sha256": "c549f9454264afad49f37031229e58126c30e80307e66f4b940bef584184ca0c"
       },
       {
         "path": "tennis/audio.js",
@@ -10223,8 +10223,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 379824651,
-    "version": "72e2f1efe25ddff9"
+    "bytes": 379827897,
+    "version": "853bba7233e4dd95"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -12254,23 +12254,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms-level1.html",
-        "bytes": 29267,
-        "sha256": "e45809d038819cb876503c85b9c9a724db8548014a0b3bbe94c209bd85981ad6"
+        "bytes": 30086,
+        "sha256": "64d9bb3e6ef86143ef50884745be0574254edc855575fd433709b92435930505"
       },
       {
         "path": "backrooms-level10.html",
-        "bytes": 19458,
-        "sha256": "8e16330f937e9cd6ead7f706809f08152502ebbde6f3ac4207032e711976389b"
+        "bytes": 20214,
+        "sha256": "075fe2ce9b38e9691a9936290fc0c2e6585dea6ea394f1600909f94f7e8369b5"
       },
       {
         "path": "backrooms-level2.html",
-        "bytes": 23034,
-        "sha256": "bd1b6cca99021e2e3c24b89c007dba325ee71ba23b591bd8212b9b98fcac65af"
+        "bytes": 23851,
+        "sha256": "b9993ebfb33602dea8c85d02ee4ff24af5609cc5ffb9f5f516fa5032c381fb2a"
       },
       {
         "path": "backrooms-level7.html",
-        "bytes": 19288,
-        "sha256": "72f6024dddb39549f476e4ebfba25af20b6d52a7c291a21c5f49b3ff5f92b697"
+        "bytes": 20096,
+        "sha256": "2f144b011892414e6e8f8512382103786da267d118d403c60e14869c14e5089d"
       },
       {
         "path": "backrooms-polish.css",
@@ -12304,8 +12304,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "backrooms.js",
-        "bytes": 29031,
-        "sha256": "e50281404c3de7b964ae84124e9e36d2e33b5ad0d6d0eb332eebc59c00dc5375"
+        "bytes": 29078,
+        "sha256": "891f0a7b037aa0fbfcac3c4725762c31a613ceccbe262d45863a625c5346a6f7"
       },
       {
         "path": "mobile-landscape-resize.js",
@@ -12323,8 +12323,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 780913,
-    "version": "82102d46d07df833"
+    "bytes": 784160,
+    "version": "579b60bf9d9b68b7"
   },
   "sling-champ": {
     "name": "Sling Champ",

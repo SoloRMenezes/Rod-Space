@@ -10,6 +10,7 @@ assert.ok(bootstrap, 'Mac app must inject its pointer-lock bridge');
 assert.match(swift, /userContentController\.add\(self, name: "rodSpaceControls"\)/);
 assert.match(swift, /func userContentController\(_ userContentController: WKUserContentController/);
 assert.match(swift, /NSEvent\.addLocalMonitorForEvents\(matching: \.mouseMoved\)/);
+assert.match(swift, /timer\.schedule\(deadline: \.now\(\), repeating: \.milliseconds\(8\), leeway: \.milliseconds\(1\)\)/);
 assert.match(swift, /window\.__rodSpaceNativePointerInput\?\.move/);
 assert.match(bootstrap, /lockedElement\.dispatchEvent\(new MouseEvent\('mousemove'/);
 assert.match(read('mac-app/main.m'), /lockedElement\.dispatchEvent\(new MouseEvent\('mousemove'/);
@@ -78,4 +79,15 @@ assert.match(webWeavers, /if\(e\.code === bindings\.shiftLock && !already\)\{ se
 assert.match(webWeavers, /if\(hasNativeMouse\)nativeMouseHandler\.postMessage\(\{type:'mouseLock',enabled:true\}\)/);
 assert.match(webWeavers, /window\.__rodSpaceNativeMouse=\{move:applyLookDelta\}/);
 
-console.log('PASS: native lock bridge, release, delta delivery, and all four Shift-lock games.');
+const nico = read('nicos_nextbots.js');
+assert.match(nico, /key === keyBindings\.pointer \|\| key === 'shift'/);
+assert.match(nico, /window\.__rodSpaceNativeMouse=\{move\(/);
+assert.match(nico, /if\(!hasNativeMouse\|\|!isLocked\|\|!gameStarted\|\|isGameOver\)return/);
+
+for (const file of ['backrooms.js','backrooms-level1.html','backrooms-level2.html','backrooms-level7.html','backrooms-level10.html']) {
+  const source = read(file);
+  assert.match(source, /window\.__rodSpaceNativeMouse\.move/);
+  assert.match(source, /ShiftLeft[\s\S]*ShiftRight/);
+}
+
+console.log('PASS: native lock bridge, release, delta delivery, and all Shift-lock games including Nico’s and every Backrooms level.');

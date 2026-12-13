@@ -330,7 +330,7 @@
         function setupControls() {
             const inst=document.getElementById('instructions');
             const startBtn=document.getElementById('start-btn');
-            let everLocked=false,dragLook=false,lastX=0,lastY=0;
+            let everLocked=false,dragLook=false,lastX=0,lastY=0,shiftLockToggle=false;
             const launch=()=>{
               // Pointer lock is optional in the macOS app. Starting the game
               // must not depend on whether WebKit grants pointer capture.
@@ -352,11 +352,12 @@
             document.addEventListener('pointerlockchange',()=>{
               const locked=!!document.pointerLockElement;
               if(locked){everLocked=true;inst.style.display='none';gameActive=true;}
-              else if(everLocked&&gameActive){
+              else if(everLocked&&gameActive&&!shiftLockToggle){
                 gameActive=false;
                 inst.style.display='flex';
                 Object.keys(keys).forEach(k=>keys[k]=false);
               }
+              shiftLockToggle=false;
             });
             document.addEventListener('mousedown',e=>{
               if(gameActive&&!document.pointerLockElement&&e.button===0){
@@ -371,6 +372,12 @@
               lastX=e.clientX;lastY=e.clientY;
             });
             document.addEventListener('keydown',e=>{
+              if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&!e.repeat&&gameActive){
+                e.preventDefault();
+                if(document.pointerLockElement){shiftLockToggle=true;document.exitPointerLock?.();}
+                else (renderer?.domElement||document.body).requestPointerLock?.()?.catch?.(()=>{});
+                return;
+              }
               if(e.code==='Escape'&&gameActive&&!document.pointerLockElement){
                 gameActive=false;inst.style.display='flex';dragLook=false;
               }
@@ -382,6 +389,12 @@
                     pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
                 }
             });
+            window.__rodSpaceNativeMouse=window.__rodSpaceNativeMouse||{};
+            window.__rodSpaceNativeMouse.move=(dx,dy)=>{
+              if(!gameActive)return;
+              yaw-=dx*.0025*BackroomsUpgrade.settings.lookSensitivity;
+              pitch=Math.max(-Math.PI/2.2,Math.min(Math.PI/2.2,pitch-dy*.0025*BackroomsUpgrade.settings.lookSensitivity));
+            };
             document.addEventListener('keydown', (e) => {
                 const key=e.key.toLowerCase();
                 if(key==='c'&&!e.repeat)crouching=!crouching;

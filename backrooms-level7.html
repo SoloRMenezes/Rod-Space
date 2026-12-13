@@ -269,7 +269,7 @@
 
         function setupControls() {
             const instructions=document.getElementById('instructions');
-            let everLocked=false,dragLook=false,lastX=0,lastY=0;
+            let everLocked=false,dragLook=false,lastX=0,lastY=0,shiftLockToggle=false;
             document.getElementById('start-btn').addEventListener('click',()=>{
               gameActive=true;
               instructions.style.display='none';
@@ -284,13 +284,14 @@
               if(document.pointerLockElement){
                 everLocked=true;gameActive=true;
                 instructions.style.display='none';
-              }else if(everLocked&&gameActive){
+              }else if(everLocked&&gameActive&&!shiftLockToggle){
                 gameActive=false;
                 instructions.style.display='flex';
                 instructions.style.opacity='1';
                 instructions.style.pointerEvents='auto';
                 Object.keys(keys).forEach(key=>keys[key]=false);
               }
+              shiftLockToggle=false;
             });
             document.addEventListener('mousedown',e=>{
               if(gameActive&&!document.pointerLockElement&&e.button===0){
@@ -305,6 +306,12 @@
               lastX=e.clientX;lastY=e.clientY;
             });
             document.addEventListener('keydown',e=>{
+              if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&!e.repeat&&gameActive){
+                e.preventDefault();
+                if(document.pointerLockElement){shiftLockToggle=true;document.exitPointerLock?.();}
+                else renderer?.domElement?.requestPointerLock?.()?.catch?.(()=>{});
+                return;
+              }
               if(e.code==='Escape'&&gameActive&&!document.pointerLockElement){
                 gameActive=false;instructions.style.display='flex';
                 instructions.style.opacity='1';instructions.style.pointerEvents='auto';
@@ -317,6 +324,12 @@
                 pitch -= e.movementY * 0.0016 * BackroomsUpgrade.settings.lookSensitivity;
                 pitch = Math.max(-Math.PI/2, Math.min(Math.PI/2, pitch));
             });
+            window.__rodSpaceNativeMouse=window.__rodSpaceNativeMouse||{};
+            window.__rodSpaceNativeMouse.move=(dx,dy)=>{
+              if(!gameActive||exiting)return;
+              yaw-=dx*.0016*BackroomsUpgrade.settings.lookSensitivity;
+              pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch-dy*.0016*BackroomsUpgrade.settings.lookSensitivity));
+            };
 
             window.addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; });
             window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });

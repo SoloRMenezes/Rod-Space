@@ -21,4 +21,14 @@ for(const file of files.filter(file=>file!=='backrooms-level7.html')){
   assert.match(source,/Math\.min\(clock\.getDelta\(\),0\.1\)/,`${file} must clamp resumed frame time`);
 }
 
-console.log('PASS: all Backrooms levels parse and safely clear/clamp paused input.');
+for(const file of files.filter(file=>file!=='backrooms.html')){
+  const source=file==='backrooms.html'
+    ?fs.readFileSync(path.join(__dirname,'..','backrooms.js'),'utf8')
+    :fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  assert.match(source,/window\.__rodSpaceNativeMouse\.move/,`${file} must route native relative mouse movement straight to the camera`);
+  assert.match(source,/ShiftLeft[\s\S]*ShiftRight/,`${file} must support Shift lock toggle`);
+}
+const infiniteBackrooms=fs.readFileSync(path.join(__dirname,'..','backrooms.js'),'utf8');
+assert.match(infiniteBackrooms,/e\.key\.toLowerCase\(\)==='v'\|\|e\.code==='ShiftLeft'\|\|e\.code==='ShiftRight'/);
+
+console.log('PASS: all Backrooms levels parse, route native mouse movement directly, toggle Shift lock, and safely clear/clamp paused input.');

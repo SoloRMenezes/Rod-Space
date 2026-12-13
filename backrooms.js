@@ -376,7 +376,7 @@ let camera, scene, renderer, clock, audioCtx;
                 gameActive=false;inst.style.display='flex';dragLook=false;
                 Object.keys(keys).forEach(k=>keys[k]=false);
               }
-              if(e.key.toLowerCase()==='v'&&!e.repeat&&gameActive){
+              if((e.key.toLowerCase()==='v'||e.code==='ShiftLeft'||e.code==='ShiftRight')&&!e.repeat&&gameActive){
                 if(document.pointerLockElement)document.exitPointerLock?.();
                 else (renderer?.domElement||document.body).requestPointerLock?.()?.catch?.(()=>{});
               }

@@ -305,7 +305,15 @@
             }
 
             // Controls Setup
-            document.addEventListener('keydown', (e) => keys[e.key.toLowerCase()] = true);
+            document.addEventListener('keydown', (e) => {
+                if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&!e.repeat&&gameStarted){
+                    e.preventDefault();
+                    if(document.pointerLockElement)document.exitPointerLock?.();
+                    else document.body.requestPointerLock?.()?.catch?.(()=>{});
+                    return;
+                }
+                keys[e.key.toLowerCase()] = true;
+            });
             document.addEventListener('keyup', (e) => keys[e.key.toLowerCase()] = false);
             document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement)Object.keys(keys).forEach(key=>keys[key]=false)});
             document.addEventListener('mousedown',e=>{if(gameStarted&&!document.pointerLockElement&&e.button===0){dragLook=true;lastX=e.clientX;lastY=e.clientY;}});
@@ -324,6 +332,12 @@
                     pitch = Math.max(-Math.PI/2.2, Math.min(Math.PI/2.2, pitch));
                 }
             });
+            window.__rodSpaceNativeMouse=window.__rodSpaceNativeMouse||{};
+            window.__rodSpaceNativeMouse.move=(dx,dy)=>{
+                if(!gameStarted)return;
+                yaw-=dx*.0018*BackroomsUpgrade.settings.lookSensitivity;
+                pitch=Math.max(-Math.PI/2.2,Math.min(Math.PI/2.2,pitch-dy*.0018*BackroomsUpgrade.settings.lookSensitivity));
+            };
             document.body.addEventListener('click', () => {
                 if(ended){window.location.reload();return;}
                 gameStarted=true;
