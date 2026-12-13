@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#8bd3ff">
   <title>Game Yard | Rod Space</title>
   <link rel="preload" href="fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="lobby.css">
+  <link rel="stylesheet" href="lobby.css?v=2">
   <script defer src="../assets/vendor/three-r128.min.js"></script>
   <script defer src="yard-player.js"></script>
   <script defer src="lobby-3d.js"></script>
@@ -35,13 +35,11 @@
     </nav>
     <button class="slot" id="joinSlot" type="button" aria-label="Add player two"><b aria-hidden="true">+</b><span>Join</span></button>
     <button class="tile side party" type="button" data-guide="players"><svg aria-hidden="true"><use href="#group"/></svg><span>Players</span></button>
-    <section class="game-dock" aria-label="Choose and start a game">
-      <div class="game-options" role="group" aria-label="Available games">
-        <button type="button" class="game-option tennis-option" data-pick-game="tennis" aria-pressed="true"><svg aria-hidden="true"><use href="#racket"/></svg><span><b>Tennis</b><small>Camera match · up to 2 players</small></span></button>
-        <button type="button" class="game-option saber-option" data-pick-game="beat-saber" aria-pressed="false"><svg aria-hidden="true"><use href="#saber"/></svg><span><b>Beat Saber</b><small>Rhythm game · 1 player</small></span></button>
-      </div>
+    <section class="game-dock" aria-label="Selected game and start">
+      <button type="button" class="game-option tennis-option" id="gamePicker" aria-label="Change selected game. Current game: Tennis"><svg aria-hidden="true"><use href="#racket"/></svg><span><b id="gameName">Tennis</b><small id="gamePlayers">Camera game · up to 2 players</small></span></button>
       <button type="button" class="tile play" id="playButton"><span>Play</span><i aria-hidden="true"></i></button>
     </section>
+    <dialog id="gameMenu" aria-labelledby="gameMenuTitle"><button class="close" type="button" aria-label="Close game picker">×</button><h2 id="gameMenuTitle">Choose a game</h2><p>Choose the game for this session.</p><div class="game-options" role="group" aria-label="Available games"><button type="button" class="game-option tennis-option" data-pick-game="tennis"><svg aria-hidden="true"><use href="#racket"/></svg><span><b>Tennis</b><small>Practice or 2-player match</small></span></button><button type="button" class="game-option saber-option" data-pick-game="beat-saber"><svg aria-hidden="true"><use href="#saber"/></svg><span><b>Beat Saber</b><small>Rhythm game · 1 player</small></span></button></div></dialog>
     <dialog id="guide" aria-labelledby="guideTitle"><button class="close" type="button" aria-label="Close guide">×</button><h2 id="guideTitle"></h2><p id="guideBody"></p><button class="dialog-action" id="guideAction" type="button">Got it</button></dialog>
     <noscript>Enable JavaScript to enter Game Yard.</noscript>
   </main>

@@ -7,6 +7,8 @@
   let selectedGame = gameRegistry[0];
   const choices = document.querySelectorAll("[data-mode]");
   const join = document.querySelector("#joinSlot");
+  const picker = document.querySelector("#gamePicker");
+  const gameMenu = document.querySelector("#gameMenu");
   const guide = document.querySelector("#guide");
   const guideAction = document.querySelector("#guideAction");
   let selectedMode = "practice";
@@ -19,7 +21,12 @@
   function chooseGame(game) {
     selectedGame = game;
     const saber = game.id === "beat-saber";
-    for (const option of document.querySelectorAll("[data-pick-game]")) option.setAttribute("aria-pressed", String(option.dataset.pickGame === game.id));
+    picker.classList.toggle("saber-option", saber);
+    picker.classList.toggle("tennis-option", !saber);
+    picker.querySelector("use").setAttribute("href", saber ? "#saber" : "#racket");
+    document.querySelector("#gameName").textContent = game.name;
+    document.querySelector("#gamePlayers").textContent = saber ? "Rhythm game · 1 player" : "Camera game · up to 2 players";
+    picker.setAttribute("aria-label", `Change selected game. Current game: ${game.name}`);
     document.querySelector("#tennisModes").hidden = saber;
     document.querySelector("#joinSlot").hidden = saber;
     document.querySelector(".party").hidden = saber;
@@ -32,9 +39,12 @@
     document.querySelector(".swing use").setAttribute("href", saber ? "#saber" : "#racket");
     window.dispatchEvent(new CustomEvent("yard-game", { detail: game.id }));
   }
-  for (const button of document.querySelectorAll("[data-pick-game]")) button.addEventListener("click", () => {
+  picker.addEventListener("click", () => gameMenu.showModal());
+  for (const button of gameMenu.querySelectorAll("[data-pick-game]")) button.addEventListener("click", () => {
     chooseGame(gameRegistry.find(game => game.id === button.dataset.pickGame));
+    gameMenu.close();
   });
+  gameMenu.querySelector(".close").addEventListener("click", () => gameMenu.close());
   function choose(mode) {
     selectedMode = mode;
     const pair = mode === "match";

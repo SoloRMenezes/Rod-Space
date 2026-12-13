@@ -73,7 +73,7 @@
   const ring=new T.Group();scene.add(ring);
   const rim=put(new T.TorusGeometry(1,.018,6,104),chalk,0,.017,0,1.13,1.13,1,ring);rim.rotation.x=Math.PI/2;
   const player=window.createYardPlayer(T);scene.add(player.root);player.root.rotation.y=-.12;
-  player.sabers.forEach(saber=>saber.visible=false);
+  player.racket.visible=false;player.sabers.forEach(saber=>saber.visible=false);
   const shade=oval(new T.MeshBasicMaterial({color:0x493569,transparent:true,opacity:.20,depthWrite:false}),.05,.011,.1,.76,.011,.38);
   let frame=0, start=0, oldWidth=0, oldHeight=0;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
@@ -86,7 +86,7 @@
     }
     camera.position.set(0,1.47,length);camera.lookAt(0,compact?2.36:2.08,0);
     player.root.position.set(compact ? -.035 : 0,0,0);
-    player.root.scale.setScalar(compact ? Math.min(1.06,aspect*2.05) : 1.24);
+    player.root.scale.setScalar(compact ? Math.min(1.06,aspect*2.05) : 1.02);
     shade.position.x=player.root.position.x;
     const groundWidth=2*Math.tan(33*Math.PI/360)*length*aspect;
     ring.position.set(-groundWidth*(compact?.29:.20),0,-.45);
@@ -102,11 +102,6 @@
   document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(frame);else redraw()});
   window.addEventListener("yard-mode",greet);
   window.addEventListener("yard-game",event=>{
-    const rhythm=event.detail==="beat-saber";
-    player.racket.visible=!rhythm;
-    player.sabers.forEach(saber=>saber.visible=rhythm);
-    scene.fog.color.setHex(rhythm?0x233d67:0xf6c9e6).convertSRGBToLinear();
-    renderer.setClearColor(rhythm?0x233d67:0, rhythm?.72:0);
     greet();
   });
   reduce.addEventListener("change",redraw);

@@ -4,6 +4,7 @@ window.createYardPlayer = function createYardPlayer(T) {
     const node=new T.Group(); node.position.set(x,y,z); parent.add(node); return node;
   };
   const root=new T.Group();
+  const lower=group(root);lower.scale.x=.9;
   const cloth=color=>new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),roughness:.8});
   const skin=cloth(0xe49a65), innerEar=cloth(0xc67652), hair=cloth(0x392340), curl=cloth(0x54314e);
   const teal=cloth(0x16877c), jade=cloth(0x30a58a), rib=cloth(0x146e66), gold=cloth(0xffc64a);
@@ -26,24 +27,25 @@ window.createYardPlayer = function createYardPlayer(T) {
   }
   const upper=group(root);
   for(const s of [-1,1]){
-    const leg=group(root,s*.24,.15,0);leg.rotation.z=s*.07;
+    const leg=group(lower,s*.215,.15,0);leg.rotation.z=s*.07;
     spun(leg,plum,0,0,0,[[.13,0],[.21,.04],[.245,.09],[.22,.14],[.265,.22],[.215,.32],[.225,.49],[.26,.68],[.24,.89],[.17,1.04],[0,1.07]],.96);
     cord(leg,seam,[[s*.21,.19,.04],[s*.21,.47,.03],[s*.25,.73,.02],[s*.21,.92,.01]],.012);
-    const foot=group(root,s*.29,0,.03);foot.rotation.y=s*.14;
-    oval(foot,sole,0,.11,.09,.248,.11,.39);
-    oval(foot,teal,0,.19,.095,.232,.16,.366);
-    oval(foot,jade,0,.225,.21,.206,.105,.23);
+    const foot=group(lower,s*.26,0,.03);foot.rotation.y=s*.14;
+    oval(foot,sole,0,.11,.09,.225,.11,.37);
+    oval(foot,teal,0,.19,.095,.21,.16,.35);
+    oval(foot,jade,0,.225,.21,.188,.105,.215);
     for(let i=0;i<3;i++) cord(foot,white,[[-.13,.295+i*.019,.30-i*.057],[0,.32+i*.019,.31-i*.057],[.13,.29+i*.019,.29-i*.057]],.015);
     oval(foot,gold,s*.217,.19,.07,.017,.024,.115);
   }
-  oval(root,plum,0,1.06,0,.447,.29,.298);
-  spun(upper,teal,0,1.03,0,[[0,0],[.39,.015],[.46,.06],[.49,.18],[.46,.32],[.45,.49],[.51,.66],[.46,.79],[.30,.9],[.16,.94],[0,.94]],.73);
-  spun(upper,rib,0,1.04,0,[[.40,0],[.458,.02],[.46,.085],[.445,.1]],.74);
-  spun(upper,gold,0,1.44,0,[[.459,0],[.462,.075],[.471,.127]],.75);
-  oval(upper,jade,0,1.89,-.065,.36,.19,.30);
+  oval(lower,plum,0,1.06,0,.408,.29,.298);
+  upper.scale.x=.88;
+  spun(upper,teal,0,1.03,0,[[0,0],[.35,.015],[.41,.06],[.435,.18],[.405,.32],[.397,.49],[.45,.66],[.405,.79],[.27,.9],[.145,.94],[0,.94]],.73);
+  spun(upper,rib,0,1.04,0,[[.355,0],[.405,.02],[.408,.085],[.39,.1]],.74);
+  spun(upper,gold,0,1.44,0,[[.405,0],[.408,.075],[.414,.127]],.75);
+  oval(upper,jade,0,1.89,-.065,.33,.19,.30);
   oval(upper,skin,0,2,.014,.19,.23,.17);
   for(const s of [-1,1]){
-    const arm=group(upper,s*.435,1.81,0);arm.rotation.z=s*.23;arm.rotation.x=-.1;
+    const arm=group(upper,s*.405,1.81,0);arm.rotation.z=s*.23;arm.rotation.x=-.1;
     spun(arm,teal,0,-.7,0,[[.105,0],[.146,.035],[.15,.11],[.182,.23],[.153,.34],[.181,.46],[.183,.61],[.143,.72],[0,.79]]);
     spun(arm,gold,0,-.37,0,[[.16,0],[.17,.08],[.18,.13]]);
     spun(arm,rib,0,-.71,0,[[.099,0],[.142,.02],[.145,.09],[.14,.11]]);
