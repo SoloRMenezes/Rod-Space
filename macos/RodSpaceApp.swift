@@ -317,7 +317,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
       window.__rodSpaceNativePointerInput={move(dx,dy){
         const handler=window.__rodSpaceNativeMouse;
         if(handler&&typeof handler.move==='function'){handler.move(dx,dy);return;}
-        if(lockedElement)window.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:dx,movementY:dy,clientX:innerWidth/2,clientY:innerHeight/2}));
+        if(lockedElement)lockedElement.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:dx,movementY:dy,clientX:innerWidth/2,clientY:innerHeight/2}));
       }};
     })();
     """
