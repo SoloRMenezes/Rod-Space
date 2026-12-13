@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071322">
   <title>Beat Saber | Game Yard</title>
-  <link rel="stylesheet" href="play.css?v=2">
+  <link rel="stylesheet" href="play.css?v=3">
   <link rel="stylesheet" href="yard-ui.css?v=1">
   <script defer src="../assets/vendor/three-r128.min.js"></script>
   <script defer src="game-core.js"></script>
-  <script defer src="play.js?v=2"></script>
+  <script defer src="beatsaver.js?v=1"></script>
+  <script defer src="play.js?v=3"></script>
 </head>
 <body>
   <main class="game-shell">
@@ -28,6 +29,15 @@
       <p id="copy">Stand back so your shoulders and hands fit in view. Hold both hands near your chest while the camera calibrates.</p>
       <div class="silhouette" aria-hidden="true"><div class="head"></div><div class="body"></div><i class="arm left"></i><i class="arm right"></i><b class="saber cyan"></b><b class="saber pink"></b></div>
       <div class="mode-select" role="group" aria-label="Game mode"><button type="button" data-game-mode="song" aria-pressed="true">Rhythm run</button><button type="button" data-game-mode="test" aria-pressed="false">Test swings</button></div>
+      <section class="map-picker" aria-labelledby="mapHeading">
+        <div class="map-heading"><div><b id="mapHeading">BEATSAVER MAPS</b><small>Maps and audio load directly from BeatSaver</small></div><button id="mapBrowse" type="button">Browse songs</button></div>
+        <div class="map-browser" id="mapBrowser" hidden>
+          <form id="mapSearch"><input id="mapQuery" type="search" maxlength="80" placeholder="Search songs or artists" aria-label="Search BeatSaver"><button type="submit">Search</button></form>
+          <p class="map-status" id="mapStatus" role="status">Browse curated maps or search BeatSaver.</p>
+          <div class="map-results" id="mapResults"></div>
+          <div class="selected-map" id="selectedMap" hidden><span id="selectedMapName"></span><label>Difficulty <select id="mapDifficulty"></select></label><button id="clearMap" type="button" aria-label="Clear selected map">×</button></div>
+        </div>
+      </section>
       <p class="light-tip">Face a light source. Bright windows behind you make tracking harder.</p>
       <div class="ready" id="ready">Waiting for your shoulders and wrists</div>
       <p class="camera-copy" id="cameraCopy">The camera starts only when you tap below. Video is processed on this device.</p>

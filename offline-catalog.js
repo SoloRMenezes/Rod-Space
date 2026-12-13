@@ -24,24 +24,29 @@ self.OFFLINE_CATALOG = {
         "sha256": "6f7a59439dd3f4399b25e9214aef65e5969422ed467083f406272b9b1fcef48c"
       },
       {
+        "path": "beat-saber/beatsaver.js",
+        "bytes": 8662,
+        "sha256": "a224ebeda7f18c10a156c6ce4903c396fe27c0364c8078f757fe19f9676720ab"
+      },
+      {
         "path": "beat-saber/game-core.js",
         "bytes": 919,
         "sha256": "f97cbe5d911caf17ec3efb437fe626e80f240cad0df1306b116d4321d8625219"
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 5737,
-        "sha256": "2e27d9fa91b2b0ac386a98b1345cf87be74a08c5dbc43e4dcdccd2f0c1eb877c"
+        "bytes": 8077,
+        "sha256": "55bc3670b10d968991e6952395630c2707172e8c33e40c50d9dd34b28049cf82"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 2878,
-        "sha256": "5bee092920cc62938a1b9da2e09cb35d989d0369db25fc62fdcd9c0739e476e5"
+        "bytes": 3884,
+        "sha256": "716ed8cda849ff678832d7bc5e59fdd56132b3b28a541c2eea8ea8f031fea784"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 21758,
-        "sha256": "6e8322122bca68be2030290c21837f7459d1808b4493399094a814dd5c9ffe7e"
+        "bytes": 29779,
+        "sha256": "18025ccdc8434ece6013042f3f6101aad57b8ac0f977188abfa4c8b39889f47d"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -1464,8 +1469,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 142350545,
-    "version": "83334b5e7cccafb3"
+    "bytes": 142370574,
+    "version": "1d3f46bac1127cc1"
   },
   "headsup": {
     "name": "Heads Up",
@@ -3168,24 +3173,29 @@ self.OFFLINE_CATALOG = {
         "sha256": "6f7a59439dd3f4399b25e9214aef65e5969422ed467083f406272b9b1fcef48c"
       },
       {
+        "path": "beat-saber/beatsaver.js",
+        "bytes": 8662,
+        "sha256": "a224ebeda7f18c10a156c6ce4903c396fe27c0364c8078f757fe19f9676720ab"
+      },
+      {
         "path": "beat-saber/game-core.js",
         "bytes": 919,
         "sha256": "f97cbe5d911caf17ec3efb437fe626e80f240cad0df1306b116d4321d8625219"
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 5737,
-        "sha256": "2e27d9fa91b2b0ac386a98b1345cf87be74a08c5dbc43e4dcdccd2f0c1eb877c"
+        "bytes": 8077,
+        "sha256": "55bc3670b10d968991e6952395630c2707172e8c33e40c50d9dd34b28049cf82"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 2878,
-        "sha256": "5bee092920cc62938a1b9da2e09cb35d989d0369db25fc62fdcd9c0739e476e5"
+        "bytes": 3884,
+        "sha256": "716ed8cda849ff678832d7bc5e59fdd56132b3b28a541c2eea8ea8f031fea784"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 21758,
-        "sha256": "6e8322122bca68be2030290c21837f7459d1808b4493399094a814dd5c9ffe7e"
+        "bytes": 29779,
+        "sha256": "18025ccdc8434ece6013042f3f6101aad57b8ac0f977188abfa4c8b39889f47d"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -4618,8 +4628,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 142413681,
-    "version": "7292dbe0716d67e4"
+    "bytes": 142433710,
+    "version": "d91422761b1bfe70"
   },
   "shit-spiral": {
     "name": "Shit Spiral",
@@ -7538,24 +7548,29 @@ self.OFFLINE_CATALOG = {
         "sha256": "891f0a7b037aa0fbfcac3c4725762c31a613ceccbe262d45863a625c5346a6f7"
       },
       {
+        "path": "beat-saber/beatsaver.js",
+        "bytes": 8662,
+        "sha256": "a224ebeda7f18c10a156c6ce4903c396fe27c0364c8078f757fe19f9676720ab"
+      },
+      {
         "path": "beat-saber/game-core.js",
         "bytes": 919,
         "sha256": "f97cbe5d911caf17ec3efb437fe626e80f240cad0df1306b116d4321d8625219"
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 5737,
-        "sha256": "2e27d9fa91b2b0ac386a98b1345cf87be74a08c5dbc43e4dcdccd2f0c1eb877c"
+        "bytes": 8077,
+        "sha256": "55bc3670b10d968991e6952395630c2707172e8c33e40c50d9dd34b28049cf82"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 2878,
-        "sha256": "5bee092920cc62938a1b9da2e09cb35d989d0369db25fc62fdcd9c0739e476e5"
+        "bytes": 3884,
+        "sha256": "716ed8cda849ff678832d7bc5e59fdd56132b3b28a541c2eea8ea8f031fea784"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 21758,
-        "sha256": "6e8322122bca68be2030290c21837f7459d1808b4493399094a814dd5c9ffe7e"
+        "bytes": 29779,
+        "sha256": "18025ccdc8434ece6013042f3f6101aad57b8ac0f977188abfa4c8b39889f47d"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -13434,8 +13449,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 704650,
-        "sha256": "51606f313aef6f314b4541e9047ed5969bff95e9691e1c7dff249ef3857df719"
+        "bytes": 705322,
+        "sha256": "1907eda96b43069498b737b9d34851ce193eaf8bd476b325b29193a6965d3e8a"
       },
       {
         "path": "offline.js",
@@ -13690,7 +13705,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9897,
-        "sha256": "603140186dde1a5d33ac40907bc0b2dbe739cf2fb110c550c59d2e44f5aa5bac"
+        "sha256": "820ddaa6977bfcb480dfe5e2422e3b3285488ce1b01fe5b3cfe7a14a66943156"
       },
       {
         "path": "tennis/art/avatar-motions.outfit.stream.webp",
@@ -15173,8 +15188,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 609094440,
-    "version": "829adb2ef121e579"
+    "bytes": 609115141,
+    "version": "f939cfaa79817b93"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -17324,24 +17339,29 @@ self.OFFLINE_CATALOG = {
         "sha256": "6f7a59439dd3f4399b25e9214aef65e5969422ed467083f406272b9b1fcef48c"
       },
       {
+        "path": "beat-saber/beatsaver.js",
+        "bytes": 8662,
+        "sha256": "a224ebeda7f18c10a156c6ce4903c396fe27c0364c8078f757fe19f9676720ab"
+      },
+      {
         "path": "beat-saber/game-core.js",
         "bytes": 919,
         "sha256": "f97cbe5d911caf17ec3efb437fe626e80f240cad0df1306b116d4321d8625219"
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 5737,
-        "sha256": "2e27d9fa91b2b0ac386a98b1345cf87be74a08c5dbc43e4dcdccd2f0c1eb877c"
+        "bytes": 8077,
+        "sha256": "55bc3670b10d968991e6952395630c2707172e8c33e40c50d9dd34b28049cf82"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 2878,
-        "sha256": "5bee092920cc62938a1b9da2e09cb35d989d0369db25fc62fdcd9c0739e476e5"
+        "bytes": 3884,
+        "sha256": "716ed8cda849ff678832d7bc5e59fdd56132b3b28a541c2eea8ea8f031fea784"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 21758,
-        "sha256": "6e8322122bca68be2030290c21837f7459d1808b4493399094a814dd5c9ffe7e"
+        "bytes": 29779,
+        "sha256": "18025ccdc8434ece6013042f3f6101aad57b8ac0f977188abfa4c8b39889f47d"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -18154,8 +18174,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
       }
     ],
-    "bytes": 171954554,
-    "version": "a8ae8fe1eb9e0bd7"
+    "bytes": 171974583,
+    "version": "593725bf0cbe3abd"
   },
   "sidequests": {
     "name": "Side Quests",
