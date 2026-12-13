@@ -9724,8 +9724,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 150575,
-        "sha256": "19b723285694b5a1bf22ad5f6211046df1153fe944a3d6baf3928b0dcce76b40"
+        "bytes": 159119,
+        "sha256": "bb2d81e11285ee99521f7e92c00b1bcf81e78749653d21c9ab94c83e94d04922"
       },
       {
         "path": "pac-man-3d.html",
@@ -10223,8 +10223,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 380274795,
-    "version": "529a0463e94c6108"
+    "bytes": 380283339,
+    "version": "3d712753d950c4cf"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -11970,8 +11970,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 150575,
-        "sha256": "19b723285694b5a1bf22ad5f6211046df1153fe944a3d6baf3928b0dcce76b40"
+        "bytes": 159119,
+        "sha256": "bb2d81e11285ee99521f7e92c00b1bcf81e78749653d21c9ab94c83e94d04922"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -11984,8 +11984,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 167644,
-    "version": "b65e08dd79391091"
+    "bytes": 176188,
+    "version": "e5fa9a48323ae44c"
   },
   "pac-man-3d": {
     "name": "Pac-Man 3D",
