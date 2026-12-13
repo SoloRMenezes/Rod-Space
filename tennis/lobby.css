@@ -96,6 +96,7 @@ dialog{width:min(390px,calc(100% - 32px));padding:25px;border:3px solid var(--in
 /* Larger display pixels: keep the full menu in the comfortable visual scale. */
 @media(min-resolution:1.5dppx) and (min-width:1100px) and (max-width:1499px){
   .top{top:18px}
+  .top-actions{align-items:center}
   .profile-card{font-size:clamp(17px,1.9vw,24px)}
   .mode{font-size:clamp(15px,1.7vw,22px)}
   .guides{top:32%;gap:clamp(10px,1.8vh,14px)}
@@ -107,4 +108,9 @@ dialog{width:min(390px,calc(100% - 32px));padding:25px;border:3px solid var(--in
   .game-option b{font-size:clamp(15px,1.5vw,20px)}
   .game-option small{font-size:clamp(9px,.8vw,11px)}
   .play span{font-size:clamp(28px,2.7vw,36px)}
+  .balance,.menu-button{height:64px;min-height:64px}
+  .menu-button svg{width:34px;height:34px}
+  .game-dock{width:min(40vw,500px);gap:12px}
+  .game-option svg{width:40px;height:40px}
+  .game-option b{font-size:clamp(20px,2.1vw,27px)}
 }

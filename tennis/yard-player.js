@@ -6,7 +6,8 @@ window.createYardPlayer = function createYardPlayer(T) {
   const root=new T.Group();
   const lower=group(root);lower.scale.x=.86;
   const cloth=color=>new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),roughness:.8});
-  const skin=cloth(0xd38a5b), innerEar=cloth(0xb9704c), hair=cloth(0x34203e), curl=cloth(0x6a367e);
+  const skin=new T.MeshPhysicalMaterial({color:new T.Color(0xe09464).convertSRGBToLinear(),roughness:.72,clearcoat:.08});
+  const innerEar=cloth(0xc37a55), hair=cloth(0x34203e), curl=cloth(0x754184);
   const teal=cloth(0x155fc4), jade=cloth(0x347fe0), rib=cloth(0x174a98), gold=cloth(0xffc64a);
   const plum=cloth(0x172b52), seam=cloth(0x29416d), sole=cloth(0xffe6bc), white=cloth(0xfff6df), ink=cloth(0x2a2335);
   const eyeWhite=cloth(0xfff8eb), iris=cloth(0x65523b), glint=new T.MeshBasicMaterial({color:0xffffff});
@@ -71,29 +72,22 @@ window.createYardPlayer = function createYardPlayer(T) {
   oval(face,skin,0,-.10,.425,.058,.075,.066);
   cord(face,cloth(0x9e5146),[[-.13,-.226,.387],[-.052,-.254,.408],[.04,-.251,.408],[.13,-.211,.401]],.016);
   oval(head,hair,0,.25,-.072,.52,.34,.45);
-  for(let i=0;i<17;i++){
-    const a=2*Math.PI*i/17;
-    const curlMat=i%3?hair:curl;
-    const clump=oval(head,curlMat,.43*Math.sin(a),.30+.055*Math.cos(3*a),.31*Math.cos(a)-.07,.135,.125,.15);
-    clump.rotation.z=.14*Math.sin(a);
-    const ridge=oval(head,curlMat,.43*Math.sin(a)-.025,.32+.055*Math.cos(3*a),.31*Math.cos(a)+.045,.045,.095,.038);
-    ridge.rotation.z=.32*Math.cos(a);
-  }
-  for(let i=0;i<11;i++){
-    const a=2*Math.PI*i/11;
-    const curlMat=i%3?curl:hair;
-    oval(head,curlMat,.29*Math.sin(a),.43+.018*Math.cos(2*a),.22*Math.cos(a)-.065,.12,.11,.12);
-  }
-  oval(head,curl,0,.48,-.04,.13,.11,.12);
-  for(let i=0;i<7;i++){
-    const x=-.31+i*.103;
-    oval(head,i%2?curl:hair,x,.245+Math.sin(i*.8)*.03,.456,.12,.105,.085);
-    oval(head,i%2?curl:hair,x-.018,.275+Math.sin(i*.8)*.03,.494,.036,.078,.024);
+  // Fibonacci spacing gives the curls a rounded, irregular silhouette.
+  const curlCount=58, goldenAngle=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<curlCount;i++){
+    const up=.12+.86*(i+.5)/curlCount;
+    const ring=Math.sqrt(1-up*up), angle=i*goldenAngle;
+    const x=.49*ring*Math.cos(angle), y=.25+.33*up;
+    const z=-.072+.435*ring*Math.sin(angle);
+    const size=.092+((i*7)%5)*.006;
+    const mat=i%4===0?curl:hair;
+    const clump=oval(head,mat,x,y,z,size,size*.94,size*.9);
+    clump.rotation.z=.18*Math.sin(angle);
   }
   for(const s of [-1,1]){
-    const cup=oval(upper,cloth(0x9caec4),s*.31,1.91,.24,.13,.16,.12);
+    const cup=oval(upper,cloth(0x7895b4),s*.30,1.91,.24,.115,.135,.11);
     cup.rotation.z=s*.22;
-    const pad=oval(upper,cloth(0xc0cede),s*.31,1.91,.315,.09,.12,.045);
+    const pad=oval(upper,cloth(0xa9bfd6),s*.30,1.91,.315,.077,.095,.035);
     pad.rotation.z=s*.22;
   }
 
