@@ -75,10 +75,12 @@ import { characters, skins } from './character-catalog.js';
     $('#gamePicker').classList.toggle('tennis-option',!saber);
     $('#gamePicker').setAttribute('aria-label','Change selected game. Current game: '+(saber?'Beat Saber':'Tennis'));
     $('#gameName').innerHTML=saber?'Beat Saber':'<img src="art/mode-tennis-v2-title-1.webp" alt="Tennis" width="400" height="100">';
-    $('#gamePicker .game-emblem').hidden=saber;
+    $('.tennis-emblem').hidden=saber;
+    $('.saber-emblem').hidden=!saber;
     $('#joinSlot').hidden=saber||mode==='match';
     $('#splitButton').disabled=saber;
     $('#splitButton').title=saber?'Beat Saber supports one player':'';
+    $('#gamePlayersTab').disabled=saber;
     $('#gameMenu').close();
     window.dispatchEvent(new CustomEvent('yard-game',{detail:game}));
   }
@@ -86,7 +88,8 @@ import { characters, skins } from './character-catalog.js';
     const dialog=$('#gameMenu');dialog.classList.add('game-picker');
     $('#gameSoloTab').setAttribute('aria-pressed',String(mode!=='match'));
     $('#gamePlayersTab').setAttribute('aria-pressed',String(mode==='match'));
-    for(const card of dialog.querySelectorAll('[data-pick-game]'))card.classList.toggle('selected',card.dataset.pickGame===game);
+    $('#gamePlayersTab').disabled=game==='beat-saber';
+    for(const card of dialog.querySelectorAll('[data-pick-game]')){const selected=card.dataset.pickGame===game;card.classList.toggle('selected',selected);card.setAttribute('aria-pressed',String(selected));}
     dialog.showModal();
   }
   function showTwoPlayerGuide(){
