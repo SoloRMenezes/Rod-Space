@@ -7944,7 +7944,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "orbit-boss.html",
         "bytes": 150575,
-        "sha256": "7aecf7e96b357d3e979ece908a959373e0d0f4baa68e5f07d843e3549b26ffc4"
+        "sha256": "19b723285694b5a1bf22ad5f6211046df1153fe944a3d6baf3928b0dcce76b40"
       },
       {
         "path": "pac-man-3d.html",
@@ -8258,7 +8258,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 327913633,
-    "version": "33401ed8471da287"
+    "version": "2f083d565c559353"
   },
   "double-take": {
     "name": "Double Take",
@@ -15232,7 +15232,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "orbit-boss.html",
         "bytes": 150575,
-        "sha256": "7aecf7e96b357d3e979ece908a959373e0d0f4baa68e5f07d843e3549b26ffc4"
+        "sha256": "19b723285694b5a1bf22ad5f6211046df1153fe944a3d6baf3928b0dcce76b40"
       },
       {
         "path": "pac-man-3d.html",
@@ -15546,7 +15546,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 327913633,
-    "version": "6bb89c191ddb7d49"
+    "version": "66d291fa29469baa"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -16968,7 +16968,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "orbit-boss.html",
         "bytes": 150575,
-        "sha256": "7aecf7e96b357d3e979ece908a959373e0d0f4baa68e5f07d843e3549b26ffc4"
+        "sha256": "19b723285694b5a1bf22ad5f6211046df1153fe944a3d6baf3928b0dcce76b40"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -16982,7 +16982,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 168187,
-    "version": "769e7e5c8c857f7f"
+    "version": "6ffbb059736d6a2a"
   },
   "pac-man-3d": {
     "name": "Pac-Man 3D",
@@ -23819,7 +23819,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "orbit-boss.html",
         "bytes": 150575,
-        "sha256": "7aecf7e96b357d3e979ece908a959373e0d0f4baa68e5f07d843e3549b26ffc4"
+        "sha256": "19b723285694b5a1bf22ad5f6211046df1153fe944a3d6baf3928b0dcce76b40"
       },
       {
         "path": "pac-man-3d.html",
@@ -24133,7 +24133,7 @@ self.OFFLINE_CATALOG = {
       }
     ],
     "bytes": 327913633,
-    "version": "4ebafc80099f5650"
+    "version": "4f1f1a39ef32061b"
   },
   "backrooms": {
     "name": "The Backrooms",
