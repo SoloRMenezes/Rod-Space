@@ -756,7 +756,7 @@
             setLevel(0);
         }
         function setLevel(index) {
-            activeLevel=index;activeMap=maps[levels[index].key];route=levels[index].route;checkpoint=0;
+            activeLevel=index;activeMap=maps[levels[index].key];route=levels[index].route;stageNames=activeMap.stages;checkpoint=0;
             furthest=0;
             skyMaterial.uniforms.topColor.value.setHex(activeMap.sky);
             skyMaterial.uniforms.bottomColor.value.setHex(activeMap.horizon);
