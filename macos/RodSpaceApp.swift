@@ -240,12 +240,24 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
         newWindow.keyEquivalentModifierMask = [.command]
         newWindow.target = self
         fileMenu.addItem(newWindow)
+
+        // App-only: keep this native refresh control out of the website menus.
+        let refresh = NSMenuItem(title: "Refresh", action: #selector(refreshCurrentWindow(_:)), keyEquivalent: "r")
+        refresh.keyEquivalentModifierMask = [.command]
+        refresh.target = self
+        fileMenu.addItem(refresh)
         mainMenu.addItem(fileMenuItem)
         NSApp.mainMenu = mainMenu
     }
 
     @objc private func openNewWindow(_ sender: Any?) {
         createWindow()
+    }
+
+    @objc private func refreshCurrentWindow(_ sender: Any?) {
+        let targetWindow = NSApp.keyWindow ?? windows.last(where: { $0.isVisible })
+        guard let webView = targetWindow?.contentView as? WKWebView else { return }
+        webView.reload()
     }
 
     @discardableResult
