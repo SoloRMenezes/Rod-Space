@@ -2,23 +2,31 @@
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Parkour</title>
     <script src="./assets/vendor/tailwind.js"></script>
     <style>
-        body { margin: 0; overflow: hidden; touch-action: none; background-color: #111827; color: #fff; font-family: 'Inter', sans-serif; }
+        body { margin: 0; overflow: hidden; background-color: #111827; color: #fff; font-family: 'Inter', sans-serif; }
         #game-canvas { display: block; width: 100vw; height: 100vh; position: absolute; top: 0; left: 0; z-index: 1; }
         
         * { box-sizing: border-box; }
         [hidden] { display: none !important; }
-        #course-hud { position:absolute; top:24px; left:50%; transform:translateX(-50%); text-align:center; pointer-events:none; display:flex; align-items:center; gap:14px; }
-        #course-hud button { pointer-events:auto; background:none; border:0; color:white; font-size:32px; padding:4px 8px; cursor:pointer; text-shadow:0 1px 5px #0008; }
-        #course-hud button:disabled { opacity:.2; cursor:default; }
-        #course-time { font-size:32px; font-weight:500; font-variant-numeric:tabular-nums; color:white; text-shadow:0 1px 5px #0008; }
-        #course-stage, #course-message { display:none; }
-        #course-hud.finished::after { content:'Finished · R to restart'; display:block; font-size:12px; margin-top:4px; color:white; }
+        #course-hud { position:absolute; top:calc(12px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); width:min(340px,calc(100vw - 112px)); min-height:82px; padding:8px 10px; text-align:center; pointer-events:none; display:grid; grid-template-columns:32px minmax(0,1fr) 32px; grid-template-rows:auto 1fr; align-items:center; gap:0 8px; color:#f4f7fa; background:rgba(17,27,40,.94); border:1px solid rgba(255,255,255,.25); border-radius:10px; }
+        #course-hud button { grid-row:1 / 3; pointer-events:auto; background:none; border:0; color:#f4f7fa; font-size:30px; padding:4px; cursor:pointer; border-radius:6px; }
+        #course-hud button:first-of-type { grid-column:1; }
+        #course-hud button:last-of-type { grid-column:3; }
+        #course-hud button:focus-visible, #game-tools button:focus-visible, .action-btn:focus-visible { outline:2px solid #55dfb0; outline-offset:3px; }
+        #course-hud button:hover:not(:disabled) { background:rgba(255,255,255,.12); }
+        #course-hud button:disabled { opacity:.45; cursor:default; }
+        #course-meta { grid-column:2; grid-row:1; min-width:0; }
+        #course-title { display:block; overflow:hidden; color:#f4f7fa; font-size:12px; font-weight:700; line-height:1.2; text-overflow:ellipsis; white-space:nowrap; }
+        #course-progress { display:block; margin-top:3px; color:#d5e0e8; font-size:10px; line-height:1.2; }
+        #course-time { grid-column:2; grid-row:2; font-size:30px; font-weight:500; line-height:1.1; font-variant-numeric:tabular-nums; color:#fff; }
+        #course-message { position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); width:max-content; max-width:min(320px,calc(100vw - 32px)); padding:7px 10px; border-radius:6px; background:#111b28; border:1px solid rgba(255,255,255,.25); color:#f4f7fa; font-size:12px; opacity:0; transition:opacity .15s; }
+        #course-message.visible { opacity:1; }
+        #course-hud.finished #course-message { opacity:1; }
         #game-tools { position:absolute; top:16px; right:16px; display:flex; gap:6px; pointer-events:auto; }
-        #game-tools button { width:40px; height:40px; display:grid; place-items:center; background:transparent; border:0; color:white; cursor:pointer; font-size:24px; text-shadow:0 1px 5px #0008; border-radius:8px; }
+        #game-tools button { width:40px; height:40px; display:grid; place-items:center; background:rgba(17,27,40,.94); border:1px solid rgba(255,255,255,.25); color:#f4f7fa; cursor:pointer; font-size:24px; border-radius:8px; }
         #game-tools button:hover { background:#ffffff18; }
         #home-screen { position:absolute; inset:0; z-index:30; display:grid; place-items:center; padding:20px; background:#080e18aa; }
         .home-content { width:min(100%,420px); padding:24px; background:#111b28; border:1px solid #ffffff20; border-radius:12px; max-height:85vh; overflow:auto; color:#dbe5ed; }
@@ -28,7 +36,7 @@
         .control-row { display:flex; justify-content:space-between; gap:20px; margin:10px 0; font-size:14px; }
         .help-note { font-size:13px; line-height:1.7; color:#9faebb; margin-top:20px; }
         #tab-analytics, #btn-reset-pos { display:none; }
-        @media(max-width:480px) { #course-time { font-size:26px; } #game-tools { right:8px; top:12px; gap:0; } #game-tools button { width:36px; } }
+        @media(max-width:480px) { #course-hud { min-height:76px; padding:7px 8px; } #course-time { font-size:26px; } #course-title { font-size:11px; } #course-progress { font-size:9px; } #game-tools { right:8px; top:12px; gap:0; } #game-tools button { width:36px; } }
         #touch-look-zone { pointer-events: auto; }
         /* UI Overlays */
         #ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; display: flex; flex-direction: column; justify-content: space-between; }
@@ -44,11 +52,12 @@
             #instructions { display: none !important; }
         }
         
-        .joystick-zone { opacity:.3; pointer-events:none !important; transition:opacity .12s; width: clamp(100px, 15vw, 140px); height: clamp(100px, 15vw, 140px); background: rgba(255,255,255,0.1); border-radius: 50%; position: relative; pointer-events: auto; touch-action: none; border: 2px solid rgba(255,255,255,0.2); backdrop-filter: blur(4px); }
+        .joystick-zone { width:clamp(100px,15vw,140px); height:clamp(100px,15vw,140px); background:#111b28; border-radius:50%; position:relative; pointer-events:auto; touch-action:none; border:2px solid #f4f7fa; outline:2px solid #111b28; outline-offset:1px; }
         .joystick-knob { width: 40%; height: 40%; background: rgba(255,255,255,0.7); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
 
-        .action-btn { width: clamp(55px, 12vw, 75px); height: clamp(55px, 12vw, 75px); background: rgba(255,255,255,0.15); border-radius: 50%; pointer-events: auto; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: clamp(12px, 2.5vw, 16px); border: 2px solid rgba(255,255,255,0.3); backdrop-filter: blur(4px); user-select: none; transition: transform 0.1s, background 0.1s; }
-        .action-btn:active { background: rgba(255,255,255,0.4); transform: scale(0.9); }
+        .action-btn { width: clamp(55px, 12vw, 75px); height: clamp(55px, 12vw, 75px); background:rgba(17,27,40,.94); color:#f4f7fa; border-radius:50%; pointer-events:auto; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:clamp(12px,2.5vw,16px); border:2px solid rgba(255,255,255,.72); touch-action:none; user-select:none; transition:transform .1s,background .1s; }
+        .action-btn:active { background:#263b49; transform:scale(.94); }
+        #btn-mobile-shift.is-running { background:#165448; border-color:#a9f5d6; }
 
         /* Menus */
         .glass-panel { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
@@ -90,7 +99,7 @@
     <!-- UI Layer -->
     <div id="ui-layer" hidden><div id="lock-reticle" hidden style="position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:white;transform:translate(-50%,-50%);box-shadow:0 0 3px #000"></div><div id="look-notice" hidden style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:white;font-size:13px;text-shadow:0 1px 3px black;text-align:center"></div>
         <div id="game-tools"><button id="btn-home" aria-label="Controls" title="Controls">?</button><button id="btn-menu" aria-label="Settings" title="Settings (Esc)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 2 3-1 2 2 3-1 1-3 3-1 2-3-2-2 1-3-3-2-3 1-2-2Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-        <div id="course-hud"><div id="course-stage"></div><button id="level-prev" title="Previous level (←). Tab releases cursor." aria-label="Previous conquered level" disabled>‹</button><div id="course-time">0.00s</div><button id="level-next" title="Next level (→). Tab releases cursor." aria-label="Next conquered level" disabled>›</button><div id="course-message"></div></div>
+        <div id="course-hud" aria-label="Run progress"><button id="level-prev" title="Previous level (←). Tab releases cursor." aria-label="Previous conquered level" disabled>‹</button><div id="course-meta"><span id="course-title"></span><span id="course-progress" aria-live="polite"></span></div><div id="course-time" aria-label="Run time">0.00s</div><button id="level-next" title="Next level (→). Tab releases cursor." aria-label="Next conquered level" disabled>›</button><div id="course-message" role="status" aria-live="polite"></div></div>
         <!-- Mobile Controls -->
         <div id="mobile-controls">
             <div class="flex items-end mb-4">
@@ -104,8 +113,8 @@
                  <div id="touch-look-zone" class="absolute bottom-0 right-0 w-[50vw] h-[50vh] -mr-10 -mb-5" style="touch-action: none;"></div>
                  
                  <div class="flex flex-col gap-4 z-10">
-                    <button class="action-btn" id="btn-mobile-shift">RUN</button>
-                    <button class="action-btn" id="btn-mobile-jump">JUMP</button>
+                    <button class="action-btn" id="btn-mobile-shift" type="button" aria-pressed="false">RUN</button>
+                    <button class="action-btn" id="btn-mobile-jump" type="button" aria-label="Jump">JUMP</button>
                  </div>
             </div>
         </div>
@@ -643,6 +652,7 @@
         const levels=[], platforms=[];
         let activeLevel=0, unlockedLevel=0, activeMap=maps.rooftop, route=[], stageNames=[];
         let checkpoint=0, furthest=0, runTime=0, started=false, finished=false;
+        let courseMessageTimer;
         let landedPlatform=-1;
         let animatedScenery=[], mapMaterials=new Set();
         // Spread successive decks by their visible edges, rather than arbitrary centre distances.
@@ -747,19 +757,26 @@
         }
         function setLevel(index) {
             activeLevel=index;activeMap=maps[levels[index].key];route=levels[index].route;checkpoint=0;
+            furthest=0;
             skyMaterial.uniforms.topColor.value.setHex(activeMap.sky);
             skyMaterial.uniforms.bottomColor.value.setHex(activeMap.horizon);
             scene.fog.color.setHex(activeMap.fog);
-            document.title='Parkour — '+activeMap.name;
+            document.title='Parkour | '+activeMap.name;
             document.getElementById('level-prev').disabled=index===0;
             document.getElementById('level-next').disabled=index>=unlockedLevel;
+            const message=document.getElementById('course-message');
+            message.classList.remove('visible');
+            message.textContent='';
+            clearTimeout(courseMessageTimer);
+            updateCourseHUD();
         }
 
         function respawn(restart=false) {
-            if(restart) {runTime=0;started=false;finished=false;document.getElementById('course-hud').classList.remove('finished');}
-            const [x,y,z]=route[0];playerBody.position.set(x,y+.001,z);
+            if(restart) {runTime=0;started=false;finished=false;checkpoint=0;furthest=0;document.getElementById('course-hud').classList.remove('finished');}
+            const [x,y,z]=route[checkpoint];playerBody.position.set(x,y+.001,z);
             playerVelocity.set(0,0,0);isGrounded=false;landedPlatform=-1;playerBody.rotation.y=Math.PI;
             cameraRig.rotation.set(0,0,0);camera.rotation.set(0,0,0);
+            updateCourseHUD();
         }
         function visitLevel(index) {
             if(index<0||index>unlockedLevel||index===activeLevel) return;
@@ -767,6 +784,18 @@
         }
         document.getElementById('level-prev').addEventListener('click',()=>visitLevel(activeLevel-1));
         document.getElementById('level-next').addEventListener('click',()=>visitLevel(activeLevel+1));
+        function showCourseMessage(message) {
+            const element=document.getElementById('course-message');
+            element.textContent=message;
+            element.classList.add('visible');
+            clearTimeout(courseMessageTimer);
+            if(!finished) courseMessageTimer=setTimeout(()=>element.classList.remove('visible'),2200);
+        }
+        function updateCourseHUD() {
+            const checkpointNumber=Math.max(1,checkpointIndices.indexOf(checkpoint)+1);
+            document.getElementById('course-title').textContent=activeMap.name;
+            document.getElementById('course-progress').textContent=`${stageNames[Math.min(checkpointNumber-1,stageNames.length-1)]} · PLATFORM ${furthest+1}/16 · CHECKPOINT ${checkpointNumber}/4`;
+        }
         function updateCourse(dt) {
             if(started&&!finished) runTime+=dt;
             if(!started&&(inputs.forward||inputs.backward||inputs.left||inputs.right||inputs.mobileMoveX||inputs.mobileMoveY)) started=true;
@@ -778,8 +807,20 @@
                         unlockedLevel=Math.max(unlockedLevel,landed.level);setLevel(landed.level);
                         runTime=0;started=false;finished=false;
                     } else respawn();
-                } else if(activeLevel===levels.length-1&&landed.index===15) {
-                    finished=true;document.getElementById('course-hud').classList.add('finished');
+                } else {
+                    const previousFurthest=furthest;
+                    furthest=Math.max(furthest,landed.index);
+                    const nextCheckpoint=checkpointIndices.filter(index=>index>checkpoint&&landed.index>=index).at(-1);
+                    if(nextCheckpoint!==undefined) {
+                        checkpoint=nextCheckpoint;
+                        showCourseMessage(`Checkpoint ${checkpointIndices.indexOf(checkpoint)+1} reached`);
+                        if(navigator.vibrate) navigator.vibrate(35);
+                    }
+                    if(activeLevel===levels.length-1&&landed.index===15) {
+                        finished=true;document.getElementById('course-hud').classList.add('finished');
+                        showCourseMessage(`Course complete · ${runTime.toFixed(2)}s`);
+                    }
+                    if(furthest!==previousFurthest||nextCheckpoint!==undefined) updateCourseHUD();
                 }
             }
             document.getElementById('course-time').textContent=runTime.toFixed(2)+'s';
@@ -983,14 +1024,17 @@
 
             // Buttons
             const btnJump = document.getElementById('btn-mobile-jump');
-            btnJump.addEventListener('touchstart', (e) => { e.preventDefault(); if(isGrounded) doJump(); inputs.jump = true; });
-            btnJump.addEventListener('touchend', (e) => { e.preventDefault(); inputs.jump = false; });
+            btnJump.addEventListener('pointerdown', (e) => { e.preventDefault(); if(e.button!==undefined&&e.button!==0) return; if(isGrounded) doJump(); inputs.jump=true; btnJump.setPointerCapture(e.pointerId); });
+            const releaseJump=()=>{inputs.jump=false;};
+            btnJump.addEventListener('pointerup',releaseJump);
+            btnJump.addEventListener('pointercancel',releaseJump);
+            btnJump.addEventListener('lostpointercapture',releaseJump);
             
             const btnShift = document.getElementById('btn-mobile-shift');
-            btnShift.addEventListener('touchstart', (e) => { 
-                e.preventDefault(); 
-                inputs.sprint = !inputs.sprint; // Toggle on mobile
-                btnShift.style.backgroundColor = inputs.sprint ? 'rgba(59, 130, 246, 0.5)' : '';
+            btnShift.addEventListener('click', () => {
+                inputs.sprint=!inputs.sprint;
+                btnShift.setAttribute('aria-pressed',String(inputs.sprint));
+                btnShift.classList.toggle('is-running',inputs.sprint);
             });
         }
 

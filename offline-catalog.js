@@ -24444,8 +24444,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "multiplayer.html",
-        "bytes": 77406,
-        "sha256": "db109017f58182b4f005335742b43e2650a6e610299084805c06b5e9dbf74cc8"
+        "bytes": 81047,
+        "sha256": "26edfb4808026e058209d735b5835149e389a75c4edd940e74fa09820876dbf8"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -24458,7 +24458,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 4080534,
-    "version": "6e65db316d0be7b4"
+    "bytes": 4084175,
+    "version": "42e4c14b3c3d9c09"
   }
 };
