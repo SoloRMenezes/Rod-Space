@@ -19,7 +19,6 @@
   function chooseGame(game) {
     selectedGame = game;
     const saber = game.id === "beat-saber";
-    document.querySelector("#gameName").textContent = game.name;
     for (const option of document.querySelectorAll("[data-pick-game]")) option.setAttribute("aria-pressed", String(option.dataset.pickGame === game.id));
     document.querySelector("#tennisModes").hidden = saber;
     document.querySelector("#joinSlot").hidden = saber;

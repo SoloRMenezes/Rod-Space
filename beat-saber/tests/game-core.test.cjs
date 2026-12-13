@@ -23,3 +23,9 @@ test("accepts only the correct hand, direction, and beat window", () => {
   assert.equal(core.judgeTarget(target, { hand: 0, direction: "left", time: 1 }), "wrong-direction");
   assert.equal(core.judgeTarget(target, { hand: 0, direction: "up", time: 1.49 }), "miss");
 });
+
+test("dot targets accept a poke from any direction", () => {
+  const target = { time: 4, hand: 1, kind: "dot", direction: null };
+  assert.equal(core.judgeTarget(target, { hand: 1, direction: "poke", time: 4 }), "hit");
+  assert.equal(core.judgeTarget(target, { hand: 1, direction: "up-left", time: 4 }), "hit");
+});

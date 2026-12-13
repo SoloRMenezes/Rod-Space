@@ -110,7 +110,7 @@
     const ready=state.hands.every(h=>h.ready);
     readyLabel.dataset.ready=String(ready);readyLabel.textContent=ready?"Both hands ready — wrists become your sabers":"Hold both hands near your chest to calibrate";
     startButton.disabled=!ready;
-    if(ready&&state.stream&&!state.running){startButton.hidden=false;startButton.textContent=state.ended?"Play again":state.songStarted?"Resume song":"Start song";}
+    if(ready&&state.stream&&!state.running){startButton.hidden=false;startButton.textContent=state.mode==="test"?"Start test":state.ended?"Play again":state.songStarted?"Resume song":"Start song";}
     if(ready&&state.stream&&!state.running)startButton.hidden=false;
     if(ready&&state.stream&&!state.running){cameraCopy.textContent="Both sabers are ready. Keep your arms clear and start the song.";}
   }
@@ -125,7 +125,7 @@
   function onSlash(hand,direction,now){
     const elapsed=(now-state.startedAt)/1000;
     let best=null,bestDelta=Infinity;
-    for(const target of state.targets){if(target.scored||(direction==="poke"&&target.kind!=="dot")||(direction!=="poke"&&target.kind==="dot"))continue;const delta=Math.abs(target.time-elapsed);if(delta<bestDelta){best=target;bestDelta=delta;}}
+    for(const target of state.targets){if(target.scored||(direction==="poke"&&target.kind!=="dot"))continue;const delta=Math.abs(target.time-elapsed);if(delta<bestDelta){best=target;bestDelta=delta;}}
     if(!best||bestDelta>.48){state.combo=0;state.misses++;setFeedback("Miss — catch the next beat");}
     else {
       best.scored=true;best.mesh.visible=false;best.arrow.visible=false;
@@ -168,7 +168,7 @@
     state.gameRaf=requestAnimationFrame(animate);
     renderer.render(scene,camera);
   }
-  function finishSong(){state.running=false;state.ended=true;state.songStarted=false;state.pausedElapsed=0;cancelAnimationFrame(state.gameRaf);clearInterval(state.songTimer);pauseButton.disabled=true;stopCamera();cameraButton.hidden=false;cameraButton.disabled=false;cameraButton.textContent="Reconnect camera";setFeedback(`Song complete · ${state.score} points · ${state.misses} misses`);dialog.showModal();document.querySelector("#title").textContent="Run it back?";document.querySelector("#copy").textContent="The track is yours. Try to beat your score and keep the combo alive.";startButton.hidden=false;startButton.disabled=true;startButton.textContent="Play again";}
+  function finishSong(){state.running=false;state.ended=true;state.songStarted=false;state.pausedElapsed=0;cancelAnimationFrame(state.gameRaf);clearInterval(state.songTimer);pauseButton.disabled=true;stopCamera();cameraButton.hidden=false;cameraButton.disabled=false;cameraButton.textContent="Reconnect camera";setFeedback(`Song complete · ${state.score} points · ${state.misses} misses`);dialog.showModal();document.querySelector("#title").textContent="Run it back?";document.querySelector("#copy").textContent="The track is yours. Try to beat your score and keep the combo alive.";startButton.hidden=false;startButton.disabled=true;startButton.textContent=state.mode==="test"?"Run test again":"Play again";}
 
   async function stopCamera(){cancelAnimationFrame(state.visionRaf);state.visionRaf=0;state.landmarker?.close();state.landmarker=null;if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null;}video.pause();video.srcObject=null;preview.hidden=true;if(state.wakeLock){state.wakeLock.release().catch(()=>{});state.wakeLock=null;}}
   function showSetup(title,copy){document.querySelector("#title").textContent=title;document.querySelector("#copy").textContent=copy;if(!dialog.open)dialog.showModal();}
