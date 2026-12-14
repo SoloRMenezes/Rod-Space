@@ -1174,6 +1174,7 @@ bossSaveStore=globalThis.OrbitBossSaves?.connect({ships:SHIPS,upgrades:UPGRADES,
 function advanceLevel(){
     runScore+=1000+state.lvl*100+state.bossId*100;
     recordClear();earnSalvage(10+state.bossId*3+Math.min(30,state.lvl)*2);
+    if(state.bossId===21&&state.lvl>=20){completeGame();return;}
     if(runMode==="campaign"){
         if(state.bossId>=BOSS_TYPES.length){completeGame();return;}
         if(bossUnlocked(state.bossId+1)){state.bossId++;state.lvl=1;}else state.lvl++;
@@ -1208,7 +1209,9 @@ function startRun(bossId=selectedBoss,mode="endless",difficultyId="normal"){
     if(!progressReady||!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId)||!DIFFICULTIES[difficultyId])return false;
     state.bossId=bossId;state.lvl=1;state.time=0;state.won=false;state.started=true;state.running=true;
     runMode=mode;runStart=bossId;runDifficulty=difficultyId;canResume=false;
-    runStats=shipStats();runStats.hull=DIFFICULTIES[runDifficulty].lives+progress.upgrades.hull;
+    runStats=shipStats();
+    if(bossId===21){runStats.damage=1;runStats.fire=.22;runStats.turn=0;runStats.escorts=0;runStats.hue=190}
+    runStats.hull=DIFFICULTIES[runDifficulty].lives+progress.upgrades.hull;
     resetEscorts();runEarned=0;runScore=0;runResult=null;scorePending=false;document.getElementById("runSalvage").textContent="RUN SALVAGE · 0";damageSalvage=0;turnReadyAt=0;player.lastShot=0;player.ang=0;player.dir=1;lives=DIFFICULTIES[runDifficulty].lives;initLevel(false);
     message.hidden=true;setMenu(false);
 }
@@ -1263,9 +1266,9 @@ function initLevel(preserveEnemyShots=false){
         boss.waitForClear=false;boss.moveName="";
     }
     boss.attackDelay=difficulty().grace;
-    boss.fireT=Math.max(0,difficulty().interval-difficulty().grace);
+    boss.fireT=state.bossId===21?-1:Math.max(0,difficulty().interval-difficulty().grace);
     boss.aimT=0;
-    boss.laserT=Infinity;
+    boss.laserT=state.bossId===21&&state.lvl>=4?1.4:Infinity;
     boss.specialT=2.2;
     boss.spiralShots=0;
     boss.spiralIndex=0;
@@ -1284,6 +1287,60 @@ function spawnAlienShot(angle,speed,kind="spore",extra={}){
         vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,p:false,kind,age:0,sourceBoss:state.bossId,
         phase:Math.random()*Math.PI*2,curve:(Math.random()-.5)*.18,
         wobble:.12+Math.random()*.18,wobbleSpeed:3+Math.random()*3,...extra});
+}
+
+function updateOriginalBossAttacks(dt,px,py){
+    const level=state.lvl,ready=boss.attackDelay===0;
+    boss.fireT+=dt;
+    if(ready&&boss.fireT>Math.max(.58,2-level*.1)){
+        boss.fireT=0;
+        const count=Math.min(12,6+Math.floor((level-1)/2));
+        for(let i=0;i<count;i++){
+            const angle=i/count*TAU+state.time*(.55+level*.015)+(Math.random()-.5)*.12;
+            const speed=player.maxRadius*(.65+level*.035);
+            spawnAlienShot(angle,speed*(.9+Math.random()*.2),"spore");
+            if(level>=5&&i%2===0)spawnAlienShot(angle+Math.PI/count,speed*.62,"larva",{curve:(i%4?1:-1)*.28,wobble:.22});
+        }
+    }
+    boss.aimT+=dt;
+    if(ready&&level>=3&&boss.aimT>Math.max(1.15,3-level*.12)){
+        boss.aimT=0;
+        const aim=Math.atan2(py-state.cy,px-state.cx),spread=Math.min(.34,(level-3)*.035);
+        const offsets=level>=9?[-spread,0,spread]:level>=5?[-spread,spread]:[0];
+        for(const offset of offsets)spawnAlienShot(aim+offset,player.maxRadius*(.95+level*.025),"seeker",{homingFor:.72,curve:offset*.32,wobble:.08,r:state.mobile?4:6});
+    }
+    if(level>=6){
+        boss.specialT-=dt;
+        if(ready&&boss.specialT<=0&&boss.spiralShots===0){boss.spiralShots=Math.min(34,12+level*2);boss.spiralIndex=0;boss.specialT=Math.max(3.8,7-level*.18)}
+        if(ready&&boss.spiralShots>0){
+            boss.spiralShotT-=dt;
+            if(boss.spiralShotT<=0){boss.spiralShotT=.105;const angle=state.time*1.6+boss.spiralIndex*.43;spawnAlienShot(angle,player.maxRadius*(.72+level*.025),"helix",{curve:.34*(boss.spiralIndex%2?1:-1),wobble:.2});boss.spiralIndex++;boss.spiralShots--}
+        }
+    }
+    if(level>=15){
+        boss.heavyT-=dt;
+        if(ready&&boss.heavyT<=0){boss.heavyT=Math.max(2.1,4.3-(level-15)*.22);const angle=Math.atan2(py-state.cy,px-state.cx);spawnAlienShot(angle,player.maxRadius*.48,"egg",{r:state.mobile?8.5:12,splitAt:player.r*.5,curve:.04,wobble:.04})}
+    }
+    boss.laserT-=dt;
+    if(ready&&level>=4&&boss.laserT<=0&&lasers.length===0){
+        const count=level>=10?3:level>=7?2:1,tracking=count===1?3+Math.random()*2:1.45+Math.random()*.55;
+        const lockTime=count===1?1:.42,fireTime=count===1?.42:.62,base=count===1?player.ang:Math.random()*TAU;
+        const offsets=count===3?[0,1.5+Math.random()*.5,3.65+Math.random()*.6]:count===2?[0,2.35+Math.random()*1.15]:[0];
+        for(let i=0;i<count;i++)lasers.push({angle:base+offsets[i],phase:count===1?"track":"divide",timer:tracking,lockTime,fireTime});
+        boss.laserT=Math.max(4.5,9-level*.22);
+    }
+}
+
+function updateOriginalBossHearts(dt,px,py){
+    if(boss.heartT>0){boss.heartT-=dt;if(boss.heartT<=0){boss.heartT=-1;hearts.push({angle:player.ang+player.dir*player.currentSpeed*1.15,radius:0,phase:"travel",timer:.65,hold:2.1})}}
+    for(let i=hearts.length-1;i>=0;i--){
+        const h=hearts[i];
+        if(h.phase==="travel"){h.timer-=dt;h.radius=player.r*(1-Math.max(0,h.timer)/.65);if(h.timer<=0){h.phase="hold";h.radius=player.r;h.timer=h.hold}}
+        else if(h.phase==="hold"){h.timer-=dt;if(h.timer<=0){h.phase="leave";h.timer=.8}}
+        else{h.timer-=dt;h.radius+=player.maxRadius*dt*1.2;if(h.timer<=0){hearts.splice(i,1);continue}}
+        const x=state.cx+Math.cos(h.angle)*h.radius,y=state.cy+Math.sin(h.angle)*h.radius,reach=state.mobile?16:22;
+        if((x-px)**2+(y-py)**2<reach**2){lives++;hearts.splice(i,1)}
+    }
 }
 
 function repairDanger(angle,eta=0){
@@ -1403,7 +1460,7 @@ function update(dt){
     state.time += dt; invincible=Math.max(0,invincible-dt);
     // Rotation begins deliberately slow and rises through all twenty bosses.
     // The equipped reactor determines the automatic firing interval.
-    player.currentSpeed = (1.04 + Math.min(.22,(state.lvl-1)*.008)) * (state.mobile?1.08:1);
+    player.currentSpeed = state.bossId===21?(.78+(state.lvl-1)*.065)*(state.mobile?1.08:1):(1.04 + Math.min(.22,(state.lvl-1)*.008)) * (state.mobile?1.08:1);
     player.ang += (player.currentSpeed * player.dir) * dt;
     player.r = player.maxRadius * (state.mobile?.93:.85);
 
@@ -1419,23 +1476,26 @@ function update(dt){
     boss.attackDelay=Math.max(0,boss.attackDelay-dt);
     const bossCanAttack=boss.attackDelay===0;
 
-    if(boss.waitForClear&&!majorHazards.length&&!minorAttacksActive()){
-        boss.waitForClear=false;
-        boss.attackDelay=Math.max(boss.attackDelay,.65);
+    if(state.bossId===21)updateOriginalBossAttacks(dt,px,py);
+    else{
+        if(boss.waitForClear&&!majorHazards.length&&!minorAttacksActive()){
+            boss.waitForClear=false;
+            boss.attackDelay=Math.max(boss.attackDelay,.65);
+        }
+        const canLaunch=!boss.waitForClear;
+        if(canLaunch)boss.fireT+=dt;
+        const interval=difficulty().interval+(state.bossId===9&&state.mobile?.45:0);
+        if(canLaunch&&!attackQueue.length&&bossCanAttack&&boss.fireT>interval){
+            boss.fireT=0;signatureAttack(px,py);
+        }
+        if(!boss.waitForClear)for(let i=attackQueue.length-1;i>=0;i--){
+            const q=attackQueue[i];
+            if(state.time>=q.at){attackQueue.splice(i,1);if(canStartStage(q.stage??0)){boss.moveName=q.name;q.run();}}
+        }
+        updateMajor(dt);
     }
-    const canLaunch=!boss.waitForClear;
-    if(canLaunch)boss.fireT+=dt;
-    const interval=difficulty().interval+(state.bossId===9&&state.mobile?.45:0);
-    if(canLaunch&&!attackQueue.length&&bossCanAttack&&boss.fireT>interval){
-        boss.fireT=0;signatureAttack(px,py);
-    }
-    if(!boss.waitForClear)for(let i=attackQueue.length-1;i>=0;i--){
-        const q=attackQueue[i];
-        if(state.time>=q.at){attackQueue.splice(i,1);if(canStartStage(q.stage??0)){boss.moveName=q.name;q.run();}}
-    }
-    updateMajor(dt);
     if(!state.running)return;
-    if(majorHazards.length)stackVolley(majorHazards[0],dt);
+    if(state.bossId!==21&&majorHazards.length)stackVolley(majorHazards[0],dt);
     for(let i=orbitHazards.length-1;i>=0;i--){
         const h=orbitHazards[i];h.age+=dt;
         if(h.age>=h.warning+h.active){orbitHazards.splice(i,1);continue;}
@@ -1468,7 +1528,7 @@ function update(dt){
         }
     }
 
-    updateEscorts();
+    if(state.bossId!==21)updateEscorts();
     for(let i=bullets.length-1;i>=0;i--) {
         const b=bullets[i];
         if(!b.p){
@@ -1516,9 +1576,9 @@ function update(dt){
         if((!b.p&&Math.hypot(b.x-state.cx,b.y-state.cy)>player.r+55)||(!b.returnAtOrbit&&(b.x<0||b.x>state.w||b.y<0||b.y>state.h)))bullets.splice(i,1);
     }
 
-    updateRepairs(dt,px,py);
+    if(state.bossId===21)updateOriginalBossHearts(dt,px,py);else updateRepairs(dt,px,py);
     boss.hue = bossType()[2] + (1 - boss.hp/boss.maxHp) * 28;
-    const hp=Math.round((boss.hp/boss.maxHp)*1000)/10,pattern=bossType()[0].toUpperCase();
+    const hp=Math.round((boss.hp/boss.maxHp)*1000)/10,pattern=state.bossId===21?(state.lvl>=20?"RUPTURE":state.lvl>=15?"EGG BURST":state.lvl>=10?"FEEDING FRENZY":state.lvl>=7?"NERVE WEB":state.lvl>=6?"HELIX":state.lvl>=4?"BIOBEAM":state.lvl>=3?"STALKER":"SPORES"):bossType()[0].toUpperCase();
     if(hudCache.hp!==hp||hudCache.maxHp!==boss.maxHp){hudCache.maxHp=boss.maxHp;hudCache.hp=hp;hud.hp.style.width=hp+"%";document.getElementById("hp-container").setAttribute?.("aria-valuenow",String(hp));document.getElementById("hpReadout").textContent=Math.ceil(boss.hp)+" / "+boss.maxHp+" HP"}
     const escortLabel=escorts.map((e,i)=>"E"+(i+1)+" "+(e.mode==="ready"?"READY":e.mode==="burst"?(5-e.shots)+"/5":Math.max(0,e.until-state.time).toFixed(1)+"s")).join("  ·  ");
     const escortHud=document.getElementById("escortReadout");if(escortHud.textContent!==escortLabel)escortHud.textContent=escortLabel;
@@ -1858,6 +1918,11 @@ function drawPlayer(px,py,ang,renderContext=ctx,stats=runStats,scale=state.scale
         lit([[-6,-2],[-10,0],[-6,2]]);
     }
     c.restore();
+}
+function drawOriginalShip(px,py,ang){
+    ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.scale(state.scale,state.scale);
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(20,0);ctx.lineTo(-12,-10);ctx.lineTo(-8,0);ctx.lineTo(-12,10);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#00f2ff";ctx.beginPath();ctx.arc(-10,0,4+Math.sin(state.time*20)*2,0,TAU);ctx.fill();ctx.restore();
 }
 
 let selectedSkill="damage:1",mobileBranch="damage",treeZoom=1.08,treePanX=0,treePanY=0;
@@ -2453,7 +2518,7 @@ function draw(){
     const px = state.cx + Math.cos(player.ang)*player.r, py = state.cy + Math.sin(player.ang)*player.r;
     const lookAngle = Math.atan2(state.cy-py, state.cx-px);
     ctx.strokeStyle="#ffffff18";ctx.beginPath();ctx.arc(state.cx,state.cy,player.r,0,Math.PI*2);ctx.stroke();
-    drawBoss(); drawLasers(); drawOrbitHazards(); drawMajor(); ctx.save();ctx.globalAlpha=invincible>0?.55+.45*Math.abs(Math.sin(state.time*10)):1;drawPlayer(px,py,lookAngle);ctx.restore();drawEscorts();drawTurnCooldown();
+    drawBoss(); drawLasers(); drawOrbitHazards(); drawMajor(); ctx.save();ctx.globalAlpha=invincible>0?.55+.45*Math.abs(Math.sin(state.time*10)):1;if(state.bossId===21)drawOriginalShip(px,py,lookAngle);else drawPlayer(px,py,lookAngle);ctx.restore();drawEscorts();drawTurnCooldown();
     hearts.forEach(h=>drawHeart(state.cx+Math.cos(h.angle)*h.radius,state.cy+Math.sin(h.angle)*h.radius,h.phase==="hold"?1+.12*Math.sin(state.time*8):.85));
     bullets.forEach(b=>{if(!b.p)drawEnemyProjectile(b);});
     ctx.beginPath(); bullets.forEach(b => { if(b.p){ const r=state.mobile?2:3;ctx.moveTo(b.x+r,b.y);ctx.arc(b.x,b.y,r,0,7); }});
