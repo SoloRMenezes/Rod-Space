@@ -138,6 +138,7 @@
       this.aiSwingCooldown = 0;
 
       this._lastTs = 0;
+      this._physicsAccumulator = 0;
       this._rafId = null;
       this._stateSyncTimer = 0;
     }
@@ -171,7 +172,7 @@
       if (this._rafId) return;
       this._lastTs = performance.now();
       const tick = (ts) => {
-        const dt = Math.min(0.035, Math.max(0.001, (ts - this._lastTs) / 1000));
+        const dt = Math.min(0.1, Math.max(0, (ts - this._lastTs) / 1000));
         this._lastTs = ts;
         this.update(dt);
         if (!this._rafId) return;
@@ -182,6 +183,7 @@
     }
 
     stopLoop() {
+      this._physicsAccumulator = 0;
       if (this._rafId) {
         cancelAnimationFrame(this._rafId);
         this._rafId = null;
@@ -443,9 +445,12 @@
 
     _tryHitBall(slot) {
       const p = this.players[slot];
-      if (!p || !p.pendingSwing || !this.ball.active) return false;
+      if (!p || !p.pendingSwing || p.swingBufferTimer <= 0 || !this.ball.active) return false;
       // Can only hit ball moving toward your side (or after it bounced from opponent)
       if (this.ball.lastHitter === slot) return false;
+      if ((slot === 1 ? this.ball.y > 0 : this.ball.y < 0)) return false;
+      // A serve must land in the service box before the receiver may return it.
+      if (this.ball.isServe && this.ball.bouncesOnTargetSide === 0) return false;
 
       const dy = Math.abs(this.ball.y - p.y);
       const dx = Math.abs(this.ball.x - p.x);
@@ -556,6 +561,17 @@
     }
 
     update(dt) {
+      if (!Number.isFinite(dt) || dt <= 0) return;
+      // Keep contacts and bounce outcomes stable at 30/60/120 Hz; never catch up a hidden tab.
+      const step = 1 / 120;
+      this._physicsAccumulator += Math.min(dt, .1);
+      while (this._physicsAccumulator + 1e-10 >= step) {
+        this._physicsAccumulator -= step;
+        this._step(step);
+      }
+    }
+
+    _step(dt) {
       // Decay visual timers
       this.netRipple = Math.max(0, this.netRipple - dt * 2.6);
       this.cameraShake = Math.max(0, this.cameraShake - dt * 1.4);
@@ -633,11 +649,10 @@
 
         if (p.swingBufferTimer > 0) {
           p.swingBufferTimer -= dt;
-          if (this._tryHitBall(slot)) {
-            continue;
-          }
           if (p.swingBufferTimer <= 0) {
             p.pendingSwing = null;
+          } else if (this._tryHitBall(slot)) {
+            continue;
           }
         }
 

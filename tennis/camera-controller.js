@@ -196,10 +196,8 @@
     if (!activeGame) return false;
     if (game.phase === "awaiting_serve" && game.score.server === slot) return true;
     if (game.phase !== "rally" || !game.ball.active || game.ball.lastHitter === slot) return false;
-    const player = game.players[slot];
-    const dx = Math.abs(game.ball.x - player.x);
-    const dy = Math.abs(game.ball.y - player.y);
-    return dx <= 3.3 && dy <= 3.1 && game.ball.z <= 3.5 && game.ball.bouncesOnTargetSide < 2;
+    // The engine owns reach and its 160 ms early-swing buffer.
+    return game.ball.bouncesOnTargetSide < 2;
   }
 
   function updatePose(pose, slot, now) {
@@ -213,6 +211,11 @@
     const point = displayedPoint(wrist);
     const offsetX = (point.x - shoulderCenter.x) / shoulderWidth;
     const offsetY = (shoulderCenter.y - point.y) / shoulderWidth;
+    if (now - state.lastSeenAt > 200) {
+      state.priorReachX = null;
+      state.priorTime = 0;
+      state.swingFrames = 0;
+    }
     state.lastSeenAt = now;
 
     if (!state.calibrated) {
@@ -267,6 +270,10 @@
       if (!seen.has(slot) && (!state.lastSeenAt || now - state.lastSeenAt > 450)) {
         state.present = false;
         state.swingFrames = 0;
+        state.priorReachX = null;
+        state.priorTime = 0;
+        game.players[slot].pendingSwing = null;
+        game.players[slot].swingBufferTimer = 0;
         if (activeGame) game.handleMove(slot, 0, 0, true, "pose");
       }
     }

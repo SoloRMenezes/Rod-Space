@@ -3,7 +3,8 @@
   const API = "https://api.beatsaver.com";
   const MAX_ZIP = 48 * 1024 * 1024;
   const MAX_UNPACKED = 180 * 1024 * 1024;
-  const DIRECTIONS = ["down", "up", "right", "left", "up-right", "up-left", "down-right", "down-left"];
+  // BSMG beatmap format: https://bsmg.wiki/mapping/map-format/beatmap.html
+  const DIRECTIONS = ["up", "down", "left", "right", "up-left", "up-right", "down-left", "down-right"];
 
   async function request(url, options = {}) {
     const response = await fetch(url, { signal: options.signal, mode: "cors" });
@@ -60,16 +61,18 @@
     return value;
   }
   function parseChart(info, level) {
-    const bpm = Number(info._beatsPerMinute || info.audio?.bpm || 100);
+    if (Number.parseInt(level.version || level._version || "2",10) >= 4) throw new Error("This map uses the v4 beatmap format. Choose another map with a v2 or v3 chart.");
+    const bpm = Number(info._beatsPerMinute ?? info.audio?.bpm ?? 100);
+    if (!Number.isFinite(bpm) || bpm <= 0) throw new Error("This map has an invalid song tempo.");
     const notes = level._notes || level.colorNotes || level.notes || [];
     const bpmEvents = (level._customData?._BPMChanges || level.customData?.BPMChanges || level.bpmEvents || []).map(event=>({beat:Number(event.b ?? event._time),bpm:Number(event.m ?? event._BPM)})).filter(event=>Number.isFinite(event.beat)&&Number.isFinite(event.bpm)&&event.bpm>0).sort((a,b)=>a.beat-b.beat);
-    const direction = d => typeof d === "string" ? d : Number(d) === 8 ? "any" : DIRECTIONS[Math.max(0, Math.min(7, Number(d) || 0))];
+    const direction = d => DIRECTIONS[Number(d)];
     function beatSeconds(beat){let seconds=0,lastBeat=0,currentBpm=bpm;for(const event of bpmEvents){if(event.beat>beat)break;if(event.beat>lastBeat)seconds+=(event.beat-lastBeat)*60/currentBpm;lastBeat=event.beat;currentBpm=event.bpm;}return seconds+Math.max(0,beat-lastBeat)*60/currentBpm;}
     const chart = notes.map(note => {
       const beat = Number(note.b ?? note._time);
       const x = Number(note.x ?? note._lineIndex), y = Number(note.y ?? note._lineLayer);
       const color = Number(note.c ?? note._type), cut = note.d ?? note._cutDirection;
-      if (![beat, x, y, color].every(Number.isFinite) || color < 0 || color > 1 || x < 0 || x > 3 || y < 0 || y > 2 || note.bomb === true) return null;
+      if (!Number.isFinite(beat) || beat < 0 || ![x,y,color,Number(cut)].every(Number.isInteger) || color < 0 || color > 1 || x < 0 || x > 3 || y < 0 || y > 2 || Number(cut)<0 || Number(cut)>8 || note.bomb === true) return null;
       return { time: beatSeconds(beat), lane: x, row: y, hand: color, direction: direction(cut), kind: Number(cut)===8?"dot":"arrow" };
     }).filter(Boolean).sort((a, b) => a.time - b.time);
     if (!chart.length) throw new Error("That difficulty has no playable color notes.");
@@ -95,6 +98,7 @@
     const infoBytes = files.get("info.dat");
     if (!infoBytes) throw new Error("The map has no Info.dat file.");
     const info = JSON.parse(decoder.decode(infoBytes));
+    if(Number.parseInt(info.version || info._version || "2",10)>=4)throw new Error("This map uses the v4 beatmap format. Choose another map with a v2 or v3 chart.");
     const sets = info._difficultyBeatmapSets || info.difficultyBeatmapSets || [];
     let selected;
     for (const set of sets) {
@@ -105,10 +109,11 @@
     const filename = selected?._beatmapFilename || selected?.beatmapFilename;
     if (!filename) throw new Error("The chosen difficulty file is not in this map.");
     const level = JSON.parse(decoder.decode(get(files, filename)));
+    const chart = parseChart(info, level);
     const audioName = info._songFilename || info.audio?.songFilename || info.songFilename;
     const audioBytes = get(files, audioName);
     const audio = await audioContext.decodeAudioData(audioBytes.slice(0));
-    return { chart: parseChart(info, level), audio, duration: audio.duration, bpm: Number(info._beatsPerMinute || 100), title: [info._songName || info.songName || map.metadata.songName, info._songSubName || info.songSubName].filter(Boolean).join(" "), artist: info._songAuthorName || info.songAuthorName || map.metadata.songAuthorName, mapper: info._levelAuthorName || info.levelAuthorName || map.uploader?.name || "BeatSaver mapper", coverURL: version.coverURL || map.versions[0].coverURL };
+    return { chart, audio, duration: audio.duration, bpm: Number(info._beatsPerMinute || 100), title: [info._songName || info.songName || map.metadata.songName, info._songSubName || info.songSubName].filter(Boolean).join(" "), artist: info._songAuthorName || info.songAuthorName || map.metadata.songAuthorName, mapper: info._levelAuthorName || info.levelAuthorName || map.uploader?.name || "BeatSaver mapper", coverURL: version.coverURL || map.versions[0].coverURL };
   }
 
   window.BeatSaverMaps = Object.freeze({ browse, difficulties, load });

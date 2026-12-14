@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071322">
   <title>Beat Saber | Game Yard</title>
-  <link rel="stylesheet" href="play.css?v=3">
+  <link rel="stylesheet" href="play.css?v=4">
   <link rel="stylesheet" href="yard-ui.css?v=1">
   <script defer src="../assets/vendor/three-r128.min.js"></script>
-  <script defer src="game-core.js"></script>
-  <script defer src="beatsaver.js?v=1"></script>
-  <script defer src="play.js?v=3"></script>
+  <script defer src="game-core.js?v=4"></script>
+  <script defer src="beatsaver.js?v=2"></script>
+  <script defer src="play.js?v=4"></script>
 </head>
 <body>
   <main class="game-shell">
@@ -20,13 +20,15 @@
       <div class="scoreboard" aria-live="polite"><span><b id="score">0000</b><small>SCORE</small></span><i></i><span><b id="combo">0</b><small>COMBO</small></span><i></i><span><b id="misses">0</b><small>MISSES</small></span></div>
       <button id="pause" type="button" disabled>Pause</button>
     </header>
+    <progress id="songProgress" class="song-progress" value="0" max="1" aria-label="Song progress"></progress>
     <div class="feedback" id="feedback" role="status" aria-live="polite">Camera is off</div>
     <aside class="camera-preview" id="preview" hidden><video id="video" autoplay muted playsinline width="640" height="480"></video><canvas id="trackingOverlay" width="640" height="480" aria-label="Live shoulder, elbow and wrist tracking"></canvas><span id="tracking">TRACKING ON</span></aside>
     <dialog id="setup" aria-labelledby="title">
       <a class="exit" href="../tennis/lobby.html">×</a>
       <p class="eyebrow">GAME YARD · RHYTHM SABER</p>
       <h1 id="title">Get in frame.</h1>
-      <p id="copy">Stand back so your shoulders and hands fit in view. Hold both hands near your chest while the camera calibrates.</p>
+      <p id="copy">Stand back so your shoulders and hands fit in view. Hold both hands near your chest while the camera calibrates. Slice each block as it reaches the white saber line.</p>
+      <p id="runResult" class="run-result" hidden></p>
       <div class="silhouette" aria-hidden="true"><div class="head"></div><div class="body"></div><i class="arm left"></i><i class="arm right"></i><b class="saber cyan"></b><b class="saber pink"></b></div>
       <div class="mode-select" role="group" aria-label="Game mode"><button type="button" data-game-mode="song" aria-pressed="true">Rhythm run</button><button type="button" data-game-mode="test" aria-pressed="false">Test swings</button></div>
       <section class="map-picker" aria-labelledby="mapHeading">
