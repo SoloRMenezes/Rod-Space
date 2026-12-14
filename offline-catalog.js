@@ -1,4 +1,117 @@
 self.OFFLINE_CATALOG = {
+  "pulse-kit": {
+    "name": "Pulse Kit",
+    "page": "pulse-kit/index.html",
+    "files": [
+      {
+        "path": "assets/vendor/three.core.min.js",
+        "bytes": 385386,
+        "sha256": "05b2609338c76cd65daf74f3ac515bc9a5045e1b3b33edc07d8c9bd55250fa90"
+      },
+      {
+        "path": "assets/vendor/three.module.min.js",
+        "bytes": 365552,
+        "sha256": "86bcee248b64f44bcfc23c331ae74619061957d59cab040171dcb6fb5900beb6"
+      },
+      {
+        "path": "pulse-kit/assets/arms-color.jpg",
+        "bytes": 1020258,
+        "sha256": "5e8119f76128ff7c55a3b481997f7bee485492f1d7bd8e734e3bde9617402736"
+      },
+      {
+        "path": "pulse-kit/assets/drums/hat.wav",
+        "bytes": 68156,
+        "sha256": "87d37bdeec5738245ccd12fd19ae946ff7958127f68e857cad86c47c72a80fd3"
+      },
+      {
+        "path": "pulse-kit/assets/drums/kick.wav",
+        "bytes": 264644,
+        "sha256": "d86d7a4771dde366117ed7aa0ba6cf80f3e6267d8ae543d20e5f8bd096ade826"
+      },
+      {
+        "path": "pulse-kit/assets/drums/snare.wav",
+        "bytes": 138564,
+        "sha256": "638edde6fbc25089af2cb09d507e7b9046abaea577b84ba9c1c443e7c1797f12"
+      },
+      {
+        "path": "pulse-kit/assets/drums/sources.json",
+        "bytes": 1381,
+        "sha256": "aa47d8fcf9b9599fe1960f3f13938b21a8a652040fdccd85877454304b5cf658"
+      },
+      {
+        "path": "pulse-kit/assets/drums/tomHigh.wav",
+        "bytes": 158754,
+        "sha256": "731a1bffacb9b04e1a75f784f7cb5f793081476f3d30e43ceb44282ae4482516"
+      },
+      {
+        "path": "pulse-kit/assets/drums/tomLow.wav",
+        "bytes": 264644,
+        "sha256": "be399377bfc2a3e2a70e794cec626d0b3e8f08dd7ec571b720394795ca00d17d"
+      },
+      {
+        "path": "pulse-kit/assets/hand_landmarker.task",
+        "bytes": 7819105,
+        "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+      },
+      {
+        "path": "pulse-kit/assets/hands.json",
+        "bytes": 3728017,
+        "sha256": "dd25d2f244a5e3180906c7dc9730cb1732169d078ef16ed5927053cb852295f6"
+      },
+      {
+        "path": "pulse-kit/game.js",
+        "bytes": 14478,
+        "sha256": "e2cbe4b6893849955863d78c0a269ca9b5cd83679fdd019c7845511e306e606c"
+      },
+      {
+        "path": "pulse-kit/hand-input.js",
+        "bytes": 2643,
+        "sha256": "ed65abaed9bafe16ec5bab229df19563038bed2a4f5910dbdd1553a1a13bfd94"
+      },
+      {
+        "path": "pulse-kit/index.html",
+        "bytes": 3709,
+        "sha256": "1ccf720c45a9d9e197fadd902bd7d8447a6106ba3f8cc72bb5fb92739070cbfc"
+      },
+      {
+        "path": "pulse-kit/studio.js",
+        "bytes": 7476,
+        "sha256": "aa9466841dd2ce6cb81f5c1fa6095aa487ef95bff0e938b83719fbb3e32a10b9"
+      },
+      {
+        "path": "pulse-kit/styles.css",
+        "bytes": 11176,
+        "sha256": "465859c24c28762151e03e3f39a44efc75573368ffcbaa7b3625e795b040cdc0"
+      },
+      {
+        "path": "tennis/vendor/vision_bundle.mjs",
+        "bytes": 137809,
+        "sha256": "3252b10e0fd26c4095e4b6ee545c1c898120b3a3813388ecd4876abe6f1399a9"
+      },
+      {
+        "path": "tennis/vendor/wasm/vision_wasm_internal.js",
+        "bytes": 204284,
+        "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+      },
+      {
+        "path": "tennis/vendor/wasm/vision_wasm_internal.wasm",
+        "bytes": 9574032,
+        "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+      },
+      {
+        "path": "tennis/vendor/wasm/vision_wasm_nosimd_internal.js",
+        "bytes": 204137,
+        "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+      },
+      {
+        "path": "tennis/vendor/wasm/vision_wasm_nosimd_internal.wasm",
+        "bytes": 9448638,
+        "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+      }
+    ],
+    "bytes": 33822843,
+    "version": "ac31094296b51a5a"
+  },
   "tennis": {
     "name": "Game Yard",
     "page": "tennis/lobby.html",
@@ -13449,8 +13562,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 705322,
-        "sha256": "1907eda96b43069498b737b9d34851ce193eaf8bd476b325b29193a6965d3e8a"
+        "bytes": 711673,
+        "sha256": "eb755bd006cbee8be4acbe0c97e9f9e16f0ec4f0ea3fd26601a94503cef47a57"
       },
       {
         "path": "offline.js",
@@ -13546,6 +13659,76 @@ self.OFFLINE_CATALOG = {
         "path": "planet_architect.js",
         "bytes": 25465,
         "sha256": "0791079f4bf3cc8aaf8547c9c211de26a58203267e6bdff73e864aaaa592b984"
+      },
+      {
+        "path": "pulse-kit/assets/arms-color.jpg",
+        "bytes": 1020258,
+        "sha256": "5e8119f76128ff7c55a3b481997f7bee485492f1d7bd8e734e3bde9617402736"
+      },
+      {
+        "path": "pulse-kit/assets/drums/hat.wav",
+        "bytes": 68156,
+        "sha256": "87d37bdeec5738245ccd12fd19ae946ff7958127f68e857cad86c47c72a80fd3"
+      },
+      {
+        "path": "pulse-kit/assets/drums/kick.wav",
+        "bytes": 264644,
+        "sha256": "d86d7a4771dde366117ed7aa0ba6cf80f3e6267d8ae543d20e5f8bd096ade826"
+      },
+      {
+        "path": "pulse-kit/assets/drums/snare.wav",
+        "bytes": 138564,
+        "sha256": "638edde6fbc25089af2cb09d507e7b9046abaea577b84ba9c1c443e7c1797f12"
+      },
+      {
+        "path": "pulse-kit/assets/drums/sources.json",
+        "bytes": 1381,
+        "sha256": "aa47d8fcf9b9599fe1960f3f13938b21a8a652040fdccd85877454304b5cf658"
+      },
+      {
+        "path": "pulse-kit/assets/drums/tomHigh.wav",
+        "bytes": 158754,
+        "sha256": "731a1bffacb9b04e1a75f784f7cb5f793081476f3d30e43ceb44282ae4482516"
+      },
+      {
+        "path": "pulse-kit/assets/drums/tomLow.wav",
+        "bytes": 264644,
+        "sha256": "be399377bfc2a3e2a70e794cec626d0b3e8f08dd7ec571b720394795ca00d17d"
+      },
+      {
+        "path": "pulse-kit/assets/hand_landmarker.task",
+        "bytes": 7819105,
+        "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+      },
+      {
+        "path": "pulse-kit/assets/hands.json",
+        "bytes": 3728017,
+        "sha256": "dd25d2f244a5e3180906c7dc9730cb1732169d078ef16ed5927053cb852295f6"
+      },
+      {
+        "path": "pulse-kit/game.js",
+        "bytes": 14478,
+        "sha256": "e2cbe4b6893849955863d78c0a269ca9b5cd83679fdd019c7845511e306e606c"
+      },
+      {
+        "path": "pulse-kit/hand-input.js",
+        "bytes": 2643,
+        "sha256": "ed65abaed9bafe16ec5bab229df19563038bed2a4f5910dbdd1553a1a13bfd94"
+      },
+      {
+        "path": "pulse-kit/index.html",
+        "bytes": 3709,
+        "sha256": "1ccf720c45a9d9e197fadd902bd7d8447a6106ba3f8cc72bb5fb92739070cbfc"
+      },
+      {
+        "path": "pulse-kit/studio.js",
+        "bytes": 7476,
+        "sha256": "aa9466841dd2ce6cb81f5c1fa6095aa487ef95bff0e938b83719fbb3e32a10b9"
+      },
+      {
+        "path": "pulse-kit/styles.css",
+        "bytes": 11176,
+        "sha256": "465859c24c28762151e03e3f39a44efc75573368ffcbaa7b3625e795b040cdc0"
       },
       {
         "path": "reaction.html",
@@ -13704,8 +13887,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 9897,
-        "sha256": "820ddaa6977bfcb480dfe5e2422e3b3285488ce1b01fe5b3cfe7a14a66943156"
+        "bytes": 9898,
+        "sha256": "f05d571757575205d90ed1f6dda2cf72d64ee09d33e0067444b61c9074437964"
       },
       {
         "path": "tennis/art/avatar-motions.outfit.stream.webp",
@@ -15188,8 +15371,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 609115141,
-    "version": "f939cfaa79817b93"
+    "bytes": 622624498,
+    "version": "0c4c91c31f4a9c68"
   },
   "would-you-rather": {
     "name": "Would You Rather",

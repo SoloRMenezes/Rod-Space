@@ -1,0 +1,3 @@
+MediaPipe Hand Landmarker float16, version 1. Copyright Google LLC. Apache 2.0.
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+Runtime and license in tennis/vendor/.

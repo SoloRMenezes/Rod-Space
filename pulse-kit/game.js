@@ -1,0 +1,266 @@
+import { palmCenter, HandAim, HandStrikeDetector } from './hand-input.js';
+import { createStudio } from './studio.js';
+const $ = (id) => document.getElementById(id);
+const app = $('app'), canvas = $('stage'), ctx = canvas.getContext('2d');
+const video = $('camera');
+const studio = createStudio($('studio'));
+const preview = $('preview'), previewCtx = preview.getContext('2d');
+preview.width=480;preview.height=360;
+let surfaceTargets = [];
+const intro = $('intro'), game = $('game');
+const startCameraButton = $('startCamera'), startKeyboardButton = $('startKeyboard');
+const startError = $('startError'), status = $('cameraStatus');
+const feedback = $('feedback'), beatLabel = $('beatLabel'), beatRail = $('beatRail');
+const pads = [...document.querySelectorAll('.pad')];
+const PAD = ['kick','snare','tomLow','tomHigh','hat'];
+const PATTERN = ['kick','hat','snare','hat','kick','hat','snare','hat'];
+const drumSamples = new Map();
+let samplesReady, sampleOutput;
+let audio, stream, landmarker, lastInference = 0, lastVideoTime = -1;
+let active = false, cameraOn = false, freeJam = true, score = 0, streak = 0;
+let beatStart = 0, beatIndex = 0, countInUntil = 0, lastBeat = -1;
+let width = 0, height = 0, dpr = 1, hitFlash = new Map(), particles = [];
+let smoothed = new Map(), previousTips = new Map(), hitCooldown = new Map(), hands = [];
+const wristDetector = new HandStrikeDetector();
+const handAim = new HandAim();
+let camMessage = 'Keyboard ready · 1–5 hit drums';
+
+const urls = {
+  vision: '../tennis/vendor/vision_bundle.mjs',
+  wasm: '../tennis/vendor/wasm',
+  model: 'assets/hand_landmarker.task'
+};
+
+function resize() {
+  const rect = app.getBoundingClientRect();
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = rect.width; height = rect.height;
+  canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  studio.resize(width,height);
+  surfaceTargets=studio.targets();
+  for(const p of surfaceTargets){const el=document.querySelector(`[data-pad="${p.name}"]`);Object.assign(el.style,{left:`${p.x-p.rx}px`,top:`${p.y-p.ry}px`,width:`${p.rx*2}px`,height:`${p.ry*2}px`});}
+}
+window.addEventListener('resize', resize); resize();
+
+function ensureAudio() {
+  if (!audio) {
+    audio = new (window.AudioContext || window.webkitAudioContext)({latencyHint:'interactive'});
+    const compressor=audio.createDynamicsCompressor();
+    compressor.threshold.value=-8;compressor.knee.value=6;compressor.ratio.value=5;
+    compressor.attack.value=.003;compressor.release.value=.15;
+    sampleOutput=audio.createGain();sampleOutput.gain.value=.8;
+    sampleOutput.connect(compressor);compressor.connect(audio.destination);
+    samplesReady=Promise.allSettled(PAD.map(async name=>{
+      const response=await fetch(`assets/drums/${name}.wav`);
+      if(!response.ok)throw Error(`Drum sample unavailable: ${name}`);
+      drumSamples.set(name,await audio.decodeAudioData(await response.arrayBuffer()));
+    })).then(results=>{results.forEach((result,i)=>{if(result.status==='rejected')console.warn(`Using synthesized fallback for ${PAD[i]}`,result.reason);});});
+  }
+  if (audio.state === 'suspended') audio.resume();
+}
+function noiseBuffer(duration) {
+  const buffer = audio.createBuffer(1, Math.max(1, Math.floor(audio.sampleRate * duration)), audio.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i=0;i<data.length;i++) data[i] = Math.random()*2-1;
+  return buffer;
+}
+function tone(freq, endFreq, duration, type='sine', gain=.7) {
+  const now=audio.currentTime, osc=audio.createOscillator(), amp=audio.createGain();
+  osc.type=type; osc.frequency.setValueAtTime(freq,now); osc.frequency.exponentialRampToValueAtTime(Math.max(20,endFreq),now+duration);
+  amp.gain.setValueAtTime(gain,now); amp.gain.exponentialRampToValueAtTime(.001,now+duration);
+  osc.connect(amp); amp.connect(audio.destination); osc.start(now); osc.stop(now+duration+.01);
+}
+function playSound(name) {
+  ensureAudio();
+  const buffer=drumSamples.get(name);
+  if(buffer){
+    const source=audio.createBufferSource(),gain=audio.createGain();
+    source.buffer=buffer;
+    gain.gain.value=({kick:1,snare:.85,tomLow:.9,tomHigh:.9,hat:.48})[name]||.8;
+    source.connect(gain);gain.connect(sampleOutput);
+    source.onended=()=>{source.disconnect();gain.disconnect();};
+    source.start();return;
+  }
+  if (name==='kick') tone(150,42,.22,'sine',.95);
+  else if (name==='snare') {
+    tone(190,110,.11,'triangle',.24);
+    const src=audio.createBufferSource(), filter=audio.createBiquadFilter(), amp=audio.createGain(), now=audio.currentTime;
+    src.buffer=noiseBuffer(.19); filter.type='highpass'; filter.frequency.value=900;
+    amp.gain.setValueAtTime(.58,now); amp.gain.exponentialRampToValueAtTime(.001,now+.17);
+    src.connect(filter);filter.connect(amp);amp.connect(audio.destination);src.start(now);
+  } else if (name==='tomLow') tone(130,66,.3,'sine',.78);
+  else if (name==='tomHigh') tone(220,120,.2,'sine',.68);
+  else {
+    const src=audio.createBufferSource(), filter=audio.createBiquadFilter(), amp=audio.createGain(), now=audio.currentTime;
+    src.buffer=noiseBuffer(.12);filter.type='highpass';filter.frequency.value=6500;
+    amp.gain.setValueAtTime(.44,now);amp.gain.exponentialRampToValueAtTime(.001,now+.1);
+    src.connect(filter);filter.connect(amp);amp.connect(audio.destination);src.start(now);
+  }
+}
+function padCenter(name) {
+  return surfaceTargets.find(p=>p.name===name) || {x:0,y:0,rx:1,ry:1};
+}
+function showFeedback(text, cls='') { feedback.textContent=text; feedback.className=cls; }
+function flash(name, color) {
+  const p=padCenter(name); hitFlash.set(name,performance.now()+145);
+  for(let i=0;i<9;i++) particles.push({x:p.x,y:p.y,vx:(Math.random()-.5)*190,vy:(Math.random()-.7)*190,life:.42,color});
+}
+function hit(name, source='keyboard') {
+  if(!active) return;
+  playSound(name); studio.hit(name); flash(name, getComputedStyle(document.querySelector(`[data-pad="${name}"]`)).getPropertyValue('--pad-color').trim() || '#e6b866');
+  if(freeJam) {
+    score += 10; streak++;
+    $('score').textContent=score; $('combo').textContent=streak;
+    showFeedback(source==='camera'?'Nice hit':'', 'good');
+    return;
+  }
+  if(countInUntil && performance.now()<countInUntil) { showFeedback('Count in…'); return; }
+  const beatMs=60000/96, elapsed=performance.now()-beatStart;
+  const nearest=Math.round(elapsed/beatMs), delta=Math.abs(elapsed-nearest*beatMs);
+  const step=(nearest%8+8)%8;
+  if(delta<175 && PATTERN[step]===name && nearest!==lastBeat) {
+    lastBeat=nearest; const perfect=delta<70; score+=perfect?100:60;streak++;
+    $('score').textContent=score;$('combo').textContent=streak;
+    showFeedback(perfect?'PERFECT':'GOOD',perfect?'perfect':'good');
+  } else {
+    streak=0;$('combo').textContent=0;
+    showFeedback(PATTERN[step]===name?'Too early / late':'Wrong drum', 'miss');
+  }
+}
+function setMode() {
+  freeJam=!freeJam;
+  $('modeToggle').textContent=freeJam?'Free jam':'Beat challenge';
+  $('modeToggle').setAttribute('aria-pressed',String(!freeJam));
+  score=0;streak=0;$('score').textContent='0';$('combo').textContent='0';lastBeat=-1;
+  beatStart=performance.now()+1800;countInUntil=beatStart;
+  beatLabel.textContent=freeJam?'FREE JAM':'BEAT CHALLENGE';
+  showFeedback(freeJam?'Ready when you are':'Get ready…');
+  renderRail();
+}
+function renderRail() {
+  beatRail.replaceChildren();
+  for(let i=0;i<8;i++){const node=document.createElement('i');node.dataset.step=String(i);node.title=`Beat ${i+1}: ${PATTERN[i]}`;beatRail.append(node);}
+  beatRail.style.opacity=freeJam?'.35':'1';
+}
+function updateBeat(now) {
+  if(freeJam) return;
+  const beatMs=60000/96;
+  if(now<countInUntil) { beatLabel.textContent=`BEAT CHALLENGE · ${Math.max(1,Math.ceil((countInUntil-now)/600))}`;return; }
+  beatIndex=Math.floor((now-beatStart)/beatMs)%8;
+  beatLabel.textContent='BEAT CHALLENGE';
+  [...beatRail.children].forEach((el,i)=>el.classList.toggle('active',i===beatIndex));
+  pads.forEach(el=>el.classList.toggle('active-target',el.dataset.pad===PATTERN[beatIndex]));
+  const absoluteBeat=Math.floor((now-beatStart)/beatMs);
+  if(absoluteBeat>lastBeat+1 && now>beatStart+beatMs) {
+    const missedBeat=absoluteBeat-1, step=(missedBeat%8+8)%8;
+    if(missedBeat!==lastBeat) { lastBeat=missedBeat;streak=0;$('combo').textContent='0';showFeedback(`${PAD_LABEL(PATTERN[step])} missed`,'miss'); }
+  }
+}
+function PAD_LABEL(name){return ({kick:'Kick',snare:'Snare',tomLow:'Low tom',tomHigh:'High tom',hat:'Hi-hat'})[name]||name;}
+
+pads.forEach(el=>el.addEventListener('pointerdown',e=>{e.preventDefault();hit(el.dataset.pad,'tap');}));
+$('modeToggle').addEventListener('click',setMode);
+startKeyboardButton.addEventListener('click',()=>startGame(false));
+startCameraButton.addEventListener('click',()=>startGame(true));
+$('backButton').addEventListener('click',exitGame);
+window.addEventListener('keydown',e=>{
+  if(e.repeat) return;
+  if(e.key==='Escape'&&active){exitGame();return;}
+  if(!active) return;
+  const map={'1':'kick','2':'snare','3':'tomLow','4':'tomHigh','5':'hat'};
+  if(map[e.key]){e.preventDefault();hit(map[e.key]);}
+  if(e.code==='Space'){e.preventDefault();setMode();}
+});
+
+async function startGame(withCamera) {
+  startError.hidden=true; startError.textContent=''; ensureAudio();
+  startCameraButton.disabled=true;startKeyboardButton.disabled=true;
+  const chosen=withCamera?startCameraButton:startKeyboardButton,label=chosen.textContent;
+  chosen.textContent='Loading drum sounds…';
+  await samplesReady;
+  chosen.textContent=label;startCameraButton.disabled=false;startKeyboardButton.disabled=false;
+  active=true; cameraOn=false; intro.hidden=true;game.hidden=false;freeJam=false;setMode();
+  if(withCamera){handAim.reset();wristDetector.reset(); await startCamera();} else {camMessage='Keyboard ready · 1–5 hit drums';status.textContent=camMessage;}
+}
+async function startCamera() {
+  if(!navigator.mediaDevices?.getUserMedia) {cameraFailure('This browser does not support camera access. Keyboard play is ready.');return;}
+  try {
+    status.textContent='Requesting camera…';
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+    video.srcObject=stream; await video.play(); cameraOn=true; preview.hidden=false;
+    status.textContent='Loading hand tracking…';
+    const vision=await import(urls.vision);
+    const files=await vision.FilesetResolver.forVisionTasks(urls.wasm);
+    landmarker=await vision.HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:urls.model,delegate:'GPU'},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.5});
+    status.textContent='Open hand or fist · swing your arm or flick your wrist down';camMessage=status.textContent;
+  } catch(err) {
+    if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+    cameraOn=false; preview.hidden=true;video.srcObject=null;
+    const msg=err?.name==='NotAllowedError'?'Camera permission was blocked. Keyboard play is ready.':`Camera tracking could not start. Keyboard play is ready.`;
+    cameraFailure(msg);
+  }
+}
+function cameraFailure(message){status.textContent=message;camMessage=message;showFeedback('Use keys 1–5 to play');}
+function exitGame() {
+  active=false; cameraOn=false;preview.hidden=true;studio.updateHands([]); landmarker?.close?.();landmarker=null;
+  if(stream) stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
+  intro.hidden=false;game.hidden=true;smoothed.clear();previousTips.clear();hands=[];wristDetector.reset();
+}
+
+function infer(now) {
+  if(!cameraOn||!landmarker||video.readyState<2||now-lastInference<40||video.currentTime===lastVideoTime)return;
+  lastInference=now;lastVideoTime=video.currentTime;
+  try {
+    const result=landmarker.detectForVideo(video,now);const next=[];
+    (result.landmarks||[]).forEach((points,index)=>{
+      const key=result.handednesses?.[index]?.[0]?.categoryName||String(index);
+      const prior=smoothed.get(key);const smooth=points.map((p,i)=>prior?{x:prior[i].x*.65+p.x*.35,y:prior[i].y*.65+p.y*.35,z:(prior[i].z||0)*.65+(p.z||0)*.35}:{...p});
+      smoothed.set(key,smooth);next.push({key,points:smooth,worldX:handAim.update(key,smooth)});
+    });
+    hands=next;
+    studio.updateHands(hands);
+    const present=new Set(next.map(h=>h.key));
+    for(const key of previousTips.keys())if(!present.has(key))previousTips.delete(key);
+    detectHits(now);
+  } catch(e) { console.warn('Hand tracking frame failed',e); }
+}
+function landmarkXY(p) {
+  return {x:(1-p.x)*width,y:p.y*height};
+}
+function detectHits(now) {
+  for(const hand of hands){
+    if(!wristDetector.update(hand.key,hand.points,now))continue;
+    const x=hand.worldX;
+    const index=Math.max(0,Math.min(4,Math.round(x/1.8+2)));
+    const target=PAD[index];
+    studio.strikeHand(hand.key,target);
+    hit(target,'camera');
+  }
+}
+function drawPreview() {
+  if(!cameraOn||video.readyState<2)return;
+  const w=preview.width,h=preview.height;
+  previewCtx.save();previewCtx.translate(w,0);previewCtx.scale(-1,1);
+  previewCtx.drawImage(video,0,0,w,h);previewCtx.restore();
+  for(const hand of hands){
+    const color=hand===hands[0]?'#79e5ee':'#f3bb70';
+    previewCtx.strokeStyle=color;previewCtx.fillStyle=color;previewCtx.lineWidth=4;
+    const links=[[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[17,0]];
+    for(const indices of links){previewCtx.beginPath();indices.forEach((index,i)=>{const p=hand.points[index],x=(1-p.x)*w,y=p.y*h;i?previewCtx.lineTo(x,y):previewCtx.moveTo(x,y);});previewCtx.stroke();}
+    const palm=palmCenter(hand.points);
+    previewCtx.beginPath();previewCtx.arc((1-palm.x)*w,palm.y*h,8,0,Math.PI*2);previewCtx.fill();
+  }
+}
+function draw(now) {
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+  studio.render(now);
+  drawPreview();
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){const dt=1/60;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;ctx.globalAlpha=Math.max(0,p.life/.42);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+  for(const [name,until] of hitFlash){if(until<now)hitFlash.delete(name);}
+  pads.forEach(el=>el.classList.toggle('hit',hitFlash.has(el.dataset.pad)));
+  if(active){infer(now);updateBeat(now);}
+  requestAnimationFrame(draw);
+}
+renderRail();requestAnimationFrame(draw);

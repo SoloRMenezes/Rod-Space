@@ -1,0 +1,34 @@
+{
+  "library": "Virtuosity Drums",
+  "authors": "Versilian Studios and Karoryfer Samples",
+  "license": "CC0-1.0",
+  "source": "https://versilian-studios.com/virtuosity-drums/",
+  "processing": "Mono 44.1kHz PCM16, leading silence trimmed, maximum 3 seconds, peak normalized to 85%",
+  "samples": {
+    "kick": {
+      "file": "kick.wav",
+      "source": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/master/Samples/mid/kick/mid_kick_snoff_vl4_rr1.flac",
+      "duration": 3.0
+    },
+    "snare": {
+      "file": "snare.wav",
+      "source": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/master/Samples/mid/snare/mid_snare_center_vl12.flac",
+      "duration": 1.5705215419501133
+    },
+    "tomLow": {
+      "file": "tomLow.wav",
+      "source": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/master/Samples/mid/ltom/mid_ltom_center_vl12.flac",
+      "duration": 3.0
+    },
+    "tomHigh": {
+      "file": "tomHigh.wav",
+      "source": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/master/Samples/mid/htom/mid_htom_center_vl12.flac",
+      "duration": 1.7994331065759637
+    },
+    "hat": {
+      "file": "hat.wav",
+      "source": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/master/Samples/mid/hh/mid_hh_closed_vl4_rr1.flac",
+      "duration": 0.7722448979591837
+    }
+  }
+}
