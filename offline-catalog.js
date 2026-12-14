@@ -19191,8 +19191,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "orbit-boss.html",
-        "bytes": 185032,
-        "sha256": "661151dfd6051dff80aa5695442f011403f936d576d42b528fd3179938c17c51"
+        "bytes": 185015,
+        "sha256": "c001ad047be5f5287834f443bbb1577931205c7f0904960e5200c07780ae943c"
       },
       {
         "path": "rod-space-account.js",
@@ -19210,8 +19210,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 264231,
-    "version": "dae52ff4a2e7f368"
+    "bytes": 264214,
+    "version": "bfc8008f25c007ee"
   },
   "pac-man-3d": {
     "name": "Pac-Man 3D",
