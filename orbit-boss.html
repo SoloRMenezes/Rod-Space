@@ -323,28 +323,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .boss-actions{display:grid;gap:8px;min-width:170px}
 .boss-actions #fightBoss{width:100%}
 #changeDifficulty{font-size:12px;min-height:38px;padding:8px 12px;color:#b9cad7;background:transparent}
-#difficultyView[hidden]{display:none}
-.difficulty-mode .orbit-heading>div:last-child,.difficulty-mode #hangarTabs,.difficulty-mode #bossView,.difficulty-mode #hangarView,.difficulty-mode #upgradesView{display:none!important}
-#difficultyView{max-width:900px;margin:clamp(20px,7vh,86px) auto 0;padding:0 12px}
-.difficulty-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
-.difficulty-back{min-width:150px}
-.difficulty-boss{display:flex;align-items:baseline;gap:10px;color:#aebfcd;font:13px system-ui,sans-serif}
-.difficulty-boss strong{font-size:17px;color:#eff8ff}
-.difficulty-kicker{color:#8fa4b4;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
 .difficulty-heading{margin:0 0 8px;font:750 clamp(28px,4vw,42px)/1.05 system-ui,sans-serif;color:#eaf6ff;letter-spacing:-.04em}
 .difficulty-copy{margin:0 0 26px;color:#acbdc9;font:15px/1.5 system-ui,sans-serif}
-.difficulty-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.difficulty-choice{position:relative;min-height:198px;padding:19px 18px 17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;background:#0b1520;border:1px solid #344d63;color:#edfaff;cursor:pointer;border-radius:5px;transition:background .15s,border-color .15s,transform .15s}
-.difficulty-choice:hover{border-color:#81bec8;background:#10202c}
-.difficulty-choice:focus-visible{outline:2px solid #a5f5ff;outline-offset:3px}
-.difficulty-choice:active{filter:brightness(.85)}
-.difficulty-choice[aria-pressed=true]{border-color:#84e8f2;background:#10232d;box-shadow:inset 0 0 0 1px #84e8f2}
-.difficulty-choice strong{font:700 18px/1.2 system-ui,sans-serif}
-.difficulty-lives{font:800 clamp(42px,5vw,58px)/.95 system-ui,sans-serif;color:#a5f5ff;letter-spacing:-.05em}
 .difficulty-note{font:12px/1.4 system-ui,sans-serif;color:#acbdc9}
-.difficulty-last{position:absolute;right:13px;top:14px;color:#a5f5ff;font:700 10px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.difficulty-last:empty{display:none}
-.difficulty-hint{margin:18px 0 0;color:#9eb2c0;font:12px/1.5 system-ui,sans-serif}
 #scoreView[hidden]{display:none}
 #scoreView{max-width:760px;margin:12px auto 0;font-family:system-ui,sans-serif}
 .run-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
@@ -365,7 +346,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 #scoreBack{margin-top:20px}
 @media(max-width:600px){.run-results{grid-template-columns:repeat(2,minmax(0,1fr))}.score-entry form{flex-direction:column}.leaderboard{font-size:12px}.leaderboard th,.leaderboard td{padding:8px 4px}}
 @media(prefers-reduced-motion:reduce){.menu-action,.skill-graph{transition:none!important}.menu-screen .skill-node:hover .skill-symbol{transform:none}}
-@media(max-width:600px){#difficultyView{margin:16px auto 0;padding:0}.difficulty-topline{align-items:flex-start;flex-direction:column;margin-bottom:25px}.difficulty-options{grid-template-columns:1fr;gap:8px}.difficulty-choice{min-height:100px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 14px;padding:14px 16px}.difficulty-choice strong{grid-column:1;grid-row:1}.difficulty-lives{grid-column:2;grid-row:1/3}.difficulty-note{grid-column:1;grid-row:2}.difficulty-last{right:12px;top:8px}}
 </style>
 </head>
 <body>
@@ -394,17 +374,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <div class="hangar-top"><div class="hangar-preview"><h2 class="hangar-title" id="shipTitle"></h2><canvas id="shipPreview" width="480" height="270" aria-hidden="true"></canvas><div id="shipStats"></div><h3 class="paint-heading">Paint shop</h3><div id="paintOptions" aria-label="Ship paint"></div><button id="paintAction" class="menu-action primary"></button></div><div><h2 class="hangar-title">Fleet</h2><div id="shipList"></div><button id="fleetAction" class="menu-action primary"></button></div></div>
     </section><section id="upgradesView" hidden aria-label="Upgrade tree">
       <div id="upgradeTree"></div>
-    </section>
-    <section id="difficultyView" hidden aria-labelledby="difficultyHeading">
-      <div class="difficulty-topline"><button id="difficultyBack" class="menu-action difficulty-back" type="button">← Back</button><div class="difficulty-boss"><span class="difficulty-kicker">Starting</span><strong id="difficultyBossName"></strong></div></div>
-      <h2 id="difficultyHeading" class="difficulty-heading">Choose your difficulty</h2>
-      <p class="difficulty-copy">Choose your starting lives for this run.</p>
-      <div class="difficulty-options">
-        <button class="difficulty-choice" type="button" data-difficulty="easy" aria-label="Easy, start with 5 lives"><span class="difficulty-last"></span><strong>Easy</strong><span class="difficulty-lives">5</span><span class="difficulty-note">Lives · forgiving run</span></button>
-        <button class="difficulty-choice" type="button" data-difficulty="normal" aria-label="Normal, start with 3 lives"><span class="difficulty-last"></span><strong>Normal</strong><span class="difficulty-lives">3</span><span class="difficulty-note">Lives · standard run</span></button>
-        <button class="difficulty-choice" type="button" data-difficulty="hardcore" aria-label="Hardcore, start with 1 life"><span class="difficulty-last"></span><strong>Hardcore</strong><span class="difficulty-lives">1</span><span class="difficulty-note">Life · no second chances</span></button>
-      </div>
-      <p class="difficulty-hint">Press Space to start with your last choice. Select a card to start at that difficulty.</p>
     </section>
     <section id="scoreView" hidden aria-labelledby="scoreHeading">
       <h2 id="scoreHeading" class="difficulty-heading">High scores</h2>
@@ -1093,7 +1062,7 @@ function signatureAttack(px,py){
     }
 }
 
-let keyLocked = false, lives=1, invincible=0, runDifficulty="normal", pendingRun=null;
+let keyLocked = false, lives=1, invincible=0, runDifficulty="normal";
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const hud={hp:document.getElementById("hp-bar"),lvl:document.getElementById("lvl"),lives:document.getElementById("scr"),pattern:document.getElementById("pattern")};
 const hudCache={hp:-1,lvl:-1,lives:-1,pattern:""};
@@ -1153,8 +1122,8 @@ function openScores(result=null){
     if(result){summary.textContent="Checking the online top 10…";stats.replaceChildren();[["Score",result.score.toLocaleString()],["Time",formatRunTime(result.time)],["Level",String(result.level)],["Salvage won",result.salvage.toLocaleString()]].forEach(([label,value])=>{const cell=document.createElement("div"),small=document.createElement("small"),strong=document.createElement("strong");small.textContent=label;strong.textContent=value;cell.append(small,strong);stats.append(cell)})}
     document.getElementById("scoreHeading").textContent=result?(state.won?"Boss rush cleared":"Run over"):"High scores";
     document.getElementById("scoresTab").setAttribute("aria-pressed","true");document.getElementById("bossTab").setAttribute("aria-pressed","false");document.getElementById("hangarTab").setAttribute("aria-pressed","false");document.getElementById("upgradeTab").setAttribute("aria-pressed","false");
-    for(const id of ["bossView","hangarView","upgradesView","difficultyView"])document.getElementById(id).hidden=true;
-    document.getElementById("scoreView").hidden=false;menu.classList.add("menu-screen");menu.classList.remove("tree-mode","difficulty-mode");renderScores();menu.scrollTop=0;
+    for(const id of ["bossView","hangarView","upgradesView"])document.getElementById(id).hidden=true;
+    document.getElementById("scoreView").hidden=false;menu.classList.add("menu-screen");menu.classList.remove("tree-mode");renderScores();menu.scrollTop=0;
     refreshOnlineScores().then(()=>{if(!result)return;scorePending=scoresOnline&&qualifiesScore(result);summary.textContent=scorePending?"This run reached the online top 10. Add a name for the leaderboard.":scoresOnline?(state.won?"Boss rush cleared! This run did not make the online top 10.":"Run over. This run did not make the online top 10."):"Online leaderboard unavailable. Your run stats are shown; score was not submitted.";entry.hidden=!scorePending;if(scorePending)document.getElementById("scoreName").focus({preventScroll:true})});
     if(scorePending)document.getElementById("scoreName").focus({preventScroll:true});else document.getElementById("scoreBack").focus({preventScroll:true});
 }
@@ -1207,23 +1176,9 @@ function setMenu(open){
 const DIFFICULTIES=Object.freeze({easy:{label:"Easy",lives:5},normal:{label:"Normal",lives:3},hardcore:{label:"Hardcore",lives:1}});
 const LAST_DIFFICULTY_KEY="orbitBoss.lastDifficulty.v1";
 let lastDifficulty=(()=>{try{const saved=localStorage.getItem(LAST_DIFFICULTY_KEY);return DIFFICULTIES[saved]?saved:"normal"}catch{return"normal"}})();
-function saveLastDifficulty(id){if(!DIFFICULTIES[id])return;lastDifficulty=id;try{localStorage.setItem(LAST_DIFFICULTY_KEY,id)}catch{};document.getElementById("changeDifficulty").textContent=`Difficulty: ${DIFFICULTIES[id].label}`;document.querySelectorAll("[data-difficulty]").forEach(button=>{const selected=button.dataset.difficulty===id;button.setAttribute("aria-pressed",String(selected));button.querySelector(".difficulty-last").textContent=selected?"Last used":""})}
+function saveLastDifficulty(id){if(!DIFFICULTIES[id])return;lastDifficulty=id;try{localStorage.setItem(LAST_DIFFICULTY_KEY,id)}catch{};const button=document.getElementById("changeDifficulty");button.textContent=`Difficulty: ${DIFFICULTIES[id].label}`;button.setAttribute("aria-label",`Change difficulty. Current: ${DIFFICULTIES[id].label}. Click or press Enter to cycle.`)}
 saveLastDifficulty(lastDifficulty);
-function showDifficulty(bossId,mode){
-    if(!progressReady||!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId))return false;
-    pendingRun={bossId,mode};message.hidden=true;showMenuTab("boss");
-    document.getElementById("difficultyBossName").textContent=BOSS_TYPES[bossId-1][0];
-    document.getElementById("difficultyView").hidden=false;menu.classList.add("difficulty-mode");menu.scrollTop=0;saveLastDifficulty(lastDifficulty);
-    document.querySelector(`[data-difficulty="${lastDifficulty}"]`).focus({preventScroll:true});return true;
-}
-function cancelDifficulty(){
-    pendingRun=null;menu.classList.remove("difficulty-mode");document.getElementById("difficultyView").hidden=true;
-    showMenuTab("boss");message.hidden=!message.textContent;document.getElementById("fightBoss").focus({preventScroll:true});
-}
-function chooseDifficulty(id){
-    if(!pendingRun||!DIFFICULTIES[id])return false;
-    const next={...pendingRun,difficulty:id};pendingRun=null;saveLastDifficulty(id);return startRun(next.bossId,next.mode,next.difficulty);
-}
+function cycleDifficulty(){const options=Object.keys(DIFFICULTIES),index=options.indexOf(lastDifficulty);saveLastDifficulty(options[(index+1)%options.length]);}
 function startRun(bossId=selectedBoss,mode="endless",difficultyId=lastDifficulty){
     if(!progressReady||!Number.isInteger(bossId)||bossId<1||bossId>BOSS_TYPES.length||!bossUnlocked(bossId)||!DIFFICULTIES[difficultyId])return false;
     saveLastDifficulty(difficultyId);
@@ -1243,13 +1198,11 @@ function openMenu(text="",paused=false){
 }
 function handleInteraction(){
     if(state.running){turnShip();return;}
-    if(menu.classList.contains("hidden"))showDifficulty(runStart,runMode);
+    if(menu.classList.contains("hidden"))startRun(runStart,runMode,lastDifficulty);
 }
-document.getElementById("playCampaign").addEventListener("click",()=>showDifficulty(1,"campaign"));
+document.getElementById("playCampaign").addEventListener("click",()=>startRun(1,"campaign",lastDifficulty));
 document.getElementById("fightBoss").addEventListener("click",()=>startRun(selectedBoss,"endless",lastDifficulty));
-document.getElementById("changeDifficulty").addEventListener("click",()=>showDifficulty(selectedBoss,"endless"));
-document.getElementById("difficultyBack").addEventListener("click",cancelDifficulty);
-document.querySelectorAll("[data-difficulty]").forEach(button=>button.addEventListener("click",()=>chooseDifficulty(button.dataset.difficulty)));
+document.getElementById("changeDifficulty").addEventListener("click",cycleDifficulty);
 resume.addEventListener("click",()=>{if(canResume){canResume=false;state.running=true;setMenu(false);}});
 menuButton.addEventListener("click",()=>openMenu("",true));
 function togglePause(){
@@ -1259,14 +1212,16 @@ function togglePause(){
 document.getElementById("pauseGame").addEventListener("click",togglePause);
 addEventListener("keydown",e=>{
     if(e.code==="KeyP"){if(!e.repeat&&(state.running||canResume)){e.preventDefault();togglePause();}return;}
-    if(e.code==="Escape"&&menu.classList.contains("difficulty-mode")){e.preventDefault();cancelDifficulty();return;}
     if(e.code==="Escape"&&state.running){e.preventDefault();openMenu("",true);return;}
     if(e.code!=="Space"&&e.code!=="Enter")return;
-    if(e.code==="Space"&&!state.running&&e.target instanceof Element&&e.target.id==="fightBoss"){
-        e.preventDefault();if(!keyLocked){keyLocked=true;showDifficulty(selectedBoss,"endless");}return;
+    if(!state.running&&e.target instanceof Element){
+        const choice=e.target.closest(".boss-choice");
+        if(choice&&Number(choice.dataset.level)!==selectedBoss)return;
+        const control=e.target.closest("button,input,select");
+        if(e.code==="Enter"&&control?.id==="changeDifficulty")return;
+        if(control&&!choice&&!['fightBoss','changeDifficulty'].includes(control.id))return;
     }
-    if(!state.running&&e.target instanceof Element&&e.target.closest("button,input,select"))return;
-    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else if(menu.classList.contains("difficulty-mode")){chooseDifficulty(lastDifficulty);}else if(!menu.classList.contains("hidden")){showDifficulty(selectedBoss,"endless");}else if(canResume)togglePause();else showDifficulty(runStart,runMode);}
+    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else if(!menu.classList.contains("hidden")&&!document.getElementById("bossView").hidden)startRun(selectedBoss,"endless",lastDifficulty);else if(canResume)togglePause();else startRun(runStart,runMode,lastDifficulty);}
 });
 addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")keyLocked=false;});
 canvas.addEventListener("pointerdown",handleInteraction);
@@ -2123,7 +2078,6 @@ function renderHangar(){
 }
 function showMenuTab(tab){
     tab=tab===true?"hangar":tab===false?"boss":tab;
-    menu.classList.remove("difficulty-mode");document.getElementById("difficultyView").hidden=true;
     document.getElementById("scoreView").hidden=tab!=="scores";
     for(const [key,view,button] of [["boss","bossView","bossTab"],["hangar","hangarView","hangarTab"],["upgrade","upgradesView","upgradeTab"],["scores","scoreView","scoresTab"]]){
         document.getElementById(view).hidden=key!==tab;document.getElementById(button).setAttribute("aria-pressed",String(key===tab));
