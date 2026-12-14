@@ -434,7 +434,7 @@ const BOSS_TYPES=[
  ["Comet","Accelerating projectiles that close gaps",12,5,.17],
  ["Gatekeeper","A rotating ring with a narrow safe opening",245,12,-.14],
  ["Rupture","Alternates a ring, spiral, pincer and splitting burst",305,10,.22],
- ["Sporeheart","The original boss returns with its full attack arsenal",282,6,.12]
+ ["OG Boss","The original one-eyed spore creature from before the boss roster",282,6,.12]
 ];
 const bossPatternId=id=>id===21?1:id;
 const bossType=()=>BOSS_TYPES[state.bossId-1]||BOSS_TYPES[0];
@@ -1153,7 +1153,7 @@ document.getElementById("scoreForm").addEventListener("submit",event=>{event.pre
 document.getElementById("scoreBack").addEventListener("click",()=>{runResult=null;showMenuTab("boss");document.getElementById("fightBoss").focus({preventScroll:true})});
 const bestLevels=(()=>{try{const v=JSON.parse(localStorage.getItem("orbitBoss.bestLevels.v1")||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}})();
 let guestProgress=JSON.parse(JSON.stringify({...progress,bestLevels}));
-function bossUnlocked(id){return id===1||Number(bestLevels[id-1]||0)>=19;}
+function bossUnlocked(id){return id===1||id===21||Number(bestLevels[id-1]||0)>=19;}
 function recordClear(){
     const id=state.bossId;
     bestLevels[id]=Math.max(Number(bestLevels[id])||0,state.lvl);
@@ -1560,7 +1560,7 @@ function line(ctx,points,color,width=1){
     ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
 }
 function drawBoss(renderContext=ctx,id=state.bossId,radius=boss.r,cx=state.cx,cy=state.cy,preview=false){
-    const c=renderContext,patternId=bossPatternId(id),t=preview?.25:state.time,h=BOSS_TYPES[id-1][2],hurt=preview?0:clamp(1-boss.hp/boss.maxHp,0,1);
+    const c=renderContext,patternId=bossPatternId(id),t=preview?.25:state.time,h=id===21?282+(preview?0:clamp(1-boss.hp/boss.maxHp,0,1))*48:BOSS_TYPES[id-1][2],hurt=preview?0:clamp(1-boss.hp/boss.maxHp,0,1);
     const spin=t*BOSS_TYPES[id-1][4],aim=preview?-.35:player.ang;
     const dark=`hsl(${h},45%,12%)`,mid=`hsl(${h},55%,34%)`,light=`hsl(${h+18},80%,67%)`,hot=`hsl(${h+42},90%,78%)`;
     c.save();c.translate(cx,cy);c.scale(radius,radius);c.lineJoin="round";c.lineCap="round";
@@ -1630,7 +1630,25 @@ function drawBoss(renderContext=ctx,id=state.bossId,radius=boss.r,cx=state.cx,cy
         repeat(n,i=>{c.beginPath();c.moveTo(.12,0);c.bezierCurveTo(.32,.08,.42,-.19,r,Math.sin(i*3)*.10);
           c.strokeStyle=`hsla(${h+48},65%,71%,.38)`;c.lineWidth=.019;c.stroke();disk(r,Math.sin(i*3)*.10,.033,.027,hot,null);},.2);
     }
-    switch(patternId){
+    if(id===21){
+        // Original single-boss artwork from before the roster update.
+        const pulse=1+Math.sin(t*3.2)*.045;
+        for(let i=0;i<7;i++){
+            const a=i*.91+.25*Math.sin(i*2.7),reach=1.28+(i%3)*.12,sway=Math.sin(t*2.1+i*1.8)*.25;
+            c.strokeStyle=`hsla(${h+18},80%,55%,${.28+i*.025})`;c.lineWidth=(7-i*.35)/radius;
+            c.beginPath();c.moveTo(Math.cos(a)*.55,Math.sin(a)*.55);
+            c.bezierCurveTo(Math.cos(a)*.9-Math.sin(a)*sway,Math.sin(a)*.9+Math.cos(a)*sway,Math.cos(a)*reach+Math.sin(a)*sway,Math.sin(a)*reach-Math.cos(a)*sway,Math.cos(a)*reach,Math.sin(a)*reach);c.stroke();
+            c.fillStyle=`hsl(${h+35},85%,62%)`;c.beginPath();c.arc(Math.cos(a)*reach,Math.sin(a)*reach,2.4/radius,0,TAU);c.fill();
+        }
+        const blob=(size,phase)=>{c.beginPath();for(let i=0;i<=32;i++){const a=i/32*TAU,r=size*(1+.085*Math.sin(a*5+t*2.4+phase)+.045*Math.sin(a*3-t*1.7));i?c.lineTo(Math.cos(a)*r,Math.sin(a)*r):c.moveTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath()};
+        c.shadowColor=`hsl(${h},90%,55%)`;c.shadowBlur=(preview?6:22)/radius;
+        blob(pulse,0);c.fillStyle=`hsl(${h},46%,20%)`;c.fill();c.strokeStyle=`hsl(${h+28},92%,63%)`;c.lineWidth=2.5/radius;c.stroke();
+        blob(.72,1.8);c.fillStyle=`hsla(${h+22},75%,38%,.5)`;c.fill();c.shadowBlur=0;
+        for(let i=0;i<8;i++){const a=i*2.23+.3,r=.4+.25*Math.sin(i*4.1);c.fillStyle=`hsla(${h+55},90%,70%,${.18+(i%3)*.08})`;c.beginPath();c.arc(Math.cos(a)*r,Math.sin(a)*r,(2+i%3)/radius,0,TAU);c.fill()}
+        const blink=preview?1:Math.max(.08,Math.min(1,Math.sin(t*.78+1)*18+17));
+        c.save();c.rotate(aim);c.scale(1,blink);c.fillStyle="#d7ffc4";c.beginPath();c.ellipse(.18,0,.34,.21,0,0,TAU);c.fill();
+        c.fillStyle="#20102e";c.beginPath();c.arc(.27,0,.13,0,TAU);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(.31,-.05,.035,0,TAU);c.fill();c.restore();
+    }else switch(patternId){
       case 1: { // Pulsating spore anemone
         c.scale(1+Math.sin(t*2.4)*.035,1-Math.sin(t*2.4)*.025);
         repeat(9,i=>{limb([[.36,0],[.73,-.28],[1.14,.36],[1.40,.08]],.13,i*.8);
