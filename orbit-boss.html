@@ -580,6 +580,7 @@ function difficulty(level=state.lvl){
       speed:Math.min(1.20,.87+d*.012),interval:Math.max(2.85,3.55-d*.023),
       grace:Math.max(.65,1.05-d*.014),shieldGrace:1.25,beam:1,density:0};
 }
+const originalBossHp=level=>18+Math.min(Math.max(1,Math.floor(level)||1)*6,42);
 const ATTACK_NAMES=[
  ["Spore burst","Drifting seed fans","Germinating pods","Orbit infections","Spore bloom"],
  ["Broken halo","Counter-turning gates","Rotating barriers","False openings","Double halo"],
@@ -1278,7 +1279,7 @@ function shuffledAttackOrder(level){
 }
 function initLevel(preserveEnemyShots=false){
     boss.attackOrder=shuffledAttackOrder(state.lvl);boss.attackCursor=0;boss.lastStage=-1;boss.openingPhase=Math.random()*TAU;
-    boss.maxHp=difficulty().hp;boss.hp=boss.maxHp;boss.volley=0;
+    boss.maxHp=state.bossId===21?originalBossHp(state.lvl):difficulty().hp;boss.hp=boss.maxHp;boss.volley=0;
     boss.pendingMajor=null;attackQueue.length=0;
     if(preserveEnemyShots){
         for(let i=bullets.length-1;i>=0;i--)if(bullets[i].p)bullets.splice(i,1);
@@ -2145,7 +2146,8 @@ function renderPreview(canvas,level){
 }
 function selectBoss(level){
     selectedBoss=level;const info=BOSS_TYPES[level-1];
-    document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / "+BOSS_TYPES.length+" · Best cleared: "+(Number(bestLevels[level])||0)+" · "+Math.round(24*(1+(level-1)*.23+Math.pow(level-1,2)*.012))+" starting HP";
+    const startingHp=level===21?originalBossHp(1):Math.round(24*(1+(level-1)*.23+Math.pow(level-1,2)*.012));
+    document.getElementById("bossNumber").textContent="BOSS "+String(level).padStart(2,"0")+" / "+BOSS_TYPES.length+" · Best cleared: "+(Number(bestLevels[level])||0)+" · "+startingHp+" starting HP";
     document.getElementById("bossName").textContent=info[0];
     const available=bossUnlocked(level),fight=document.getElementById("fightBoss");
     fight.disabled=!available||!progressReady;
