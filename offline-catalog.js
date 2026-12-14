@@ -1,4 +1,92 @@
 self.OFFLINE_CATALOG = {
+  "small-magic": {
+    "name": "Small Magic",
+    "page": "small-magic/index.html",
+    "files": [
+      {
+        "path": "assets/vendor/three.core.min.js",
+        "bytes": 385386,
+        "sha256": "05b2609338c76cd65daf74f3ac515bc9a5045e1b3b33edc07d8c9bd55250fa90"
+      },
+      {
+        "path": "assets/vendor/three.module.min.js",
+        "bytes": 365552,
+        "sha256": "86bcee248b64f44bcfc23c331ae74619061957d59cab040171dcb6fb5900beb6"
+      },
+      {
+        "path": "pulse-kit/assets/hand_landmarker.task",
+        "bytes": 7819105,
+        "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+      },
+      {
+        "path": "small-magic/assets/ara-forest-trail.glb",
+        "bytes": 19238940,
+        "sha256": "11487d8bbcaeebbf763c0ab3af966c118bd196de48bf590ca02c37e74b22b95a"
+      },
+      {
+        "path": "small-magic/assets/three-addons/loaders/GLTFLoader.js",
+        "bytes": 114959,
+        "sha256": "97642d720f16cc9a0c9844934198e4d0c023bea8e89576d0f7545d03b2d103d2"
+      },
+      {
+        "path": "small-magic/assets/three-addons/utils/BufferGeometryUtils.js",
+        "bytes": 37621,
+        "sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595"
+      },
+      {
+        "path": "small-magic/assets/three-addons/utils/SkeletonUtils.js",
+        "bytes": 11535,
+        "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f"
+      },
+      {
+        "path": "small-magic/assets/witch.glb",
+        "bytes": 15902240,
+        "sha256": "bd177a0d3e1758867fe907f94d8b50dd4f10bf97fc2d24e00ccde6d16663f5eb"
+      },
+      {
+        "path": "small-magic/game.js",
+        "bytes": 45480,
+        "sha256": "3e0b8dd4776e96e85ae8a537d00d7936b71e420cfd09315f4bddd748da757312"
+      },
+      {
+        "path": "small-magic/index.html",
+        "bytes": 7589,
+        "sha256": "690cc5849d80af63320add174e05b42b69aa4ac07016f0c03db45e6fa6bf8eef"
+      },
+      {
+        "path": "small-magic/styles.css",
+        "bytes": 12824,
+        "sha256": "63d772b01982561b8551198e4fcec56ca44035cc40fa607af4f9eaa4eb980b9b"
+      },
+      {
+        "path": "tennis/vendor/vision_bundle.mjs",
+        "bytes": 137809,
+        "sha256": "3252b10e0fd26c4095e4b6ee545c1c898120b3a3813388ecd4876abe6f1399a9"
+      },
+      {
+        "path": "tennis/vendor/wasm/vision_wasm_internal.js",
+        "bytes": 204284,
+        "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+      },
+      {
+        "path": "tennis/vendor/wasm/vision_wasm_internal.wasm",
+        "bytes": 9574032,
+        "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+      },
+      {
+        "path": "tennis/vendor/wasm/vision_wasm_nosimd_internal.js",
+        "bytes": 204137,
+        "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+      },
+      {
+        "path": "tennis/vendor/wasm/vision_wasm_nosimd_internal.wasm",
+        "bytes": 9448638,
+        "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+      }
+    ],
+    "bytes": 63510131,
+    "version": "9681e7c09d96d6f3"
+  },
   "pulse-kit": {
     "name": "Pulse Kit",
     "page": "pulse-kit/index.html",
@@ -13563,7 +13651,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "offline-catalog.js",
         "bytes": 711673,
-        "sha256": "eb755bd006cbee8be4acbe0c97e9f9e16f0ec4f0ea3fd26601a94503cef47a57"
+        "sha256": "02268dde6ba880e4895a6feaa73dba5719c21212c8172ae7ec7c44b598420c14"
       },
       {
         "path": "offline.js",
@@ -13887,8 +13975,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "sw.js",
-        "bytes": 9898,
-        "sha256": "f05d571757575205d90ed1f6dda2cf72d64ee09d33e0067444b61c9074437964"
+        "bytes": 9900,
+        "sha256": "c2dba431024dc805599cbf0bb44dac3476628a7687206a12c9d3672455103615"
       },
       {
         "path": "tennis/art/avatar-motions.outfit.stream.webp",
@@ -15371,8 +15459,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 622624498,
-    "version": "0c4c91c31f4a9c68"
+    "bytes": 622624500,
+    "version": "a845fda4dab0320e"
   },
   "would-you-rather": {
     "name": "Would You Rather",

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101510">
+  <title>Small Magic</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"../assets/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <main id="game" aria-label="Small Magic">
+    <canvas id="world" aria-label="A low-poly meadow"></canvas>
+    <div class="wash"></div>
+
+    <section id="title" class="title-panel">
+      <div class="wordmark">SMALL MAGIC</div>
+      <p class="subtitle">a duel of wizards</p>
+      <nav class="mode-menu" aria-label="Game modes">
+        <button data-mode="handcasting" class="selected">Hand casting <small>✦ WEBCAM</small></button>
+        <button data-page="friend">Play a friend</button>
+        <button data-page="controls">Controls</button>
+        <button data-page="settings">Settings</button>
+      </nav>
+      <p id="modeStatus" class="study-note">Arrows move · Enter chooses · Esc goes back</p>
+      <section id="menuPage" class="menu-page" aria-live="polite" hidden>
+        <small id="pageEyebrow" class="eyebrow">SMALL MAGIC</small><h2 id="pageTitle"></h2>
+        <div id="pageContent"></div><button id="pageBack" class="page-back">← Back</button>
+      </section>
+    </section>
+
+    <header id="hud" class="hud" hidden>
+      <div id="hudRight" class="hud-right">
+        <button id="reset">R <span>RESET</span></button>
+        <button id="controlsFromPause">Tab <span>CONTROLS</span></button>
+        <span id="fps" class="fps">60 FPS</span>
+      </div>
+      <div class="hud-actions">
+        <button id="cameraToggle" title="Start camera">Start camera</button>
+        <button id="pause" aria-label="Pause">Ⅱ</button>
+      </div>
+    </header>
+
+    <section id="spellbar" class="spellbar" aria-label="Hand gestures" hidden>
+      <button data-spell="cleave" class="spell active" title="Point · Cleave"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 37 37 10M13 18 18 13M30 35l5-5"/><path class="icon-accent" d="m28 10 10-1-1 10"/></svg><small>POINT</small></button>
+      <button data-spell="zeus" class="spell" title="Fist up · Zeus's Spear"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 5 13 26h10l-2 17 15-24H25z"/></svg><small>FIST UP</small></button>
+      <button data-spell="explosion" class="spell" title="Fist low · Explosion"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="6"/><path d="m24 4 3.2 12.5L37 8l-4.3 12.1L46 18l-10.4 7.1L46 32l-13.3-2.1L37 42l-9.8-8.5L24 46l-3.2-12.5L11 42l4.3-12.1L2 32l10.4-7.1L2 18l13.3 2.1L11 8l9.8 8.5z"/></svg><small>FIST LOW</small></button>
+      <button data-spell="zenith" class="spell" title="Open hand up · Zenith"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9.2 9.2l5 5M33.8 33.8l5 5m0-29.6-5 5m-19.6 19.6-5 5"/><path class="icon-accent" d="M24 13v-8m-4 4 4-4 4 4"/></svg><small>OPEN HAND UP</small></button>
+      <button data-spell="vermilion" class="spell" title="Flick · Vermilion"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c7-13 13 13 20 0s13 13 17 0"/><path class="icon-accent" d="M11 17c5-7 10-7 15 0m3-8 9 2-5 8"/></svg><small>FLICK</small></button>
+      <button data-spell="gaze" class="spell" title="Two fingers · Gaze"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="7"/><circle class="icon-accent" cx="24" cy="24" r="2"/><path d="M24 2v5M24 41v5M2 24h5M41 24h5"/></svg><small>TWO FINGERS</small></button>
+      <p id="spellName">POINT</p>
+    </section>
+
+    <div id="aimReticle" class="aim-reticle" aria-hidden="true" hidden><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/><path d="M24 1v10M24 37v10M1 24h10M37 24h10M8 8l7 7m18 18 7 7m0-32-7 7M15 33l-7 7"/></svg><i></i></div>
+    <div id="prompt" class="prompt" aria-live="polite" hidden>Hold a hand up</div>
+    <div id="controlsHint" class="controls-hint" hidden>W A S D Move · Mouse Look · Space Jump · Shift Dash where you move; hold to sprint · Q Drop in the air · R Reset the meadow · Tab Controls · P Pause</div>
+    <div id="touchPad" class="touch-pad" aria-label="Movement controls" hidden>
+      <button data-key="KeyW" aria-label="Move forward">↑</button><span></span><span></span>
+      <button data-key="KeyA" aria-label="Move left">←</button><button data-key="KeyS" aria-label="Move backward">↓</button><button data-key="KeyD" aria-label="Move right">→</button>
+    </div>
+    <video id="camera" playsinline autoplay muted hidden></video>
+    <canvas id="handViz" class="hand-viz" width="320" height="240" hidden></canvas>
+
+    <dialog id="controlsDialog">
+      <button class="close" data-close aria-label="Close controls">×</button>
+      <small class="eyebrow">CAST WITH A HAND HELD UP TO YOUR CAMERA</small>
+      <h2>Controls</h2>
+      <div class="keys">
+        <span><b>W A S D</b> Move</span><span><b>Mouse</b> Look</span>
+        <span><b>1–6</b> Cast spells</span><span><b>Mouse click</b> Cast selected spell</span>
+        <span><b>Right-drag</b> Look in the embedded preview</span><span><b>Left-drag</b> Draw Cleave</span>
+        <span><b>Space</b> Jump</span><span><b>Shift</b> Dash in your movement direction; hold to sprint</span>
+        <span><b>Space + Shift</b> Upward dash</span><span><b>Q</b> Drop, in the air</span>
+        <span><b>R</b> Reset the meadow</span>
+        <span><b>Tab</b> Controls</span><span><b>P / Esc</b> Pause</span>
+      </div>
+      <div class="spell-guide">
+        <article><b>POINT · CLEAVE</b><span>Point → pinch, drag and let go to cut</span></article>
+        <article><b>FIST UP · ZEUS’S SPEAR</b><span>Fist held up → tilt to aim → throw</span></article>
+        <article><b>FIST LOW · EXPLOSION</b><span>Fist held low → open your hand</span></article>
+        <article><b>OPEN HAND UP · ZENITH</b><span>Raise an open hand</span></article>
+        <article><b>FLICK · VERMILION</b><span>Flick your hand</span></article>
+        <article><b>TWO FINGERS · GAZE</b><span>Two fingers up → aim → make a fist</span></article>
+      </div>
+      <p class="study-note">The camera picture stays on this computer.</p>
+    </dialog>
+
+    <dialog id="pauseDialog" class="small-dialog">
+      <small class="eyebrow">TAKE A BREATH</small><h2>Paused</h2>
+      <button id="resume" class="primary">Resume</button>
+      <button id="resetFromPause" class="primary">Reset the meadow</button>
+      <button id="controlsFromPauseDialog">Controls</button>
+    </dialog>
+
+    <dialog id="beginDialog" class="small-dialog">
+      <small class="eyebrow">SMALL MAGIC</small><h2>Click to begin</h2>
+      <p>Cast with a hand held up to your camera. The camera picture stays on this computer.</p>
+      <button id="beginCasting" class="primary">Begin hand casting</button>
+      <button data-close>Back to menu</button>
+    </dialog>
+
+    <dialog id="cameraDialog" class="small-dialog">
+      <small class="eyebrow">OPTIONAL INPUT</small><h2>Start camera?</h2>
+      <p>Hand tracking runs in this browser. Camera frames stay on your device.</p>
+      <button id="cameraStart" class="primary">Allow camera</button>
+      <button data-close>Not now</button>
+      <p id="cameraStatus" class="study-note">Camera stays off until you choose Allow camera.</p>
+    </dialog>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

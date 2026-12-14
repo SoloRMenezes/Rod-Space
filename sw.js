@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261214-pulsekit');
-const SHELL = 'rod-shell-2ab9f8b7fb929f8c';
+importScripts('./offline-catalog.js?v=20261214-smallmagic');
+const SHELL = 'rod-shell-5789d52ac07e1976';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
