@@ -1265,7 +1265,7 @@ addEventListener("keydown",e=>{
         e.preventDefault();if(!keyLocked){keyLocked=true;showDifficulty(selectedBoss,"endless");}return;
     }
     if(!state.running&&e.target instanceof Element&&e.target.closest("button,input,select"))return;
-    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else if(menu.classList.contains("difficulty-mode")){chooseDifficulty(lastDifficulty);}else if(!menu.classList.contains("hidden")&&e.target===document.body){showDifficulty(selectedBoss,"endless");}else if(canResume)togglePause();else if(menu.classList.contains("hidden"))showDifficulty(runStart,runMode);}
+    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else if(menu.classList.contains("difficulty-mode")){chooseDifficulty(lastDifficulty);}else if(!menu.classList.contains("hidden")){showDifficulty(selectedBoss,"endless");}else if(canResume)togglePause();else showDifficulty(runStart,runMode);}
 });
 addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")keyLocked=false;});
 canvas.addEventListener("pointerdown",handleInteraction);
