@@ -1261,8 +1261,11 @@ addEventListener("keydown",e=>{
     if(e.code==="Escape"&&menu.classList.contains("difficulty-mode")){e.preventDefault();cancelDifficulty();return;}
     if(e.code==="Escape"&&state.running){e.preventDefault();openMenu("",true);return;}
     if(e.code!=="Space"&&e.code!=="Enter")return;
+    if(e.code==="Space"&&!state.running&&e.target instanceof Element&&e.target.id==="fightBoss"){
+        e.preventDefault();if(!keyLocked){keyLocked=true;showDifficulty(selectedBoss,"endless");}return;
+    }
     if(!state.running&&e.target instanceof Element&&e.target.closest("button,input,select"))return;
-    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running){if(e.code==="Space")openMenu("",true);else handleInteraction();}else if(menu.classList.contains("difficulty-mode")){chooseDifficulty(lastDifficulty);}else if(!menu.classList.contains("hidden")&&e.target===document.body){startRun(selectedBoss,"endless",lastDifficulty);}else if(canResume)togglePause();else if(menu.classList.contains("hidden"))showDifficulty(runStart,runMode);}
+    if(!keyLocked){e.preventDefault();keyLocked=true;if(state.running)handleInteraction();else if(menu.classList.contains("difficulty-mode")){chooseDifficulty(lastDifficulty);}else if(!menu.classList.contains("hidden")&&e.target===document.body){showDifficulty(selectedBoss,"endless");}else if(canResume)togglePause();else if(menu.classList.contains("hidden"))showDifficulty(runStart,runMode);}
 });
 addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")keyLocked=false;});
 canvas.addEventListener("pointerdown",handleInteraction);
