@@ -19,9 +19,11 @@
   const mapQuery = document.querySelector("#mapQuery"), mapStatus = document.querySelector("#mapStatus"), mapResults = document.querySelector("#mapResults");
   const selectedMapPanel = document.querySelector("#selectedMap"), selectedMapName = document.querySelector("#selectedMapName"), mapDifficulty = document.querySelector("#mapDifficulty");
   const clearMapButton = document.querySelector("#clearMap");
+  const keyboardButton = document.querySelector("#keyboardButton");
+  const PRACTICE_TRACK_URL = new URL("audio/practice-run.mp3", document.baseURI).href;
   const BPM = 105, BEAT = 60 / BPM, SPACING = BEAT * 2, TRAVEL = 19 / 6, LEAD_IN = 6 * BEAT, NOTE_COUNT = 22, DURATION = LEAD_IN + NOTE_COUNT * SPACING + 1;
   const MAP_LEAD_IN = TRAVEL + .85;
-  const state = { running:false, ended:false, disposed:false, cameraAttempt:0, songStarted:false, pausedElapsed:0, lastPoseAt:0, landmarker:null, stream:null, visionRaf:0, gameRaf:0, lastInference:0, lastFrame:-1, hands:[], targets:[], score:0, combo:0, bestCombo:0, hits:0, effects:[], misses:0, startedAt:0, audio:null, audioStartAt:0, nextMusicBeat:0, wakeLock:null, songTime:0, mode:"song", lastPoke:[0,0], selectedMap:null, loadedMap:null, loadedMapKey:"", mapCursor:0, mapSearchAbort:null, mapSearchTimer:0, audioSource:null, loadingMap:false, loadAbort:null };
+  const state = { running:false, ended:false, disposed:false, cameraAttempt:0, songStarted:false, pausedElapsed:0, lastPoseAt:0, landmarker:null, stream:null, visionRaf:0, gameRaf:0, lastInference:0, lastFrame:-1, hands:[], targets:[], score:0, combo:0, bestCombo:0, hits:0, effects:[], misses:0, startedAt:0, audio:null, audioStartAt:0, nextMusicBeat:0, wakeLock:null, songTime:0, mode:"song", lastPoke:[0,0], selectedMap:null, loadedMap:null, loadedMapKey:"", mapCursor:0, mapSearchAbort:null, mapSearchTimer:0, audioSource:null, loadingMap:false, loadAbort:null, inputMode:"camera", practiceBuffer:null, practiceLoad:null, keysDown:new Set(), keyCombo:{0:"",1:""}, keyboardSaber:[{x:-1.1,y:1.15,angle:.3,at:-9},{x:1.1,y:1.15,angle:-.3,at:-9}] };
 
   const T = window.THREE, canvas = document.querySelector("#stage");
   if(!T||!Core){setFeedback("This game could not load. Return to Game Yard and try again.");cameraButton.disabled=true;return;}
@@ -51,7 +53,7 @@
     const strikeLine=new T.Mesh(new T.BoxGeometry(6.6,.025,.045),materials.white);
     strikeLine.position.set(0,.01,Core.STRIKE_Z);scene.add(strikeLine);
     sabers = [makeSaber(materials.cyan),makeSaber(materials.pink)];
-    sabers.forEach(s=>{scene.add(s.group);stage.sabers.push(s);});
+    sabers.forEach((s,i)=>{s.group.position.set(i===0?-1.1:1.1,1.15,Core.STRIKE_Z);s.group.rotation.z=i===0?.3:-.3;scene.add(s.group);stage.sabers.push(s);});
     new ResizeObserver(resize).observe(canvas); resize();
     document.addEventListener("visibilitychange",()=>{ if(document.hidden && (state.running||state.stream)) pauseGame("Game paused while this tab was hidden."); else if(!document.hidden) render(); });
     canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();pauseGame("Graphics paused. Return to this tab to reconnect.");});
@@ -182,9 +184,9 @@
   function onSlash(hand,direction,now,sweep){
     if(!state.running)return;
     const elapsed=(now-state.startedAt)/1000;
-    const best=Core.findTarget(state.targets,{hand,direction,time:elapsed,...sweep});
+    const best=Core.findTarget(state.targets,{hand,direction,time:elapsed,matchDirection:state.inputMode==="keyboard",...sweep});
     // Empty swings do not add misses: each uncut note is counted once when it passes.
-    if(!best){setFeedback("Swing through the block at the saber line");return false;}
+    if(!best){setFeedback(state.inputMode==="keyboard"?"Press the arrow's direction as it crosses the line — cyan: W A S D · pink: arrow keys":"Swing through the block at the saber line");return false;}
     const outcome=Core.judgeTarget(best,{hand,direction,time:elapsed});
     best.scored=true;if(outcome==="hit")spawnCut(best,elapsed);removeTargetVisual(best);
     if(outcome==="hit"){
@@ -220,20 +222,41 @@
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error("Audio is unavailable");
     state.audio ||= new AC();return state.audio.resume();
   }
+  async function loadPracticeTrack(){
+    if(state.practiceBuffer)return state.practiceBuffer;
+    if(!state.practiceLoad)state.practiceLoad=(async()=>{
+      const response=await fetch(PRACTICE_TRACK_URL);
+      if(!response.ok)throw new Error("The built-in track could not load.");
+      const data=await response.arrayBuffer();
+      state.practiceBuffer=await state.audio.decodeAudioData(data);
+      return state.practiceBuffer;
+    })().catch(error=>{state.practiceLoad=null;throw error;});
+    return state.practiceLoad;
+  }
   function stopTrack(){if(state.audioSource){try{state.audioSource.stop();}catch{}state.audioSource.disconnect();state.audioSource=null;}}
+  function isMapRun(){return state.mode==="song"&&!!state.loadedMap&&!!state.selectedMap&&state.loadedMapKey===mapKey();}
+  function isBuiltInTrack(){return state.mode==="song"&&!state.selectedMap&&!!state.practiceBuffer;}
   function startTrack(elapsed=0){
-    if(!state.loadedMap||!state.audio)return;
-    stopTrack();const source=state.audio.createBufferSource();source.buffer=state.loadedMap.audio;source.connect(state.audio.destination);
-    const untilStart=Math.max(0,MAP_LEAD_IN-elapsed),offset=Math.max(0,elapsed-MAP_LEAD_IN);
-    if(offset>=source.buffer.duration)return;
-    source.start(state.audio.currentTime+untilStart,offset);state.audioSource=source;
+    const mapRun=!!(state.loadedMap&&state.selectedMap&&state.loadedMapKey===mapKey());
+    const buffer=mapRun?state.loadedMap.audio:state.practiceBuffer;
+    if(!buffer||!state.audio)return;
+    stopTrack();const source=state.audio.createBufferSource();source.buffer=buffer;source.connect(state.audio.destination);
+    if(mapRun){
+      const untilStart=Math.max(0,MAP_LEAD_IN-elapsed),offset=Math.max(0,elapsed-MAP_LEAD_IN);
+      if(offset>=source.buffer.duration)return;
+      source.start(state.audio.currentTime+untilStart,offset);
+    }else{
+      if(elapsed>=source.buffer.duration)return;
+      source.start(state.audio.currentTime,elapsed);
+    }
+    state.audioSource=source;
   }
   function playTone(freq,duration=.12,type="sine",when=0){
     if(!state.audio)return;const ctx=state.audio,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,ctx.currentTime+when);gain.gain.exponentialRampToValueAtTime(.07,ctx.currentTime+when+.012);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+when+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+when);osc.stop(ctx.currentTime+when+duration+.02);
   }
   function musicBeat(beat,when=0){const root=[110,98,123,82][Math.floor(beat/4)%4];playTone(root,.2,"triangle",when);playTone(root*2,.14,"sine",when+.02);playTone(880,.035,"square",when);if(beat%4===0)playTone(55,.17,"sine",when);else if(beat%4===2)playTone(146,.09,"square",when);}
   function scheduleMusic(){
-    if(!state.running||!state.audio||(state.mode==="song"&&state.loadedMap&&state.selectedMap&&state.loadedMapKey===mapKey()))return;
+    if(!state.running||!state.audio||isMapRun()||isBuiltInTrack())return;
     const elapsed=(performance.now()-state.startedAt)/1000,now=state.audio.currentTime;
     const dueBeat=Math.ceil(Math.max(0,elapsed)/BEAT);
     state.nextMusicBeat=Math.max(state.nextMusicBeat,dueBeat);
@@ -243,7 +266,8 @@
     }
   }
   async function startSong(){
-    if(!state.stream||!state.hands.length||!state.hands.every(h=>h.ready))return;
+    if(state.inputMode!=="keyboard"&&(!state.stream||!state.hands.length||!state.hands.every(h=>h.ready)))return;
+    if(state.loadingMap)return;
     if(state.mode==="song"&&state.selectedMap&&state.loadedMapKey!==mapKey()){
       if(state.loadingMap)return;state.loadingMap=true;startButton.disabled=true;startButton.textContent="Loading song map…";cameraCopy.textContent="Downloading the map and audio directly from BeatSaver…";setFeedback("Loading BeatSaver map");
       const key=mapKey(),attempt=state.cameraAttempt,controller=new AbortController();
@@ -251,7 +275,7 @@
       try{
         await ensureAudio();
         const loaded=await BeatSaver.load(state.selectedMap,mapDifficulty.value,state.audio,controller.signal);
-        if(controller!==state.loadAbort||state.disposed||attempt!==state.cameraAttempt||key!==mapKey()||!state.stream)return;
+        if(controller!==state.loadAbort||state.disposed||attempt!==state.cameraAttempt||key!==mapKey()||(state.inputMode!=="keyboard"&&!state.stream))return;
         state.loadedMap=loaded;state.loadedMapKey=key;
       }
       catch(error){
@@ -259,21 +283,25 @@
         if(error.name!=="AbortError"){state.loadedMap=null;cameraCopy.textContent=error.message||"Could not load this BeatSaver map.";startButton.textContent="Try map again";mapStatus.textContent=error.message||"Could not load the map.";}
         return;
       }finally{
-        if(controller===state.loadAbort){state.loadAbort=null;state.loadingMap=false;startButton.disabled=!state.stream;}
+        if(controller===state.loadAbort){state.loadAbort=null;state.loadingMap=false;startButton.disabled=state.inputMode!=="keyboard"&&!state.stream;}
       }
     }
     const resume=state.songStarted&&!state.ended;
-    state.running=true;state.startedAt=performance.now()-(resume?state.pausedElapsed*1000:0);state.songTime=resume?state.pausedElapsed:0;state.hands.forEach(h=>{h.px=null;h.py=null;h.stroke.reset();});
+    state.running=true;state.startedAt=performance.now()-(resume?state.pausedElapsed*1000:0);state.songTime=resume?state.pausedElapsed:0;state.hands.forEach(h=>{h.px=null;h.py=null;h.stroke.reset();});state.keysDown.clear();state.keyCombo={0:"",1:""};
     if(!resume){state.targets.forEach(removeTargetVisual);state.targets=[];state.mapCursor=0;clearEffects();state.score=0;state.combo=0;state.bestCombo=0;state.hits=0;state.misses=0;setText("#score",0);setText("#combo",0);setText("#misses",0);state.songStarted=true;}
-    state.ended=false;document.querySelector("#runResult").hidden=true;startButton.hidden=true;cameraButton.hidden=true;pauseButton.disabled=false;dialog.close();retryButton.hidden=true;preview.hidden=false;
+    state.ended=false;document.querySelector("#runResult").hidden=true;startButton.hidden=true;cameraButton.hidden=true;keyboardButton.hidden=true;pauseButton.disabled=false;dialog.close();retryButton.hidden=true;preview.hidden=state.inputMode!=="camera";
     try {
       await ensureAudio();if(!state.running)return;
+      if(state.mode==="song"&&!state.selectedMap&&!state.practiceBuffer){try{await loadPracticeTrack();}catch(error){console.warn(error.message);}if(!state.running)return;}
       const elapsed=(performance.now()-state.startedAt)/1000;
-      if(state.mode==="song"&&state.loadedMap&&state.loadedMapKey===mapKey())startTrack(elapsed);
+      clearInterval(state.songTimer);state.songTimer=0;
+      if(isMapRun()||isBuiltInTrack())startTrack(elapsed);
       else {state.audioStartAt=state.audio.currentTime-elapsed;state.nextMusicBeat=Math.ceil(Math.max(0,elapsed)/BEAT);scheduleMusic();state.songTimer=window.setInterval(scheduleMusic,25);}
-    } catch { pauseGame("Audio is unavailable. Enable browser audio, then reconnect to resume.");return; }
+    } catch { pauseGame("Audio is unavailable. Enable browser audio, then try again.");return; }
     if(navigator.wakeLock?.request)navigator.wakeLock.request("screen").then(lock=>{if(state.running&&!document.hidden)state.wakeLock=lock;else lock.release().catch(()=>{});}).catch(()=>{});
-    setFeedback(state.loadedMap?`${state.loadedMap.title} · ${state.loadedMap.artist}`:"Follow the arrows. Cyan is your left hand; pink is your right.");
+    if(state.loadedMap)setFeedback(`${state.loadedMap.title} · ${state.loadedMap.artist}`);
+    else if(isBuiltInTrack())setFeedback("Practice Run · 105 BPM — follow the arrows. "+ (state.inputMode==="keyboard"?"Cyan is W A S D; pink is the arrow keys.":"Cyan is your left hand; pink is your right."));
+    else setFeedback("Follow the arrows. Cyan is your left hand; pink is your right.");
     state.gameRaf=requestAnimationFrame(animate);
   }
   function animate(now){
@@ -285,13 +313,14 @@
     else {const desired=Math.min(NOTE_COUNT,Math.max(0,Math.floor((elapsed-lead+travel)/spacing)));while(state.targets.length<desired&&state.targets.length<24)makeTarget(state.targets.length);}
     for(const t of state.targets){if(t.scored)continue;t.mesh.position.z=Core.noteZ(t.time,elapsed,travel);t.arrow.position.copy(t.mesh.position);t.arrow.position.z+=.34;if(elapsed>t.time+Core.HIT_WINDOW){t.scored=true;removeTargetVisual(t);state.combo=0;state.misses++;setText("#combo",0);setText("#misses",state.misses);setFeedback("Missed beat — stay with the rhythm");}}
     const duration=mapRun?MAP_LEAD_IN+Math.max(state.loadedMap.duration,state.loadedMap.chart.at(-1)?.time||0)+1:(state.mode==="test"?30:DURATION);
+    if(state.inputMode==="keyboard")animateKeyboardSabers(elapsed);
     updateEffects(elapsed);
     const progress=document.querySelector("#songProgress");progress.max=duration;progress.value=Math.min(elapsed,duration);
     if(elapsed>=duration){finishSong();return;}
     state.gameRaf=requestAnimationFrame(animate);
     renderer.render(scene,camera);
   }
-  function finishSong(){state.running=false;state.ended=true;state.songStarted=false;state.pausedElapsed=0;stopTrack();cancelAnimationFrame(state.gameRaf);clearInterval(state.songTimer);pauseButton.disabled=true;stopCamera();cameraButton.hidden=false;cameraButton.disabled=false;cameraButton.textContent="Reconnect camera";setFeedback(`Run complete · ${state.score} points · ${state.misses} misses`);document.querySelector("#runResult").hidden=false;document.querySelector("#runResult").textContent=`${state.hits} cuts · ${Math.round(state.hits/Math.max(1,state.hits+state.misses)*100)}% hit rate · best combo ${state.bestCombo}`;dialog.showModal();document.querySelector("#title").textContent="Run it back?";document.querySelector("#copy").textContent=state.mode==="song"&&state.loadedMap?`${state.loadedMap.title} · ${state.loadedMap.mapper}. Try again and beat your score.`:"The track is yours. Try to beat your score and keep the combo alive.";startButton.hidden=false;startButton.disabled=true;startButton.textContent=state.mode==="test"?"Run test again":"Play again";}
+  function finishSong(){state.running=false;state.ended=true;state.songStarted=false;state.pausedElapsed=0;stopTrack();cancelAnimationFrame(state.gameRaf);clearInterval(state.songTimer);pauseButton.disabled=true;state.keysDown.clear();state.keyCombo={0:"",1:""};stopCamera();if(state.inputMode==="keyboard"){cameraButton.hidden=true;keyboardButton.hidden=true;}else{cameraButton.hidden=false;cameraButton.disabled=false;cameraButton.textContent="Reconnect camera";}setFeedback(`Run complete · ${state.score} points · ${state.misses} misses`);document.querySelector("#runResult").hidden=false;document.querySelector("#runResult").textContent=`${state.hits} cuts · ${Math.round(state.hits/Math.max(1,state.hits+state.misses)*100)}% hit rate · best combo ${state.bestCombo}`;dialog.showModal();document.querySelector("#title").textContent="Run it back?";document.querySelector("#copy").textContent=state.mode==="song"&&state.loadedMap?`${state.loadedMap.title} · ${state.loadedMap.mapper}. Try again and beat your score.`:state.inputMode==="keyboard"?"Nice run. Play again and beat your score — no camera needed.":"The track is yours. Try to beat your score and keep the combo alive.";startButton.hidden=false;startButton.disabled=state.inputMode!=="keyboard";startButton.textContent=state.mode==="test"?"Run test again":"Play again";}
 
   function cancelMapLoad(){const controller=state.loadAbort;state.loadAbort=null;state.loadingMap=false;controller?.abort();}
   async function stopCamera(){state.cameraAttempt++;cancelMapLoad();cancelAnimationFrame(state.visionRaf);state.visionRaf=0;try{state.landmarker?.close();}catch{}state.landmarker=null;if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null;}video.pause();video.srcObject=null;preview.hidden=true;if(state.wakeLock){state.wakeLock.release().catch(()=>{});state.wakeLock=null;}}
@@ -300,7 +329,7 @@
     if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)cameraCopy.textContent="Camera access needs HTTPS or the installed Mac app. Reopen Game Yard, then try again.";
     else if(error?.name==="NotAllowedError"||error?.name==="SecurityError")cameraCopy.textContent="Camera access was blocked. Allow the camera in this site’s permissions, then try again.";
     else cameraCopy.textContent="The camera could not start. Check that it is connected and try again.";
-    showSetup("Camera paused.","Your camera is off. Check the message below, then try again.");setFeedback("Camera is off");
+    keyboardButton.hidden=false;showSetup("Camera paused.","Your camera is off. Check the message below, then try again — or play with your keyboard instead.");setFeedback("Camera is off");
   }
   async function startCamera(){
     if(state.stream||state.disposed)return;
@@ -319,16 +348,97 @@
   }
   async function pauseGame(message="Paused. Your camera is off."){
     if(state.running){state.pausedElapsed=(performance.now()-state.startedAt)/1000;state.songStarted=true;}
-    state.running=false;stopTrack();cancelAnimationFrame(state.gameRaf);clearInterval(state.songTimer);pauseButton.disabled=true;await stopCamera();cameraButton.hidden=false;cameraButton.disabled=false;cameraButton.textContent="Reconnect camera";startButton.hidden=true;startButton.disabled=true;showSetup("Take a breath.",message);cameraCopy.textContent="The camera has stopped. Reconnect it to continue.";setFeedback("Paused · camera off");
+    state.running=false;stopTrack();cancelAnimationFrame(state.gameRaf);clearInterval(state.songTimer);pauseButton.disabled=true;state.keysDown.clear();state.keyCombo={0:"",1:""};await stopCamera();
+    if(state.inputMode==="keyboard"){
+      cameraButton.hidden=true;keyboardButton.hidden=true;showSetup("Take a breath.",message==="Paused. Your camera is off."||message.startsWith("Game paused")?"The run is paused and your score is kept. Resume when you're ready.":message);
+      cameraCopy.textContent="No camera needed — your keyboard controls are ready. Resume to continue the song.";
+      setFeedback("Paused");updateStartButton();
+    }else{
+      cameraButton.hidden=false;cameraButton.disabled=false;cameraButton.textContent="Reconnect camera";keyboardButton.hidden=false;startButton.hidden=true;startButton.disabled=true;showSetup("Take a breath.",message);cameraCopy.textContent="The camera has stopped. Reconnect it to continue, or switch to keyboard play.";setFeedback("Paused · camera off");
+    }
   }
 
+  function updateStartButton(){
+    if(state.disposed||state.inputMode!=="keyboard")return;
+    startButton.hidden=false;startButton.disabled=state.loadingMap;
+    startButton.textContent=state.loadingMap?"Loading song map…":state.mode==="test"?(state.ended?"Run test again":"Start test"):state.ended?"Play again":state.songStarted?"Resume song":"Start song";
+  }
+  function useKeyboard(){
+    if(state.disposed)return;
+    state.inputMode="keyboard";
+    document.body.classList.add("keyboard-mode");
+    stopCamera();
+    readyLabel.dataset.ready="true";readyLabel.textContent="Keyboard mode — no camera needed";
+    cameraButton.hidden=true;keyboardButton.hidden=true;
+    cameraCopy.textContent="Cyan left saber: W A S D · Pink right saber: arrow keys · Hold two keys for diagonals. Press the block's arrow direction just as it crosses the strike line.";
+    setFeedback("Keyboard play ready");
+    updateStartButton();
+    if(!dialog.open)dialog.showModal();
+  }
+  const HAND_KEYS=[["KeyW","KeyS","KeyA","KeyD"],["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"]];
+  function keyDirection(hand){
+    const [up,down,left,right]=HAND_KEYS[hand],keys=state.keysDown;
+    const v=(keys.has(up)?1:0)-(keys.has(down)?1:0),h=(keys.has(right)?1:0)-(keys.has(left)?1:0);
+    if(v>0)return h>0?"up-right":h<0?"up-left":"up";
+    if(v<0)return h>0?"down-right":h<0?"down-left":"down";
+    return h>0?"right":h<0?"left":"";
+  }
+  function handForKey(code){
+    if(HAND_KEYS[0].includes(code))return 0;
+    if(HAND_KEYS[1].includes(code))return 1;
+    return -1;
+  }
+  function keyboardSlash(hand,direction){
+    if(!state.running)return;
+    const now=performance.now(),elapsed=(now-state.startedAt)/1000;
+    const best=Core.findTarget(state.targets,{hand,direction,time:elapsed,matchDirection:true});
+    const angle=Core.ANGLES[direction]??(hand===0?.3:-.3);
+    if(best&&best.mesh)state.keyboardSaber[hand]={x:best.x,y:best.y,angle,at:elapsed};
+    else state.keyboardSaber[hand]={x:(hand===0?-1.1:1.1)+(Math.random()-.5)*.5,y:1.9,angle,at:elapsed};
+    onSlash(hand,direction,now,null);
+  }
+  function onKeyDown(event){
+    if(event.repeat)return;
+    if(state.running&&state.inputMode==="keyboard"){
+      if(event.code==="Escape"||event.code==="KeyP"){event.preventDefault();pauseGame("The run is paused and your score is kept. Resume when you're ready.");return;}
+      if(event.code==="KeyR"&&state.ended)return;
+    }
+    if(state.inputMode!=="keyboard"||!state.running)return;
+    const hand=handForKey(event.code);
+    if(hand<0)return;
+    event.preventDefault();
+    state.keysDown.add(event.code);
+    const direction=keyDirection(hand);
+    if(direction&&direction!==state.keyCombo[hand]){state.keyCombo[hand]=direction;if(state.audio&&state.audio.state==="suspended")state.audio.resume().catch(()=>{});keyboardSlash(hand,direction);}
+  }
+  function onKeyUp(event){
+    const hand=handForKey(event.code);
+    if(hand<0)return;
+    state.keysDown.delete(event.code);
+    state.keyCombo[hand]=keyDirection(hand);
+  }
+  function animateKeyboardSabers(elapsed){
+    for(let i=0;i<2;i++){
+      const saber=stage.sabers[i],kb=state.keyboardSaber[i];if(!saber)continue;
+      const homeX=i===0?-1.1:1.1,age=elapsed-kb.at,k=age<0||age>.34?0:Math.sin(Math.min(1,age/.34)*Math.PI);
+      const strength=Math.min(1,1-Math.pow(1-k,2));
+      const tx=homeX+(kb.x-homeX)*strength,ty=1.15+(kb.y-1.15)*strength,ta=(i===0?.3:-.3)+((kb.angle-(i===0?.3:-.3))*strength);
+      saber.group.position.x+=(tx-saber.group.position.x)*.55;
+      saber.group.position.y+=(ty-saber.group.position.y)*.55;
+      saber.group.rotation.z+=(ta-saber.group.rotation.z)*.55;
+    }
+  }
   cameraButton.addEventListener("click",startCamera);
+  keyboardButton.addEventListener("click",useKeyboard);
+  window.addEventListener("keydown",onKeyDown);
+  window.addEventListener("keyup",onKeyUp);
+  window.addEventListener("blur",()=>{state.keysDown.clear();state.keyCombo={0:"",1:""};});
   mapBrowse.addEventListener("click",()=>{mapBrowser.hidden=!mapBrowser.hidden;mapBrowse.textContent=mapBrowser.hidden?"Browse songs":"Hide songs";if(!mapBrowser.hidden&&!mapResults.childElementCount)searchMaps();});
   mapSearch.addEventListener("submit",event=>{event.preventDefault();searchMaps(mapQuery.value);});
   mapQuery.addEventListener("input",()=>{clearTimeout(state.mapSearchTimer);state.mapSearchTimer=setTimeout(()=>searchMaps(mapQuery.value),350);});
   mapDifficulty.addEventListener("change",()=>{cancelMapLoad();state.loadedMap=null;state.loadedMapKey="";state.songStarted=false;state.pausedElapsed=0;});
   clearMapButton.addEventListener("click",()=>{cancelMapLoad();state.selectedMap=null;state.loadedMap=null;state.loadedMapKey="";state.songStarted=false;state.pausedElapsed=0;state.targets.forEach(removeTargetVisual);state.targets=[];displaySelectedMap();for(const item of mapResults.querySelectorAll(".map-result"))item.setAttribute("aria-pressed","false");mapStatus.textContent="Map cleared. Rhythm run uses the built-in practice track.";});
-  for(const button of document.querySelectorAll("[data-game-mode]"))button.addEventListener("click",()=>{if(state.loadingMap)return;state.songStarted=false;state.pausedElapsed=0;state.mode=button.dataset.gameMode;for(const choice of document.querySelectorAll("[data-game-mode]"))choice.setAttribute("aria-pressed",String(choice===button));document.querySelector("#title").textContent=state.mode==="test"?"Test your swings.":"Get in frame.";document.querySelector("#copy").textContent=state.mode==="test"?"Try eight arrow directions and glowing dots. Swing for arrows; poke forward through a dot from any angle.":"Stand back so your shoulders and hands fit in view. Hold both hands near your chest while the camera calibrates.";});
+  for(const button of document.querySelectorAll("[data-game-mode]"))button.addEventListener("click",()=>{if(state.loadingMap)return;state.songStarted=false;state.pausedElapsed=0;state.mode=button.dataset.gameMode;for(const choice of document.querySelectorAll("[data-game-mode]"))choice.setAttribute("aria-pressed",String(choice===button));const keyMode=state.inputMode==="keyboard";document.querySelector("#title").textContent=state.mode==="test"?(keyMode?"Test your swings.":"Test your swings."):keyMode?"Ready when you are.":"Get in frame.";document.querySelector("#copy").textContent=state.mode==="test"?(keyMode?"Try eight arrow directions and glowing dots. Press the matching direction for arrows; any direction works for a dot — cyan is W A S D, pink is the arrow keys.":"Try eight arrow directions and glowing dots. Swing for arrows; poke forward through a dot from any angle."):keyMode?"Rhythm run is ready on your keyboard. Optionally pick a BeatSaver map, then start. Cyan left saber: W A S D. Pink right saber: arrow keys.":"Stand back so your shoulders and hands fit in view. Hold both hands near your chest while the camera calibrates.";updateStartButton();});
   startButton.addEventListener("click",startSong);
   pauseButton.addEventListener("click",()=>pauseGame());
   retryButton.addEventListener("click",startCamera);

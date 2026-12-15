@@ -5,7 +5,7 @@ export function createStudio(canvas) {
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type=THREE.PCFShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   const scene=new THREE.Scene();scene.background=new THREE.Color('#161b21');scene.fog=new THREE.Fog('#161b21',12,28);
   const camera=new THREE.PerspectiveCamera(43,1,.1,60);

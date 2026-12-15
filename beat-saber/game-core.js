@@ -43,7 +43,8 @@
       const d=Math.abs(target.time-input.time);
       if(target.scored||target.hand!==input.hand||d>HIT_WINDOW||d>=delta)continue;
       if(input.direction==='poke'&&target.kind!=='dot')continue;
-      if(!sweepHits(target,input.from,input.to))continue;
+      if(input.matchDirection&&target.kind!=='dot'&&target.direction!==input.direction)continue;
+      if(input.from&&input.to&&!sweepHits(target,input.from,input.to))continue;
       best=target;delta=d;
     }
     return best;

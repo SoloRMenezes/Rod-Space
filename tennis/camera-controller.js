@@ -25,6 +25,7 @@
   const pauseButton = document.getElementById("pauseButton");
   const performanceReadout = document.getElementById("performanceReadout");
   const retryCameraButton = document.getElementById("retryCameraButton");
+  const keyboardButton = document.getElementById("keyboardButton");
 
   const slots = {
     1: createSlot(1),
@@ -49,6 +50,9 @@
   let requestingCamera = false;
   let lastVideoTime = -1;
   let screenLock = null;
+  let inputMode = "camera";
+  let keyboardPaused = false;
+  const keyboardKeys = new Set();
   async function keepScreenAwake() {
     try {
       const lock = await navigator.wakeLock?.request("screen");
@@ -293,7 +297,14 @@
     return ready;
   }
 
+  function keyboardHelp() {
+    return mode === "match"
+      ? "P1: WASD + Space or F (or click) · P2: arrows + Enter or /"
+      : "Move: A/D or arrows, W/S step in/out · Swing: Space, F or click the court";
+  }
+
   function getActiveHint() {
+    if (inputMode === "keyboard") return keyboardHelp();
     if (mode === "practice") return "Reach from your chest to move. Swing when the ball is close.";
     if (game.phase === "awaiting_serve") return game.score.server === 1 ? "Player 1 serves. Make a quick arm swing." : "Player 2 serves. Make a quick arm swing.";
     return "Reach from your chest to move. Swing when the ball is close.";
@@ -417,6 +428,9 @@
     cameraButton.hidden = false;
     cameraButton.textContent = "Try camera again";
     startGameButton.hidden = true;
+    keyboardButton.hidden = false;
+    keyboardButton.disabled = false;
+    keyboardButton.textContent = "Play with keyboard & mouse — no camera";
     if (window.__rodSpaceMacApp && (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia)) {
       cameraMessage.textContent = "Quit Rod Space and reopen the updated app. Then choose Start camera.";
     } else if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
@@ -516,6 +530,10 @@
 
   function startGame() {
     if (!requiredSlots.every((slot) => slots[slot].present)) return;
+    inputMode = "camera";
+    keyboardPaused = false;
+    keyboardKeys.clear();
+    document.body?.classList.remove("keyboard-mode");
     window.TennisAudio?.ensureContext?.();
     game.setMode(mode === "practice" ? "practice" : "pvp");
     game.setTargetGames(mode === "practice" ? 99999 : 3);
@@ -534,6 +552,82 @@
     setHint(getActiveHint());
   }
 
+  function startKeyboardGame() {
+    if (inputMode === "keyboard" && keyboardPaused && gameStarted) {
+      keyboardPaused = false;
+      activeGame = true;
+      keyboardKeys.clear();
+      pauseButton.disabled = false;
+      if (dialog.open) dialog.close();
+      keepScreenAwake();
+      game.startLoop();
+      setHint(getActiveHint());
+      return;
+    }
+    inputMode = "keyboard";
+    keyboardPaused = false;
+    keyboardKeys.clear();
+    gameStarted = false;
+    game.stopLoop();
+    stopCamera();
+    document.body.classList.add("keyboard-mode");
+    window.TennisAudio?.ensureContext?.();
+    game.setTargetGames(mode === "practice" ? 99999 : 3);
+    game.setAutoFootwork(false);
+    game.setPlayerConnected(1, false, "Player 1");
+    game.setPlayerConnected(2, false, mode === "match" ? "Player 2" : "Ball Machine");
+    game.setMode(mode === "practice" ? "practice" : "pvp");
+    game.startNewMatch();
+    gameStarted = true;
+    activeGame = true;
+    setupPreview.srcObject = null;
+    setupPreview.hidden = true;
+    previewFrame.hidden = true;
+    cameraButton.hidden = true;
+    startGameButton.hidden = true;
+    startGameButton.disabled = true;
+    keyboardButton.hidden = true;
+    keyboardButton.disabled = false;
+    pauseButton.disabled = false;
+    cameraMessage.textContent = keyboardHelp();
+    if (dialog.open) dialog.close();
+    keepScreenAwake();
+    game.startLoop();
+    setHint(getActiveHint());
+  }
+
+  function swingAngleFor(slot) {
+    const pressed = (code) => keyboardKeys.has(code);
+    if (mode === "match") {
+      const dir = slot === 1 ? (pressed("KeyD") ? 1 : 0) - (pressed("KeyA") ? 1 : 0) : (pressed("ArrowRight") ? 1 : 0) - (pressed("ArrowLeft") ? 1 : 0);
+      return dir * 0.45;
+    }
+    return ((pressed("KeyD") || pressed("ArrowRight") ? 1 : 0) - (pressed("KeyA") || pressed("ArrowLeft") ? 1 : 0)) * 0.45;
+  }
+
+  function keyboardSwing(slot, angle = swingAngleFor(slot)) {
+    if (!activeGame || inputMode !== "keyboard") return;
+    if (game.phase === "idle" || game.phase === "match_over") return;
+    if (slot === 2 && mode !== "match") return;
+    game.handleInputSwing(slot, { power: 0.92, angle: Math.max(-0.85, Math.min(0.85, angle)), spin: 0.2, kind: "groundstroke" });
+  }
+
+  function applyKeyboardMovement() {
+    const pressed = (code) => keyboardKeys.has(code);
+    let p1x, p1y;
+    if (mode === "match") {
+      p1x = (pressed("KeyD") ? 1 : 0) - (pressed("KeyA") ? 1 : 0);
+      p1y = (pressed("KeyW") ? 1 : 0) - (pressed("KeyS") ? 1 : 0);
+      const p2x = (pressed("ArrowRight") ? 1 : 0) - (pressed("ArrowLeft") ? 1 : 0);
+      const p2y = (pressed("ArrowUp") ? 1 : 0) - (pressed("ArrowDown") ? 1 : 0);
+      game.handleMove(2, p2x, p2y, true, "keyboard");
+    } else {
+      p1x = ((pressed("KeyD") || pressed("ArrowRight")) ? 1 : 0) - ((pressed("KeyA") || pressed("ArrowLeft")) ? 1 : 0);
+      p1y = ((pressed("KeyW") || pressed("ArrowUp")) ? 1 : 0) - ((pressed("KeyS") || pressed("ArrowDown")) ? 1 : 0);
+    }
+    game.handleMove(1, p1x, p1y, true, "keyboard");
+  }
+
   function updateScore(state) {
     const pointText = (points, other) => points >= 4 && points > other ? "AD" : ["0", "15", "30", "40"][Math.min(3, points)];
     document.getElementById("scoreName1").textContent = mode === "practice" ? "PRACTICE" : "PLAYER 1";
@@ -543,7 +637,36 @@
     if (state.phase === "match_over" && mode === "match") endMatch(state.winner === 1 ? "Player 1 wins." : "Player 2 wins.");
   }
 
+  function stopScreenLock() {
+    if (screenLock) screenLock.release().catch(() => {});
+    screenLock = null;
+  }
+
   async function pauseGame(reason = "paused") {
+    if (inputMode === "keyboard") {
+      if (!activeGame && !keyboardPaused) return;
+      activeGame = false;
+      keyboardPaused = gameStarted;
+      game.stopLoop();
+      keyboardKeys.clear();
+      stopScreenLock();
+      pauseButton.disabled = true;
+      document.getElementById("dialogKicker").textContent = "PAUSED";
+      document.getElementById("dialogTitle").textContent = "Match paused.";
+      document.getElementById("dialogCopy").textContent = reason === "background"
+        ? "The match was paused when the app went out of view. Resume when you are ready."
+        : "The match is paused and your score is kept. Resume when you are ready.";
+      cameraMessage.textContent = keyboardHelp();
+      cameraButton.hidden = true;
+      startGameButton.hidden = true;
+      startGameButton.disabled = true;
+      keyboardButton.hidden = false;
+      keyboardButton.disabled = false;
+      keyboardButton.textContent = "Resume match";
+      if (!dialog.open) dialog.showModal();
+      setHint("Paused · keyboard ready");
+      return;
+    }
     if (!activeGame && !mediaStream && !requestingCamera) return;
     activeGame = false;
     userPaused = reason === "paused";
@@ -562,6 +685,7 @@
     cameraButton.textContent = "Resume with camera";
     startGameButton.hidden = true;
     startGameButton.disabled = true;
+    keyboardButton.hidden = true;
     if (!dialog.open) dialog.showModal();
     setHint("Paused · camera off");
   }
@@ -571,6 +695,25 @@
     activeGame = false;
     gameStarted = false;
     game.stopLoop();
+    if (inputMode === "keyboard") {
+      keyboardPaused = false;
+      keyboardKeys.clear();
+      stopScreenLock();
+      pauseButton.disabled = true;
+      document.getElementById("dialogKicker").textContent = "MATCH COMPLETE";
+      document.getElementById("dialogTitle").textContent = result;
+      document.getElementById("dialogCopy").textContent = "Match complete. Play again or return to Game Yard.";
+      cameraMessage.textContent = "Keyboard and mouse match finished.";
+      cameraButton.hidden = true;
+      startGameButton.hidden = true;
+      startGameButton.disabled = true;
+      keyboardButton.hidden = false;
+      keyboardButton.disabled = false;
+      keyboardButton.textContent = "Play again";
+      if (!dialog.open) dialog.showModal();
+      setHint(result);
+      return;
+    }
     await stopCamera();
     pauseButton.disabled = true;
     document.getElementById("dialogKicker").textContent = "MATCH COMPLETE";
@@ -580,6 +723,7 @@
     cameraButton.hidden = true;
     startGameButton.hidden = true;
     startGameButton.disabled = true;
+    keyboardButton.hidden = true;
     if (!dialog.open) dialog.showModal();
     setHint(result);
   }
@@ -608,13 +752,48 @@
   };
   const update = game.update.bind(game);
   game.update = (delta) => {
-    if (!activeGame || !requiredSlots.every((slot) => slots[slot].present)) return;
+    if (!activeGame) return;
+    if (inputMode === "keyboard") {
+      applyKeyboardMovement();
+      update(delta);
+      return;
+    }
+    if (!requiredSlots.every((slot) => slots[slot].present)) return;
     update(delta);
   };
   drawOnce();
+  window.rodTennis = { game, slots, startKeyboardGame, get inputMode() { return inputMode; }, get active() { return activeGame; }, get paused() { return keyboardPaused; } };
 
   cameraButton.addEventListener("click", cameraStartClicked);
+  keyboardButton.addEventListener("click", startKeyboardGame);
   startGameButton.addEventListener("click", startGame);
+  window.addEventListener("keydown", (event) => {
+    if (inputMode !== "keyboard" || !activeGame) return;
+    if (event.code === "Escape" || event.code === "KeyP") {
+      event.preventDefault();
+      pauseGame("paused");
+      return;
+    }
+    const gameCodes = ["Space", "KeyW", "KeyA", "KeyS", "KeyD", "KeyF", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter", "NumpadEnter", "Slash"];
+    if (!gameCodes.includes(event.code)) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    keyboardKeys.add(event.code);
+    if (event.code === "Space" || event.code === "KeyF") keyboardSwing(1);
+    else if (mode === "match" && (event.code === "Enter" || event.code === "NumpadEnter" || event.code === "Slash")) keyboardSwing(2);
+  });
+  window.addEventListener("keyup", (event) => {
+    keyboardKeys.delete(event.code);
+  });
+  window.addEventListener("blur", () => keyboardKeys.clear());
+  window.addEventListener("pointerdown", (event) => {
+    if (inputMode !== "keyboard" || !activeGame) return;
+    if (event.target?.closest?.("button, a, dialog, input, select, textarea")) return;
+    const angle = event.pointerType === "mouse" || Number.isFinite(event.clientX)
+      ? Math.max(-0.8, Math.min(0.8, (event.clientX / Math.max(1, window.innerWidth)) * 2 - 1))
+      : swingAngleFor(1);
+    keyboardSwing(1, angle);
+  });
   pauseButton.addEventListener("click", () => pauseGame("paused"));
   retryCameraButton.addEventListener("click", () => pauseGame("paused"));
   function returnToLobby() {

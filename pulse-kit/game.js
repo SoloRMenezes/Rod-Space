@@ -1,5 +1,5 @@
 import { palmCenter, HandAim, HandStrikeDetector } from './hand-input.js';
-import { createStudio } from './studio.js';
+import { createStudio } from './studio.js?v=2';
 const $ = (id) => document.getElementById(id);
 const app = $('app'), canvas = $('stage'), ctx = canvas.getContext('2d');
 const video = $('camera');
@@ -18,12 +18,12 @@ const drumSamples = new Map();
 let samplesReady, sampleOutput;
 let audio, stream, landmarker, lastInference = 0, lastVideoTime = -1;
 let active = false, cameraOn = false, freeJam = true, score = 0, streak = 0;
-let beatStart = 0, beatIndex = 0, countInUntil = 0, lastBeat = -1;
+let beatStart = 0, beatIndex = 0, countInUntil = 0, lastBeat = -1, lastTickBeat = null, railCycle = 0;
 let width = 0, height = 0, dpr = 1, hitFlash = new Map(), particles = [];
 let smoothed = new Map(), previousTips = new Map(), hitCooldown = new Map(), hands = [];
 const wristDetector = new HandStrikeDetector();
 const handAim = new HandAim();
-let camMessage = 'Keyboard ready · 1–5 hit drums';
+let camMessage = 'Keyboard ready · keys 1–5 hit drums · Space switches mode';
 
 const urls = {
   vision: '../tennis/vendor/vision_bundle.mjs',
@@ -106,6 +106,28 @@ function flash(name, color) {
   const p=padCenter(name); hitFlash.set(name,performance.now()+145);
   for(let i=0;i<9;i++) particles.push({x:p.x,y:p.y,vx:(Math.random()-.5)*190,vy:(Math.random()-.7)*190,life:.42,color});
 }
+function metronomeTick(accent) {
+  if(!audio) return;
+  const now=audio.currentTime, osc=audio.createOscillator(), amp=audio.createGain();
+  osc.type='sine'; osc.frequency.setValueAtTime(accent?1320:990,now);
+  amp.gain.setValueAtTime(accent?.16:.1,now); amp.gain.exponentialRampToValueAtTime(.001,now+.05);
+  osc.connect(amp); amp.connect(audio.destination); osc.start(now); osc.stop(now+.06);
+}
+function resetRailMarks() {
+  [...beatRail.children].forEach(el=>el.classList.remove('done','missed'));
+}
+function markRail(step, result) {
+  const node=beatRail.children[((step%8)+8)%8];
+  if(node){node.classList.remove('done','missed');node.classList.add(result);}
+}
+function resolveBeatMiss(beat, now) {
+  const step=((beat%8)+8)%8;
+  lastBeat=beat;
+  if(railCycle!==Math.floor(beat/8)){railCycle=Math.floor(beat/8);resetRailMarks();}
+  markRail(step,'missed');
+  streak=0;$('combo').textContent='0';
+  showFeedback(`${PAD_LABEL(PATTERN[step])} missed`,'miss');
+}
 function hit(name, source='keyboard') {
   if(!active) return;
   playSound(name); studio.hit(name); flash(name, getComputedStyle(document.querySelector(`[data-pad="${name}"]`)).getPropertyValue('--pad-color').trim() || '#e6b866');
@@ -115,28 +137,41 @@ function hit(name, source='keyboard') {
     showFeedback(source==='camera'?'Nice hit':'', 'good');
     return;
   }
-  if(countInUntil && performance.now()<countInUntil) { showFeedback('Count in…'); return; }
-  const beatMs=60000/96, elapsed=performance.now()-beatStart;
-  const nearest=Math.round(elapsed/beatMs), delta=Math.abs(elapsed-nearest*beatMs);
-  const step=(nearest%8+8)%8;
-  if(delta<175 && PATTERN[step]===name && nearest!==lastBeat) {
-    lastBeat=nearest; const perfect=delta<70; score+=perfect?100:60;streak++;
+  const now=performance.now();
+  if(countInUntil && now<countInUntil) { showFeedback('Count in…'); return; }
+  const beatMs=60000/96, elapsed=now-beatStart, nearest=Math.round(elapsed/beatMs);
+  if(nearest<0 || now<beatStart) { showFeedback('Count in…'); return; }
+  if(nearest<=lastBeat && now<=beatStart+nearest*beatMs+175) { showFeedback('Already hit — wait for the next pulse','good'); return; }
+  const delta=Math.abs(elapsed-nearest*beatMs), step=nearest%8;
+  if(nearest>lastBeat+1) {
+    // Presses that skip past a beat resolve the skipped beats as missed first.
+    while(lastBeat+1<nearest) resolveBeatMiss(lastBeat+1, now);
+  }
+  // The metronome keeps running, so flag any older unresolved beat as missed before judging this one.
+  while(lastBeat+1<nearest || (lastBeat+1===nearest && delta>=175)) resolveBeatMiss(lastBeat+1, now);
+  if(nearest>lastBeat && delta<175 && PATTERN[step]===name) {
+    lastBeat=nearest; if(railCycle!==Math.floor(nearest/8)){railCycle=Math.floor(nearest/8);resetRailMarks();}
+    const perfect=delta<70; score+=perfect?100:60;streak++;
+    markRail(step,'done');
     $('score').textContent=score;$('combo').textContent=streak;
     showFeedback(perfect?'PERFECT':'GOOD',perfect?'perfect':'good');
+    $('announce').textContent=`${perfect?'Perfect':'Good'} ${PAD_LABEL(name)}`;
   } else {
     streak=0;$('combo').textContent=0;
-    showFeedback(PATTERN[step]===name?'Too early / late':'Wrong drum', 'miss');
+    showFeedback(delta>=175?'Off the beat':PATTERN[step]===name?'Too early / late':'Wrong drum', 'miss');
   }
 }
-function setMode() {
-  freeJam=!freeJam;
+function setMode(nextFree) {
+  freeJam=typeof nextFree==='boolean'?nextFree:!freeJam;
   $('modeToggle').textContent=freeJam?'Free jam':'Beat challenge';
   $('modeToggle').setAttribute('aria-pressed',String(!freeJam));
-  score=0;streak=0;$('score').textContent='0';$('combo').textContent='0';lastBeat=-1;
-  beatStart=performance.now()+1800;countInUntil=beatStart;
+  score=0;streak=0;$('score').textContent='0';$('combo').textContent='0';lastBeat=-1;lastTickBeat=null;railCycle=0;
+  beatStart=performance.now()+4*60000/96;countInUntil=beatStart;
   beatLabel.textContent=freeJam?'FREE JAM':'BEAT CHALLENGE';
-  showFeedback(freeJam?'Ready when you are':'Get ready…');
+  showFeedback(freeJam?'Ready when you are':'Listen for the count-in tick…');
+  pads.forEach(el=>el.classList.remove('active-target'));
   renderRail();
+  if(!freeJam) ensureAudio();
 }
 function renderRail() {
   beatRail.replaceChildren();
@@ -145,22 +180,35 @@ function renderRail() {
 }
 function updateBeat(now) {
   if(freeJam) return;
-  const beatMs=60000/96;
-  if(now<countInUntil) { beatLabel.textContent=`BEAT CHALLENGE · ${Math.max(1,Math.ceil((countInUntil-now)/600))}`;return; }
-  beatIndex=Math.floor((now-beatStart)/beatMs)%8;
-  beatLabel.textContent='BEAT CHALLENGE';
+  const beatMs=60000/96, elapsed=now-beatStart, nearest=Math.round(elapsed/beatMs);
+  if(elapsed<0) {
+    const remaining=Math.min(4,Math.max(1,Math.ceil(-elapsed/beatMs)));
+    beatLabel.textContent=`BEAT CHALLENGE · COUNT IN ${remaining}`;
+    if(lastTickBeat!==-remaining){lastTickBeat=-remaining;metronomeTick(false);}
+    [...beatRail.children].forEach(el=>el.classList.remove('active'));
+    pads.forEach(el=>el.classList.remove('active-target'));
+    showFeedback('Listen for the tick, then hit the glowing pad','');
+    return;
+  }
+  if(lastTickBeat!==nearest){lastTickBeat=nearest;metronomeTick(nearest%4===0);}
+  beatIndex=((nearest%8)+8)%8;
+  beatLabel.textContent='BEAT CHALLENGE · 96 BPM';
+  const cycle=Math.floor(elapsed/beatMs/8);
+  if(cycle>railCycle && cycle>=0){railCycle=cycle;resetRailMarks();}
   [...beatRail.children].forEach((el,i)=>el.classList.toggle('active',i===beatIndex));
   pads.forEach(el=>el.classList.toggle('active-target',el.dataset.pad===PATTERN[beatIndex]));
-  const absoluteBeat=Math.floor((now-beatStart)/beatMs);
-  if(absoluteBeat>lastBeat+1 && now>beatStart+beatMs) {
-    const missedBeat=absoluteBeat-1, step=(missedBeat%8+8)%8;
-    if(missedBeat!==lastBeat) { lastBeat=missedBeat;streak=0;$('combo').textContent='0';showFeedback(`${PAD_LABEL(PATTERN[step])} missed`,'miss'); }
+  // A beat is missed once its hit window closes without a strike.
+  let missed=false;
+  while(lastBeat+1<nearest || (lastBeat+1===nearest && elapsed-nearest*beatMs>175)) {
+    resolveBeatMiss(lastBeat+1, now); missed=true;
+    if(lastBeat>nearest+1) break;
   }
+  if(missed && !freeJam && lastBeat>=nearest) { /* feedback already set by resolveBeatMiss */ }
 }
 function PAD_LABEL(name){return ({kick:'Kick',snare:'Snare',tomLow:'Low tom',tomHigh:'High tom',hat:'Hi-hat'})[name]||name;}
 
 pads.forEach(el=>el.addEventListener('pointerdown',e=>{e.preventDefault();hit(el.dataset.pad,'tap');}));
-$('modeToggle').addEventListener('click',setMode);
+$('modeToggle').addEventListener('click',()=>setMode());
 startKeyboardButton.addEventListener('click',()=>startGame(false));
 startCameraButton.addEventListener('click',()=>startGame(true));
 $('backButton').addEventListener('click',exitGame);
@@ -180,8 +228,8 @@ async function startGame(withCamera) {
   chosen.textContent='Loading drum sounds…';
   await samplesReady;
   chosen.textContent=label;startCameraButton.disabled=false;startKeyboardButton.disabled=false;
-  active=true; cameraOn=false; intro.hidden=true;game.hidden=false;freeJam=false;setMode();
-  if(withCamera){handAim.reset();wristDetector.reset(); await startCamera();} else {camMessage='Keyboard ready · 1–5 hit drums';status.textContent=camMessage;}
+  active=true; cameraOn=false; intro.hidden=true;game.hidden=false;setMode(false);
+  if(withCamera){handAim.reset();wristDetector.reset(); await startCamera();} else {camMessage='Keyboard ready · keys 1–5 hit drums · Space switches mode';status.textContent=camMessage;}
 }
 async function startCamera() {
   if(!navigator.mediaDevices?.getUserMedia) {cameraFailure('This browser does not support camera access. Keyboard play is ready.');return;}
@@ -192,7 +240,9 @@ async function startCamera() {
     status.textContent='Loading hand tracking…';
     const vision=await import(urls.vision);
     const files=await vision.FilesetResolver.forVisionTasks(urls.wasm);
-    landmarker=await vision.HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:urls.model,delegate:'GPU'},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.5});
+    const options=(delegate)=>({baseOptions:{modelAssetPath:urls.model,delegate},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.5});
+    try { landmarker=await vision.HandLandmarker.createFromOptions(files,options('GPU')); }
+    catch(gpuError){console.warn('GPU hand tracking unavailable, trying CPU',gpuError);landmarker=await vision.HandLandmarker.createFromOptions(files,options('CPU'));}
     status.textContent='Open hand or fist · swing your arm or flick your wrist down';camMessage=status.textContent;
   } catch(err) {
     if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}

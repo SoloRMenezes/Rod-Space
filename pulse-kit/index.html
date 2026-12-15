@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#141817">
   <title>Pulse Kit — Camera Drum Game</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <main id="app">
@@ -19,7 +19,7 @@
         <p class="eyebrow">A HAND-PLAYED RHYTHM GAME</p>
         <h1 id="title">PULSE<br><em>KIT</em></h1>
         <p class="lede">Five drums. Your hands set the rhythm.</p>
-        <p class="instructions">Open hands or closed fists both work. Move sideways to choose a drum, then swing your arm or flick your wrist down. Both hands can play the middle drum.</p>
+        <p class="instructions">Open hands or closed fists both work. Move sideways to choose a drum, then swing your arm or flick your wrist down. Both hands can play the middle drum. No camera? Use keys 1–5 or tap the pads — Space switches between free jam and beat challenge.</p>
         <div class="start-actions">
           <button id="startCamera" class="primary">Play with camera</button>
           <button id="startKeyboard">Play on keyboard</button>
@@ -62,11 +62,11 @@
 
       <footer class="bottom-bar">
         <span id="cameraStatus">Keyboard ready · 1–5 hit drums</span>
-        <span>In beat challenge, hit the glowing pad on the pulse</span>
+        <span>1–5 or tap the pads · Space switches mode · hit the glowing pad on the tick</span>
       </footer>
       <div id="announce" class="sr-only" aria-live="assertive"></div>
     </section>
   </main>
-  <script type="module" src="game.js"></script>
+  <script type="module" src="game.js?v=2"></script>
 </body>
 </html>

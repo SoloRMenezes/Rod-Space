@@ -17,8 +17,8 @@
       <div class="wordmark">SMALL MAGIC</div>
       <p class="subtitle">a duel of wizards</p>
       <nav class="mode-menu" aria-label="Game modes">
-        <button data-mode="handcasting" class="selected">Hand casting <small>✦ WEBCAM</small></button>
-        <button data-page="friend">Play a friend</button>
+        <button data-mode="handcasting" class="selected">Hand casting <small>✦ WEBCAM OR KEYS</small></button>
+        <button data-page="duel">Duel the rival <small>⚔ NEW</small></button>
         <button data-page="controls">Controls</button>
         <button data-page="settings">Settings</button>
       </nav>
@@ -39,7 +39,13 @@
         <button id="cameraToggle" title="Start camera">Start camera</button>
         <button id="pause" aria-label="Pause">Ⅱ</button>
       </div>
+      <div id="duelHud" class="duel-hud" hidden>
+        <div class="duel-meter player"><span class="duel-name">YOU</span><div class="duel-bar"><i id="playerHpBar"></i></div></div>
+        <div class="duel-centre"><span id="duelRound">DUEL</span><b id="duelClock">0:00</b></div>
+        <div class="duel-meter rival"><span class="duel-name" id="rivalName">RIVAL MAGE</span><div class="duel-bar"><i id="rivalHpBar"></i></div></div>
+      </div>
     </header>
+    <div id="hurtFlash" class="hurt-flash" aria-hidden="true"></div>
 
     <section id="spellbar" class="spellbar" aria-label="Hand gestures" hidden>
       <button data-spell="cleave" class="spell active" title="Point · Cleave"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 37 37 10M13 18 18 13M30 35l5-5"/><path class="icon-accent" d="m28 10 10-1-1 10"/></svg><small>POINT</small></button>
@@ -71,9 +77,10 @@
         <span><b>Right-drag</b> Look in the embedded preview</span><span><b>Left-drag</b> Draw Cleave</span>
         <span><b>Space</b> Jump</span><span><b>Shift</b> Dash in your movement direction; hold to sprint</span>
         <span><b>Space + Shift</b> Upward dash</span><span><b>Q</b> Drop, in the air</span>
-        <span><b>R</b> Reset the meadow</span>
+        <span><b>R</b> Reset the meadow</span><span><b>M</b> Sound on / off</span>
         <span><b>Tab</b> Controls</span><span><b>P / Esc</b> Pause</span>
       </div>
+      <p class="duel-guide"><b>Duel the rival:</b> face the rival mage and cast spells to drain their health. Dash away from their glowing orbs before they hit you. Each spell needs a moment to recharge between casts.</p>
       <div class="spell-guide">
         <article><b>POINT · CLEAVE</b><span>Point → pinch, drag and let go to cut</span></article>
         <article><b>FIST UP · ZEUS’S SPEAR</b><span>Fist held up → tilt to aim → throw</span></article>
@@ -96,7 +103,15 @@
       <small class="eyebrow">SMALL MAGIC</small><h2>Click to begin</h2>
       <p>Cast with a hand held up to your camera. The camera picture stays on this computer.</p>
       <button id="beginCasting" class="primary">Begin hand casting</button>
+      <button id="beginKeyboard">Play with keyboard &amp; mouse</button>
       <button data-close>Back to menu</button>
+    </dialog>
+
+    <dialog id="duelDialog" class="small-dialog">
+      <small class="eyebrow" id="duelEyebrow">DUEL COMPLETE</small><h2 id="duelTitle">Victory</h2>
+      <p id="duelSummary"></p>
+      <button id="duelAgain" class="primary">Rematch</button>
+      <button id="duelMenu">Back to menu</button>
     </dialog>
 
     <dialog id="cameraDialog" class="small-dialog">

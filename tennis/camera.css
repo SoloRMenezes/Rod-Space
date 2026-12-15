@@ -34,3 +34,9 @@
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
 .setup-preview{display:block;width:min(100%,240px);height:auto;max-height:150px;aspect-ratio:4/3;object-fit:contain;transform:scaleX(-1);margin:12px auto 0;border-radius:4px}
 .preview-zones span{background:transparent;text-shadow:0 1px 3px #15152c}
+
+.keyboard-button { background:#244640; color:#f4f4e9; border-color:#729087; }
+.keyboard-button:hover:not(:disabled), .keyboard-button:focus-visible { background:#2f5a52; color:#f4f4e9; }
+.keyboard-button[hidden] { display:none; }
+body.keyboard-mode .live-hint { border-color:#d9ec76; }
+body.keyboard-mode .match-score { box-shadow:0 0 0 2px #d9ec7633; }

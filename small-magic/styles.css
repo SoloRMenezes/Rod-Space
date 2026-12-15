@@ -54,3 +54,33 @@
 .aim-reticle.has-target svg{stroke:#b8f5ff}.aim-reticle.has-target i{background:#fff;box-shadow:0 0 12px #80f4ff}
 
 .spell svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #090e14)}.spell[data-spell="zeus"] svg{fill:currentColor;stroke-width:1.6}.spell[data-spell="explosion"] svg{stroke-width:2}.spell[data-spell="vermilion"]{color:#ffb1a1}.spell[data-spell="gaze"]{color:#d8f1ff}.icon-accent{color:#fff3c4;stroke:currentColor;stroke-width:2.7}.aim-reticle{position:absolute;z-index:2;width:46px;height:46px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 4px #071018)}.aim-reticle svg{display:block;width:100%;height:100%;fill:none;stroke:#ffe4a0;stroke-width:2;stroke-linecap:round}.aim-reticle i{position:absolute;left:50%;top:50%;width:5px;height:5px;background:#fff2c6;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 9px #ffe4a0}.prompt{bottom:calc(215px + env(safe-area-inset-bottom));max-width:min(360px,calc(100vw - 36px));white-space:normal;line-height:1.3}.hand-viz{z-index:4}@media(max-width:700px){.prompt{bottom:calc(158px + env(safe-area-inset-bottom));max-width:min(300px,calc(100vw - 28px))}.spell svg{width:66%;height:66%}.aim-reticle{width:40px;height:40px}}
+
+/* Duel mode */
+.duel-hud{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(10px,2vw,26px);width:min(680px,calc(100vw - 32px));z-index:5;pointer-events:none;text-shadow:0 2px 5px #0b130f}
+.duel-hud[hidden]{display:none}
+.duel-meter{flex:1;display:grid;gap:5px}
+.duel-meter.rival{text-align:right}
+.duel-name{font:600 .64rem Georgia,serif;letter-spacing:.22em;color:#f0dfb1}
+.duel-bar{height:12px;border:1px solid #f3dfa899;background:#121812cc;overflow:hidden;border-radius:2px;box-shadow:0 2px 8px #0b130f66}
+.duel-bar i{display:block;height:100%;width:100%;transition:width .18s ease-out;background:linear-gradient(90deg,#8be9ff,#c8f7ff)}
+.duel-meter.player .duel-bar i{background:linear-gradient(90deg,#7fe2ff,#e8fbff)}
+.duel-meter.rival .duel-bar i{float:right;background:linear-gradient(90deg,#ff9b6c,#ff4e6d)}
+.duel-centre{display:grid;justify-items:center;gap:2px;min-width:74px}
+.duel-centre span{font:600 .56rem Georgia,serif;letter-spacing:.2em;color:#ffebbb}
+.duel-centre b{font:600 .95rem Georgia,serif;color:#fff5dc}
+.hurt-flash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 46%,rgba(255,52,60,.62) 100%);transition:opacity .18s ease-out}
+.hurt-flash.show{opacity:1;transition:none}
+.spell{position:relative}
+.spell.cooling{opacity:.42;filter:saturate(.4)}
+.spell.cooling::after{content:'';position:absolute;inset:-3px;border-radius:3px;background:conic-gradient(rgba(9,14,18,.78) calc(var(--cd,0)*1turn),transparent 0);pointer-events:none}
+.duel-guide{margin:.9rem 0 0;padding:.7rem .85rem;border-left:2px solid #f0d99e;background:#10181266;font:.82rem/1.5 Georgia,serif;color:#efe5cc;max-width:52ch}
+.duel-guide b{display:block;font:600 .62rem Georgia,serif;letter-spacing:.2em;color:#f3d996;margin-bottom:.25rem}
+#duelDialog{width:min(440px,calc(100vw - 28px))}
+#duelDialog p{line-height:1.5}
+#duelDialog button{display:block;width:100%;margin-top:.55rem}
+.duel-page-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .4rem}
+.duel-page-actions button{font:600 .82rem Georgia,serif;letter-spacing:.06em}
+.duel-page-actions button[aria-pressed="true"]{background:#f0d99e;color:#211d12;border-color:#f0d99e}
+.damage-float{position:absolute;z-index:6;transform:translate(-50%,-50%);font:700 1.35rem Georgia,serif;color:#ffe9a8;text-shadow:0 2px 6px #0b130f,0 0 14px #ffb84d99;pointer-events:none;animation:damage-float .9s ease-out forwards}
+@keyframes damage-float{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}18%{opacity:1;transform:translate(-50%,-70%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-220%) scale(1)}}
+#duelDialog::backdrop{background:rgba(8,12,10,.62);backdrop-filter:blur(4px)}

@@ -2,16 +2,21 @@ import * as THREE from 'three';
 import { GLTFLoader } from './assets/three-addons/loaders/GLTFLoader.js';
 
 const $ = (s) => document.querySelector(s);
-const ui = { title: $('#title'), hud: $('#hud'), bar: $('#spellbar'), hint: $('#controlsHint'), prompt: $('#prompt'), aimReticle: $('#aimReticle'), touchPad: $('#touchPad'), camera: $('#camera'), handViz: $('#handViz'), controls: $('#controlsDialog'), pause: $('#pauseDialog'), cameraDialog: $('#cameraDialog'), begin: $('#beginDialog') };
+const ui = { title: $('#title'), hud: $('#hud'), bar: $('#spellbar'), hint: $('#controlsHint'), prompt: $('#prompt'), aimReticle: $('#aimReticle'), touchPad: $('#touchPad'), camera: $('#camera'), handViz: $('#handViz'), controls: $('#controlsDialog'), pause: $('#pauseDialog'), cameraDialog: $('#cameraDialog'), begin: $('#beginDialog'), duelHud: $('#duelHud'), playerHpBar: $('#playerHpBar'), rivalHpBar: $('#rivalHpBar'), duelClock: $('#duelClock'), rivalName: $('#rivalName'), hurtFlash: $('#hurtFlash'), duelDialog: $('#duelDialog'), duelTitle: $('#duelTitle'), duelSummary: $('#duelSummary'), duelEyebrow: $('#duelEyebrow') };
 const spells = [
-  { id: 'cleave', name: 'POINT', color: 0xb9e8ff }, { id: 'zeus', name: 'FIST UP', color: 0xffe66e },
-  { id: 'explosion', name: 'FIST LOW', color: 0xff963f }, { id: 'zenith', name: 'OPEN HAND UP', color: 0xfff0bd },
-  { id: 'vermilion', name: 'FLICK', color: 0xff604b }, { id: 'gaze', name: 'TWO FINGERS', color: 0x94d9ff }
+  { id: 'cleave', name: 'POINT', color: 0xb9e8ff, damage: 15, cooldown: 900 }, { id: 'zeus', name: 'FIST UP', color: 0xffe66e, damage: 24, cooldown: 1500 },
+  { id: 'explosion', name: 'FIST LOW', color: 0xff963f, damage: 34, cooldown: 2400 }, { id: 'zenith', name: 'OPEN HAND UP', color: 0xfff0bd, damage: 20, cooldown: 1700 },
+  { id: 'vermilion', name: 'FLICK', color: 0xff604b, damage: 18, cooldown: 1100 }, { id: 'gaze', name: 'TWO FINGERS', color: 0x94d9ff, damage: 22, cooldown: 1600 }
 ];
+const DUEL_LEVELS = {
+  apprentice: { label: 'Apprentice', hp: 95, interval: 2500, windup: 720, speed: 10.5, damage: 8 },
+  adept: { label: 'Adept', hp: 130, interval: 1900, windup: 560, speed: 12.5, damage: 12 },
+  master: { label: 'Master', hp: 170, interval: 1450, windup: 430, speed: 15, damage: 16 },
+};
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9bbbe0); scene.fog = new THREE.Fog(0x9bbbe0, 30, 115);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, .1, 180);
 const renderer = new THREE.WebGLRenderer({ canvas: $('#world'), antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7)); renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7)); renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace;
 scene.add(new THREE.HemisphereLight(0xdcecff, 0x526139, 2));
 const sun = new THREE.DirectionalLight(0xffedc4, 3.2); sun.position.set(-16, 25, -12); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); scene.add(sun);
 
@@ -67,16 +72,184 @@ let wizardMixer = null, wizardActions = {}, wizardMotion = '';
 function playWizardMotion(name){const key=Object.keys(wizardActions).find(k=>k.toLowerCase()===name.toLowerCase());if(!wizardMixer||wizardMotion===key||!key)return;wizardActions[key].reset().fadeIn(.18).play();for(const [other,action] of Object.entries(wizardActions))if(other!==key)action.fadeOut(.18);wizardMotion=key;}
 new GLTFLoader().load('./assets/witch.glb',gltf=>{const model=gltf.scene;model.rotation.y=Math.PI;model.scale.setScalar(1.05);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});player.add(model);wizardMixer=new THREE.AnimationMixer(model);for(const clip of gltf.animations)wizardActions[clip.name]=wizardMixer.clipAction(clip);playWizardMotion('Idle');},undefined,error=>console.error('Witch model failed to load',error));
 
+// --- Rival mage: procedural low-poly opponent for the duel mode. ---
+function createRival(){
+  const group=new THREE.Group();
+  const robeMat=mat(0x3d2f6b),trimMat=mat(0x7de3e0),skinMat=mat(0xecd0b4),hatMat=mat(0x241d45),woodMat=mat(0x4f3a2d);
+  const robe=new THREE.Mesh(new THREE.ConeGeometry(1.15,2.5,8),robeMat);robe.position.y=1.25;robe.castShadow=true;group.add(robe);
+  for(const [y,r] of [[.22,1.02],[1.08,.8]]){const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.055,6,20),trimMat);ring.rotation.x=Math.PI/2;ring.position.y=y;group.add(ring);}
+  const shoulders=new THREE.Mesh(new THREE.SphereGeometry(.68,12,9),robeMat);shoulders.position.y=2.34;shoulders.scale.set(1.25,.62,.9);shoulders.castShadow=true;group.add(shoulders);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.5,16,12),skinMat);head.position.y=2.95;head.castShadow=true;group.add(head);
+  const brim=new THREE.Mesh(new THREE.CylinderGeometry(.95,.98,.08,14),hatMat);brim.position.y=3.28;group.add(brim);
+  const hat=new THREE.Mesh(new THREE.ConeGeometry(.62,1.35,9),hatMat);hat.position.y=3.95;hat.rotation.z=-.12;hat.castShadow=true;group.add(hat);
+  const eyeMat=new THREE.MeshBasicMaterial({color:0x9ff8ff});
+  for(const x of [-.18,.18]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.065,8,6),eyeMat);eye.position.set(x,3.02,.44);group.add(eye);}
+  const staff=new THREE.Group();staff.position.set(1.2,0,.35);staff.rotation.x=-.18;group.add(staff);
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,3.1,7),woodMat);shaft.position.y=1.55;shaft.castShadow=true;staff.add(shaft);
+  const claw=new THREE.Mesh(new THREE.TorusGeometry(.3,.05,6,14,Math.PI*1.25),trimMat);claw.position.y=3.12;claw.rotation.z=Math.PI*.875;staff.add(claw);
+  const halo=new THREE.Mesh(new THREE.SphereGeometry(.58,12,10),glowMat(0xff3e63,.32));halo.position.y=3.15;staff.add(halo);
+  const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.26,1),new THREE.MeshBasicMaterial({color:0xff5d7d}));orb.position.y=3.15;staff.add(orb);
+  const armL=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,1.05,7),robeMat);armL.position.set(-.72,2.1,.25);armL.rotation.z=.85;armL.rotation.x=-.5;group.add(armL);
+  scene.add(group);group.visible=false;
+  return {group,staff,orb,halo,eyeMat};
+}
+const rival=createRival();
+const duel={active:false,over:false,level:DUEL_LEVELS.adept,levelId:'adept',rivalHp:130,rivalMaxHp:130,playerHp:100,playerMaxHp:100,startedAt:0,elapsed:0,nextCastAt:0,castWindupAt:0,hitAt:0,projectiles:[]};
+const orbGeo=new THREE.IcosahedronGeometry(.27,1);
+function updateHpUi(){ui.playerHpBar.style.width=`${Math.max(0,duel.playerHp/duel.playerMaxHp)*100}%`;ui.rivalHpBar.style.width=`${Math.max(0,duel.rivalHp/duel.rivalMaxHp)*100}%`;}
+function clearProjectiles(){for(const p of duel.projectiles){scene.remove(p.mesh);p.mesh.material.dispose();p.mesh.children.forEach(c=>{c.geometry?.dispose?.();c.material?.dispose?.();});}duel.projectiles=[];}
+function rivalChest(){rival.group.updateMatrixWorld();return rival.group.position.clone().add(new THREE.Vector3(0,2,0));}
+function rivalAimedAt(direction){
+  // Third-person camera sits above and behind the wizard, so judge aim by facing the rival (or having them near screen centre) rather than the centre ray alone.
+  const toRival=rival.group.position.clone().sub(player.position);toRival.y=0;const dist=toRival.length();if(dist<.001)return false;toRival.normalize();
+  const facing=-Math.sin(state.yaw)*toRival.x-Math.cos(state.yaw)*toRival.z;
+  if(facing>.72)return true;
+  camera.updateMatrixWorld();
+  const center=rivalChest(),projected=center.clone().project(camera);
+  if(projected.z<1&&Math.abs(projected.x)<.62&&Math.abs(projected.y)<.95){
+    const camDir=center.clone().sub(camera.position).normalize(),rayDir=direction.clone().normalize();
+    if(camDir.dot(rayDir)>.86)return true;
+  }
+  return false;
+}
+function floatDamage(amount){rival.group.updateMatrixWorld();const p=rival.group.position.clone().add(new THREE.Vector3((Math.random()-.5)*1.2,3.5,0)).project(camera);if(Math.abs(p.x)>1.1||Math.abs(p.y)>1.1||p.z>1)return;const el=document.createElement('span');el.className='damage-float';el.textContent=`−${amount}`;el.style.left=`${(p.x*.5+.5)*100}%`;el.style.top=`${(-p.y*.5+.5)*100}%`;$('#game').append(el);setTimeout(()=>el.remove(),900);}
+function damageRival(amount,point){if(!duel.active||duel.over)return;duel.rivalHp=Math.max(0,duel.rivalHp-amount);duel.hitAt=performance.now();updateHpUi();floatDamage(amount);if(point)burst(point,0xffd27a,26,5,.08,.7);playSfx('hit');if(duel.rivalHp<=0)endDuel(true);}
+function damagePlayer(amount,point){if(!duel.active||duel.over)return;duel.playerHp=Math.max(0,duel.playerHp-amount);updateHpUi();playSfx('hurt');ui.hurtFlash.classList.add('show');requestAnimationFrame(()=>ui.hurtFlash.classList.remove('show'));if(point)burst(point,0xff5d7d,24,4.5,.075,.55);setPrompt(`Hit! −${amount} HP`,true);clearTimeout(state.promptTimer);state.promptTimer=setTimeout(()=>{if(state.running)setPrompt(movementPrompt());},1100);if(duel.playerHp<=0)endDuel(false);}
+function launchOrb(){const from=new THREE.Vector3();rival.orb.getWorldPosition(from);const chest=player.position.clone().add(new THREE.Vector3(0,1.15,0)),dir=chest.clone().sub(from).normalize();const mesh=new THREE.Mesh(orbGeo,new THREE.MeshBasicMaterial({color:0xff4e6d}));const halo=new THREE.Mesh(new THREE.SphereGeometry(.52,12,10),glowMat(0xff2d55,.4));mesh.add(halo);mesh.position.copy(from);scene.add(mesh);duel.projectiles.push({mesh,vel:dir.multiplyScalar(duel.level.speed),damage:duel.level.damage,born:performance.now()});burst(from,0xff4e6d,16,2.6,.06,.5);playSfx('orb');}
+function startDuel(levelId='adept'){
+  ensureAudio();playSfx('ui');
+  const level=DUEL_LEVELS[levelId]||DUEL_LEVELS.adept;
+  state.duelDifficulty=levelId in DUEL_LEVELS?levelId:'adept';
+  closeMenuPage();
+  if(ui.duelDialog.open)ui.duelDialog.close();
+  resetMeadow();
+  state.selectedMode='duel';state.mode='duel';
+  duel.active=true;duel.over=false;duel.level=level;duel.levelId=state.duelDifficulty;
+  duel.rivalMaxHp=level.hp;duel.rivalHp=level.hp;duel.playerMaxHp=100;duel.playerHp=100;
+  duel.startedAt=performance.now();duel.elapsed=0;duel.nextCastAt=performance.now()+1800;duel.castWindupAt=0;duel.hitAt=0;
+  clearProjectiles();updateHpUi();ui.rivalName.textContent=`RIVAL · ${level.label.toUpperCase()}`;
+  player.position.set(0,0,6);state.yaw=0;state.pitch=-.05;state.vy=0;state.grounded=true;state.dashVelocity.set(0,0,0);state.cooldowns={};
+  rival.group.visible=true;rival.group.position.set(0,0,-13);rival.staff.rotation.x=-.18;
+  showGame();ui.duelHud.hidden=false;ui.hint.hidden=true;
+  movement(0);
+  setPrompt(`Duel · defeat the ${level.label.toLowerCase()} rival — dodge the orbs!`);
+  clearTimeout(state.promptTimer);state.promptTimer=setTimeout(()=>{if(state.running)setPrompt(movementPrompt());},2600);
+}
+function endDuel(won){
+  if(duel.over)return;
+  duel.over=true;duel.castWindupAt=0;clearProjectiles();state.cooldowns={};document.exitPointerLock?.();state.keys.clear();state.running=false;state.paused=true;
+  ui.aimReticle.hidden=true;ui.duelHud.hidden=true;ui.hint.hidden=true;
+  for(const btn of document.querySelectorAll('.spell')){btn.classList.remove('cooling');btn.style.setProperty('--cd','0');}
+  const secs=Math.max(0,Math.round(duel.elapsed));
+  ui.duelEyebrow.textContent=won?'DUEL COMPLETE':'DEFEATED';
+  ui.duelTitle.textContent=won?'Victory!':'The rival wins this round.';
+  ui.duelSummary.textContent=won?`You defeated the ${duel.level.label.toLowerCase()} rival in ${secs}s with ${duel.playerHp} HP to spare.`:`You took ${duel.rivalMaxHp-duel.rivalHp} of the rival's ${duel.rivalMaxHp} HP in ${secs}s. Watch the staff glow and dash clear of the orbs.`;
+  if(won)burst(rivalChest(),0xfff0bd,64,7,.1,1.1);
+  playSfx(won?'win':'lose');
+  ui.duelDialog.showModal();
+}
+function returnToMenu(){
+  if(ui.duelDialog.open)ui.duelDialog.close();
+  duel.active=false;duel.over=false;duel.castWindupAt=0;clearProjectiles();rival.group.visible=false;ui.duelHud.hidden=true;
+  state.mode='sandbox';state.selectedMode='handcasting';state.running=false;state.paused=false;state.keys.clear();state.cooldowns={};state.drawPoints=[];
+  stopCamera();resetMeadow();ui.aimReticle.hidden=true;
+  for(const btn of document.querySelectorAll('.spell')){btn.classList.remove('cooling');btn.style.setProperty('--cd','0');}
+  ui.title.hidden=false;ui.hud.hidden=true;ui.bar.hidden=true;ui.hint.hidden=true;ui.touchPad.hidden=true;
+  closeMenuPage();selectMenuItem(0);movement(0);
+}
+function updateDuel(dt,now){
+  if(!duel.active||duel.over)return;
+  duel.elapsed=(now-duel.startedAt)/1000;
+  const mm=Math.floor(duel.elapsed/60),ss=Math.floor(duel.elapsed%60);ui.duelClock.textContent=`${mm}:${String(ss).padStart(2,'0')}`;
+  const speed=duel.levelId==='master'?1.05:duel.levelId==='apprentice'?.55:.78;
+  const rx=Math.sin(duel.elapsed*speed)*5.4,rz=-13.5+Math.cos(duel.elapsed*speed*.7)*1.6;
+  rival.group.position.set(rx,terrainHeight(rx,rz)+.12+Math.sin(duel.elapsed*2.3)*.08,rz);
+  rival.group.rotation.y=Math.atan2(player.position.x-rx,player.position.z-rz);
+  const hitAge=now-duel.hitAt;rival.group.rotation.z=hitAge<260?Math.sin(hitAge/260*Math.PI*4)*.14:0;
+  if(duel.castWindupAt){
+    const total=duel.level.windup+380,t=1-Math.max(0,(duel.castWindupAt-now)/total),charge=1+Math.min(1,t)*.9+Math.sin(now*.02)*.08;
+    rival.staff.rotation.x=-.18-Math.sin(Math.min(1,t)*Math.PI*.5)*.55;
+    rival.orb.scale.setScalar(charge);rival.halo.scale.setScalar(charge);rival.halo.material.opacity=.3+Math.min(1,t)*.45;
+    if(now>=duel.castWindupAt){launchOrb();duel.castWindupAt=0;duel.nextCastAt=now+duel.level.interval+Math.random()*300;rival.staff.rotation.x=.08;}
+  }else{
+    rival.staff.rotation.x+=(-.18-rival.staff.rotation.x)*Math.min(1,dt*6);
+    rival.orb.scale.setScalar(1+Math.sin(now*.004)*.12);rival.halo.scale.setScalar(1);rival.halo.material.opacity=.3+Math.sin(now*.004)*.08;
+    if(now>=duel.nextCastAt)duel.castWindupAt=now+duel.level.windup+380;
+  }
+  const chest=player.position.clone().add(new THREE.Vector3(0,1.15,0));
+  for(const p of duel.projectiles){
+    if(p.dead)continue;
+    p.mesh.position.addScaledVector(p.vel,dt);p.mesh.rotation.x+=dt*5;p.mesh.rotation.y+=dt*4;
+    const age=(now-p.born)/1000;
+    if(p.mesh.position.distanceTo(chest)<1.15){p.dead=true;burst(chest,0xff4e6d,26,4.8,.08,.6);damagePlayer(p.damage,chest);}
+    else if(age>6||p.mesh.position.y<terrainHeight(p.mesh.position.x,p.mesh.position.z)+.1){p.dead=true;burst(p.mesh.position.clone(),0xff4e6d,12,2.4,.06,.45);}
+  }
+  if(duel.projectiles.some(p=>p.dead)){
+    for(const p of duel.projectiles)if(p.dead){scene.remove(p.mesh);p.mesh.material.dispose();p.mesh.children.forEach(c=>{c.geometry?.dispose?.();c.material?.dispose?.();});}
+    duel.projectiles=duel.projectiles.filter(p=>!p.dead);
+  }
+  for(const btn of document.querySelectorAll('.spell')){
+    const id=btn.dataset.spell,left=(state.cooldowns[id]||0)-now,def=spells.find(s=>s.id===id);
+    if(left>0&&def){btn.classList.add('cooling');btn.style.setProperty('--cd',String(Math.min(1,left/def.cooldown)));}
+    else if(btn.classList.contains('cooling')){btn.classList.remove('cooling');btn.style.setProperty('--cd','0');}
+  }
+}
+const spellNames={cleave:'CLEAVE',zeus:'ZEUS’S SPEAR',explosion:'EXPLOSION',zenith:'ZENITH',vermilion:'VERMILION',gaze:'GAZE'};
+
 const storedSettings=(()=>{try{return JSON.parse(localStorage.getItem('smallMagicSettings')||'{}')}catch{return {}}})();
-const settings={showPreview:storedSettings.showPreview!==false,sensitivity:THREE.MathUtils.clamp(Number(storedSettings.sensitivity)||1,.6,1.6)};
+const settings={showPreview:storedSettings.showPreview!==false,sensitivity:THREE.MathUtils.clamp(Number(storedSettings.sensitivity)||1,.6,1.6),sound:storedSettings.sound!==false};
 const saveSettings=()=>{try{localStorage.setItem('smallMagicSettings',JSON.stringify(settings))}catch{}};
-const state = { running:false, paused:false, spell:0, selectedMode:'handcasting', yaw:0, pitch:-.035, vy:0, grounded:true, keys:new Set(), dashVelocity:new THREE.Vector3(), lastDashAt:-Infinity, effects:[], hand:null, handLandmarks:null, lostHandFrames:0, poseCandidate:'', poseFrames:0, castLockPose:'', releaseFrames:0, landmarker:null, stream:null, raf:0, lastVision:0, lastVideoTime:-1, gesture:null, gestureAt:0, drawPoints:[], mouseDown:false, lookDrag:false, lookReady:false, skipNextCast:false, touch:null, welcome:true, sound:false, lastCastAt:0, fpsAt:0, frames:0 };
+const state = { running:false, paused:false, spell:0, selectedMode:'handcasting', duelDifficulty:'adept', mode:'sandbox', yaw:0, pitch:-.035, vy:0, grounded:true, keys:new Set(), dashVelocity:new THREE.Vector3(), lastDashAt:-Infinity, effects:[], hand:null, handLandmarks:null, lostHandFrames:0, poseCandidate:'', poseFrames:0, castLockPose:'', releaseFrames:0, landmarker:null, stream:null, raf:0, lastVision:0, lastVideoTime:-1, gesture:null, gestureAt:0, drawPoints:[], mouseDown:false, lookDrag:false, lookReady:false, skipNextCast:false, touch:null, welcome:true, sound:settings.sound, cooldowns:{}, lastCastAt:0, fpsAt:0, frames:0 };
+
+// --- Sound: small Web Audio synth, no files needed. ---
+let audioCtx = null, masterGain = null;
+function ensureAudio() {
+  if (!state.sound) return null;
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      audioCtx = new AC(); masterGain = audioCtx.createGain(); masterGain.gain.value = .55; masterGain.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch { return null; }
+}
+function tone(freq, dur = .15, type = 'sine', gain = .12, endFreq = null, delay = 0) {
+  const ctx = ensureAudio(); if (!ctx) return;
+  const t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (endFreq) o.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, gain), t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(masterGain); o.start(t); o.stop(t + dur + .03);
+}
+function noiseBurst(dur = .25, gain = .08, freq = 1200, delay = 0) {
+  const ctx = ensureAudio(); if (!ctx) return;
+  const len = Math.max(1, Math.floor(ctx.sampleRate * dur)), buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime + delay;
+  src.buffer = buf; filter.type = 'bandpass'; filter.frequency.value = freq; filter.Q.value = .8; g.gain.value = gain;
+  src.connect(filter); filter.connect(g); g.connect(masterGain); src.start(t);
+}
+const SFX = {
+  cleave() { noiseBurst(.18, .07, 2400); tone(1400, .12, 'triangle', .05, 500); },
+  zeus() { noiseBurst(.3, .08, 3200); tone(180, .35, 'sawtooth', .07, 60); tone(1200, .18, 'square', .03, 220); },
+  explosion() { noiseBurst(.5, .16, 240); tone(110, .5, 'sine', .17, 34); },
+  zenith() { tone(660, .35, 'sine', .08, 1320); tone(990, .4, 'triangle', .05, 1980, .06); },
+  vermilion() { noiseBurst(.22, .07, 1100); tone(520, .24, 'sawtooth', .06, 180); },
+  gaze() { tone(320, .45, 'sine', .07, 640); tone(480, .5, 'triangle', .035, 220, .08); },
+  hit() { tone(160, .16, 'square', .08, 70); noiseBurst(.12, .06, 600); },
+  hurt() { tone(140, .3, 'sawtooth', .1, 50); noiseBurst(.2, .06, 300); },
+  orb() { tone(220, .35, 'sine', .05, 110); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'triangle', .09, null, i * .12)); },
+  lose() { [330, 262, 196, 131].forEach((f, i) => tone(f, .45, 'sawtooth', .06, null, i * .16)); },
+  ui() { tone(720, .06, 'triangle', .035); },
+};
+function playSfx(name) { if (!state.sound) return; try { SFX[name]?.(); } catch {} }
 const setPrompt = (text, visible = true) => { ui.prompt.textContent = text; ui.prompt.hidden = !visible; };
 const movementPrompt = () => state.stream ? 'Hold a hand up' : document.pointerLockElement === $('#world') ? 'WASD move · Shift dash' : state.lookReady ? 'Right-drag to look · 1–6 cast spells' : 'Click to look around · WASD to move';
 function highlightSpell(i) { state.spell = (i + spells.length) % spells.length; document.querySelectorAll('.spell').forEach((el, n) => el.classList.toggle('active', n === state.spell)); $('#spellName').textContent = spells[state.spell].name; }
 function selectSpell(i) { highlightSpell(i); setPrompt(spells[i].name + ' · ' + ['Cleave','Zeus’s Spear','Explosion','Zenith','Vermilion','Gaze'][i]); }
 function beginMode() { if (state.selectedMode === 'handcasting') ui.begin.showModal(); }
-function showGame() { ui.aimReticle.hidden=false;ui.aimReticle.style.left='50%';ui.aimReticle.style.top='50%';ui.title.hidden = true; ui.hud.hidden = false; ui.bar.hidden = false; ui.hint.hidden = false; ui.touchPad.hidden = false; gamePath.visible=false;menuPath.visible=false;state.running = true; state.paused = false;state.lookReady=false;state.lookDrag=false;state.skipNextCast=false;player.visible=true; setPrompt(movementPrompt()); if(!state.raf)state.raf=requestAnimationFrame(frame); }
+function showGame() { if(state.selectedMode!=='duel'&&duel.active){duel.active=false;duel.over=false;duel.castWindupAt=0;clearProjectiles();rival.group.visible=false;ui.duelHud.hidden=true;state.mode='sandbox';} if(!duel.active){state.mode='sandbox';ui.duelHud.hidden=true;} ui.aimReticle.hidden=false;ui.aimReticle.style.left='50%';ui.aimReticle.style.top='50%';ui.title.hidden = true; ui.hud.hidden = false; ui.bar.hidden = false; ui.hint.hidden = false; ui.touchPad.hidden = false; gamePath.visible=false;menuPath.visible=false;state.running = true; state.paused = false;state.lookReady=false;state.lookDrag=false;state.skipNextCast=false;player.visible=true; setPrompt(movementPrompt()); if(!state.raf)state.raf=requestAnimationFrame(frame); }
 async function pauseGame() { ui.aimReticle.hidden=true;state.running = false; state.paused = true; document.exitPointerLock?.(); await stopCamera(); ui.pause.showModal(); }
 function resumeGame() { ui.pause.close(); state.paused = false; state.running = true;state.lookReady=false;state.lookDrag=false;state.skipNextCast=false; setPrompt(movementPrompt()); if(!state.raf)state.raf=requestAnimationFrame(frame); }
 
@@ -86,17 +259,20 @@ function glowMat(color,opacity=.9){return new THREE.MeshBasicMaterial({color,tra
 function runeRing(position,color,radius=1.35,rotationX=0){const g=new THREE.Group();g.position.copy(position);g.rotation.x=rotationX;const outer=new THREE.Mesh(new THREE.TorusGeometry(radius,.045,7,64),glowMat(color));g.add(outer);const inner=new THREE.Mesh(new THREE.TorusGeometry(radius*.72,.018,5,64),glowMat(color,.75));g.add(inner);for(let i=0;i<12;i++){const a=i/12*Math.PI*2,tick=new THREE.Mesh(new THREE.BoxGeometry(.035,.18,.025),glowMat(color,.9));tick.position.set(Math.cos(a)*radius,Math.sin(a)*radius,.01);tick.rotation.z=a-Math.PI/2;g.add(tick);}return g;}
 function burst(position,color,count=34,speed=5,size=.075,life=.72){const geo=new THREE.BufferGeometry(),positions=new Float32Array(count*3),vel=[];for(let i=0;i<count;i++){positions.set([position.x,position.y,position.z],i*3);const v=new THREE.Vector3(Math.random()-.5,Math.random()-.25,Math.random()-.5).normalize().multiplyScalar(speed*(.45+Math.random()*.8));vel.push(v);}geo.setAttribute('position',new THREE.BufferAttribute(positions,3));const points=new THREE.Points(geo,new THREE.PointsMaterial({color,size,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true}));addEffect(points,life,(obj,progress,dt)=>{const a=obj.geometry.attributes.position;for(let i=0;i<count;i++){a.array[i*3]+=vel[i].x*dt;a.array[i*3+1]+=vel[i].y*dt;a.array[i*3+2]+=vel[i].z*dt;vel[i].y-=dt*5;}a.needsUpdate=true;obj.material.opacity=1-progress;});}
 function cast(id = spells[state.spell].id, hand = null) {
-  state.lastCastAt=performance.now();
+  const nowCast=performance.now(),spellDef=spells.find(s=>s.id===id);
+  if(duel.active&&!duel.over&&spellDef){const readyAt=state.cooldowns[id]||0;if(nowCast<readyAt){setPrompt(`${spellNames[id]||id} recharging…`);return false;}state.cooldowns[id]=nowCast+spellDef.cooldown;}
+  state.lastCastAt=nowCast;
   const screenAim=hand&&state.hand?new THREE.Vector2(state.hand.x*2-1,-(state.hand.y*2-1)):new THREE.Vector2(0,0),aimRay=new THREE.Raycaster();aimRay.setFromCamera(screenAim,camera);const direction=aimRay.ray.direction.clone().normalize(),viewOrigin=camera.position.clone(),origin=player.position.clone().add(new THREE.Vector3(0,1.45,0)),raycaster=new THREE.Raycaster(viewOrigin,direction,0,64);
   const live=destructibles.filter(o=>o.visible);let hit=raycaster.intersectObjects(live,true)[0];
   if(id==='cleave'&&state.drawPoints.length>1){for(const point of state.drawPoints){const d=point.clone().sub(viewOrigin).normalize(),candidate=new THREE.Raycaster(viewOrigin,d,0,48).intersectObjects(live,true)[0];if(candidate&&(!hit||candidate.distance<hit.distance))hit=candidate;}}
   const floorHit=raycaster.intersectObject(ground,false)[0];
   const target=hit?hit.point.clone():floorHit?floorHit.point.clone():viewOrigin.clone().addScaledVector(direction,32);
+  const aimedRival=duel.active&&!duel.over&&rivalAimedAt(direction);
+  if(aimedRival){const rc=rivalChest();hit=null;target.copy(rc).add(new THREE.Vector3((Math.random()-.5)*.5,(Math.random()-.5)*.4,(Math.random()-.5)*.5));}
   const shatter=(root,point)=>{if(root.userData.destroyed)return;let debrisColor=0x9a805d;root.traverse(o=>{if(o.isMesh&&o.material?.color)debrisColor=o.material.color.getHex();});root.visible=false;root.userData.destroyed=true;burst(point,debrisColor,14,3.4,.065,.52);};
   const destroyAt=(point,radius=0)=>{for(const root of live){const center=root.getWorldPosition(new THREE.Vector3());if(center.distanceTo(point)<=radius+5)shatter(root,center);}};
   if(id==='explosion')destroyAt(target,4);else if(hit){let root=hit.object;while(root.parent&&root!==meadow&&!destructibles.includes(root))root=root.parent;if(destructibles.includes(root))shatter(root,hit.point);}
   const color = spells.find(s => s.id === id)?.color ?? 0xffffff;
-  const spellNames={cleave:'CLEAVE',zeus:'ZEUS’S SPEAR',explosion:'EXPLOSION',zenith:'ZENITH',vermilion:'VERMILION',gaze:'GAZE'};
   let object;
   if (id === 'cleave') {
     const points=state.drawPoints.length>1?state.drawPoints.map(p=>p.clone()):[origin.clone().addScaledVector(direction,2).add(new THREE.Vector3(-.9,.45,0)),target.clone().add(new THREE.Vector3(.9,-.45,0))];
@@ -114,6 +290,13 @@ function cast(id = spells[state.spell].id, hand = null) {
     else {for(let i=0;i<3;i++){const rune=new THREE.Mesh(new THREE.TorusGeometry(.4+i*.12,.022,5,32),glowMat(0xffe6a1,.8));rune.position.y=-i*.12;rune.rotation.x=Math.PI/2;projectile.add(rune);}}
     const shotOrigin=origin.clone().addScaledVector(direction,.85),travel=new THREE.Vector3().subVectors(end,shotOrigin),forward=travel.normalize();projectile.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,-1),forward);projectile.position.copy(shotOrigin);const trail=new THREE.Mesh(new THREE.CylinderGeometry(id==='zeus'?.045:.025,id==='zeus'?.2:.14,id==='zeus'?3.4:2.2,8,1,true),glowMat(haloColor,id==='zeus'?.58:.38));trail.rotation.x=Math.PI/2;trail.position.z=id==='zeus'?1.8:1;projectile.add(trail);addEffect(projectile,duration,(obj,p,dt)=>{obj.position.copy(shotOrigin).lerp(end,THREE.MathUtils.smoothstep(p,0,1));obj.rotation.z+=dt*8;obj.children.forEach((c,i)=>{if(i>1)c.rotation.z+=dt*(i%2?5:-4);});trail.material.opacity=(id==='zeus'?.58:.42)*(1-p);if(p>.92&&!obj.userData.hit){obj.userData.hit=true;burst(end,haloColor,id==='zeus'?46:30,id==='vermilion'?7:4,.075,.65);const ring=runeRing(end,haloColor,id==='zenith'?1.5:.85,-Math.PI/2);addEffect(ring,.62,(r,t)=>{r.scale.setScalar(.25+t*1.7);r.children.forEach(c=>c.material.opacity=1-t);});}});if(id==='zeus'){const launch=runeRing(shotOrigin,haloColor,.32);addEffect(launch,.3,(r,p)=>{r.scale.setScalar(.45+p*1.4);r.children.forEach(c=>{if(c.material)c.material.opacity=1-p;});});burst(shotOrigin,0xcaf5ff,16,2.4,.05,.38);}
   }
+  if (duel.active && !duel.over) {
+    let hitRival = aimedRival;
+    if (!hitRival && id === 'explosion') { const rc = rivalChest(); if (Math.hypot(rc.x - target.x, rc.z - target.z) <= 6.5) hitRival = true; }
+    if (hitRival) damageRival(spellDef?.damage || 15, rivalChest());
+    if (id === 'explosion') for (const p of duel.projectiles) if (!p.dead && p.mesh.position.distanceTo(target) <= 6.5) { p.dead = true; burst(p.mesh.position.clone(), 0xffd27a, 16, 3.2, .065, .5); }
+  }
+  playSfx(id);
   state.drawPoints = []; setPrompt(`${spellNames[id] || id} · cast`, true); clearTimeout(state.promptTimer); state.promptTimer = setTimeout(() => { if (state.running) setPrompt(movementPrompt()); }, 1250);
   if(hand)state.gestureCooldownUntil=performance.now()+800;
 }
@@ -136,7 +319,7 @@ function updateAimFeedback(){if(!state.running)return;camera.updateMatrixWorld()
 function frame(now) {
   const dt = Math.min(.035, (now - (state.lastFrame || now)) / 1000); state.lastFrame = now;
   state.frames++;if(now-state.fpsAt>500){$('#fps').textContent=`${Math.round(state.frames*1000/(now-state.fpsAt||1))} FPS`;state.frames=0;state.fpsAt=now;}
-  if(state.running)movement(dt);wizardMixer?.update(dt);updateAimFeedback();
+  if(state.running)movement(dt);if(state.running&&duel.active)updateDuel(dt,now);wizardMixer?.update(dt);updateAimFeedback();
   for (const e of [...state.effects]) { e.life -= dt; const p = 1 - Math.max(0,e.life)/e.max; if(e.update)e.update(e.object,p,dt);else {e.object.scale.setScalar(e.object.userData.growing ? 1+p*2.7 : 1);if (e.object.material?.transparent) e.object.material.opacity = Math.max(0,e.life/e.max);} if (e.life <= 0) { scene.remove(e.object);e.object.traverse?.(o=>{o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose();});e.object.geometry?.dispose();e.object.material?.dispose();state.effects.splice(state.effects.indexOf(e),1); } }
   motes.children.forEach((m,i)=>{m.position.y += Math.sin(now*.0004+i)*.0015;});
   if (state.mouseDown && state.drawPoints.length < 36) state.drawPoints.push(aimPoint(3.5 + state.drawPoints.length*.1));
@@ -199,28 +382,90 @@ async function startCamera() {
 }
 async function stopCamera() { state.landmarker?.close();state.landmarker=null;state.stream?.getTracks().forEach(t=>t.stop());state.stream=null;state.hand=null;ui.aimReticle.style.left='50%';ui.aimReticle.style.top='50%';ui.camera.pause();ui.camera.srcObject=null;ui.handViz.hidden=true;$('#cameraToggle').textContent='Start camera'; }
 
-function resetMeadow() { for(const e of state.effects){scene.remove(e.object);e.object.traverse?.(o=>{o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose();});}state.effects=[];for(const prop of destructibles){prop.visible=true;prop.userData.destroyed=false;prop.position.copy(prop.userData.initialPosition);prop.scale.copy(prop.userData.initialScale);}state.drawPoints=[];if(state.running){clearTimeout(state.promptTimer);setPrompt('Meadow restored · your position is unchanged');state.promptTimer=setTimeout(()=>{if(state.running)setPrompt(movementPrompt());},1500);} }
+function resetMeadow() { duel.castWindupAt=0;clearProjectiles();state.cooldowns={};for(const e of state.effects){scene.remove(e.object);e.object.traverse?.(o=>{o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose();});}state.effects=[];for(const prop of destructibles){prop.visible=true;prop.userData.destroyed=false;prop.position.copy(prop.userData.initialPosition);prop.scale.copy(prop.userData.initialScale);}state.drawPoints=[];if(state.running){clearTimeout(state.promptTimer);setPrompt('Meadow restored · your position is unchanged');state.promptTimer=setTimeout(()=>{if(state.running)setPrompt(movementPrompt());},1500);} }
 const menuButtons=Array.from(document.querySelectorAll('.mode-menu button'));let menuIndex=0;
 function selectMenuItem(index){menuIndex=(index+menuButtons.length)%menuButtons.length;menuButtons.forEach((b,i)=>{b.classList.toggle('selected',i===menuIndex);if(b.dataset.mode)b.setAttribute('aria-current',i===menuIndex?'true':'false');});state.selectedMode=menuButtons[menuIndex].dataset.mode||'handcasting';}
-function showMenuPage(page){const title=$('#pageTitle'),content=$('#pageContent');$('#title').classList.add('page-open');$('.mode-menu').hidden=true;$('#modeStatus').hidden=true;$('#menuPage').hidden=false;title.textContent=page==='friend'?'Play a friend':page==='controls'?'Controls':'Settings';content.replaceChildren();if(page==='friend'){const p=document.createElement('p');p.textContent='Friend duels are not implemented in this reference study yet.';content.append(p);}else if(page==='controls'){const p=document.createElement('p');p.textContent='W A S D move · Mouse look (right-drag in the embedded preview) · Space jump · Shift dash in your movement direction; hold Shift to sprint · Q drop in the air · R reset the meadow without moving you.';const q=document.createElement('p');q.textContent='1–6 cast spells · click casts the selected spell · left-drag draws Cleave. With hand casting: point and pinch to draw Cleave; raise or lower a fist for Zeus’s Spear or Explosion; raise an open hand for Zenith; flick for Vermilion; use two fingers to aim Gaze.';content.append(p,q);}else{const p=document.createElement('p');p.textContent='These settings apply to hand casting.';const label=document.createElement('label');label.className='setting-row';label.innerHTML='<span>Show hand camera preview</span><input id="pagePreviewSetting" type="checkbox">';const range=document.createElement('label');range.className='setting-row';range.innerHTML='<span>Gesture sensitivity <output id="pageSensitivityValue"></output></span><input id="pageSensitivitySetting" type="range" min="0.6" max="1.6" step="0.1">';content.append(p,label,range);const preview=$('#pagePreviewSetting'),sensitivity=$('#pageSensitivitySetting'),output=$('#pageSensitivityValue');preview.checked=settings.showPreview;sensitivity.value=settings.sensitivity;output.value=settings.sensitivity.toFixed(1)+'×';preview.onchange=()=>{settings.showPreview=preview.checked;saveSettings();};sensitivity.oninput=()=>{settings.sensitivity=Number(sensitivity.value);output.value=settings.sensitivity.toFixed(1)+'×';saveSettings();};}$('#pageBack').focus();}
+function showMenuPage(page){
+  const title=$('#pageTitle'),content=$('#pageContent');
+  $('#title').classList.add('page-open');$('.mode-menu').hidden=true;$('#modeStatus').hidden=true;$('#menuPage').hidden=false;
+  title.textContent=page==='duel'?'Duel the rival':page==='controls'?'Controls':'Settings';
+  content.replaceChildren();
+  if(page==='duel'){
+    const p=document.createElement('p');p.textContent='Face the rival mage in the meadow clearing. Watch their staff glow to read an incoming orb, dash clear, then answer with spells to drain their health before they drain yours. Every spell has a short recharge during a duel.';
+    const options=document.createElement('div');options.className='duel-page-actions';options.setAttribute('role','group');options.setAttribute('aria-label','Rival difficulty');
+    [['apprentice','Apprentice'],['adept','Adept'],['master','Master']].forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.dataset.duelDiff=id;b.textContent=label;b.setAttribute('aria-pressed',String(state.duelDifficulty===id));b.onclick=()=>{state.duelDifficulty=id;playSfx('ui');for(const c of options.children)c.setAttribute('aria-pressed',String(c.dataset.duelDiff===id));};options.append(b);});
+    const actions=document.createElement('div');actions.className='duel-page-actions';const start=document.createElement('button');start.type='button';start.className='primary';start.textContent='Start duel';start.onclick=()=>startDuel(state.duelDifficulty);actions.append(start);
+    const note=document.createElement('p');note.textContent='Keyboard & mouse controls — no camera needed.';content.append(p,options,actions,note);
+  } else if(page==='controls'){
+    const p=document.createElement('p');p.textContent='W A S D move · Mouse look (right-drag in the embedded preview) · Space jump · Shift dash in your movement direction; hold Shift to sprint · Q drop in the air · R reset the meadow without moving you · M sound on/off.';
+    const q=document.createElement('p');q.textContent='1–6 cast spells · click casts the selected spell · left-drag draws Cleave. With hand casting: point and pinch to draw Cleave; raise or lower a fist for Zeus’s Spear or Explosion; raise an open hand for Zenith; flick for Vermilion; use two fingers to aim Gaze.';
+    const r=document.createElement('p');r.textContent='Duel the rival: aim at the rival mage and cast to deal damage. Dodge their glowing orbs, and remember each spell recharges for a moment.';
+    content.append(p,q,r);
+  } else {
+    const p=document.createElement('p');p.textContent='These settings apply to hand casting and sound.';
+    const label=document.createElement('label');label.className='setting-row';label.innerHTML='<span>Show hand camera preview</span><input id="pagePreviewSetting" type="checkbox">';
+    const soundRow=document.createElement('label');soundRow.className='setting-row';soundRow.innerHTML='<span>Sound effects</span><input id="pageSoundSetting" type="checkbox">';
+    const range=document.createElement('label');range.className='setting-row';range.innerHTML='<span>Gesture sensitivity <output id="pageSensitivityValue"></output></span><input id="pageSensitivitySetting" type="range" min="0.6" max="1.6" step="0.1">';
+    content.append(p,label,soundRow,range);
+    const preview=$('#pagePreviewSetting'),soundToggle=$('#pageSoundSetting'),sensitivity=$('#pageSensitivitySetting'),output=$('#pageSensitivityValue');
+    preview.checked=settings.showPreview;soundToggle.checked=state.sound;sensitivity.value=settings.sensitivity;output.value=settings.sensitivity.toFixed(1)+'×';
+    preview.onchange=()=>{settings.showPreview=preview.checked;saveSettings();};
+    soundToggle.onchange=()=>{state.sound=soundToggle.checked;settings.sound=state.sound;saveSettings();if(state.sound){ensureAudio();playSfx('ui');}};
+    sensitivity.oninput=()=>{settings.sensitivity=Number(sensitivity.value);output.value=settings.sensitivity.toFixed(1)+'×';saveSettings();};
+  }
+  $('#pageBack').focus();
+}
 function closeMenuPage(){if($('#menuPage').hidden)return false;$('#menuPage').hidden=true;$('.mode-menu').hidden=false;$('#modeStatus').hidden=false;$('#title').classList.remove('page-open');menuButtons[menuIndex].focus();return true;}
 function activateMenuItem(){const item=menuButtons[menuIndex];if(item.dataset.page){showMenuPage(item.dataset.page);return;}state.selectedMode=item.dataset.mode;beginMode();}
-document.querySelectorAll('.mode-menu button').forEach(button=>button.addEventListener('click',()=>{selectMenuItem(menuButtons.indexOf(button));activateMenuItem();}));$('#pageBack').addEventListener('click',closeMenuPage);$('#beginCasting').addEventListener('click',()=>{ui.begin.close();showGame();ui.cameraDialog.showModal();});$('#pause').addEventListener('click',pauseGame);$('#resume').addEventListener('click',resumeGame);
+document.querySelectorAll('.mode-menu button').forEach(button=>button.addEventListener('click',()=>{selectMenuItem(menuButtons.indexOf(button));activateMenuItem();}));
+$('#pageBack').addEventListener('click',()=>{playSfx('ui');closeMenuPage();});
+$('#beginCasting').addEventListener('click',()=>{ensureAudio();playSfx('ui');ui.begin.close();showGame();ui.cameraDialog.showModal();});
+$('#beginKeyboard').addEventListener('click',()=>{ensureAudio();playSfx('ui');ui.begin.close();showGame();setPrompt('Click to look around · WASD to move · 1–6 cast spells');clearTimeout(state.promptTimer);state.promptTimer=setTimeout(()=>{if(state.running)setPrompt(movementPrompt());},3200);});
+$('#pause').addEventListener('click',pauseGame);
+$('#resume').addEventListener('click',resumeGame);
+$('#duelAgain').addEventListener('click',()=>{playSfx('ui');ui.duelDialog.close();startDuel(duel.levelId||state.duelDifficulty);});
+$('#duelMenu').addEventListener('click',()=>{playSfx('ui');returnToMenu();});
+ui.duelDialog.addEventListener('cancel',e=>{e.preventDefault();returnToMenu();});
+ui.pause.addEventListener('cancel',e=>{e.preventDefault();resumeGame();});
+ui.cameraDialog.addEventListener('cancel',e=>{e.preventDefault();});
 $('#reset').addEventListener('click',resetMeadow);$('#resetFromPause').addEventListener('click',resetMeadow);
 $('#controlsFromPause').addEventListener('click',()=>ui.controls.showModal());$('#controlsFromPauseDialog').addEventListener('click',()=>{ui.pause.close();ui.controls.showModal();});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('.spell').forEach((b,i)=>b.addEventListener('click',()=>{selectSpell(i);if(state.running)cast(spells[i].id);}));
 ui.touchPad.querySelectorAll('[data-key]').forEach(button=>{const down=e=>{e.preventDefault();state.keys.add(button.dataset.key);};const up=()=>state.keys.delete(button.dataset.key);button.addEventListener('pointerdown',down);button.addEventListener('pointerup',up);button.addEventListener('pointercancel',up);button.addEventListener('lostpointercapture',up);});
 $('#cameraToggle').addEventListener('click',()=>state.stream?stopCamera():ui.cameraDialog.showModal());$('#cameraStart').addEventListener('click',startCamera);
-window.addEventListener('keydown',e=>{if(ui.pause.open&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();resumeGame();return;}if(ui.controls.open||ui.pause.open||ui.cameraDialog.open||ui.begin.open)e.stopImmediatePropagation();});
-window.addEventListener('keydown',e=>{if(!ui.title.hidden&&e.code==='Escape'&&closeMenuPage()){e.preventDefault();return;}if(!ui.title.hidden&&['ArrowUp','ArrowDown'].includes(e.code)){e.preventDefault();selectMenuItem(menuIndex+(e.code==='ArrowDown'?1:-1));return;}if(!ui.title.hidden&&e.code==='Enter'){e.preventDefault();activateMenuItem();return;}if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();state.keys.add(e.code);if(e.repeat)return;if(e.code.startsWith('Digit')){const n=Number(e.code.slice(5));if(n>=1&&n<=6){selectSpell(n-1);if(state.running)cast(spells[n-1].id);}}if(e.code==='Tab'&&state.running){e.preventDefault();ui.controls.showModal();}if((e.code==='Escape'||e.code==='KeyP')&&state.running&&!ui.controls.open&&!ui.cameraDialog.open){document.exitPointerLock?.();pauseGame();}if(e.code==='KeyR'&&state.running)resetMeadow();if(e.code==='Space'&&state.grounded){state.vy=7.1;state.grounded=false;if(state.keys.has('ShiftLeft')||state.keys.has('ShiftRight'))dash();}if(e.code==='ShiftLeft'||e.code==='ShiftRight')dash();if(['KeyW','KeyA','KeyS','KeyD'].includes(e.code)&&(state.keys.has('ShiftLeft')||state.keys.has('ShiftRight')))dash();if(e.code==='KeyQ'&&!state.grounded)state.vy=-11;if(e.code==='KeyH')ui.hint.hidden=!ui.hint.hidden;if(e.code==='KeyM'){state.sound=!state.sound;setPrompt(`Sound ${state.sound?'on':'off'} · prototype ambience is silent`);}});
+window.addEventListener('keydown',e=>{if(ui.pause.open&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();resumeGame();return;}if(ui.controls.open||ui.pause.open||ui.cameraDialog.open||ui.begin.open||ui.duelDialog.open)e.stopImmediatePropagation();});
+window.addEventListener('keydown',e=>{
+  if(!ui.title.hidden){
+    if(e.code==='Escape'&&closeMenuPage()){e.preventDefault();return;}
+    if(!$('#menuPage').hidden)return;
+    if(['ArrowUp','ArrowDown'].includes(e.code)){e.preventDefault();selectMenuItem(menuIndex+(e.code==='ArrowDown'?1:-1));playSfx('ui');return;}
+    if(e.code==='Enter'){e.preventDefault();activateMenuItem();return;}
+  }
+  if(!state.running)return;
+  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
+  state.keys.add(e.code);
+  if(e.repeat)return;
+  ensureAudio();
+  if(e.code.startsWith('Digit')){const n=Number(e.code.slice(5));if(n>=1&&n<=6){selectSpell(n-1);cast(spells[n-1].id);}}
+  if(e.code==='Tab'){e.preventDefault();ui.controls.showModal();}
+  if((e.code==='Escape'||e.code==='KeyP')&&!ui.controls.open&&!ui.cameraDialog.open){document.exitPointerLock?.();pauseGame();}
+  if(e.code==='KeyR')resetMeadow();
+  if(e.code==='Space'&&state.grounded){state.vy=7.1;state.grounded=false;if(state.keys.has('ShiftLeft')||state.keys.has('ShiftRight'))dash();}
+  if(e.code==='ShiftLeft'||e.code==='ShiftRight')dash();
+  if(['KeyW','KeyA','KeyS','KeyD'].includes(e.code)&&(state.keys.has('ShiftLeft')||state.keys.has('ShiftRight')))dash();
+  if(e.code==='KeyQ'&&!state.grounded)state.vy=-11;
+  if(e.code==='KeyH')ui.hint.hidden=!ui.hint.hidden;
+  if(e.code==='KeyM'){state.sound=!state.sound;settings.sound=state.sound;saveSettings();if(state.sound){ensureAudio();playSfx('ui');}setPrompt(state.sound?'Sound on':'Sound muted');clearTimeout(state.promptTimer);state.promptTimer=setTimeout(()=>{if(state.running)setPrompt(movementPrompt());},1100);}
+});
 window.addEventListener('keyup',e=>state.keys.delete(e.code));
 const canvas=$('#world');canvas.addEventListener('click',()=>{if(!state.running||document.pointerLockElement===canvas||state.lookReady&&state.lookDrag)return;const enableDragLook=()=>{state.lookDrag=true;setPrompt('Right-drag to look · 1–6 cast spells');};if(window.top!==window.self||!canvas.requestPointerLock){enableDragLook();return;}try{Promise.resolve(canvas.requestPointerLock()).catch(enableDragLook);}catch{enableDragLook();}});canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('pointerlockchange',()=>{state.lookDrag=document.pointerLockElement!==canvas;});
 document.addEventListener('mousemove',e=>{if(!state.running||state.mouseDown)return;if(document.pointerLockElement===canvas){state.yaw-=e.movementX*.0022;state.pitch=THREE.MathUtils.clamp(state.pitch-e.movementY*.0017,-.65,.42);}else if(state.lookDrag&&(e.buttons&2)){state.yaw-=e.movementX*.004;state.pitch=THREE.MathUtils.clamp(state.pitch-e.movementY*.003,-.65,.42);}});
-canvas.addEventListener('mousedown',e=>{if(!state.running||e.button!==0)return;if(!state.lookReady){state.lookReady=true;state.skipNextCast=true;return;}if(state.spell===0)startDraw(e);});canvas.addEventListener('mousemove',e=>{if(state.mouseDown&&state.drawPoints.length<48)state.drawPoints.push(pointerPoint(e));});canvas.addEventListener('mouseup',e=>{if(!state.running||e.button!==0)return;if(state.skipNextCast){state.skipNextCast=false;return;}if(state.mouseDown)endDraw();else cast();});
+canvas.addEventListener('mousedown',e=>{if(!state.running||e.button!==0)return;ensureAudio();if(!state.lookReady){state.lookReady=true;state.skipNextCast=true;return;}if(state.spell===0)startDraw(e);});canvas.addEventListener('mousemove',e=>{if(state.mouseDown&&state.drawPoints.length<48)state.drawPoints.push(pointerPoint(e));});canvas.addEventListener('mouseup',e=>{if(!state.running||e.button!==0)return;if(state.skipNextCast){state.skipNextCast=false;return;}if(state.mouseDown)endDraw();else cast();});
 canvas.addEventListener('touchstart',e=>{if(!state.running)return;state.touch={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});canvas.addEventListener('touchmove',e=>{if(!state.touch)return;const t=e.touches[0];state.yaw-=(t.clientX-state.touch.x)*.004;state.pitch=THREE.MathUtils.clamp(state.pitch-(t.clientY-state.touch.y)*.003,-.65,.42);state.touch={x:t.clientX,y:t.clientY};},{passive:true});canvas.addEventListener('touchend',()=>{state.touch=null;if(state.running)cast();});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.stream)pauseGame();});
 window.addEventListener('pagehide',stopCamera);
+window.smallMagic={state,duel,cast,startDuel,endDuel,returnToMenu,rival};
 highlightSpell(0); movement(0); renderer.render(scene,camera);state.raf=requestAnimationFrame(frame);

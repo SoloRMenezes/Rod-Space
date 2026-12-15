@@ -147,7 +147,7 @@ import { characters, skins } from './character-catalog.js';
     if(kind==='modes'){panel.close();$('#modeMenu').showModal();}
     if(kind==='camera')openPanel('camera');
     if(kind==='copy'||kind==='share') {
-      const url=new URL('lobby.html',location.href);if(url.hostname==='127.0.0.1'||url.hostname==='localhost')url.href='https://solormenezes.github.io/Rod-Space/tennis/lobby.html';
+      const url=new URL('lobby.html',location.href);if(url.hostname==='127.0.0.1'||url.hostname==='localhost')url.href='https://SoloRMenezes.github.io/Rod-Space/tennis/lobby.html';
       try {if(kind==='share'&&navigator.share)await navigator.share({title:'Game Yard',url:url.href});else{await navigator.clipboard.writeText(url.href);toast('Game Yard link copied.');}}catch(error){if(error.name!=='AbortError')toast('Could not share. Open Game Yard in your browser and copy its address.');}
     }
   });

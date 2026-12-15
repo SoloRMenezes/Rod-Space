@@ -68,3 +68,5 @@
 .pads .pad.active-target { outline:2px solid #ffe6a3; outline-offset:0; box-shadow:0 0 22px #ffe6a36b; }
 .game::before { background:linear-gradient(180deg,#13181780,transparent 30%,transparent 90%,#13181780); }
 @media(max-width:720px) { #preview { top:170px; left:12px; width:130px; } .pads { inset:0; } .pads .pad b { font-size:.45rem; } }
+
+#beatRail i.done{background:#8fd6b0}#beatRail i.missed{background:#b8674e}#beatRail i.active{background:var(--amber)}#beatRail i.active.done{background:#e6d08a}
