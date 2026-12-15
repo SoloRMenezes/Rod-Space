@@ -35,8 +35,11 @@
 .setup-preview{display:block;width:min(100%,240px);height:auto;max-height:150px;aspect-ratio:4/3;object-fit:contain;transform:scaleX(-1);margin:12px auto 0;border-radius:4px}
 .preview-zones span{background:transparent;text-shadow:0 1px 3px #15152c}
 
-.keyboard-button { background:#244640; color:#f4f4e9; border-color:#729087; }
-.keyboard-button:hover:not(:disabled), .keyboard-button:focus-visible { background:#2f5a52; color:#f4f4e9; }
+.keyboard-button { grid-column:1/-1; justify-self:center; min-height:32px; padding:4px 8px; border:0; background:transparent; color:#a9c0b9; font:700 12px/1.3 system-ui,sans-serif; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.keyboard-button:hover:not(:disabled), .keyboard-button:focus-visible { background:transparent; color:#d9ec76; }
 .keyboard-button[hidden] { display:none; }
+body.keyboard-mode .keyboard-button { justify-self:stretch; min-height:52px; border:2px solid #d9ec76; border-radius:4px; background:#d9ec76; color:#172c2a; font:900 15px/1 system-ui,sans-serif; text-decoration:none; }
+body.keyboard-mode .keyboard-button:hover:not(:disabled), body.keyboard-mode .keyboard-button:focus-visible { background:#e8f4a8; color:#172c2a; }
+body.keyboard-mode .keyboard-button[hidden] { display:none; }
 body.keyboard-mode .live-hint { border-color:#d9ec76; }
 body.keyboard-mode .match-score { box-shadow:0 0 0 2px #d9ec7633; }

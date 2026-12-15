@@ -50,13 +50,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "small-magic/index.html",
-        "bytes": 8770,
-        "sha256": "cb935feb8c959046a2f4455f797f02a3cd832a2f0f5d7236d8ff1313a22bfd7a"
+        "bytes": 8801,
+        "sha256": "2c2a7d6b7faa7014b263aeed67bd2548c043d9416fee80ac10e5e60533719b31"
       },
       {
         "path": "small-magic/styles.css",
-        "bytes": 15591,
-        "sha256": "970c059410bb4ecd17a784b724bb51252041b8cdd0d753411729d9039413c0c4"
+        "bytes": 15980,
+        "sha256": "6410cc19aeb00ce6b2113346b778e30e2a77a428aa5cff0f3a397bc172791eaf"
       },
       {
         "path": "tennis/vendor/vision_bundle.mjs",
@@ -84,8 +84,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
       }
     ],
-    "bytes": 63533465,
-    "version": "68a80a6b9bb5439f"
+    "bytes": 63533885,
+    "version": "b6d89c9c9f1d8e8b"
   },
   "pulse-kit": {
     "name": "Pulse Kit",
@@ -158,8 +158,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pulse-kit/index.html",
-        "bytes": 3843,
-        "sha256": "9e6f496d666598088fba0c9686693124db236c94fb92d6d552ed6959a8ca6c78"
+        "bytes": 3778,
+        "sha256": "0e74276482ca895ef4d7c905802ebf8d1ba504e05b705dcd26b3439f6a5e81a8"
       },
       {
         "path": "pulse-kit/studio.js",
@@ -168,8 +168,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pulse-kit/styles.css",
-        "bytes": 11338,
-        "sha256": "e987952dd35658f659adfe4b6b96dce68f1008321e00c838ab91af4fc8264be5"
+        "bytes": 11694,
+        "sha256": "983a598552c115708a23e409ca5a69c5360d4f5c9ec2c377adba27c1d81cae05"
       },
       {
         "path": "tennis/vendor/vision_bundle.mjs",
@@ -197,8 +197,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
       }
     ],
-    "bytes": 33826007,
-    "version": "43cb50395cf24c02"
+    "bytes": 33826298,
+    "version": "986fd1d68dd1cf1f"
   },
   "tennis": {
     "name": "Game Yard",
@@ -241,18 +241,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 9115,
-        "sha256": "d421627283dfdba953dcc5a776b7506d3829fcfd0506dee7a5ecaaafd92f4259"
+        "bytes": 9169,
+        "sha256": "7135a8079c2c73b889556614d40dab54b172b5f6f3d5162ecea2555963d9069a"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 4646,
-        "sha256": "8ff8eb77645c12f57c992afb530785719f94d6c9e2181d5927cddb47995b5e63"
+        "bytes": 4633,
+        "sha256": "18fdc46a8497d615faa928d97756f6fb6a2de200ede65e5b6207d1519ef48b40"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 40404,
-        "sha256": "e496f4b61bf52db51bbd41111971cab0e8321dbb10a4b064c2eb3b667904215e"
+        "bytes": 40476,
+        "sha256": "c3846e004bf89a32ace13419725e26f470af6321b7266ba3dd94799bac767be7"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -956,13 +956,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/camera.css",
-        "bytes": 8269,
-        "sha256": "005de4e221923521435f9c2bb49ea7fc4c97cfe7d05a9ae3d7d7f7ea62fe39da"
+        "bytes": 8876,
+        "sha256": "50a0826af79561ad8e06dd98eb1577661c18933ff30cbd6e55eb5ae3267f58df"
       },
       {
         "path": "tennis/camera.html",
-        "bytes": 4275,
-        "sha256": "88c848825b69fab2b659aae7b7777379090138b7ee5ef8033a959b331b2f74f4"
+        "bytes": 4252,
+        "sha256": "eb2ea48c923940fb1c55359e0d57b8c1af98b54c786b6d944295ff6711a4d4a9"
       },
       {
         "path": "tennis/character-catalog.js",
@@ -1675,8 +1675,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 143016560,
-    "version": "a8e1a5caeb9d9d1a"
+    "bytes": 143017257,
+    "version": "bff5ed48afd4e0ce"
   },
   "headsup": {
     "name": "Heads Up",
@@ -3395,18 +3395,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 9115,
-        "sha256": "d421627283dfdba953dcc5a776b7506d3829fcfd0506dee7a5ecaaafd92f4259"
+        "bytes": 9169,
+        "sha256": "7135a8079c2c73b889556614d40dab54b172b5f6f3d5162ecea2555963d9069a"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 4646,
-        "sha256": "8ff8eb77645c12f57c992afb530785719f94d6c9e2181d5927cddb47995b5e63"
+        "bytes": 4633,
+        "sha256": "18fdc46a8497d615faa928d97756f6fb6a2de200ede65e5b6207d1519ef48b40"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 40404,
-        "sha256": "e496f4b61bf52db51bbd41111971cab0e8321dbb10a4b064c2eb3b667904215e"
+        "bytes": 40476,
+        "sha256": "c3846e004bf89a32ace13419725e26f470af6321b7266ba3dd94799bac767be7"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -4120,13 +4120,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/camera.css",
-        "bytes": 8269,
-        "sha256": "005de4e221923521435f9c2bb49ea7fc4c97cfe7d05a9ae3d7d7f7ea62fe39da"
+        "bytes": 8876,
+        "sha256": "50a0826af79561ad8e06dd98eb1577661c18933ff30cbd6e55eb5ae3267f58df"
       },
       {
         "path": "tennis/camera.html",
-        "bytes": 4275,
-        "sha256": "88c848825b69fab2b659aae7b7777379090138b7ee5ef8033a959b331b2f74f4"
+        "bytes": 4252,
+        "sha256": "eb2ea48c923940fb1c55359e0d57b8c1af98b54c786b6d944295ff6711a4d4a9"
       },
       {
         "path": "tennis/character-catalog.js",
@@ -4839,8 +4839,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0cc4a2c3ea4a5743062e1d885f7aece77b0496b1053995594daa42b496158876"
       }
     ],
-    "bytes": 143079696,
-    "version": "2e38924626effca7"
+    "bytes": 143080393,
+    "version": "0889de3afd65f568"
   },
   "shit-spiral": {
     "name": "Shit Spiral",
@@ -5870,13 +5870,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/camera.css",
-        "bytes": 8269,
-        "sha256": "005de4e221923521435f9c2bb49ea7fc4c97cfe7d05a9ae3d7d7f7ea62fe39da"
+        "bytes": 8876,
+        "sha256": "50a0826af79561ad8e06dd98eb1577661c18933ff30cbd6e55eb5ae3267f58df"
       },
       {
         "path": "Tennis/camera.html",
-        "bytes": 4275,
-        "sha256": "88c848825b69fab2b659aae7b7777379090138b7ee5ef8033a959b331b2f74f4"
+        "bytes": 4252,
+        "sha256": "eb2ea48c923940fb1c55359e0d57b8c1af98b54c786b6d944295ff6711a4d4a9"
       },
       {
         "path": "Tennis/character-catalog.js",
@@ -7795,18 +7795,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 9115,
-        "sha256": "d421627283dfdba953dcc5a776b7506d3829fcfd0506dee7a5ecaaafd92f4259"
+        "bytes": 9169,
+        "sha256": "7135a8079c2c73b889556614d40dab54b172b5f6f3d5162ecea2555963d9069a"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 4646,
-        "sha256": "8ff8eb77645c12f57c992afb530785719f94d6c9e2181d5927cddb47995b5e63"
+        "bytes": 4633,
+        "sha256": "18fdc46a8497d615faa928d97756f6fb6a2de200ede65e5b6207d1519ef48b40"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 40404,
-        "sha256": "e496f4b61bf52db51bbd41111971cab0e8321dbb10a4b064c2eb3b667904215e"
+        "bytes": 40476,
+        "sha256": "c3846e004bf89a32ace13419725e26f470af6321b7266ba3dd94799bac767be7"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -9715,8 +9715,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 1358693,
-        "sha256": "b0afe01908c7f4a927baa0be6e483e8b571b01a88ef3b5f0950506a34d06ff21"
+        "bytes": 561246,
+        "sha256": "4c5609f69e2693ba337f4f76bc5ec2b9efb0db6bb0383f238e537c4308925c3b"
       },
       {
         "path": "offline.js",
@@ -9870,8 +9870,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pulse-kit/index.html",
-        "bytes": 3843,
-        "sha256": "9e6f496d666598088fba0c9686693124db236c94fb92d6d552ed6959a8ca6c78"
+        "bytes": 3778,
+        "sha256": "0e74276482ca895ef4d7c905802ebf8d1ba504e05b705dcd26b3439f6a5e81a8"
       },
       {
         "path": "pulse-kit/studio.js",
@@ -9880,8 +9880,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "pulse-kit/styles.css",
-        "bytes": 11338,
-        "sha256": "e987952dd35658f659adfe4b6b96dce68f1008321e00c838ab91af4fc8264be5"
+        "bytes": 11694,
+        "sha256": "983a598552c115708a23e409ca5a69c5360d4f5c9ec2c377adba27c1d81cae05"
       },
       {
         "path": "reaction.html",
@@ -10065,13 +10065,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "small-magic/index.html",
-        "bytes": 8770,
-        "sha256": "cb935feb8c959046a2f4455f797f02a3cd832a2f0f5d7236d8ff1313a22bfd7a"
+        "bytes": 8801,
+        "sha256": "2c2a7d6b7faa7014b263aeed67bd2548c043d9416fee80ac10e5e60533719b31"
       },
       {
         "path": "small-magic/styles.css",
-        "bytes": 15591,
-        "sha256": "970c059410bb4ecd17a784b724bb51252041b8cdd0d753411729d9039413c0c4"
+        "bytes": 15980,
+        "sha256": "6410cc19aeb00ce6b2113346b778e30e2a77a428aa5cff0f3a397bc172791eaf"
       },
       {
         "path": "solos_rng.html",
@@ -10081,7 +10081,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9898,
-        "sha256": "59145c26764ed86e5cf6cea6fe5b3d68907a7636f0042cd03b9066265e9a6416"
+        "sha256": "7375e7b429dea848e3684935557c200e66a203762e06ee3046f71a847389cdce"
       },
       {
         "path": "tennis/art/avatar-motions.outfit.stream.webp",
@@ -10775,13 +10775,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/camera.css",
-        "bytes": 8269,
-        "sha256": "005de4e221923521435f9c2bb49ea7fc4c97cfe7d05a9ae3d7d7f7ea62fe39da"
+        "bytes": 8876,
+        "sha256": "50a0826af79561ad8e06dd98eb1577661c18933ff30cbd6e55eb5ae3267f58df"
       },
       {
         "path": "tennis/camera.html",
-        "bytes": 4275,
-        "sha256": "88c848825b69fab2b659aae7b7777379090138b7ee5ef8033a959b331b2f74f4"
+        "bytes": 4252,
+        "sha256": "eb2ea48c923940fb1c55359e0d57b8c1af98b54c786b6d944295ff6711a4d4a9"
       },
       {
         "path": "tennis/character-catalog.js",
@@ -11564,8 +11564,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 672241854,
-    "version": "f8ab11eb1aa72e91"
+    "bytes": 671446399,
+    "version": "d7b3d93a59775cee"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -13006,13 +13006,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "Tennis/camera.css",
-        "bytes": 8269,
-        "sha256": "005de4e221923521435f9c2bb49ea7fc4c97cfe7d05a9ae3d7d7f7ea62fe39da"
+        "bytes": 8876,
+        "sha256": "50a0826af79561ad8e06dd98eb1577661c18933ff30cbd6e55eb5ae3267f58df"
       },
       {
         "path": "Tennis/camera.html",
-        "bytes": 4275,
-        "sha256": "88c848825b69fab2b659aae7b7777379090138b7ee5ef8033a959b331b2f74f4"
+        "bytes": 4252,
+        "sha256": "eb2ea48c923940fb1c55359e0d57b8c1af98b54c786b6d944295ff6711a4d4a9"
       },
       {
         "path": "Tennis/character-catalog.js",
@@ -13766,18 +13766,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "beat-saber/play.css",
-        "bytes": 9115,
-        "sha256": "d421627283dfdba953dcc5a776b7506d3829fcfd0506dee7a5ecaaafd92f4259"
+        "bytes": 9169,
+        "sha256": "7135a8079c2c73b889556614d40dab54b172b5f6f3d5162ecea2555963d9069a"
       },
       {
         "path": "beat-saber/play.html",
-        "bytes": 4646,
-        "sha256": "8ff8eb77645c12f57c992afb530785719f94d6c9e2181d5927cddb47995b5e63"
+        "bytes": 4633,
+        "sha256": "18fdc46a8497d615faa928d97756f6fb6a2de200ede65e5b6207d1519ef48b40"
       },
       {
         "path": "beat-saber/play.js",
-        "bytes": 40404,
-        "sha256": "e496f4b61bf52db51bbd41111971cab0e8321dbb10a4b064c2eb3b667904215e"
+        "bytes": 40476,
+        "sha256": "c3846e004bf89a32ace13419725e26f470af6321b7266ba3dd94799bac767be7"
       },
       {
         "path": "beat-saber/yard-ui.css",
@@ -14491,13 +14491,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tennis/camera.css",
-        "bytes": 8269,
-        "sha256": "005de4e221923521435f9c2bb49ea7fc4c97cfe7d05a9ae3d7d7f7ea62fe39da"
+        "bytes": 8876,
+        "sha256": "50a0826af79561ad8e06dd98eb1577661c18933ff30cbd6e55eb5ae3267f58df"
       },
       {
         "path": "tennis/camera.html",
-        "bytes": 4275,
-        "sha256": "88c848825b69fab2b659aae7b7777379090138b7ee5ef8033a959b331b2f74f4"
+        "bytes": 4252,
+        "sha256": "eb2ea48c923940fb1c55359e0d57b8c1af98b54c786b6d944295ff6711a4d4a9"
       },
       {
         "path": "tennis/character-catalog.js",
@@ -14590,8 +14590,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
       }
     ],
-    "bytes": 172629469,
-    "version": "dd70c265851f67b4"
+    "bytes": 172630750,
+    "version": "50c5e2f2466e90fa"
   },
   "sidequests": {
     "name": "Side Quests",

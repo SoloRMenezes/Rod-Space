@@ -20,6 +20,7 @@
   const selectedMapPanel = document.querySelector("#selectedMap"), selectedMapName = document.querySelector("#selectedMapName"), mapDifficulty = document.querySelector("#mapDifficulty");
   const clearMapButton = document.querySelector("#clearMap");
   const keyboardButton = document.querySelector("#keyboardButton");
+  const keyTip = document.querySelector("#keyTip");
   const PRACTICE_TRACK_URL = new URL("audio/practice-run.mp3", document.baseURI).href;
   const BPM = 105, BEAT = 60 / BPM, SPACING = BEAT * 2, TRAVEL = 19 / 6, LEAD_IN = 6 * BEAT, NOTE_COUNT = 22, DURATION = LEAD_IN + NOTE_COUNT * SPACING + 1;
   const MAP_LEAD_IN = TRAVEL + .85;
@@ -369,7 +370,7 @@
     document.body.classList.add("keyboard-mode");
     stopCamera();
     readyLabel.dataset.ready="true";readyLabel.textContent="Keyboard mode — no camera needed";
-    cameraButton.hidden=true;keyboardButton.hidden=true;
+    cameraButton.hidden=true;keyboardButton.hidden=true;keyTip.hidden=false;
     cameraCopy.textContent="Cyan left saber: W A S D · Pink right saber: arrow keys · Hold two keys for diagonals. Press the block's arrow direction just as it crosses the strike line.";
     setFeedback("Keyboard play ready");
     updateStartButton();

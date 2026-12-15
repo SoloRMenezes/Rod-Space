@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101510">
   <title>Small Magic</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script type="importmap">{"imports":{"three":"../assets/vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -17,7 +17,7 @@
       <div class="wordmark">SMALL MAGIC</div>
       <p class="subtitle">a duel of wizards</p>
       <nav class="mode-menu" aria-label="Game modes">
-        <button data-mode="handcasting" class="selected">Hand casting <small>✦ WEBCAM OR KEYS</small></button>
+        <button data-mode="handcasting" class="selected">Hand casting <small>✦ WEBCAM</small></button>
         <button data-page="duel">Duel the rival <small>⚔ NEW</small></button>
         <button data-page="controls">Controls</button>
         <button data-page="settings">Settings</button>
@@ -103,7 +103,7 @@
       <small class="eyebrow">SMALL MAGIC</small><h2>Click to begin</h2>
       <p>Cast with a hand held up to your camera. The camera picture stays on this computer.</p>
       <button id="beginCasting" class="primary">Begin hand casting</button>
-      <button id="beginKeyboard">Play with keyboard &amp; mouse</button>
+      <button id="beginKeyboard" class="link-button">No camera? Play with keyboard &amp; mouse</button>
       <button data-close>Back to menu</button>
     </dialog>
 
@@ -122,6 +122,6 @@
       <p id="cameraStatus" class="study-note">Camera stays off until you choose Allow camera.</p>
     </dialog>
   </main>
-  <script type="module" src="game.js"></script>
+  <script type="module" src="game.js?v=2"></script>
 </body>
 </html>

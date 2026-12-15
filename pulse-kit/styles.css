@@ -70,3 +70,6 @@
 @media(max-width:720px) { #preview { top:170px; left:12px; width:130px; } .pads { inset:0; } .pads .pad b { font-size:.45rem; } }
 
 #beatRail i.done{background:#8fd6b0}#beatRail i.missed{background:#b8674e}#beatRail i.active{background:var(--amber)}#beatRail i.active.done{background:#e6d08a}
+
+.start-actions .keyboard-link{flex:0 0 100%;width:100%;text-align:left;margin-top:-4px;padding:5px 0;border:0;background:transparent;color:#9fa59b;font-weight:600;font-size:.8rem;text-decoration:underline;text-underline-offset:3px}
+.start-actions .keyboard-link:hover,.start-actions .keyboard-link:focus-visible{background:transparent;color:var(--amber)}

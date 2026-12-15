@@ -84,3 +84,6 @@
 .damage-float{position:absolute;z-index:6;transform:translate(-50%,-50%);font:700 1.35rem Georgia,serif;color:#ffe9a8;text-shadow:0 2px 6px #0b130f,0 0 14px #ffb84d99;pointer-events:none;animation:damage-float .9s ease-out forwards}
 @keyframes damage-float{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}18%{opacity:1;transform:translate(-50%,-70%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-220%) scale(1)}}
 #duelDialog::backdrop{background:rgba(8,12,10,.62);backdrop-filter:blur(4px)}
+
+#beginKeyboard.link-button{display:inline-block;width:auto;margin:.65rem auto 0;background:transparent;border:0;padding:.3rem .5rem;color:#c9c4b1;font-size:.8rem;font-weight:500;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+#beginKeyboard.link-button:hover,#beginKeyboard.link-button:focus-visible{background:transparent;border-color:transparent;color:var(--gold)}

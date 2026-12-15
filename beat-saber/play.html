@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071322">
   <title>Beat Saber | Game Yard</title>
-  <link rel="stylesheet" href="play.css?v=5">
+  <link rel="stylesheet" href="play.css?v=6">
   <link rel="stylesheet" href="yard-ui.css?v=1">
   <script defer src="../assets/vendor/three-r128.min.js"></script>
   <script defer src="game-core.js?v=5"></script>
   <script defer src="beatsaver.js?v=2"></script>
-  <script defer src="play.js?v=5"></script>
+  <script defer src="play.js?v=6"></script>
 </head>
 <body>
   <main class="game-shell">
@@ -41,11 +41,11 @@
         </div>
       </section>
       <p class="light-tip">Face a light source. Bright windows behind you make tracking harder.</p>
-      <p class="key-tip" id="keyTip">No camera? Play on your keyboard: <b>W A S D</b> swings the cyan left saber and the <b>arrow keys</b> swing the pink right saber. Hold two keys for diagonals.</p>
+      <p class="key-tip" id="keyTip" hidden>Keyboard controls: <b>W A S D</b> swings the cyan left saber and the <b>arrow keys</b> swing the pink right saber. Hold two keys for diagonals.</p>
       <div class="ready" id="ready">Waiting for your shoulders and wrists</div>
       <p class="camera-copy" id="cameraCopy">The camera starts only when you tap below. Video is processed on this device.</p>
       <button class="primary" id="cameraButton" type="button">Start camera</button>
-      <button class="secondary" id="keyboardButton" type="button">Play with keyboard — no camera</button>
+      <button class="secondary" id="keyboardButton" type="button">No camera? Play on keyboard</button>
       <button class="primary" id="startButton" type="button" hidden disabled>Start song</button>
       <p class="audio-credit" id="audioCredit">Built-in Rhythm run soundtrack: “Practice Run” — original synth track composed for Game Yard (105 BPM). BeatSaver maps and audio are supplied by BeatSaver and their mappers.</p>
       <a class="back" href="../tennis/lobby.html">Back to Game Yard</a>
