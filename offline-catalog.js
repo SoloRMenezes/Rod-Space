@@ -16240,14 +16240,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "5d822abca4e08c5a91d329e5372b3dc605cba8d994f752cb0f7dfdb7a0a79954"
       },
       {
-        "path": "vaelwyn-mini/assets/index-CFYQb7tT.js",
-        "bytes": 653245,
-        "sha256": "7c668d139eb2d50a1e4cf74972dff4a6cd4a2269c00db736cb18b1c3fb5d6c01"
+        "path": "vaelwyn-mini/assets/index-BA8ktUrV.css",
+        "bytes": 26413,
+        "sha256": "f21f6f94a680233cff1affa8e46818eafdd6373c4382867267b58504866269b5"
       },
       {
-        "path": "vaelwyn-mini/assets/index-DXXiY_to.css",
-        "bytes": 25383,
-        "sha256": "56db25657f7014b6ec7887fb6bfe14c7d026c9dff71eac20607e4d1de191f136"
+        "path": "vaelwyn-mini/assets/index-ZTEWbqSq.js",
+        "bytes": 653714,
+        "sha256": "b769f6a3305611e04069c49bd783bbea3b20b29aa14f680d9e02fa92f3528aa7"
       },
       {
         "path": "vaelwyn-mini/assets/medieval/LICENSE.txt",
@@ -16426,11 +16426,11 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 9142,
-        "sha256": "15a24ecc41d9b5bbbb5d1fe5ac7e530bfd99efb90040d3024577bed15323523b"
+        "bytes": 9231,
+        "sha256": "daea1bc0cb51f8ebf61319d40deef59bef56dca3e1184ae415799b4e901c4bce"
       }
     ],
-    "bytes": 13657731,
-    "version": "4dfad7ea21d1b489"
+    "bytes": 13659319,
+    "version": "beaa136762fa3d2c"
   }
 };
