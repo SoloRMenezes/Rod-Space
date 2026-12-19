@@ -14999,13 +14999,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 21594,
-        "sha256": "2a915e115fd7dd926c8108e078ef7c1ce45342ac35e6566a44ab661893e7cc99"
+        "bytes": 21588,
+        "sha256": "84cb62a17849527b6c25d1c7a0d2c8a89ac7c4b4d9c6d882283486f9cb2c6024"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 149271,
-        "sha256": "a2df22a418ba776b1af4719f2a2748bdc7d48adfe3b21b59cb5d01c7a448f65b"
+        "bytes": 150275,
+        "sha256": "e7b28b555d71410f8f5902c55b0e62c213cdc03ca337653e5501c1080028c298"
       },
       {
         "path": "assets/models/tokyo-rx7.glb",
@@ -15273,18 +15273,83 @@ self.OFFLINE_CATALOG = {
         "sha256": "e50a5e6827736e1c9563e54e5bfb655aafe27d37b121325cecb4a8eb9fc24c07"
       },
       {
-        "path": "tokyo-garage-cars.js",
-        "bytes": 3649,
-        "sha256": "4552839bd237d46e1ae8f2deb1f5cbb58c1b6c5f00e4bb12d28d3472bf3f36cf"
-      },
-      {
         "path": "assets/garage/workshop.jpg",
         "bytes": 537899,
         "sha256": "9e6665d002b52e98b67e7ecfc6d68b16dac4892cdda117d4d310cd149b54e4fb"
+      },
+      {
+        "path": "tokyo-cosmo-cars.js",
+        "bytes": 5369,
+        "sha256": "58cb8dd6d936868d723003912b1e5a6c2f100669b76e35089193bb83ed87ca73"
+      },
+      {
+        "path": "assets/models/cosmo-cars/LICENSE.txt",
+        "bytes": 498,
+        "sha256": "21f419b377c3bf28b6978f4c3101064dda0174b87b13d6546a1571ac1cfd4c3d"
+      },
+      {
+        "path": "assets/models/cosmo-cars/armor.glb",
+        "bytes": 163044,
+        "sha256": "a688d2c1ff901a12f6e9f8aa55d72738525f7b8b8856f05a0968456c35ba2d2e"
+      },
+      {
+        "path": "assets/models/cosmo-cars/coupe.glb",
+        "bytes": 157728,
+        "sha256": "887fcb775348b1560c98e867586d30b17f3b237481d6d9cf03970d170375082a"
+      },
+      {
+        "path": "assets/models/cosmo-cars/fenyr.glb",
+        "bytes": 198324,
+        "sha256": "0d7d134821769aff80ba6bcb362c487cead44e1ef8d7c115eabff25e05139ca7"
+      },
+      {
+        "path": "assets/models/cosmo-cars/ghini.glb",
+        "bytes": 154844,
+        "sha256": "213ef663f13bc324d4423f99146fd75eae996d2c8fc33fa87014e78fc91fd81e"
+      },
+      {
+        "path": "assets/models/cosmo-cars/italia.glb",
+        "bytes": 151580,
+        "sha256": "94e1996224492eae227c17de7047d46e89ce528e4440c4ec0fdc0f17b855a9d6"
+      },
+      {
+        "path": "assets/models/cosmo-cars/jeep.glb",
+        "bytes": 192700,
+        "sha256": "1393836f97d6dc0568a271eb81dc2812650f2177717363353a1d2c72411758e0"
+      },
+      {
+        "path": "assets/models/cosmo-cars/kamaro.glb",
+        "bytes": 211808,
+        "sha256": "31943d6d0d95e38fed97ff9281e41d567688113b6f148205cede734bfc1b800b"
+      },
+      {
+        "path": "assets/models/cosmo-cars/lamb.glb",
+        "bytes": 171444,
+        "sha256": "cecadc7bf8ca7287688f935f474aa82097cc6ef7f5f64ff82a525d7e2b3fa2c3"
+      },
+      {
+        "path": "assets/models/cosmo-cars/mobil.glb",
+        "bytes": 170332,
+        "sha256": "47f88279aadba9c64aade204d97c2407a8e38e72936df47b3ffc5936dbefb0ec"
+      },
+      {
+        "path": "assets/models/cosmo-cars/police.glb",
+        "bytes": 187844,
+        "sha256": "72335502279cdb31157166bc155a274c3ad49a41e96dbffafda3b7355337c303"
+      },
+      {
+        "path": "assets/models/cosmo-cars/rally.glb",
+        "bytes": 153824,
+        "sha256": "70e1ff0b445a01c8e3835495579184cf2dc4908d84721589a9d0a626a1a6450f"
+      },
+      {
+        "path": "assets/models/cosmo-cars/van.glb",
+        "bytes": 159936,
+        "sha256": "86f0f45cfb89e5f91ab5c6d2e0082565d4a37179f65ceab100fd01c0ab020e4c"
       }
     ],
-    "bytes": 45413223,
-    "version": "eb18d209b2011919"
+    "bytes": 47489847,
+    "version": "695e958c665a498a"
   },
   "web_weavers": {
     "name": "Web Weavers",
