@@ -14994,18 +14994,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 12837,
-        "sha256": "620930413ce2a72466ecb5b1ae04f2b656ac9b4b31e13b0502e85a12644a6fdc"
+        "bytes": 15419,
+        "sha256": "b90a2a20f841fb95e43ca39d06fd5429ceba12d2e6fa2561b0e195663c177156"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20950,
-        "sha256": "b04f8485fed6d958e5dcdce5bf7d834ad64de7d1750ba2b594143e5ab14eb3af"
+        "bytes": 21922,
+        "sha256": "ae4c53afaaeea6376bb74df10742b44ca89b107e622bbb3a68ef5fbab7a77468"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 152439,
-        "sha256": "60a60744b9a9bd35d9645a71ad2d5ee8a8165b0974606abc768a9770726b6464"
+        "bytes": 153211,
+        "sha256": "2dd7d6e08c209ea209f3ecaaab62b1fad0b7cdbe366fba3bb8244467474c7bb8"
       },
       {
         "path": "assets/models/tokyo-rx7.glb",
@@ -15353,8 +15353,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "23e28464f54f1195bb5ce73843c6b8daa94d6397aae3d350b74dba3100b4da9a"
       }
     ],
-    "bytes": 47501250,
-    "version": "a6ec5bfcb3ea09c3"
+    "bytes": 47505576,
+    "version": "9e8afcaa938c0223"
   },
   "web_weavers": {
     "name": "Web Weavers",

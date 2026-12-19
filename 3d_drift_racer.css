@@ -329,3 +329,74 @@ html,
   .rgb-controls { gap: 4px; }
   .rgb-hex { display: none; }
 }
+/* The settings pager keeps the preview and save button in place. */
+#screen-garage:not(.hidden) {
+  grid-template-areas: "head head" "stage title" "stage controls" "stage save";
+  grid-template-rows: auto auto minmax(0,1fr) auto;
+}
+.garage-pages {
+  grid-area: controls;
+  min-width: 0;
+  align-self: stretch;
+  min-height: clamp(210px, 35vh, 360px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.garage-page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ffffff20;
+}
+.garage-page-nav button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff35;
+  border-radius: 7px;
+  background: #18212b;
+  color: white;
+  font: 400 26px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+.garage-page-nav button:hover, .garage-page-nav button:focus-visible {
+  background: #164e63;
+  outline: 2px solid #67e8f9;
+}
+.garage-page-heading { display: flex; align-items: baseline; gap: 8px; color: white; }
+.garage-page-heading strong { font: 700 15px system-ui,sans-serif; }
+#garage-page-count { color: #94a3b8; font: 10px monospace; }
+.garage-page[hidden] { display: none !important; }
+.garage-page .garage-tuning, .garage-page .garage-paint { width: 100%; }
+.garage-finish-options { display: flex; flex-direction: column; gap: 16px; }
+.garage-finish-options .garage-zoom, .garage-finish-options .garage-brightness { width: 100%; }
+.garage-brightness { display: flex; flex-direction: column; gap: 5px; }
+.garage-brightness output { float: right; }
+@media (max-width: 650px) {
+  #screen-garage:not(.hidden) {
+    grid-template-areas: "head head" "stage stage" "title title" "controls controls" "save save";
+    grid-template-rows: auto auto auto auto auto;
+  }
+  .garage-pages { min-height: 0; gap: 7px; }
+  .garage-finish-options { gap: 8px; }
+}
+@media (max-width: 650px) and (max-height: 500px) {
+  #screen-garage:not(.hidden) {
+    grid-template-areas: "head head" "stage title" "stage controls" "stage save";
+    grid-template-columns: minmax(0,1.3fr) minmax(235px,1fr);
+    grid-template-rows: auto auto minmax(0,1fr) auto;
+  }
+  .garage-pages { min-height: 0; }
+}
+@media (min-width: 651px) {
+  .garage-pages { min-height: clamp(280px, 51vh, 460px); }
+}
+@media (min-width: 651px) and (max-height: 520px) {
+  .garage-pages { min-height: 0; gap: 5px; }
+  .garage-page-nav { padding-bottom: 4px; }
+  .garage-page-nav button { width: 26px; height: 26px; font-size: 20px; }
+  .garage-finish-options { gap: 6px; }
+}
+.brightness-heading { display: flex; justify-content: space-between; }

@@ -14,7 +14,7 @@
   <script src="./assets/vendor/lucide.js"></script>
   <script src="./3d_drift_racer.config.js"></script>
   <!-- Three.js loads from the local vendor bundle inside the game script. -->
-  <link rel="stylesheet" href="./3d_drift_racer.css?v=20261219-rgb">
+  <link rel="stylesheet" href="./3d_drift_racer.css?v=20261219-pages">
 </head>
 <body class="bg-black text-white overflow-hidden h-screen w-screen select-none font-sans">
 
@@ -180,7 +180,16 @@
           <div class="garage-stage-caption"><span id="garage-index"></span><span>Drag to rotate</span></div>
         </div>
 
-        <!-- Benchmark Specs Bars -->
+        <div class="garage-pages">
+          <nav class="garage-page-nav" aria-label="Garage settings pages">
+            <button type="button" id="garage-page-prev" aria-label="Previous settings page">‹</button>
+            <div class="garage-page-heading" aria-live="polite">
+              <strong id="garage-page-name">Specs</strong>
+              <span id="garage-page-count">01 / 03</span>
+            </div>
+            <button type="button" id="garage-page-next" aria-label="Next settings page">›</button>
+          </nav>
+          <section class="garage-page" data-garage-page="0" aria-label="Specs">
         <div class="garage-tuning bg-neutral-900/40 rounded-xl p-4 border border-white/5 flex flex-col gap-3">
           <div class="text-[9px] font-black text-neutral-500 uppercase tracking-widest font-mono">Vehicle Tuning</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -219,14 +228,18 @@
           </div>
         </div>
 
-        <div class="garage-paint flex flex-col gap-3">
-          <div id="rgb-controls" class="rgb-controls"></div>
-          <div class="garage-finishes">
-            <label>Body finish <select id="main-finish" aria-label="Body finish"></select></label>
-            <label>Details finish <select id="accent-finish" aria-label="Details finish"></select></label>
-          </div>
-        </div>
-
+          </section>
+          <section class="garage-page" data-garage-page="1" aria-label="Paint job" hidden>
+            <div class="garage-paint flex flex-col gap-3">
+              <div id="rgb-controls" class="rgb-controls"></div>
+            </div>
+          </section>
+          <section class="garage-page" data-garage-page="2" aria-label="Finish" hidden>
+            <div class="garage-finish-options">
+              <div class="garage-finishes">
+                <label>Body finish <select id="main-finish" aria-label="Body finish"></select></label>
+                <label>Details finish <select id="accent-finish" aria-label="Details finish"></select></label>
+              </div>
         <div class="garage-zoom flex flex-col gap-2">
           <div class="flex justify-between items-center">
             <label for="zoom-sensitivity" class="text-[9px] font-black text-neutral-500 uppercase tracking-widest font-mono">Zoom Sensitivity</label>
@@ -235,7 +248,11 @@
           <input id="zoom-sensitivity" type="range" min="1" max="4" step="0.25" value="2" class="w-full accent-cyan-300 cursor-pointer">
         </div>
 
-        <label class="garage-brightness text-xs text-neutral-400">Night brightness <output id="brightness-value">100%</output><input id="brightness" type="range" min="70" max="180" value="100" step="5" class="w-full accent-cyan-300"></label>
+        <label class="garage-brightness text-xs text-neutral-400"><span class="brightness-heading">Night brightness <output id="brightness-value">100%</output></span><input id="brightness" type="range" min="70" max="180" value="100" step="5" class="w-full accent-cyan-300"></label>
+            </div>
+          </section>
+        </div>
+
         <button id="btn-save-garage" class="w-full py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-black text-sm uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center italic">
           SAVE VEHICLE SETUP
         </button>
@@ -301,7 +318,7 @@
   </div>
 
   <!-- Sound/Synthesizer Engine & Physics Simulation Script -->
-  <script type="module" src="./3d_drift_racer.js?v=20261219-rgb"></script>
+  <script type="module" src="./3d_drift_racer.js?v=20261219-pages"></script>
   <script src="rod-space-app-menu.js"></script>
 <script defer src="rod-space-playtime.js" data-game="3d-drift"></script>
 </body>

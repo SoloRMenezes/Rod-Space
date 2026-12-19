@@ -2038,6 +2038,7 @@ async function loadRx7Template(){
         resetCarToStart();
       }
       if (screenId === 'garage') {
+        showGaragePage(0);
         state.garageIndex = state.selectedArchetypeIndex;
         updateGarageControls();
         renderGaragePreview(true);
@@ -2108,6 +2109,20 @@ async function loadRx7Template(){
     loadRecords();
     applyBrightness();
     refreshMenuRecords();
+
+    const garagePageNames=['Specs','Paint job','Finish'];
+    let garagePage=0;
+    function showGaragePage(index) {
+      garagePage=(index+garagePageNames.length)%garagePageNames.length;
+      document.querySelectorAll('[data-garage-page]').forEach(page=>{
+        page.hidden=Number(page.dataset.garagePage)!==garagePage;
+      });
+      document.getElementById('garage-page-name').textContent=garagePageNames[garagePage];
+      document.getElementById('garage-page-count').textContent=String(garagePage+1).padStart(2,'0')+' / 03';
+    }
+    document.getElementById('garage-page-prev').onclick=()=>showGaragePage(garagePage-1);
+    document.getElementById('garage-page-next').onclick=()=>showGaragePage(garagePage+1);
+    showGaragePage(0);
 
     const colourRegions=[
       ['customCarColor','Body top'], ['bottomColor','Body bottom'],
