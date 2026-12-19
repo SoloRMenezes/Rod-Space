@@ -1,5 +1,5 @@
 importScripts('./offline-catalog.js?v=20261214-gameyard');
-const SHELL = 'rod-shell-892d5897f81faf5a';
+const SHELL = 'rod-shell-d34dd00419b31803';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

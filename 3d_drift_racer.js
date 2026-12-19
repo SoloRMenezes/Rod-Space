@@ -1,6 +1,7 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 import { createBaysideWorld } from './tokyo-bayside.js';
+import { cityNames, getCityWorld } from './tokyo-city-districts.js';
 
 let rx7Template=null;
 let resolveRx7Template;
@@ -1058,6 +1059,7 @@ async function loadRx7Template(){
     }
 
     const bayside = createBaysideWorld(roadSurfaceY);
+    const cityWorlds = new Map();
     scene.add(bayside.group);
     scene.userData.bayside = {radius:bayside.radius, roadWidth:bayside.roadWidth, buildings:bayside.buildings.length};
 
@@ -1080,6 +1082,9 @@ async function loadRx7Template(){
     });
     function findCarCollision(x, z, yaw) {
       if (state.selectedMap === 'bayside') return bayside.colliders.find(c => colliderOverlapsCar(c,x,z,yaw)) || null;
+      if (cityWorlds.has(state.selectedMap)) {
+        return cityWorlds.get(state.selectedMap).colliders.find(c=>colliderOverlapsCar(c,x,z,yaw)) || null;
+      }
       if (worldBoundary && colliderOverlapsCar(worldBoundary, x, z, yaw)) return worldBoundary;
       if (state.selectedMap === "training") return null;
       const radius = Math.hypot(Math.max(Math.abs(carFootprint.min.x), Math.abs(carFootprint.max.x)), Math.max(Math.abs(carFootprint.min.z), Math.abs(carFootprint.max.z)));
@@ -1116,7 +1121,8 @@ async function loadRx7Template(){
         hit = true;
         const normal = contactNormal(collider, x, z, sx, sz);
         const into = Math.min(0, sx * normal.x + sz * normal.z);
-        const tx = sx - normal.x * into, tz = sz - normal.z * into;
+        // Low wall friction keeps the tangent component moving and nudges it along the wall.
+        const tx = (sx - normal.x * into) * 1.18, tz = (sz - normal.z * into) * 1.18;
         if (Math.hypot(tx, tz) > 1e-6 && !findCarCollision(x + tx, z + tz, yaw)) { x += tx; z += tz; }
         else if (Math.abs(sx) >= Math.abs(sz) && !findCarCollision(x + sx, z, yaw)) x += sx;
         else if (!findCarCollision(x, z + sz, yaw)) z += sz;
@@ -1125,6 +1131,21 @@ async function loadRx7Template(){
       return { x, z, hit };
     }
     let contactActive = false, lastContactTime = -Infinity, lastImpactSound = -Infinity;
+    const crashBurst = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff8a26, transparent: true, opacity: 0, depthWrite: false }));
+    crashBurst.visible = false;
+    scene.add(crashBurst);
+    let crashBurstLife = 0;
+    function triggerCrashReset() {
+      crashBurst.position.copy(carGroup.position);
+      crashBurst.scale.setScalar(0.35);
+      crashBurst.material.opacity = 0.92;
+      crashBurst.visible = true;
+      crashBurstLife = 0.32;
+      playImpactSound();
+      resetCarToStart();
+      contactActive = false;
+      lastContactTime = -Infinity;
+    }
     function playImpactSound() {
       if (runTime - lastImpactSound < 5) return false;
       lastImpactSound = runTime;
@@ -1261,7 +1282,7 @@ async function loadRx7Template(){
     }
     const spacedBottleSpots = keepSpacedBottleSpots([...bottleSpots, ...practiceBottleSpots, ...bayside.bottles]);
     let bottleId = 0;
-    spacedBottleSpots.forEach(spot => {
+    function addBottle(spot) {
       const mesh = createNitroBottle();
       mesh.position.set(spot.x, 1.05, spot.z);
       mesh.rotation.y = spot.rotation;
@@ -1283,7 +1304,8 @@ async function loadRx7Template(){
         respawnRemaining: 0,
         collected: false
       });
-    });
+    }
+    spacedBottleSpots.forEach(addBottle);
 
     // --- Collision Traffic Cones ---
     const obstacles = [];
@@ -1789,11 +1811,12 @@ async function loadRx7Template(){
     }
 
     function resetCarToStart() {
-      const p = state.selectedMap === "training" ? new THREE.Vector3() : state.selectedMap === "bayside" ? new THREE.Vector3(0,0,-580) : trackCurve.getPointAt(0);
+      const spawn=cityWorlds.get(state.selectedMap)?.spawn;
+      const p = spawn ? new THREE.Vector3(spawn.x,0,spawn.z) : state.selectedMap === "training" ? new THREE.Vector3() : state.selectedMap === "bayside" ? new THREE.Vector3(0,0,-580) : trackCurve.getPointAt(0);
       const tang = trackCurve.getTangentAt(0).normalize();
       carGroup.position.copy(p);
       carGroup.position.y = roadSurfaceY + 0.04 * vehicleScale;
-      carGroup.rotation.set(0, state.selectedMap === "bayside" ? 0 : Math.atan2(tang.x, tang.z), 0);
+      carGroup.rotation.set(0, spawn ? spawn.yaw : state.selectedMap === "bayside" ? 0 : Math.atan2(tang.x, tang.z), 0);
       velocity.set(0, 0, 0);
       state.currentSpeed = 0;
       if (state.isGameRunning) {
@@ -2004,9 +2027,10 @@ async function loadRx7Template(){
 
     function applyBrightness() {
       const level = state.brightness / 100;
-      const day = state.selectedMap === 'training', bay = state.selectedMap === 'bayside';
-      ambient.intensity = (day ? 1.1 : bay ? .9 : .65) * level; hemi.intensity = (day ? .8 : bay ? .85 : .42) * level; sun.intensity = (day ? 1.3 : bay ? 1.4 : .7) * level; sun.color.setHex(bay ? 0xffd5aa : 0xeaf3ff);
-      scene.background.setHex(day ? 0xb8d5e8 : bay ? 0x7d9bac : bgColor); scene.fog.color.copy(scene.background); scene.fog.density = day ? .00065 : bay ? .00065 : .00165;
+      const day = ['training','builder','kaykit'].includes(state.selectedMap), bay = state.selectedMap === 'bayside';
+      const district=Object.hasOwn(cityNames,state.selectedMap);
+      ambient.intensity = (day ? 1.1 : bay ? .9 : district ? 1.05 : .65) * level; hemi.intensity = (day ? .8 : bay ? .85 : district ? .8 : .42) * level; sun.intensity = (day ? 1.3 : bay ? 1.4 : district ? 1 : .7) * level; sun.color.setHex(bay ? 0xffd5aa : 0xeaf3ff);
+      scene.background.setHex(day ? 0xb8d5e8 : bay ? 0x7d9bac : bgColor); scene.fog.color.copy(scene.background); scene.fog.density = day || bay ? .00065 : district ? .00095 : .00165;
       document.getElementById('brightness').value = state.brightness;
       document.getElementById('brightness-value').textContent = `${state.brightness}%`;
     }
@@ -2533,19 +2557,26 @@ async function loadRx7Template(){
         const motion = slideCarMotion(carGroup.position.x, carGroup.position.z, velocity.x * frameScale * drivingDistanceScale, velocity.z * frameScale * drivingDistanceScale, carGroup.rotation.y);
         nextPos.set(motion.x, carGroup.position.y, motion.z);
         if (motion.hit) {
-          if (!contactActive) {
-            // First contact ends this drift. Continued contact slides without repeated impacts.
-            state.currentSpeed = 0;
-            velocity.set(0, 0, 0);
+          if (Math.abs(state.currentSpeed) * 230 >= 200) {
+            triggerCrashReset();
             nextPos.copy(carGroup.position);
-            audio.setDrifting(false);
-            playImpactSound();
+            contactActive = false;
+            lastContactTime = -Infinity;
           } else {
-            velocity.set((motion.x - carGroup.position.x) / Math.max(frameScale * drivingDistanceScale, 0.001), 0, (motion.z - carGroup.position.z) / Math.max(frameScale * drivingDistanceScale, 0.001));
-            state.currentSpeed = Math.sign(state.currentSpeed) * velocity.length();
+            if (!contactActive) {
+              // First contact sheds the impact component but keeps the car sliding along the wall.
+              const travelScale = Math.max(frameScale * drivingDistanceScale, 0.001);
+              velocity.set((motion.x - carGroup.position.x) / travelScale, 0, (motion.z - carGroup.position.z) / travelScale);
+              state.currentSpeed = Math.sign(state.currentSpeed) * velocity.length();
+              audio.setDrifting(false);
+              playImpactSound();
+            } else {
+              velocity.set((motion.x - carGroup.position.x) / Math.max(frameScale * drivingDistanceScale, 0.001), 0, (motion.z - carGroup.position.z) / Math.max(frameScale * drivingDistanceScale, 0.001));
+              state.currentSpeed = Math.sign(state.currentSpeed) * velocity.length();
+            }
+            contactActive = true;
+            lastContactTime = runTime;
           }
-          contactActive = true;
-          lastContactTime = runTime;
         } else if (runTime - lastContactTime > 0.25) contactActive = false;
 
         carGroup.position.copy(nextPos);
@@ -2674,6 +2705,14 @@ async function loadRx7Template(){
       }
       sakuraGeometry.attributes.position.needsUpdate = true;
 
+      if (crashBurstLife > 0) {
+        crashBurstLife = Math.max(0, crashBurstLife - dt);
+        const age = 1 - crashBurstLife / 0.32;
+        crashBurst.scale.setScalar(0.35 + age * 5.2);
+        crashBurst.material.opacity = crashBurstLife / 0.32 * 0.92;
+        if (crashBurstLife === 0) crashBurst.visible = false;
+      }
+
       // Animate smoke particles life
       for (let i = smokeParticles.length - 1; i >= 0; i--) {
         const p = smokeParticles[i];
@@ -2727,9 +2766,10 @@ async function loadRx7Template(){
     let lastMinimapFrame = 0;
     function drawMinimap(now) {
       if (isMobileDevice || !state.isGameRunning || now - lastMinimapFrame < 80) return;
-      lastMinimapFrame = now; mini.clearRect(0, 0, 320, 320); if (state.selectedMap === "bayside") mini.drawImage(bayMini,0,0); else if (state.selectedMap === "tokyo") mini.drawImage(miniBase, 0, 0); else { mini.fillStyle = "#ddd9cd"; mini.fillRect(0, 0, 320, 320); mini.beginPath(); mini.arc(160, 160, 439 * 0.31, 0, Math.PI * 2); mini.strokeStyle = "#35383a"; mini.lineWidth = 22 * 0.31; mini.stroke(); }
+      const district=cityWorlds.get(state.selectedMap);
+      lastMinimapFrame = now; mini.clearRect(0, 0, 320, 320); if (district) mini.drawImage(district.mini,0,0); else if (state.selectedMap === "bayside") mini.drawImage(bayMini,0,0); else if (state.selectedMap === "tokyo") mini.drawImage(miniBase, 0, 0); else { mini.fillStyle = "#ddd9cd"; mini.fillRect(0, 0, 320, 320); mini.beginPath(); mini.arc(160, 160, 439 * 0.31, 0, Math.PI * 2); mini.strokeStyle = "#35383a"; mini.lineWidth = 22 * 0.31; mini.stroke(); }
       mini.fillStyle = '#ffffff'; mini.font = 'bold 22px sans-serif'; mini.textAlign = 'center'; mini.fillText('N', 160, 23);
-      const mapScale=state.selectedMap === "bayside" ? 320/1520 : .31;
+      const mapScale=district ? 160/district.radius : state.selectedMap === "bayside" ? 320/1520 : .31;
       mini.save(); mini.translate(160 + carGroup.position.x * mapScale, 160 + carGroup.position.z * mapScale); mini.rotate(-carGroup.rotation.y);
       mini.beginPath(); mini.moveTo(0, 10); mini.lineTo(-7, -7); mini.lineTo(0, -3); mini.lineTo(7, -7); mini.closePath(); mini.fillStyle = '#67e8f9'; mini.strokeStyle = '#000'; mini.lineWidth = 2; mini.fill(); mini.stroke(); mini.restore();
     }
@@ -2739,14 +2779,39 @@ async function loadRx7Template(){
       tokyoMeshes.forEach(mesh=>{mesh.visible=city});
       trainingGround.visible=trainingEdge.visible=practiceScenery.visible=training;
       bayside.group.visible=state.selectedMap==='bayside';
+      for(const [id,world] of cityWorlds) world.group.visible=state.selectedMap===id;
       applyBrightness();sakuraSystem.visible=city;
       collectibles.forEach(c=>{c.mesh.visible=c.map===state.selectedMap&&!c.collected;c.ring.visible=c.map===state.selectedMap});
       obstacles.forEach(o=>{o.mesh.visible=city});
-      document.getElementById('change-map').textContent='CHANGE MAP · '+({bayside:'BAYSIDE',tokyo:'TOKYO',training:'BLANK SLATE'}[state.selectedMap]);
+      document.getElementById('change-map').value=state.selectedMap;
+      document.getElementById('district-kicker').textContent=cityNames[state.selectedMap] ||
+        ({bayside:'BAYSIDE WATERFRONT',tokyo:'SHUTO LOOP',training:'PRACTICE CIRCUIT'}[state.selectedMap]);
+      document.getElementById('seoul-credit').hidden=state.selectedMap!=='seoul';
       resetCarToStart();
     }
-    document.getElementById('change-map').onclick=()=>{
-      const maps=['bayside','tokyo','training'];state.selectedMap=maps[(maps.indexOf(state.selectedMap)+1)%maps.length];applyMap();
+    const mapPicker=document.getElementById('change-map'), mapStatus=document.getElementById('map-status');
+    mapPicker.onchange=async()=>{
+      const id=mapPicker.value;
+      if(id===state.selectedMap)return;
+      if(Object.hasOwn(cityNames,id) && !cityWorlds.has(id)){
+        const startButton=document.getElementById('btn-start');
+        mapPicker.disabled=true;startButton.disabled=true;mapStatus.textContent='Loading '+cityNames[id]+'…';
+        try {
+          const world=await getCityWorld(id,roadSurfaceY);
+          const miniCanvas=document.createElement('canvas');miniCanvas.width=miniCanvas.height=320;
+          const ctx=miniCanvas.getContext('2d');ctx.drawImage(world.canvas,0,0,320,320);
+          ctx.translate(160,160);ctx.scale(160/world.radius,160/world.radius);ctx.fillStyle='#c2c9c4';
+          for(const c of world.colliders)if(c.type==='box')ctx.fillRect(c.minX,c.minZ,c.maxX-c.minX,c.maxZ-c.minZ);
+          world.mini=miniCanvas;scene.add(world.group);cityWorlds.set(id,world);
+          const bottles=world.bottles || Array.from({length:7},(_,i)=>({x:0,z:-270+i*90,rotation:0,map:id}));
+          bottles.forEach(addBottle);
+        } catch(e) {
+          console.error('District load failed',id,e);mapStatus.textContent='Could not load district. Try again.';
+          mapPicker.value=state.selectedMap;mapPicker.disabled=false;startButton.disabled=false;return;
+        }
+        mapPicker.disabled=false;startButton.disabled=false;
+      }
+      state.selectedMap=id;mapStatus.textContent='';applyMap();
     };
     // --- 6. Initialization Entry Point ---
     rebuildCar(CAR_ARCHETYPES[0].id, state.customCarColor);

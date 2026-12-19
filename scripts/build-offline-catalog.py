@@ -17,6 +17,7 @@ def gather(page):
   if p in found or not p.is_file() or not p.is_relative_to(root.resolve()):continue
   found.add(p)
   if p.suffix not in text_ext:continue
+  if p.name=='japan-city-models.js':continue
   text=p.read_text()
   for raw in re.findall(r'''["'`](.[^"'`\n<>]*?)["'`]''',text):
    if len(raw)>220 or raw.startswith(('data:','http:','https:','#')) or any(c in raw for c in '{};\n'):continue
@@ -30,7 +31,10 @@ def gather(page):
     todo.extend(x for x in candidate.rglob('*') if x.is_file() and x.suffix.lower() in asset_ext)
   # Import-map module roots and dynamically constructed assets.
   if p.name=='multiplayer.html':todo.extend((root/'assets/vendor/three160').rglob('*.js'))
-  if p.name=='3d_drift_racer.html':todo.extend(x for x in (root/'assets/vendor').glob('tokyo-*') if x.is_file())
+  if p.name=='3d_drift_racer.html':
+   todo.extend(x for x in (root/'assets/vendor').glob('tokyo-*') if x.is_file())
+   todo.extend(x for x in (root/'assets/tokyo-cities').rglob('*') if x.is_file())
+   todo.append(root/'tokyo-city-credits.md')
   if p.name.startswith('backrooms'):todo.extend(root.glob('backrooms*.html'))
   if p.name=='DND.html':
    todo.append(root/'DNDC.html')
