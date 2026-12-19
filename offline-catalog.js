@@ -16160,6 +16160,21 @@ self.OFFLINE_CATALOG = {
     "page": "vaelwyn-mini/index.html",
     "files": [
       {
+        "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
+        "bytes": 1491,
+        "sha256": "d6b021d573c91e31d6f4effdd634f8adf4950148740ea2667977a959750ab11d"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/Barbarian.glb",
+        "bytes": 386648,
+        "sha256": "d37824a1d6e8e8af57ef9ae4a87e9271c3986210fbc432fb44670749a577ccac"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/Knight.glb",
+        "bytes": 341688,
+        "sha256": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
+      },
+      {
         "path": "vaelwyn-mini/assets/characters/LICENSE.txt",
         "bytes": 891,
         "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
@@ -16170,9 +16185,19 @@ self.OFFLINE_CATALOG = {
         "sha256": "cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d"
       },
       {
+        "path": "vaelwyn-mini/assets/characters/Ranger.glb",
+        "bytes": 484712,
+        "sha256": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
+      },
+      {
         "path": "vaelwyn-mini/assets/characters/Rogue.glb",
-        "bytes": 3616284,
-        "sha256": "e825437cd4d2ee9c1960b517a74a69101e33eb409ae7fa8cedc7134a998fbb7d"
+        "bytes": 409188,
+        "sha256": "cae5d9b2f08d53f7b4ab2617d9f42f021c546eb10920455fdcd82a110867fae4"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/Rogue_Hooded.glb",
+        "bytes": 381432,
+        "sha256": "e8f3233c6db190506fbef3ad855683e6cb8bd7350de637d923e14a08aef088dc"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Skeleton_Minion.glb",
@@ -16185,14 +16210,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "5d822abca4e08c5a91d329e5372b3dc605cba8d994f752cb0f7dfdb7a0a79954"
       },
       {
-        "path": "vaelwyn-mini/assets/index-BaOyqmbm.css",
-        "bytes": 20363,
-        "sha256": "6a2c9da0f8ca7b46f35ccc8078debe14ffbd4039fe283d344facb856f81ad014"
+        "path": "vaelwyn-mini/assets/index-BMtEZElx.js",
+        "bytes": 649141,
+        "sha256": "df08fafe158e78354421741d3526af508920b038d65f2b1b1d41c6236f99da85"
       },
       {
-        "path": "vaelwyn-mini/assets/index-DMAaHXCx.js",
-        "bytes": 648472,
-        "sha256": "03467dd7dc0f8d67493c2f6b6fd99788f7e05a611a5b929961d0a5af751f0c81"
+        "path": "vaelwyn-mini/assets/index-D0BSXIML.css",
+        "bytes": 20502,
+        "sha256": "e489ca6adbea88762a7ac016b1eff977b00d271bc9953fe1d66dec6d24f8341c"
       },
       {
         "path": "vaelwyn-mini/assets/medieval/LICENSE.txt",
@@ -16372,10 +16397,10 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 8162,
-        "sha256": "f460571fff8f02ac46eb85be97f1a3983212286cefba395100ac80e28bc27bb1"
+        "sha256": "76ca4a786e01f2b1a7bef7f67d29e002377d036cd0a905e1869b506c98515d47"
       }
     ],
-    "bytes": 13602099,
-    "version": "01439a78835eb197"
+    "bytes": 11991782,
+    "version": "327cead3be36725a"
   }
 };
