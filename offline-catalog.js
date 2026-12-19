@@ -16181,23 +16181,23 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/assets/characters/Bone_Mage.glb",
-        "bytes": 4761048,
-        "sha256": "e05b0f5cfa395271c9f75fd07c0a0613c56f401ece4ab644e080001a79971075"
+        "bytes": 270840,
+        "sha256": "d14f7b4f2140270ef7ed1c5af663621e513c0db2c25c5ab097b138181840efa9"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Bone_Minion.glb",
-        "bytes": 4814296,
-        "sha256": "6ffc003f895bed0b074791e0e490846210a2e2f8fc7da300aba53cc185f95968"
+        "bytes": 323684,
+        "sha256": "c902f288ce1016af3adcca264d7c5056e4be1e810306e7ec5ee20844cbe0832b"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Bone_Rogue.glb",
-        "bytes": 4827024,
-        "sha256": "4003f2b77891bb56f7e0de7d555abcb497aebbcaee35b614211f16275f9ccae3"
+        "bytes": 336340,
+        "sha256": "3eeebb1b3f0c5d07a060e9c536ec9a6289cd560802a7963a1329dac43d4f949f"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Bone_Warrior.glb",
-        "bytes": 4863620,
-        "sha256": "178b6fda810b814c250d8a2010c24dfd9b458b9006dd323353e620b7ff118bbe"
+        "bytes": 372648,
+        "sha256": "33140696c3ff4b0bc815f89780174adcfd1b651f65f83a0899a02c9164c64bb3"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Knight.glb",
@@ -16430,7 +16430,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "51518a266391263336797c655db0943a693ee1039f82830051be2c19539c963c"
       }
     ],
-    "bytes": 31611140,
-    "version": "4017ebbba1965237"
+    "bytes": 13648664,
+    "version": "4376fc2c74325e70"
   }
 };
