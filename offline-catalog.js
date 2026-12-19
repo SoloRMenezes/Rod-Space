@@ -15004,8 +15004,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 143422,
-        "sha256": "364f578572731faf1a220b9aac09822df64f4b676094a4668dde8cb4b351bbd7"
+        "bytes": 144660,
+        "sha256": "fd88783eb97bceb2af3485608cfff0fbcc8066f0f567247821692372d3b483d8"
       },
       {
         "path": "assets/models/tokyo-rx7.glb",
@@ -15033,84 +15033,84 @@ self.OFFLINE_CATALOG = {
         "sha256": "ac49eb9d300587172c416f73c7fd709403dc34f432f02ab3e3c9590adc63c21c"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_A.bin",
-        "bytes": 49512,
-        "sha256": "29feccd24aa7b996e7a5dbeca2e5c724bfbeaa7eebad02e6fb012a92eebb1a33"
+        "path": "assets/tokyo-cities/kaykit/building_A_withoutBase.bin",
+        "bytes": 28820,
+        "sha256": "a0446a10d14c50267c3fa6be98104e8467171b57f288448a5d740e91666d5056"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_A.gltf",
-        "bytes": 2980,
-        "sha256": "d9d21afb847de1c67a643cc34738f0b71d71f6a8926e8fa7f248bb6a434a22ba"
+        "path": "assets/tokyo-cities/kaykit/building_A_withoutBase.gltf",
+        "bytes": 3083,
+        "sha256": "37389d47e4ddec9175c40d41a48e2c1d16a1c44146833ec73fef2710e0b6876e"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_B.bin",
-        "bytes": 65468,
-        "sha256": "310c032929c5988dd0ae5d9c15c4ea0d0e69bcbd60d87237cdd56e859639375e"
+        "path": "assets/tokyo-cities/kaykit/building_B_withoutBase.bin",
+        "bytes": 38844,
+        "sha256": "1fca25dd4b645058d55b069bbddc41fda2eea543a762237ed054f15bccbee34a"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_B.gltf",
-        "bytes": 2980,
-        "sha256": "d026df95a16e31d1d50827375db7978099af35eefbb255bf6674855d303fb390"
+        "path": "assets/tokyo-cities/kaykit/building_B_withoutBase.gltf",
+        "bytes": 3089,
+        "sha256": "69b1e3d91479c8fe3134e385fef567603cecd2423a032f2a11b9f2deb7046458"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_C.bin",
-        "bytes": 61512,
-        "sha256": "77c6e813fc59631d7866614508220f47800533cda767f55680d393eddd46705d"
+        "path": "assets/tokyo-cities/kaykit/building_C_withoutBase.bin",
+        "bytes": 43548,
+        "sha256": "56ab30ffadc34b91a4ec6a8cc26bb644bb1c516b25afa8fa1eac4a3968dead2b"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_C.gltf",
-        "bytes": 2979,
-        "sha256": "d2477afdb8a68507ab862ede37f47a2a7b74df369290bc57712239214c6ae2c8"
+        "path": "assets/tokyo-cities/kaykit/building_C_withoutBase.gltf",
+        "bytes": 3089,
+        "sha256": "f059362f96617268b7eff7a1f65f853288a79e21316e5793bbc23a0a2e937671"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_D.bin",
-        "bytes": 69812,
-        "sha256": "b8d7091ba017d99f25a2eb75cc1eb8c10a58945c22f7cf8416f72c13d11a30c1"
+        "path": "assets/tokyo-cities/kaykit/building_D_withoutBase.bin",
+        "bytes": 55680,
+        "sha256": "6342dbff9ee312838372b094bb65ae1d36c2382e95c1c49470e579e5eeac77d2"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_D.gltf",
-        "bytes": 2996,
-        "sha256": "1484455bd37ce136e1defb1639f68cf82b7b00f977856b1d9483de9c02760ba3"
+        "path": "assets/tokyo-cities/kaykit/building_D_withoutBase.gltf",
+        "bytes": 3090,
+        "sha256": "40c07bd5026825a8cf95bf202b702fdb4858ae8a4f2236aa41a9db7a4fdd19ca"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_E.bin",
-        "bytes": 84840,
-        "sha256": "1280f8b64d68e5602472c08a76489a5b7fe7415795642b1e4fcc15bc003061e7"
+        "path": "assets/tokyo-cities/kaykit/building_E_withoutBase.bin",
+        "bytes": 62084,
+        "sha256": "6403701c0185eeb53b60f76b359e99c47634c3240cd3e51f92aeeb472e7d341c"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_E.gltf",
-        "bytes": 3014,
-        "sha256": "42905f3038030e27126da1454aaf1e1bff1ad66de34d9c94a9599c709ae5e97d"
+        "path": "assets/tokyo-cities/kaykit/building_E_withoutBase.gltf",
+        "bytes": 3090,
+        "sha256": "0b2ab5f634eaf0d45ccf5fe585b4a9269f1b8e5b9ab34a412bafca046087e609"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_F.bin",
-        "bytes": 84272,
-        "sha256": "fc3c72d718b0339b3158f43ed31ece6ecae0ca9592925362a22425e2bc6eaf43"
+        "path": "assets/tokyo-cities/kaykit/building_F_withoutBase.bin",
+        "bytes": 71192,
+        "sha256": "1bed0be4aae8523a76c669c2a85794e16a64709b14ac03d10da03be721027c7f"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_F.gltf",
-        "bytes": 3014,
-        "sha256": "cebfc6df11af7caf712a3f3e0d2c033554355ff7bf7a8b332eb21ebdaaba2aa1"
+        "path": "assets/tokyo-cities/kaykit/building_F_withoutBase.gltf",
+        "bytes": 3090,
+        "sha256": "7fe97913eb97fe868b440ac4f13ca60f4d36262624526bbcafcef94566016343"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_G.bin",
-        "bytes": 103708,
-        "sha256": "06f0ec0113c748687b757c8c85bd45a8d0c3adf3c2201c8a990e93b3231e91d5"
+        "path": "assets/tokyo-cities/kaykit/building_G_withoutBase.bin",
+        "bytes": 68880,
+        "sha256": "34112472a38f23489211829312a8e9e994ca772ee814c5295e39c62b2d4ca376"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_G.gltf",
-        "bytes": 3016,
-        "sha256": "314dad28b2ef5fdd370534ded457e0381410fe8051687517552b8f1ac43fac11"
+        "path": "assets/tokyo-cities/kaykit/building_G_withoutBase.gltf",
+        "bytes": 3090,
+        "sha256": "2a2dc998168a01bd34390d6fbb2a273e191c8b6e3258f4f3df09a37465ebf0e1"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_H.bin",
-        "bytes": 118064,
-        "sha256": "fbee968ad467c244087d0694febfcbb32300f803ac56e434e485f6ce47577e29"
+        "path": "assets/tokyo-cities/kaykit/building_H_withoutBase.bin",
+        "bytes": 86880,
+        "sha256": "310a8c61e9d0f29a0547a57c3aa1f3890c67cab554c5bd9cd5e0768f3c8499b7"
       },
       {
-        "path": "assets/tokyo-cities/kaykit/building_H.gltf",
-        "bytes": 3016,
-        "sha256": "319d8392ba3b1662ca8506cfda7dbecc694a7d60268e20a136cdeecbe472d6d2"
+        "path": "assets/tokyo-cities/kaykit/building_H_withoutBase.gltf",
+        "bytes": 3089,
+        "sha256": "51d6e3ecb8d12703163c806193787bff9c034931733ca7cd497568c1d62f1793"
       },
       {
         "path": "assets/tokyo-cities/kaykit/citybits_texture.png",
@@ -15244,8 +15244,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "kaykit-city.js",
-        "bytes": 4002,
-        "sha256": "3515a842163827125e68048f6ee43db39cbc47921b50334ef86f06571fd2a156"
+        "bytes": 5043,
+        "sha256": "da54629899e44558f79faca1fc9c6aba5162f68475aee836f65a891267e72c4b"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -15273,8 +15273,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e50a5e6827736e1c9563e54e5bfb655aafe27d37b121325cecb4a8eb9fc24c07"
       }
     ],
-    "bytes": 45040514,
-    "version": "93dc0223e8cf623f"
+    "bytes": 44862248,
+    "version": "71265c7453a0c6b7"
   },
   "web_weavers": {
     "name": "Web Weavers",

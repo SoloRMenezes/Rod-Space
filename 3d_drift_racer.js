@@ -1344,6 +1344,7 @@ async function loadRx7Template(){
     let carGroup = new THREE.Group();
     scene.add(carGroup);
     carGroup.scale.setScalar(vehicleScale);
+    carGroup.rotation.order = 'YXZ';
     const carFootprint = new THREE.Box3();
 
     let carWheels = [];
@@ -2491,7 +2492,7 @@ async function loadRx7Template(){
         const steerInput = THREE.MathUtils.clamp(keyboardSteer + tiltSteer, -1, 1);
         carGroup.rotation.y += steerFactor * steerInput * frameScale;
         const driftLean = THREE.MathUtils.clamp(steerInput * Math.abs(state.currentSpeed) * -0.09, -0.08, 0.08);
-        carGroup.rotation.z = THREE.MathUtils.lerp(carGroup.rotation.z, driftLean, 0.12);
+
 
         // Steer front wheel rotation mesh simulation
         if (carWheels.length >= 2) {
@@ -2517,7 +2518,7 @@ async function loadRx7Template(){
         });
 
         // 2. SLIP-ANGLE & DRIFT DETECTOR
-        heading.set(0, 0, 1).applyQuaternion(carGroup.quaternion);
+        heading.set(Math.sin(carGroup.rotation.y), 0, Math.cos(carGroup.rotation.y));
         targetVel.copy(heading).multiplyScalar(state.currentSpeed);
 
         const slip = (0.042 + (1 - Math.min(arch.driftHandling, 1)) * 0.052) * (.65 + arch.stability * .075);
@@ -2591,6 +2592,24 @@ async function loadRx7Template(){
         } else if (runTime - lastContactTime > 0.25) contactActive = false;
 
         carGroup.position.copy(nextPos);
+        // Support each wheel on the road or curb. The difference across the axles
+        // tilts the body as it climbs, while steering and sliding stay on the XZ plane.
+        const heightAt=cityWorlds.get(state.selectedMap)?.heightAt;
+        let terrainRoll=0, terrainPitch=0, terrainHeight=0;
+        if(heightAt) {
+          const yaw=carGroup.rotation.y, c=Math.cos(yaw), s=Math.sin(yaw);
+          const halfWidth=(carFootprint.max.x-carFootprint.min.x)*0.38;
+          const halfLength=(carFootprint.max.z-carFootprint.min.z)*0.34;
+          const sample=(lx,lz)=>heightAt(carGroup.position.x+c*lx+s*lz,carGroup.position.z-s*lx+c*lz);
+          const fl=sample(-halfWidth,halfLength), fr=sample(halfWidth,halfLength);
+          const rl=sample(-halfWidth,-halfLength), rr=sample(halfWidth,-halfLength);
+          terrainHeight=(fl+fr+rl+rr)/4;
+          terrainRoll=Math.atan2((fr+rr-fl-rl)/2,2*halfWidth);
+          terrainPitch=-Math.atan2((fl+fr-rl-rr)/2,2*halfLength);
+        }
+        carGroup.position.y=roadSurfaceY+0.04*vehicleScale+terrainHeight;
+        carGroup.rotation.x=THREE.MathUtils.lerp(carGroup.rotation.x,terrainPitch,smooth(0.28));
+        carGroup.rotation.z=THREE.MathUtils.lerp(carGroup.rotation.z,terrainRoll+driftLean,smooth(0.28));
 
         // Style zones reward committing to a drift through marked neon strips.
         styleZones.forEach(zone => {

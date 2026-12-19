@@ -15,7 +15,7 @@
     "nodes" : [
         {
             "mesh" : 0,
-            "name" : "building_F"
+            "name" : "building_D_withoutBase"
         }
     ],
     "materials" : [
@@ -32,7 +32,7 @@
     ],
     "meshes" : [
         {
-            "name" : "Cube.933",
+            "name" : "Cube.942",
             "primitives" : [
                 {
                     "attributes" : {
@@ -63,61 +63,61 @@
         {
             "bufferView" : 0,
             "componentType" : 5126,
-            "count" : 2373,
+            "count" : 1581,
             "max" : [
-                1.0033698081970215,
+                0.8033698201179504,
                 2.3499999046325684,
-                1
+                0.6499999761581421
             ],
             "min" : [
-                -1.0033698081970215,
-                0,
-                -1
+                -0.8033698201179504,
+                0.09993039071559906,
+                -0.6499999761581421
             ],
             "type" : "VEC3"
         },
         {
             "bufferView" : 1,
             "componentType" : 5126,
-            "count" : 2373,
+            "count" : 1581,
             "type" : "VEC2"
         },
         {
             "bufferView" : 2,
             "componentType" : 5126,
-            "count" : 2373,
+            "count" : 1581,
             "type" : "VEC3"
         },
         {
             "bufferView" : 3,
             "componentType" : 5123,
-            "count" : 4167,
+            "count" : 2544,
             "type" : "SCALAR"
         }
     ],
     "bufferViews" : [
         {
             "buffer" : 0,
-            "byteLength" : 28476,
+            "byteLength" : 18972,
             "byteOffset" : 0,
             "target" : 34962
         },
         {
             "buffer" : 0,
-            "byteLength" : 18984,
-            "byteOffset" : 28476,
+            "byteLength" : 12648,
+            "byteOffset" : 18972,
             "target" : 34962
         },
         {
             "buffer" : 0,
-            "byteLength" : 28476,
-            "byteOffset" : 47460,
+            "byteLength" : 18972,
+            "byteOffset" : 31620,
             "target" : 34962
         },
         {
             "buffer" : 0,
-            "byteLength" : 8334,
-            "byteOffset" : 75936,
+            "byteLength" : 5088,
+            "byteOffset" : 50592,
             "target" : 34963
         }
     ],
@@ -129,8 +129,8 @@
     ],
     "buffers" : [
         {
-            "byteLength" : 84272,
-            "uri" : "building_F.bin"
+            "byteLength" : 55680,
+            "uri" : "building_D_withoutBase.bin"
         }
     ]
 }
