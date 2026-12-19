@@ -1,20 +1,130 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 
-const cityScale=3, gridRadius=330*cityScale, loopRadius=350*cityScale;
-const radius=360*cityScale, pitch=16*cityScale, scale=8*cityScale;
+const cityScale=3, gridRadius=330*cityScale, loopRadius=380*cityScale;
+const radius=395*cityScale, pitch=16*cityScale, scale=8*cityScale;
 const gridLimit=gridRadius-12*cityScale;
+const avenuesX=[-16,-7,0,9,16], avenuesZ=[-16,-9,0,8,16];
+const N=1,E=2,S=4,W=8, roads=new Map();
+const key=(x,z)=>x+','+z;
+const inside=(x,z)=>Math.hypot(x*pitch,z*pitch)<=gridLimit;
+const direction=[[0,-1,N,S],[1,0,E,W],[0,1,S,N],[-1,0,W,E]];
+function link(x,z,nx,nz,bit,back) {
+  if(!inside(x,z)||!inside(nx,nz)) return;
+  const a=key(x,z), b=key(nx,nz);
+  roads.set(a,(roads.get(a)||0)|bit);
+  roads.set(b,(roads.get(b)||0)|back);
+}
+function route(points) {
+  for(let i=1;i<points.length;i++) {
+    let [x,z]=points[i-1];const [tx,tz]=points[i];
+    const dx=Math.sign(tx-x),dz=Math.sign(tz-z);
+    if(dx&&dz) throw Error('Road segments must be orthogonal');
+    const [, ,bit,back]=direction.find(([a,b])=>a===dx&&b===dz)||[];
+    while(x!==tx||z!==tz) {link(x,z,x+dx,z+dz,bit,back);x+=dx;z+=dz;}
+  }
+}
+// Main avenues reach the outer road. Local streets bend and join them at
+// different positions in each block.
+for(const x of avenuesX) route([[x,-20],[x,20]]);
+for(const z of avenuesZ) route([[-20,z],[20,z]]);
+for(let a=1;a<avenuesX.length;a++) for(let b=1;b<avenuesZ.length;b++) {
+  const x0=avenuesX[a-1],x1=avenuesX[a],z0=avenuesZ[b-1],z1=avenuesZ[b];
+  if(![[x0,z0],[x0,z1],[x1,z0],[x1,z1]].every(([x,z])=>inside(x,z))) continue;
+  const hash=a*37+b*71+a*b*13;
+  const xA=x0+2+hash%Math.max(1,x1-x0-3);
+  const zA=z0+2+(hash*3)%Math.max(1,z1-z0-3);
+  if(hash%3===0) {
+    const xB=x1-2-(hash%2);
+    route([[xA,z0],[xA,zA],[xB,zA],[xB,z1]]);
+  } else if(hash%3===1) {
+    route([[xA,z0],[xA,z1]]);
+    route([[x0,zA],[xA,zA]]);
+  } else {
+    route([[x0,zA],[x1,zA]]);
+    route([[xA,z0],[xA,zA]]);
+  }
+}
+export const kaykitRoadAt=(ix,iz)=>roads.get(key(ix,iz))||0;
+const openTiles=new Set();
+for(let x=-20;x<=20;x++) for(let z=-20;z<=20;z++) {
+  if(!inside(x,z)||kaykitRoadAt(x,z)||Math.hypot(x*pitch,z*pitch)<gridLimit*.7) continue;
+  let distance=Infinity;
+  for(let dx=-3;dx<=3;dx++) for(let dz=-3;dz<=3;dz++) {
+    if(kaykitRoadAt(x+dx,z+dz)) distance=Math.min(distance,dx*dx+dz*dz);
+  }
+  const hash=Math.abs(x*73+z*137+x*z*19);
+  if(distance>5 || (distance>2 && hash%4===0)) openTiles.add(key(x,z));
+}
+export const kaykitOpenTile=(ix,iz)=>openTiles.has(key(ix,iz));
 
 export function kaykitSurfaceHeight(x,z) {
   if(Math.hypot(x,z)>radius) return 0;
   const ix=Math.round(x/pitch), iz=Math.round(z/pitch);
   if(Math.hypot(ix*pitch,iz*pitch)>gridLimit) return 0;
-  const rx=ix%4===0, rz=iz%4===0, curbHeight=0.03*scale;
-  if(!rx&&!rz) return curbHeight;
-  const lx=Math.abs((x-ix*pitch)/(pitch/2)), lz=Math.abs((z-iz*pitch)/(pitch/2));
-  const edge=rx&&rz?Math.min(lx,lz):rx?lx:lz;
+  if(kaykitOpenTile(ix,iz)) return 0;
+  const mask=kaykitRoadAt(ix,iz), curbHeight=0.03*scale;
+  if(!mask) return curbHeight;
+  const lx=(x-ix*pitch)/(pitch/2), lz=(z-iz*pitch)/(pitch/2);
+  let edge=Math.max(Math.abs(lx),Math.abs(lz));
+  if(mask&N) edge=Math.min(edge,Math.max(Math.abs(lx),lz));
+  if(mask&S) edge=Math.min(edge,Math.max(Math.abs(lx),-lz));
+  if(mask&E) edge=Math.min(edge,Math.max(Math.abs(lz),-lx));
+  if(mask&W) edge=Math.min(edge,Math.max(Math.abs(lz),lx));
   const t=Math.max(0,Math.min(1,(edge-.84)/(.98-.84)));
   return curbHeight*t*t*(3-2*t);
+}
+
+// Clip the kit's junction and paving into tiles with the required exits.
+// The original texture coordinates and curb geometry are retained.
+function makeJunctionTile(junction,base,mask) {
+  const positions=[],normals=[],uvs=[], cuts=[-1,-.84,.84,1];
+  const clip=(poly,axis,limit,sign)=>{
+    const result=[];
+    for(let i=0;i<poly.length;i++) {
+      const a=poly[i],b=poly[(i+1)%poly.length];
+      const da=(a.p[axis]-limit)*sign,db=(b.p[axis]-limit)*sign;
+      if(da>=-1e-8) result.push(a);
+      if((da<0)!==(db<0)) {
+        const t=da/(da-db);
+        result.push({p:a.p.clone().lerp(b.p,t),n:a.n.clone().lerp(b.n,t),u:a.u.clone().lerp(b.u,t)});
+      }
+    }
+    return result;
+  };
+  for(let ix=0;ix<3;ix++) for(let iz=0;iz<3;iz++) {
+    const exit=ix===1&&iz===0?N:ix===2&&iz===1?E:ix===1&&iz===2?S:ix===0&&iz===1?W:0;
+    const source=exit && !(mask&exit) ? base : junction;
+    source.traverse(mesh=>{
+      if(!mesh.isMesh) return;
+      const g=mesh.geometry,p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv,index=g.index;
+      const normalMatrix=new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+      const vertex=i=>({
+        p:new THREE.Vector3().fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld),
+        n:new THREE.Vector3().fromBufferAttribute(n,i).applyMatrix3(normalMatrix).normalize(),
+        u:new THREE.Vector2().fromBufferAttribute(u,i)
+      });
+      for(let i=0;i<(index?index.count:p.count);i+=3) {
+        let poly=[0,1,2].map(j=>vertex(index?index.getX(i+j):i+j));
+        poly=clip(poly,'x',cuts[ix],1);
+        poly=clip(poly,'x',cuts[ix+1],-1);
+        poly=clip(poly,'z',cuts[iz],1);
+        poly=clip(poly,'z',cuts[iz+1],-1);
+        for(let j=1;j+1<poly.length;j++) for(const v of [poly[0],poly[j],poly[j+1]]) {
+          positions.push(...v.p.toArray());normals.push(...v.n.normalize().toArray());uvs.push(...v.u.toArray());
+        }
+      }
+    });
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
+  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+  let material;
+  junction.traverse(mesh=>{if(mesh.isMesh) material=mesh.material;});
+  const tile=new THREE.Mesh(geometry,material);
+  tile.updateMatrixWorld(true);
+  return tile;
 }
 
 // City Builder Bits uses a 2 × 2 unit tile. Scale the entire kit together.
@@ -27,6 +137,12 @@ export async function makeKaykitCity(y) {
     model.scene.updateMatrixWorld(true);
     return [name, model.scene];
   })));
+  for(let mask=1;mask<15;mask++) {
+    if(mask===(N|S)||mask===(E|W)) continue;
+    const name='junction_'+mask;
+    models.set(name,makeJunctionTile(models.get('road_junction'),models.get('base'),mask));
+    names.push(name);
+  }
   const group = new THREE.Group();
   group.name = 'KAYKIT CITY'; group.visible = false;
   const canvas = document.createElement('canvas');
@@ -57,20 +173,29 @@ export async function makeKaykitCity(y) {
   for (let ix=-20; ix<=20; ix++) for (let iz=-20; iz<=20; iz++) {
     const x=ix*pitch, z=iz*pitch;
     if (Math.hypot(x,z)>gridLimit) continue;
-    const rx=ix%4===0, rz=iz%4===0;
+    if (kaykitOpenTile(ix,iz)) continue;
+    const mask=kaykitRoadAt(ix,iz);
     let name, rotation=0;
-    if (rx && rz) name='road_junction';
-    else if (rx || rz) {
+    if (mask===(N|E|S|W)) name='road_junction';
+    else if (mask===(N|S) || mask===(E|W) || mask===N || mask===S || mask===E || mask===W) {
       name=(Math.abs(ix*7+iz*3)%7===0)?'road_straight_crossing':'road_straight';
-      rotation=rz?Math.PI/2:0;
+      rotation=(mask&(E|W))?Math.PI/2:0;
+    } else if(mask) {
+      name='junction_'+mask;
     } else {
       const hash=Math.abs(ix*73+iz*137+ix*iz*19);
       name=hash%9===0?'base':'building_' + 'ABCDEFGH'[hash%8] + '_withoutBase';
       // Face each building toward its nearest road tile.
-      const dx=((ix%4+6)%4)-2, dz=((iz%4+6)%4)-2;
-      if (Math.abs(dx)<Math.abs(dz) || (Math.abs(dx)===Math.abs(dz) && hash%2===0))
-        rotation=dx<0?Math.PI/2:-Math.PI/2;
-      else rotation=dz<0?0:Math.PI;
+      let closest=null, distance=Infinity;
+      for(let dx=-3;dx<=3;dx++) for(let dz=-3;dz<=3;dz++) {
+        if(kaykitRoadAt(ix+dx,iz+dz) && dx*dx+dz*dz<distance) {
+          closest=[dx,dz];distance=dx*dx+dz*dz;
+        }
+      }
+      if(closest) {
+        const [dx,dz]=closest;
+        rotation=Math.abs(dx)>Math.abs(dz)?(dx<0?Math.PI/2:-Math.PI/2):(dz<0?0:Math.PI);
+      }
       // Separate the paving from the building so benches baked into the base are absent.
       if(name!=='base') add('base',x,z,rotation);
       else if(hash%2===0) add('streetlight',x+5*cityScale,z+5*cityScale,rotation,.8*cityScale);
@@ -80,7 +205,7 @@ export async function makeKaykitCity(y) {
       const bounds=buildingBounds.get(name).clone().applyMatrix4(transform);
       colliders.push({type:'box',minX:bounds.min.x,maxX:bounds.max.x,minZ:bounds.min.z,maxZ:bounds.max.z});
     }
-    ctx.fillStyle=rx||rz?'#353d42':'#788875';
+    ctx.fillStyle=mask?'#353d42':'#788875';
     ctx.fillRect((x-pitch/2+radius)*mapScale,(z-pitch/2+radius)*mapScale,pitch*mapScale,pitch*mapScale);
   }
   // Connect the ends of the street grid to a continuous outer road.
@@ -89,20 +214,26 @@ export async function makeKaykitCity(y) {
   const loop=new THREE.Mesh(new THREE.RingGeometry(loopRadius-roadWidth/2,loopRadius+roadWidth/2,256),asphalt);
   loop.rotation.x=-Math.PI/2; loop.position.y=y+.012; group.add(loop);
   const connectors=[];
-  for(let i=-20;i<=20;i+=4) {
+  const apronGeometry=new THREE.CircleGeometry(roadWidth*.8,32);
+  for(const horizontal of [false,true]) for(const i of horizontal?avenuesZ:avenuesX) {
     const fixed=i*pitch;
     if(Math.abs(fixed)>=gridLimit) continue;
     const last=Math.min(20,Math.floor(Math.sqrt(gridLimit**2-fixed**2)/pitch));
     const start=last*pitch+pitch/2-.05;
     const end=Math.sqrt(loopRadius**2-fixed**2);
     if(end<=start) continue;
-    for(const sign of [-1,1]) for(const horizontal of [false,true]) {
+    for(const sign of [-1,1]) {
       const length=end-start, along=sign*(start+end)/2;
       const road=new THREE.Mesh(new THREE.PlaneGeometry(roadWidth,length+.1),asphalt);
       road.rotation.x=-Math.PI/2;
       if(horizontal) road.rotation.z=Math.PI/2;
       road.position.set(horizontal?along:fixed,y+.01,horizontal?fixed:along);
       group.add(road);
+      // A broad paved junction gives room to turn onto the outer loop.
+      const apron=new THREE.Mesh(apronGeometry,asphalt);
+      apron.rotation.x=-Math.PI/2;
+      apron.position.set(horizontal?sign*end:fixed,y+.025,horizontal?fixed:sign*end);
+      group.add(apron);
       connectors.push({fixed,sign,horizontal,start,end});
     }
   }
@@ -125,7 +256,14 @@ export async function makeKaykitCity(y) {
   // Include the loop in the map shown by the HUD.
   ctx.save();ctx.translate(1024,1024);ctx.strokeStyle='#353d42';
   ctx.lineWidth=roadWidth*mapScale;ctx.beginPath();
-  ctx.arc(0,0,loopRadius*mapScale,0,Math.PI*2);ctx.stroke();ctx.restore();
+  ctx.arc(0,0,loopRadius*mapScale,0,Math.PI*2);ctx.stroke();
+  for(const {fixed,sign,horizontal,start,end} of connectors) {
+    ctx.beginPath();
+    ctx.moveTo((horizontal?sign*start:fixed)*mapScale,(horizontal?fixed:sign*start)*mapScale);
+    ctx.lineTo((horizontal?sign*end:fixed)*mapScale,(horizontal?fixed:sign*end)*mapScale);
+    ctx.stroke();
+  }
+  ctx.restore();
   texture.needsUpdate=true;
   const matrix = new THREE.Matrix4();
   for (const [name, transforms] of placements) {

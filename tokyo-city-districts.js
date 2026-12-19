@@ -1,5 +1,5 @@
 import * as THREE from './assets/vendor/three.module.min.js';
-import { makeKaykitCity } from './kaykit-city.js?v=20261219-road-balance';
+import { makeKaykitCity } from './kaykit-city.js?v=20261219-road-layout';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 
 export const cityNames = { builder: 'GARDEN CITY', kaykit: 'KAYKIT CITY' };

@@ -14999,13 +14999,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 22795,
-        "sha256": "e6ae5b77c26447e1ddc2f8adc03ab2e00061451281aad6ba0f25100669236bed"
+        "bytes": 22794,
+        "sha256": "a64d1dff65431d4cd642ff1979ac99a5e10880642e1d3323cd6497613c7d35fa"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 164142,
-        "sha256": "2fb0c33ca3a288b959d9ccc54f45acb15fa2f38652b924a9f47ac987d9636852"
+        "bytes": 164140,
+        "sha256": "19df434a541cf9a07854ee3eb1fa1df569bbc7bd6d6f078fd9fc37bc56980c1e"
       },
       {
         "path": "assets/garage/workshop.jpg",
@@ -15314,8 +15314,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "kaykit-city.js",
-        "bytes": 7261,
-        "sha256": "74d4652b074bc0712e53b42b83370c0a0e533e94d5123775e7ca56151986fcb0"
+        "bytes": 13325,
+        "sha256": "589f339ee574230a1f7f43733e79f1c5a7231b72088022e930045959b6d238d4"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -15344,8 +15344,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tokyo-city-districts.js",
-        "bytes": 4215,
-        "sha256": "cf25092ff686899cdccf517956bce0741cc6cfb6420a44495dc06e1175cb521f"
+        "bytes": 4214,
+        "sha256": "f754e90bfcb8a0796f0abcb82eb6df5aa9b27c3c0b77c65aafe48ee7694ec766"
       },
       {
         "path": "tokyo-cosmo-cars.js",
@@ -15358,8 +15358,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "580964790c6d599b97ff8c5b4a38f2e515f4dee9f3d05d1414f8697c100b80be"
       }
     ],
-    "bytes": 47527361,
-    "version": "0556bceaf40d153d"
+    "bytes": 47533421,
+    "version": "58493eebec14dcc4"
   },
   "web_weavers": {
     "name": "Web Weavers",
