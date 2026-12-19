@@ -1,12 +1,14 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 
-const cityScale=2, radius=330*cityScale, pitch=16*cityScale, scale=8*cityScale;
+const cityScale=3, gridRadius=330*cityScale, loopRadius=350*cityScale;
+const radius=360*cityScale, pitch=16*cityScale, scale=8*cityScale;
+const gridLimit=gridRadius-12*cityScale;
 
 export function kaykitSurfaceHeight(x,z) {
   if(Math.hypot(x,z)>radius) return 0;
   const ix=Math.round(x/pitch), iz=Math.round(z/pitch);
-  if(Math.hypot(ix*pitch,iz*pitch)>radius-12*cityScale) return 0;
+  if(Math.hypot(ix*pitch,iz*pitch)>gridLimit) return 0;
   const rx=ix%4===0, rz=iz%4===0, curbHeight=0.03*scale;
   if(!rx&&!rz) return curbHeight;
   const lx=Math.abs((x-ix*pitch)/(pitch/2)), lz=Math.abs((z-iz*pitch)/(pitch/2));
@@ -54,7 +56,7 @@ export async function makeKaykitCity(y) {
   const mapScale = 2048/(radius*2);
   for (let ix=-20; ix<=20; ix++) for (let iz=-20; iz<=20; iz++) {
     const x=ix*pitch, z=iz*pitch;
-    if (Math.hypot(x,z)>radius-12*cityScale) continue;
+    if (Math.hypot(x,z)>gridLimit) continue;
     const rx=ix%4===0, rz=iz%4===0;
     let name, rotation=0;
     if (rx && rz) name='road_junction';
@@ -81,6 +83,49 @@ export async function makeKaykitCity(y) {
     ctx.fillStyle=rx||rz?'#353d42':'#788875';
     ctx.fillRect((x-pitch/2+radius)*mapScale,(z-pitch/2+radius)*mapScale,pitch*mapScale,pitch*mapScale);
   }
+  // Connect the ends of the street grid to a continuous outer road.
+  const roadWidth=pitch*.84;
+  const asphalt=new THREE.MeshStandardMaterial({color:0x353d42,roughness:.94});
+  const loop=new THREE.Mesh(new THREE.RingGeometry(loopRadius-roadWidth/2,loopRadius+roadWidth/2,256),asphalt);
+  loop.rotation.x=-Math.PI/2; loop.position.y=y+.012; group.add(loop);
+  const connectors=[];
+  for(let i=-20;i<=20;i+=4) {
+    const fixed=i*pitch;
+    if(Math.abs(fixed)>=gridLimit) continue;
+    const last=Math.min(20,Math.floor(Math.sqrt(gridLimit**2-fixed**2)/pitch));
+    const start=last*pitch+pitch/2-.05;
+    const end=Math.sqrt(loopRadius**2-fixed**2);
+    if(end<=start) continue;
+    for(const sign of [-1,1]) for(const horizontal of [false,true]) {
+      const length=end-start, along=sign*(start+end)/2;
+      const road=new THREE.Mesh(new THREE.PlaneGeometry(roadWidth,length+.1),asphalt);
+      road.rotation.x=-Math.PI/2;
+      if(horizontal) road.rotation.z=Math.PI/2;
+      road.position.set(horizontal?along:fixed,y+.01,horizontal?fixed:along);
+      group.add(road);
+      connectors.push({fixed,sign,horizontal,start,end});
+    }
+  }
+  const markings=[];
+  const mark=(x,z,yaw)=>markings.push({x,z,yaw});
+  for(let a=0;a<Math.PI*2;a+=9/loopRadius) {
+    mark(Math.cos(a)*loopRadius,Math.sin(a)*loopRadius,-a);
+  }
+  for(const {fixed,sign,horizontal,start,end} of connectors) {
+    for(let d=start+3;d<end-3;d+=9) {
+      mark(horizontal?sign*d:fixed,horizontal?fixed:sign*d,horizontal?Math.PI/2:0);
+    }
+  }
+  const dashes=new THREE.InstancedMesh(new THREE.BoxGeometry(.32,.015,4),new THREE.MeshBasicMaterial({color:0xd9c58a}),markings.length);
+  const dash=new THREE.Object3D();
+  markings.forEach(({x,z,yaw},i)=>{
+    dash.position.set(x,y+.035,z);dash.rotation.y=yaw;dash.updateMatrix();dashes.setMatrixAt(i,dash.matrix);
+  });
+  dashes.computeBoundingSphere();group.add(dashes);
+  // Include the loop in the map shown by the HUD.
+  ctx.save();ctx.translate(1024,1024);ctx.strokeStyle='#353d42';
+  ctx.lineWidth=roadWidth*mapScale;ctx.beginPath();
+  ctx.arc(0,0,loopRadius*mapScale,0,Math.PI*2);ctx.stroke();ctx.restore();
   texture.needsUpdate=true;
   const matrix = new THREE.Matrix4();
   for (const [name, transforms] of placements) {

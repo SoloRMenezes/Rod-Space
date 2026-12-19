@@ -3,7 +3,8 @@ import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 import { FINISHES, configureSurface, setSurfaceFinish, markRoofPanels, setGlassFinish } from './tokyo-car-finishes.js?v=20261219-paintfix';
 import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCar } from './tokyo-cosmo-cars.js?v=20261219-paintfix';
 import { createBaysideWorld } from './tokyo-bayside.js';
-import { cityNames, getCityWorld } from './tokyo-city-districts.js';
+import { cityNames, getCityWorld } from './tokyo-city-districts.js?v=20261219-road-balance';
+import { advanceEngineSpeed } from './tokyo-driving.js?v=20261219-road-balance';
 
 const NITRO_EFFECTS=[
   {id:'flame',label:'Flame'}, {id:'rings',label:'Shock rings'},
@@ -2831,15 +2832,8 @@ async function loadRx7Template(){
         } else if (isBwd) {
           const braking = state.currentSpeed > 0;
           state.currentSpeed = Math.max(-0.075, state.currentSpeed - arch.acceleration * (braking ? 0.45 : 0.035) * frameScale);
-        } else if (isTurbo) {
-          // No boost speed ceiling: chaining bottles can keep acceleration going.
-          state.currentSpeed = Math.min(4, state.currentSpeed + arch.acceleration * 0.85 * frameScale);
-        } else if (isFwd) {
-          state.currentSpeed = state.currentSpeed > arch.topSpeed
-            ? THREE.MathUtils.lerp(state.currentSpeed, arch.topSpeed, smooth(0.012))
-            : Math.min(arch.topSpeed, state.currentSpeed + arch.acceleration * 0.04 * frameScale);
         } else {
-          state.currentSpeed = THREE.MathUtils.lerp(state.currentSpeed, 0, smooth(0.025));
+          state.currentSpeed = advanceEngineSpeed(state.currentSpeed,arch,isTurbo,isFwd,frameScale);
         }
 
         // Steer angle wheels pivot
