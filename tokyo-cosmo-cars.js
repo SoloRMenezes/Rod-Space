@@ -1,5 +1,5 @@
 import * as THREE from './assets/vendor/three.module.min.js';
-import { configureSurface, setSurfaceFinish, markRoofPanels, setGlassFinish } from './tokyo-car-finishes.js';
+import { configureSurface, setSurfaceFinish, markRoofPanels, setGlassFinish } from './tokyo-car-finishes.js?v=20261219-paintfix';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 
 export const COSMO_CARS = [
@@ -65,16 +65,18 @@ function updatePalette(texture, main, accent) {
   const primary = rgb(main), secondary = rgb(accent);
   for (let row=0; row<18; row++) for (let col=0; col<25; col++) {
     const i = (row*25+col)*4;
-    const r=source[i], g=source[i+1], b=source[i+2];
     let color = null, shade = 1;
-    // The creator's palette uses grey swatches for the body and darker trim.
-    // Keep glass, tyres, lights and unpainted black swatches unchanged.
-    if (col === 24 && row >= 7 && row <= 10) {
-      color=primary; shade=[1.18,1.08,1,.86][row-7];
-    } else if (col === 24 && row >= 11 && row <= 13) {
-      color=secondary; shade=[1,.72,.48][row-11];
-    } else if (col < 24 && row >= 6 && row <= 12 && Math.max(r,g,b)-Math.min(r,g,b)>35) {
-      color=secondary; shade=[1.15,1.08,1,.86,.72,.55,.4][row-6];
+    // Both grey and coloured swatches are used for bodywork across the pack.
+    // Coloured swatches on Lamb and Italia cover large body panels.
+    if (col === 24 && row >= 7 && row <= 11) {
+      color=primary; shade=[1.18,1.08,1,.86,.72][row-7];
+    } else if (col < 24 && row >= 6 && row <= 12) {
+      color=primary; shade=[1.15,1.08,1,.86,.72,.55,.4][row-6];
+    } else if ((col === 24 && row === 0) || (col === 0 && row === 15)) {
+      // Police's white panels and Van's alternate body swatch.
+      color=primary;
+    } else if (col === 24 && row === 13) {
+      color=secondary; shade=.48;
     }
     for (let c=0;c<3;c++) out[i+c]=color ? Math.min(255,Math.round(color[c]*shade)) : source[i+c];
     out[i+3]=255;
@@ -150,7 +152,7 @@ export function paintCosmoCar(root, main, accent, settings) {
     for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
       if (mat.userData.cosmoPaint) {
         textures.add(mat.map);
-        setSurfaceFinish(mat,settings?.mainFinish,settings?.accentFinish,settings?.roofColor || main,settings?.bottomColor || main,settings?.bottomFinish,settings?.roofFinish,main);
+        setSurfaceFinish(mat,settings?.mainFinish,settings?.accentFinish,settings?.roofColor || main,settings?.bottomColor || main,settings?.bottomFinish,settings?.roofFinish,main,settings?.windowColor,settings?.windowFinish);
       }
       if (mat.userData.cosmoWindow) {
         mat.color.set(settings?.windowColor || '#263b50');

@@ -128,6 +128,8 @@ export function configureSurface(material, region) {
     uRoofColor:{value:new THREE.Color()},
     uBottomColor:{value:new THREE.Color()},
     uTopColor:{value:new THREE.Color()},
+    uWindowColor:{value:new THREE.Color()},
+    uWindowFinish:{value:new THREE.Vector3()},
     uBottomFinish:{value:new THREE.Vector3()},
     uRoofFinish:{value:new THREE.Vector3()}
   };
@@ -153,12 +155,14 @@ export function configureSurface(material, region) {
         vPanelHeight=panelHeight;`);
     const selection=region==='atlas' ? `
       vec2 cell=min(floor(vMapUv*vec2(25.0,18.0)),vec2(24.0,17.0));
-      bool mainFace=cell.x==24.0 && cell.y>=7.0 && cell.y<=10.0;
-      bool accentFace=(cell.x==24.0 && cell.y>=11.0 && cell.y<=13.0)
-        || (cell.x<24.0 && cell.y>=6.0 && cell.y<=12.0);
+      bool mainFace=(cell.x==24.0 && cell.y>=7.0 && cell.y<=11.0)
+        || (cell.x<24.0 && cell.y>=6.0 && cell.y<=12.0)
+        || (cell.x==24.0 && cell.y==0.0) || (cell.x==0.0 && cell.y==15.0);
+      bool accentFace=cell.x==24.0 && cell.y==13.0;
+      float windowMask=cell.x==24.0 && cell.y==12.0 ? 1.0 : 0.0;
       float finishMask=(mainFace || accentFace) ? 1.0 : 0.0;
       vec3 finishValues=mainFace ? uMainFinish : uAccentFinish;
-    ` : `float finishMask=1.0;
+    ` : `float finishMask=1.0; float windowMask=0.0;
       vec3 finishValues=${region==='main' ? 'uMainFinish' : 'uAccentFinish'};`;
     shader.fragmentShader=shader.fragmentShader
       .replace('#include <common>',`#include <common>
@@ -170,6 +174,8 @@ export function configureSurface(material, region) {
         uniform vec3 uRoofColor;
         uniform vec3 uBottomColor;
         uniform vec3 uTopColor;
+        uniform vec3 uWindowColor;
+        uniform vec3 uWindowFinish;
         uniform vec3 uBottomFinish;
         uniform vec3 uRoofFinish;
         varying float vPanelHeight;
@@ -182,9 +188,13 @@ export function configureSurface(material, region) {
           : (axis.x>=axis.z ? vFinishPosition.zy : vFinishPosition.xy);
         float weaveValue=texture2D(uCarbonWeave,weaveUV*7.0).r;
         float roofShade=1.0;
-        ${region==='atlas' ? `if (mainFace) {
-          float shades[4]; shades[0]=1.18; shades[1]=1.08; shades[2]=1.0; shades[3]=0.86;
-          roofShade=pow(shades[int(clamp(cell.y-7.0,0.0,3.0))],2.2);
+        ${region==='atlas' ? `if (mainFace && cell.y>=7.0 && cell.y<=12.0 && cell.x==24.0) {
+          float shades[6]; shades[0]=1.18; shades[1]=1.08; shades[2]=1.0; shades[3]=0.86; shades[4]=0.72; shades[5]=0.55;
+          roofShade=pow(shades[int(clamp(cell.y-7.0,0.0,5.0))],2.2);
+        } else if (mainFace && cell.y>=6.0 && cell.y<=12.0) {
+          float shades[7]; shades[0]=1.15; shades[1]=1.08; shades[2]=1.0; shades[3]=0.86;
+          shades[4]=0.72; shades[5]=0.55; shades[6]=0.4;
+          roofShade=pow(shades[int(clamp(cell.y-6.0,0.0,6.0))],2.2);
         }` : ''}
         float bodyMask=${region==='atlas' ? '(mainFace ? 1.0 : 0.0)' : region==='main' ? '1.0' : '0.0'};
         float bottomMask=(1.0-smoothstep(0.415,0.425,vPanelHeight))*bodyMask;
@@ -197,22 +207,28 @@ export function configureSurface(material, region) {
         float blade=smoothstep(0.48,0.52,vWing.y);
         diffuseColor.rgb=mix(diffuseColor.rgb,mix(uTopColor,uBottomColor,blade),wingMask);
         finishValues=mix(finishValues,mix(uMainFinish,uBottomFinish,blade),wingMask);
-        diffuseColor.rgb *= mix(1.0,0.42+weaveValue*0.9,finishMask*finishValues.z);`)
+        diffuseColor.rgb *= mix(1.0,0.42+weaveValue*0.9,finishMask*finishValues.z);
+        diffuseColor.rgb=mix(diffuseColor.rgb,uWindowColor,windowMask);
+        finishValues=mix(finishValues,uWindowFinish,windowMask);
+        finishMask=max(finishMask,windowMask);`)
       .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
         roughnessFactor=mix(roughnessFactor,finishValues.x,finishMask);`)
       .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
         metalnessFactor=mix(metalnessFactor,finishValues.y,finishMask);`);
   };
-  material.customProgramCacheKey=()=> 'tokyo-finish-v5-'+region;
+  material.customProgramCacheKey=()=> 'tokyo-finish-v8-'+region;
   material.needsUpdate=true;
 }
 
-export function setSurfaceFinish(material, main, accent, roofColor, bottomColor, bottomFinish, roofFinish, topColor) {
+export function setSurfaceFinish(material, main, accent, roofColor, bottomColor, bottomFinish, roofFinish, topColor, windowColor, windowFinish) {
   const uniforms=surfaces.get(material);
   if (!uniforms) return;
   uniforms.uRoofColor.value.set(roofColor || '#e76c00');
   uniforms.uBottomColor.value.set(bottomColor || '#e76c00');
   uniforms.uTopColor.value.set(topColor || '#e76c00');
+  uniforms.uWindowColor.value.set(windowColor || '#263b50');
+  const glass=FINISHES[windowFinish] || FINISHES.gloss;
+  uniforms.uWindowFinish.value.set(glass.roughness,glass.metalness,glass.carbon);
   for (const [uniform,key] of [[uniforms.uMainFinish,main],[uniforms.uAccentFinish,accent],[uniforms.uBottomFinish,bottomFinish || main],[uniforms.uRoofFinish,roofFinish || main]]) {
     const f=FINISHES[key] || FINISHES.gloss;
     uniform.value.set(f.roughness,f.metalness,f.carbon);

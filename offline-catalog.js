@@ -14999,13 +14999,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 22793,
-        "sha256": "c056e7f86d95ac5de4adec1e9cf1e848e956ff43de5ca21896c683bfe84287ce"
+        "bytes": 22791,
+        "sha256": "ba95ce43eb3a780fcc0f0be783968e97be03d59f8be2cf48685edf9f670879b0"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 164482,
-        "sha256": "06503dacc419670ba79ddac950a90072b12a44525171ffbb411680142cc49c41"
+        "bytes": 164522,
+        "sha256": "420cb85f33b8c3baa38dd7be0c22d52ca1a901c25006654d3f518036e8c0723f"
       },
       {
         "path": "assets/models/tokyo-rx7.glb",
@@ -15279,8 +15279,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tokyo-cosmo-cars.js",
-        "bytes": 6858,
-        "sha256": "0d378b2da1f3f01764c2b1b03d099e3a03d04d07cfca732cbdd804a885996dc6"
+        "bytes": 6960,
+        "sha256": "a12e4db33c44616d76f9e4535b152c5608f1eddcb00cf8f69bea2a61e21eee30"
       },
       {
         "path": "assets/models/cosmo-cars/LICENSE.txt",
@@ -15349,12 +15349,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tokyo-car-finishes.js",
-        "bytes": 10453,
-        "sha256": "3cf4b69c26ddbe640382792bcc2acda0aaac1d7094fe678898c6c6b4cb1ec30a"
+        "bytes": 11527,
+        "sha256": "4b15306b6011e16c478fa780ad2b35aa5eaa45242c266f99e2e828bfffc04f7a"
       }
     ],
-    "bytes": 47523627,
-    "version": "e8b455e0776253cc"
+    "bytes": 47524841,
+    "version": "5d755288c2821e7f"
   },
   "web_weavers": {
     "name": "Web Weavers",
