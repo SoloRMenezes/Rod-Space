@@ -32,12 +32,41 @@ function carbonWeave() {
   return weaveTexture;
 }
 
+// Mark the upper centre body panels on each imported model before it is cloned.
+export function markRoofPanels(root) {
+  root.updateMatrixWorld(true);
+  const inverse=root.matrixWorld.clone().invert();
+  const bounds=new THREE.Box3().setFromObject(root).applyMatrix4(inverse);
+  const size=bounds.getSize(new THREE.Vector3());
+  const centre=bounds.getCenter(new THREE.Vector3());
+  if (!size.y || !size.z) return;
+  root.traverse(object=>{
+    if (!object.isMesh || !object.geometry.attributes.position) return;
+    const mats=Array.isArray(object.material) ? object.material : [object.material];
+    if (!mats.some(m=>['metallic','texture','paint','paint_2'].includes(m.name))) return;
+    const geometry=object.geometry.clone();
+    const positions=geometry.attributes.position;
+    const transform=new THREE.Matrix4().multiplyMatrices(inverse,object.matrixWorld);
+    const point=new THREE.Vector3(), roof=new Float32Array(positions.count);
+    for (let i=0;i<positions.count;i++) {
+      point.fromBufferAttribute(positions,i).applyMatrix4(transform);
+      const height=(point.y-bounds.min.y)/size.y;
+      const length=Math.abs(point.z-centre.z)/size.z;
+      roof[i]=THREE.MathUtils.smoothstep(height,.72,.82)
+        * (1-THREE.MathUtils.smoothstep(length,.24,.31));
+    }
+    geometry.setAttribute('roofPanel',new THREE.BufferAttribute(roof,1));
+    object.geometry=geometry;
+  });
+}
+
 export function configureSurface(material, region) {
   if (surfaces.has(material)) return;
   const uniforms={
     uMainFinish:{value:new THREE.Vector3()},
     uAccentFinish:{value:new THREE.Vector3()},
-    uCarbonWeave:{value:carbonWeave()}
+    uCarbonWeave:{value:carbonWeave()},
+    uRoofColor:{value:new THREE.Color()}
   };
   surfaces.set(material,uniforms);
   material.onBeforeCompile=shader=>{
@@ -45,10 +74,13 @@ export function configureSurface(material, region) {
     shader.vertexShader=shader.vertexShader
       .replace('#include <common>',`#include <common>
         varying vec3 vFinishPosition;
-        varying vec3 vFinishNormal;`)
+        varying vec3 vFinishNormal;
+        attribute float roofPanel;
+        varying float vRoofPanel;`)
       .replace('#include <begin_vertex>',`#include <begin_vertex>
         vFinishPosition=position;
-        vFinishNormal=normal;`);
+        vFinishNormal=normal;
+        vRoofPanel=roofPanel;`);
     const selection=region==='atlas' ? `
       vec2 cell=min(floor(vMapUv*vec2(25.0,18.0)),vec2(24.0,17.0));
       bool mainFace=cell.x==24.0 && cell.y>=7.0 && cell.y<=10.0;
@@ -64,26 +96,36 @@ export function configureSurface(material, region) {
         varying vec3 vFinishNormal;
         uniform vec3 uMainFinish;
         uniform vec3 uAccentFinish;
-        uniform sampler2D uCarbonWeave;`)
+        uniform sampler2D uCarbonWeave;
+        uniform vec3 uRoofColor;
+        varying float vRoofPanel;`)
       .replace('#include <map_fragment>',`#include <map_fragment>
         ${selection}
         vec3 axis=abs(normalize(vFinishNormal));
         vec2 weaveUV=axis.y>=axis.x && axis.y>=axis.z ? vFinishPosition.xz
           : (axis.x>=axis.z ? vFinishPosition.zy : vFinishPosition.xy);
         float weaveValue=texture2D(uCarbonWeave,weaveUV*7.0).r;
+        float roofShade=1.0;
+        ${region==='atlas' ? `if (mainFace) {
+          float shades[4]; shades[0]=1.18; shades[1]=1.08; shades[2]=1.0; shades[3]=0.86;
+          roofShade=pow(shades[int(clamp(cell.y-7.0,0.0,3.0))],2.2);
+        }` : ''}
+        float roofMask=smoothstep(0.48,0.52,vRoofPanel)*finishMask;
+        diffuseColor.rgb=mix(diffuseColor.rgb,uRoofColor*roofShade,roofMask);
         diffuseColor.rgb *= mix(1.0,0.42+weaveValue*0.9,finishMask*finishValues.z);`)
       .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
         roughnessFactor=mix(roughnessFactor,finishValues.x,finishMask);`)
       .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
         metalnessFactor=mix(metalnessFactor,finishValues.y,finishMask);`);
   };
-  material.customProgramCacheKey=()=> 'tokyo-finish-v1-'+region;
+  material.customProgramCacheKey=()=> 'tokyo-finish-v2-'+region;
   material.needsUpdate=true;
 }
 
-export function setSurfaceFinish(material, main, accent) {
+export function setSurfaceFinish(material, main, accent, roofColor) {
   const uniforms=surfaces.get(material);
   if (!uniforms) return;
+  uniforms.uRoofColor.value.set(roofColor || '#e76c00');
   for (const [uniform,key] of [[uniforms.uMainFinish,main],[uniforms.uAccentFinish,accent]]) {
     const f=FINISHES[key] || FINISHES.gloss;
     uniform.value.set(f.roughness,f.metalness,f.carbon);

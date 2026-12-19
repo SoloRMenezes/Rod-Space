@@ -302,3 +302,4 @@ html,
   .garage-paint input[type=color] { height: 23px; }
   .garage-window input[type=color] { height: 20px; }
 }
+.garage-paint > .grid { grid-template-columns: repeat(3,minmax(0,1fr)); }

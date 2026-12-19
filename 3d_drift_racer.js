@@ -1,6 +1,6 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
-import { FINISHES, configureSurface, setSurfaceFinish } from './tokyo-car-finishes.js';
+import { FINISHES, configureSurface, setSurfaceFinish, markRoofPanels } from './tokyo-car-finishes.js';
 import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCar } from './tokyo-cosmo-cars.js';
 import { createBaysideWorld } from './tokyo-bayside.js';
 import { cityNames, getCityWorld } from './tokyo-city-districts.js';
@@ -37,6 +37,7 @@ async function loadRx7Template(){
   const fitted=new THREE.Box3().setFromObject(model);
   const centre=fitted.getCenter(new THREE.Vector3());
   model.position.sub(new THREE.Vector3(centre.x,fitted.min.y,centre.z));
+  markRoofPanels(model);
   resolveRx7Template(model);
 }
 
@@ -335,11 +336,11 @@ async function loadRx7Template(){
         for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
           if (mat.name === 'paint_2') {
             mat.color.set(state.customCarColor);
-            setSurfaceFinish(mat,state.mainFinish,state.accentFinish);
+            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor);
           }
           if (mat.name === 'paint') {
             mat.color.set(state.secondaryCarColor);
-            setSurfaceFinish(mat,state.mainFinish,state.accentFinish);
+            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor);
           }
           if (mat.userData.tokyoWindow) mat.color.set(state.windowColor);
         }
@@ -395,6 +396,7 @@ async function loadRx7Template(){
       carTuning: {},
       customCarColor: '#e76c00',
       secondaryCarColor: '#080808',
+      roofColor: '#e76c00',
       windowColor: '#263b50',
       mainFinish: 'gloss',
       accentFinish: 'gloss',
@@ -420,6 +422,8 @@ async function loadRx7Template(){
       try {
         const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
         if (/^#[0-9a-f]{6}$/i.test(saved.paint1 || '')) state.customCarColor = saved.paint1;
+        state.roofColor=state.customCarColor;
+        if (/^#[0-9a-f]{6}$/i.test(saved.paint3 || '')) state.roofColor=saved.paint3;
         if (/^#[0-9a-f]{6}$/i.test(saved.paint2 || '')) state.secondaryCarColor = saved.paint2;
         if (/^#[0-9a-f]{6}$/i.test(saved.windowColor || '')) state.windowColor = saved.windowColor;
         if (Object.hasOwn(FINISHES,saved.mainFinish)) state.mainFinish = saved.mainFinish;
@@ -443,7 +447,7 @@ async function loadRx7Template(){
 
     function saveRecords() {
       try { localStorage.setItem(storageKey, JSON.stringify({
-        paint1: state.customCarColor, paint2: state.secondaryCarColor,
+        paint1: state.customCarColor, paint2: state.secondaryCarColor, paint3:state.roofColor,
         windowColor:state.windowColor, mainFinish:state.mainFinish, accentFinish:state.accentFinish,
         carSchema: 2, selectedCar: state.selectedArchetypeIndex, unlockedRX7: state.unlockedRX7,
         carTuning: Object.fromEntries(CAR_ARCHETYPES.map(({id,topSpeed,acceleration,driftHandling,stability}) => [id,{topSpeed,acceleration,driftHandling,stability}])),
@@ -2120,6 +2124,8 @@ async function loadRx7Template(){
         document.getElementById(index === 1 ? 'paint-picker' : 'paint-picker-2').value = color;
         document.getElementById(index === 1 ? 'paint-hex' : 'paint-hex-2').textContent = color.toUpperCase();
       }
+      document.getElementById('paint-picker-3').value=state.roofColor;
+      document.getElementById('paint-hex-3').textContent=state.roofColor.toUpperCase();
       document.getElementById('window-picker').value=state.windowColor;
       document.getElementById('window-hex').textContent=state.windowColor.toUpperCase();
       document.getElementById('main-finish').value=state.mainFinish;
@@ -2140,6 +2146,9 @@ async function loadRx7Template(){
         updatePaintControls();
       };
     }
+    const roofPicker=document.getElementById('paint-picker-3');
+    roofPicker.onfocus=()=>{activePaint=3;document.getElementById('paint-target').textContent='Swatches apply to Colour 3';};
+    roofPicker.oninput=()=>{activePaint=3;state.roofColor=roofPicker.value;updatePaintControls();};
     for (const [id,key] of [['main-finish','mainFinish'],['accent-finish','accentFinish']]) {
       const select=document.getElementById(id);
       for (const [value,finish] of Object.entries(FINISHES)) select.add(new Option(finish.label,value));
@@ -2153,7 +2162,7 @@ async function loadRx7Template(){
     const swatchesGrid = document.getElementById('color-presets-grid');
     COLOR_PRESETS.forEach(color => {
       const btn=document.createElement('button');btn.type='button';btn.className='aspect-square rounded-lg border border-white/10 cursor-pointer';btn.style.backgroundColor=color;btn.setAttribute('aria-label','Paint selected region '+color);
-      btn.onclick=()=>{state[activePaint===1?'customCarColor':'secondaryCarColor']=color;updatePaintControls()};swatchesGrid.appendChild(btn);
+      btn.onclick=()=>{state[activePaint===1?'customCarColor':activePaint===2?'secondaryCarColor':'roofColor']=color;updatePaintControls()};swatchesGrid.appendChild(btn);
     });
 
     document.getElementById('zoom-sensitivity').oninput = (e) => {

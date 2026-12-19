@@ -1,5 +1,5 @@
 import * as THREE from './assets/vendor/three.module.min.js';
-import { configureSurface, setSurfaceFinish } from './tokyo-car-finishes.js';
+import { configureSurface, setSurfaceFinish, markRoofPanels } from './tokyo-car-finishes.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 
 export const COSMO_CARS = [
@@ -35,6 +35,7 @@ export function loadCosmoCars() {
       const root = new THREE.Group();
       root.add(fitted);
       fitted.position.set(-centre.x, -bounds.min.y, -centre.z);
+      markRoofPanels(root);
       templates.set(id, root);
     })).catch(error => {
       loading = null;
@@ -137,7 +138,7 @@ export function paintCosmoCar(root, main, accent, settings) {
     for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
       if (mat.userData.cosmoPaint) {
         textures.add(mat.map);
-        setSurfaceFinish(mat,settings?.mainFinish,settings?.accentFinish);
+        setSurfaceFinish(mat,settings?.mainFinish,settings?.accentFinish,settings?.roofColor || main);
       }
       if (mat.userData.cosmoWindow) mat.color.set(settings?.windowColor || '#263b50');
     }
