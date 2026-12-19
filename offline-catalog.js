@@ -16154,5 +16154,228 @@ self.OFFLINE_CATALOG = {
     ],
     "bytes": 4084203,
     "version": "ee9f8d480a474598"
+  },
+  "vaelwyn-mini": {
+    "name": "Vaelwyn Mini",
+    "page": "vaelwyn-mini/index.html",
+    "files": [
+      {
+        "path": "vaelwyn-mini/assets/characters/LICENSE.txt",
+        "bytes": 891,
+        "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/Mage.glb",
+        "bytes": 3589240,
+        "sha256": "cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/Rogue.glb",
+        "bytes": 3616284,
+        "sha256": "e825437cd4d2ee9c1960b517a74a69101e33eb409ae7fa8cedc7134a998fbb7d"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/Skeleton_Minion.glb",
+        "bytes": 4814296,
+        "sha256": "6ffc003f895bed0b074791e0e490846210a2e2f8fc7da300aba53cc185f95968"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/Skeletons-LICENSE.txt",
+        "bytes": 914,
+        "sha256": "5d822abca4e08c5a91d329e5372b3dc605cba8d994f752cb0f7dfdb7a0a79954"
+      },
+      {
+        "path": "vaelwyn-mini/assets/index-B8QJZWRS.js",
+        "bytes": 640098,
+        "sha256": "34397f263f30db6933ef8d8d457367c20179974a219283079eeab4e3aef21774"
+      },
+      {
+        "path": "vaelwyn-mini/assets/index-D8kpWVWf.css",
+        "bytes": 15180,
+        "sha256": "a75c459e717a066d26d39a893a53251f43e192427bef18a010758392160d8b6b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/LICENSE.txt",
+        "bytes": 1027,
+        "sha256": "881e50d3629fba90629bedc65e9e6f47cfab3609598c296dcb7f70ea83174360"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_church_yellow.bin",
+        "bytes": 89736,
+        "sha256": "a3008a71244b72f7213b8fce619cff66ca4d6284349147ff52b7026bf37f328c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_church_yellow.gltf",
+        "bytes": 3095,
+        "sha256": "947ec198e476155de7333ffb6b3a6249a1080bfe0e58781e4b9d8df7dca3f2af"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_home_A_yellow.bin",
+        "bytes": 55348,
+        "sha256": "185af95cb6869566765786a3e74836c4c7eba1421e08767c792a1b35fabdc394"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_home_A_yellow.gltf",
+        "bytes": 3096,
+        "sha256": "da777a7f28a34491df582f9ed00c652078b4386a0bbfd05695e42e6ae2b28a92"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_home_B_yellow.bin",
+        "bytes": 82120,
+        "sha256": "955702462e8d796858532f7df01200a508263c00de37e3accfcf1be26ef5153e"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_home_B_yellow.gltf",
+        "bytes": 3096,
+        "sha256": "0e5d8c6ebc919f7fb5ade9b6956f5edfa5bca5c81cfecdd04e77d2633c367d64"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_market_yellow.bin",
+        "bytes": 152160,
+        "sha256": "7efd2a56207ea84411f7f0868773e9edf2c2a7599425452b82bfab4523e989ef"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_market_yellow.gltf",
+        "bytes": 3097,
+        "sha256": "a3d5ede18799db7c46b0fa35cc1d22d5f71baed11331008ac4435f4d42c4e289"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_tavern_yellow.bin",
+        "bytes": 170848,
+        "sha256": "e130369558c33c644e442e73e6acfde9283b8c55203230afe77673b8e33f2fff"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_tavern_yellow.gltf",
+        "bytes": 3099,
+        "sha256": "4f6ebf17da8632873329ad2738af514dede43815c2b639ed7124fd365e67a008"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_well_yellow.bin",
+        "bytes": 42340,
+        "sha256": "738c2e03435718c0efe701373e08d360e05a6ae26df7fe5c7f2787bb06d20f6b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_well_yellow.gltf",
+        "bytes": 3089,
+        "sha256": "ee8ca64071a19e0146365fe5de80e4661a1ca1e5b0562062df678656db51e65b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_windmill_yellow.bin",
+        "bytes": 141680,
+        "sha256": "b449e55209ccb33a34511cb0b3dbcaa5846be0a964e01005ea3c0118830d0d73"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/building_windmill_yellow.gltf",
+        "bytes": 7342,
+        "sha256": "410d8ac4486479c1dd7d88c4371febaacab2a497bac61fb505e20f22e260f412"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/hexagons_medieval.png",
+        "bytes": 15783,
+        "sha256": "5301a06866ba3be68dcc14cc429bd6d0f69004b72884283715d7e233f2e9782e"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/hill_single_A.bin",
+        "bytes": 3208,
+        "sha256": "db4fdd504cbdcc0d793c296be7a6e59705295dfa6fc453d770804c986f082c65"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/hill_single_A.gltf",
+        "bytes": 3032,
+        "sha256": "00eb206cb0239257d05c107568bcf1fd6548d2f3da2cfb6ec8ecd41c377bbf06"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/mountain_A_grass.bin",
+        "bytes": 15360,
+        "sha256": "80ccf91b226646b74d61b99a6c3ab02ada2096bad4f995f2c9f580733f698b74"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/mountain_A_grass.gltf",
+        "bytes": 3066,
+        "sha256": "f8e7e228a5c5ec2edb1f8abb899328f085c6a951ca006fabb75df117150a8cd5"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/mountain_B_grass.bin",
+        "bytes": 15232,
+        "sha256": "b69692eb3c98912423315b31f262625074f22e214312d964a8a227339ae7f136"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/mountain_B_grass.gltf",
+        "bytes": 3066,
+        "sha256": "4df9f7e2479b581061f3369e9da18de672e89dd896d7cb116d6078c823150afc"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/rock_single_A.bin",
+        "bytes": 1228,
+        "sha256": "0f038d45b8df2c9efa034e5d3c3635a475a2683e2e741aa9a0cd197c5689e2ce"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/rock_single_A.gltf",
+        "bytes": 3031,
+        "sha256": "ddf307987fb18aa8e7594bb399de3943e497b50bc01aae0e7292a38418944915"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/rock_single_C.bin",
+        "bytes": 2192,
+        "sha256": "7d63c76a9f576bda17a63c77d8f7c9f617e11ed57e3459d9c8d5da7ebdf0b8f1"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/rock_single_C.gltf",
+        "bytes": 3052,
+        "sha256": "4cbf4a67fa176d2374b4863348fddf7879b892e612dd455ad14173f17172d45b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/tree_single_A.bin",
+        "bytes": 3340,
+        "sha256": "437deac68f35338bb309b01e4d346dd4be37557d7a2f033d04765f63e1b88825"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/tree_single_A.gltf",
+        "bytes": 3053,
+        "sha256": "ac913af6eaed6f15d26a2b75a877aa8dd10de90f26298f3f953abad86a4b4606"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/tree_single_B.bin",
+        "bytes": 7368,
+        "sha256": "c6a7423ce62f61216f7d8c77e1bd1d8665cbbee59718e59e0e42485f9acfca36"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/tree_single_B.gltf",
+        "bytes": 3056,
+        "sha256": "1c038591301947c485937e9fdbab182c813ef32df48c02fad3daeb2f1f0421e0"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/trees_A_small.bin",
+        "bytes": 28512,
+        "sha256": "3f968cff82e97d88c13dc73379606aea406cd2c1c98690e59ef64c5b884da507"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/trees_A_small.gltf",
+        "bytes": 3058,
+        "sha256": "5065a925666cc65caad857bcdebe5dda33aa19dab465504f809a17f6526bfbb4"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/trees_B_small.bin",
+        "bytes": 22168,
+        "sha256": "82879711b21f0135129abdfe8f1d89d93f88cec35b2f7d63922d871fea46fdd7"
+      },
+      {
+        "path": "vaelwyn-mini/assets/medieval/trees_B_small.gltf",
+        "bytes": 3059,
+        "sha256": "f9a491097a116f98a11022b1b1adb563946ba28751f9184d689a8019ef4d7e41"
+      },
+      {
+        "path": "vaelwyn-mini/effects/mist.svg",
+        "bytes": 440,
+        "sha256": "403c67294a6b5aded15d60a8f68e5ee41d36fce1d1bc1f81f2f37df9a38e6945"
+      },
+      {
+        "path": "vaelwyn-mini/index.html",
+        "bytes": 7092,
+        "sha256": "cd58f6bfe3a9cf7e826963e18095e1969ddce6026f8618cf73a867050c31f542"
+      }
+    ],
+    "bytes": 13587472,
+    "version": "c0381f96987b4817"
   }
 };
