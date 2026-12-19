@@ -1,0 +1,7 @@
+Orc and Demon: Quaternius, Ultimate Monsters, CC0 1.0.
+https://quaternius.com/packs/ultimatemonsters.html
+Copies: https://github.com/511action/descent-3d-assets
+Wolf: Quaternius, Ultimate Animated Animals, CC0 1.0.
+https://quaternius.com/packs/ultimateanimatedanimals.html
+Copy: https://github.com/trebeljahr/quaternius-showcase
+These are temporary encounter visuals pending the requested KayKit boss and goblin models.

@@ -16240,9 +16240,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "5d822abca4e08c5a91d329e5372b3dc605cba8d994f752cb0f7dfdb7a0a79954"
       },
       {
-        "path": "vaelwyn-mini/assets/index-BS4-VJki.js",
-        "bytes": 656978,
-        "sha256": "c08d3ca6ef37c9664540e28a5c1eef5af093818a836cfb213f816e46f7841d0a"
+        "path": "vaelwyn-mini/assets/index-DTQ33m9O.js",
+        "bytes": 661295,
+        "sha256": "d4d1c9c3b7ea1b98f6aabbc08efb68eb9f038dc825c82ca456d3a119e9ff4380"
       },
       {
         "path": "vaelwyn-mini/assets/index-p7OxS47o.css",
@@ -16420,6 +16420,31 @@ self.OFFLINE_CATALOG = {
         "sha256": "f9a491097a116f98a11022b1b1adb563946ba28751f9184d689a8019ef4d7e41"
       },
       {
+        "path": "vaelwyn-mini/assets/monsters/CREDITS.txt",
+        "bytes": 420,
+        "sha256": "b36963e381cb269b93235fd7ac254c6ecb575b071d67aea2b8114c73625beb32"
+      },
+      {
+        "path": "vaelwyn-mini/assets/monsters/Demon.glb",
+        "bytes": 660036,
+        "sha256": "4c33cdf67540cabe01817a9020c4f6b5df07af05a3a676c37e44944071038c53"
+      },
+      {
+        "path": "vaelwyn-mini/assets/monsters/Orc.glb",
+        "bytes": 671652,
+        "sha256": "e4c3058ecbbcf7388edc709e107c501800c7837efc50a4c52ae48be33b2e5442"
+      },
+      {
+        "path": "vaelwyn-mini/assets/monsters/Wolf.glb",
+        "bytes": 608660,
+        "sha256": "8382f3d3b97e2338d2fd26190ddcc095d34d642d0e97105bda807ec87ccfd534"
+      },
+      {
+        "path": "vaelwyn-mini/assets/monsters/models.json",
+        "bytes": 3,
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      },
+      {
         "path": "vaelwyn-mini/effects/mist.svg",
         "bytes": 440,
         "sha256": "403c67294a6b5aded15d60a8f68e5ee41d36fce1d1bc1f81f2f37df9a38e6945"
@@ -16427,10 +16452,10 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 9608,
-        "sha256": "8c2be4a2f4e52665f36a0edb94900fb295118f2026216c1829b69be256ec4390"
+        "sha256": "5b8d41809b777bd99bb06524ff4dd1d21e2a72b2aefab7958f1ded9533638dc5"
       }
     ],
-    "bytes": 13664412,
-    "version": "aaa013a5e8e3bc47"
+    "bytes": 15609500,
+    "version": "c99ce8361c3021ac"
   }
 };
