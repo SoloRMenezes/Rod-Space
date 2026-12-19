@@ -47,15 +47,17 @@ export function markRoofPanels(root) {
     const geometry=object.geometry.clone();
     const positions=geometry.attributes.position;
     const transform=new THREE.Matrix4().multiplyMatrices(inverse,object.matrixWorld);
-    const point=new THREE.Vector3(), roof=new Float32Array(positions.count);
+    const point=new THREE.Vector3(), roof=new Float32Array(positions.count), heights=new Float32Array(positions.count);
     for (let i=0;i<positions.count;i++) {
       point.fromBufferAttribute(positions,i).applyMatrix4(transform);
       const height=(point.y-bounds.min.y)/size.y;
+      heights[i]=height;
       const length=Math.abs(point.z-centre.z)/size.z;
       roof[i]=THREE.MathUtils.smoothstep(height,.72,.82)
         * (1-THREE.MathUtils.smoothstep(length,.24,.31));
     }
     geometry.setAttribute('roofPanel',new THREE.BufferAttribute(roof,1));
+    geometry.setAttribute('panelHeight',new THREE.BufferAttribute(heights,1));
     object.geometry=geometry;
   });
 }
@@ -66,7 +68,8 @@ export function configureSurface(material, region) {
     uMainFinish:{value:new THREE.Vector3()},
     uAccentFinish:{value:new THREE.Vector3()},
     uCarbonWeave:{value:carbonWeave()},
-    uRoofColor:{value:new THREE.Color()}
+    uRoofColor:{value:new THREE.Color()},
+    uBottomColor:{value:new THREE.Color()}
   };
   surfaces.set(material,uniforms);
   material.onBeforeCompile=shader=>{
@@ -76,11 +79,14 @@ export function configureSurface(material, region) {
         varying vec3 vFinishPosition;
         varying vec3 vFinishNormal;
         attribute float roofPanel;
+        attribute float panelHeight;
+        varying float vPanelHeight;
         varying float vRoofPanel;`)
       .replace('#include <begin_vertex>',`#include <begin_vertex>
         vFinishPosition=position;
         vFinishNormal=normal;
-        vRoofPanel=roofPanel;`);
+        vRoofPanel=roofPanel;
+        vPanelHeight=panelHeight;`);
     const selection=region==='atlas' ? `
       vec2 cell=min(floor(vMapUv*vec2(25.0,18.0)),vec2(24.0,17.0));
       bool mainFace=cell.x==24.0 && cell.y>=7.0 && cell.y<=10.0;
@@ -98,6 +104,8 @@ export function configureSurface(material, region) {
         uniform vec3 uAccentFinish;
         uniform sampler2D uCarbonWeave;
         uniform vec3 uRoofColor;
+        uniform vec3 uBottomColor;
+        varying float vPanelHeight;
         varying float vRoofPanel;`)
       .replace('#include <map_fragment>',`#include <map_fragment>
         ${selection}
@@ -110,6 +118,9 @@ export function configureSurface(material, region) {
           float shades[4]; shades[0]=1.18; shades[1]=1.08; shades[2]=1.0; shades[3]=0.86;
           roofShade=pow(shades[int(clamp(cell.y-7.0,0.0,3.0))],2.2);
         }` : ''}
+        float bodyMask=${region==='atlas' ? '(mainFace ? 1.0 : 0.0)' : region==='main' ? '1.0' : '0.0'};
+        float bottomMask=(1.0-smoothstep(0.415,0.425,vPanelHeight))*bodyMask;
+        diffuseColor.rgb=mix(diffuseColor.rgb,uBottomColor*roofShade,bottomMask);
         float roofMask=smoothstep(0.48,0.52,vRoofPanel)*finishMask;
         diffuseColor.rgb=mix(diffuseColor.rgb,uRoofColor*roofShade,roofMask);
         diffuseColor.rgb *= mix(1.0,0.42+weaveValue*0.9,finishMask*finishValues.z);`)
@@ -118,14 +129,15 @@ export function configureSurface(material, region) {
       .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
         metalnessFactor=mix(metalnessFactor,finishValues.y,finishMask);`);
   };
-  material.customProgramCacheKey=()=> 'tokyo-finish-v2-'+region;
+  material.customProgramCacheKey=()=> 'tokyo-finish-v3-'+region;
   material.needsUpdate=true;
 }
 
-export function setSurfaceFinish(material, main, accent, roofColor) {
+export function setSurfaceFinish(material, main, accent, roofColor, bottomColor) {
   const uniforms=surfaces.get(material);
   if (!uniforms) return;
   uniforms.uRoofColor.value.set(roofColor || '#e76c00');
+  uniforms.uBottomColor.value.set(bottomColor || '#e76c00');
   for (const [uniform,key] of [[uniforms.uMainFinish,main],[uniforms.uAccentFinish,accent]]) {
     const f=FINISHES[key] || FINISHES.gloss;
     uniform.value.set(f.roughness,f.metalness,f.carbon);

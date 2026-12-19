@@ -303,3 +303,29 @@ html,
   .garage-window input[type=color] { height: 20px; }
 }
 .garage-paint > .grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.rgb-controls {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 5px 10px;
+}
+.rgb-group {
+  min-width: 0;
+  position: relative;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: #cbd5e1;
+  font: 500 10px/1.2 system-ui,sans-serif;
+}
+.rgb-group legend { padding: 0; }
+.rgb-hex { position: absolute; right: 0; top: -12px; font: 9px monospace; color: #e2e8f0; border-bottom: 2px solid; }
+.rgb-group label { display: grid; grid-template-columns: 10px minmax(0,1fr) 22px; align-items: center; gap: 3px; }
+.rgb-group input[type=range] { height: 13px !important; min-height: 13px !important; width: 100%; margin: 0; cursor: pointer; }
+.rgb-group label:nth-of-type(1) input { accent-color: #ef4444; }
+.rgb-group label:nth-of-type(2) input { accent-color: #22c55e; }
+.rgb-group label:nth-of-type(3) input { accent-color: #3b82f6; }
+.rgb-group output { text-align: right; font: 9px monospace; }
+@media (max-width: 650px) {
+  .rgb-controls { gap: 4px; }
+  .rgb-hex { display: none; }
+}

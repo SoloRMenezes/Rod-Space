@@ -14,7 +14,7 @@
   <script src="./assets/vendor/lucide.js"></script>
   <script src="./3d_drift_racer.config.js"></script>
   <!-- Three.js loads from the local vendor bundle inside the game script. -->
-  <link rel="stylesheet" href="./3d_drift_racer.css?v=20261219-roof">
+  <link rel="stylesheet" href="./3d_drift_racer.css?v=20261219-rgb">
 </head>
 <body class="bg-black text-white overflow-hidden h-screen w-screen select-none font-sans">
 
@@ -220,31 +220,11 @@
         </div>
 
         <div class="garage-paint flex flex-col gap-3">
-          <div class="grid grid-cols-3 gap-4">
-            <label class="flex flex-col gap-2 text-xs text-neutral-300">Main colour
-              <input id="paint-picker" type="color" value="#e76c00" class="w-full h-11 cursor-pointer" aria-label="Main colour">
-              <span id="paint-hex" class="font-mono text-neutral-400">#E76C00</span>
-            </label>
-            <label class="flex flex-col gap-2 text-xs text-neutral-300">Accent colour
-              <input id="paint-picker-2" type="color" value="#080808" class="w-full h-11 cursor-pointer" aria-label="Accent colour">
-              <span id="paint-hex-2" class="font-mono text-neutral-400">#080808</span>
-            </label>
-            <label class="flex flex-col gap-2 text-xs text-neutral-300">Roof colour
-              <input id="paint-picker-3" type="color" value="#e76c00" class="w-full cursor-pointer" aria-label="Roof colour">
-              <span id="paint-hex-3" class="font-mono text-neutral-400">#E76C00</span>
-            </label>
-          </div>
+          <div id="rgb-controls" class="rgb-controls"></div>
           <div class="garage-finishes">
-            <label>Main finish <select id="main-finish" aria-label="Main finish"></select></label>
-            <label>Accent finish <select id="accent-finish" aria-label="Accent finish"></select></label>
+            <label>Body finish <select id="main-finish" aria-label="Body finish"></select></label>
+            <label>Details finish <select id="accent-finish" aria-label="Details finish"></select></label>
           </div>
-          <label class="garage-window">Window tint
-            <input id="window-picker" type="color" value="#263b50" aria-label="Window tint colour">
-            <span id="window-hex">#263B50</span>
-          </label>
-          <button id="swap-paint" type="button">Swap colours ⇄</button>
-          <p id="paint-target" class="text-xs text-neutral-400">Swatches apply to Colour 1</p>
-          <div id="color-presets-grid" class="grid grid-cols-9 gap-1.5"></div>
         </div>
 
         <div class="garage-zoom flex flex-col gap-2">
@@ -321,7 +301,7 @@
   </div>
 
   <!-- Sound/Synthesizer Engine & Physics Simulation Script -->
-  <script type="module" src="./3d_drift_racer.js?v=20261219-roof"></script>
+  <script type="module" src="./3d_drift_racer.js?v=20261219-rgb"></script>
   <script src="rod-space-app-menu.js"></script>
 <script defer src="rod-space-playtime.js" data-game="3d-drift"></script>
 </body>

@@ -138,7 +138,7 @@ export function paintCosmoCar(root, main, accent, settings) {
     for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
       if (mat.userData.cosmoPaint) {
         textures.add(mat.map);
-        setSurfaceFinish(mat,settings?.mainFinish,settings?.accentFinish,settings?.roofColor || main);
+        setSurfaceFinish(mat,settings?.mainFinish,settings?.accentFinish,settings?.roofColor || main,settings?.bottomColor || main);
       }
       if (mat.userData.cosmoWindow) mat.color.set(settings?.windowColor || '#263b50');
     }
