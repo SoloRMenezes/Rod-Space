@@ -14994,18 +14994,18 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.css",
-        "bytes": 6207,
-        "sha256": "aa485974042747c8d53b8ca03a9cd59faa61ba6129825c6864d5efc6015ecd11"
+        "bytes": 10657,
+        "sha256": "31bb3cdf3098af4877b83607b80ac5e2c20059b0cfac21daabfe79888debec43"
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 21228,
-        "sha256": "39af756786e2ba441df572325f4b2dc5ac6a1b316b15fb5513016a70568cc109"
+        "bytes": 21594,
+        "sha256": "2a915e115fd7dd926c8108e078ef7c1ce45342ac35e6566a44ab661893e7cc99"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 144660,
-        "sha256": "fd88783eb97bceb2af3485608cfff0fbcc8066f0f567247821692372d3b483d8"
+        "bytes": 149271,
+        "sha256": "a2df22a418ba776b1af4719f2a2748bdc7d48adfe3b21b59cb5d01c7a448f65b"
       },
       {
         "path": "assets/models/tokyo-rx7.glb",
@@ -15271,10 +15271,20 @@ self.OFFLINE_CATALOG = {
         "path": "tokyo-city-districts.js",
         "bytes": 4191,
         "sha256": "e50a5e6827736e1c9563e54e5bfb655aafe27d37b121325cecb4a8eb9fc24c07"
+      },
+      {
+        "path": "tokyo-garage-cars.js",
+        "bytes": 3649,
+        "sha256": "4552839bd237d46e1ae8f2deb1f5cbb58c1b6c5f00e4bb12d28d3472bf3f36cf"
+      },
+      {
+        "path": "assets/garage/workshop.jpg",
+        "bytes": 537899,
+        "sha256": "9e6665d002b52e98b67e7ecfc6d68b16dac4892cdda117d4d310cd149b54e4fb"
       }
     ],
-    "bytes": 44862248,
-    "version": "71265c7453a0c6b7"
+    "bytes": 45413223,
+    "version": "eb18d209b2011919"
   },
   "web_weavers": {
     "name": "Web Weavers",

@@ -145,3 +145,121 @@ html,
   box-shadow: 0 0 18px #67e8f977;
 }
 
+
+/* Garage uses the full viewport while other menus retain their compact panel. */
+#screens-overlay:has(#screen-garage:not(.hidden)) {
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(8px, 2vw, 24px);
+}
+#screens-overlay > div:has(#screen-garage:not(.hidden)) {
+  width: min(1200px, 100%);
+  max-width: none;
+  padding: clamp(12px, 2vw, 26px);
+  margin: auto;
+  border-radius: 16px;
+  overflow: hidden;
+}
+#screen-garage:not(.hidden) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+  grid-template-areas: "head head" "stage title" "stage tune" "stage paint" "stage zoom" "stage bright" "stage save";
+  gap: clamp(7px, 1.2vh, 15px) clamp(12px, 2vw, 26px);
+  align-content: center;
+  align-items: start;
+}
+.garage-header { grid-area: head; padding-bottom: 8px; border-bottom: 1px solid #ffffff20; }
+.garage-title { grid-area: title; min-width: 0; }
+.garage-stage {
+  grid-area: stage;
+  align-self: stretch;
+  min-height: 240px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ffffff26;
+  border-radius: 12px;
+  background: #101923 url('./assets/garage/workshop.jpg') center center / cover no-repeat;
+}
+.garage-stage #garage-preview-model {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0;
+}
+.garage-stage #garage-preview-model::before { display: none; }
+.garage-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 48px;
+  border: 1px solid #ffffff55;
+  border-radius: 9px;
+  background: #0c141de0;
+  color: white;
+  font: 400 34px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.garage-arrow:hover, .garage-arrow:focus-visible { background: #164e63; outline: 2px solid #67e8f9; }
+#garage-prev { left: 10px; }
+#garage-next { right: 10px; }
+.garage-stage-caption {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  color: #e2e8f0;
+  background: #0b111cbd;
+  font: 600 11px/1.3 system-ui, sans-serif;
+  pointer-events: none;
+}
+.garage-tuning { grid-area: tune; gap: 5px !important; padding: 10px !important; }
+.garage-tuning .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 12px; }
+.garage-paint { grid-area: paint; gap: 4px !important; }
+.garage-paint .grid { gap: 8px; }
+.garage-paint input[type=color] { height: 29px; padding: 1px; border: 1px solid #ffffff55; border-radius: 5px; background: transparent; }
+.garage-paint label { gap: 3px; }
+.garage-paint #color-presets-grid { gap: 4px; }
+.garage-paint #color-presets-grid button { aspect-ratio: auto; height: 22px; border-radius: 4px; }
+#swap-paint { justify-self: start; width: fit-content; color: #a5f3fc; font-size: 11px; cursor: pointer; }
+.garage-zoom { grid-area: zoom; gap: 2px !important; }
+.garage-brightness { grid-area: bright; }
+#btn-save-garage { grid-area: save; padding: 10px !important; }
+#screen-garage input[type=range] { height: 18px; min-height: 18px; }
+@media (max-height: 520px) {
+  #screens-overlay > div:has(#screen-garage:not(.hidden)) { padding: 8px 12px; }
+  #screen-garage:not(.hidden) { gap: 4px 12px; }
+  .garage-header { padding-bottom: 3px; }
+  .garage-header h2 { font-size: 16px; }
+  .garage-header button { padding: 4px; }
+  .garage-stage { min-height: 130px; }
+  .garage-tuning { padding: 5px !important; gap: 2px !important; }
+  .garage-paint #color-presets-grid button { height: 15px; }
+  .garage-paint input[type=color] { height: 21px; }
+  #btn-save-garage { padding: 5px !important; }
+}
+@media (max-width: 650px) {
+  #screen-garage:not(.hidden) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-areas: "head head" "title title" "stage stage" "tune paint" "zoom bright" "save save";
+    gap: 6px;
+  }
+  .garage-stage { height: clamp(100px, 24dvh, 220px); min-height: 0; }
+  .garage-tuning .grid { gap: 2px; }
+  .garage-tuning .grid > div { gap: 0; }
+  .garage-paint .grid { gap: 3px; }
+  .garage-paint label { font-size: 10px; }
+  .garage-arrow { width: 34px; height: 38px; }
+}
+#btn-save-garage:disabled { background: #26323e; color: #aab8c5; cursor: not-allowed; }
+@media (max-width: 650px) and (max-height: 500px) {
+  #screen-garage:not(.hidden) {
+    grid-template-columns: minmax(0,1.3fr) minmax(235px,1fr);
+    grid-template-areas: "head head" "stage title" "stage tune" "stage paint" "stage zoom" "stage bright" "stage save";
+  }
+  .garage-stage { height: auto; min-height: 120px; }
+}

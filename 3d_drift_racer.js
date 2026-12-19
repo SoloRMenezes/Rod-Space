@@ -1,5 +1,6 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
+import { makeGarageCar } from './tokyo-garage-cars.js';
 import { createBaysideWorld } from './tokyo-bayside.js';
 import { cityNames, getCityWorld } from './tokyo-city-districts.js';
 
@@ -314,24 +315,25 @@ async function loadRx7Template(){
     const audio = new SoundEngine();
 
     // --- 2. Game Configurations & Data Models ---
-    const CAR_ARCHETYPES = [{
-      id: 'drift_king', name: 'VeilSide RX-7',
-      description: 'Two-tone RX-7 · your paint, your tune.',
-      topSpeed: .98, acceleration: .017, driftHandling: .55, stability: 6,
-      scale: {x:1,y:.95,z:1}
-    }];
-
+    const CAR_ARCHETYPES = [
+      {id:'shuto',name:'Shuto S1',description:'Street coupe · normal nitro.',topSpeed:1.04,acceleration:.019,driftHandling:.62,stability:6,scale:{x:1,y:1,z:1}},
+      {id:'express',name:'Express GT',description:'Long-body GT · normal nitro.',topSpeed:1.13,acceleration:.017,driftHandling:.48,stability:8,scale:{x:1,y:1,z:1}},
+      {id:'kei',name:'Kei Sprint',description:'Compact street build · normal nitro.',topSpeed:.94,acceleration:.022,driftHandling:.76,stability:5,scale:{x:1,y:1,z:1}},
+      {id:'drift_king',name:'VeilSide RX-7',description:'Reach 750 km/h to unlock infinite nitro.',unlockSpeed:750,topSpeed:.98,acceleration:.017,driftHandling:.55,stability:6,scale:{x:1,y:.95,z:1}}
+    ];
     function paintRx7(root) {
       if (!root) return;
       root.traverse(object => {
         if (!object.isMesh) return;
         for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
-          if (mat.name === 'paint_2') mat.color.set(state.customCarColor);
-          if (mat.name === 'paint') mat.color.set(state.secondaryCarColor);
+          if (mat.name === 'paint_2' || mat.name === 'garage-main') mat.color.set(state.customCarColor);
+          if (mat.name === 'paint' || mat.name === 'garage-accent') mat.color.set(state.secondaryCarColor);
         }
       });
     }
-
+    function isCarUnlocked(index) {
+      return !CAR_ARCHETYPES[index].unlockSpeed || state.unlockedRX7;
+    }
     function clonePaintedRx7() {
       const clone = rx7Template.clone(true), paints = new Map();
       clone.traverse(object => {
@@ -368,6 +370,9 @@ async function loadRx7Template(){
       cameraZoom: 1.65,
       zoomSensitivity: 2,
       selectedArchetypeIndex: 0,
+      garageIndex: 0,
+      unlockedRX7: false,
+      carTuning: {},
       customCarColor: '#e76c00',
       secondaryCarColor: '#080808',
       isMuted: false,
@@ -393,9 +398,14 @@ async function loadRx7Template(){
         const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
         if (/^#[0-9a-f]{6}$/i.test(saved.paint1 || '')) state.customCarColor = saved.paint1;
         if (/^#[0-9a-f]{6}$/i.test(saved.paint2 || '')) state.secondaryCarColor = saved.paint2;
-        if (saved.tuning && typeof saved.tuning === 'object') {
+        state.unlockedRX7 = saved.unlockedRX7 === true;
+        if (Number.isInteger(saved.selectedCar) && CAR_ARCHETYPES[saved.selectedCar] && isCarUnlocked(saved.selectedCar)) state.selectedArchetypeIndex = saved.selectedCar;
+        state.garageIndex = state.selectedArchetypeIndex;
+        for (const arch of CAR_ARCHETYPES) {
+          const tuning = saved.carTuning?.[arch.id] || (arch.id === 'drift_king' ? saved.tuning : null);
+          if (!tuning) continue;
           for (const [key,min,max] of [['topSpeed',.65,1.6],['acceleration',.008,.035],['driftHandling',.25,1.05],['stability',1,10]]) {
-            if (Number.isFinite(saved.tuning[key])) CAR_ARCHETYPES[0][key] = THREE.MathUtils.clamp(saved.tuning[key],min,max);
+            if (Number.isFinite(tuning[key])) arch[key] = THREE.MathUtils.clamp(tuning[key],min,max);
           }
         }
         if (Number.isFinite(saved.brightness)) state.brightness = THREE.MathUtils.clamp(saved.brightness, 70, 180);
@@ -407,7 +417,8 @@ async function loadRx7Template(){
     function saveRecords() {
       try { localStorage.setItem(storageKey, JSON.stringify({
         paint1: state.customCarColor, paint2: state.secondaryCarColor,
-        tuning: {topSpeed:CAR_ARCHETYPES[0].topSpeed,acceleration:CAR_ARCHETYPES[0].acceleration,driftHandling:CAR_ARCHETYPES[0].driftHandling,stability:CAR_ARCHETYPES[0].stability},
+        selectedCar: state.selectedArchetypeIndex, unlockedRX7: state.unlockedRX7,
+        carTuning: Object.fromEntries(CAR_ARCHETYPES.map(({id,topSpeed,acceleration,driftHandling,stability}) => [id,{topSpeed,acceleration,driftHandling,stability}])),
         brightness: state.brightness,
         zoomSensitivity: state.zoomSensitivity
       })); } catch (_) { /* Private browsing must not interrupt a run. */ }
@@ -1431,6 +1442,7 @@ async function loadRx7Template(){
     let garagePreviewScene = null;
     let garagePreviewCamera = null;
     let garagePreviewCar = null;
+    let garagePreviewShadow = null;
     let garagePreviewYaw = -0.65;
     let garagePreviewDragging = false;
     let garagePreviewLastX = 0;
@@ -1602,7 +1614,12 @@ async function loadRx7Template(){
         tire.add(hub);
       });
 
-      if(rx7Template){
+      if (arch.id !== 'drift_king') {
+        bodyGroup.visible = false;
+        carWheels.forEach(wheel => { wheel.parent.visible = false; });
+        carGroup.add(makeGarageCar(arch.id,state.customCarColor,state.secondaryCarColor));
+      }
+      if(rx7Template && arch.id === 'drift_king'){
         bodyGroup.visible=false;
         carWheels.forEach(wheel=>{wheel.parent.visible=false;});
         const importedCar=clonePaintedRx7();
@@ -1669,8 +1686,8 @@ async function loadRx7Template(){
 
       garagePreviewScene = new THREE.Scene();
       garagePreviewCamera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-      garagePreviewCamera.position.set(0, 3.1, 7.2);
-      garagePreviewCamera.lookAt(0, 0.55, 0);
+      garagePreviewCamera.position.set(0, 3.35, 9.2);
+      garagePreviewCamera.lookAt(0, 1.55, 0);
 
       garagePreviewScene.add(new THREE.AmbientLight(0xffffff, 2.05));
       const key = new THREE.DirectionalLight(0xdbeafe, 1.85);
@@ -1680,13 +1697,24 @@ async function loadRx7Template(){
       rim.position.set(-5, 2.4, -4);
       garagePreviewScene.add(rim);
 
-      const floor = new THREE.Mesh(
-        new THREE.CircleGeometry(2.8, 48),
-        new THREE.MeshBasicMaterial({ color: 0x020617, transparent: true, opacity: 0.55 })
+      const shadowCanvas = document.createElement('canvas');
+      shadowCanvas.width = shadowCanvas.height = 128;
+      const ctx = shadowCanvas.getContext('2d');
+      const gradient = ctx.createRadialGradient(64,64,15,64,64,63);
+      gradient.addColorStop(0,'rgba(0,0,0,.8)');
+      gradient.addColorStop(.65,'rgba(0,0,0,.48)');
+      gradient.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0,0,128,128);
+      const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.2,5.3),
+        new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas), transparent:true, depthWrite:false})
       );
-      floor.rotation.x = -Math.PI / 2;
-      floor.position.y = -0.04;
-      garagePreviewScene.add(floor);
+      shadow.rotation.x = -Math.PI / 2;
+      garagePreviewShadow = new THREE.Group();
+      garagePreviewShadow.position.y = -0.015;
+      garagePreviewShadow.add(shadow);
+      garagePreviewScene.add(garagePreviewShadow);
 
       const dragStart = (clientX) => {
         garagePreviewDragging = true;
@@ -1711,6 +1739,7 @@ async function loadRx7Template(){
     }
 
     function createGaragePreviewCar(arch, colorHex) {
+      if (arch.id !== 'drift_king') return makeGarageCar(arch.id,state.customCarColor,state.secondaryCarColor);
       if(rx7Template)return clonePaintedRx7();
       const group = new THREE.Group();
       const sc = arch.scale;
@@ -1808,7 +1837,13 @@ async function loadRx7Template(){
       garagePreviewRenderer.setSize(rect.width, rect.height, false);
       garagePreviewCamera.aspect = rect.width / rect.height;
       garagePreviewCamera.updateProjectionMatrix();
-      if (garagePreviewCar) garagePreviewCar.rotation.y = garagePreviewYaw;
+      // Horizontal pointer movement turns the car around the floor normal.
+      // Pitch and roll stay fixed, including during touch drags.
+      if (garagePreviewCar) {
+        garagePreviewCar.rotation.set(0, garagePreviewYaw, 0);
+        garagePreviewCar.position.y = 0;
+      }
+      if (garagePreviewShadow) garagePreviewShadow.rotation.y = garagePreviewYaw;
       garagePreviewRenderer.render(garagePreviewScene, garagePreviewCamera);
     }
 
@@ -1974,7 +2009,12 @@ async function loadRx7Template(){
         ui.hudLayer.classList.add('hidden');
         resetCarToStart();
       }
-      if (screenId === 'garage') { renderGaragePreview(true); loadRx7Template(); }
+      if (screenId === 'garage') {
+        state.garageIndex = state.selectedArchetypeIndex;
+        updateGarageControls();
+        renderGaragePreview(true);
+        loadRx7Template();
+      }
     }
 
     let rodSpaceReturnTimer = 0;
@@ -2049,8 +2089,8 @@ async function loadRx7Template(){
       }
       document.getElementById('paint-target').textContent = 'Swatches apply to Colour ' + activePaint;
       document.getElementById('menu-car-color').style.backgroundColor=state.customCarColor;
-      document.getElementById('menu-car-name').textContent=CAR_ARCHETYPES[0].name;
-      document.getElementById('menu-car-desc').textContent=CAR_ARCHETYPES[0].description;
+      document.getElementById('menu-car-name').textContent=CAR_ARCHETYPES[state.selectedArchetypeIndex].name;
+      document.getElementById('menu-car-desc').textContent=CAR_ARCHETYPES[state.selectedArchetypeIndex].description;
       paintRx7(carGroup); paintRx7(garagePreviewCar); renderGaragePreview(true);
       saveRecords();
     }
@@ -2076,23 +2116,28 @@ async function loadRx7Template(){
     };
 
     function updateGarageControls() {
-      const arch=CAR_ARCHETYPES[0];
+      const arch=CAR_ARCHETYPES[state.garageIndex];
       document.getElementById('garage-car-name').textContent=arch.name;
       document.getElementById('garage-car-desc').textContent=arch.description;
       for(const [id,key] of [['speed','topSpeed'],['accel','acceleration'],['drift','driftHandling'],['stability','stability']]) document.getElementById('tune-'+id).value=arch[key];
       updateTuningLabels();
-      rebuildCar(arch.id,state.customCarColor);
+      document.getElementById('garage-index').textContent = String(state.garageIndex + 1).padStart(2,'0') + ' / ' + String(CAR_ARCHETYPES.length).padStart(2,'0');
+      const unlocked = isCarUnlocked(state.garageIndex);
+      document.getElementById('btn-save-garage').disabled = !unlocked;
+      document.getElementById('btn-save-garage').textContent = unlocked ? 'EQUIP & SAVE' : 'LOCKED · REACH 750 KM/H';
+      document.getElementById('garage-car-desc').textContent = unlocked && arch.unlockSpeed ? 'Speed challenge complete · infinite nitro.' : arch.description;
+      updateGaragePreviewModel(arch,state.customCarColor);
       updatePaintControls();
     }
     function updateTuningLabels() {
-      const arch=CAR_ARCHETYPES[0];
+      const arch=CAR_ARCHETYPES[state.garageIndex];
       document.getElementById('spec-speed-num').textContent=Math.round(arch.topSpeed*230)+' km/h';
       document.getElementById('spec-accel-num').textContent=Math.round(arch.acceleration/.035*100)+'%';
       document.getElementById('spec-drift-num').textContent=Math.round(arch.driftHandling*100)+'%';
       document.getElementById('spec-stability-num').textContent=arch.stability+' / 10';
     }
     for(const [id,key] of [['speed','topSpeed'],['accel','acceleration'],['drift','driftHandling'],['stability','stability']]) {
-      document.getElementById('tune-'+id).oninput=e=>{CAR_ARCHETYPES[0][key]=Number(e.target.value);updateTuningLabels();saveRecords()};
+      document.getElementById('tune-'+id).oninput=e=>{CAR_ARCHETYPES[state.garageIndex][key]=Number(e.target.value);updateTuningLabels();saveRecords()};
     }
 
     // Screen navigation clicks
@@ -2106,7 +2151,22 @@ async function loadRx7Template(){
       document.getElementById('menu-car-color').style.backgroundColor = state.customCarColor;
       showScreen('main-menu');
     };
+    for (const [id,delta] of [['garage-prev',-1],['garage-next',1]]) {
+      document.getElementById(id).onclick = () => {
+        state.garageIndex = (state.garageIndex + delta + CAR_ARCHETYPES.length) % CAR_ARCHETYPES.length;
+        garagePreviewYaw = -0.65;
+        updateGarageControls();
+      };
+    }
+    document.getElementById('swap-paint').onclick = () => {
+      [state.customCarColor,state.secondaryCarColor] = [state.secondaryCarColor,state.customCarColor];
+      updatePaintControls();
+    };
     document.getElementById('btn-save-garage').onclick = () => {
+      if (!isCarUnlocked(state.garageIndex)) return;
+      state.selectedArchetypeIndex = state.garageIndex;
+      rebuildCar(CAR_ARCHETYPES[state.selectedArchetypeIndex].id,state.customCarColor);
+      saveRecords();
       document.getElementById('btn-garage-back').click();
     };
     document.getElementById('btn-manual-back').onclick = () => showScreen('main-menu');
@@ -2178,6 +2238,10 @@ async function loadRx7Template(){
       const arch = CAR_ARCHETYPES[state.selectedArchetypeIndex];
       state.turboAmount = 100;
       state.turboLocked = false;
+      state.infiniteNitro = arch.id === 'drift_king' && state.unlockedRX7;
+      infiniteNitroButton.classList.toggle('hidden', !state.infiniteNitro);
+      infiniteNitroButton.setAttribute('aria-pressed', String(state.infiniteNitro));
+      infiniteNitroButton.classList.toggle('text-cyan-300', state.infiniteNitro);
 
       // Launch match
       clearInputs();
@@ -2253,11 +2317,11 @@ async function loadRx7Template(){
     }
     const infiniteNitroButton = document.getElementById('infinite-nitro-btn');
     infiniteNitroButton.onclick = () => {
+      if (state.selectedArchetypeIndex !== 3 || !state.unlockedRX7) return;
       state.infiniteNitro = !state.infiniteNitro;
       if (state.infiniteNitro) { state.turboAmount = 100; state.turboLocked = false; }
       infiniteNitroButton.setAttribute('aria-pressed', String(state.infiniteNitro));
       infiniteNitroButton.classList.toggle('text-cyan-300', state.infiniteNitro);
-      infiniteNitroButton.classList.toggle('text-neutral-300', !state.infiniteNitro);
     };
     document.getElementById('pause-btn').onclick = () => togglePause();
     document.getElementById('resume-btn').onclick = () => togglePause(false);
@@ -2472,7 +2536,7 @@ async function loadRx7Template(){
           state.currentSpeed = Math.max(-0.075, state.currentSpeed - arch.acceleration * (braking ? 0.45 : 0.035) * frameScale);
         } else if (isTurbo) {
           // No boost speed ceiling: chaining bottles can keep acceleration going.
-          state.currentSpeed += arch.acceleration * 0.08 * frameScale;
+          state.currentSpeed = Math.min(4, state.currentSpeed + arch.acceleration * 0.85 * frameScale);
         } else if (isFwd) {
           state.currentSpeed = state.currentSpeed > arch.topSpeed
             ? THREE.MathUtils.lerp(state.currentSpeed, arch.topSpeed, smooth(0.012))
@@ -2529,6 +2593,11 @@ async function loadRx7Template(){
         if (!movingForward) driftHeading.multiplyScalar(-1);
         const slipDiff = velocity.lengthSq() > 0.0001 ? velocity.angleTo(driftHeading) : 0;
         const speedKmh = Math.floor(Math.abs(state.currentSpeed) * 230);
+        if (speedKmh >= 750 && !state.unlockedRX7) {
+          state.unlockedRX7 = true;
+          saveRecords();
+          showNotification('VEILSIDE RX-7 UNLOCKED — INFINITE NITRO');
+        }
         const isDrifting = slipDiff > 0.16 && speedKmh > 20;
 
         if (isDrifting) {
@@ -2843,7 +2912,7 @@ async function loadRx7Template(){
       state.selectedMap=id;mapStatus.textContent='';applyMap();
     };
     // --- 6. Initialization Entry Point ---
-    rebuildCar(CAR_ARCHETYPES[0].id, state.customCarColor);
+    rebuildCar(CAR_ARCHETYPES[state.selectedArchetypeIndex].id, state.customCarColor);
     rx7TemplateReady.then(model=>{
       if(!model || !carGroup.parent) return;
       rx7Template=model;
