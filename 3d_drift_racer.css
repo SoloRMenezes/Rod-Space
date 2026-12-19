@@ -400,3 +400,46 @@ html,
   .garage-finish-options { gap: 6px; }
 }
 .brightness-heading { display: flex; justify-content: space-between; }
+.garage-part-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+}
+.garage-part-nav button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff35;
+  border-radius: 7px;
+  background: #18212b;
+  color: white;
+  font: 400 24px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+.garage-part-nav button:hover, .garage-part-nav button:focus-visible {
+  background: #164e63;
+  outline: 2px solid #67e8f9;
+}
+#rgb-controls { display: block; }
+.rgb-group[hidden], .part-finish[hidden], .nitro-controls[hidden] { display: none !important; }
+.rgb-group { font-size: 12px; }
+.rgb-group legend { display: none; }
+.rgb-hex { position: static; display: block; width: fit-content; margin: 3px 0 8px; font-size: 11px; }
+.rgb-group label { grid-template-columns: 16px minmax(0,1fr) 28px; gap: 7px; }
+.rgb-group input[type=range] { height: 22px !important; min-height: 22px !important; }
+.rgb-group output { font-size: 11px; }
+.part-finish, .nitro-controls { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; }
+.part-finish { color: #cbd5e1; font: 500 12px system-ui,sans-serif; }
+#part-finish {
+  padding: 7px;
+  border: 1px solid #ffffff35;
+  border-radius: 6px;
+  background: #18212b;
+  color: white;
+}
+#nitro-preview, .garage-display summary { cursor: pointer; color: #a5f3fc; font-size: 12px; }
+#nitro-preview { padding: 8px; border: 1px solid #ffffff35; border-radius: 6px; background: #18212b; }
+#nitro-preview[aria-pressed=true] { border-color: #67e8f9; }
+.garage-display { margin-top: 10px; }
+.garage-display .garage-zoom, .garage-display .garage-brightness { margin-top: 8px; font-size: 11px; }

@@ -62,6 +62,16 @@ export function markRoofPanels(root) {
   });
 }
 
+const glassMaps=new WeakMap();
+export function setGlassFinish(material,key) {
+  if (!glassMaps.has(material)) glassMaps.set(material,material.map || null);
+  const finish=FINISHES[key] || FINISHES.gloss;
+  const map=key==='carbon' ? carbonWeave() : glassMaps.get(material);
+  if (material.map!==map) { material.map=map; material.needsUpdate=true; }
+  material.roughness=finish.roughness;
+  material.metalness=finish.metalness;
+}
+
 export function configureSurface(material, region) {
   if (surfaces.has(material)) return;
   const uniforms={
@@ -69,7 +79,9 @@ export function configureSurface(material, region) {
     uAccentFinish:{value:new THREE.Vector3()},
     uCarbonWeave:{value:carbonWeave()},
     uRoofColor:{value:new THREE.Color()},
-    uBottomColor:{value:new THREE.Color()}
+    uBottomColor:{value:new THREE.Color()},
+    uBottomFinish:{value:new THREE.Vector3()},
+    uRoofFinish:{value:new THREE.Vector3()}
   };
   surfaces.set(material,uniforms);
   material.onBeforeCompile=shader=>{
@@ -105,6 +117,8 @@ export function configureSurface(material, region) {
         uniform sampler2D uCarbonWeave;
         uniform vec3 uRoofColor;
         uniform vec3 uBottomColor;
+        uniform vec3 uBottomFinish;
+        uniform vec3 uRoofFinish;
         varying float vPanelHeight;
         varying float vRoofPanel;`)
       .replace('#include <map_fragment>',`#include <map_fragment>
@@ -123,22 +137,24 @@ export function configureSurface(material, region) {
         diffuseColor.rgb=mix(diffuseColor.rgb,uBottomColor*roofShade,bottomMask);
         float roofMask=smoothstep(0.48,0.52,vRoofPanel)*finishMask;
         diffuseColor.rgb=mix(diffuseColor.rgb,uRoofColor*roofShade,roofMask);
+        finishValues=mix(finishValues,uBottomFinish,bottomMask);
+        finishValues=mix(finishValues,uRoofFinish,roofMask);
         diffuseColor.rgb *= mix(1.0,0.42+weaveValue*0.9,finishMask*finishValues.z);`)
       .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
         roughnessFactor=mix(roughnessFactor,finishValues.x,finishMask);`)
       .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
         metalnessFactor=mix(metalnessFactor,finishValues.y,finishMask);`);
   };
-  material.customProgramCacheKey=()=> 'tokyo-finish-v3-'+region;
+  material.customProgramCacheKey=()=> 'tokyo-finish-v4-'+region;
   material.needsUpdate=true;
 }
 
-export function setSurfaceFinish(material, main, accent, roofColor, bottomColor) {
+export function setSurfaceFinish(material, main, accent, roofColor, bottomColor, bottomFinish, roofFinish) {
   const uniforms=surfaces.get(material);
   if (!uniforms) return;
   uniforms.uRoofColor.value.set(roofColor || '#e76c00');
   uniforms.uBottomColor.value.set(bottomColor || '#e76c00');
-  for (const [uniform,key] of [[uniforms.uMainFinish,main],[uniforms.uAccentFinish,accent]]) {
+  for (const [uniform,key] of [[uniforms.uMainFinish,main],[uniforms.uAccentFinish,accent],[uniforms.uBottomFinish,bottomFinish || main],[uniforms.uRoofFinish,roofFinish || main]]) {
     const f=FINISHES[key] || FINISHES.gloss;
     uniform.value.set(f.roughness,f.metalness,f.carbon);
   }

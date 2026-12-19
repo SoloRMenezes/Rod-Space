@@ -1,10 +1,14 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
-import { FINISHES, configureSurface, setSurfaceFinish, markRoofPanels } from './tokyo-car-finishes.js';
+import { FINISHES, configureSurface, setSurfaceFinish, markRoofPanels, setGlassFinish } from './tokyo-car-finishes.js';
 import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCar } from './tokyo-cosmo-cars.js';
 import { createBaysideWorld } from './tokyo-bayside.js';
 import { cityNames, getCityWorld } from './tokyo-city-districts.js';
 
+const NITRO_EFFECTS=[
+  {id:'flame',label:'Flame'}, {id:'rings',label:'Shock rings'},
+  {id:'sparks',label:'Sparks'}, {id:'helix',label:'Helix'}, {id:'twin',label:'Twin jets'}
+];
 let cosmoReady=false;
 let rx7Template=null;
 let resolveRx7Template;
@@ -336,13 +340,16 @@ async function loadRx7Template(){
         for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
           if (mat.name === 'paint_2') {
             mat.color.set(state.customCarColor);
-            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor,state.bottomColor);
+            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor,state.bottomColor,state.bottomFinish,state.roofFinish);
           }
           if (mat.name === 'paint') {
             mat.color.set(state.secondaryCarColor);
-            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor,state.bottomColor);
+            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor,state.bottomColor,state.bottomFinish,state.roofFinish);
           }
-          if (mat.userData.tokyoWindow) mat.color.set(state.windowColor);
+          if (mat.userData.tokyoWindow) {
+            mat.color.set(state.windowColor);
+            setGlassFinish(mat,state.windowFinish);
+          }
         }
       });
     }
@@ -389,6 +396,11 @@ async function loadRx7Template(){
       windowColor: '#263b50',
       mainFinish: 'gloss',
       accentFinish: 'gloss',
+      bottomFinish: 'gloss',
+      roofFinish: 'gloss',
+      windowFinish: 'gloss',
+      nitroColor: '#35d7f4',
+      nitroEffect: 'flame',
       isMuted: false,
 
 
@@ -418,6 +430,12 @@ async function loadRx7Template(){
         if (/^#[0-9a-f]{6}$/i.test(saved.paint2 || '')) state.secondaryCarColor = saved.paint2;
         if (/^#[0-9a-f]{6}$/i.test(saved.windowColor || '')) state.windowColor = saved.windowColor;
         if (Object.hasOwn(FINISHES,saved.mainFinish)) state.mainFinish = saved.mainFinish;
+        for (const key of ['bottomFinish','roofFinish','windowFinish']) {
+          if (Object.hasOwn(FINISHES,saved[key])) state[key]=saved[key];
+          else state[key]=key==='windowFinish' ? 'gloss' : state.mainFinish;
+        }
+        if (/^#[0-9a-f]{6}$/i.test(saved.nitroColor || '')) state.nitroColor=saved.nitroColor;
+        if (NITRO_EFFECTS.some(effect=>effect.id===saved.nitroEffect)) state.nitroEffect=saved.nitroEffect;
         if (Object.hasOwn(FINISHES,saved.accentFinish)) state.accentFinish = saved.accentFinish;
         state.unlockedRX7 = saved.unlockedRX7 === true;
         const selected = saved.carSchema === 2 ? saved.selectedCar : (saved.selectedCar === 3 ? COSMO_CARS.length : 0);
@@ -440,6 +458,8 @@ async function loadRx7Template(){
       try { localStorage.setItem(storageKey, JSON.stringify({
         paint1: state.customCarColor, paint2: state.secondaryCarColor, paint3:state.roofColor, paint4:state.bottomColor,
         windowColor:state.windowColor, mainFinish:state.mainFinish, accentFinish:state.accentFinish,
+        bottomFinish:state.bottomFinish, roofFinish:state.roofFinish, windowFinish:state.windowFinish,
+        nitroColor:state.nitroColor, nitroEffect:state.nitroEffect,
         carSchema: 2, selectedCar: state.selectedArchetypeIndex, unlockedRX7: state.unlockedRX7,
         carTuning: Object.fromEntries(CAR_ARCHETYPES.map(({id,topSpeed,acceleration,driftHandling,stability}) => [id,{topSpeed,acceleration,driftHandling,stability}])),
         brightness: state.brightness,
@@ -1389,10 +1409,10 @@ async function loadRx7Template(){
       glowCanvas.width = glowCanvas.height = 64;
       const context = glowCanvas.getContext('2d');
       const glow = context.createRadialGradient(32, 32, 2, 32, 32, 32);
-      glow.addColorStop(0, 'rgba(230, 252, 255, 0.9)');
-      glow.addColorStop(0.22, 'rgba(103, 232, 249, 0.58)');
-      glow.addColorStop(0.58, 'rgba(34, 211, 238, 0.2)');
-      glow.addColorStop(1, 'rgba(34, 211, 238, 0)');
+      glow.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+      glow.addColorStop(0.22, 'rgba(255, 255, 255, 0.58)');
+      glow.addColorStop(0.58, 'rgba(255, 255, 255, 0.2)');
+      glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
       context.fillStyle = glow;
       context.fillRect(0, 0, 64, 64);
       const texture = new THREE.CanvasTexture(glowCanvas);
@@ -1432,6 +1452,8 @@ async function loadRx7Template(){
         });
         const mesh = new THREE.Mesh(geometry, material);
         mesh.userData.isBoostFlame = true;
+        mesh.userData.nitroLayer=plume.children.length;
+        mesh.userData.baseOpacity=opacity;
         mesh.position.y = offset;
         mesh.renderOrder = 8;
         plume.add(mesh);
@@ -1454,11 +1476,104 @@ async function loadRx7Template(){
       glow.position.y = -length / 2;
       glow.scale.set(radius * 5.2, radius * 5.2, 1);
       plume.add(glow);
+      const extras=new THREE.Group();
+      extras.name='nitro-extras';
+      plume.add(extras);
+      const addEffect=(name,object)=>{object.userData.nitroEffect=name; extras.add(object);};
+      const glowMat=()=>new THREE.MeshBasicMaterial({
+        transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false
+      });
+      const rings=new THREE.Group();
+      for (let i=0;i<3;i++) {
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(radius*(.8+i*.35),radius*.09,6,24),glowMat());
+        ring.rotation.x=Math.PI/2; ring.position.y=-length*(.15+i*.32); rings.add(ring);
+      }
+      addEffect('rings',rings);
+      const sparks=new THREE.Group();
+      const sparkGeo=new THREE.SphereGeometry(radius*.09,5,4);
+      for (let i=0;i<22;i++) {
+        const a=i*2.39996, t=(i+1)/22;
+        const spark=new THREE.Mesh(sparkGeo,glowMat());
+        spark.position.set(Math.cos(a)*radius*(.5+t*1.6),-length*t*1.5,Math.sin(a)*radius*(.5+t*1.6));
+        spark.scale.y=2.8; sparks.add(spark);
+      }
+      addEffect('sparks',sparks);
+      const points=[];
+      for (let i=0;i<=48;i++) {
+        const t=i/48, a=t*Math.PI*5;
+        points.push(new THREE.Vector3(Math.cos(a)*radius*.95,-length*t*1.45,Math.sin(a)*radius*.95));
+      }
+      const helix=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),64,radius*.075,5,false),glowMat());
+      addEffect('helix',helix);
+      const twin=new THREE.Group();
+      for (const side of [-1,1]) {
+        const jet=new THREE.Mesh(new THREE.ConeGeometry(radius*.45,length*1.25,10),glowMat());
+        jet.rotation.z=Math.PI; jet.position.set(side*radius*.65,-length*.2,0); twin.add(jet);
+      }
+      addEffect('twin',twin);
 
-      plume.rotation.x = -Math.PI / 2;
+      plume.rotation.x = Math.PI / 2;
       plume.visible = false;
       plume.userData.isBoostFlame = true;
+      styleNitro(plume,state.nitroColor,state.nitroEffect);
       return plume;
+    }
+
+    function disposeNitro(plume) {
+      const geometries=new Set(), materials=new Set();
+      plume.traverse(object=>{
+        if (object.geometry) geometries.add(object.geometry);
+        if (object.material) materials.add(object.material);
+      });
+      geometries.forEach(geometry=>geometry.dispose());
+      materials.forEach(material=>material.dispose());
+    }
+    function styleNitro(plume,hex,effect) {
+      const base=new THREE.Color(hex), white=new THREE.Color(0xffffff), shade=new THREE.Color();
+      for (const child of plume.children) {
+        if (child.userData.nitroLayer!==undefined) {
+          const layer=child.userData.nitroLayer;
+          const colors=child.geometry.getAttribute('color'), positions=child.geometry.getAttribute('position');
+          for (let i=0;i<colors.count;i++) {
+            const box=child.geometry.boundingBox;
+            if (!box) child.geometry.computeBoundingBox();
+            const bounds=child.geometry.boundingBox;
+            const y=(positions.getY(i)-bounds.min.y)/Math.max(.0001,bounds.max.y-bounds.min.y);
+            shade.copy(base).lerp(white,Math.min(.92,layer*.30+(1-y)*.16)).multiplyScalar(.55+y*.45+layer*.12);
+            colors.setXYZ(i,shade.r,shade.g,shade.b);
+          }
+          colors.needsUpdate=true;
+          child.material.opacity=child.userData.baseOpacity*(effect==='twin' ? .26 : effect==='sparks' ? .55 : 1);
+        } else if (child.isSprite) child.material.color.copy(base);
+        else if (child.name==='nitro-extras') {
+          for (const group of child.children) {
+            group.visible=group.userData.nitroEffect===effect;
+            group.traverse(object=>{if(object.isMesh) object.material.color.copy(base).lerp(white,.16);});
+          }
+        }
+      }
+    }
+    function animateNitro(plume,time) {
+      const extras=plume.getObjectByName('nitro-extras');
+      if (extras) for (const child of extras.children) {
+        if (child.visible) child.rotation.y=time*5;
+      }
+    }
+
+    let garageNitroFlame=null, nitroPreviewYaw=null;
+    function setNitroPreview(enabled) {
+      if (enabled && !nitroPreview) {
+        nitroPreviewYaw=garagePreviewYaw;
+        garagePreviewYaw+=Math.PI;
+      } else if (!enabled && nitroPreview && nitroPreviewYaw!==null) {
+        garagePreviewYaw=nitroPreviewYaw;
+        nitroPreviewYaw=null;
+      }
+      nitroPreview=enabled;
+      const button=document.getElementById('nitro-preview');
+      button.setAttribute('aria-pressed',String(enabled));
+      button.textContent=enabled ? 'Stop preview' : 'Preview nitro';
+      if (garageNitroFlame) garageNitroFlame.visible=enabled;
     }
 
     let garagePreviewRenderer = null;
@@ -1472,6 +1587,7 @@ async function loadRx7Template(){
 
     function rebuildCar(archetypeId, colorHex) {
       // Clear previous car parts
+      exhaustFlames.forEach(disposeNitro);
       while (carGroup.children.length > 0) {
         disposeCosmoCar(carGroup.children[0]);
         carGroup.remove(carGroup.children[0]);
@@ -1599,11 +1715,13 @@ async function loadRx7Template(){
       const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.35, 8), chromeMat);
       pipe.rotateX(Math.PI / 2);
       pipe.position.set(0.45 * sc.x, 0.22 * sc.y, -1.6 * sc.z);
-      const flame = createBoostFlame(0.62, 0.13);
-      flame.position.set(0.45 * sc.x, 0.22 * sc.y, -1.6 * sc.z - 0.62 / 2);
-      exhaustFlames.push(flame);
       bodyGroup.add(pipe);
-      bodyGroup.add(flame);
+      if (arch.id==='drift_king' && !rx7Template) {
+        const flame=createBoostFlame(.62,.13);
+        flame.position.set(.45*sc.x,.22*sc.y,-1.6*sc.z-.62/2);
+        exhaustFlames.push(flame);
+        bodyGroup.add(flame);
+      }
 
       // Four Star Alloys Tires
       const tireGeo = new THREE.CylinderGeometry(0.45, 0.45, 0.46, 18);
@@ -1643,6 +1761,10 @@ async function loadRx7Template(){
         carWheels.forEach(wheel => { wheel.parent.visible = false; });
         const imported = cloneCosmoCar(arch.id,state.customCarColor,state.secondaryCarColor,state);
         if (imported) carGroup.add(imported);
+        const importedFlame=createBoostFlame(.62,.13);
+        importedFlame.position.set(0,.27,-2.36);
+        carGroup.add(importedFlame);
+        exhaustFlames=[importedFlame];
       }
       if(rx7Template && arch.id === 'drift_king'){
         bodyGroup.visible=false;
@@ -1872,6 +1994,15 @@ async function loadRx7Template(){
         garagePreviewCar.position.y = 0;
       }
       if (garagePreviewShadow) garagePreviewShadow.rotation.y = garagePreviewYaw;
+      if (nitroPreview && garagePreviewCar) {
+        if (!garageNitroFlame) garageNitroFlame=createBoostFlame(.85,.18);
+        if (garageNitroFlame.parent!==garagePreviewCar) {
+          garagePreviewCar.add(garageNitroFlame);
+          garageNitroFlame.position.set(0,.27,-2.5);
+        }
+        garageNitroFlame.visible=true;
+        animateNitro(garageNitroFlame,performance.now()/1000);
+      } else if (garageNitroFlame) garageNitroFlame.visible=false;
       garagePreviewRenderer.render(garagePreviewScene, garagePreviewCamera);
     }
 
@@ -2032,6 +2163,7 @@ async function loadRx7Template(){
       // Show target screen
       document.getElementById(`screen-${screenId}`).classList.remove('hidden');
 
+      if (screenId !== 'garage') setNitroPreview(false);
       if (screenId === 'main-menu') {
         refreshMenuRecords();
         ui.hudLayer.classList.add('hidden');
@@ -2039,6 +2171,7 @@ async function loadRx7Template(){
       }
       if (screenId === 'garage') {
         showGaragePage(0);
+        showGaragePart(0);
         state.garageIndex = state.selectedArchetypeIndex;
         updateGarageControls();
         renderGaragePreview(true);
@@ -2110,26 +2243,68 @@ async function loadRx7Template(){
     applyBrightness();
     refreshMenuRecords();
 
-    const garagePageNames=['Specs','Paint job','Finish'];
-    let garagePage=0;
+    const garagePageNames=['Specs','Customise'];
+    const garageParts=[
+      {key:'customCarColor',label:'Body top',finish:'mainFinish'},
+      {key:'bottomColor',label:'Body bottom',finish:'bottomFinish'},
+      {key:'roofColor',label:'Roof',finish:'roofFinish'},
+      {key:'secondaryCarColor',label:'Details',finish:'accentFinish'},
+      {key:'windowColor',label:'Windows',finish:'windowFinish'},
+      {key:'nitroColor',label:'Nitro'}
+    ];
+    let garagePage=0, garagePart=0, nitroPreview=false;
     function showGaragePage(index) {
       garagePage=(index+garagePageNames.length)%garagePageNames.length;
       document.querySelectorAll('[data-garage-page]').forEach(page=>{
         page.hidden=Number(page.dataset.garagePage)!==garagePage;
       });
       document.getElementById('garage-page-name').textContent=garagePageNames[garagePage];
-      document.getElementById('garage-page-count').textContent=String(garagePage+1).padStart(2,'0')+' / 03';
+      document.getElementById('garage-page-count').textContent=String(garagePage+1).padStart(2,'0')+' / 02';
+      if (garagePage===0) setNitroPreview(false);
+    }
+    function showGaragePart(index) {
+      garagePart=(index+garageParts.length)%garageParts.length;
+      const part=garageParts[garagePart];
+      document.getElementById('garage-part-name').textContent=part.label;
+      document.getElementById('garage-part-count').textContent=String(garagePart+1).padStart(2,'0')+' / 06';
+      document.querySelectorAll('[data-colour-part]').forEach(group=>{
+        group.hidden=group.dataset.colourPart!==part.key;
+      });
+      const finish=document.getElementById('part-finish');
+      document.getElementById('part-finish-control').hidden=!part.finish;
+      finish.replaceChildren();
+      if (part.finish) {
+        const choices=Object.keys(FINISHES);
+        for (const key of choices) finish.add(new Option(FINISHES[key].label,key));
+        finish.value=state[part.finish];
+      }
+      document.getElementById('nitro-controls').hidden=part.key!=='nitroColor';
+      if (part.key!=='nitroColor') setNitroPreview(false);
+      syncRGBControls();
     }
     document.getElementById('garage-page-prev').onclick=()=>showGaragePage(garagePage-1);
     document.getElementById('garage-page-next').onclick=()=>showGaragePage(garagePage+1);
-    showGaragePage(0);
-
-    const colourRegions=[
-      ['customCarColor','Body top'], ['bottomColor','Body bottom'],
-      ['roofColor','Roof'], ['secondaryCarColor','Details'], ['windowColor','Windows']
-    ];
+    document.getElementById('garage-part-prev').onclick=()=>showGaragePart(garagePart-1);
+    document.getElementById('garage-part-next').onclick=()=>showGaragePart(garagePart+1);
+    document.getElementById('part-finish').onchange=e=>{
+      const key=garageParts[garagePart].finish;
+      if (key) { state[key]=e.target.value; updatePaintControls(); }
+    };
+    function syncNitroControls() {
+      const index=NITRO_EFFECTS.findIndex(effect=>effect.id===state.nitroEffect);
+      document.getElementById('nitro-effect-name').textContent=NITRO_EFFECTS[index].label;
+      document.getElementById('nitro-effect-count').textContent=String(index+1).padStart(2,'0')+' / 05';
+    }
+    function cycleNitroEffect(delta) {
+      const index=NITRO_EFFECTS.findIndex(effect=>effect.id===state.nitroEffect);
+      state.nitroEffect=NITRO_EFFECTS[(index+delta+NITRO_EFFECTS.length)%NITRO_EFFECTS.length].id;
+      updatePaintControls();
+    }
+    document.getElementById('nitro-effect-prev').onclick=()=>cycleNitroEffect(-1);
+    document.getElementById('nitro-effect-next').onclick=()=>cycleNitroEffect(1);
+    document.getElementById('nitro-preview').onclick=()=>setNitroPreview(!nitroPreview);
     function syncRGBControls() {
-      for (const [key] of colourRegions) {
+      for (const {key} of garageParts) {
         const color=state[key];
         const channels=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
         const hex=document.getElementById('rgb-hex-'+key);
@@ -2141,9 +2316,10 @@ async function loadRx7Template(){
       }
     }
     const rgbControls=document.getElementById('rgb-controls');
-    for (const [key,label] of colourRegions) {
+    for (const {key,label} of garageParts) {
       const group=document.createElement('fieldset');
       group.className='rgb-group';
+      group.dataset.colourPart=key;
       const legend=document.createElement('legend'); legend.textContent=label;
       const hex=document.createElement('span'); hex.id='rgb-hex-'+key; hex.className='rgb-hex';
       group.append(legend,hex);
@@ -2164,20 +2340,19 @@ async function loadRx7Template(){
     }
     function updatePaintControls() {
       syncRGBControls();
-      document.getElementById('main-finish').value=state.mainFinish;
-      document.getElementById('accent-finish').value=state.accentFinish;
+      syncNitroControls();
       document.getElementById('menu-car-color').style.backgroundColor=state.customCarColor;
       document.getElementById('menu-car-name').textContent=CAR_ARCHETYPES[state.selectedArchetypeIndex].name;
       document.getElementById('menu-car-desc').textContent=CAR_ARCHETYPES[state.selectedArchetypeIndex].description;
-      paintRx7(carGroup); paintRx7(garagePreviewCar); renderGaragePreview(true);
+      paintRx7(carGroup); paintRx7(garagePreviewCar);
+      exhaustFlames.forEach(flame=>styleNitro(flame,state.nitroColor,state.nitroEffect));
+      if (garageNitroFlame) styleNitro(garageNitroFlame,state.nitroColor,state.nitroEffect);
+      renderGaragePreview(true);
       saveRecords();
     }
-    for (const [id,key] of [['main-finish','mainFinish'],['accent-finish','accentFinish']]) {
-      const select=document.getElementById(id);
-      for (const [value,finish] of Object.entries(FINISHES)) select.add(new Option(finish.label,value));
-      select.value=state[key];
-      select.onchange=()=>{state[key]=select.value;updatePaintControls();};
-    }
+    showGaragePage(0);
+    showGaragePart(0);
+    syncNitroControls();
     document.getElementById('zoom-sensitivity').oninput = (e) => {
       state.zoomSensitivity = Number(e.target.value);
       document.getElementById('zoom-sensitivity-val').innerText = `${state.zoomSensitivity.toFixed(2).replace(/\.?0+$/, '')}x`;
@@ -2638,6 +2813,7 @@ async function loadRx7Template(){
         exhaustFlames.forEach(flame=>{
           flame.visible=isTurbo;
           if (isTurbo) {
+            animateNitro(flame,runTime);
             const pulse = Math.sin(runTime * 34) * 0.5 + Math.sin(runTime * 19) * 0.5;
             const width = 0.96 + pulse * 0.08;
             flame.scale.set(width, 0.96 + pulse * 0.1, width);

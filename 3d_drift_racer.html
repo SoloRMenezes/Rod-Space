@@ -14,7 +14,7 @@
   <script src="./assets/vendor/lucide.js"></script>
   <script src="./3d_drift_racer.config.js"></script>
   <!-- Three.js loads from the local vendor bundle inside the game script. -->
-  <link rel="stylesheet" href="./3d_drift_racer.css?v=20261219-pages">
+  <link rel="stylesheet" href="./3d_drift_racer.css?v=20261219-parts">
 </head>
 <body class="bg-black text-white overflow-hidden h-screen w-screen select-none font-sans">
 
@@ -228,27 +228,42 @@
           </div>
         </div>
 
-          </section>
-          <section class="garage-page" data-garage-page="1" aria-label="Paint job" hidden>
-            <div class="garage-paint flex flex-col gap-3">
-              <div id="rgb-controls" class="rgb-controls"></div>
-            </div>
-          </section>
-          <section class="garage-page" data-garage-page="2" aria-label="Finish" hidden>
-            <div class="garage-finish-options">
-              <div class="garage-finishes">
-                <label>Body finish <select id="main-finish" aria-label="Body finish"></select></label>
-                <label>Details finish <select id="accent-finish" aria-label="Details finish"></select></label>
+            <details class="garage-display"><summary>Display settings</summary>
+              <div class="garage-zoom flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                  <label for="zoom-sensitivity">Zoom sensitivity</label>
+                  <span id="zoom-sensitivity-val">2x</span>
+                </div>
+                <input id="zoom-sensitivity" type="range" min="1" max="4" step="0.25" value="2">
               </div>
-        <div class="garage-zoom flex flex-col gap-2">
-          <div class="flex justify-between items-center">
-            <label for="zoom-sensitivity" class="text-[9px] font-black text-neutral-500 uppercase tracking-widest font-mono">Zoom Sensitivity</label>
-            <span id="zoom-sensitivity-val" class="text-xs font-mono text-neutral-400">2.0x</span>
-          </div>
-          <input id="zoom-sensitivity" type="range" min="1" max="4" step="0.25" value="2" class="w-full accent-cyan-300 cursor-pointer">
-        </div>
-
-        <label class="garage-brightness text-xs text-neutral-400"><span class="brightness-heading">Night brightness <output id="brightness-value">100%</output></span><input id="brightness" type="range" min="70" max="180" value="100" step="5" class="w-full accent-cyan-300"></label>
+              <label class="garage-brightness"><span class="brightness-heading">Night brightness <output id="brightness-value">100%</output></span>
+                <input id="brightness" type="range" min="70" max="180" value="100" step="5">
+              </label>
+            </details>
+          </section>
+          <section class="garage-page" data-garage-page="1" aria-label="Customise" hidden>
+            <nav class="garage-part-nav" aria-label="Vehicle parts">
+              <button type="button" id="garage-part-prev" aria-label="Previous part">‹</button>
+              <div class="garage-page-heading" aria-live="polite">
+                <strong id="garage-part-name">Body top</strong><span id="garage-part-count">01 / 06</span>
+              </div>
+              <button type="button" id="garage-part-next" aria-label="Next part">›</button>
+            </nav>
+            <div class="garage-paint"><div id="rgb-controls" class="rgb-controls"></div></div>
+            <label id="part-finish-control" class="part-finish">Finish
+              <select id="part-finish" aria-label="Part finish"></select>
+            </label>
+            <div id="nitro-controls" class="nitro-controls" hidden>
+              <div class="part-finish">Effect
+                <nav class="garage-part-nav" aria-label="Nitro effects">
+                  <button type="button" id="nitro-effect-prev" aria-label="Previous nitro effect">‹</button>
+                  <div class="garage-page-heading" aria-live="polite">
+                    <strong id="nitro-effect-name">Flame</strong><span id="nitro-effect-count">01 / 05</span>
+                  </div>
+                  <button type="button" id="nitro-effect-next" aria-label="Next nitro effect">›</button>
+                </nav>
+              </div>
+              <button type="button" id="nitro-preview" aria-pressed="false">Preview nitro</button>
             </div>
           </section>
         </div>
@@ -318,7 +333,7 @@
   </div>
 
   <!-- Sound/Synthesizer Engine & Physics Simulation Script -->
-  <script type="module" src="./3d_drift_racer.js?v=20261219-pages"></script>
+  <script type="module" src="./3d_drift_racer.js?v=20261219-parts"></script>
   <script src="rod-space-app-menu.js"></script>
 <script defer src="rod-space-playtime.js" data-game="3d-drift"></script>
 </body>
