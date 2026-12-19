@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261219-road-balance');
-const SHELL = 'rod-shell-road-balance-0556bceaf40d153d';
+importScripts('./offline-catalog.js?v=20261219-personas');
+const SHELL = 'rod-shell-personas-4017ebbba1965237';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
