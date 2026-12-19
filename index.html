@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
     <script>
       history.scrollRestoration = "manual";
       addEventListener("pageshow", () => requestAnimationFrame(() => scrollTo(0, 0)));
@@ -1005,5 +1006,96 @@
   <script src="site-theme.js?v=3"></script>
   <script src="rod-space-app-menu.js"></script>
 <script defer src="rod-space-playtime.js" data-game="catalog"></script>
+  <script>
+  // Interface translations. Project names and the Rod Space brand stay unchanged.
+  (() => {
+    "use strict";
+    const messages = new Map([["Settings","Definições"],["Site settings","Definições do site"],["Preferences","Preferências"],["PREFERENCES","PREFERÊNCIAS"],["Adjust how Rod Space looks and works on this device.","Ajusta o aspeto e o funcionamento do Rod Space neste dispositivo."],["Appearance","Aspeto"],["Choose your preferred colour theme.","Escolhe o teu tema de cores."],["Light","Claro"],["Dark","Escuro"],["System","Sistema"],["Account","Conta"],["Account: Sign in","Conta: Iniciar sessão"],["Manage account →","Gerir conta →"],["Sign in to sync your game progress across devices.","Inicia sessão para sincronizares o progresso dos jogos entre dispositivos."],["Restoring account…","A recuperar a conta…"],["Home","Início"],["Search","Pesquisar"],["Library","Biblioteca"],["About","Sobre"],["Credits","Créditos"],["All Games","Todos os jogos"],["Find something to play.","Encontra algo para jogar."],["Search games…","Pesquisar jogos…"],["Filter games","Filtrar jogos"],["Filter games by type","Filtrar jogos por tipo"],["Main navigation","Navegação principal"],["Settings sections","Secções das definições"],["Pinned Games","Jogos afixados"],["Pin games to keep them here.","Afixa jogos para os manteres aqui."],["Last Played","Últimos jogos"],["Games you open will show up here.","Os jogos que abrires aparecem aqui."],["Play","Jogar"],["More info","Mais informações"],["Game","Jogo"],["Party","Festa"],["Tool","Ferramenta"],["Tools","Ferramentas"],["Prototype","Protótipo"],["Prototypes","Protótipos"],["Singleplayer","Um jogador"],["Multiplayer","Multijogador"],["Online","Online"],["★ Starred","★ Favoritos"],["Starred ★","Favoritos ★"],["◉ Singleplayer","◉ Um jogador"],["♧ Party / Multiplayer","♧ Festa / Multijogador"],["⚒ Tools","⚒ Ferramentas"],["⚗ Prototypes","⚗ Protótipos"],["↓ Downloads","↓ Transferências"],["Downloads","Transferências"],["All Works","Todos os projetos"],["Solo Games","Jogos individuais"],["Party Games","Jogos de grupo"],["Newest Update","Atualização mais recente"],["Oldest Update","Atualização mais antiga"],["Newest Added","Adicionados recentemente"],["Oldest Added","Adicionados há mais tempo"],["Alphabetical (A-Z)","Alfabética (A-Z)"],["Alphabetical (Z-A)","Alfabética (Z-A)"],["Sort by:","Ordenar por"],["Filter","Filtrar"],["No projects found","Nenhum projeto encontrado"],["Clear all filters","Limpar filtros"],["You can pin up to 5 games.","Podes afixar até 5 jogos."],["Remove star","Remover dos favoritos"],["Star this game","Adicionar aos favoritos"],["Star game","Adicionar aos favoritos"],["Unpin game","Desafixar jogo"],["Pin game","Afixar jogo"],["Pin game (up to 5)","Afixar jogo (até 5)"],["Previous featured game","Jogo em destaque anterior"],["Next featured game","Próximo jogo em destaque"],["Featured games","Jogos em destaque"],["ROD SPACE ORIGINAL","ORIGINAL DO ROD SPACE"],["YOUR GAMES","OS TEUS JOGOS"],["Your pinned games, recent plays and downloads.","Os teus jogos afixados, recentes e transferidos."],["Pinned","Afixados"],["Recent","Recentes"],["No downloads yet","Ainda sem transferências"],["Nothing pinned yet","Ainda não afixaste jogos"],["No recently played games","Ainda não jogaste nenhum jogo recentemente"],["Download supported games from their cards to play offline.","Transfere os jogos disponíveis a partir dos seus cartões para jogares offline."],["Games you launch will appear here.","Os jogos que iniciares aparecem aqui."],["Pin up to five games from the catalog.","Afixa até cinco jogos do catálogo."],["Browse games →","Explorar jogos →"],["← Back to games","← Voltar aos jogos"],["Explore this Rod Space project.","Explora este projeto do Rod Space."],["THE SPACE","O ESPAÇO"],["About Rod Space","Sobre o Rod Space"],["A place to make games, try ideas and share what works.","Um lugar para criar jogos, experimentar ideias e partilhar o que resulta."],["Earth from space","Terra vista do espaço"],["Rod Space is an independent collection by Rodrigo Azancot de Menezes. It brings browser games, useful tools and creative experiments together in one place.","O Rod Space é uma coleção independente de Rodrigo Azancot de Menezes. Reúne jogos de navegador, ferramentas úteis e experiências criativas."],["Some projects begin as quick ideas; others grow through playtesting and repeated improvements. The aim is simple: make things that are fun to try, easy to share and interesting to build.","Alguns projetos começam com ideias rápidas, outros evoluem através de testes e melhorias. O objetivo é criar coisas divertidas de experimentar, fáceis de partilhar e interessantes de desenvolver."],["Games","Jogos"],["Projects","Projetos"],["What you’ll find here","O que podes encontrar aqui"],["Arcade, puzzle and party games made to play solo or with friends.","Jogos de arcada, puzzles e jogos de grupo para jogar sozinho ou com amigos."],["Experiments","Experiências"],["Prototypes for testing a mechanic, a visual idea or a new way to play.","Protótipos para testar mecânicas, ideias visuais ou novas formas de jogar."],["Small practical projects designed to make everyday tasks easier.","Pequenos projetos práticos para facilitar tarefas do dia a dia."],["Personal projects","Projetos pessoais"],["Creative work that does not fit neatly into a game or a tool.","Trabalhos criativos que não se enquadram diretamente em jogos ou ferramentas."],["From idea to something you can play","Da ideia ao jogo"],["Make","Criar"],["Playtest","Testar"],["Improve","Melhorar"],["Start with a question, sketch or small playable idea.","Começa com uma pergunta, um esboço ou uma pequena ideia jogável."],["Try it out, notice what feels good and find what needs work.","Experimenta, observa o que funciona e identifica o que precisa de melhorias."],["Polish the parts that matter and share the next version.","Aperfeiçoa as partes importantes e partilha a próxima versão."],["ACKNOWLEDGEMENTS","AGRADECIMENTOS"],["People, resources and technologies that make Rod Space possible.","Pessoas, recursos e tecnologias que tornam o Rod Space possível."],["Development","Desenvolvimento"],["Creator","Criador"],["Game creator","Criador de jogos"],["Playtester","Testador"],["Assistant","Assistente"],["Created Cape Fighter","Criou Cape Fighter"],["Early playtesting and feedback","Testes iniciais e opiniões"],["Development support, ideas and problem solving","Apoio ao desenvolvimento, ideias e resolução de problemas"],["Technologies","Tecnologias"],["Assets & resources","Conteúdos e recursos"],["Loading Rod Space","A carregar o Rod Space"],["Skip loading","Saltar carregamento"],["Download all games","Transferir todos os jogos"],["Rod Space · Games and creative projects","Rod Space · Jogos e projetos criativos"],["Explore Hollowmere, cast spells and survive the night.","Explora Hollowmere, lança feitiços e sobrevive à noite."],["Camera spell casting + rival duel","Lança feitiços com a câmara e enfrenta um rival"],["Camera drum kit with beat challenge","Bateria com câmara e desafio de ritmo"],["Camera tennis and Beat Saber","Ténis com câmara e Beat Saber"],["Guess together fast","Adivinha em equipa rapidamente"],["Roll climb win","Lança os dados, sobe e vence"],["Typing speed challenge","Desafio de velocidade de escrita"],["Merge matching tiles","Junta peças iguais"],["Daily word puzzle","Desafio diário de palavras"],["Clear hidden mines","Encontra as minas escondidas"],["Classic green-court Pong","Pong clássico num campo verde"],["Outgrow rival snakes","Cresce mais do que as cobras rivais"],["Choose battle mode","Escolhe o modo de batalha"],["Fly together online","Voem juntos online"],["Subject book library","Biblioteca de livros por disciplina"],["Most pairs wins","Vence quem fizer mais pares"],["Rank the misery","Classifica os momentos difíceis"],["Playable keyboard","Teclado musical"],["Simple counter","Contador simples"],["Trackpad pressure estimate","Estimativa de pressão do trackpad"],["Pressure quiz","Questionário sob pressão"],["Ruthless rematches","Revanes implacáveis"],["Claim every box","Conquista todas as caixas"],["Steal the diamond","Rouba o diamante"],["Brutal party cards","Cartas de festa brutais"],["Test your reflexes.","Testa os teus reflexos."],["Two finger tricks","Truques com dois dedos"],["Chase rare artifacts","Persegue artefactos raros"],["Rooftop brawls","Combates nos telhados"],["Build your world","Constrói o teu mundo"],["Dodge, orbit, strike.","Desvia-te, orbita e ataca."],["First-person Pac-Man.","Pac-Man na primeira pessoa."],["Try your luck.","Tenta a tua sorte."],["Spin and win.","Roda e ganha."],["Navigate the maze.","Navega pelo labirinto."],["One continuous climb.","Uma subida contínua."],["A fast-paced arcade shooter where you pilot your ship through waves of enemies, upgrade your gear and aim for the highest score. Team up online, take on the galaxy together and see how long you can survive.","Um jogo de ação em ritmo acelerado em que pilotas uma nave por vagas de inimigos, melhoras o equipamento e procuras a pontuação máxima. Joga em equipa online e descobre quanto tempo consegues sobreviver."],["A Rod Space original. Jump in and play.","Um original do Rod Space. Entra e joga."],["Rod Space - Games & Experiments","Rod Space - Jogos e Experiências"],["Account and settings","Conta e definições"],["Preferences","Preferências"],["Light theme","Tema claro"],["Dark theme","Tema escuro"],["Rod Space · Games and creative projects","Rod Space · Jogos e projetos criativos"],["Game creator","Criador de jogos"],["Manage account","Gerir conta"],["Rod Space's collection","Coleção do Rod Space"],["Download all games","Transferir todos os jogos"],["Rod Space","Rod Space"]]);
+    const languages = { en: "English", "pt-PT": "Português (Portugal)" };
+    const storageKey = "rod_space_language";
+    let language = "en";
+    try { const saved = localStorage.getItem(storageKey); if (Object.hasOwn(languages, saved)) language = saved; } catch {}
+    const originals = new WeakMap();
+    const originalTitle = document.title;
+    const attributes = ["placeholder", "title", "aria-label", "alt"];
+    const settings = document.querySelector("#settingsView .rs-settings-content");
+    if (settings) {
+      const card = document.createElement("section");
+      card.className = "rs-setting-card";
+      card.innerHTML = '<div class="rs-setting-title"><span aria-hidden="true">◎</span><div><h3>Language</h3><p>Choose the language for the Rod Space interface.</p></div></div><label for="rs-language-select">Interface language</label><select id="rs-language-select" style="display:block;margin-top:8px;padding:10px 14px;border:1px solid #64748b;border-radius:10px;background:transparent;color:inherit;max-width:100%"></select>';
+      const select = card.querySelector("select");
+      for (const [value, label] of Object.entries(languages)) select.add(new Option(label, value));
+      select.value = language;
+      select.addEventListener("change", () => {
+        if (!Object.hasOwn(languages, select.value)) return;
+        language = select.value;
+        try { localStorage.setItem(storageKey, language); } catch {}
+        apply(document.body);
+        document.title = translate(originalTitle);
+        document.documentElement.lang = language;
+      });
+      settings.append(card);
+      const nav = document.querySelector("#settingsView .rs-settings-nav");
+      if (nav) {
+        const link = document.createElement("a");
+        link.href = "#settings";
+        link.innerHTML = '◎ <span>Language</span>';
+        link.addEventListener("click", event => { event.preventDefault(); select.focus(); select.scrollIntoView({ block: "nearest" }); });
+        nav.append(link);
+      }
+    }
+    messages.set("Language", "Idioma");
+    messages.set("Choose the language for the Rod Space interface.", "Escolhe o idioma da interface do Rod Space.");
+    messages.set("Interface language", "Idioma da interface");
+    function translate(value) { return language === "en" ? value : messages.get(value) || value; }
+    function translatedValue(value) {
+      const trimmed = value.trim();
+      if (!trimmed) return value;
+      return value.replace(trimmed, translate(trimmed));
+    }
+    function updateText(node) {
+      if (node.parentElement?.closest("script,style,textarea,code,pre,option[data-language-name]")) return;
+      let state = originals.get(node);
+      if (!state || node.data !== state.last) state = { original: node.data };
+      const next = translatedValue(state.original);
+      state.last = next;
+      originals.set(node, state);
+      if (node.data !== next) node.data = next;
+    }
+    function updateAttributes(element) {
+      let state = originals.get(element);
+      if (!state) { state = {}; originals.set(element, state); }
+      for (const attr of attributes) {
+        const value = element.getAttribute(attr);
+        if (value === null) continue;
+        if (!state[attr] || value !== state[attr].last) state[attr] = { original: value };
+        const next = translatedValue(state[attr].original);
+        state[attr].last = next;
+        if (value !== next) element.setAttribute(attr, next);
+      }
+    }
+    function apply(root) {
+      if (root.nodeType === Node.TEXT_NODE) { updateText(root); return; }
+      if (root.nodeType !== Node.ELEMENT_NODE || root.matches("script,style,textarea,code,pre")) return;
+      updateAttributes(root);
+      for (const el of root.querySelectorAll("*")) updateAttributes(el);
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: node => node.parentElement?.closest("script,style,textarea,code,pre") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+      });
+      while (walker.nextNode()) updateText(walker.currentNode);
+    }
+    document.documentElement.lang = language;
+    document.title = translate(originalTitle);
+    apply(document.body);
+    const observer = new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === "characterData") updateText(record.target);
+        else if (record.type === "attributes") updateAttributes(record.target);
+        else for (const node of record.addedNodes) apply(node);
+      }
+    });
+    observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes });
+  })();
+  </script>
 </body>
 </html>
