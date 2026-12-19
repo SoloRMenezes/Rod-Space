@@ -14999,13 +14999,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 22794,
-        "sha256": "a64d1dff65431d4cd642ff1979ac99a5e10880642e1d3323cd6497613c7d35fa"
+        "bytes": 22791,
+        "sha256": "826c2bbe32f0a22c0fa39e6480ac50c195c7d4cee62a9d33da142ab1c25a0605"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 164140,
-        "sha256": "19df434a541cf9a07854ee3eb1fa1df569bbc7bd6d6f078fd9fc37bc56980c1e"
+        "bytes": 164157,
+        "sha256": "f24b68cbd9d2e972fb51b85893ccae1dbee9b99e823951eb5e7f24da71f7d9e4"
       },
       {
         "path": "assets/garage/workshop.jpg",
@@ -15354,12 +15354,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tokyo-driving.js",
-        "bytes": 654,
-        "sha256": "580964790c6d599b97ff8c5b4a38f2e515f4dee9f3d05d1414f8697c100b80be"
+        "bytes": 824,
+        "sha256": "cad833be4a17da3911aa9785b0d25529cc16b1430760db8901a42129fb7904e5"
       }
     ],
-    "bytes": 47533421,
-    "version": "58493eebec14dcc4"
+    "bytes": 47533605,
+    "version": "00d74e859e136d1d"
   },
   "web_weavers": {
     "name": "Web Weavers",

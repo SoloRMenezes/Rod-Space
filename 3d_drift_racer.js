@@ -4,7 +4,7 @@ import { FINISHES, configureSurface, setSurfaceFinish, markRoofPanels, setGlassF
 import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCar } from './tokyo-cosmo-cars.js?v=20261219-paintfix';
 import { createBaysideWorld } from './tokyo-bayside.js';
 import { cityNames, getCityWorld } from './tokyo-city-districts.js?v=20261219-road-layout';
-import { advanceEngineSpeed } from './tokyo-driving.js?v=20261219-road-layout';
+import { advanceEngineSpeed } from './tokyo-driving.js?v=20261219-uncapped';
 
 const NITRO_EFFECTS=[
   {id:'flame',label:'Flame'}, {id:'rings',label:'Shock rings'},
@@ -2833,7 +2833,7 @@ async function loadRx7Template(){
           const braking = state.currentSpeed > 0;
           state.currentSpeed = Math.max(-0.075, state.currentSpeed - arch.acceleration * (braking ? 0.45 : 0.035) * frameScale);
         } else {
-          state.currentSpeed = advanceEngineSpeed(state.currentSpeed,arch,isTurbo,isFwd,frameScale);
+          state.currentSpeed = advanceEngineSpeed(state.currentSpeed,arch,isTurbo,isFwd,frameScale,state.infiniteNitro);
         }
 
         // Steer angle wheels pivot
