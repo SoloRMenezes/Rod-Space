@@ -13,7 +13,7 @@ export async function makeKaykitCity(y) {
   })));
   const group = new THREE.Group();
   group.name = 'KAYKIT CITY'; group.visible = false;
-  const radius = 330, pitch = 16, scale = 8;
+  const cityScale = 2, radius = 330*cityScale, pitch = 16*cityScale, scale = 8*cityScale;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 2048;
   const ctx = canvas.getContext('2d');
@@ -30,14 +30,15 @@ export async function makeKaykitCity(y) {
   const colliders = [{type:'boundary',radius}];
   const dummy = new THREE.Object3D();
   const add = (name,x,z,rotation=0,height=0) => {
-    dummy.position.set(x,y+height,z); dummy.rotation.set(0,rotation,0);
+    // The kit asphalt sits 0.07 units above the tile origin. Align it with the driving surface.
+    dummy.position.set(x,y+height-0.07*scale,z); dummy.rotation.set(0,rotation,0);
     dummy.scale.setScalar(scale); dummy.updateMatrix();
     placements.get(name).push(dummy.matrix.clone());
   };
   const mapScale = 2048/(radius*2);
   for (let ix=-20; ix<=20; ix++) for (let iz=-20; iz<=20; iz++) {
     const x=ix*pitch, z=iz*pitch;
-    if (Math.hypot(x,z)>radius-12) continue;
+    if (Math.hypot(x,z)>radius-12*cityScale) continue;
     const rx=ix%4===0, rz=iz%4===0;
     let name, rotation=0;
     if (rx && rz) name='road_junction';
@@ -52,8 +53,8 @@ export async function makeKaykitCity(y) {
       if (Math.abs(dx)<Math.abs(dz) || (Math.abs(dx)===Math.abs(dz) && hash%2===0))
         rotation=dx<0?Math.PI/2:-Math.PI/2;
       else rotation=dz<0?0:Math.PI;
-      if(name!=='base') colliders.push({type:'box',minX:x-6,maxX:x+6,minZ:z-6,maxZ:z+6});
-      else if(hash%2===0) add('streetlight',x+5,z+5,rotation,.8);
+      if(name!=='base') colliders.push({type:'box',minX:x-6*cityScale,maxX:x+6*cityScale,minZ:z-6*cityScale,maxZ:z+6*cityScale});
+      else if(hash%2===0) add('streetlight',x+5*cityScale,z+5*cityScale,rotation,.8*cityScale);
     }
     add(name,x,z,rotation);
     ctx.fillStyle=rx||rz?'#353d42':'#788875';
@@ -70,5 +71,6 @@ export async function makeKaykitCity(y) {
       batch.computeBoundingSphere(); group.add(batch);
     });
   }
-  return {group,colliders,canvas,radius,spawn:{x:0,z:-280,yaw:0}};
+  const bottles=Array.from({length:7},(_,i)=>({x:0,z:(-270+i*90)*cityScale,rotation:0,map:'kaykit'}));
+  return {group,colliders,canvas,radius,bottles,spawn:{x:0,z:-280*cityScale,yaw:0}};
 }

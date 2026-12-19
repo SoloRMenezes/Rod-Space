@@ -15244,8 +15244,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "kaykit-city.js",
-        "bytes": 3648,
-        "sha256": "3d2ed37908560c0dfce2902056a3c71761fb2864ab3f686e9c716508b7e982e9"
+        "bytes": 4002,
+        "sha256": "3515a842163827125e68048f6ee43db39cbc47921b50334ef86f06571fd2a156"
       },
       {
         "path": "rod-space-app-menu.js",
@@ -15273,8 +15273,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "e50a5e6827736e1c9563e54e5bfb655aafe27d37b121325cecb4a8eb9fc24c07"
       }
     ],
-    "bytes": 45040160,
-    "version": "930c0d80f7bde8cc"
+    "bytes": 45040514,
+    "version": "93dc0223e8cf623f"
   },
   "web_weavers": {
     "name": "Web Weavers",
