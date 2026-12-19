@@ -48,6 +48,7 @@
 
       <!-- Top Center Controls -->
       <div class="flex gap-1.5 bg-neutral-950/80 border border-white/10 p-1.5 rounded-xl shadow-xl pointer-events-auto backdrop-blur-md">
+        <button id="infinite-nitro-btn" title="Toggle infinite nitro" aria-label="Infinite nitro" aria-pressed="false" class="w-8 h-8 rounded-lg bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 flex items-center justify-center cursor-pointer transition-all"><i data-lucide="infinity" class="w-4 h-4"></i></button>
         <button id="pause-btn" title="Pause (Escape)" class="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center"><i data-lucide="pause" class="w-4 h-4"></i></button>
         <button id="cam-btn" title="Toggle Viewpoint (C)" class="w-8 h-8 rounded-lg bg-neutral-900 text-neutral-300 hover:text-white hover:bg-neutral-800 flex items-center justify-center cursor-pointer transition-all">
           <i data-lucide="eye" class="w-4 h-4"></i>
@@ -132,7 +133,7 @@
           <label for="change-map" class="block text-xs text-neutral-300 mb-1">DRIVING DISTRICT</label>
           <select id="change-map" class="w-full py-3 rounded-xl border border-white/20 text-sm font-bold bg-neutral-900 text-white">
             <option value="bayside">Bayside</option><option value="tokyo">Tokyo</option>
-            <option value="builder">Garden City</option>
+            <option value="builder">Garden City</option><option value="kaykit">KayKit City</option>
             <option value="training">Blank Slate</option>
           </select>
           <div id="map-status" role="status" class="text-xs text-neutral-400 mt-1"></div>

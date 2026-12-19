@@ -376,6 +376,7 @@ async function loadRx7Template(){
       // Live match parameters
       checkpointMsgTimer: 0,
       currentSpeed: 0,
+      infiniteNitro: false,
       turboAmount: 100,
       turboLocked: false,
 
@@ -2027,7 +2028,7 @@ async function loadRx7Template(){
 
     function applyBrightness() {
       const level = state.brightness / 100;
-      const day = ['training','builder'].includes(state.selectedMap), bay = state.selectedMap === 'bayside';
+      const day = ['training','builder','kaykit'].includes(state.selectedMap), bay = state.selectedMap === 'bayside';
       const district=Object.hasOwn(cityNames,state.selectedMap);
       ambient.intensity = (day ? 1.1 : bay ? .9 : district ? 1.05 : .65) * level; hemi.intensity = (day ? .8 : bay ? .85 : district ? .8 : .42) * level; sun.intensity = (day ? 1.3 : bay ? 1.4 : district ? 1 : .7) * level; sun.color.setHex(bay ? 0xffd5aa : 0xeaf3ff);
       scene.background.setHex(day ? 0xb8d5e8 : bay ? 0x7d9bac : bgColor); scene.fog.color.copy(scene.background); scene.fog.density = day || bay ? .00065 : district ? .00095 : .00165;
@@ -2199,6 +2200,7 @@ async function loadRx7Template(){
     // --- Key Event Listeners ---
     window.addEventListener('keydown', (e) => {
       const code = e.code || ({ ' ': 'Space', Shift: 'ShiftLeft' }[e.key] || (/^[a-z]$/i.test(e.key) ? `Key${e.key.toUpperCase()}` : e.key));
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (code === 'Escape' && !e.repeat) { togglePause(); return; }
       if (!state.isGameRunning || state.isPaused) return;
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) e.preventDefault();
@@ -2248,6 +2250,14 @@ async function loadRx7Template(){
         audio.startEngine();
       }
     }
+    const infiniteNitroButton = document.getElementById('infinite-nitro-btn');
+    infiniteNitroButton.onclick = () => {
+      state.infiniteNitro = !state.infiniteNitro;
+      if (state.infiniteNitro) { state.turboAmount = 100; state.turboLocked = false; }
+      infiniteNitroButton.setAttribute('aria-pressed', String(state.infiniteNitro));
+      infiniteNitroButton.classList.toggle('text-cyan-300', state.infiniteNitro);
+      infiniteNitroButton.classList.toggle('text-neutral-300', !state.infiniteNitro);
+    };
     document.getElementById('pause-btn').onclick = () => togglePause();
     document.getElementById('resume-btn').onclick = () => togglePause(false);
     document.getElementById('pause-menu-btn').onclick = () => document.getElementById('home-btn').click();
@@ -2444,6 +2454,7 @@ async function loadRx7Template(){
       const isL = state.keys.KeyA;
       const isR = state.keys.KeyD;
       const wantsTurbo = state.keys.Space || touchState.nitro;
+      if (state.infiniteNitro) { state.turboAmount = 100; state.turboLocked = false; }
       if (state.turboLocked && state.turboAmount >= nitroReadyThreshold) state.turboLocked = false;
       const isTurbo = !handbrake && !isBwd && wantsTurbo && !state.turboLocked && state.turboAmount > 0 && (isFwd || state.currentSpeed > 0.05);
 
@@ -2545,7 +2556,7 @@ async function loadRx7Template(){
 
         // Use turbo
         if (isTurbo) {
-          state.turboAmount = Math.max(0, state.turboAmount - dt * nitroDrainRate);
+          if (!state.infiniteNitro) state.turboAmount = Math.max(0, state.turboAmount - dt * nitroDrainRate);
           if (state.turboAmount <= 0) state.turboLocked = true;
           if (Math.random() > 0.65) audio.playBoost();
         } else {
