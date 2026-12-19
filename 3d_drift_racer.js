@@ -2027,7 +2027,7 @@ async function loadRx7Template(){
 
     function applyBrightness() {
       const level = state.brightness / 100;
-      const day = ['training','builder','kaykit'].includes(state.selectedMap), bay = state.selectedMap === 'bayside';
+      const day = ['training','builder'].includes(state.selectedMap), bay = state.selectedMap === 'bayside';
       const district=Object.hasOwn(cityNames,state.selectedMap);
       ambient.intensity = (day ? 1.1 : bay ? .9 : district ? 1.05 : .65) * level; hemi.intensity = (day ? .8 : bay ? .85 : district ? .8 : .42) * level; sun.intensity = (day ? 1.3 : bay ? 1.4 : district ? 1 : .7) * level; sun.color.setHex(bay ? 0xffd5aa : 0xeaf3ff);
       scene.background.setHex(day ? 0xb8d5e8 : bay ? 0x7d9bac : bgColor); scene.fog.color.copy(scene.background); scene.fog.density = day || bay ? .00065 : district ? .00095 : .00165;
@@ -2786,7 +2786,6 @@ async function loadRx7Template(){
       document.getElementById('change-map').value=state.selectedMap;
       document.getElementById('district-kicker').textContent=cityNames[state.selectedMap] ||
         ({bayside:'BAYSIDE WATERFRONT',tokyo:'SHUTO LOOP',training:'PRACTICE CIRCUIT'}[state.selectedMap]);
-      document.getElementById('seoul-credit').hidden=state.selectedMap!=='seoul';
       resetCarToStart();
     }
     const mapPicker=document.getElementById('change-map'), mapStatus=document.getElementById('map-status');
