@@ -1,5 +1,6 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
+import { FINISHES, configureSurface, setSurfaceFinish } from './tokyo-car-finishes.js';
 import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCar } from './tokyo-cosmo-cars.js';
 import { createBaysideWorld } from './tokyo-bayside.js';
 import { cityNames, getCityWorld } from './tokyo-city-districts.js';
@@ -328,12 +329,19 @@ async function loadRx7Template(){
     ];
     function paintRx7(root) {
       if (!root) return;
-      paintCosmoCar(root,state.customCarColor,state.secondaryCarColor);
+      paintCosmoCar(root,state.customCarColor,state.secondaryCarColor,state);
       root.traverse(object => {
         if (!object.isMesh) return;
         for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
-          if (mat.name === 'paint_2' || mat.name === 'garage-main') mat.color.set(state.customCarColor);
-          if (mat.name === 'paint' || mat.name === 'garage-accent') mat.color.set(state.secondaryCarColor);
+          if (mat.name === 'paint_2') {
+            mat.color.set(state.customCarColor);
+            setSurfaceFinish(mat,state.mainFinish,state.accentFinish);
+          }
+          if (mat.name === 'paint') {
+            mat.color.set(state.secondaryCarColor);
+            setSurfaceFinish(mat,state.mainFinish,state.accentFinish);
+          }
+          if (mat.userData.tokyoWindow) mat.color.set(state.windowColor);
         }
       });
     }
@@ -345,8 +353,14 @@ async function loadRx7Template(){
       clone.traverse(object => {
         if (!object.isMesh) return;
         const material = mat => {
-          if (mat.name !== 'paint' && mat.name !== 'paint_2') return mat;
-          if (!paints.has(mat)) paints.set(mat, mat.clone());
+          const windowGlass = ['ext_glass_tint','ext_glass','ext_glass_rear_tinted','int_windscreen','int_glass'].includes(mat.name);
+          if (!windowGlass && mat.name !== 'paint' && mat.name !== 'paint_2') return mat;
+          if (!paints.has(mat)) {
+            const copy=mat.clone();
+            if (windowGlass) copy.userData.tokyoWindow=true;
+            else configureSurface(copy,mat.name === 'paint_2' ? 'main' : 'accent');
+            paints.set(mat,copy);
+          }
           return paints.get(mat);
         };
         object.material = Array.isArray(object.material) ? object.material.map(material) : material(object.material);
@@ -381,6 +395,9 @@ async function loadRx7Template(){
       carTuning: {},
       customCarColor: '#e76c00',
       secondaryCarColor: '#080808',
+      windowColor: '#263b50',
+      mainFinish: 'gloss',
+      accentFinish: 'gloss',
       isMuted: false,
 
 
@@ -404,6 +421,9 @@ async function loadRx7Template(){
         const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
         if (/^#[0-9a-f]{6}$/i.test(saved.paint1 || '')) state.customCarColor = saved.paint1;
         if (/^#[0-9a-f]{6}$/i.test(saved.paint2 || '')) state.secondaryCarColor = saved.paint2;
+        if (/^#[0-9a-f]{6}$/i.test(saved.windowColor || '')) state.windowColor = saved.windowColor;
+        if (Object.hasOwn(FINISHES,saved.mainFinish)) state.mainFinish = saved.mainFinish;
+        if (Object.hasOwn(FINISHES,saved.accentFinish)) state.accentFinish = saved.accentFinish;
         state.unlockedRX7 = saved.unlockedRX7 === true;
         const selected = saved.carSchema === 2 ? saved.selectedCar : (saved.selectedCar === 3 ? COSMO_CARS.length : 0);
         if (Number.isInteger(selected) && CAR_ARCHETYPES[selected] && isCarUnlocked(selected)) state.selectedArchetypeIndex = selected;
@@ -424,6 +444,7 @@ async function loadRx7Template(){
     function saveRecords() {
       try { localStorage.setItem(storageKey, JSON.stringify({
         paint1: state.customCarColor, paint2: state.secondaryCarColor,
+        windowColor:state.windowColor, mainFinish:state.mainFinish, accentFinish:state.accentFinish,
         carSchema: 2, selectedCar: state.selectedArchetypeIndex, unlockedRX7: state.unlockedRX7,
         carTuning: Object.fromEntries(CAR_ARCHETYPES.map(({id,topSpeed,acceleration,driftHandling,stability}) => [id,{topSpeed,acceleration,driftHandling,stability}])),
         brightness: state.brightness,
@@ -1625,7 +1646,7 @@ async function loadRx7Template(){
       if (arch.id !== 'drift_king') {
         bodyGroup.visible = false;
         carWheels.forEach(wheel => { wheel.parent.visible = false; });
-        const imported = cloneCosmoCar(arch.id,state.customCarColor,state.secondaryCarColor);
+        const imported = cloneCosmoCar(arch.id,state.customCarColor,state.secondaryCarColor,state);
         if (imported) carGroup.add(imported);
       }
       if(rx7Template && arch.id === 'drift_king'){
@@ -1751,7 +1772,7 @@ async function loadRx7Template(){
     }
 
     function createGaragePreviewCar(arch, colorHex) {
-      if (arch.id !== 'drift_king') return cloneCosmoCar(arch.id,state.customCarColor,state.secondaryCarColor) || new THREE.Group();
+      if (arch.id !== 'drift_king') return cloneCosmoCar(arch.id,state.customCarColor,state.secondaryCarColor,state) || new THREE.Group();
       if(rx7Template)return clonePaintedRx7();
       const group = new THREE.Group();
       const sc = arch.scale;
@@ -2099,6 +2120,10 @@ async function loadRx7Template(){
         document.getElementById(index === 1 ? 'paint-picker' : 'paint-picker-2').value = color;
         document.getElementById(index === 1 ? 'paint-hex' : 'paint-hex-2').textContent = color.toUpperCase();
       }
+      document.getElementById('window-picker').value=state.windowColor;
+      document.getElementById('window-hex').textContent=state.windowColor.toUpperCase();
+      document.getElementById('main-finish').value=state.mainFinish;
+      document.getElementById('accent-finish').value=state.accentFinish;
       document.getElementById('paint-target').textContent = 'Swatches apply to Colour ' + activePaint;
       document.getElementById('menu-car-color').style.backgroundColor=state.customCarColor;
       document.getElementById('menu-car-name').textContent=CAR_ARCHETYPES[state.selectedArchetypeIndex].name;
@@ -2115,6 +2140,16 @@ async function loadRx7Template(){
         updatePaintControls();
       };
     }
+    for (const [id,key] of [['main-finish','mainFinish'],['accent-finish','accentFinish']]) {
+      const select=document.getElementById(id);
+      for (const [value,finish] of Object.entries(FINISHES)) select.add(new Option(finish.label,value));
+      select.value=state[key];
+      select.onchange=()=>{state[key]=select.value;updatePaintControls();};
+    }
+    document.getElementById('window-picker').oninput=e=>{
+      state.windowColor=e.target.value;
+      updatePaintControls();
+    };
     const swatchesGrid = document.getElementById('color-presets-grid');
     COLOR_PRESETS.forEach(color => {
       const btn=document.createElement('button');btn.type='button';btn.className='aspect-square rounded-lg border border-white/10 cursor-pointer';btn.style.backgroundColor=color;btn.setAttribute('aria-label','Paint selected region '+color);

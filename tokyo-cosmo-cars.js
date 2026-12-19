@@ -1,4 +1,5 @@
 import * as THREE from './assets/vendor/three.module.min.js';
+import { configureSurface, setSurfaceFinish } from './tokyo-car-finishes.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 
 export const COSMO_CARS = [
@@ -80,7 +81,7 @@ function updatePalette(texture, main, accent) {
   texture.needsUpdate = true;
 }
 
-export function cloneCosmoCar(id, main, accent) {
+export function cloneCosmoCar(id, main, accent, settings) {
   const template = templates.get(id);
   if (!template) return null;
   const car = template.clone(true);
@@ -93,6 +94,17 @@ export function cloneCosmoCar(id, main, accent) {
       ancestor=ancestor.parent;
     }
     const cloneMaterial = mat => {
+      if (mat.name === 'glass') {
+        if (!materials.has(mat)) {
+          const glass=mat.clone();
+          glass.map=null;
+          glass.userData.cosmoWindow=true;
+          glass.roughness=.14;
+          glass.metalness=.18;
+          materials.set(mat,glass);
+        }
+        return materials.get(mat);
+      }
       if (!mat.map || !['metallic','texture'].includes(mat.name)) return mat;
       if (!materials.has(mat)) {
         const copy=mat.clone();
@@ -107,21 +119,27 @@ export function cloneCosmoCar(id, main, accent) {
         }
         copy.map=textures.get(mat.map);
         copy.userData.cosmoPaint=true;
+        configureSurface(copy,'atlas');
         materials.set(mat,copy);
       }
       return materials.get(mat);
     };
     object.material=Array.isArray(object.material) ? object.material.map(cloneMaterial) : cloneMaterial(object.material);
   });
+  paintCosmoCar(car,main,accent,settings);
   return car;
 }
 
-export function paintCosmoCar(root, main, accent) {
+export function paintCosmoCar(root, main, accent, settings) {
   const textures=new Set();
   root?.traverse(object => {
     if (!object.isMesh) return;
     for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
-      if (mat.userData.cosmoPaint) textures.add(mat.map);
+      if (mat.userData.cosmoPaint) {
+        textures.add(mat.map);
+        setSurfaceFinish(mat,settings?.mainFinish,settings?.accentFinish);
+      }
+      if (mat.userData.cosmoWindow) mat.color.set(settings?.windowColor || '#263b50');
     }
   });
   for (const texture of textures) updatePalette(texture,main,accent);
@@ -133,6 +151,7 @@ export function disposeCosmoCar(root) {
     if (!object.isMesh) return;
     for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
       if (mat.userData.cosmoPaint) { materials.add(mat); textures.add(mat.map); }
+      if (mat.userData.cosmoWindow) materials.add(mat);
     }
   });
   for (const mat of materials) mat.dispose();
