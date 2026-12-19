@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/index-BuTpt4CQ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DFlqyNoC.css">
+  <script type="module" crossorigin src="./assets/index-BSHj90Qn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-mxpVlJ.css">
 </head>
 <body>
   <main id="game">
@@ -116,26 +116,28 @@
       <div class="customizer-panel">
         <header class="catalogue-header">
           <div><p class="catalogue-kicker" data-i18n="Character studio">Character studio</p>
-          <h2 id="customizer-title" data-i18n="Customize character">Customize character</h2></div>
+            <h2 id="customizer-title" data-i18n="Customize character">Customize character</h2></div>
+          <div class="catalogue-selector">
+            <span data-i18n="Person">Person</span>
+            <div><button id="person-prev" aria-label="Previous person">‹</button><strong id="person-name" aria-live="polite"></strong><button id="person-next" aria-label="Next person">›</button></div>
+          </div>
         </header>
         <div class="customizer-body">
           <div class="catalogue-stage">
             <div id="customizer-preview" aria-label="Character preview"></div>
             <div class="stage-caption"><strong id="skin-name"></strong><span data-i18n="Drag to rotate">Drag to rotate</span></div>
           </div>
-          <aside class="appearance-browser appearance-navigator" aria-label="Character options">
-            <div class="catalogue-selector">
-              <span data-i18n="Person">Person</span>
-              <div><button id="person-prev" aria-label="Previous person">‹</button><strong id="person-name" aria-live="polite"></strong><button id="person-next" aria-label="Next person">›</button></div>
-            </div>
+          <aside class="catalogue-sidebar" aria-label="Skin catalogue">
             <div class="catalogue-selector">
               <span data-i18n="Class">Class</span>
               <div><button id="class-prev" aria-label="Previous class">‹</button><strong id="class-name" aria-live="polite"></strong><button id="class-next" aria-label="Next class">›</button></div>
             </div>
-            <div class="catalogue-selector">
-              <span data-i18n="Skin">Skin</span>
+            <div class="skin-changer">
+              <h3 data-i18n="Skin changer">Skin changer</h3>
               <div><button id="skin-prev" aria-label="Previous skin">‹</button><strong id="skin-selector-name" aria-live="polite"></strong><button id="skin-next" aria-label="Next skin">›</button></div>
             </div>
+            <h3 class="catalogue-label" data-i18n="Skin catalogue">Skin catalogue</h3>
+            <div id="skin-choices" class="skin-choices"></div>
           </aside>
         </div>
         <footer>
