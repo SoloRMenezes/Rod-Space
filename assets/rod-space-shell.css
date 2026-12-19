@@ -440,3 +440,11 @@ header>div>div:first-child h1{font-size:21px!important;letter-spacing:-.03em}
   .rs-feature-controls>button{width:28px;height:32px;font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){.rs-feature-image{transition:none}}
+
+/* Let card titles use the full width above tags and controls. */
+.rs-project-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-height:64px;align-content:flex-start}
+.rs-project-title-row h4{flex:1 0 100%;min-width:0;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.35}
+.rs-project-tags{flex:1 1 auto;min-width:0}
+.rs-shelf-title{flex-wrap:wrap;align-items:flex-start;min-width:0}
+.rs-shelf-name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.3}
+.rs-shelf-card-body{flex-wrap:wrap}
