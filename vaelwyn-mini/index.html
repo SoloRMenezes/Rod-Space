@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/index-ZTEWbqSq.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BA8ktUrV.css">
+  <script type="module" crossorigin src="./assets/index-CbJQF8Xc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B0Tfhp1z.css">
 </head>
 <body>
   <main id="game">
@@ -138,7 +138,15 @@
             <section><h3 data-i18n="Skins">Skins</h3><div id="skin-choices" class="appearance-choices"></div></section>
           </aside>
         </div>
-        <footer><button id="customizer-cancel" data-i18n="Cancel">Cancel</button><button id="customizer-apply" data-i18n="Apply">Apply</button></footer>
+        <div id="layout-tools" class="layout-tools" hidden>
+          <span>Layout</span>
+          <button id="layout-swap" type="button">Swap sides</button>
+          <button id="layout-selectors" type="button">Move selectors down</button>
+          <button id="layout-reset" type="button">Reset layout</button>
+        </div>
+        <footer>
+          <button id="layout-edit" type="button" aria-label="Edit layout" aria-pressed="false" title="Edit layout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1 12-12-4-4L5 15z"/></svg><span>Edit layout</span></button>
+          <button id="customizer-cancel" data-i18n="Cancel">Cancel</button><button id="customizer-apply" data-i18n="Apply">Apply</button></footer>
       </div>
     </dialog>
   </main>
