@@ -86,12 +86,24 @@ export function cloneCosmoCar(id, main, accent, settings) {
   const template = templates.get(id);
   if (!template) return null;
   const car = template.clone(true);
-  const materials = new Map(), textures = new Map();
+  const materials = new Map(), textures = new Map(), wheelMaterials=new Map();
   car.traverse(object => {
     if (!object.isMesh) return;
     let ancestor=object;
     while (ancestor && ancestor!==car) {
-      if (/wheel/i.test(ancestor.name)) return;
+      if (/wheel/i.test(ancestor.name)) {
+        const darken=mat=>{
+          if (!wheelMaterials.has(mat)) {
+            const copy=mat.clone();
+            copy.color.multiplyScalar(.42);
+            copy.userData.cosmoWheel=true;
+            wheelMaterials.set(mat,copy);
+          }
+          return wheelMaterials.get(mat);
+        };
+        object.material=Array.isArray(object.material) ? object.material.map(darken) : darken(object.material);
+        return;
+      }
       ancestor=ancestor.parent;
     }
     const cloneMaterial = mat => {
@@ -138,7 +150,7 @@ export function paintCosmoCar(root, main, accent, settings) {
     for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
       if (mat.userData.cosmoPaint) {
         textures.add(mat.map);
-        setSurfaceFinish(mat,settings?.mainFinish,settings?.accentFinish,settings?.roofColor || main,settings?.bottomColor || main,settings?.bottomFinish,settings?.roofFinish);
+        setSurfaceFinish(mat,settings?.mainFinish,settings?.accentFinish,settings?.roofColor || main,settings?.bottomColor || main,settings?.bottomFinish,settings?.roofFinish,main);
       }
       if (mat.userData.cosmoWindow) {
         mat.color.set(settings?.windowColor || '#263b50');
@@ -156,6 +168,7 @@ export function disposeCosmoCar(root) {
     for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
       if (mat.userData.cosmoPaint) { materials.add(mat); textures.add(mat.map); }
       if (mat.userData.cosmoWindow) materials.add(mat);
+      if (mat.userData.cosmoWheel) materials.add(mat);
     }
   });
   for (const mat of materials) mat.dispose();

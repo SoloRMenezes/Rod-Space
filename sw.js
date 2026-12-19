@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261219-grimoire');
-const SHELL = 'rod-shell-grimoire-b5e65696cba9adc1';
+importScripts('./offline-catalog.js?v=20261219-grimoire-underglow');
+const SHELL = 'rod-shell-grimoire-underglow-e8b455e0776253cc';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

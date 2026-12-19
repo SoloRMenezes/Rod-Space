@@ -10,6 +10,52 @@ export const FINISHES = {
 
 const surfaces = new WeakMap();
 let weaveTexture;
+
+// Find separate rear-wing pieces in the imported meshes. Weld UV seams for
+// classification while keeping the original geometry and material groups.
+function markWingPieces(geometry, transform, bounds, size, centre) {
+  const positions=geometry.attributes.position, count=positions.count;
+  const parent=Int32Array.from({length:count},(_,i)=>i);
+  const find=i=>{ while (parent[i]!==i) { parent[i]=parent[parent[i]]; i=parent[i]; } return i; };
+  const join=(a,b)=>{ parent[find(a)]=find(b); };
+  const welded=new Map(), point=new THREE.Vector3();
+  for (let i=0;i<count;i++) {
+    point.fromBufferAttribute(positions,i).applyMatrix4(transform);
+    const key=[point.x,point.y,point.z].map(v=>Math.round(v*10000)).join(',');
+    if (welded.has(key)) join(i,welded.get(key)); else welded.set(key,i);
+  }
+  const index=geometry.index;
+  const n=index ? index.count : count;
+  for (let i=0;i+2<n;i+=3) {
+    const a=index ? index.getX(i) : i;
+    join(a,index ? index.getX(i+1) : i+1);
+    join(a,index ? index.getX(i+2) : i+2);
+  }
+  const pieces=new Map();
+  for (let i=0;i<count;i++) {
+    const id=find(i);
+    if (!pieces.has(id)) pieces.set(id,new THREE.Box3());
+    point.fromBufferAttribute(positions,i).applyMatrix4(transform);
+    pieces.get(id).expandByPoint(point);
+  }
+  const mask=new Float32Array(count), blade=new Float32Array(count);
+  const pieceCentre=new THREE.Vector3(), extent=new THREE.Vector3();
+  for (const [id,box] of pieces) {
+    box.getCenter(pieceCentre); box.getSize(extent);
+    const rear=(pieceCentre.z-centre.z)/size.z;
+    const height=(pieceCentre.y-bounds.min.y)/size.y;
+    // Exclude the main shell and small low-mounted trim.
+    if (rear < -.30 && height > .53 && extent.z < size.z*.24 && extent.x < size.x*.98) {
+      box.userDataWing=extent.x > size.x*.22 ? 1 : 0;
+    }
+  }
+  for (let i=0;i<count;i++) {
+    const value=pieces.get(find(i)).userDataWing;
+    if (value!==undefined) { mask[i]=1; blade[i]=value; }
+  }
+  geometry.setAttribute('wingPanel',new THREE.BufferAttribute(mask,1));
+  geometry.setAttribute('wingBlade',new THREE.BufferAttribute(blade,1));
+}
 function carbonWeave() {
   if (weaveTexture) return weaveTexture;
   const size=64, data=new Uint8Array(size*size*4);
@@ -58,6 +104,7 @@ export function markRoofPanels(root) {
     }
     geometry.setAttribute('roofPanel',new THREE.BufferAttribute(roof,1));
     geometry.setAttribute('panelHeight',new THREE.BufferAttribute(heights,1));
+    markWingPieces(geometry,transform,bounds,size,centre);
     object.geometry=geometry;
   });
 }
@@ -80,6 +127,7 @@ export function configureSurface(material, region) {
     uCarbonWeave:{value:carbonWeave()},
     uRoofColor:{value:new THREE.Color()},
     uBottomColor:{value:new THREE.Color()},
+    uTopColor:{value:new THREE.Color()},
     uBottomFinish:{value:new THREE.Vector3()},
     uRoofFinish:{value:new THREE.Vector3()}
   };
@@ -92,12 +140,16 @@ export function configureSurface(material, region) {
         varying vec3 vFinishNormal;
         attribute float roofPanel;
         attribute float panelHeight;
+        attribute float wingPanel;
+        attribute float wingBlade;
+        varying vec2 vWing;
         varying float vPanelHeight;
         varying float vRoofPanel;`)
       .replace('#include <begin_vertex>',`#include <begin_vertex>
         vFinishPosition=position;
         vFinishNormal=normal;
         vRoofPanel=roofPanel;
+        vWing=vec2(wingPanel,wingBlade);
         vPanelHeight=panelHeight;`);
     const selection=region==='atlas' ? `
       vec2 cell=min(floor(vMapUv*vec2(25.0,18.0)),vec2(24.0,17.0));
@@ -117,10 +169,12 @@ export function configureSurface(material, region) {
         uniform sampler2D uCarbonWeave;
         uniform vec3 uRoofColor;
         uniform vec3 uBottomColor;
+        uniform vec3 uTopColor;
         uniform vec3 uBottomFinish;
         uniform vec3 uRoofFinish;
         varying float vPanelHeight;
-        varying float vRoofPanel;`)
+        varying float vRoofPanel;
+        varying vec2 vWing;`)
       .replace('#include <map_fragment>',`#include <map_fragment>
         ${selection}
         vec3 axis=abs(normalize(vFinishNormal));
@@ -139,21 +193,26 @@ export function configureSurface(material, region) {
         diffuseColor.rgb=mix(diffuseColor.rgb,uRoofColor*roofShade,roofMask);
         finishValues=mix(finishValues,uBottomFinish,bottomMask);
         finishValues=mix(finishValues,uRoofFinish,roofMask);
+        float wingMask=smoothstep(0.48,0.52,vWing.x)*finishMask;
+        float blade=smoothstep(0.48,0.52,vWing.y);
+        diffuseColor.rgb=mix(diffuseColor.rgb,mix(uTopColor,uBottomColor,blade),wingMask);
+        finishValues=mix(finishValues,mix(uMainFinish,uBottomFinish,blade),wingMask);
         diffuseColor.rgb *= mix(1.0,0.42+weaveValue*0.9,finishMask*finishValues.z);`)
       .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
         roughnessFactor=mix(roughnessFactor,finishValues.x,finishMask);`)
       .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
         metalnessFactor=mix(metalnessFactor,finishValues.y,finishMask);`);
   };
-  material.customProgramCacheKey=()=> 'tokyo-finish-v4-'+region;
+  material.customProgramCacheKey=()=> 'tokyo-finish-v5-'+region;
   material.needsUpdate=true;
 }
 
-export function setSurfaceFinish(material, main, accent, roofColor, bottomColor, bottomFinish, roofFinish) {
+export function setSurfaceFinish(material, main, accent, roofColor, bottomColor, bottomFinish, roofFinish, topColor) {
   const uniforms=surfaces.get(material);
   if (!uniforms) return;
   uniforms.uRoofColor.value.set(roofColor || '#e76c00');
   uniforms.uBottomColor.value.set(bottomColor || '#e76c00');
+  uniforms.uTopColor.value.set(topColor || '#e76c00');
   for (const [uniform,key] of [[uniforms.uMainFinish,main],[uniforms.uAccentFinish,accent],[uniforms.uBottomFinish,bottomFinish || main],[uniforms.uRoofFinish,roofFinish || main]]) {
     const f=FINISHES[key] || FINISHES.gloss;
     uniform.value.set(f.roughness,f.metalness,f.carbon);

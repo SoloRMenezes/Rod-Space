@@ -340,11 +340,11 @@ async function loadRx7Template(){
         for (const mat of Array.isArray(object.material) ? object.material : [object.material]) {
           if (mat.name === 'paint_2') {
             mat.color.set(state.customCarColor);
-            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor,state.bottomColor,state.bottomFinish,state.roofFinish);
+            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor,state.bottomColor,state.bottomFinish,state.roofFinish,state.customCarColor);
           }
           if (mat.name === 'paint') {
             mat.color.set(state.secondaryCarColor);
-            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor,state.bottomColor,state.bottomFinish,state.roofFinish);
+            setSurfaceFinish(mat,state.mainFinish,state.accentFinish,state.roofColor,state.bottomColor,state.bottomFinish,state.roofFinish,state.customCarColor);
           }
           if (mat.userData.tokyoWindow) {
             mat.color.set(state.windowColor);
@@ -362,10 +362,12 @@ async function loadRx7Template(){
         if (!object.isMesh) return;
         const material = mat => {
           const windowGlass = ['ext_glass_tint','ext_glass','ext_glass_rear_tinted','int_windscreen','int_glass'].includes(mat.name);
-          if (!windowGlass && mat.name !== 'paint' && mat.name !== 'paint_2') return mat;
+          const wheel=/^(VS_RIM_|ext_tyres)/i.test(mat.name);
+          if (!windowGlass && !wheel && mat.name !== 'paint' && mat.name !== 'paint_2') return mat;
           if (!paints.has(mat)) {
             const copy=mat.clone();
-            if (windowGlass) copy.userData.tokyoWindow=true;
+            if (wheel) copy.color.multiplyScalar(.42);
+            else if (windowGlass) copy.userData.tokyoWindow=true;
             else configureSurface(copy,mat.name === 'paint_2' ? 'main' : 'accent');
             paints.set(mat,copy);
           }
@@ -390,7 +392,7 @@ async function loadRx7Template(){
       unlockedRX7: false,
       carTuning: {},
       customCarColor: '#e76c00',
-      secondaryCarColor: '#080808',
+      secondaryCarColor: '#00ff66',
       roofColor: '#e76c00',
       bottomColor: '#e76c00',
       windowColor: '#263b50',
@@ -1584,8 +1586,53 @@ async function loadRx7Template(){
     let garagePreviewYaw = -0.65;
     let garagePreviewDragging = false;
     let garagePreviewLastX = 0;
+    let carUnderglow, garageUnderglow, underglowPoolMaterial, underglowStripMaterial;
+
+    function createUnderglow() {
+      if (!underglowPoolMaterial) {
+        const size=64, pixels=new Uint8Array(size*size*4);
+        for (let y=0;y<size;y++) for (let x=0;x<size;x++) {
+          const dx=(x+.5)/size*2-1, dy=(y+.5)/size*2-1;
+          const radius=Math.sqrt(dx*dx+dy*dy);
+          const alpha=1-THREE.MathUtils.smoothstep(radius,.35,1);
+          const i=(y*size+x)*4;
+          pixels[i]=pixels[i+1]=pixels[i+2]=255;
+          pixels[i+3]=Math.round(255*alpha);
+        }
+        const texture=new THREE.DataTexture(pixels,size,size,THREE.RGBAFormat);
+        texture.magFilter=texture.minFilter=THREE.LinearFilter;
+        texture.needsUpdate=true;
+        underglowPoolMaterial=new THREE.MeshBasicMaterial({
+          color:state.secondaryCarColor,map:texture,transparent:true,opacity:.7,
+          blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,
+          polygonOffset:true,polygonOffsetFactor:-2
+        });
+        underglowStripMaterial=new THREE.MeshBasicMaterial({
+          color:state.secondaryCarColor,toneMapped:false
+        });
+      }
+      const glow=new THREE.Group();
+      const pool=new THREE.Mesh(new THREE.PlaneGeometry(3.2,5.3),underglowPoolMaterial);
+      pool.rotation.x=-Math.PI/2;
+      pool.position.y=-.025;
+      pool.renderOrder=2;
+      glow.add(pool);
+      for (const side of [-1,1]) {
+        const strip=new THREE.Mesh(new THREE.BoxGeometry(.035,.035,2.85),underglowStripMaterial);
+        strip.position.set(side*.76,.12,0);
+        glow.add(strip);
+      }
+      glow.userData.isUnderglow=true;
+      return glow;
+    }
+
+    function updateUnderglowColour() {
+      underglowPoolMaterial?.color.set(state.secondaryCarColor);
+      underglowStripMaterial?.color.set(state.secondaryCarColor);
+    }
 
     function rebuildCar(archetypeId, colorHex) {
+      carUnderglow?.removeFromParent();
       // Clear previous car parts
       exhaustFlames.forEach(disposeNitro);
       while (carGroup.children.length > 0) {
@@ -1788,7 +1835,10 @@ async function loadRx7Template(){
         exhaustFlames=[rx7Flame];
       }
 
-      // Derive the driving footprint from the actual model, excluding boost fire.
+      if (!carUnderglow) carUnderglow=createUnderglow();
+      carGroup.add(carUnderglow);
+
+      // Derive the driving footprint from the actual model, excluding visual effects.
       carGroup.updateMatrixWorld(true);
       const inverseCar = carGroup.matrixWorld.clone().invert();
       carFootprint.makeEmpty();
@@ -1798,7 +1848,9 @@ async function loadRx7Template(){
           if(!visible.visible)return;
           visible=visible.parent;
         }
-        if (!part.isMesh || part.userData.isBoostFlame) return;
+        let effect=part;
+        while (effect && effect!==carGroup && !effect.userData.isUnderglow) effect=effect.parent;
+        if (!part.isMesh || part.userData.isBoostFlame || effect?.userData.isUnderglow) return;
         part.geometry.computeBoundingBox();
         const localBounds = part.geometry.boundingBox.clone().applyMatrix4(
           new THREE.Matrix4().multiplyMatrices(inverseCar, part.matrixWorld)
@@ -1817,10 +1869,13 @@ async function loadRx7Template(){
       initGaragePreview();
       if (!garagePreviewScene) return;
       if (garagePreviewCar) {
+        garageUnderglow?.removeFromParent();
         garagePreviewScene.remove(garagePreviewCar);
         disposeCosmoCar(garagePreviewCar);
       }
       garagePreviewCar = createGaragePreviewCar(arch, colorHex);
+      if (!garageUnderglow) garageUnderglow=createUnderglow();
+      garagePreviewCar.add(garageUnderglow);
       garagePreviewScene.add(garagePreviewCar);
       renderGaragePreview(true);
     }
@@ -2345,6 +2400,7 @@ async function loadRx7Template(){
       document.getElementById('menu-car-name').textContent=CAR_ARCHETYPES[state.selectedArchetypeIndex].name;
       document.getElementById('menu-car-desc').textContent=CAR_ARCHETYPES[state.selectedArchetypeIndex].description;
       paintRx7(carGroup); paintRx7(garagePreviewCar);
+      updateUnderglowColour();
       exhaustFlames.forEach(flame=>styleNitro(flame,state.nitroColor,state.nitroEffect));
       if (garageNitroFlame) styleNitro(garageNitroFlame,state.nitroColor,state.nitroEffect);
       renderGaragePreview(true);
