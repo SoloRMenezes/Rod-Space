@@ -1,5 +1,6 @@
 // Atomic Realm's road modules use a 12 m grid and a 36 m curve radius.
 export const circuitScale=2;
+export const circuitExpansion=1.8;
 const radius=36;
 const corners=[[-240,-240],[144,-240],[144,-120],[252,-120],[252,180],
   [60,180],[60,60],[-72,60],[-72,228],[-240,228]];

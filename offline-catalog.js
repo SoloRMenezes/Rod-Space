@@ -14999,13 +14999,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 23181,
-        "sha256": "fae0f3617db2a8d9bb4e627e9f1150649dc5cd40a2b139cde648d1400322d98d"
+        "bytes": 23178,
+        "sha256": "2c70adf664ae8c1e31dee44996cc30669128ba98bb7b76fcadf2bb5a7d04c582"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 165898,
-        "sha256": "dfa898bf63b0157f5d0bf385fd38f570f953ebd9c3d20f6e6a94a6912c627012"
+        "bytes": 165962,
+        "sha256": "996364fcbc524562c40172ebeec39876d2f7d17bd71ec3532a7ec2bd13e57e36"
       },
       {
         "path": "assets/atomic-circuit/curve.glb",
@@ -15329,13 +15329,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "atomic-circuit-layout.js",
-        "bytes": 3122,
-        "sha256": "2414b1792f95b8088cbc8bbe8e80171c5495401f3b3e1ecfc88eecd9429a69de"
+        "bytes": 3157,
+        "sha256": "2cd596388c67a29dd97b876809fac0b393109799dbe536f5d45f0141f97a69f6"
       },
       {
         "path": "atomic-circuit.js",
-        "bytes": 9714,
-        "sha256": "1ee7c09c8404c2d5849e4db9354dab07e8a4617867bcb082cb16331c7646ae2b"
+        "bytes": 10462,
+        "sha256": "36e09c7707428ddf9d3032a130982754a77242cf2ebe935066d448b3d5e24b12"
       },
       {
         "path": "kaykit-city.js",
@@ -15369,8 +15369,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tokyo-city-districts.js",
-        "bytes": 4467,
-        "sha256": "f55b9fa2e57c7b0659ab74985e8d3028ab022bcd67d98e757b04760f8c27f0e7"
+        "bytes": 4483,
+        "sha256": "c0e6e67060b19853e6516cd4657a6aead4c414552eb93ba7656ef4e7b6a8e879"
       },
       {
         "path": "tokyo-cosmo-cars.js",
@@ -15383,8 +15383,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "cad833be4a17da3911aa9785b0d25529cc16b1430760db8901a42129fb7904e5"
       }
     ],
-    "bytes": 48268590,
-    "version": "68ab6281d67dc9c8"
+    "bytes": 48269450,
+    "version": "a2c5291a0e83f238"
   },
   "web_weavers": {
     "name": "Web Weavers",

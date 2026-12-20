@@ -1,5 +1,5 @@
 import * as THREE from './assets/vendor/three.module.min.js';
-import { makeAtomicCircuit } from './atomic-circuit.js';
+import { makeAtomicCircuit } from './atomic-circuit.js?v=20261220-wide';
 import { makeKaykitCity } from './kaykit-city.js?v=20261219-road-layout';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 

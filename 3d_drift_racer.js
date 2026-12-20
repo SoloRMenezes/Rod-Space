@@ -3,8 +3,8 @@ import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 import { FINISHES, configureSurface, setSurfaceFinish, markRoofPanels, setGlassFinish } from './tokyo-car-finishes.js?v=20261219-paintfix';
 import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCar } from './tokyo-cosmo-cars.js?v=20261219-paintfix';
 import { createBaysideWorld } from './tokyo-bayside.js';
-import { cityNames, getCityWorld } from './tokyo-city-districts.js?v=20261220-circuit';
-import { crossedCircuitGate } from './atomic-circuit-layout.js';
+import { cityNames, getCityWorld } from './tokyo-city-districts.js?v=20261220-wide';
+import { crossedCircuitGate } from './atomic-circuit-layout.js?v=20261220-wide';
 import { advanceEngineSpeed } from './tokyo-driving.js?v=20261219-uncapped';
 
 const NITRO_EFFECTS=[
@@ -1124,11 +1124,12 @@ async function loadRx7Template(){
       Object.assign(circuitRun,{gate:0,lap:1,elapsed:0,best:Infinity,started:false});
     }
     function updateCircuitRun(previous,current,dt) {
-      const gates=cityWorlds.get('circuit')?.gates;
+      const circuit=cityWorlds.get('circuit');
+      const gates=circuit?.gates;
       if(!gates)return;
       if(!circuitRun.started && Math.hypot(current.x-previous.x,current.z-previous.z)>0.001)circuitRun.started=true;
       if(circuitRun.started)circuitRun.elapsed+=dt;
-      if(crossedCircuitGate(previous,current,gates[circuitRun.gate])){
+      if(crossedCircuitGate(previous,current,gates[circuitRun.gate],circuit.gateHalfWidth)){
         circuitRun.gate++;
         if(circuitRun.gate===gates.length){
           circuitRun.best=Math.min(circuitRun.best,circuitRun.elapsed);

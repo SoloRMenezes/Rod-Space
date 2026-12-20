@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createCircuitLayout,crossedCircuitGate,circuitScale} from '../atomic-circuit-layout.js';
+import {createCircuitLayout,crossedCircuitGate,circuitScale,circuitExpansion} from '../atomic-circuit-layout.js';
 const {pieces,route,gates,spawn,total}=createCircuitLayout();
 assert.equal(gates.length,8);
 assert.ok(total>3500 && total<4500);
@@ -16,4 +16,8 @@ for(const gate of gates){
   assert.ok(!crossedCircuitGate(shift(before),shift(after),gate));
 }
 assert.equal(circuitScale,2);
+assert.equal(circuitExpansion,1.8);
+const gate={x:0,z:0,dx:1,dz:0};
+assert.ok(crossedCircuitGate({x:-1,z:20},{x:1,z:20},gate,12*circuitExpansion));
+assert.ok(!crossedCircuitGate({x:-1,z:23},{x:1,z:23},gate,12*circuitExpansion));
 console.log('PASS: closed circuit layout and directional lap gates.');

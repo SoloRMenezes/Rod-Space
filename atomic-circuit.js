@@ -1,6 +1,6 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
-import { createCircuitLayout, circuitScale } from './atomic-circuit-layout.js';
+import { createCircuitLayout, circuitScale, circuitExpansion } from './atomic-circuit-layout.js?v=20261220-wide';
 
 const loader=new GLTFLoader();
 const asset=name=>new URL('./assets/atomic-circuit/'+name+'.glb',import.meta.url).href;
@@ -194,5 +194,19 @@ export async function makeAtomicCircuit(y) {
   ctx.beginPath();route.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](512+p.x*s,512+p.z*s));
   ctx.closePath();ctx.lineJoin='round';ctx.strokeStyle='#c9b9a2';ctx.lineWidth=44*s;ctx.stroke();
   ctx.strokeStyle='#41494d';ctx.lineWidth=24*s;ctx.stroke();
-  return {group,colliders,spawn:layout.spawn,radius,canvas,gates:layout.gates};
+  // Expand the entire footprint in the horizontal plane. The car keeps its
+  // original size, giving phone steering more room through each bend.
+  const scalePoint=p=>({...p,x:p.x*circuitExpansion,z:p.z*circuitExpansion});
+  group.scale.set(circuitExpansion,1,circuitExpansion);
+  for(const c of colliders){
+    if(c.type==='boundary')c.radius*=circuitExpansion;
+    else if(c.type==='box'){
+      for(const key of ['minX','maxX','minZ','maxZ'])c[key]*=circuitExpansion;
+    } else if(c.type==='segment'){
+      for(const key of ['ax','az','bx','bz'])c[key]*=circuitExpansion;
+      c.radius*=circuitExpansion;
+    }
+  }
+  return {group,colliders,spawn:scalePoint(layout.spawn),radius:radius*circuitExpansion,
+    canvas,gates:layout.gates.map(scalePoint),gateHalfWidth:12*circuitExpansion};
 }
