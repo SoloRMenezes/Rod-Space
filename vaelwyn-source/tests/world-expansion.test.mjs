@@ -6,7 +6,7 @@ const {basinRadius,height,surfaceHeight,roadRoutes,isSafe}=await server.ssrLoadM
 const {worldLimit,regionAt,commonModels,regions}=await server.ssrLoadModule('/src/encounters.js');
 await server.close();
 import {goblinCamp,campCaches} from '../src/goblin-camp.js';
-import {createGoblinAsset} from '../src/goblin-model.js';
+import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
 
 test('roads reach the outer world in every direction',()=>{
@@ -39,11 +39,14 @@ test('camp is outside the ward and has distinct valid loot',()=>{
   }
   assert.ok(commonModels.goblin && regions.goblins.common.includes('goblin'));
 });
-test('goblin clips bind to named joints',()=>{
-  const {scene,animations}=createGoblinAsset();
-  const mixer=new THREE.AnimationMixer(scene);
-  for(const clip of animations) {
-    for(const track of clip.tracks)assert.ok(scene.getObjectByName(track.name.split('.')[0]));
-    mixer.clipAction(clip).play();mixer.update(.1);mixer.stopAllAction();
+test('goblin and chief use skinned KayKit rigs compatible with shared animation names',()=>{
+  for(const name of ['OrcRaider','OrcBrute']) {
+    const data=readFileSync(new URL('../public/packs/kaykit-characters/'+name+'.glb',import.meta.url));
+    const length=data.readUInt32LE(12);
+    const gltf=JSON.parse(data.subarray(20,20+length).toString());
+    const joints=gltf.skins[0].joints.map(i=>gltf.nodes[i].name);
+    for(const joint of ['root','hips','spine','upperarm.l','upperarm.r','upperleg.l','upperleg.r'])
+      assert.ok(joints.includes(joint),name+' missing '+joint);
+    assert.ok(gltf.meshes.some(m=>m.primitives.some(p=>p.attributes.JOINTS_0!==undefined)));
   }
 });

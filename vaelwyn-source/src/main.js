@@ -2,7 +2,7 @@ import {playerSpeed,runAnimationRate} from './movement-speed.js';
 import {clampCameraPitch,orbitOffset} from './camera-orbit.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
-import { createGoblinAsset } from './goblin-model.js';
+import { loadGoblinAssets } from './goblin-model.js';
 import { outfitPath, animationPath, headPath } from './kaykit-packs.js';
 import { gameplayClip, animationPlayback } from './animation-options.js';
 import * as THREE from 'three';
@@ -263,7 +263,7 @@ function spawnElites() {
       if(hostiles.some(h=>h.elite===elite.id) || (eliteCooldowns.get(elite.id)||0)>encounterTime)continue;
       if(elite.id==='gulk') {
         if(Math.hypot(position.x-goblinCamp.x,position.z-goblinCamp.z)<65)
-          spawnHostile(goblinCamp.x+5,goblinCamp.z+2,'goblin',{...elite,asset:encounterAssets.goblin},region);
+          spawnHostile(goblinCamp.x+5,goblinCamp.z+2,'goblin',{...elite,asset:encounterAssets.goblinChief},region);
         continue;
       }
       // Fixed lairs along each region's centre line.
@@ -1145,7 +1145,7 @@ async function init() {
       playerAssets[id]=asset;
     });
     Object.assign(encounterAssets,{
-      goblin:createGoblinAsset(),skeleton:skeletonAsset,boneRogue:playerAssets.Bone_Rogue,boneMage:playerAssets.Bone_Mage,
+      ...await loadGoblinAssets(clips),skeleton:skeletonAsset,boneRogue:playerAssets.Bone_Rogue,boneMage:playerAssets.Bone_Mage,
       boneWarrior:playerAssets.Bone_Warrior,rogue:playerAssets.Rogue,knight:playerAssets.Knight,mage:playerAssets.Mage
     });
     campEffects=createCampEffects(scene,groundY);

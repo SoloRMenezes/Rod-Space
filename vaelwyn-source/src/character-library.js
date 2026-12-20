@@ -18,7 +18,7 @@ async function loadOrcTexture(model) {
     }
   });
 }
-async function loadModel(name) {
+export async function loadModel(name) {
   if(!pending.has(name)) {
     const url=import.meta.env.BASE_URL+'packs/kaykit-characters/'+encodeURIComponent(name)+'.glb';
     pending.set(name,loader.loadAsync(url).catch(error=>{pending.delete(name);throw error;}));
