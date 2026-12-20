@@ -1,4 +1,4 @@
-import { buildGoblinCamp, goblinCamp, campCaches } from './goblin-camp.js';
+import { buildGoblinCamp, goblinCamp, campModels } from './goblin-camp.js';
 import { dungeonPropPath } from './kaykit-packs.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -191,7 +191,8 @@ export async function makeWorld(scene) {
   const paths=[
     ...Object.entries(names).map(([key,name])=>[key,'medieval/'+name]),
     ...Object.entries(forestNames).map(([key,name])=>[key,'forest/'+name]),
-    ...Object.entries(dungeonProps).map(([key,name])=>[key,null,name])
+    ...Object.entries(dungeonProps).map(([key,name])=>[key,null,name]),
+    ...Object.entries(campModels).map(([key,name])=>['camp_'+key,null,name])
   ];
   await Promise.all(paths.map(async ([key,path,prop])=>{
     const gltf=await loader.loadAsync(prop?dungeonPropPath(prop):import.meta.env.BASE_URL+'assets/'+path+'.gltf');
@@ -202,12 +203,13 @@ export async function makeWorld(scene) {
     obj.position.set(-center.x,-box.min.y,-center.z);
     normalized.add(obj);
     normalized.scale.setScalar(1/size.y);
+    normalized.userData.size=size.clone().divideScalar(size.y);
     normalized.updateMatrixWorld(true);
     models[key]=normalized;
   }));
-  const collisions=[],batches=new Map(),parts={};
+  const collisions=[],batches=new Map(),parts={},modelSizes={};
   for(const [key,model] of Object.entries(models)) {
-    model.updateMatrixWorld(true);parts[key]=[];
+    model.updateMatrixWorld(true);parts[key]=[];modelSizes[key]=model.userData.size;
     model.traverse(o=>{if(o.isMesh)parts[key].push({geometry:o.geometry,material:o.material,matrix:o.matrixWorld.clone()});});
   }
   function emit(geometry,material,matrix) {
@@ -294,10 +296,16 @@ export async function makeWorld(scene) {
       place('grass',x,z,.2+rand()*.45,rand()*Math.PI*2);
     }
   }
-  buildGoblinCamp(emit,(x,z,r)=>collisions.push({x,z,r}),surfaceHeight);
-  for(const [i,{x,z}] of campCaches.entries())place('chest',x,z,.85,[.2,-.7,1.5][i],.55);
-  for(const [key,x,z,h] of [['barrel',-221,35,1.1],['crate',-199,34,.9],['pot',-212,48,.7],['crate',-219,32,.8]])
-    place(key,x,z,h,.5);
+  function placeCamp(key,x,z,dimensions,angle=0,elevation=0,tilt=0,pitch=0) {
+    const name='camp_'+key,size=modelSizes[name];
+    const scale=new THREE.Vector3(...dimensions).divide(size);
+    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,angle,tilt,'YXZ'));
+    const transform=new THREE.Matrix4().compose(
+      new THREE.Vector3(x,surfaceHeight(x,z)+elevation,z),q,scale);
+    for(const part of parts[name])
+      emit(part.geometry,part.material,new THREE.Matrix4().multiplyMatrices(transform,part.matrix));
+  }
+  buildGoblinCamp(placeCamp,(x,z,r)=>collisions.push({x,z,r}),surfaceHeight);
   const occlusion=createCameraOcclusion(group);
   for(const batch of batches.values()) {
     const instances=new THREE.InstancedMesh(batch.geometry,batch.material,batch.matrices.length);

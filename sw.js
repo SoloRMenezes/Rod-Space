@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-goblins');
-const SHELL = 'rod-shell-goblins-9c5394b82352d672';
+importScripts('./offline-catalog.js?v=20261220-kitcamp');
+const SHELL = 'rod-shell-kitcamp-7822aa3693324667';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

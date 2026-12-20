@@ -1,3 +1,4 @@
+import { targetedCampCache } from './camp-interaction.js';
 import {playerSpeed,runAnimationRate} from './movement-speed.js';
 import {clampCameraPitch,orbitOffset} from './camera-orbit.js';
 import { ensureCharacterSkin } from './character-library.js';
@@ -102,7 +103,7 @@ function setMouseLocked(locked) {
 if(nativeMouse) {
   window.__vaelwynNativeMouse={
     state(locked) { setMouseLocked(locked); },
-    failed() { toast('Mouse lock is unavailable. Use right-click drag to look.'); },
+    failed() { toast('Mouse lock is unavailable. Use left-click drag to look.'); },
     move(dx,dy) { if(mouseLocked && playing && !paused && !inventory.open && !grimoire.open)look(dx,dy); }
   };
 }
@@ -878,7 +879,10 @@ $('reset').addEventListener('click',()=>{
 spellButtons.forEach(button=>button.addEventListener('click',()=>castSpell(button.dataset.spell)));
 $('close-inventory').addEventListener('click',closeInventory);
 function nearbyCampCache() {
-  return campCaches.find(c=>!lootedCaches.has(c.id) && Math.hypot(position.x-c.x,position.z-c.z)<2.2);
+  if(!world)return null;
+  camera.updateMatrixWorld();
+  aimRay.setFromCamera(mouseLocked?new THREE.Vector2(0,0):cursorAim,camera);
+  return targetedCampCache(campCaches,lootedCaches,position,aimRay.ray,groundY);
 }
 function searchCampCache() {
   const cache=nearbyCampCache();
@@ -893,7 +897,7 @@ function searchCampCache() {
 }
 function updateCampPrompt() {
   const prompt=$('prompt'),near=playing && !paused && !entry && !inventory.open && !grimoire.open && !!nearbyCampCache();
-  prompt.textContent=near?'E · Search supplies':'';
+  prompt.textContent=near?'Right-click · Search supplies':'';
   prompt.classList.toggle('visible',near);
 }
 document.addEventListener('keydown',e=>{
@@ -935,9 +939,8 @@ document.addEventListener('keydown',e=>{
   }
   if(e.code==='KeyE' || e.code==='KeyQ') {
     e.preventDefault();if(e.repeat)return;
-    if(e.code==='KeyE') {
-      if(!searchCampCache())openInventory();
-    } else inventory.drop();
+    if(e.code==='KeyE')openInventory();
+    else inventory.drop();
     return;
   }
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code))e.preventDefault();
@@ -984,7 +987,7 @@ function requestMouse() {
   const failed=()=>{
     if(!lockPending)return;
     lockPending=false;
-    if(playing && !paused)toast('Mouse lock was blocked. Use right-click drag to look.');
+    if(playing && !paused)toast('Mouse lock was blocked. Use left-click drag to look.');
   };
   try {
     if(!renderer.domElement.requestPointerLock){failed();return;}
@@ -1005,7 +1008,7 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('pointerlockerror',()=>{
   if(!lockPending)return;
   lockPending=false;
-  if(playing && !paused)toast('Mouse lock was blocked. Use right-click drag to look.');
+  if(playing && !paused)toast('Mouse lock was blocked. Use left-click drag to look.');
 });
 function look(dx,dy) {
   const sensitivity=.003*settings.sensitivity/100;
@@ -1014,10 +1017,16 @@ function look(dx,dy) {
 }
 let lookPointer=null,lastLookX=0,lastLookY=0;
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+renderer.domElement.addEventListener('mousedown',e=>{
+  if(e.button!==2 || !playing || paused || entry || inventory.open || grimoire.open)return;
+  e.preventDefault();
+  if(!mouseLocked)updateCursorAim(e);
+  searchCampCache();
+});
 renderer.domElement.addEventListener('pointerdown',e=>{
   if(!playing || paused || inventory.open || mouseLocked)return;
   updateCursorAim(e);
-  if(e.pointerType==='mouse' && e.button!==0 && e.button!==2)return;
+  if(e.pointerType==='mouse' && e.button!==0)return;
   lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
   renderer.domElement.setPointerCapture(e.pointerId);
 });
