@@ -1,3 +1,4 @@
+import { createTouchControls } from './touch-controls.js';
 import { readSlots,writeSlots,makeSlot,defaultAppearance } from './save-slots.js';
 import { createSaveSelector } from './save-selector.js';
 import { createVillageNpcs, targetVillager, routePosition } from './village-npcs.js';
@@ -199,12 +200,12 @@ function updateVillageNpcs(dt) {
 function nearbyVillager() {
   if(!world)return null;
   camera.updateMatrixWorld();
-  aimRay.setFromCamera(mouseLocked?new THREE.Vector2(0,0):cursorAim,camera);
+  aimRay.setFromCamera(mouseLocked||touchControls.enabled?new THREE.Vector2(0,0):cursorAim,camera);
   return targetVillager(villageNpcs,position,aimRay.ray,groundY);
 }
 function talkToVillager() {
   const npc=nearbyVillager();if(!npc)return false;
-  talkingNpc=npc;keys.clear();releaseMouse();
+  talkingNpc=npc;keys.clear();touchControls.reset();releaseMouse();
   $('villager-name').textContent=npc.def.name;
   $('villager-role').textContent=npc.def.role;
   $('villager-line').textContent=npc.def.line;
@@ -521,12 +522,14 @@ function updateDrops() {
 function updatePlayer(dt) {
   let forward=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
   let side=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);
+  forward+=touchControls.vector.forward;side+=touchControls.vector.side;
+  const length=Math.hypot(forward,side);
+  if(length>1){forward/=length;side/=length;}
   const moving=!!(forward||side||dashTime>0);
-  if(forward||side){const length=Math.hypot(forward,side);forward/=length;side/=length;}
   const swimming=lakeRadius(position.x,position.z)<.94;
   const shifting=keys.has('ShiftLeft')||keys.has('ShiftRight');
   shiftTime=shifting && !admin.flight?shiftTime+dt:0;
-  const running=!admin.flight && shifting && shiftTime>.22;
+  const running=!admin.flight && (touchControls.running || shifting && shiftTime>.22);
   const speed=admin.flight ? admin.speed :
     playerSpeed({dashing:dashTime>0,running,swimming,bonus:inventory.stats().speed});
   const dashing=dashTime>0;
@@ -601,7 +604,7 @@ function setZoom(value) {
   zoom=Math.max(0,Math.min(12,value));
   const wasFirstPerson=firstPerson;
   firstPerson=zoom<1.2;
-  if(firstPerson && !wasFirstPerson)requestMouse();
+  if(firstPerson && !wasFirstPerson && !touchControls.enabled)requestMouse();
   if(!firstPerson)lastThirdZoom=zoom;
   if(player)player.visible=!firstPerson;
 }
@@ -664,7 +667,7 @@ function getBlinkAim() {
     };
   }
   camera.updateMatrixWorld();
-  aimRay.setFromCamera(mouseLocked ? new THREE.Vector2(0,0) : cursorAim,camera);
+  aimRay.setFromCamera(mouseLocked || touchControls.enabled ? new THREE.Vector2(0,0) : cursorAim,camera);
   world.floor.updateWorldMatrix(true,true);
   const hit=aimRay.intersectObject(world.floor,true)[0];
   if(hit) {
@@ -817,6 +820,7 @@ function showPauseMain() {
 }
 function pause() {
   if(!playing || paused)return;
+  touchControls.reset();
   if(admin.open){admin.open=false;adminDialog.close();keys.clear();}
   if(entry)finishEntry(false);
   if(inventory.open)inventory.hide();
@@ -924,6 +928,7 @@ bindSettings(()=>{
 });
 function openInventory() {
   if(!playing || paused || inventory.open || !playerActor)return;
+  touchControls.reset();
   keys.clear();releaseMouse();inventory.show(playerActor);
   applyEquipment(inventory.preview?.model);
 }
@@ -991,7 +996,7 @@ $('close-inventory').addEventListener('click',closeInventory);
 function nearbyCampCache() {
   if(!world)return null;
   camera.updateMatrixWorld();
-  aimRay.setFromCamera(mouseLocked?new THREE.Vector2(0,0):cursorAim,camera);
+  aimRay.setFromCamera(mouseLocked||touchControls.enabled?new THREE.Vector2(0,0):cursorAim,camera);
   return targetedCampCache(campCaches,lootedCaches,position,aimRay.ray,groundY);
 }
 function searchCampCache() {
@@ -1008,7 +1013,8 @@ function searchCampCache() {
 function updateCampPrompt() {
   const prompt=$('prompt'),active=playing && !paused && !entry && !inventory.open && !grimoire.open && !talkingNpc;
   const npc=active?nearbyVillager():null,cache=active && !npc?nearbyCampCache():null;
-  prompt.textContent=npc?'Right-click · Talk to '+npc.def.name:cache?'Right-click · Search supplies':'';
+  const use=touchControls.enabled?'Use':'Right-click';
+  prompt.textContent=npc?use+' · Talk to '+npc.def.name:cache?use+' · Search supplies':'';
   prompt.classList.toggle('visible',!!(npc||cache));
 }
 const adminDialog=$('admin-panel');
@@ -1136,18 +1142,7 @@ document.addEventListener('keydown',e=>{
   if(admin.flight && ['ShiftLeft','ShiftRight','Space'].includes(e.code)){e.preventDefault();return;}
   if(e.code==='ShiftLeft' || e.code==='ShiftRight') {
     shiftTime=0;
-    if(dashCooldown<=0 && deathTime===null) {
-      let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
-      let side=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);
-      if(!f && !side)f=1;
-      const length=Math.hypot(f,side);f/=length;side/=length;
-      dashX=-Math.sin(yaw)*f+Math.cos(yaw)*side;
-      dashZ=-Math.cos(yaw)*f-Math.sin(yaw)*side;
-      // Choose the dodge relative to the body before it turns into the movement.
-      dashClip=dodgeDirection(player.rotation.y,dashX,dashZ);
-      dashTime=.19;dashCooldown=.55;
-      dashEffects.trigger(position,dashX,dashZ);
-    }
+    triggerDash();
   }
   if(e.code==='Escape')pause();
   if(e.code==='Space' && grounded){vertical=6.2;grounded=false;}
@@ -1155,6 +1150,18 @@ document.addEventListener('keydown',e=>{
   if(e.code==='KeyF')setZoom(firstPerson?lastThirdZoom:0);
   if(/^Digit[1-9]$/.test(e.code))inventory.select(Number(e.code.slice(5))-1);
 });
+function triggerDash() {
+  if(!playing || paused || inventory.open || grimoire.open || admin.open || deathTime!==null || dashCooldown>0)return;
+  let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)+touchControls.vector.forward;
+  let side=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+touchControls.vector.side;
+  if(!f && !side)f=1;
+  const length=Math.hypot(f,side);f/=length;side/=length;
+  dashX=-Math.sin(yaw)*f+Math.cos(yaw)*side;
+  dashZ=-Math.cos(yaw)*f-Math.sin(yaw)*side;
+  dashClip=dodgeDirection(player.rotation.y,dashX,dashZ);
+  dashTime=.19;dashCooldown=.55;
+  dashEffects.trigger(position,dashX,dashZ);
+}
 document.addEventListener('keyup',e=>{
   keys.delete(e.code);
   if(castHeldKey===e.code)castHeldKey=null;
@@ -1170,6 +1177,7 @@ function releaseMouse() {
   }
 }
 function requestMouse() {
+  if(touchControls.enabled)return;
   if(!playing || paused || inventory.open || grimoire.open || admin.open || entry || mouseLocked)return;
   lockPending=true;
   if(nativeMouse) {
@@ -1220,7 +1228,7 @@ renderer.domElement.addEventListener('mousedown',e=>{
   if(!talkToVillager())searchCampCache();
 });
 renderer.domElement.addEventListener('pointerdown',e=>{
-  if(!playing || paused || inventory.open || mouseLocked || firstPerson)return;
+  if(!playing || paused || inventory.open || mouseLocked || firstPerson && !touchControls.enabled)return;
   updateCursorAim(e);
   if(e.pointerType==='mouse' && e.button!==0)return;
   lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
@@ -1235,7 +1243,8 @@ function updateCursorAim(e) {
 renderer.domElement.addEventListener('pointermove',e=>{
   if(!mouseLocked)updateCursorAim(e);
   if(mouseLocked || e.pointerId!==lookPointer || !playing || paused || inventory.open)return;
-  look(e.clientX-lastLookX,e.clientY-lastLookY);
+  const gain=e.pointerType==='touch'?1.7:1;
+  look((e.clientX-lastLookX)*gain,(e.clientY-lastLookY)*gain);
   lastLookX=e.clientX;lastLookY=e.clientY;
 });
 document.addEventListener('mousemove',e=>{
@@ -1256,7 +1265,7 @@ window.addEventListener('resize',()=>{
 let nativeMouseMode='inactive';
 function syncMouseMode() {
   const active=playing && !paused && !entry && !inventory.open && !grimoire.open && !admin.open && !talkingNpc;
-  const mode=mouseLockMode(active,firstPerson);
+  const mode=touchControls.enabled?'inactive':mouseLockMode(active,firstPerson);
   $('mouse-lock-hint').hidden=mode!=='required' || mouseLocked;
   if(nativeMouse && mode!==nativeMouseMode) {
     nativeMouseMode=mode;
@@ -1271,7 +1280,7 @@ function frame() {
   if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   updateEntry(performance.now());
-  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !admin.open && !talkingNpc && (!firstPerson || mouseLocked)) {
+  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !admin.open && !talkingNpc && (!firstPerson || mouseLocked || touchControls.enabled)) {
     if(!admin.frozen)dayPhase=(dayPhase+realDt/cycleSeconds)%1;
     const zoomDirection=(keys.has('KeyO')?1:0)-(keys.has('KeyI')?1:0);
     if(zoomDirection)setZoom(zoom+zoomDirection*dt*12);
@@ -1379,5 +1388,23 @@ async function init() {
     console.error(error);setLabel($('play'),'Could not load the valley. Reload to retry.');
   }
 }
+const touchControls=createTouchControls(action=>{
+  if(!playing || paused || entry || inventory.open || grimoire.open || admin.open || talkingNpc)return;
+  if(action==='jump' && grounded){vertical=6.2;grounded=false;}
+  if(action==='dash')triggerDash();
+  if(action==='use' && !talkToVillager() && !searchCampCache())toast('Nothing in reach.');
+  if(action==='inventory')openInventory();
+  if(action==='grimoire'){touchControls.reset();grimoire.show();}
+  if(action==='camera')setZoom(firstPerson?lastThirdZoom:0);
+  if(action==='pause')pause();
+});
+document.getElementById('hotbar').addEventListener('click',e=>{
+  if(!touchControls.enabled)return;
+  const button=e.target.closest('.item-slot');
+  if(button) {
+    const index=[...button.parentElement.children].indexOf(button);
+    if(index>=0){inventory.select(index);inventory.render();}
+  }
+});
 frame();init();
 

@@ -3,7 +3,7 @@
 <head>
     <link rel="stylesheet" href="/src/style.css">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
 </head>
@@ -51,6 +51,21 @@
       <div id="aim-reticle" hidden aria-hidden="true"></div>
       <button id="mouse-lock-hint" hidden>Click to lock mouse · F for third person</button>
       <button id="admin-hud" type="button" title="Admin commands (−)">Admin</button>
+      <div id="touch-controls" hidden aria-label="Touch controls">
+        <div class="touch-stick" aria-label="Movement joystick"><i></i></div>
+        <div class="touch-actions">
+          <button type="button" data-action="jump">Jump</button>
+          <button type="button" data-action="dash">Dash</button>
+          <button type="button" data-action="run" aria-pressed="false">Run</button>
+          <button type="button" data-action="use">Use</button>
+          <button type="button" data-action="inventory">Bag</button>
+          <button type="button" data-action="grimoire">Spells</button>
+        </div>
+        <div class="touch-utilities">
+          <button type="button" data-action="camera">View</button>
+          <button type="button" data-action="pause">Pause</button>
+        </div>
+      </div>
       <div id="prompt"></div><div id="toast" role="status"></div>
 
     </div>
