@@ -11,7 +11,7 @@ export const outfits = [
 ];
 
 export { classes, selectedSkin } from './character-catalogue.js';
-import { selectedSkin, raceModel } from './character-catalogue.js';
+import { selectedSkin, raceModel, headgearCoversHair } from './character-catalogue.js';
 
 const prefix='limbcopy_';
 const clipCache=new WeakMap();
@@ -408,7 +408,7 @@ function humanClassFace(scene,assets,saved,model) {
     if(/_(ArmLeft|ArmRight|LegLeft|LegRight)$/.test(o.name))tintSkin(o,colour);
   });
   const socket=new THREE.Group();socket.name='custom-face';socket.position.y=-.11;
-  headBone.add(socket);addFaceParts(socket,assets,saved);
+  headBone.add(socket);addFaceParts(socket,assets,saved,headgearCoversHair(saved));
 }
 export function composeAppearance(assets, appearance) {
   const saved=withAppearanceDefaults(appearance),skin=selectedSkin(saved);
@@ -501,7 +501,7 @@ export function composeAppearance(assets, appearance) {
         part.position.y-=.703711;
         socket.add(part);
       });
-    } else addFaceParts(socket,assets,skellyFace?{...choice,type:'skelly'}:choice,hooded);
+    } else addFaceParts(socket,assets,skellyFace?{...choice,type:'skelly'}:choice,hooded||headgearCoversHair(saved));
   }
   if(replaceArms) {
     const donor=clone((skellyFace?assets.Bone_Minion:assets.Ranger).scene);

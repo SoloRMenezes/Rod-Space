@@ -13,6 +13,10 @@ export const races=[
     {id:'rogue',label:'Rogue skull',model:'Skeleton_Rogue'},
     {id:'warrior',label:'Warrior skull',model:'Skeleton_Warrior'}]}
 ];
+// Full headgear hides scalp hair while equipped. The hairstyle remains saved.
+export function headgearCoversHair(choice={}) {
+  return !!choice.showHat && ['Rogue','Paladin','Knight'].includes(choice.classId);
+}
 export function raceModel(choice={}) {
   const race=races.find(r=>r.id===choice.race);
   return race?.variants?.find(v=>v.id===choice.raceVariant)?.model||race?.model;
