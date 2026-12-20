@@ -50,6 +50,7 @@ export function gameplayClip(state,choices) {
 }
 
 export function animationPlayback(state) {
+  if(state.startsWith('Dodge_'))return 'once';
   if(state==='Spellcast_Hold'||state==='Spellcast_Raise_Hold'||state==='Death_Pose')return 'hold';
   if(['Spellcast','Spellcast_Raise','Death','Melee_Attack','Melee_1H_Attack','Melee_2H_Attack','Work'].includes(state))return 'once';
   return 'loop';

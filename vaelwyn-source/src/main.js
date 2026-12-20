@@ -2,6 +2,7 @@ import { outfitPath, animationPath, headPath } from './kaykit-packs.js';
 import { gameplayClip, animationPlayback } from './animation-options.js';
 import * as THREE from 'three';
 import { createSky } from './sky.js';
+import { createDashEffects } from './dash-fx.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe, ridgeRadius, roadRoutes } from './world.js';
@@ -102,7 +103,8 @@ if(nativeMouse) {
 
 let entry=null,cameraPull=1,hudEntranceTimer;
 let zoom=6.2,lastThirdZoom=6.2;
-let dashTime=0,shiftTime=0,dashX=0,dashZ=-1,dashCooldown=0;
+let dashTime=0,shiftTime=0,dashX=0,dashZ=-1,dashCooldown=0,dashClip='Dodge_Forward';
+const dashEffects=createDashEffects(scene,groundY);
 let yaw=-.22,pitch=.1,vertical=0,jumpY=0,grounded=true;
 let health=100,mana=100,castTime=0,damageCooldown=0;
 let barrierTime=0,lanternTime=0;
@@ -152,8 +154,11 @@ function animateActor(actor,name,dt) {
     } else {
       next.setLoop(THREE.LoopRepeat,Infinity);next.clampWhenFinished=false;
     }
-    next.fadeIn(.18).play();
-    if(actor.action) actor.action.fadeOut(.18);
+    const dodge=name.startsWith('Dodge_');
+    const fade=(dodge || actor.name?.startsWith('Dodge_')) ? .055 : .18;
+    next.setEffectiveTimeScale(dodge?actor.clips[clipName].duration/.19:1);
+    next.fadeIn(fade).play();
+    if(actor.action) actor.action.fadeOut(fade);
     actor.action=next; actor.name=name;actor.clipName=clipName;
   }
   actor.animation.update(dt);
@@ -479,7 +484,8 @@ function updatePlayer(dt) {
   }
   const running=shifting && shiftTime>.22;
   const casting=castHeldKey && keys.has(castHeldKey)?'Spellcast_Hold':castTime>0?'Spellcast':null;
-  animateActor(playerActor,casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
+  animateActor(playerActor,dashing?dashClip:casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
+  dashEffects.update(dt,position,dashX,dashZ,dashing);
   player.visible=!firstPerson;
   const safe=isSafe(position.x,position.z);
   if(safe!==updatePlayer.lastSafe){
@@ -707,7 +713,7 @@ function resetJourney() {
   position.set(-1,groundY(-1,23),23);yaw=-.22;pitch=.1;health=mana=100;
   dayPhase=.25;wasNight=false;respawnTimer=0;lastRegion=null;eliteTimer=2;
   barrierTime=lanternTime=castTime=0;deathTime=null;castHeldKey=null;
-  jumpY=vertical=0;grounded=true;player.position.copy(position);save();
+  jumpY=vertical=0;grounded=true;dashTime=0;dashEffects.clear();player.position.copy(position);save();
 }
 function showPauseMain() {
   $('pause-main').hidden=false;$('settings-panel').hidden=true;
@@ -719,7 +725,7 @@ function pause() {
   if(inventory.open)inventory.hide();
   grimoire.close();
   releaseMouse();
-  paused=true;keys.clear();dashTime=shiftTime=dashCooldown=0;save();$('hud').hidden=true;
+  paused=true;keys.clear();dashTime=shiftTime=dashCooldown=0;dashEffects.clear();save();$('hud').hidden=true;
   $('pause-screen').hidden=false;showPauseMain();
 }
 function resume() {
@@ -880,14 +886,19 @@ document.addEventListener('keydown',e=>{
   if(e.repeat)return;
   if(e.code==='ShiftLeft' || e.code==='ShiftRight') {
     shiftTime=0;
-    if(dashCooldown<=0) {
+    if(dashCooldown<=0 && deathTime===null) {
       let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
       let side=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);
       if(!f && !side)f=1;
       const length=Math.hypot(f,side);f/=length;side/=length;
       dashX=-Math.sin(yaw)*f+Math.cos(yaw)*side;
       dashZ=-Math.cos(yaw)*f-Math.sin(yaw)*side;
+      // Free camera turns the character into the dash. Locked camera strafes.
+      dashClip=mouseLocked || firstPerson
+        ? Math.abs(side)>Math.abs(f)?(side>0?'Dodge_Right':'Dodge_Left'):(f<0?'Dodge_Backward':'Dodge_Forward')
+        : 'Dodge_Forward';
       dashTime=.19;dashCooldown=.55;
+      dashEffects.trigger(position,dashX,dashZ);
     }
   }
   if(e.code==='Escape')pause();
@@ -1011,7 +1022,7 @@ function frame() {
       updatePlayer(dt);updateHostiles(dt);updatePulse(dt);updateDrops();
       mana=Math.min(100,mana+dt*(9+inventory.stats().regen));
       if(isSafe(position.x,position.z))health=Math.min(100,health+dt*8);
-      if(health<=0){deathTime=0;castHeldKey=null;keys.clear();}
+      if(health<=0){deathTime=0;castHeldKey=null;keys.clear();dashEffects.clear();}
     }
     $('health-value').textContent=Math.ceil(health);$('health-fill').style.width=health+'%';
     $('mana-value').textContent=Math.floor(mana);$('mana-fill').style.width=mana+'%';
@@ -1056,6 +1067,12 @@ async function init() {
     const clips=[],seen=new Set();
     for(const set of animationAssets)for(const clip of set.animations) {
       if(clip.name==='T-Pose'||seen.has(clip.name))continue;
+      // Movement is controlled by the game. Remove only the dodge root translation.
+      if(clip.name.startsWith('Dodge_')) {
+        const inPlace=clip.clone();
+        inPlace.tracks=inPlace.tracks.filter(track=>track.name!=='root.position');
+        seen.add(clip.name);clips.push(inPlace);continue;
+      }
       seen.add(clip.name);clips.push(clip);
     }
     for(const [alias,name] of Object.entries({Idle:'Idle_A',Spellcast_Raise:'Ranged_Magic_Raise'})) {
