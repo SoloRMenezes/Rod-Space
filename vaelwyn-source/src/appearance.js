@@ -431,8 +431,21 @@ function humanClassFace(scene,assets,saved,model) {
   scene.traverse(o=>{
     if(!o.isMesh)return;
     if(/_Head$/.test(o.name)) {
-      // The druid's antlers share a mesh with the head.
+      // The hood, face and antlers share the Druid head mesh. Keep the
+      // hood's olive swatch and antler islands while replacing the face.
       if(model==='Druid' && saved.showHat) {
+        const geometry=o.geometry.clone(),uv=geometry.attributes.uv,index=geometry.index,hood=[];
+        const vertex=i=>index?index.getX(i):i;
+        for(let i=0;i<(index?index.count:uv.count);i+=3) {
+          const ids=[vertex(i),vertex(i+1),vertex(i+2)];
+          const x=ids.reduce((sum,v)=>sum+uv.getX(v),0)/3;
+          const y=ids.reduce((sum,v)=>sum+uv.getY(v),0)/3;
+          if(x<.125 && y>.25 && y<.5)hood.push(...ids);
+        }
+        if(hood.length) {
+          const copy=o.clone(false);copy.geometry=geometry;geometry.setIndex(hood);
+          geometry.userData.ownedAppearance=true;copy.name='Druid_Hood';o.parent.add(copy);
+        } else geometry.dispose();
         const indices=meshPieces(o).filter(p=>p.maxY>2.3 && (p.minX<-.6 || p.maxX>.6)).flatMap(p=>p.indices);
         if(indices.length) {
           const antlers=o.clone(false);antlers.geometry=o.geometry.clone();antlers.geometry.setIndex(indices);

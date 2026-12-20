@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-DS3Uers0.js",
-        "bytes": 623603,
-        "sha256": "171d9fb2caa40235f80f899c7e56531b9e1828566e358261472dc1d24ec86df1"
+        "path": "vaelwyn-mini/assets/appearance-BbS0mcKP.js",
+        "bytes": 624016,
+        "sha256": "0a20b000d8b7252a193d68e12f632a9e6bf8eace26aecc38de735cf3e6696c13"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16500,14 +16500,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
+        "path": "vaelwyn-mini/assets/game-CGgVRWx9.js",
+        "bytes": 108555,
+        "sha256": "30f062c8b9d424852ecb4c25fef7a4ab7151a909cbb2ef6f2e37a00d074eb892"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-CcvX-0KP.css",
         "bytes": 41870,
         "sha256": "853b2677cf679a8a79500cc7b7a585f3e1528d436d7cda7558df8082f8e6aaa6"
-      },
-      {
-        "path": "vaelwyn-mini/assets/game-D3ml2Stc.js",
-        "bytes": 108555,
-        "sha256": "5a835fa27364047466e47ba0b191bffd55db19fd09ac22ea502a85f5ecda26df"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17032,7 +17032,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 10879,
-        "sha256": "17dddf7f90c7702f8183a104ccd4f51e95590992e856469a5c4ac078532d87aa"
+        "sha256": "731c9af677a2009586e08f6e21969d7852a9a563116067dff99bdb4746aa0167"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/fbx/Rig_Medium/Rig_Medium_General.fbx",
@@ -22810,7 +22810,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 125122687,
-    "version": "233149c314d38def"
+    "bytes": 125123100,
+    "version": "a18c567dc3156e1b"
   }
 };

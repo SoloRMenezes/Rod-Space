@@ -59,7 +59,7 @@ test('main roles, removable headgear and curated part sources',async()=>{
 test('full headgear hides hair only while equipped',async()=>{
   const {headgearCoversHair}=await import('../src/character-catalogue.js');
   for(const choice of [{classId:'Rogue',skinId:'Rogue'},{classId:'Paladin',skinId:'Paladin'},
-    {classId:'Paladin',skinId:'Knight'}]) {
+    {classId:'Paladin',skinId:'Knight'},{classId:'Druid',skinId:'Druid'}]) {
     assert.equal(headgearCoversHair({...choice,showHat:true}),true);
     assert.equal(headgearCoversHair({...choice,showHat:false}),false);
   }
