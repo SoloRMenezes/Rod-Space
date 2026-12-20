@@ -85,6 +85,21 @@ const encounterAssets={},eliteCooldowns=new Map();
 let encounterTime=0,lastRegion=null,eliteTimer=2;
 let playing=false, paused=false, ready=false, firstPerson=false;
 let mouseLocked=false,unlockIntent=false,lockPending=false;
+const nativeMouse=window.webkit?.messageHandlers?.vaelwynMouse;
+function nativeMouseMessage(message) { nativeMouse?.postMessage(message); }
+function setMouseLocked(locked) {
+  mouseLocked=locked;
+  $('aim-reticle').hidden=!locked;
+  if(locked)lookPointer=null;
+}
+if(nativeMouse) {
+  window.__vaelwynNativeMouse={
+    state(locked) { setMouseLocked(locked); },
+    failed() { toast('Mouse lock is unavailable. Use right-click drag to look.'); },
+    move(dx,dy) { if(mouseLocked && playing && !paused && !inventory.open && !grimoire.open)look(dx,dy); }
+  };
+}
+
 let entry=null,cameraPull=1,hudEntranceTimer;
 let zoom=6.2,lastThirdZoom=6.2;
 let dashTime=0,shiftTime=0,dashX=0,dashZ=-1,dashCooldown=0;
@@ -825,6 +840,7 @@ document.addEventListener('keydown',e=>{
   }
   if(!playing || entry)return;
   if((e.code==='ControlLeft' || e.code==='ControlRight') && !paused && !inventory.open) {
+    if(nativeMouse)return; // macOS handles modifier changes in the host.
     if(!e.repeat) {
       if(mouseLocked || lockPending)releaseMouse();else requestMouse();
     }
@@ -886,6 +902,10 @@ document.addEventListener('keyup',e=>{
 });
 function releaseMouse() {
   lockPending=false;
+  if(nativeMouse) {
+    nativeMouseMessage({type:'unlock'});
+    setMouseLocked(false);
+  }
   if(document.pointerLockElement===renderer.domElement) {
     unlockIntent=true;document.exitPointerLock();
   }
@@ -893,30 +913,31 @@ function releaseMouse() {
 function requestMouse() {
   if(!playing || paused || inventory.open || grimoire.open || entry || mouseLocked)return;
   lockPending=true;
+  const failed=()=>{
+    if(!lockPending)return;
+    lockPending=false;
+    if(playing && !paused)toast('Mouse lock was blocked. Use right-click drag to look.');
+  };
   try {
-    const result=renderer.domElement.requestPointerLock?.();
-    if(result?.catch)result.catch(()=>{
-      if(lockPending && playing && !paused)toast('Click the world to lock the mouse.');
-    });
-    if(!renderer.domElement.requestPointerLock) {
-      lockPending=false;toast('Mouse lock is unavailable in this browser.');
-    }
-  } catch {
-    lockPending=false;toast('Click the world to lock the mouse.');
-  }
+    if(!renderer.domElement.requestPointerLock){failed();return;}
+    const result=renderer.domElement.requestPointerLock();
+    if(result?.catch)result.catch(failed);
+  } catch { failed(); }
 }
 document.addEventListener('pointerlockchange',()=>{
+  if(nativeMouse)return;
   const wasLocked=mouseLocked;
-  mouseLocked=document.pointerLockElement===renderer.domElement;
-  $('aim-reticle').hidden=!mouseLocked;
-  if(mouseLocked){lockPending=false;unlockIntent=false;lookPointer=null;}
+  setMouseLocked(document.pointerLockElement===renderer.domElement);
+  if(mouseLocked){lockPending=false;unlockIntent=false;}
   else if(wasLocked) {
     const intentional=unlockIntent;unlockIntent=false;
     if(!intentional && playing && !paused && !inventory.open)pause();
   }
 });
 document.addEventListener('pointerlockerror',()=>{
-  if(lockPending && playing && !paused)toast('Click the world to lock the mouse.');
+  if(!lockPending)return;
+  lockPending=false;
+  if(playing && !paused)toast('Mouse lock was blocked. Use right-click drag to look.');
 });
 function look(dx,dy) {
   const sensitivity=.003*settings.sensitivity/100;
@@ -929,7 +950,6 @@ renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 renderer.domElement.addEventListener('pointerdown',e=>{
   if(!playing || paused || inventory.open || mouseLocked)return;
   updateCursorAim(e);
-  if(lockPending){requestMouse();return;}
   if(e.pointerType==='mouse' && e.button!==0 && e.button!==2)return;
   lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
   renderer.domElement.setPointerCapture(e.pointerId);
@@ -947,7 +967,7 @@ renderer.domElement.addEventListener('pointermove',e=>{
   lastLookX=e.clientX;lastLookY=e.clientY;
 });
 document.addEventListener('mousemove',e=>{
-  if(mouseLocked && playing && !paused && !inventory.open)look(e.movementX,e.movementY);
+  if(!nativeMouse && mouseLocked && playing && !paused && !inventory.open)look(e.movementX,e.movementY);
 });
 for(const event of ['pointerup','pointercancel','lostpointercapture']) {
   renderer.domElement.addEventListener(event,e=>{if(e.pointerId===lookPointer)lookPointer=null;});
@@ -961,8 +981,18 @@ window.addEventListener('blur',pause);
 window.addEventListener('resize',()=>{
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
 });
+let nativeMouseActive=false;
+function syncNativeMouse() {
+  if(!nativeMouse)return;
+  const active=playing && !paused && !entry && !inventory.open && !grimoire.open;
+  if(active!==nativeMouseActive) {
+    nativeMouseActive=active;
+    nativeMouseMessage({type:'active',active});
+  }
+}
 let mapTimer=0,saveTimer=0;
 function frame() {
+  syncNativeMouse();
   requestAnimationFrame(frame);
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   updateEntry(performance.now());

@@ -198,8 +198,109 @@ private func rodSpaceTrackpadCallback(_ raw: UnsafePointer<CChar>?) {
     }
 }
 
+// WKWebView does not reliably deliver modifier key changes or pointer lock.
+private final class VaelwynMouseBridge: NSObject, WKScriptMessageHandler {
+    weak var webView: WKWebView?
+    private var monitor: Any?
+    private var active = false
+    private var locked = false
+    private var controlDown = false
+    private var dx: CGFloat = 0
+    private var dy: CGFloat = 0
+    private var flushScheduled = false
+
+    func install(on view: WKWebView) {
+        webView = view
+        monitor = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged, .keyDown]) { [weak self] event in
+            self?.handle(event)
+            return event
+        }
+    }
+
+    private func isGame(_ view: WKWebView) -> Bool {
+        guard let url = view.url else { return false }
+        return url.scheme == "http" && url.host == "127.0.0.1" &&
+            url.port == Int(appPort) && url.path.hasPrefix("/vaelwyn-mini/")
+    }
+
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.frameInfo.isMainFrame, let view = webView, message.webView === view,
+              isGame(view), let body = message.body as? [String: Any],
+              let type = body["type"] as? String else { return }
+        if type == "active" {
+            active = body["active"] as? Bool ?? false
+            if !active { unlock() }
+        } else if type == "unlock" {
+            unlock()
+        }
+    }
+
+    private func handle(_ event: NSEvent) {
+        guard let view = webView, view.window?.isKeyWindow == true, isGame(view) else { return }
+        if event.type == .flagsChanged && (event.keyCode == 59 || event.keyCode == 62) {
+            let down = event.modifierFlags.contains(.control)
+            defer { controlDown = down }
+            guard down && !controlDown && active &&
+                event.modifierFlags.intersection([.command, .option, .shift]).isEmpty else { return }
+            if locked { unlock() } else { lock() }
+        } else if event.type == .keyDown && event.keyCode == 53 && locked {
+            unlock()
+        } else if locked && [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged].contains(event.type) {
+            dx += event.deltaX
+            dy += event.deltaY
+            if !flushScheduled {
+                flushScheduled = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(8)) { [weak self] in
+                    guard let self = self else { return }
+                    self.flushScheduled = false
+                    let x = self.dx, y = self.dy
+                    self.dx = 0
+                    self.dy = 0
+                    if self.locked && (x != 0 || y != 0) {
+                        self.webView?.evaluateJavaScript("window.__vaelwynNativeMouse?.move(\(x),\(y))", completionHandler: nil)
+                    }
+                }
+            }
+        }
+    }
+
+    private func lock() {
+        guard !locked else { return }
+        guard CGAssociateMouseAndMouseCursorPosition(0) == .success else {
+            webView?.evaluateJavaScript("window.__vaelwynNativeMouse?.failed()", completionHandler: nil)
+            return
+        }
+        locked = true
+        NSCursor.hide()
+        webView?.evaluateJavaScript("window.__vaelwynNativeMouse?.state(true)", completionHandler: nil)
+    }
+
+    private func unlock() {
+        guard locked else { return }
+        locked = false
+        dx = 0
+        dy = 0
+        CGAssociateMouseAndMouseCursorPosition(1)
+        NSCursor.unhide()
+        webView?.evaluateJavaScript("window.__vaelwynNativeMouse?.state(false)", completionHandler: nil)
+    }
+
+    func deactivate() {
+        active = false
+        controlDown = false
+        unlock()
+    }
+
+    func stop() {
+        deactivate()
+        if let monitor = monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+    }
+}
+
 private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private var windows: [NSWindow] = []
+    private var mouseBridges: [ObjectIdentifier: VaelwynMouseBridge] = [:]
     private var server: LocalServer!
     private weak var mouseLockedWebView: WKWebView?
     private var mouseMoveMonitor: Any?
@@ -270,7 +371,11 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
             WKUserScript(source: Self.macAppBootstrap,
                          injectionTime: .atDocumentStart, forMainFrameOnly: false)
         )
+        let mouseBridge = VaelwynMouseBridge()
+        configuration.userContentController.removeScriptMessageHandler(forName: "vaelwynMouse")
+        configuration.userContentController.add(mouseBridge, name: "vaelwynMouse")
         let webView = WKWebView(frame: .zero, configuration: configuration)
+        mouseBridge.install(on: webView)
         webView.navigationDelegate = self
         webView.uiDelegate = self
 
@@ -282,6 +387,8 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
         )
         window.title = "Rod Space"
         window.minSize = NSSize(width: 760, height: 520)
+        window.acceptsMouseMovedEvents = true
+        mouseBridges[ObjectIdentifier(window)] = mouseBridge
         window.contentView = webView
         window.delegate = self
         window.isReleasedWhenClosed = false
@@ -391,11 +498,27 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
         webView.evaluateJavaScript(script, completionHandler: nil)
     }
 
+    func windowDidResignKey(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow else { return }
+        mouseBridges[ObjectIdentifier(window)]?.deactivate()
+        if let view = window.contentView as? WKWebView, mouseLockedWebView === view {
+            setMouseLocked(false, for: nil)
+        }
+    }
+
+    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+        if let window = webView.window {
+            mouseBridges[ObjectIdentifier(window)]?.deactivate()
+        }
+        if mouseLockedWebView === webView { setMouseLocked(false, for: nil) }
+    }
+
     func windowWillClose(_ notification: Notification) {
         guard let closed = notification.object as? NSWindow else { return }
         if let webView = closed.contentView as? WKWebView, mouseLockedWebView === webView {
             setMouseLocked(false, for: nil)
         }
+        mouseBridges.removeValue(forKey: ObjectIdentifier(closed))?.stop()
         windows.removeAll { $0 === closed }
     }
 
@@ -425,7 +548,9 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
               origin.host == "127.0.0.1",
               origin.port == Int(appPort),
               frame.isMainFrame,
-              ["/tennis/camera.html", "/beat-saber/play.html"].contains(frame.request.url?.path ?? ""),
+              ["/tennis/camera.html", "/beat-saber/play.html",
+               "/pulse-kit/index.html", "/small-magic/index.html",
+               "/pushup/index.html"].contains(frame.request.url?.path ?? ""),
               type == .camera else {
             decisionHandler(.deny)
             return
