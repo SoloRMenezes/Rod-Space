@@ -16500,14 +16500,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
+        "path": "vaelwyn-mini/assets/game-BE3Qms3V.js",
+        "bytes": 87597,
+        "sha256": "057f3751030ab407fbbb87572ab64b016b966611fd787a7f886fa6ab4e6c5c58"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-BFqB8Xh2.css",
         "bytes": 39707,
         "sha256": "89c76b772d7d28716cf6c88f1a8a5aa27696cec25cd83f48a3562f89913310b3"
-      },
-      {
-        "path": "vaelwyn-mini/assets/game-ml1kPYtU.js",
-        "bytes": 87495,
-        "sha256": "1997507cf29d26398875a387556cd94a646f3b85e7748d67fd4dc06051ee80b3"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17032,7 +17032,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 10614,
-        "sha256": "e1912ba4e9b063f5945a9ffe6969b4325c2776cc7eb2090c8b11f054c2aa6966"
+        "sha256": "b06b96af420bf576889eb7cc72f60d180038c5d83264ab4c85331e292a4ca2df"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/fbx/Rig_Medium/Rig_Medium_General.fbx",
@@ -22475,7 +22475,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 96347728,
-    "version": "d586c81406bd4145"
+    "bytes": 96347830,
+    "version": "5cf02a4ec7150a45"
   }
 };

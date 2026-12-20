@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 
-const radius=5.5;
-const corridorRadius=3.2;
+const corridorRadius=1.6;
 const refreshDistance=.45;
 
 // Keep the normal world opaque. A small second batch draws only the nearby
@@ -42,18 +41,20 @@ export function createCameraOcclusion(parent) {
         uniform float occlusionEnabled;
       `+shader.fragmentShader;
       const test=`
-        float occlusionDistance = distance(vOcclusionWorld.xz, occlusionCentre.xz);
-        float occlusionHeight = vOcclusionWorld.y - occlusionCentre.y;
-        vec3 sightStart = occlusionCentre + vec3(0.0, 1.6, 0.0);
+        // Only fade the cone from the player toward the camera. Scenery
+        // ahead of the player must stay opaque, including tall canopies.
+        vec3 sightStart = occlusionCentre + vec3(0.0, 1.1, 0.0);
         vec3 sightLine = occlusionCamera - sightStart;
-        float sightT = clamp(dot(vOcclusionWorld - sightStart, sightLine) /
-          max(dot(sightLine, sightLine), 0.0001), 0.0, 1.0);
-        float sightDistance = distance(vOcclusionWorld, sightStart + sightLine * sightT);
-        float sightRadius = mix(3.2, 2.4, sightT);
-        float overheadFade = (1.0 - smoothstep(4.35, 5.5, occlusionDistance)) *
-          smoothstep(1.25, 2.15, occlusionHeight);
-        float sightFade = 1.0 - smoothstep(sightRadius - 0.8, sightRadius, sightDistance);
-        float occlusionFade = max(overheadFade, sightFade);
+        vec2 cameraSide = occlusionCamera.xz - occlusionCentre.xz;
+        float sideDepth = dot(vOcclusionWorld.xz - occlusionCentre.xz, cameraSide) /
+          max(length(cameraSide), 0.0001);
+        float sightT = dot(vOcclusionWorld - sightStart, sightLine) /
+          max(dot(sightLine, sightLine), 0.0001);
+        float sightRadius = mix(1.45, 0.3, clamp(sightT, 0.0, 1.0));
+        float sightDistance = distance(vOcclusionWorld, sightStart + sightLine * clamp(sightT, 0.0, 1.0));
+        float sightFade = 1.0 - smoothstep(sightRadius * 0.65, sightRadius, sightDistance);
+        float occlusionFade = sightFade * smoothstep(0.0, 0.6, sideDepth) *
+          smoothstep(0.0, 0.06, sightT) * (1.0 - smoothstep(1.0, 1.08, sightT));
         bool inOcclusion = occlusionEnabled > 0.5 && occlusionFade > 0.0;
       `;
       shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
@@ -110,9 +111,8 @@ export function createCameraOcclusion(parent) {
         // Include objects along the entire camera path, even low walls near the lens.
         const t=Math.max(0,Math.min(1,(dx*sx+dz*sz)/Math.max(segmentLength,.0001)));
         const lineX=dx-sx*t,lineZ=dz-sz*t,margin=b.r+refreshDistance;
-        const nearPlayer=dx*dx+dz*dz<=(radius+margin)**2 && b.y+b.r>=position.y+1.25-refreshDistance;
         const nearSight=lineX*lineX+lineZ*lineZ<=(corridorRadius+margin)**2;
-        if(!nearPlayer && !nearSight)continue;
+        if(!nearSight)continue;
         matrix.copy(matrices[i]);overlay.setMatrixAt(count++,matrix);
       }
       overlay.count=count;overlay.visible=count>0;

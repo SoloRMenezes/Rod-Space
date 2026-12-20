@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-ctrlmouse');
-const SHELL = 'rod-shell-ctrlmouse-d586c81406bd4145';
+importScripts('./offline-catalog.js?v=20261220-cameraocclusion');
+const SHELL = 'rod-shell-cameraocclusion-5cf02a4ec7150a45';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
