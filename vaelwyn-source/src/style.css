@@ -666,3 +666,15 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 
 #mouse-lock-hint{position:absolute;left:50%;top:60%;transform:translateX(-50%);
   color:#f5efdc;background:#20372d;border:1px solid #d7b26e;border-radius:5px;padding:10px 15px;cursor:pointer}
+
+#admin-panel{color:#f5efdc;background:#21342b;border:1px solid #aa925f;border-radius:6px;width:min(470px,94vw);padding:20px;box-shadow:0 12px 50px #101a16aa}
+#admin-panel::backdrop{background:#10201766}
+.admin-content{display:grid;gap:12px}
+.admin-content header,.admin-row,#admin-command-form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-content header{justify-content:space-between}
+.admin-content h2{font:500 27px Georgia,serif;color:#e3c88a;margin:0}
+.admin-content p{font-size:12px;color:#d4c7a6;margin:0;line-height:1.5}
+.admin-content button,.admin-content select,.admin-content input:not([type=range]){font:inherit;color:inherit;background:#304739;border:1px solid #907c54;border-radius:4px;padding:7px 10px}
+.admin-content button:hover{background:#405643}
+.admin-content label{display:flex;align-items:center;gap:7px;font-size:13px}
+#admin-count{width:62px}#admin-command{width:185px}

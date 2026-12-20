@@ -1,3 +1,4 @@
+import {adminEntities,parseAdminCommand} from './admin-commands.js';
 import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
 import {playerSpeed,runAnimationRate} from './movement-speed.js';
@@ -88,6 +89,7 @@ let world, player, skeletonAsset, campEffects;
 const encounterAssets={},eliteCooldowns=new Map();
 let encounterTime=0,lastRegion=null,eliteTimer=2;
 let playing=false, paused=false, ready=false, firstPerson=false;
+const admin={open:false,flight:false,speed:22,frozen:false};
 let mouseLocked=false,unlockIntent=false,lockPending=false;
 const nativeMouse=window.webkit?.messageHandlers?.vaelwynMouse;
 function nativeMouseMessage(message) { nativeMouse?.postMessage(message); }
@@ -199,9 +201,9 @@ function wardLine() {
   const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x9ee5d8,transparent:true,opacity:.38,side:THREE.DoubleSide,depthWrite:false}));
   scene.add(m);
 }
-function spawnHostile(x,z,model,elite=null,region=regionAt(x,z)) {
-  if(!region || isSafe(x,z) || !canMove(x,z) || regionAt(x,z)!==region ||
-    Math.hypot(x-position.x,z-position.z)<20 ||
+function spawnHostile(x,z,model,elite=null,region=regionAt(x,z),adminSpawn=false) {
+  if(!region || !canMove(x,z) || (!adminSpawn && (isSafe(x,z) || regionAt(x,z)!==region ||
+    Math.hypot(x-position.x,z-position.z)<20)) ||
     hostiles.some(h=>Math.hypot(h.root.position.x-x,h.root.position.z-z)<2.4))return false;
   const stats=elite||commonModels[model],asset=elite?.asset||encounterAssets[model];
   if(!stats || !asset)return false;
@@ -222,7 +224,7 @@ function spawnHostile(x,z,model,elite=null,region=regionAt(x,z)) {
   bar.add(back,fill);bar.visible=false;scene.add(bar);
   hostiles.push({actor,root,bar,fill,health:stats.hp,maxHealth:stats.hp,damage:stats.damage,
     speed:stats.speed,elite:elite?.id,region,announced:false,origin:new THREE.Vector2(x,z),
-    alert:0,wardWait:0,phase:rand()*6.28});
+    adminSpawn,alert:adminSpawn?9:0,wardWait:0,phase:rand()*6.28});
   return true;
 }
 function removeHostile(h,killed=false) {
@@ -316,7 +318,7 @@ function updateHostiles(dt) {
     } else if(h.alert>0 && distance>(playerSafe ? .05 : 1.5)) {
       const dx=(position.x-p.x)/distance,dz=(position.z-p.z)/distance;
       const nx=p.x+dx*dt*h.speed,nz=p.z+dz*dt*h.speed;
-      const blockedByWard=wardMargin(nx,nz)<1;
+      const blockedByWard=!h.adminSpawn && wardMargin(nx,nz)<1;
       if(blockedByWard) {
         // Approach the edge without stepping into the protected area.
         let lo=0,hi=1;
@@ -331,8 +333,8 @@ function updateHostiles(dt) {
         if(!playerSafe)h.alert=0;
       } else {
         const oldX=p.x,oldZ=p.z;
-        if(canPatrol(nx,p.z))p.x=nx;
-        if(canPatrol(p.x,nz))p.z=nz;
+        if(h.adminSpawn?canMove(nx,p.z):canPatrol(nx,p.z))p.x=nx;
+        if(h.adminSpawn?canMove(p.x,nz):canPatrol(p.x,nz))p.z=nz;
         moving=p.x!==oldX || p.z!==oldZ;
         waiting=playerSafe && !moving;
       }
@@ -345,8 +347,8 @@ function updateHostiles(dt) {
         const step=Math.min(d,dt*1.6);
         const nx=p.x+(x-p.x)/d*step,nz=p.z+(z-p.z)/d*step;
         const oldX=p.x,oldZ=p.z;
-        if(canPatrol(nx,p.z))p.x=nx;
-        if(canPatrol(p.x,nz))p.z=nz;
+        if(h.adminSpawn?canMove(nx,p.z):canPatrol(nx,p.z))p.x=nx;
+        if(h.adminSpawn?canMove(p.x,nz):canPatrol(p.x,nz))p.z=nz;
         moving=p.x!==oldX || p.z!==oldZ;
         if(moving)h.root.rotation.y=Math.atan2(p.x-oldX,p.z-oldZ);
       }
@@ -355,7 +357,7 @@ function updateHostiles(dt) {
       h.wardWait+=dt;
       if(h.wardWait>=60){h.alert=0;h.wardWait=0;}
     }
-    if(isSafe(p.x,p.z)) {
+    if(!h.adminSpawn && isSafe(p.x,p.z)) {
       dissolve(h);removeHostile(h);hostiles.splice(i,1);
       if(distance<15) toast('The ward dissolved a hostile creature.');
       continue;
@@ -481,22 +483,30 @@ function updatePlayer(dt) {
   const shifting=keys.has('ShiftLeft')||keys.has('ShiftRight');
   shiftTime=shifting?shiftTime+dt:0;
   const running=shifting && shiftTime>.22;
-  const speed=playerSpeed({dashing:dashTime>0,running,swimming,bonus:inventory.stats().speed});
+  const speed=admin.flight ? admin.speed*(shifting?3:1) :
+    playerSpeed({dashing:dashTime>0,running,swimming,bonus:inventory.stats().speed});
   const dashing=dashTime>0;
   dashTime=Math.max(0,dashTime-dt);
   dashCooldown=Math.max(0,dashCooldown-dt);
   const dx=(dashing?dashX:-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed*dt;
   const dz=(dashing?dashZ:-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed*dt;
   const oldX=position.x,oldZ=position.z;
-  if(canMove(position.x+dx,position.z)) position.x+=dx;
-  if(canMove(position.x,position.z+dz)) position.z+=dz;
+  const travel=admin.flight?(x,z)=>basinRadius(x,z)<worldLimit:canMove;
+  if(travel(position.x+dx,position.z)) position.x+=dx;
+  if(travel(position.x,position.z+dz)) position.z+=dz;
   const ground=groundY(position.x,position.z);
+  if(admin.flight) {
+    const rise=(keys.has('Space')?1:0)-(keys.has('KeyC')?1:0);
+    position.y=Math.max(ground,Math.min(500,position.y+rise*speed*dt));
+    jumpY=position.y-ground;vertical=0;grounded=false;
+  } else {
   if(keys.has('Space') && grounded) {vertical=6.2;grounded=false;}
   if(!grounded || jumpY>0) {
     vertical-=17*dt;jumpY+=vertical*dt;
     if(jumpY<=0){jumpY=0;vertical=0;grounded=true;}
   }
   position.y=ground+jumpY;
+  }
   player.position.copy(position);
   // Keep the last actual travel direction, including when a wall blocks movement.
   const travelledX=position.x-oldX,travelledZ=position.z-oldZ;
@@ -759,6 +769,7 @@ function showPauseMain() {
 }
 function pause() {
   if(!playing || paused)return;
+  if(admin.open){admin.open=false;adminDialog.close();keys.clear();}
   if(entry)finishEntry(false);
   if(inventory.open)inventory.hide();
   grimoire.close();
@@ -772,7 +783,8 @@ function resume() {
   if(firstPerson)requestMouse();
 }
 function quitToMenu() {
-  save();paused=false;playing=false;keys.clear();
+  save();paused=false;playing=false;keys.clear();admin.flight=false;admin.frozen=false;
+  jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);
   $('pause-screen').hidden=true;$('hud').hidden=true;$('menu').hidden=false;
   setLabel($('play'),'Continue journey');$('reset').hidden=false;player.visible=false;
 }
@@ -901,11 +913,80 @@ function updateCampPrompt() {
   prompt.textContent=near?'Right-click · Search supplies':'';
   prompt.classList.toggle('visible',near);
 }
+const adminDialog=$('admin-panel');
+function refreshAdmin() {
+  $('admin-fly').textContent='Flight: '+(admin.flight?'on':'off');
+  $('admin-fly').setAttribute('aria-pressed',String(admin.flight));
+  $('admin-freeze').textContent=admin.frozen?'Resume time':'Freeze time';
+  $('admin-speed').value=admin.speed;$('admin-speed-value').textContent=admin.speed;
+  const hour=(dayPhase*24+6)%24;
+  $('admin-time').value=hour;
+  $('admin-time-value').textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');
+}
+function toggleAdmin() {
+  if(admin.open) {
+    admin.open=false;adminDialog.close();keys.clear();syncMouseMode();
+    if(firstPerson)requestMouse();
+  } else if(playing && !paused && !entry && !inventory.open && !grimoire.open) {
+    admin.open=true;keys.clear();releaseMouse();syncMouseMode();
+    refreshAdmin();adminDialog.showModal();$('admin-close').focus();
+  }
+}
+function runAdmin(command) {
+  try {
+    const c=parseAdminCommand(command);
+    if(c.name==='fly') {
+      admin.flight=!admin.flight;
+      if(!admin.flight){jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);player.position.copy(position);}
+      else {vertical=0;grounded=false;}
+    } else if(c.name==='speed')admin.speed=c.value;
+    else if(c.name==='time')dayPhase=((c.value-6)/24%1+1)%1;
+    else if(c.name==='freeze')admin.frozen=!admin.frozen;
+    else if(c.name==='heal'){health=100;mana=100;deathTime=null;}
+    else if(c.name==='clear') {
+      for(let i=hostiles.length-1;i>=0;i--)if(hostiles[i].adminSpawn) {
+        const h=hostiles[i];scene.remove(h.root,h.bar);h.actor.animation.stopAllAction();hostiles.splice(i,1);
+      }
+    } else if(c.name==='spawn') {
+      if(hostiles.filter(h=>h.adminSpawn).length+c.count>64)throw new Error('Maximum 64 admin entities.');
+      const eliteEntry=Object.entries(regions).flatMap(([region,data])=>data.elites.map(elite=>({region,elite})))
+        .find(({elite})=>elite.id===c.entity);
+      const elite=eliteEntry?.elite;
+      const stats=elite?{...elite,asset:encounterAssets[elite.id==='gulk'?'goblinChief':elite.model]}:null;
+      let count=0;
+      for(let i=0;i<100 && count<c.count;i++) {
+        const angle=i*2.39996-yaw,dist=4+Math.sqrt(i)*1.2;
+        const x=position.x+Math.sin(angle)*dist,z=position.z-Math.cos(angle)*dist;
+        if(basinRadius(x,z)<worldLimit && spawnHostile(x,z,elite?.model||c.entity,stats,eliteEntry?.region||regionAt(x,z)||'goblins',true))count++;
+      }
+      $('admin-status').textContent='Spawned '+count+' '+c.entity+'.';refreshAdmin();return;
+    }
+    $('admin-status').textContent='Done · '+c.name;refreshAdmin();
+  } catch(error){$('admin-status').textContent=error.message;}
+}
+for(const entity of adminEntities) {
+  const option=document.createElement('option');option.value=entity;option.textContent=entity;$('admin-entity').append(option);
+}
+$('admin-close').onclick=toggleAdmin;
+adminDialog.addEventListener('cancel',e=>{e.preventDefault();toggleAdmin();});
+$('admin-fly').onclick=()=>runAdmin('fly');
+$('admin-freeze').onclick=()=>runAdmin('freeze');
+$('admin-clear').onclick=()=>runAdmin('clear');
+$('admin-heal').onclick=()=>runAdmin('heal');
+$('admin-speed').oninput=e=>runAdmin('speed '+e.target.value);
+$('admin-time').oninput=e=>runAdmin('time '+e.target.value);
+$('admin-spawn').onclick=()=>runAdmin('spawn '+$('admin-entity').value+' '+$('admin-count').value);
+$('admin-command-form').onsubmit=e=>{e.preventDefault();runAdmin($('admin-command').value);$('admin-command').select();};
 document.addEventListener('keydown',e=>{
   if(titleSettingsOpen) {
     if(e.code==='Escape' && !e.repeat){e.preventDefault();closeSettings();}
     return;
   }
+  if((e.code==='Minus' || e.code==='NumpadSubtract') && playing && !entry && !paused && !inventory.open && !grimoire.open && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if(admin.open && e.target===$('admin-command'))return;
+    e.preventDefault();if(!e.repeat)toggleAdmin();return;
+  }
+  if(admin.open)return;
   if(!playing || entry)return;
   if((e.code==='ControlLeft' || e.code==='ControlRight') && !paused && !inventory.open) {
     if(nativeMouse)return; // macOS handles modifier changes in the host.
@@ -948,6 +1029,7 @@ document.addEventListener('keydown',e=>{
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code))e.preventDefault();
   keys.add(e.code);
   if(e.repeat)return;
+  if(admin.flight && ['ShiftLeft','ShiftRight','Space','KeyC'].includes(e.code)){e.preventDefault();return;}
   if(e.code==='ShiftLeft' || e.code==='ShiftRight') {
     shiftTime=0;
     if(dashCooldown<=0 && deathTime===null) {
@@ -984,7 +1066,7 @@ function releaseMouse() {
   }
 }
 function requestMouse() {
-  if(!playing || paused || inventory.open || grimoire.open || entry || mouseLocked)return;
+  if(!playing || paused || inventory.open || grimoire.open || admin.open || entry || mouseLocked)return;
   lockPending=true;
   if(nativeMouse) {
     nativeMouseMessage({type:'lock'});
@@ -1069,7 +1151,7 @@ window.addEventListener('resize',()=>{
 });
 let nativeMouseMode='inactive';
 function syncMouseMode() {
-  const active=playing && !paused && !entry && !inventory.open && !grimoire.open;
+  const active=playing && !paused && !entry && !inventory.open && !grimoire.open && !admin.open;
   const mode=mouseLockMode(active,firstPerson);
   $('mouse-lock-hint').hidden=mode!=='required' || mouseLocked;
   if(nativeMouse && mode!==nativeMouseMode) {
@@ -1085,8 +1167,8 @@ function frame() {
   if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   updateEntry(performance.now());
-  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && (!firstPerson || mouseLocked)) {
-    dayPhase=(dayPhase+realDt/cycleSeconds)%1;
+  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !admin.open && (!firstPerson || mouseLocked)) {
+    if(!admin.frozen)dayPhase=(dayPhase+realDt/cycleSeconds)%1;
     const zoomDirection=(keys.has('KeyO')?1:0)-(keys.has('KeyI')?1:0);
     if(zoomDirection)setZoom(zoom+zoomDirection*dt*12);
     damageCooldown=Math.max(0,damageCooldown-dt);
