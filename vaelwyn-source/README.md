@@ -76,4 +76,4 @@ Sources
 
 ## Sky credits
 
-The layered sky shader in `src/sky.js` is adapted from [Godot Skies by Binbun](https://binbun3d.itch.io/godot-skies), released under CC0. Cloud and star noise textures are generated locally.
+The sky uses the [Godot Skies by Binbun](https://binbun3d.itch.io/godot-skies) CC0 source shader ported to Three.js. Original Godot resources and Godot-exported noise textures are bundled in `public/packs/godot-skies/`. The free source does not include the paid full presets.

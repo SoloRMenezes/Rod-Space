@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-CM39zPrH.js",
-        "bytes": 621955,
-        "sha256": "90f70b62aa2ccbd20165c64a9d04412e7ced43442d5f58c0af62daa7f568078f"
+        "path": "vaelwyn-mini/assets/appearance-BE3mmbIU.js",
+        "bytes": 621911,
+        "sha256": "16280dd2caa291a310bd6f1b91032f74ecd559b743c5e47719a93ad834ef3fe1"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16505,9 +16505,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "c30cd573d6bf128de0a115428f38c58bd0cd7133a961658363e8086644a4af1b"
       },
       {
-        "path": "vaelwyn-mini/assets/game-vernlGHF.js",
-        "bytes": 104761,
-        "sha256": "f1299ed1463b6fe6f9c4e9ddde2332152957af3114cb7434270cb52f6281e92f"
+        "path": "vaelwyn-mini/assets/game-SngKYzbM.js",
+        "bytes": 104781,
+        "sha256": "f911e266923a27a364286a7e1680a7bfd470637a5110689d1792bfe502b63910"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17032,7 +17032,107 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 10972,
-        "sha256": "cca6bb119445d6a55d469629ffca8e1eee6c4576d6bcf6ec3f0a6036b4ecab26"
+        "sha256": "60d61464c59a799f6dfcf7108acb42569c83b84abf2a05e60dca65f6abed7259"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/README.md",
+        "bytes": 708,
+        "sha256": "1b3bf5b138acda060f987bc50db3317a394d48d4f08f194e76959070dc4a176f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/export.gd",
+        "bytes": 637,
+        "sha256": "04ab50340fb092788d7b47e985d65a2a63186bb0b66ea6cc1ca2d9096a7b3e1a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/shader/main.gdshader",
+        "bytes": 4779,
+        "sha256": "20e74f26c4d638e5117f96ee47cfca9f296b8ace2ba5cde3b0f0ad16d094396e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/shader/main.gdshader.uid",
+        "bytes": 19,
+        "sha256": "c446f705e4de04e5cebf7db556b4bf47e8139d9eb135cd1a5c8623597976c303"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/shader/util/triplanar.gdshaderinc",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/shader/util/triplanar.gdshaderinc.uid",
+        "bytes": 20,
+        "sha256": "711fb64df060702d406c51fbea05e0d8a7ba698acfe0e11c153301e7dae5f432"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/textures/clouds/clouds_01.tres",
+        "bytes": 397,
+        "sha256": "b30ab84aa00fb16cb21eb1aec0d8d2647763c066589525a0b9c782a49cdb07e4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/textures/clouds/clouds_02.tres",
+        "bytes": 401,
+        "sha256": "bf77268301c67fc90bee684b3fe6b00fd5d9208e1e70ffefb66f950bcff4a9b5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/textures/clouds/clouds_03.tres",
+        "bytes": 263,
+        "sha256": "6c6d09eabef551571d8658fe1c3239bb29cb7566e09268c2b493e15486d161f8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/textures/clouds/clouds_04.tres",
+        "bytes": 307,
+        "sha256": "42c50fe9f351c7c4bc32930078fea22204faed0353b686c16577e405592e3f03"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/textures/clouds/clouds_05.tres",
+        "bytes": 241,
+        "sha256": "75282531364e807100588d3ebdb6c363a65ad6a15efd3eadfe4c44f30d419e1e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/textures/clouds/clouds_06.tres",
+        "bytes": 230,
+        "sha256": "cd25fd60d7893841ebd8a045d60c752d10e8e5d5d6cf62540aa33141cb7c080e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/source/textures/clouds/clouds_07.tres",
+        "bytes": 251,
+        "sha256": "3c2a417861b4685cedbd6253e54a92c92005c0d516df8eb95ee77ff58f35d2d6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/textures/clouds_01.png",
+        "bytes": 738245,
+        "sha256": "fdba98a01a3e18fc98f4393c05b4b4b21f94b9090bf746896c531895209ce2b0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/textures/clouds_02.png",
+        "bytes": 589940,
+        "sha256": "1efdca4366e26861bdddcac149c3fa6ebd1ad9f116bdbdc630386da1aa98c7b8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/textures/clouds_03.png",
+        "bytes": 88229,
+        "sha256": "4f2e624fed95863c08ba0705382cd427029680e1d5c290e5e86697d57abca29d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/textures/clouds_04.png",
+        "bytes": 312052,
+        "sha256": "ce45d7b8f0e2fb712d5e001532a126f9573f1dd9ea5f3141026012ee55ec6400"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/textures/clouds_05.png",
+        "bytes": 92000,
+        "sha256": "6921cc6ff432ba4b4c8c9c87a97d4c188486ee17a4c34db684b94a42e6eda6b0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/textures/clouds_06.png",
+        "bytes": 130425,
+        "sha256": "127bef4e2c16b70c7a17f22e190290339c11c97aa1241ee168de5dc2277526c8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-skies/textures/clouds_07.png",
+        "bytes": 165632,
+        "sha256": "845ca0e1c25ecabba0e59db8b405a63383441bf5d57518566034679c2224f097"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/fbx/Rig_Medium/Rig_Medium_General.fbx",
@@ -22810,7 +22910,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 125117525,
-    "version": "cb5bbb124c7cdbc2"
+    "bytes": 127242277,
+    "version": "46e454d7999332e5"
   }
 };

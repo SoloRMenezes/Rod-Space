@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-mouselock');
-const SHELL = 'rod-shell-mouselock-cb5bbb124c7cdbc2';
+importScripts('./offline-catalog.js?v=20261220-godotskies');
+const SHELL = 'rod-shell-godotskies-46e454d7999332e5';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

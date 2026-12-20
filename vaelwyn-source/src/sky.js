@@ -1,87 +1,79 @@
 import * as THREE from 'three';
 
-// Adapted from Binbun's Godot Skies (CC0).
-// https://binbun3d.itch.io/godot-skies
-function noiseTexture(seed,stars=false) {
-  const size=256,data=new Uint8Array(size*size*4);
-  function hash(x,y,n) {
-    let v=Math.imul(x+seed,374761393)^Math.imul(y+17,668265263)^Math.imul(n,1274126177);
-    v=Math.imul(v^(v>>>13),1274126177);
-    return ((v^(v>>>16))>>>0)/4294967295;
-  }
-  function noise(x,y,n) {
-    const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
-    const u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
-    const h=(a,b)=>hash((a+n)%n,(b+n)%n,n);
-    return THREE.MathUtils.lerp(THREE.MathUtils.lerp(h(ix,iy),h(ix+1,iy),u),
-      THREE.MathUtils.lerp(h(ix,iy+1),h(ix+1,iy+1),u),v);
-  }
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++) {
-    let value;
-    if(stars)value=hash(x,y,size)>.992 ? .5+hash(y,x,size)*.5 : 0;
-    else {
-      value=0;let weight=0;
-      for(let n=4,a=1;n<=64;n*=2,a*=.5) {
-        value+=noise(x/size*n,y/size*n,n)*a;weight+=a;
-      }
-      value=THREE.MathUtils.clamp((value/weight-.5)*1.8+.5,0,1);
-    }
-    const i=(y*size+x)*4,c=Math.round(value*255);
-    data[i]=data[i+1]=data[i+2]=c;data[i+3]=255;
-  }
-  const texture=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);
-  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
-  texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipMapLinearFilter;
-  texture.generateMipmaps=true;texture.needsUpdate=true;
-  return texture;
-}
-
+// Godot Skies by Binbun, CC0. Shader port of the bundled source/main.gdshader.
+// Godot exported the original NoiseTexture2D resources to the PNGs below.
 export function createSky() {
-  const uniforms={
-    top:{value:new THREE.Color()},horizon:{value:new THREE.Color()},
-    sunDir:{value:new THREE.Vector3()},altitude:{value:1},time:{value:0},
-    cloudA:{value:noiseTexture(41)},cloudB:{value:noiseTexture(137)},stars:{value:noiseTexture(91,true)}
+  const loader = new THREE.TextureLoader();
+  const noise = n => {
+    const texture = loader.load(`${import.meta.env.BASE_URL}packs/godot-skies/textures/clouds_${String(n).padStart(2, '0')}.png`);
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    return texture;
   };
-  return new THREE.Mesh(new THREE.SphereGeometry(420,32,20),new THREE.ShaderMaterial({
-    side:THREE.BackSide,depthWrite:false,uniforms,
-    vertexShader:`
-      varying vec3 v;
-      void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
+  const uniforms = {
+    sunDir: { value: new THREE.Vector3(0, 1, 0) },
+    time: { value: 0 },
+    cloud1: { value: noise(1) }, cloud2: { value: noise(2) },
+    night1: { value: noise(4) }, night2: { value: noise(3) }
+  };
+  return new THREE.Mesh(new THREE.SphereGeometry(420, 32, 20), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, uniforms,
+    vertexShader: `
+      varying vec3 eyeDir;
+      void main() {
+        eyeDir = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
     `,
-    fragmentShader:`
-      uniform vec3 top,horizon,sunDir;
-      uniform float altitude,time;
-      uniform sampler2D cloudA,cloudB,stars;
-      varying vec3 v;
-      void main(){
-        vec3 ray=normalize(v);
-        vec3 col=mix(horizon,top,smoothstep(-0.02,0.65,ray.y));
-        float daylight=smoothstep(-0.16,0.22,altitude);
-        float night=1.0-smoothstep(-0.25,0.02,altitude);
-        float above=smoothstep(0.015,0.22,ray.y);
-        vec2 plane=ray.xz/max(ray.y,0.025);
-        vec2 wind=vec2(0.0018,0.0007)*time;
-        vec2 uv=plane*0.20+wind;
-        float h1=pow(clamp((texture2D(cloudA,uv).r-0.42)/0.58,0.0,1.0),1.25);
-        float h2=pow(clamp((texture2D(cloudB,uv+vec2(0.31,0.17)-wind*0.5).r-0.38)/0.62,0.0,1.0),1.25);
-        h1=texture2D(cloudA,uv+ray.xz*h1*0.08).r;
-        float clouds=clamp((h1-0.42)/0.58,0.0,1.0)*mix(0.5,1.0,h2);
-        clouds=pow(clouds,0.8)*above;
-        float sunset=(1.0-smoothstep(0.05,0.55,abs(altitude)))*daylight;
-        vec3 cloudColour=mix(vec3(0.22,0.28,0.40),vec3(0.92,0.94,0.92),daylight);
-        cloudColour=mix(cloudColour,vec3(1.0,0.63,0.36),sunset*0.65);
-        col=mix(col,cloudColour,clouds*0.85);
-        vec2 starUv=vec2(atan(ray.z,ray.x)/6.2831853+0.5,asin(clamp(ray.y,-1.0,1.0))/3.1415927+0.5);
-        float star=texture2D(stars,starUv*vec2(4.0,2.0)).r;
-        col+=vec3(0.75,0.84,1.0)*star*night*above*(1.0-clouds);
-        float d=distance(ray,sunDir);
-        float sunDisc=1.0-smoothstep(0.026,0.031,d);
-        float sunGlow=exp(-d*12.0)*0.45;
-        col+=vec3(1.0,0.74,0.38)*(sunDisc*2.0+sunGlow)*smoothstep(-0.08,0.04,sunDir.y)*(1.0-clouds);
-        float md=distance(ray,-sunDir);
-        float moonDisc=1.0-smoothstep(0.022,0.026,md);
-        col+=vec3(0.65,0.76,1.0)*(moonDisc*1.5+exp(-md*18.0)*0.22)*night*(1.0-clouds);
-        gl_FragColor=vec4(col,1.0);
+    fragmentShader: `
+      uniform vec3 sunDir;
+      uniform float time;
+      uniform sampler2D cloud1, cloud2, night1, night2;
+      varying vec3 eyeDir;
+      float cloudHeight(sampler2D tex, vec2 uv) {
+        float height = texture2D(tex, uv).r;
+        return pow(clamp((height - (1.0 - 0.7)) / 0.7, 0.0, 1.0), 2.0);
+      }
+      void main() {
+        vec3 eye = normalize(eyeDir);
+        float t = 1.0 / (abs(eye.y) < 0.0001 ? 0.0001 : eye.y);
+        float blend = sunDir.y;
+        float cloudValue = 0.0;
+        if (t >= 0.0) {
+          vec3 wind = vec3(0.5, 0.0, 0.5) * time * 0.1;
+          vec3 tiling = vec3(1.0) * 0.2;
+          vec3 pos1 = eye * t * tiling + wind;
+          vec3 pos2 = eye * t * tiling + wind * 0.5;
+          float h1 = cloudHeight(cloud1, pos1.xz);
+          float h2 = cloudHeight(cloud2, pos2.xz);
+          pos1 += eye * h1 * 2.0 * 0.1;
+          pos2 += eye * h2 * 2.0 * 0.1;
+          h1 = cloudHeight(cloud1, pos1.xz);
+          h2 = cloudHeight(cloud2, pos2.xz);
+          cloudValue = min(h1, h1 * h2) * smoothstep(0.0, 0.2, eye.y);
+        }
+        float sunDistance = clamp(1.0 - distance(eye, sunDir) - cloudValue, 0.0, 1.0);
+        float sunDisc = smoothstep(0.95, 1.0, sunDistance);
+        vec3 sun = vec3(1.0, 0.9, 0.0) * 15.0 * max(sunDisc, pow(sunDistance, 4.0) * 0.07);
+        float moonDistance = clamp(1.0 - distance(eye, -sunDir) - pow(cloudValue, 2.0), 0.0, 1.0);
+        float moonDisc = smoothstep(0.97, 1.0, moonDistance);
+        vec3 moon = vec3(0.5, 0.55, 0.7) * 15.0 * max(moonDisc, pow(moonDistance, 8.0) * 0.07);
+        float denominator = 1.0 - abs(t) * 0.05;
+        if (abs(denominator) < 0.0001) denominator = 0.0001;
+        vec2 nightUv = (eye / denominator).xz;
+        float nightNoise = texture2D(night2, nightUv).r;
+        float stars = smoothstep(0.9, 0.95, texture2D(night1, nightUv).r);
+        stars = clamp(clamp(stars - cloudValue * 2.0, 0.0, 1.0) * clamp(-blend, 0.0, 1.0), 0.0, 1.0) + nightNoise * 0.01;
+        vec3 horizon = mix(vec3(0.9, 0.4, 0.1), vec3(0.75, 0.85, 0.85), clamp(blend, 0.0, 1.0));
+        horizon = mix(vec3(0.1, 0.15, 0.2), horizon, pow(clamp(1.0 + blend, 0.0, 1.0), 4.0));
+        vec3 nightSky = vec3(0.05, 0.10, 0.15) * (nightNoise * 0.5 + 0.5);
+        vec3 skyColor = mix(vec3(0.15, 0.2, 0.4), vec3(0.0, 0.3, 0.7), clamp(blend, 0.0, 1.0));
+        skyColor = mix(nightSky, skyColor, pow(clamp(1.0 + blend, 0.0, 1.0), 4.0));
+        vec3 sky = mix(skyColor, horizon, pow(1.0 - abs(eye.y), 2.0));
+        sky = mix(sky, vec3(0.8), pow(cloudValue, 0.8));
+        sky += stars;
+        sky = mix(sky, mix(skyColor * 0.5, horizon, eye.y + 1.0), clamp(pow(1.0 - eye.y, 2.0), 0.0, 1.0));
+        sky += (sun + moon) * clamp(pow(eye.y + 1.0, 16.0), 0.0, 1.0);
+        gl_FragColor = vec4(sky, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
