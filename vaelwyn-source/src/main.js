@@ -3,6 +3,7 @@ import { gameplayClip, animationPlayback } from './animation-options.js';
 import * as THREE from 'three';
 import { createSky } from './sky.js';
 import { createDashEffects } from './dash-fx.js';
+import { turnTowards, dodgeDirection } from './character-facing.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe, ridgeRadius, roadRoutes } from './world.js';
@@ -106,6 +107,7 @@ let zoom=6.2,lastThirdZoom=6.2;
 let dashTime=0,shiftTime=0,dashX=0,dashZ=-1,dashCooldown=0,dashClip='Dodge_Forward';
 const dashEffects=createDashEffects(scene,groundY);
 let yaw=-.22,pitch=.1,vertical=0,jumpY=0,grounded=true;
+let facingTarget=yaw+Math.PI;
 let health=100,mana=100,castTime=0,damageCooldown=0;
 let barrierTime=0,lanternTime=0;
 const position=new THREE.Vector3(-1,0,23);
@@ -174,7 +176,7 @@ function preparePlayerPose() {
     playerActor.action=action;playerActor.name='Idle';playerActor.clipName=gameplayClip('Idle',playerActor.animationChoices);
     playerActor.animation.update(0);
   }
-  player.position.copy(position);player.rotation.y=yaw+Math.PI;
+  player.position.copy(position);
   player.updateMatrixWorld(true);
 }
 function wardLine() {
@@ -467,6 +469,7 @@ function updatePlayer(dt) {
   dashCooldown=Math.max(0,dashCooldown-dt);
   const dx=(dashing?dashX:-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed*dt;
   const dz=(dashing?dashZ:-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed*dt;
+  const oldX=position.x,oldZ=position.z;
   if(canMove(position.x+dx,position.z)) position.x+=dx;
   if(canMove(position.x,position.z+dz)) position.z+=dz;
   const ground=groundY(position.x,position.z);
@@ -477,11 +480,12 @@ function updatePlayer(dt) {
   }
   position.y=ground+jumpY;
   player.position.copy(position);
-  if(mouseLocked || firstPerson) {
-    player.rotation.y=yaw+Math.PI;
-  } else if(moving && (dx || dz)) {
-    player.rotation.y=Math.atan2(dx,dz);
+  // Keep the last actual travel direction, including when a wall blocks movement.
+  const travelledX=position.x-oldX,travelledZ=position.z-oldZ;
+  if(travelledX*travelledX+travelledZ*travelledZ>1e-10) {
+    facingTarget=Math.atan2(travelledX,travelledZ);
   }
+  player.rotation.y=turnTowards(player.rotation.y,facingTarget,dt,dashing?12:9);
   const running=shifting && shiftTime>.22;
   const casting=castHeldKey && keys.has(castHeldKey)?'Spellcast_Hold':castTime>0?'Spellcast':null;
   animateActor(playerActor,dashing?dashClip:casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
@@ -688,7 +692,7 @@ function drawMap() {
 const saveKey='vaelwyn-mini-journey-v1';
 function save() {
   if(!ready)return;
-  try {localStorage.setItem(saveKey,JSON.stringify({x:position.x,z:position.z,yaw,health,mana,
+  try {localStorage.setItem(saveKey,JSON.stringify({x:position.x,z:position.z,yaw,facing:player?.rotation.y,facingTarget,health,mana,
     dayPhase,inventory:inventory.state,drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))}));} catch {}
 }
 function restore() {
@@ -697,6 +701,9 @@ function restore() {
     if(!s || !Number.isFinite(s.x) || !Number.isFinite(s.z) || basinRadius(s.x,s.z)>=worldLimit)return false;
     position.set(s.x,groundY(s.x,s.z),s.z);
     yaw=Number.isFinite(s.yaw)?s.yaw:yaw;
+    facingTarget=Number.isFinite(s.facingTarget)?s.facingTarget:
+      Number.isFinite(s.facing)?s.facing:yaw+Math.PI;
+    player.rotation.y=Number.isFinite(s.facing)?s.facing:facingTarget;
     if(Number.isFinite(s.dayPhase) && s.dayPhase>=0 && s.dayPhase<1)dayPhase=s.dayPhase;
     health=Number.isFinite(s.health)?Math.max(1,Math.min(100,s.health)):100;
     mana=Number.isFinite(s.mana)?Math.max(0,Math.min(100,s.mana)):100;
@@ -710,7 +717,7 @@ function restore() {
   } catch {return false;}
 }
 function resetJourney() {
-  position.set(-1,groundY(-1,23),23);yaw=-.22;pitch=.1;health=mana=100;
+  position.set(-1,groundY(-1,23),23);yaw=-.22;facingTarget=yaw+Math.PI;pitch=.1;health=mana=100;
   dayPhase=.25;wasNight=false;respawnTimer=0;lastRegion=null;eliteTimer=2;
   barrierTime=lanternTime=castTime=0;deathTime=null;castHeldKey=null;
   jumpY=vertical=0;grounded=true;dashTime=0;dashEffects.clear();player.position.copy(position);save();
@@ -893,10 +900,8 @@ document.addEventListener('keydown',e=>{
       const length=Math.hypot(f,side);f/=length;side/=length;
       dashX=-Math.sin(yaw)*f+Math.cos(yaw)*side;
       dashZ=-Math.cos(yaw)*f-Math.sin(yaw)*side;
-      // Free camera turns the character into the dash. Locked camera strafes.
-      dashClip=mouseLocked || firstPerson
-        ? Math.abs(side)>Math.abs(f)?(side>0?'Dodge_Right':'Dodge_Left'):(f<0?'Dodge_Backward':'Dodge_Forward')
-        : 'Dodge_Forward';
+      // Choose the dodge relative to the body before it turns into the movement.
+      dashClip=dodgeDirection(player.rotation.y,dashX,dashZ);
       dashTime=.19;dashCooldown=.55;
       dashEffects.trigger(position,dashX,dashZ);
     }
@@ -953,7 +958,6 @@ document.addEventListener('pointerlockerror',()=>{
 function look(dx,dy) {
   const sensitivity=.003*settings.sensitivity/100;
   yaw-=dx*sensitivity;
-  if(playing && player)player.rotation.y=yaw+Math.PI;
   pitch=Math.max(-.8,Math.min(1.05,pitch+dy*sensitivity*(settings.invert?-1:1)));
 }
 let lookPointer=null,lastLookX=0,lastLookY=0;
@@ -1095,6 +1099,7 @@ async function init() {
     player.add(playerActor.root);scene.add(player);
     position.y=groundY(position.x,position.z);
     const saved=restore();
+    if(!saved)player.rotation.y=facingTarget;
     applyEquipment(playerActor.root);
     preparePlayerPose();
     wardLine();drawMapBase();drawMap();
