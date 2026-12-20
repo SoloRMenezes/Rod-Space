@@ -516,6 +516,25 @@ export function composeAppearance(assets, appearance) {
     if(!boneBody && !skellyFace && /_(Arm(Left|Right)|Leg(Left|Right)|Body)$/.test(o.name))tintSkin(o,colour);
     tintCloth(o,outfit,cloth);
   });
+  if(saved.classId==='Warrior' && skin.id==='Warrior') {
+    // The frontline warrior wears plate over the barbarian's sturdy limbs.
+    const armour=[];
+    assets.Knight.scene.traverse(o=>{
+      if(o.isSkinnedMesh && /Knight_(Body|Cape)$/.test(o.name))armour.push(o);
+    });
+    if(armour.length===2) {
+      body.traverse(o=>{if(/Barbarian_(Body|BearHat)$/.test(o.name))o.visible=false;});
+      for(const source of armour) {
+        const bones=source.skeleton.bones.map(b=>body.getObjectByName(b.name));
+        if(!bones.every(Boolean))continue;
+        const copy=source.clone(false);
+        copy.bind(new THREE.Skeleton(bones,source.skeleton.boneInverses.map(m=>m.clone())),source.bindMatrix);
+        copy.name=source.name.replace('Knight_','Warrior_');
+        tintCloth(copy,'Knight',cloth);
+        body.add(copy);
+      }
+    }
+  }
   const scene=new THREE.Group();scene.add(body);
   const headBone=body.getObjectByName('head');
   if(headBone && !nativeSkeleton) {
