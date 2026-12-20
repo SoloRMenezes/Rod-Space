@@ -1,4 +1,4 @@
-import {adminEntities,parseAdminCommand} from './admin-commands.js';
+import {adminEntities,parseAdminCommand,isAdminShortcut} from './admin-commands.js';
 import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
 import {playerSpeed,runAnimationRate,flightVertical} from './movement-speed.js';
@@ -102,6 +102,7 @@ function setMouseLocked(locked) {
 if(nativeMouse) {
   window.__vaelwynNativeMouse={
     state(locked) { setMouseLocked(locked); },
+    admin() { toggleAdmin(); },
     failed() { lockPending=false;toast('Mouse lock is unavailable.'); },
     move(dx,dy) { if(mouseLocked && playing && !paused && !inventory.open && !grimoire.open)look(dx,dy); }
   };
@@ -967,6 +968,12 @@ function runAdmin(command) {
 for(const entity of adminEntities) {
   const option=document.createElement('option');option.value=entity;option.textContent=entity;$('admin-entity').append(option);
 }
+$('admin-hud').onclick=toggleAdmin;
+$('admin-pause').onclick=()=>{
+  if(!paused)return;
+  paused=false;$('pause-screen').hidden=true;$('hud').hidden=false;
+  toggleAdmin();
+};
 $('admin-close').onclick=toggleAdmin;
 adminDialog.addEventListener('cancel',e=>{e.preventDefault();toggleAdmin();});
 $('admin-fly').onclick=()=>runAdmin('fly');
@@ -982,7 +989,7 @@ document.addEventListener('keydown',e=>{
     if(e.code==='Escape' && !e.repeat){e.preventDefault();closeSettings();}
     return;
   }
-  if((e.code==='Minus' || e.code==='NumpadSubtract') && playing && !entry && !paused && !inventory.open && !grimoire.open && !e.ctrlKey && !e.metaKey && !e.altKey) {
+  if(isAdminShortcut(e) && playing && !entry && !paused && !inventory.open && !grimoire.open) {
     if(admin.open && e.target===$('admin-command'))return;
     e.preventDefault();if(!e.repeat)toggleAdmin();return;
   }

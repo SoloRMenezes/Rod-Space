@@ -213,9 +213,25 @@ private final class VaelwynMouseBridge: NSObject, WKScriptMessageHandler {
     func install(on view: WKWebView) {
         webView = view
         monitor = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged, .keyDown]) { [weak self] event in
-            self?.handle(event)
+            guard let self else { return event }
+            if self.forwardAdminKey(event) { return nil }
+            self.handle(event)
             return event
         }
+    }
+
+    // Route the shortcut before WebKit handles keyboard-layout or pointer-lock events.
+    private func forwardAdminKey(_ event: NSEvent) -> Bool {
+        guard event.type == .keyDown, active, let view = webView,
+              view.window?.isKeyWindow == true, isGame(view),
+              event.modifierFlags.intersection([.command, .option, .control]).isEmpty else { return false }
+        let minus = event.characters == "-" || event.characters == "−" ||
+            ((event.keyCode == 27 || event.keyCode == 78) && !event.modifierFlags.contains(.shift))
+        guard minus else { return false }
+        if !event.isARepeat {
+            view.evaluateJavaScript("window.__vaelwynNativeMouse?.admin()", completionHandler: nil)
+        }
+        return true
     }
 
     private func isGame(_ view: WKWebView) -> Bool {

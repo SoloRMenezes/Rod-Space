@@ -678,3 +678,5 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 .admin-content button:hover{background:#405643}
 .admin-content label{display:flex;align-items:center;gap:7px;font-size:13px}
 #admin-count{width:62px}#admin-command{width:185px}
+
+#admin-hud{position:absolute;right:25px;top:185px;pointer-events:auto;color:#f5efdc;background:#21342bcc;border:1px solid #aa925f;border-radius:4px;padding:5px 10px;font-size:12px}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseAdminCommand} from '../src/admin-commands.js';
+import {parseAdminCommand,isAdminShortcut} from '../src/admin-commands.js';
 
 test('admin commands parse controls, times and entities',()=>{
   assert.deepEqual(parseAdminCommand('/fly'),{name:'fly'});
@@ -13,4 +13,12 @@ test('admin commands parse controls, times and entities',()=>{
 test('invalid commands and unsafe counts are rejected',()=>{
   for(const command of ['speed 999','time -1','spawn unknown','spawn goblin 17','spawn goblin 0','wat'])
     assert.throws(()=>parseAdminCommand(command));
+});
+
+test('minus works with WebKit key values without stealing shortcuts or underscore',()=>{
+  assert.equal(isAdminShortcut({key:'-',code:'Unidentified'}),true);
+  assert.equal(isAdminShortcut({key:'−'}),true);
+  assert.equal(isAdminShortcut({key:'Unidentified',code:'NumpadSubtract'}),true);
+  assert.equal(isAdminShortcut({key:'_',code:'Minus',shiftKey:true}),false);
+  assert.equal(isAdminShortcut({key:'-',ctrlKey:true}),false);
 });

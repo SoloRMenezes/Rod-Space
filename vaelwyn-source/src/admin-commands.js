@@ -22,3 +22,9 @@ export function parseAdminCommand(input) {
     default: throw new Error('Commands: fly, speed, time, freeze, spawn, clear, heal.');
   }
 }
+
+export function isAdminShortcut(event) {
+  if(event.ctrlKey || event.metaKey || event.altKey)return false;
+  return event.key==='-' || event.key==='−' ||
+    ((!event.key || event.key==='Unidentified') && ['Minus','NumpadSubtract'].includes(event.code));
+}
