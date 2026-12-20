@@ -4,13 +4,14 @@ export function createTouchControls(onAction,layout='joystick') {
   const coarse=matchMedia('(pointer:coarse)');
   const root=document.getElementById('touch-controls');
   const stick=root.querySelector('.touch-stick');
+  const zone=root.querySelector('.touch-move-zone');
   const knob=stick.querySelector('i');
   const arrows=stick.querySelector('.touch-arrows');
   const lock=root.querySelector('[data-action="lock"]');
   const vector={forward:0,side:0},directions=new Map();
-  let pointer=null,running=false,enabled=false,aimLocked=false,lastForwardTap=-Infinity,runningPointer=null;
+  let pointer=null,origin=null,running=false,enabled=false,aimLocked=false,lastForwardTap=-Infinity,runningPointer=null;
   function reset() {
-    pointer=null;vector.forward=vector.side=0;knob.style.transform='';
+    pointer=null;origin=null;stick.style.left=stick.style.top='';vector.forward=vector.side=0;knob.style.transform='';
     directions.clear();stick.classList.remove('active','running');
     running=false;runningPointer=null;lastForwardTap=-Infinity;
   }
@@ -27,8 +28,8 @@ export function createTouchControls(onAction,layout='joystick') {
   }
   function move(e) {
     if(e.pointerId!==pointer)return;
-    const rect=stick.getBoundingClientRect(),radius=rect.width*.34;
-    let x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
+    const radius=stick.getBoundingClientRect().width*.34;
+    let x=e.clientX-origin.x,y=e.clientY-origin.y;
     const distance=Math.hypot(x,y);
     running=distance>=radius*.9;
     if(distance>radius){x*=radius/distance;y*=radius/distance;}
@@ -38,12 +39,16 @@ export function createTouchControls(onAction,layout='joystick') {
     knob.style.transform='translate('+x+'px,'+y+'px)';
     stick.classList.toggle('running',running);
   }
-  stick.addEventListener('pointerdown',e=>{
+  zone.addEventListener('pointerdown',e=>{
     if(layout!=='joystick' || pointer!==null)return;
-    e.preventDefault();pointer=e.pointerId;stick.setPointerCapture(pointer);
+    e.preventDefault();pointer=e.pointerId;zone.setPointerCapture(pointer);
+    origin={x:e.clientX,y:e.clientY};
+    const bounds=root.getBoundingClientRect();
+    stick.style.left=(origin.x-bounds.left)+'px';
+    stick.style.top=(origin.y-bounds.top)+'px';
     stick.classList.add('active');move(e);
   });
-  stick.addEventListener('pointermove',move);
+  zone.addEventListener('pointermove',move);
   function updateDirections() {
     let x=0,y=0;
     for(const direction of directions.values()) {
@@ -74,9 +79,9 @@ export function createTouchControls(onAction,layout='joystick') {
       updateDirections();
     });
   }
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(type,e=>{
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(type,e=>{
     if(e.pointerId===pointer){
-      pointer=null;vector.forward=vector.side=0;running=false;knob.style.transform='';
+      pointer=null;origin=null;stick.style.left=stick.style.top='';vector.forward=vector.side=0;running=false;knob.style.transform='';
       stick.classList.remove('active','running');
     }
   });

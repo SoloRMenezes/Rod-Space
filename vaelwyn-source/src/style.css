@@ -909,3 +909,29 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
   .touch-stick{bottom:calc(max(6px,env(safe-area-inset-bottom)) + 49px);width:80px}
   .touch-device .mana{width:95px}
 }
+
+/* Floating movement stays below the interactive HUD. */
+.touch-move-zone{position:absolute;left:0;bottom:0;width:33.333%;height:50%;pointer-events:auto;touch-action:none}
+#touch-controls:has(.touch-stick[data-layout=arrows]) .touch-move-zone{display:none}
+.touch-stick[data-layout=joystick]{pointer-events:none}
+.touch-stick[data-layout=joystick].active{bottom:auto;transform:translate(-50%,-50%)}
+.touch-stick[data-layout=arrows]{pointer-events:auto}
+.touch-actions,.touch-utilities,.touch-device .abilities,.touch-device #hotbar{z-index:2}
+.touch-device #hotbar .item-slot img{width:80%;height:80%}
+.touch-device #hotbar .item-slot{width:clamp(29px,8.5vh,40px);height:clamp(29px,8.5vh,40px)}
+.touch-utilities [data-action=lock]{right:auto;left:calc(50% + 28px)}
+.touch-device .map-wrap{
+  top:max(8px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+  width:clamp(64px,21vh,100px);height:clamp(64px,21vh,100px);
+}
+#touch-controls .touch-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.touch-actions svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.touch-actions span{font-size:10px;line-height:1}
+@media (orientation:landscape) and (max-height:360px){
+  .touch-actions svg{width:18px;height:18px}
+  .touch-actions span{font-size:9px}
+}
+@media (orientation:portrait) and (max-width:520px){
+  .touch-device .abilities{top:58px}
+  .touch-device .map-wrap{top:108px}
+}

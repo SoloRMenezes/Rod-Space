@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-landscapetouch');
-const SHELL = 'rod-shell-landscapetouch-0fd6d02d0373bfbf';
+importScripts('./offline-catalog.js?v=20261220-floatingjoystick');
+const SHELL = 'rod-shell-floatingjoystick-77c962d4f25a929b';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

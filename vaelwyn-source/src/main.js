@@ -1,13 +1,13 @@
 import { createTouchControls } from './touch-controls.js';
 import { readSlots,writeSlots,makeSlot,defaultAppearance } from './save-slots.js';
 import { createSaveSelector } from './save-selector.js';
-import { createVillageNpcs, targetVillager, routePosition } from './village-npcs.js';
+import {createVillageNpcs, targetVillager, routePosition, nextVillagerLine } from './village-npcs.js';
 import { loadModel } from './character-library.js';
 import {adminEntities,parseAdminCommand,isAdminShortcut} from './admin-commands.js';
 import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
 import {playerSpeed,runAnimationRate,flightVertical} from './movement-speed.js';
-import {clampCameraPitch,orbitOffset} from './camera-orbit.js';
+import {clampCameraPitch,orbitOffset,shoulderOffset} from './camera-orbit.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
 import { loadGoblinAssets } from './goblin-model.js';
@@ -16,7 +16,7 @@ import { gameplayClip, animationPlayback } from './animation-options.js';
 import * as THREE from 'three';
 import { createSky } from './sky.js';
 import { createDashEffects } from './dash-fx.js';
-import { turnTowards, dodgeDirection } from './character-facing.js';
+import { turnTowards, dodgeDirection, facingForMovement } from './character-facing.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe, ridgeRadius, roadRoutes } from './world.js';
@@ -191,6 +191,11 @@ let villageNpcs=[],villageTime=0,talkingNpc=null;
 function updateVillageNpcs(dt) {
   villageTime+=dt;
   villageNpcs.forEach((npc,i)=>{
+    if(npc===talkingNpc) {
+      npc.root.rotation.y=turnTowards(npc.root.rotation.y,
+        Math.atan2(position.x-npc.root.position.x,position.z-npc.root.position.z),dt,5);
+      animateActor(npc.actor,'Idle',dt);return;
+    }
     const route=routePosition(npc.def,villageTime,i*2.7);
     npc.root.position.set(route.x,groundY(route.x,route.z),route.z);
     npc.root.rotation.y=turnTowards(npc.root.rotation.y,route.angle,dt,5);
@@ -210,7 +215,7 @@ function talkToVillager() {
   talkingNpc=npc;keys.clear();touchControls.reset();releaseMouse();
   $('villager-name').textContent=npc.def.name;
   $('villager-role').textContent=npc.def.role;
-  $('villager-line').textContent=npc.def.line;
+  $('villager-line').textContent=nextVillagerLine(npc);
   $('villager-dialog').showModal();return true;
 }
 $('villager-dialog').addEventListener('close',()=>{
@@ -559,9 +564,8 @@ function updatePlayer(dt) {
   player.position.copy(position);
   // Keep the last actual travel direction, including when a wall blocks movement.
   const travelledX=position.x-oldX,travelledZ=position.z-oldZ;
-  if(travelledX*travelledX+travelledZ*travelledZ>1e-10) {
-    facingTarget=Math.atan2(travelledX,travelledZ);
-  }
+  facingTarget=facingForMovement(facingTarget,yaw,(mouseLocked || touchControls.aimLocked) && !firstPerson,
+    travelledX,travelledZ);
   player.rotation.y=turnTowards(player.rotation.y,facingTarget,dt,dashing?12:9);
   const casting=castHeldKey && keys.has(castHeldKey)?'Spellcast_Hold':castTime>0?'Spellcast':null;
   animateActor(playerActor,dashing?dashClip:casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
@@ -586,17 +590,18 @@ function updateCamera(dt) {
     camera.lookAt(tmp.copy(camera.position).add(dir));
   } else {
     target.copy(position);
-    const orbit=orbitOffset(zoom,pitch,cameraPull);
-    target.x-=Math.sin(yaw)*orbit.ahead;target.z-=Math.cos(yaw)*orbit.ahead;target.y+=1.7;
+    const locked=mouseLocked || touchControls.aimLocked;
+    const orbit=locked?shoulderOffset(zoom,pitch,cameraPull):orbitOffset(zoom,pitch,cameraPull);
+    target.x-=Math.sin(yaw)*orbit.ahead;target.z-=Math.cos(yaw)*orbit.ahead;target.y+=locked?1.65:1.7;
     tmp.set(Math.sin(yaw)*orbit.horizontal,orbit.height,Math.cos(yaw)*orbit.horizontal).add(position);
-    if(mouseLocked) {
-      const shoulder=settings.leftShoulder?-.85:.85;
+    if(locked) {
+      const shoulder=settings.leftShoulder?-.55:.55;
       const rightX=Math.cos(yaw)*shoulder,rightZ=-Math.sin(yaw)*shoulder;
       tmp.x+=rightX;tmp.z+=rightZ;
       target.x+=rightX;target.z+=rightZ;
     }
     tmp.y=Math.max(tmp.y,groundY(tmp.x,tmp.z)+.6);
-    if(entry || mouseLocked)camera.position.copy(tmp);
+    if(entry || locked)camera.position.copy(tmp);
     else camera.position.lerp(tmp,1-Math.exp(-dt*14));
     camera.position.y=Math.max(camera.position.y,groundY(camera.position.x,camera.position.z)+.45);
     camera.lookAt(target);

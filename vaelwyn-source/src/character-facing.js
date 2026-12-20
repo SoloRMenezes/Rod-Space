@@ -16,3 +16,8 @@ export function dodgeDirection(facing,dx,dz) {
   if(Math.abs(delta)<Math.PI*.25)return 'Dodge_Forward';
   return delta>0?'Dodge_Right':'Dodge_Left';
 }
+
+export function facingForMovement(previous,yaw,locked,dx,dz) {
+  if(locked)return yaw+Math.PI;
+  return dx*dx+dz*dz>1e-10?Math.atan2(dx,dz):previous;
+}

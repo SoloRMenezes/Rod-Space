@@ -28,3 +28,11 @@ test('dodge selection uses current body direction',()=>{
   assert.equal(dodgeDirection(0,1,0),'Dodge_Right');
   assert.equal(dodgeDirection(0,-1,0),'Dodge_Left');
 });
+
+import { facingForMovement } from './character-facing.js';
+test('lock faces the camera direction during strafing and backpedaling',()=>{
+  assert.equal(facingForMovement(0,0,true,1,0),Math.PI);
+  assert.equal(facingForMovement(0,0,true,0,1),Math.PI);
+  assert.equal(facingForMovement(0,0,false,1,0),Math.PI/2);
+  assert.equal(facingForMovement(1,0,false,0,0),1);
+});

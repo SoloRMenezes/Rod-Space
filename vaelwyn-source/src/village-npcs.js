@@ -3,20 +3,41 @@ import { Sphere, Vector3 } from 'three';
 // Short routes stay outside the village buildings and their entrances.
 export const villagers=[
   {id:'smith',model:'Engineer',name:'Bram',role:'Blacksmith',at:[-13,1],to:[-13,3],facing:1.2,
-    line:'Good steel takes patience. Keep your blade dry out there.'},
+    lines:['Good steel takes patience. How goes your journey?',
+      'The forge is warm today. A fine day to work the bellows.',
+      'Keep your gear dry out there. Safe travels, friend.']},
   {id:'farmer',model:'Farmer_A',name:'Oren',role:'Farmer',at:[5,-7],to:[5,-10],facing:1,
-    line:'The harvest is coming along. Mind the seedlings by the road.'},
+    lines:['The harvest is coming along nicely. Welcome to Hollowmere!',
+      'Mind the seedlings by the road. They are still finding their feet.',
+      'A little rain tonight would make these fields very happy.']},
   {id:'gardener',model:'Farmer_B',name:'Mira',role:'Farmer',at:[11,13],to:[11,16],facing:-1,
-    line:'I bring the fresh herbs to the market every morning.'},
+    lines:['I bring fresh herbs to the market every morning. Lovely to meet you!',
+      'The mint is growing wild again. It smells wonderful, though.',
+      'Have you seen the flowers by the road? They opened this morning.']},
   {id:'scribe',model:'Lorekeeper',name:'Edda',role:'Scribe',at:[-13,-15],to:[-13,-17],facing:2,
-    line:'The old records mention a ward around this valley. It still holds.'},
+    lines:['The old records say the ward has sheltered us for generations.',
+      'I am copying a rather lovely tale about the northern stars.',
+      'There is always another story to discover, is there not?']},
   {id:'merchant',model:'Hoarder',name:'Perrin',role:'Merchant',at:[5,-3],to:[5,-3],facing:1.5,
-    line:'Supplies are getting scarce beyond the ward. Travel prepared.'},
+    lines:['Welcome! I am sorting the supplies for the next caravan.',
+      'The road brought some fine stories along with the trade goods.',
+      'Travel prepared beyond the ward, friend. And come back safely.']},
   {id:'innkeeper',model:'Cleric',name:'Sera',role:'Healer',at:[-4,9],to:[-4,11],facing:1.5,
-    line:'Rest within the ward if you need to recover your strength.'},
+    lines:['Take a breath, traveler. You are safe within the ward.',
+      'I am drying herbs for a soothing cup of tea.',
+      'Rest when you need to. Even the strongest adventurers do.']},
   {id:'traveller',model:'Ranger',name:'Rowan',role:'Scout',at:[-2,19],to:[-2,22],facing:0,
-    line:'I saw movement in the woods. The goblins have a camp out there.'}
+    lines:['Hello, traveler! The road into the village is clear today.',
+      'I saw goblins near a camp in the woods. Take care out there.',
+      'The view from the ridge is worth the climb, if you have time.']}
 ];
+
+export function nextVillagerLine(npc) {
+  const lines=npc.def.lines;
+  const index=npc.dialogueIndex||0;
+  npc.dialogueIndex=(index+1)%lines.length;
+  return lines[index];
+}
 
 const raySphere=new Sphere(new Vector3(),.65),intersection=new Vector3();
 export function targetVillager(actors,position,ray,ground) {

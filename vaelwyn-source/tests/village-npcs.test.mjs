@@ -21,3 +21,14 @@ test('talk requires both range and aim',()=>{
   ray.direction.set(1,0,0);
   assert.equal(targetVillager([npc],new Vector3(0,0,3),ray,()=>0),null);
 });
+
+test('each villager offers several lines and cycles independently',async()=>{
+  const {nextVillagerLine}=await import('../src/village-npcs.js');
+  for(const def of villagers) {
+    assert.ok(new Set(def.lines).size>=3);
+    const npc={def};
+    assert.deepEqual(def.lines.map(()=>nextVillagerLine(npc)),def.lines);
+    assert.equal(nextVillagerLine(npc),def.lines[0]);
+    assert.equal(nextVillagerLine({def}),def.lines[0]);
+  }
+});
