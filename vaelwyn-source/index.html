@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/src/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172d28" />
+  <title>Vaelwyn Mini</title>
+</head>
+<body>
+  <main id="game">
+    <div id="viewport"></div>
+    <div id="hud" hidden>
+      <div class="map-wrap"><canvas id="map" width="180" height="180"></canvas><span>N</span></div>
+      <div class="mana">
+        <div class="stat-pill health"><i id="health-fill"></i><div class="mana-label"><span data-i18n="HEALTH">HEALTH</span><b id="health-value">100</b></div></div>
+        <div class="stat-pill energy"><i id="mana-fill"></i><div class="mana-label"><span data-i18n="MANA">MANA</span><b id="mana-value">100</b></div></div>
+      </div>
+      <svg class="spell-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <symbol id="icon-pulse" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="7"/>
+            <path d="M20 2v5m0 26v5M2 20h5m26 0h5M7 7l4 4m18 18 4 4M7 33l4-4M29 11l4-4"/>
+            <path class="spell-core" d="m20 14 4 6-4 6-4-6z"/>
+          </symbol>
+          <symbol id="icon-heal" viewBox="0 0 40 40">
+            <path d="M16 5h8v11h11v8H24v11h-8V24H5v-8h11z"/>
+            <path d="m20 11 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+          </symbol>
+          <symbol id="icon-blink" viewBox="0 0 40 40">
+            <path d="M7 11 17 20 7 29m9-23 15 14-15 14m11-25 12 11-12 11"/>
+          </symbol>
+          <symbol id="icon-barrier" viewBox="0 0 40 40">
+            <path d="M20 3 34 8v11c0 8-6 14-14 18C12 33 6 27 6 19V8z"/>
+            <path d="M20 8v23m-9-18 9-4 9 4m-18 7 9 9 9-9"/>
+          </symbol>
+          <symbol id="icon-lantern" viewBox="0 0 40 40">
+            <path d="M15 10V7a5 5 0 0 1 10 0v3M11 13l4-4h10l4 4zM13 14l-2 16h18l-2-16M9 33h22M15 36h10"/>
+            <path class="spell-core" d="M20 17c0 5-5 6-4 10 1 4 7 4 8 0 1-3-1-5-4-10z"/>
+          </symbol>
+        </defs>
+      </svg>
+      <div class="abilities" aria-label="Spells">
+        <button data-spell="pulse" aria-label="Pulse"><svg aria-hidden="true"><use href="#icon-pulse"/></svg><b>Z</b><span class="sr-only" data-i18n="Pulse">Pulse</span></button>
+        <button data-spell="heal" aria-label="Heal"><svg aria-hidden="true"><use href="#icon-heal"/></svg><b>X</b><span class="sr-only" data-i18n="Heal">Heal</span></button>
+        <button data-spell="blink" aria-label="Blink"><svg aria-hidden="true"><use href="#icon-blink"/></svg><b>C</b><span class="sr-only" data-i18n="Blink">Blink</span></button>
+        <button data-spell="barrier" aria-label="Barrier"><svg aria-hidden="true"><use href="#icon-barrier"/></svg><b>V</b><span class="sr-only" data-i18n="Barrier">Barrier</span></button>
+        <button data-spell="lantern" aria-label="Lantern"><svg aria-hidden="true"><use href="#icon-lantern"/></svg><b>B</b><span class="sr-only" data-i18n="Lantern">Lantern</span></button>
+      </div>
+      <div id="hotbar" aria-label="Hotbar"></div>
+      <div id="aim-reticle" hidden aria-hidden="true"></div>
+      <div id="prompt"></div><div id="toast" role="status"></div>
+
+    </div>
+    <section id="inventory" hidden aria-label="Inventory" data-i18n-aria="Inventory" role="dialog" aria-modal="true">
+      <div class="inventory-panel">
+        <header><h2 data-i18n="Inventory">Inventory</h2><button id="close-inventory" aria-label="E / Esc">E / Esc</button></header>
+        <div class="inventory-body">
+          <div class="equipment-panel">
+            <h3 data-i18n="Equipment">Equipment</h3>
+            <div class="equipment-view">
+              <div id="armor-slots" class="gear-column"></div>
+              <div id="skin-preview" aria-label="Character preview"></div>
+              <div id="offhand-slot" class="gear-column"></div>
+            </div>
+            <div id="gear-stats"></div>
+            <label class="held-model-control"><span data-i18n="Held model">Held model</span>
+              <select id="held-model"><option value="" data-i18n="None">None</option></select>
+            </label>
+          </div>
+          <div class="storage-panel">
+            <div class="crafting"><div><h3 data-i18n="Crafting">Crafting</h3><span data-i18n="Coming later">Coming later</span></div><div class="craft-grid"><i></i><i></i><i></i><i></i></div></div>
+            <h3 data-i18n="Backpack">Backpack</h3><div id="backpack" class="slot-grid"></div>
+            <h3 data-i18n="Hotbar">Hotbar</h3><div id="inventory-hotbar" class="slot-grid"></div>
+          </div>
+        </div>
+        <footer data-i18n="Click to move · Shift-click to equip or transfer · Q to drop">Click to move · Shift-click to equip or transfer · Q to drop</footer>
+      </div>
+    </section>
+    <section id="pause-screen" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div id="pause-main" class="pause-wrap">
+        <h2 id="pause-title" data-i18n="Game paused">Game paused</h2>
+        <p id="pause-place" data-i18n="Hollowmere">Hollowmere</p>
+        <nav class="pause-list">
+          <button id="resume" class="pause-button primary" data-i18n="Resume">Resume</button>
+          <button id="open-settings" class="pause-button" data-i18n="Settings">Settings</button>
+          <button id="quit-menu" class="pause-button" data-i18n="Quit to Menu">Quit to Menu</button>
+        </nav>
+      </div>
+      <div id="settings-panel" class="pause-wrap" hidden>
+        <h2 id="settings-title" data-i18n="Settings">Settings</h2>
+        <div class="setting-list">
+          <label><span data-i18n="Mouse sensitivity">Mouse sensitivity</span><input id="setting-sensitivity" type="range" min="25" max="250" step="5"><output id="sensitivity-value"></output></label>
+          <label><span data-i18n="Field of view">Field of view</span><input id="setting-fov" type="range" min="50" max="100" step="1"><output id="fov-value"></output></label>
+          <label><span data-i18n="Shadows">Shadows</span><input id="setting-shadows" type="checkbox"></label>
+          <label><span data-i18n="Left shoulder (Ctrl lock)">Left shoulder (Ctrl lock)</span><input id="setting-left-shoulder" type="checkbox"></label>
+          <label><span data-i18n="Invert Y">Invert Y</span><input id="setting-invert" type="checkbox"></label>
+          <label><span data-i18n="Language">Language</span><select id="setting-language">
+            <option value="en">English</option><option value="pt">Português</option>
+            <option value="ja">日本語</option><option value="kana">にほんご（かなのみ）</option>
+          </select></label>
+        </div>
+        <button id="settings-back" class="pause-button" data-i18n="Back">Back</button>
+      </div>
+    </section>
+    <div id="transition-fog" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+    <section id="menu">
+      <button id="character-card" type="button" hidden aria-label="Customize character">
+        <span id="menu-character-preview" aria-hidden="true"></span>
+        <span class="character-card-spacer" aria-hidden="true"></span>
+      </button>
+      <div class="menu-content"><h1>Vaelwyn <i>Mini</i></h1>
+      <button id="play" disabled data-i18n="Loading the valley…">Loading the valley…</button>
+      <button id="reset" hidden data-i18n="Start a new journey">Start a new journey</button>
+      <button id="menu-settings" type="button" data-i18n="Settings">Settings</button>
+      </div>
+    </section>
+    <dialog id="customizer" aria-labelledby="customizer-title">
+      <div class="customizer-panel">
+        <header class="catalogue-header">
+          <div><p class="catalogue-kicker" data-i18n="Character studio">Character studio</p>
+            <h2 id="customizer-title" data-i18n="Customize character">Customize character</h2></div>
+          <div class="catalogue-selector">
+            <span data-i18n="Catalogue">Catalogue</span>
+            <div><button id="catalogue-prev" aria-label="Switch catalogue">‹</button><strong id="catalogue-name" aria-live="polite"></strong><button id="catalogue-next" aria-label="Switch catalogue">›</button></div>
+          </div>
+        </header>
+        <div class="customizer-body">
+          <div class="catalogue-stage">
+            <div class="preview-frame">
+              <div id="customizer-preview" aria-label="Character preview"></div>
+              <button id="hat-toggle" type="button" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c0-1.2 4-2 9-2s9 .8 9 2-4 2-9 2-9-.8-9-2Z"/><path d="m7 15 3-9 5-2 2 11M8 12.5c2 .8 6 .8 8 0"/></svg>
+                <span data-i18n="Hat">Hat</span>
+              </button>
+            </div>
+            <div class="stage-caption"><strong id="skin-name"></strong><span data-i18n="Drag to rotate">Drag to rotate</span></div>
+            <div id="outfit-colours" class="outfit-colours"></div>
+            <label class="animation-control"><span data-i18n="Preview animation">Preview animation</span> <select id="preview-animation"></select></label>
+          </div>
+          <aside class="catalogue-sidebar" aria-label="Character and class settings">
+            <section class="catalogue-group" data-type="person">
+              <h3 data-i18n="Character">Character</h3>
+              <div id="persona-options" class="persona-options"></div>
+            </section>
+            <section class="catalogue-group" data-type="class">
+              <h3 data-i18n="Classes">Classes</h3>
+              <div id="class-catalogue" class="catalogue-grid"></div>
+            </section>
+            <section class="catalogue-group" data-type="animations" hidden>
+              <h3 data-i18n="Animations">Animations</h3>
+              <p class="animation-help">Choose the animations used during gameplay. Preview each one before applying.</p>
+              <div id="animation-catalogue" class="animation-catalogue"></div>
+            </section>
+          </aside>
+        </div>
+        <footer>
+          <button id="customizer-cancel" data-i18n="Cancel">Cancel</button><button id="customizer-apply" data-i18n="Apply">Apply</button></footer>
+      </div>
+    </dialog>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vaelwyn Mini · Character studio mockup</title>
+  <link rel="stylesheet" href="/src/ui-mockup.css">
+</head>
+<body>
+  <main class="studio">
+    <header class="studio-header">
+      <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8l15 25L35 8H5z M12 8l8 14 8-14M20 22v11"/></svg><span>VAELWYN <b>MINI</b></span></div>
+      <span class="header-divider"></span><span class="header-context">Character studio</span>
+      <span class="prototype">UI CONCEPT</span>
+    </header>
+    <div class="studio-content">
+      <section class="stage" aria-label="Character preview">
+        <div class="stage-top"><span class="eyebrow"><i></i> LIVE PREVIEW</span><button id="reset-view" class="quiet" type="button">Reset view</button></div>
+        <div class="stage-art"><div class="halo"></div><div class="floor"></div><div id="preview" tabindex="0" aria-label="Drag or use arrow keys to rotate character"></div><span id="loading">Loading character…</span></div>
+        <div class="stage-caption"><div><span class="eyebrow">CURRENT CHARACTER</span><h2 id="preview-name">Male · Mage</h2></div><span class="rotate-hint">↔ &nbsp; Drag to rotate</span></div>
+      </section>
+      <section class="editor" aria-label="Character settings">
+        <div class="tabs" role="tablist" aria-label="Editor sections">
+          <button role="tab" id="appearance-tab" aria-controls="appearance-panel" aria-selected="true">Appearance</button>
+          <button role="tab" id="class-tab" aria-controls="class-panel" aria-selected="false">Class &amp; outfit</button>
+        </div>
+        <div class="editor-scroll">
+          <section id="appearance-panel" role="tabpanel" aria-labelledby="appearance-tab">
+            <div class="section-title"><span class="eyebrow">01 / IDENTITY</span><h1>Appearance</h1><p>Shape your character’s look.</p></div>
+            <div class="field"><span class="field-label">Character type</span>
+              <div id="types" class="types"></div>
+            </div>
+            <div id="human-fields">
+              <div class="field"><span class="field-label">Features</span><div id="features" class="feature-list"></div></div>
+              <div class="field"><span class="field-label">Skin colour</span><div id="skin-swatches" class="swatches"></div></div>
+              <div class="field"><span class="field-label">Hair colour</span><div id="hair-swatches" class="swatches"></div></div>
+            </div>
+            <div id="bone-fields" hidden>
+              <div class="field"><span class="field-label">Bone colour</span><div id="bone-swatches" class="swatches"></div></div>
+              <div class="field"><span class="field-label">Eye glow</span><div id="eye-swatches" class="swatches"></div></div>
+            </div>
+          </section>
+          <section id="class-panel" role="tabpanel" aria-labelledby="class-tab" hidden>
+            <div class="section-title"><span class="eyebrow">02 / EQUIPMENT</span><h1>Class &amp; outfit</h1><p>Choose your class and its available outfit.</p></div>
+            <div id="class-list" class="class-list"></div>
+            <div class="field"><span class="field-label">Outfit</span><div id="outfit-control" class="feature-list"></div></div>
+          </section>
+        </div>
+      </section>
+    </div>
+    <footer class="studio-footer"><span id="status" role="status">Changes preview instantly</span><div><button id="cancel" class="secondary">Cancel</button><button id="apply" class="primary">Apply changes <span>↗</span></button></div></footer>
+  </main>
+  <script type="module" src="/src/ui-mockup.js"></script>
+</body>
+</html>

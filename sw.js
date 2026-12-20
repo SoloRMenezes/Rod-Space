@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-meleemode');
-const SHELL = 'rod-shell-meleemode-c8480472e7b67c9c';
+importScripts('./offline-catalog.js?v=20261220-kaykitpacks');
+const SHELL = 'rod-shell-kaykitpacks-779c443250cce91c';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

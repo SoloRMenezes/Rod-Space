@@ -16235,19 +16235,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "7fef1fc0e7b0feafd34b8e12d23f514c8c1f9d068047a691b854b56f1774dff5"
       },
       {
-        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_General.glb",
-        "bytes": 828240,
-        "sha256": "5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad"
-      },
-      {
         "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_MovementAdvanced.glb",
         "bytes": 719628,
         "sha256": "8b2317cf81e3f24149e4b791c27e1932bebd46cd378ed962e7d27d642fad8c56"
-      },
-      {
-        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_MovementBasic.glb",
-        "bytes": 689624,
-        "sha256": "11422afd50abf7e8c92ea107e2e0bc94abd38023d6d15f55ad580347efbfa29e"
       },
       {
         "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_Simulation.glb",
@@ -16265,24 +16255,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-BdkmIOKA.js",
-        "bytes": 607106,
-        "sha256": "12061a3405d3d2b80278f404ad596847657fb6ea7de9dbd37861c028730495ae"
-      },
-      {
-        "path": "vaelwyn-mini/assets/characters/Adventurer_Mage.glb",
-        "bytes": 352472,
-        "sha256": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
+        "path": "vaelwyn-mini/assets/appearance-B61MGBfr.js",
+        "bytes": 607868,
+        "sha256": "6da8a31cde73eb747b3d86841deb0a42c4261d970aa596dfcc3be79e8221d0c7"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
         "bytes": 1491,
         "sha256": "d6b021d573c91e31d6f4effdd634f8adf4950148740ea2667977a959750ab11d"
-      },
-      {
-        "path": "vaelwyn-mini/assets/characters/Barbarian.glb",
-        "bytes": 386648,
-        "sha256": "d37824a1d6e8e8af57ef9ae4a87e9271c3986210fbc432fb44670749a577ccac"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Bone_Mage.glb",
@@ -16305,11 +16285,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "33140696c3ff4b0bc815f89780174adcfd1b651f65f83a0899a02c9164c64bb3"
       },
       {
-        "path": "vaelwyn-mini/assets/characters/Knight.glb",
-        "bytes": 341688,
-        "sha256": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
-      },
-      {
         "path": "vaelwyn-mini/assets/characters/LICENSE.txt",
         "bytes": 891,
         "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
@@ -16318,21 +16293,6 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/characters/Mage.glb",
         "bytes": 3589240,
         "sha256": "cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d"
-      },
-      {
-        "path": "vaelwyn-mini/assets/characters/Ranger.glb",
-        "bytes": 484712,
-        "sha256": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
-      },
-      {
-        "path": "vaelwyn-mini/assets/characters/Rogue.glb",
-        "bytes": 409188,
-        "sha256": "cae5d9b2f08d53f7b4ab2617d9f42f021c546eb10920455fdcd82a110867fae4"
-      },
-      {
-        "path": "vaelwyn-mini/assets/characters/Rogue_Hooded.glb",
-        "bytes": 381432,
-        "sha256": "e8f3233c6db190506fbef3ad855683e6cb8bd7350de637d923e14a08aef088dc"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Skeleton_Minion.glb",
@@ -16350,11 +16310,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "a673c10f2a586e5b4aa0be7ee3fc9b45f77abe65d0b8e4e5435d5f4e7cae69f3"
       },
       {
-        "path": "vaelwyn-mini/assets/characters/legacy-heads/barbarianHeadA.glb",
-        "bytes": 71452,
-        "sha256": "08c24f39caf612218f24c96b09a09e62817a440220cee3c9054d8ff726ff755d"
-      },
-      {
         "path": "vaelwyn-mini/assets/characters/legacy-heads/barbarianHeadB.glb",
         "bytes": 71444,
         "sha256": "0a73984d61cc9a616b4ff307e7ffcee6a33f45f013d6c5ed0b5ac91ea3c768d6"
@@ -16363,11 +16318,6 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/characters/legacy-heads/barbarianHeadC.glb",
         "bytes": 71432,
         "sha256": "2486c82c97f2a1c54ba8a02b7e8f752e91de287bb34a898ff1a7fe78b8f0b897"
-      },
-      {
-        "path": "vaelwyn-mini/assets/characters/legacy-heads/knightHeadA.glb",
-        "bytes": 58488,
-        "sha256": "0eeb4ed693c1845a6cd21950fe7e7186dafb67c6707074191e2c508c7153ade9"
       },
       {
         "path": "vaelwyn-mini/assets/characters/legacy-heads/knightHeadB.glb",
@@ -16380,11 +16330,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "4c6ff9ceea1b2d32bb9f93954677166491de9ddbe4ceb716a8762337662f4f05"
       },
       {
-        "path": "vaelwyn-mini/assets/characters/legacy-heads/mageHeadA.glb",
-        "bytes": 92072,
-        "sha256": "7a3ef8aecc5f833a2f68beb640e4bdd6870158d922f3d0076817c9a037c14633"
-      },
-      {
         "path": "vaelwyn-mini/assets/characters/legacy-heads/mageHeadB.glb",
         "bytes": 92056,
         "sha256": "b97a0fd3145a654f20b16b459070ce5b3e9578ae8dc51425cbc3e1debfa1561f"
@@ -16395,11 +16340,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "bebe5caf100df619951241854b18e4038f118a8393d34f8065859c72ecd747dd"
       },
       {
-        "path": "vaelwyn-mini/assets/characters/legacy-heads/rogueHeadA.glb",
-        "bytes": 60000,
-        "sha256": "a0eaa1df7c349cd75ccc2a15e2beb0238d12e850c856bd114e7000352f14ae52"
-      },
-      {
         "path": "vaelwyn-mini/assets/characters/legacy-heads/rogueHeadB.glb",
         "bytes": 60164,
         "sha256": "ede55159ea2cde5f4ded079f4dbbb46c101e0986b00873500a356ed5c7b5d2c4"
@@ -16408,11 +16348,6 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/characters/legacy-heads/rogueHeadC.glb",
         "bytes": 60180,
         "sha256": "f0cf99bb6b09438f7eaaf5c0af078a9014e24e565a501610d4ebf818188c0dbe"
-      },
-      {
-        "path": "vaelwyn-mini/assets/characters/legacy-heads/skull.glb",
-        "bytes": 37568,
-        "sha256": "979b4b4faaac0dda226444ceb40e539d21db77f3585e61e3c56a0d5555f7758a"
       },
       {
         "path": "vaelwyn-mini/assets/characters/legacy-spooktober/Jack.glb",
@@ -16570,9 +16505,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "89c76b772d7d28716cf6c88f1a8a5aa27696cec25cd83f48a3562f89913310b3"
       },
       {
-        "path": "vaelwyn-mini/assets/game-q2igi-3Q.js",
-        "bytes": 86726,
-        "sha256": "692dbfbec63104ba15e41de2c67941692922d590dd317b7ef3259cd6748370ad"
+        "path": "vaelwyn-mini/assets/game-DKPhzngY.js",
+        "bytes": 87033,
+        "sha256": "d354c93b26adea86fc11fab5d807e8dd44865442988370171277a0f3a52bbe61"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17097,10 +17032,5450 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 10614,
-        "sha256": "962667f610452808d47a91ac259c25c207dea322282d8b2b47492aff0aca0e81"
+        "sha256": "2f8225695d47bc768a791690063ea4c0e63d559f965f451bd537f2f143037de7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/fbx/Rig_Medium/Rig_Medium_General.fbx",
+        "bytes": 2382700,
+        "sha256": "0a3420d6cbbf00694e625d84e55c2afbf0a7284c4280c46642f62f066dbd3950"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/fbx/Rig_Medium/Rig_Medium_MovementBasic.fbx",
+        "bytes": 1821068,
+        "sha256": "6b0339d304a07d87ac0a02028d1822078e581924eddf9c7c7f2049132ad89ec4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/gltf/Rig_Medium/Rig_Medium_General.glb",
+        "bytes": 828240,
+        "sha256": "5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb",
+        "bytes": 689624,
+        "sha256": "11422afd50abf7e8c92ea107e2e0bc94abd38023d6d15f55ad580347efbfa29e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/arrow_bow.fbx",
+        "bytes": 20396,
+        "sha256": "72b356c77ab745b81cae8598935185da282b5e00fbec2148700eab818b471082"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/arrow_bow_bundle.fbx",
+        "bytes": 28476,
+        "sha256": "60dd845f6c7c149e0465a808539b20906f7439e73a98fa0d82fcd85f660bf6d8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/arrow_crossbow.fbx",
+        "bytes": 20380,
+        "sha256": "0688eac2af9857c6591240a0a8215442ac570cd9e769fe99d88e238520bfbf07"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/arrow_crossbow_bundle.fbx",
+        "bytes": 28492,
+        "sha256": "6f97a543f469ecd9848d476b14401849ec4a570cafa452c3c1f72f4817ea8619"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/axe_1handed.fbx",
+        "bytes": 27868,
+        "sha256": "fbb918342d3189848a357818465cf2f8abb74e8246d763a4341cffcc4fdcec5d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/axe_2handed.fbx",
+        "bytes": 37452,
+        "sha256": "0f54b400d679d72eb3d3c153ec4be02ed2c7ee5d69c7790062cee8e4d5d3c72d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/barbarian_texture.png",
+        "bytes": 14424,
+        "sha256": "f11434d3e5e4df929dacd2c69d15734effb82babf8176a80bb040d2007f5f882"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/bow.fbx",
+        "bytes": 31180,
+        "sha256": "3b1944cae6b3204187c126bb0f34f3bb43539fb4537813ba7cc94d285ab1c059"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/bow_withString.fbx",
+        "bytes": 43260,
+        "sha256": "7ea543e11042564631aec7da1ad33b4a03ef1b518f1aacea91e5041cd47079a2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/crossbow_1handed.fbx",
+        "bytes": 38684,
+        "sha256": "f0676d282e7f5a927701699b48a6f561185628aa1227fe7161b5e3854da1cbd0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/crossbow_2handed.fbx",
+        "bytes": 46780,
+        "sha256": "da2e46910f958452dff29c8955609e1c7796aab7130a223734de38ab06856a0a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/dagger.fbx",
+        "bytes": 24748,
+        "sha256": "0f9411f6b32b8650cfdfd3d54b74a36486925974d9eb8c746efb9013050029a7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/knight_texture.png",
+        "bytes": 12914,
+        "sha256": "028db4d1cd8b3471e6ba21686515abd4e36ae582f8b314b71ad2ab1fb5453b12"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/mage_texture.png",
+        "bytes": 14740,
+        "sha256": "9ef9672e93b231fc4e0e19238edfae3be22513aaf634df1898f45842ce6e4b5f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/mug_empty.fbx",
+        "bytes": 29036,
+        "sha256": "038e567eea52edc4182fc2e7fafdaab8ecde78ce0ed792e4c400b6754429157b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/mug_full.fbx",
+        "bytes": 30428,
+        "sha256": "d7472607ba27dc3c9bc59007e525e69dc6e5e9ca4fd216ccec284750dcfa9809"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/quiver.fbx",
+        "bytes": 27900,
+        "sha256": "5f02a7ecdf80de88f2e35d0001523eb3cc3671d548a01a8aae689a34a952e753"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/ranger_texture.png",
+        "bytes": 13248,
+        "sha256": "639cd0ba5106fbdf65370b52b9290091d3bd92fe267693abc8dc474471bb800f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/rogue_texture.png",
+        "bytes": 15026,
+        "sha256": "2e2fc741e20e7e2c85b176c8143b49b769bca0d2ed1a1cfc1807a758a0e4d3e1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/shield_badge.fbx",
+        "bytes": 27180,
+        "sha256": "9a7725f296769fa902bdcada8b596c8d5e82f7541c13206be904f856714c5b97"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/shield_badge_color.fbx",
+        "bytes": 27164,
+        "sha256": "dd9ee535d8108251ba3987eda679da1707b4d691da397b0cc4b0e564a02743fd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/shield_round.fbx",
+        "bytes": 28284,
+        "sha256": "0d809787d68ebec76099a4ddb7063fab24cd5201a2168209d7c95ce269e574fa"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/shield_round_barbarian.fbx",
+        "bytes": 28236,
+        "sha256": "fadfe8e5e6cd4b12e1444bf2643ace00833d8a49b91ca6b689045d200e944615"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/shield_round_color.fbx",
+        "bytes": 28236,
+        "sha256": "13de95ce9bbbdc3b1602e15e402c3e7f424c0947f78deb74e9be9bce9f02197b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/shield_spikes.fbx",
+        "bytes": 33148,
+        "sha256": "53958c479ae09944b83b5049a435f657aced8d89e47d14b39d0da99623b2139e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/shield_spikes_color.fbx",
+        "bytes": 33164,
+        "sha256": "88c21c52240617b5761b0e5b710603bf9d6ecba4045782a6725027f3a96ba9b7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/shield_square.fbx",
+        "bytes": 27660,
+        "sha256": "c452d75ea45e1020057edcd5b5e30fda36a9d7f350a8bdc5c1e3935ece88c5d5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/shield_square_color.fbx",
+        "bytes": 27692,
+        "sha256": "2623e3b80cd5378e780e37bbd0444e0324d67a98ea89a14bd8d26301b06b9278"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/smokebomb.fbx",
+        "bytes": 27372,
+        "sha256": "871a758f7b42ef4957efc1f80589303a2d0c5cc79ba19fd7e565da248442e68e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/spellbook_closed.fbx",
+        "bytes": 26636,
+        "sha256": "e42a042d6c6f53e2dc2295a16b4cbfa472a8e8f00d379df6c103684b7ab47cda"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/spellbook_open.fbx",
+        "bytes": 26812,
+        "sha256": "a6be650e97a2ef53306aee1f2747148dff61086adee977dd51233ba6c6ad1306"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/staff.fbx",
+        "bytes": 32620,
+        "sha256": "7bc22bd17cfe7621aa1f480fdccc52c821502d927e87b54f1f839367eb4347bb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/sword_1handed.fbx",
+        "bytes": 28220,
+        "sha256": "59ff4f962170fcc51bcf7dac6b15e6a9a0a89184f8a7096de1d23bef7b0b9828"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/sword_2handed.fbx",
+        "bytes": 31724,
+        "sha256": "dfef92e4557006dff93beec9cfe53aa6ba8abae80979cc370118d49b9de1b736"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/sword_2handed_color.fbx",
+        "bytes": 31756,
+        "sha256": "6b159306dd9c6c3da29f0bb2f479c560c5a9f6e9d0e787d769d897e272a7886b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/fbx/wand.fbx",
+        "bytes": 23356,
+        "sha256": "e26837e42f583941cbc2f357fb81d7eb261cde1346fbd33e2bda248e60720a2c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/arrow_bow.bin",
+        "bytes": 2648,
+        "sha256": "9ec104be838c841eb79baf314c54ba6f7cc97505b75978607e0228f1769a1d0b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/arrow_bow.gltf",
+        "bytes": 3055,
+        "sha256": "db8d6c4bcf7f6119703565220770241a4d98047f22dcd011e66557cb7df795c1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/arrow_bow_bundle.bin",
+        "bytes": 15344,
+        "sha256": "a2b181785297befb8b9e4a48141fdc627162aa3ceaf35f363a33998ed6cdab45"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/arrow_bow_bundle.gltf",
+        "bytes": 3084,
+        "sha256": "bdff6b1f573110f1704d4e33201600bba6140c7d750f928ebf6037feb1c16b24"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/arrow_crossbow.bin",
+        "bytes": 2648,
+        "sha256": "6d3fcc2bc36760e40789c7f86534ef6cc17710f76954f10db8513bdbf9fd030d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/arrow_crossbow.gltf",
+        "bytes": 3071,
+        "sha256": "c409839e791bce9801614434e4b27dec80bc880d478de8fe9fee6b0c1fdb8efc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/arrow_crossbow_bundle.bin",
+        "bytes": 15344,
+        "sha256": "6dd13360be3e748bd30e2fb26a20e233905f323f09371f8f38580edc9833e088"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/arrow_crossbow_bundle.gltf",
+        "bytes": 3097,
+        "sha256": "e247770b53fcf0a93b7f83f3542633fcf072e7666bf2b06507685d183b66a4b7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/axe_1handed.bin",
+        "bytes": 12524,
+        "sha256": "909561b9e5774d2ab0dcb1cbe66e1c0ea116b6eef5fcb4780ed56fe834b07f58"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/axe_1handed.gltf",
+        "bytes": 3080,
+        "sha256": "43796b063aa9501cc79cf11e801b98ce0c218022dea850e7b6b33387dd4b89da"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/axe_2handed.bin",
+        "bytes": 21960,
+        "sha256": "23a4c27d4e700159217033c84fcca1ab81c52ba1a3d557581a07543d4edc68b0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/axe_2handed.gltf",
+        "bytes": 3078,
+        "sha256": "8fb5b782848f66a3a7170f4c5da723e1441671938d7434ecc3dd417cebaf4fff"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/barbarian_texture.png",
+        "bytes": 14424,
+        "sha256": "f11434d3e5e4df929dacd2c69d15734effb82babf8176a80bb040d2007f5f882"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/bow.bin",
+        "bytes": 18344,
+        "sha256": "12fb8170469444907c00c16149fc9f1679074795a2e0f29cffa7391ac8202c36"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/bow.gltf",
+        "bytes": 3048,
+        "sha256": "de978d50afcc66ba30edb42e8d040bf932ae7308942b1b4e1400d252ccb8e1fb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/bow_withString.bin",
+        "bytes": 49016,
+        "sha256": "2ae583e6089eddf48f78ddffe1decd4b05f9d9ce47360a113d44856946d78d5a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/bow_withString.gltf",
+        "bytes": 4326,
+        "sha256": "c55e025638cfbdac33e117a83abac8d01b8d7056a0f7514c72daf937512de932"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/crossbow_1handed.bin",
+        "bytes": 25200,
+        "sha256": "2b7106437c1d44b393cbf03a6bfd2634d5bf267ec122922b7e00d60b13a7fa74"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/crossbow_1handed.gltf",
+        "bytes": 3083,
+        "sha256": "27622db91dbc2d8deaf89636462cc66291f902c22cc4a5a30411ebde4dd6a2cd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/crossbow_2handed.bin",
+        "bytes": 34896,
+        "sha256": "1f00b2cddc144e3274f971c6f386069789f596292b0241522fd87466d0cb0b95"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/crossbow_2handed.gltf",
+        "bytes": 3083,
+        "sha256": "accce97dcde54ddb83b6512f616b7a5f5892aad28a7405b518116ec864725a81"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/dagger.bin",
+        "bytes": 7656,
+        "sha256": "da7857e41d902cdd39e894563a544719901a9af55053f2b96b21019ed6717677"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/dagger.gltf",
+        "bytes": 3051,
+        "sha256": "db324dd13443d48b736fe4dba5e24090f4b476dd8d9ee53cf7c6718f00c47e1a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/knight_texture.png",
+        "bytes": 12914,
+        "sha256": "028db4d1cd8b3471e6ba21686515abd4e36ae582f8b314b71ad2ab1fb5453b12"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/mage_texture.png",
+        "bytes": 14740,
+        "sha256": "9ef9672e93b231fc4e0e19238edfae3be22513aaf634df1898f45842ce6e4b5f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/mug_empty.bin",
+        "bytes": 14644,
+        "sha256": "1c0e4868e64347f1016046c0904544fc23cf495a87a63ab6b014758a2e19a957"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/mug_empty.gltf",
+        "bytes": 3075,
+        "sha256": "7d4331bf03be5944efcd58833c65f0bc0c8aa1344e60263fdc701ca68523b294"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/mug_full.bin",
+        "bytes": 15772,
+        "sha256": "7b32bfdb51cad1bdf147d2c4539c01a4c6a8abc8af16d0911dacc798abad0cb0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/mug_full.gltf",
+        "bytes": 3072,
+        "sha256": "2b5c1b1c8905c7d595517ff3253e31dfd3edac70ff77180bf9dcf27a0da6168b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/quiver.bin",
+        "bytes": 13884,
+        "sha256": "2091b19054c9b97d5ebd71329ed78068ae9825a0aedf18ae8b6302f6cec97969"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/quiver.gltf",
+        "bytes": 3053,
+        "sha256": "543c2abf89eee3bf8a3e1a4d066fd47e105c65b318c3f48e0dbc20dfb027dcf4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/ranger_texture.png",
+        "bytes": 13248,
+        "sha256": "639cd0ba5106fbdf65370b52b9290091d3bd92fe267693abc8dc474471bb800f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/rogue_texture.png",
+        "bytes": 15026,
+        "sha256": "2e2fc741e20e7e2c85b176c8143b49b769bca0d2ed1a1cfc1807a758a0e4d3e1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_badge.bin",
+        "bytes": 10628,
+        "sha256": "3c0f04767c839868df1f852cb335848c3ba7d94da3078e4c7f8a422f2369560c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_badge.gltf",
+        "bytes": 3072,
+        "sha256": "0c506e4a76c5ef50f7908f5d8c1242315fb3d2f8b6281ff10909cf11785a5ae5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_badge_color.bin",
+        "bytes": 10500,
+        "sha256": "54ed559b5b44b1d3fa0af1abb2d97bc72793788148bb9c2af40b5e037904adc1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_badge_color.gltf",
+        "bytes": 3090,
+        "sha256": "b59019f054055c5c1356a8c75a93a064f334180183112ab374526000ea6c9f2a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_round.bin",
+        "bytes": 12008,
+        "sha256": "42da365328fc8804f44cd3db6becc8bc98729f11862b63e51b42820559d6e1e0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_round.gltf",
+        "bytes": 3075,
+        "sha256": "dd052a109d5a003fa7ebe4641c31e89a5189ad8d606ee8fc969d05e2d99dab38"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_round_barbarian.bin",
+        "bytes": 11752,
+        "sha256": "4e948103979c35a8b4cfae14bd875b484ae23da2dc2bfe98207ad8b69a640fef"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_round_barbarian.gltf",
+        "bytes": 3114,
+        "sha256": "eebdae322d2611854c4fa6befb29d9a32e0367c495b817212f8431f02ab46a1e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_round_color.bin",
+        "bytes": 11752,
+        "sha256": "0e689cf61e686a108fb5a08229007e429669ed22b9458aad4c096825755a7c62"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_round_color.gltf",
+        "bytes": 3093,
+        "sha256": "491b2cc1f36bbc0b38fa41f81b2ca10160b9ae6526ea3ced0109708ac7d9d750"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_spikes.bin",
+        "bytes": 21464,
+        "sha256": "de615f1d5bd01a6562a91d0f41960e50c4e35712388b38af4e549832b0677e0c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_spikes.gltf",
+        "bytes": 3076,
+        "sha256": "5f89b2e927fc6a5d4308e829e9c931e3c095ea70ad759cfdfe6005ac4e33814d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_spikes_color.bin",
+        "bytes": 21464,
+        "sha256": "0ce0dc3e7a3723b0530e46190cd0f13b14ce712d142f9da4979656d6f4390eea"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_spikes_color.gltf",
+        "bytes": 3094,
+        "sha256": "6cf480cbba5dccd7d930b36b8ff80e63ba9ced4d834d7bb1ce6c3ba46736b8b2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_square.bin",
+        "bytes": 10724,
+        "sha256": "8698b59caab1efe9ab924bd82c555e9582ad5c7d0d23c9c40efa4047d2a9e2fe"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_square.gltf",
+        "bytes": 3074,
+        "sha256": "7d70e034e5af0cde3a6e8b2cc53da46af01f6981c79917ad0c6501a7f5c87d16"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_square_color.bin",
+        "bytes": 10724,
+        "sha256": "d7a44110e1e0e3d53522a644a7b24cb510a845d4f369bc847decfce7329b4a61"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/shield_square_color.gltf",
+        "bytes": 3092,
+        "sha256": "93fdc2c3b16fe39bcce37961e287cd17101721a98ddbd2bd94cac8bcda85826b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/smokebomb.bin",
+        "bytes": 11460,
+        "sha256": "a06d5a433da93bd583536c3f1a636859ad75e5e594a82f33372c0b503e4245c7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/smokebomb.gltf",
+        "bytes": 3062,
+        "sha256": "a962c42961a6b929f338646d112fc3a3f21cc90bf5b0288fdd0cd3209f4999a1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/spellbook_closed.bin",
+        "bytes": 14520,
+        "sha256": "4cf311c021d81fd418b8eed01dec8f8af743d8f74dd81722f7c5f42f3ba89633"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/spellbook_closed.gltf",
+        "bytes": 3081,
+        "sha256": "8a9f1798d2e0f8a14cb7ed8880dc82af43f1b277b31bbecd5ae1b8ffb93b865a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/spellbook_open.bin",
+        "bytes": 15128,
+        "sha256": "888e45aff64aba1bea6ef3abfad27024b2697f7adbab319c089bc70c077c4a5b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/spellbook_open.gltf",
+        "bytes": 3072,
+        "sha256": "7f09fb14db28de6fcc323706ab0add72ed1d6824e33164c3fa21d50c1a8aa4c2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/staff.bin",
+        "bytes": 18576,
+        "sha256": "578911e8317bfceb428f801ea2701c8ab4e06cce70beeeaaf965ee9a7186ca62"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/staff.gltf",
+        "bytes": 3046,
+        "sha256": "25646537632555f2a4e5ae90320bce251bbc5af541e8897960ad4514122110b9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/sword_1handed.bin",
+        "bytes": 13256,
+        "sha256": "c8acdc21adf19257e66b78e86d37855474a0a9fda796c39b39d6d08a5ca34bd5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/sword_1handed.gltf",
+        "bytes": 3075,
+        "sha256": "2a6074d46c3e337f84f0295d0ea862b116fec7d816db8d027d75a464311228b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/sword_2handed.bin",
+        "bytes": 19912,
+        "sha256": "4e8100535e482ed9e2cdd5b32b1e3dc301dcff92f472bb9f6047d1021f4433b1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/sword_2handed.gltf",
+        "bytes": 3076,
+        "sha256": "42ffb9b49e928763fe21fd928675402ebccd3750ccd89bcec8d186e12c6fdccd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/sword_2handed_color.bin",
+        "bytes": 19880,
+        "sha256": "415643871da87a21062c541c7f77fde15636f6f65baf6fbc03c63aa5873872e0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/sword_2handed_color.gltf",
+        "bytes": 3094,
+        "sha256": "3ba61390f950b12824d7d626cff32393a831e6655bf985e47ff716b39cff15f7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/wand.bin",
+        "bytes": 5956,
+        "sha256": "abdecfe3fa864286eb91a9befd5c455770a5443dc01fa22052c634702d0e698a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/gltf/wand.gltf",
+        "bytes": 3042,
+        "sha256": "6392f619655a0869a5255dc9702e50027c72c19de6b17b3eecec1492bfd2a800"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/arrow_bow.mtl",
+        "bytes": 289,
+        "sha256": "9eba3317227410cc1fb0aa3560bf94756b0389777cbd1e09d58a534d60e08547"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/arrow_bow.obj",
+        "bytes": 4806,
+        "sha256": "638d07d2e437f19d38f5ce23bec1520ee5a74b434f03399eacefc84aa949191c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/arrow_bow_bundle.mtl",
+        "bytes": 289,
+        "sha256": "9eba3317227410cc1fb0aa3560bf94756b0389777cbd1e09d58a534d60e08547"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/arrow_bow_bundle.obj",
+        "bytes": 26935,
+        "sha256": "914f8c886f5cbeaccae82792642a2ea111f4f8ac7ec26bb5e23505c35f5a83ec"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/arrow_crossbow.mtl",
+        "bytes": 287,
+        "sha256": "d053c8d304810c7d8f5573330b3aa50a17e53eb40637552a86bd8fa4e08fd451"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/arrow_crossbow.obj",
+        "bytes": 4752,
+        "sha256": "656f8a2553d809d5d87e9fd303968c0e76d9de4efd664703de06d8ce9776db26"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/arrow_crossbow_bundle.mtl",
+        "bytes": 287,
+        "sha256": "d053c8d304810c7d8f5573330b3aa50a17e53eb40637552a86bd8fa4e08fd451"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/arrow_crossbow_bundle.obj",
+        "bytes": 26945,
+        "sha256": "27b90a0bc00bfd5df55678594dab3f1a3ff93673ffd189ce48a33ba03fa2b5f0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/axe_1handed.mtl",
+        "bytes": 295,
+        "sha256": "6e1b2447d12e15c2524dbd3c55cea825164010f2eb9a31ec88aafba59d01773a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/axe_1handed.obj",
+        "bytes": 23186,
+        "sha256": "80104d5558cf66120dd60519d7b974ed46f968ef024d08338a8ceeb28220c377"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/axe_2handed.mtl",
+        "bytes": 295,
+        "sha256": "6e1b2447d12e15c2524dbd3c55cea825164010f2eb9a31ec88aafba59d01773a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/axe_2handed.obj",
+        "bytes": 46740,
+        "sha256": "5b48037236c126a84d50b971fff24b645f51f5dc22976867aa73b5edd03942ec"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/barbarian_texture.png",
+        "bytes": 14424,
+        "sha256": "f11434d3e5e4df929dacd2c69d15734effb82babf8176a80bb040d2007f5f882"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/bow.mtl",
+        "bytes": 289,
+        "sha256": "9eba3317227410cc1fb0aa3560bf94756b0389777cbd1e09d58a534d60e08547"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/bow.obj",
+        "bytes": 31985,
+        "sha256": "844ca0cf2e8dece29a07fdbf1037e4bcff5a90c23c0e2ff7529ce6ffe9f301ae"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/bow_withString.mtl",
+        "bytes": 289,
+        "sha256": "9eba3317227410cc1fb0aa3560bf94756b0389777cbd1e09d58a534d60e08547"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/bow_withString.obj",
+        "bytes": 49285,
+        "sha256": "a6e7a9ad4f394bac3cf6f3e57c1928050f1861b38cc23f05fdbd1606ad3f97e3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/crossbow_1handed.mtl",
+        "bytes": 287,
+        "sha256": "d053c8d304810c7d8f5573330b3aa50a17e53eb40637552a86bd8fa4e08fd451"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/crossbow_1handed.obj",
+        "bytes": 48778,
+        "sha256": "c8d3ac1125696e37ccd804ed621cdd002d24a042c7dbc80d880616b8b9fb27cb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/crossbow_2handed.mtl",
+        "bytes": 287,
+        "sha256": "d053c8d304810c7d8f5573330b3aa50a17e53eb40637552a86bd8fa4e08fd451"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/crossbow_2handed.obj",
+        "bytes": 66540,
+        "sha256": "066f8d2931471d1c5a0e7d82c251e8792de6d2612cedf986e22d0513d7ff811a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/dagger.mtl",
+        "bytes": 287,
+        "sha256": "d053c8d304810c7d8f5573330b3aa50a17e53eb40637552a86bd8fa4e08fd451"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/dagger.obj",
+        "bytes": 14567,
+        "sha256": "aed51b99a3c7244fe6fa4fe0a4446666278289838dab1124dc2c02e64729d345"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/knight_texture.png",
+        "bytes": 12914,
+        "sha256": "028db4d1cd8b3471e6ba21686515abd4e36ae582f8b314b71ad2ab1fb5453b12"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/mage_texture.png",
+        "bytes": 14740,
+        "sha256": "9ef9672e93b231fc4e0e19238edfae3be22513aaf634df1898f45842ce6e4b5f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/mug_empty.mtl",
+        "bytes": 295,
+        "sha256": "6e1b2447d12e15c2524dbd3c55cea825164010f2eb9a31ec88aafba59d01773a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/mug_empty.obj",
+        "bytes": 27580,
+        "sha256": "b10b1e7a8dfc8253b93a37d757feb708a7c046f9f7b940e7cf83338011af5165"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/mug_full.mtl",
+        "bytes": 295,
+        "sha256": "6e1b2447d12e15c2524dbd3c55cea825164010f2eb9a31ec88aafba59d01773a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/mug_full.obj",
+        "bytes": 31238,
+        "sha256": "f2896dbea0bfba2b9ec34ea68a60cf322bb8a791232bc4ee6453a9ba90c20098"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/quiver.mtl",
+        "bytes": 287,
+        "sha256": "d053c8d304810c7d8f5573330b3aa50a17e53eb40637552a86bd8fa4e08fd451"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/quiver.obj",
+        "bytes": 23507,
+        "sha256": "2c92841a569202ec419e8f79c9a6a5fa9e94cae46b707e68ff9faed52408f8bf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/ranger_texture.png",
+        "bytes": 13248,
+        "sha256": "639cd0ba5106fbdf65370b52b9290091d3bd92fe267693abc8dc474471bb800f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/rogue_texture.png",
+        "bytes": 15026,
+        "sha256": "2e2fc741e20e7e2c85b176c8143b49b769bca0d2ed1a1cfc1807a758a0e4d3e1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_badge.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_badge.obj",
+        "bytes": 21384,
+        "sha256": "d16c16e23da42cbfd60ceca412715e480ff6b997d47e186c99621a26c86371b7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_badge_color.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_badge_color.obj",
+        "bytes": 21312,
+        "sha256": "f58deba91c67f26671388d837f24d1e8edbaf9a5a3a0d8f100e329dd063c8b00"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_round.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_round.obj",
+        "bytes": 23911,
+        "sha256": "561ebaa597d65f145bf2391f64a974db391873a871d76c20e3148eac28f0e00d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_round_barbarian.mtl",
+        "bytes": 295,
+        "sha256": "6e1b2447d12e15c2524dbd3c55cea825164010f2eb9a31ec88aafba59d01773a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_round_barbarian.obj",
+        "bytes": 23772,
+        "sha256": "5a8481e22de01576473f5722db8b3dafd428e932b49cb76372aa1694ef6cfacf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_round_color.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_round_color.obj",
+        "bytes": 23761,
+        "sha256": "5ec747dcc38e36b5b55f9d2c4dc629507bf404741b2dfbc2b238d504266e5ffd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_spikes.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_spikes.obj",
+        "bytes": 37740,
+        "sha256": "abdb63f3ee81da3fe8919c1997a2d343c5a73f078f93ec7d6c1edaa84ade60a7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_spikes_color.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_spikes_color.obj",
+        "bytes": 37752,
+        "sha256": "cff2ec4718aa9cc883ada647269c1bd467562a87c1b637cb18bb052502a39f3d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_square.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_square.obj",
+        "bytes": 21609,
+        "sha256": "d7f709641472fdfd4344faf1787bff9ea8e5ad49d323e3ce2ddf0427b2562f42"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_square_color.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/shield_square_color.obj",
+        "bytes": 21621,
+        "sha256": "71b2be668dd9bd6af6ead7fdf68427104cabfa6d101f0adb7a7f925decbc967a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/smokebomb.mtl",
+        "bytes": 287,
+        "sha256": "d053c8d304810c7d8f5573330b3aa50a17e53eb40637552a86bd8fa4e08fd451"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/smokebomb.obj",
+        "bytes": 22444,
+        "sha256": "9c65b9990301f4bcd9e851eb39793f71ba8dcbd6a9f9e8bbecd8ad18b0f960bd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/spellbook_closed.mtl",
+        "bytes": 285,
+        "sha256": "e35adb03ed6f146fb549e6da9ddf0e9527c275ee2bd6b4b45fc209a94731f386"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/spellbook_closed.obj",
+        "bytes": 23779,
+        "sha256": "19f07f5b06e095d3db904daabef6da8e4d75664954eff26d4a26d38f8550dde8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/spellbook_open.mtl",
+        "bytes": 285,
+        "sha256": "e35adb03ed6f146fb549e6da9ddf0e9527c275ee2bd6b4b45fc209a94731f386"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/spellbook_open.obj",
+        "bytes": 23913,
+        "sha256": "66aba5b3d2a9e3e02ced346cc3882b017a2d6d22e9b9de91d9fdbe3ed93a2f89"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/staff.mtl",
+        "bytes": 285,
+        "sha256": "e35adb03ed6f146fb549e6da9ddf0e9527c275ee2bd6b4b45fc209a94731f386"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/staff.obj",
+        "bytes": 35291,
+        "sha256": "37203cfea4150b1b14275fcc7cc8c589a8e13696c84ccfa9014393f463ce3a10"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/sword_1handed.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/sword_1handed.obj",
+        "bytes": 24262,
+        "sha256": "33ed062eeaaee403c51068c65428bd1c71c03f8bd97d354f53f0319b7ac5776e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/sword_2handed.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/sword_2handed.obj",
+        "bytes": 34422,
+        "sha256": "7823fe595c4e67089248efbed9a5405968cac70d9d8bba5947aa1f4b5589c81d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/sword_2handed_color.mtl",
+        "bytes": 289,
+        "sha256": "e44330e32bee2b477ed74a873847f463afc22573e4e304a3401490153da6ace5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/sword_2handed_color.obj",
+        "bytes": 34434,
+        "sha256": "97f505a035b1379d65bd24462bce88f169a1be9b64f9835eb0ae63acbe95c62c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/wand.mtl",
+        "bytes": 285,
+        "sha256": "e35adb03ed6f146fb549e6da9ddf0e9527c275ee2bd6b4b45fc209a94731f386"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Assets/obj/wand.obj",
+        "bytes": 11810,
+        "sha256": "0548c3441b3ef0521a18be81a0ede5b0720802350b0fe808504bbf80ed408732"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/Barbarian.fbx",
+        "bytes": 481932,
+        "sha256": "2eef4e7b6ec5b5f70638bd7a8355023f6e764c95e218ee0749385c7bff17d8e8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/Knight.fbx",
+        "bytes": 486428,
+        "sha256": "e293bb352e62ddaa9ef79734026a9a86ddee71c2bca93f99b2c449afccdf62ab"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/Mage.fbx",
+        "bytes": 490108,
+        "sha256": "f766ccbcdc332209abf5a7be56af4ffc65dda8abdb29db5496cc619fed44ac87"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/Ranger.fbx",
+        "bytes": 563548,
+        "sha256": "0058f761d01d6465717badb13565f1ad1cfbc3afa7841b993cc6902e3a9bea08"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/Rogue.fbx",
+        "bytes": 498940,
+        "sha256": "cac991031020e199290c1352739886947f618821cf9f0fdeb6dc6a9f46ee7d80"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/Rogue_Hooded.fbx",
+        "bytes": 515484,
+        "sha256": "5d9bfbd7bfe0a21de1cbab8ed226c31757576e36043a80f8e9106311893a371d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/barbarian_texture.png",
+        "bytes": 14424,
+        "sha256": "f11434d3e5e4df929dacd2c69d15734effb82babf8176a80bb040d2007f5f882"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/knight_texture.png",
+        "bytes": 12914,
+        "sha256": "028db4d1cd8b3471e6ba21686515abd4e36ae582f8b314b71ad2ab1fb5453b12"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/mage_texture.png",
+        "bytes": 14740,
+        "sha256": "9ef9672e93b231fc4e0e19238edfae3be22513aaf634df1898f45842ce6e4b5f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/ranger_texture.png",
+        "bytes": 13248,
+        "sha256": "639cd0ba5106fbdf65370b52b9290091d3bd92fe267693abc8dc474471bb800f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/fbx/rogue_texture.png",
+        "bytes": 15026,
+        "sha256": "2e2fc741e20e7e2c85b176c8143b49b769bca0d2ed1a1cfc1807a758a0e4d3e1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/Barbarian.glb",
+        "bytes": 386648,
+        "sha256": "d37824a1d6e8e8af57ef9ae4a87e9271c3986210fbc432fb44670749a577ccac"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/Knight.glb",
+        "bytes": 341688,
+        "sha256": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/Mage.glb",
+        "bytes": 352472,
+        "sha256": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/Ranger.glb",
+        "bytes": 484712,
+        "sha256": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/Rogue.glb",
+        "bytes": 409188,
+        "sha256": "cae5d9b2f08d53f7b4ab2617d9f42f021c546eb10920455fdcd82a110867fae4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/Rogue_Hooded.glb",
+        "bytes": 381432,
+        "sha256": "e8f3233c6db190506fbef3ad855683e6cb8bd7350de637d923e14a08aef088dc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/barbarian_texture.png",
+        "bytes": 14424,
+        "sha256": "f11434d3e5e4df929dacd2c69d15734effb82babf8176a80bb040d2007f5f882"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/knight_texture.png",
+        "bytes": 12914,
+        "sha256": "028db4d1cd8b3471e6ba21686515abd4e36ae582f8b314b71ad2ab1fb5453b12"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/mage_texture.png",
+        "bytes": 14740,
+        "sha256": "9ef9672e93b231fc4e0e19238edfae3be22513aaf634df1898f45842ce6e4b5f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/ranger_texture.png",
+        "bytes": 13248,
+        "sha256": "639cd0ba5106fbdf65370b52b9290091d3bd92fe267693abc8dc474471bb800f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Characters/gltf/rogue_texture.png",
+        "bytes": 15026,
+        "sha256": "2e2fc741e20e7e2c85b176c8143b49b769bca0d2ed1a1cfc1807a758a0e4d3e1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/License.txt",
+        "bytes": 1554,
+        "sha256": "d4adc31660d1db22eb60eba648e01db41577548f6fa1a3576cb4a6283dae0a58"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Samples/barbarian.png",
+        "bytes": 634755,
+        "sha256": "8f8a94e33f1e366313a91260db42d23b58861d3ba6bad1d627b0b2db4691d228"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Samples/barbarian_Large.png",
+        "bytes": 948636,
+        "sha256": "0e52e18a7915c9bfd08ed9d45482a20c9a6a6f8658018f9de6f015440914029e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Samples/druid.png",
+        "bytes": 742457,
+        "sha256": "96f196572282816d798fa34fc2485e963d79b58d666b02ac24170adf7c476954"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Samples/engineer.png",
+        "bytes": 798817,
+        "sha256": "5af877d2931c279f7fc2bf574c006e0d8873c6e646029b885286c91d3c1d15c4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Samples/knight.png",
+        "bytes": 806330,
+        "sha256": "4f4b130928020e0303ad5fe5fd261deac9d38f7e86b52b08cc92ad19fae74710"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Samples/mage.png",
+        "bytes": 626427,
+        "sha256": "c498542aabe04830cf371d5c41b7c4ae8219ab8a9966a8ad6730e26db241a9d8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Samples/ranger.png",
+        "bytes": 1377076,
+        "sha256": "8ef51a6d398b2f07b99c310d8533b2ca8fbc9f7086df150d3e098728e828ac00"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Samples/rogue.png",
+        "bytes": 627469,
+        "sha256": "c3984ea2c5ef17c9dfdb922bf4fa75f80224bb6a30742bf2ec8c4ec364826351"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Textures/barbarian_texture.png",
+        "bytes": 14424,
+        "sha256": "f11434d3e5e4df929dacd2c69d15734effb82babf8176a80bb040d2007f5f882"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Textures/knight_texture.png",
+        "bytes": 12914,
+        "sha256": "028db4d1cd8b3471e6ba21686515abd4e36ae582f8b314b71ad2ab1fb5453b12"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Textures/mage_texture.png",
+        "bytes": 14740,
+        "sha256": "9ef9672e93b231fc4e0e19238edfae3be22513aaf634df1898f45842ce6e4b5f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Textures/ranger_texture.png",
+        "bytes": 13248,
+        "sha256": "639cd0ba5106fbdf65370b52b9290091d3bd92fe267693abc8dc474471bb800f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/Textures/rogue_texture.png",
+        "bytes": 15026,
+        "sha256": "2e2fc741e20e7e2c85b176c8143b49b769bca0d2ed1a1cfc1807a758a0e4d3e1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/contents.png",
+        "bytes": 1540165,
+        "sha256": "57270428cb4a7ebf60bac83d5c18093baa8ec28d573f2780b54c3678b52d471d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-adventurers/sha256-manifest.json",
+        "bytes": 21641,
+        "sha256": "743ee384ffadc5a9272f10e9fb958fc36329782e85e26d107e5c76a095e4d5b5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/CharacterOverview.png",
+        "bytes": 666794,
+        "sha256": "ad9065d82fdcc2a4ef96514394365fff8d046da1d25438f1aca2767b1833e240"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/KayKit Brand Resouces/KayKit_logo.png",
+        "bytes": 15792,
+        "sha256": "cee2c183bf55cff0d7fab3302de2120261fcb2694e4c648094a7ac68698a0928"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/KayKit Brand Resouces/KayKit_logoVariation_black.png",
+        "bytes": 13638,
+        "sha256": "645732be8097f4505c55626b453af51f8ddb12b2bf8019bcd5c70c355a162038"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/KayKit Brand Resouces/KayKit_logoVariation_red.png",
+        "bytes": 15062,
+        "sha256": "6b9f00a74ae78d72c064bfe1870712066a88eb225e4dd41d3cf3a1485bcba4a6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/KayKit Brand Resouces/KayKit_logoVariation_white.png",
+        "bytes": 14895,
+        "sha256": "9878451d90808b5f35d246e15879a4dd3c7d17c598d826aa6a173f7f7cdc1b32"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/KayKit Brand Resouces/KayKit_logo_black.png",
+        "bytes": 12406,
+        "sha256": "a9dc6e16a819862a2125898ac21f5c567dc7f8892bb99b29335e4b4d201ea17a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/KayKit Brand Resouces/KayKit_logo_red.png",
+        "bytes": 13704,
+        "sha256": "433eb10d17d62ee8460c0b462f510e6f6a9643fec00af53b30721f08a7a00a4c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/KayKit Brand Resouces/KayKit_logo_white.png",
+        "bytes": 13490,
+        "sha256": "b11c12c771528df864aee85f13a9f80ac26ebec7d0915b7a1157effb38f06909"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/License.txt",
+        "bytes": 630,
+        "sha256": "a673c10f2a586e5b4aa0be7ee3fc9b45f77abe65d0b8e4e5435d5f4e7cae69f3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/character_barbarian.fbx",
+        "bytes": 194188,
+        "sha256": "bbd79e694e6680abbcff0e1239c913469187489d022fe069e06b126a0630df1e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/character_knight.fbx",
+        "bytes": 177068,
+        "sha256": "0edd7292dd5f511a84d8f351325ab72915d94d3d06a991a249c5ba69b8b56e1d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/character_mage.fbx",
+        "bytes": 197340,
+        "sha256": "360d221c203e37faa2f52b03d20df2c0341e6d84e2be257415a20e7b6bce0c23"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/character_rogue.fbx",
+        "bytes": 153212,
+        "sha256": "e8fa289c31cdc40b127352a52e9a3722f966d6a9ad41a15398bc462659dfb34e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/barbarianHeadA.fbx",
+        "bytes": 83340,
+        "sha256": "c1e9e5e2dffef58e6a03475d72af885ec9ef73aba56a87e15667cf29f9b63149"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/barbarianHeadB.fbx",
+        "bytes": 83340,
+        "sha256": "af4b41a40b6a0a3451518c1a6320fe9c9fa1038b3b382a6f2fb38806ff722912"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/barbarianHeadC.fbx",
+        "bytes": 83340,
+        "sha256": "916029417bc2f7f4a0fd4f274b1293bb9feabc304d03f312edfc586a41863905"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/knightHeadA.fbx",
+        "bytes": 69980,
+        "sha256": "c0f402d2c5750aabb9ea72d9e2112cc4b0d6d99dadb4f2251606acd24501474b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/knightHeadB.fbx",
+        "bytes": 70716,
+        "sha256": "a85ba9700679700c383ab077046cf3d50051d1b7977ef3174920f46c2f81b736"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/knightHeadC.fbx",
+        "bytes": 69692,
+        "sha256": "818002f2d8bbcf72ec4ce3c73f8b067f713f1861b93e92d86b15d3d594ef167f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/mageHairA.fbx",
+        "bytes": 43900,
+        "sha256": "2371aab4d3ae1c93785010d09c1a84b26ba85df1086a7e9a28d92006b6f51870"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/mageHairB.fbx",
+        "bytes": 43900,
+        "sha256": "ae9928278a9cff80e81e2a49e70d932a9b3ddaf8fdd65c718be5aea48f9ab061"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/mageHairC.fbx",
+        "bytes": 43900,
+        "sha256": "1159c7c8249b796c3e594841995f8baef7d0064d37277ae5a73e5c8bde3de7e5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/mageHeadA.fbx",
+        "bytes": 83036,
+        "sha256": "739f9c34066f84aa434171a76d9af837ebbb7ebe83f5b772beb8de35848d4c0d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/mageHeadB.fbx",
+        "bytes": 84060,
+        "sha256": "4b76f16fd49c5e9f231dc59b98680d541b1fe6d60c593aa55e675ba15ad6e78b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/mageHeadC.fbx",
+        "bytes": 83020,
+        "sha256": "fdf5b9879fd191d4f38a49670a826ec47e3fd45cdaa1cde1f6ef07b865695600"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/rogueHairA.fbx",
+        "bytes": 42940,
+        "sha256": "6d9102feeb97371caf2d3ba573780aff0a7e649ad8e59f565073e91ffbe89978"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/rogueHairB.fbx",
+        "bytes": 42940,
+        "sha256": "f1e883a27dcacdea64843919de23a3500ebf72e7df5bf8f9573b880fb03c1a87"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/rogueHairC.fbx",
+        "bytes": 42956,
+        "sha256": "b700db7076ebda33cb2cd7cddd3e07f910d41168e3be15669def3bd4c6d1c963"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/rogueHeadA.fbx",
+        "bytes": 46316,
+        "sha256": "7d648ca2116c82bbeb4cd98f332d36d31cbb859d48b859118e1c947e0e68d446"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/rogueHeadB.fbx",
+        "bytes": 46316,
+        "sha256": "40a4dea541b7e91c362102fafd5561368ad638fb22cf701ff1cdcbb981b2c7ea"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/rogueHeadC.fbx",
+        "bytes": 46316,
+        "sha256": "a7f528a2fbba5353cca47fea7c44c34b3f10e009d882158732641d2b4a4f264b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/fbx/extra heads/skull.fbx",
+        "bytes": 48732,
+        "sha256": "723b57b19cb0b70758be01495fe06738b21a2408f744fe4a4461a8518d7a0dfa"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/character_barbarian.gltf",
+        "bytes": 261556,
+        "sha256": "8849319494042d6fbc1d2559424cdc8d4bfbb737c64c9168b6578a246982c239"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/character_knight.gltf",
+        "bytes": 236380,
+        "sha256": "8aeea9734d26a4da56111a49b2a1e81a98b4ed42dd0f4d016753fd3a9639282c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/character_mage.gltf",
+        "bytes": 244590,
+        "sha256": "d45e359c3e48d358ca50227dceb349ebb99a6dc341ea50aa210e47bd56c6fbc0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/character_rogue.gltf",
+        "bytes": 194145,
+        "sha256": "c4dc99795ff647aaee6c8ddbbde0a1049602906e48a8f0b67a3877c53a43e0ad"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/barbarianHeadA.gltf.glb",
+        "bytes": 71452,
+        "sha256": "08c24f39caf612218f24c96b09a09e62817a440220cee3c9054d8ff726ff755d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/barbarianHeadB.gltf.glb",
+        "bytes": 71444,
+        "sha256": "0a73984d61cc9a616b4ff307e7ffcee6a33f45f013d6c5ed0b5ac91ea3c768d6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/barbarianHeadC.gltf.glb",
+        "bytes": 71432,
+        "sha256": "2486c82c97f2a1c54ba8a02b7e8f752e91de287bb34a898ff1a7fe78b8f0b897"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/knightHeadA.gltf.glb",
+        "bytes": 58488,
+        "sha256": "0eeb4ed693c1845a6cd21950fe7e7186dafb67c6707074191e2c508c7153ade9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/knightHeadB.gltf.glb",
+        "bytes": 58692,
+        "sha256": "4a5f049050eb5c1123ba7cc451d9e0b84a1fa085b15bc26debadb623d1a4bde6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/knightHeadC.gltf.glb",
+        "bytes": 58468,
+        "sha256": "4c6ff9ceea1b2d32bb9f93954677166491de9ddbe4ceb716a8762337662f4f05"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/mageHeadA.gltf",
+        "bytes": 127335,
+        "sha256": "00fb5f6123be99f95a514db56bea11c91a017d20984cacd41f7379f603d9a10b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/mageHeadB.gltf",
+        "bytes": 127319,
+        "sha256": "f1e1792c786f386b139c9b3aeb49f1f9c745c9b8637698e13735549274984ba2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/mageHeadC.gltf",
+        "bytes": 126881,
+        "sha256": "100592b260446ec178cdc8b67b46766df53e9f165a21592176601242e630e812"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/rogueHeadA.gltf",
+        "bytes": 82836,
+        "sha256": "6ba2e2fb188a8c7b37f65b4011d674bcd864b6cdb7bd13dd1b4dae2f5852e09c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/rogueHeadB.gltf",
+        "bytes": 83232,
+        "sha256": "856e4262ba33e258e139eabcd3ad2e76e9352c9b393a0dbf350de75336eae9d5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/rogueHeadC.gltf",
+        "bytes": 83251,
+        "sha256": "72141c6b601bf33ab3e44b6869387d265e7050fdade1e3ad34f747dea69536ac"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/gltf/extra heads/skull.gltf.glb",
+        "bytes": 37568,
+        "sha256": "979b4b4faaac0dda226444ceb40e539d21db77f3585e61e3c56a0d5555f7758a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianArmLeft.mtl",
+        "bytes": 899,
+        "sha256": "d096e408f1f9216d2fbc4bf0c6b9239ccb401390d7a230a51be32c54ff10a4d2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianArmLeft.obj",
+        "bytes": 16627,
+        "sha256": "c3e5b6daad3d66db2ac19258e1f0bc8fe52d67ee6c5dc5eeb9ca537030f5b078"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianArmRight.mtl",
+        "bytes": 899,
+        "sha256": "d096e408f1f9216d2fbc4bf0c6b9239ccb401390d7a230a51be32c54ff10a4d2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianArmRight.obj",
+        "bytes": 16824,
+        "sha256": "6071c4963664531999fc0cc7240a03380ea8ba762f5b4a70048e1b2d70574cc3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianBody.mtl",
+        "bytes": 904,
+        "sha256": "fc4241de00743f8ec15b9d2ddbd245e71edfa0115df4f88cae55f5e2c9703424"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianBody.obj",
+        "bytes": 61887,
+        "sha256": "217b1fd880161d9445933dd4bc8cbcb724a08bbea3c01438a6cf87825ec5c76b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianHat.mtl",
+        "bytes": 569,
+        "sha256": "ca00a1dca774b401d1f7ae1ba302050c64750c1cbdcd13870b917ba21aa2faf5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianHat.obj",
+        "bytes": 52493,
+        "sha256": "d71612b8c50bf5326898d695c601d2c8dfe3801c5c9b23f78ec7266e20bc4b95"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianHead.mtl",
+        "bytes": 568,
+        "sha256": "7bd944e419e1833ae4265808fc08aa0cb375190f9098237cceebc2a2be482544"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_barbarianHead.obj",
+        "bytes": 107881,
+        "sha256": "881700a47565344c61bf66d3783844ca6d56c1b108544ff58c48c28221f3fc39"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightArmLeft.mtl",
+        "bytes": 567,
+        "sha256": "52c82900a72582f8df38e13aeae5b56388e98d0e07328895ae19906213ae958b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightArmLeft.obj",
+        "bytes": 17860,
+        "sha256": "e8e2a3b1bc02cabbcadae3f58515a415f92fa27b63a9316c6fb4b25c746339b7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightArmRight.mtl",
+        "bytes": 567,
+        "sha256": "52c82900a72582f8df38e13aeae5b56388e98d0e07328895ae19906213ae958b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightArmRight.obj",
+        "bytes": 18075,
+        "sha256": "b1edb63f72c55d5f6e4ec92742375074a180e92b61dca97f69459a6ea0a0806a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightBody.mtl",
+        "bytes": 1061,
+        "sha256": "0720ede898601ba385861202dbc80bc7f0eb720e3291ede5c0e31ab093259586"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightBody.obj",
+        "bytes": 64635,
+        "sha256": "9d7cae7eb1281662a93bab62daa76e0273fd748d09c1bba2ad27cb36f680dd51"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightHead.mtl",
+        "bytes": 570,
+        "sha256": "caa439e698ca9d677ad7b8636079fdcd89b3b798c905d751f966165f4107d3d8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightHead.obj",
+        "bytes": 84573,
+        "sha256": "74851f125bdc7004d2ccf052cda1425f52e634dc0c675f80ddeb016a4df0850d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightHelmet.mtl",
+        "bytes": 402,
+        "sha256": "b70c80741939212d89818ddc70be2160587fd23c4697da7d7760715435abf6d3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightHelmet.obj",
+        "bytes": 18733,
+        "sha256": "76b7183a4c4f86ec667b25a606b9a49e77d56aa0f88d937020b4a30a62c84ff6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightHelmetVisor.mtl",
+        "bytes": 402,
+        "sha256": "b70c80741939212d89818ddc70be2160587fd23c4697da7d7760715435abf6d3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_knightHelmetVisor.obj",
+        "bytes": 11989,
+        "sha256": "e8cdec2a2c77a9a928b25fd9488ac3f6fb1f542f183ef03eeaa429b5251364d1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageArmRight.mtl",
+        "bytes": 574,
+        "sha256": "cb9f8d872b30440454be62ee191898243114315ff7275745a28dde3b7ca2209d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageArmRight.obj",
+        "bytes": 11217,
+        "sha256": "a147ded54e746163457d1a1c2b32ef381d4e5d3fae3925f3ded697e8ad05a8a3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageArnLeft.mtl",
+        "bytes": 574,
+        "sha256": "cb9f8d872b30440454be62ee191898243114315ff7275745a28dde3b7ca2209d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageArnLeft.obj",
+        "bytes": 11078,
+        "sha256": "7d0c6b69965524097018c2c5daab6032611d9e85e1684e137ebcc37a3a647960"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageBody.mtl",
+        "bytes": 907,
+        "sha256": "e2625b74928f1073a5b804a4f5cad6d1841f874e02b63955f167732db664d9e3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageBody.obj",
+        "bytes": 50077,
+        "sha256": "e1f35249c13a199b65a7ba4ef5500108fd69b9aef67b71ef295fc886d0201142"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageHair.mtl",
+        "bytes": 400,
+        "sha256": "8269023818930d37c0d610bfce601211210798f9e9d917735388c1da25792201"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageHair.obj",
+        "bytes": 44292,
+        "sha256": "b1bdad5894ac4f0dea989a35f3a7dfc5294cf5af5e41ff42545620bcc270a551"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageHat.mtl",
+        "bytes": 575,
+        "sha256": "ab07d92183e647512e16cbc91c4ee4cc1e4c8a76139b3a31ab7bcd727b70bc40"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageHat.obj",
+        "bytes": 27644,
+        "sha256": "1dedeb5b11decc4ce279a0bde56f8f3af17e67820e3efd9b8d5615a036dfcbb6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageHead.mtl",
+        "bytes": 406,
+        "sha256": "21e71e1e494a46eb999feac94d2b7b0144d27cb90c4a7ea80164c82a118314da"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_mageHead.obj",
+        "bytes": 104328,
+        "sha256": "c701d63b4630c15ac03d74ecf4cc158224d19cc1a0f7b5268807677048224a2a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueArmLeft.mtl",
+        "bytes": 574,
+        "sha256": "582d4125461ac1a6c1bcf881a1ee77c5206ba34259930f3e967965478e044f3b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueArmLeft.obj",
+        "bytes": 17517,
+        "sha256": "402a161bc5355d2483283088436d1819e3343d4b2061748e251ced5eec75baf1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueArmRight.mtl",
+        "bytes": 406,
+        "sha256": "f3977927062a8782a2af278acc1d8d9dd7a7e9c55c3cc71fa9756149cd1cff7b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueArmRight.obj",
+        "bytes": 17734,
+        "sha256": "704b20bb7275a81131b7b077214e9453aee7d60c94721b6ca655799ab2d47882"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueBody.mtl",
+        "bytes": 738,
+        "sha256": "cb09f95a0be21528b8a655048981a01fab3dedbda6733690e6c539a207ba350a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueBody.obj",
+        "bytes": 66842,
+        "sha256": "a7f5646b5c37e1dd78403d520bf7eac144791cabd11cf3d3d815c59f4f3e3285"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueHair.mtl",
+        "bytes": 242,
+        "sha256": "99451f033ec8e41234e279463f155a193184c52dc40ae4c402439e72330747ab"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueHair.obj",
+        "bytes": 42782,
+        "sha256": "b55bc75fdfa1d259dad37e776579ce86a4fc2178406ba7bbd983d4d24b0b3b03"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueHead.mtl",
+        "bytes": 406,
+        "sha256": "21e71e1e494a46eb999feac94d2b7b0144d27cb90c4a7ea80164c82a118314da"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/character_rogueHead.obj",
+        "bytes": 50993,
+        "sha256": "1408e6798ee8d1c8448fcce19561a53c58ac88225b4063ec1dce125f5642c629"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/barbarianHeadA.mtl",
+        "bytes": 573,
+        "sha256": "4655481f5ee57175e19e383680053af0031da03544fa417b32101d35ee8315eb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/barbarianHeadA.obj",
+        "bytes": 164754,
+        "sha256": "039f3d22abf9c91a9903a2a6fb4041ee2d3c8829b92d4be8f6cff43aa83aa5be"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/barbarianHeadB.mtl",
+        "bytes": 564,
+        "sha256": "b94a5395e67cc47a67ccca03e5de422de366f3ce4e21c54c6187ca56100b85f3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/barbarianHeadB.obj",
+        "bytes": 164745,
+        "sha256": "0cccf3905e3607225105ccb584ec06e9147560f10a51c020914993a682dd6a60"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/barbarianHeadC.mtl",
+        "bytes": 569,
+        "sha256": "3dc76ed8273651de96b0a6f232caf3327146c3215d88873515b58f578a488b9a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/barbarianHeadC.obj",
+        "bytes": 164750,
+        "sha256": "09ae14f68bf67ba19e9d79b19b91ebd416ee28cb68b8980941f2e9b443b77869"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/knightHeadA.mtl",
+        "bytes": 406,
+        "sha256": "056435c2431a581f4601f5f3c330f393a3547215b77d278a2e05b4d358b819c2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/knightHeadA.obj",
+        "bytes": 127909,
+        "sha256": "61dda2d417e6159489e313f91380151fd5b521b43f22f7ba36d320a9a25c8e1e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/knightHeadB.mtl",
+        "bytes": 569,
+        "sha256": "87e72f9f37804926ecb5e518b1080bf73be0a2e657bd68859f89f4d94a0b98d8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/knightHeadB.obj",
+        "bytes": 127921,
+        "sha256": "fc6dd20df5f8ccbb95791cc79110aad350c7bcba2fe3c0c483520732b2095a27"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/knightHeadC.mtl",
+        "bytes": 402,
+        "sha256": "ca587516324f814edfaa627a425241e898d250d32446824f706a3f2f7e5ca619"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/knightHeadC.obj",
+        "bytes": 127905,
+        "sha256": "f5e26ed710810959b84860f5b036298699e2f5e99c61b0316c1c13d98c5e165b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHairA.mtl",
+        "bytes": 400,
+        "sha256": "5576a54e3084b7ec83a00631b4abe370458f29c3b9d8dbe18cd61c2f2d3f399e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHairA.obj",
+        "bytes": 70784,
+        "sha256": "4d0e17c279bdf2441eb7bfe13cb6f96ce04f37569991ca05233a6d8bbbc2ed11"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHairB.mtl",
+        "bytes": 404,
+        "sha256": "0f0b08c539b29e26fe92cec250924638d81b68e297e7437fdfa3e0b9996fc72a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHairB.obj",
+        "bytes": 70788,
+        "sha256": "7f67b93f1040bdc72082e69d555dbefb8a1fb3fb26ceb410dc574c45b2572ed9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHairC.mtl",
+        "bytes": 400,
+        "sha256": "8269023818930d37c0d610bfce601211210798f9e9d917735388c1da25792201"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHairC.obj",
+        "bytes": 70784,
+        "sha256": "b2413e47441c32b62a232107ae11adff3debef46b80184bc00298919a7e876a6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHeadA.mtl",
+        "bytes": 406,
+        "sha256": "056435c2431a581f4601f5f3c330f393a3547215b77d278a2e05b4d358b819c2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHeadA.obj",
+        "bytes": 158947,
+        "sha256": "ce2cd93d49bf35fc8f29f277b204d9f81d88befc97c4f074019679c9f4614c3c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHeadB.mtl",
+        "bytes": 570,
+        "sha256": "ecf8a8419a09ad7a6f1f50cbb2ce869a282ddf5a64a270e304d53d4bfca081be"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHeadB.obj",
+        "bytes": 158960,
+        "sha256": "4c6176f1907f3df5ad23779ed0ce6052dc803d5ddf2a459da4dd3347945b7392"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHeadC.mtl",
+        "bytes": 402,
+        "sha256": "ca587516324f814edfaa627a425241e898d250d32446824f706a3f2f7e5ca619"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/mageHeadC.obj",
+        "bytes": 158943,
+        "sha256": "efa65167ca87be4c257bed5bfaec8320a468e88792c8f75ad08cb5986ab26d06"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHairA.mtl",
+        "bytes": 238,
+        "sha256": "5c9626a729a8f58cdea919c27aa5be9bf53c7fd773d8845749ac3861a6f7a5e5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHairA.obj",
+        "bytes": 67524,
+        "sha256": "b5a1fe40431359e43ad0206848f3a790b1185f8cb1537c2e8c77bac18a12883f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHairB.mtl",
+        "bytes": 238,
+        "sha256": "9c68610ce3261c7c23558705bea7026663e9bff978b9baa5750d60d367a3b6fe"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHairB.obj",
+        "bytes": 67524,
+        "sha256": "bfe7b60c7152986166d2b43ec417e468d0c05d4402c40bc84037b9a8a2aa3742"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHairC.mtl",
+        "bytes": 241,
+        "sha256": "4bbe11c4abd7b3c2c8044daf35fc1742ecd654fa1e92ab8cbf2c3f32b48bb566"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHairC.obj",
+        "bytes": 67527,
+        "sha256": "25314846c5f28cb54fe5882aa40f115bf3733de2295d5a88f9f0c144539cd70f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHeadA.mtl",
+        "bytes": 406,
+        "sha256": "056435c2431a581f4601f5f3c330f393a3547215b77d278a2e05b4d358b819c2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHeadA.obj",
+        "bytes": 77190,
+        "sha256": "6b9dd7b7eca2e3355cc20d6fbe79b1d3d8ddaaee0e91e1cc4b01bf9ffe9370fb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHeadB.mtl",
+        "bytes": 402,
+        "sha256": "297008c659c7694e22dfff9b4d19fe8fc2b955a9f94aeb904b5cc914f8654607"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHeadB.obj",
+        "bytes": 77186,
+        "sha256": "863db5c35362e82c0cc626b631e34d787211a2130e316eeda68ee53797ee95c7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHeadC.mtl",
+        "bytes": 402,
+        "sha256": "ca587516324f814edfaa627a425241e898d250d32446824f706a3f2f7e5ca619"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/rogueHeadC.obj",
+        "bytes": 77186,
+        "sha256": "4cf91844248d84843bfd5938a05a737f6860dbcd337c1a1cc08cca5e617cc98f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/skull.mtl",
+        "bytes": 402,
+        "sha256": "ce0724dfcfb68286b212bc7361dd277c67920bc9c6006be0890002330b5d901e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/Characters/obj/extra heads/skull.obj",
+        "bytes": 84424,
+        "sha256": "8e6186de165fccc6b440ed82867408f31c96242c65297cfd2a22f1b6112d442e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/arrow.fbx",
+        "bytes": 20316,
+        "sha256": "09dcf6f9831e9e63095940bc43873e422fa09057c63172a8d5256b449dd03c55"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/artifact.fbx",
+        "bytes": 34412,
+        "sha256": "aa26f535890d4589fd3a2a8900092cb5607433641533d59d8333370fc36276c7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/axeDouble_common.fbx",
+        "bytes": 24172,
+        "sha256": "e2223af6f7038aa762e6d8e767f79218e59201674e3d7fa579689e1f66326e08"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/axeDouble_rare.fbx",
+        "bytes": 41100,
+        "sha256": "aa5210be211c5b1490510a16207cad78dd11bae098644e03a60322f089034e85"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/axeDouble_uncommon.fbx",
+        "bytes": 30604,
+        "sha256": "0deab6fdcb5888dcc21dc5332c3dc8c2d6048ddefc1ad0190d4efc2b2993d84d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/axe_common.fbx",
+        "bytes": 23020,
+        "sha256": "c18c4fa25be1af063ab192882fbc0351c90b03d59412df7eec0bb3d0972e9e5f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/axe_rare.fbx",
+        "bytes": 38796,
+        "sha256": "0d92d8e39eb32d761818ea88c60f389f9ca1d3b646182b0a1db16e2b28086d92"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/axe_uncommon.fbx",
+        "bytes": 28028,
+        "sha256": "39f5e5f3afcd43b4a5ef06fcc1643b2e205e998eb0f59836d9313b706871d6cc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/banner.fbx",
+        "bytes": 21868,
+        "sha256": "13bf0a01f4971ad1366c2de2c2db4fe27e47488dca5093116d0a3f294f4746bc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/barrel.fbx",
+        "bytes": 38476,
+        "sha256": "f674a9aea3bb9a72d2e7ce7d870834d21e9b738c5e7d2180c6d6db70cfa7f0ab"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/barrelDark.fbx",
+        "bytes": 38476,
+        "sha256": "9bd3fdc98e34d405200ec8144a685f1135c3ceacfcb54e3413080be8e915fb3e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bench.fbx",
+        "bytes": 57708,
+        "sha256": "e198d8b1c25137b763903de977e9997908b26bef35ab0e67e90bfd2414967bb2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookA.fbx",
+        "bytes": 23292,
+        "sha256": "3243175902ad5f83ea2311019b1a7b0cb15b8a6bfb3ed131bbd29991821c95cc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookB.fbx",
+        "bytes": 23292,
+        "sha256": "7697458c23fad0ea9dd05e90f34e13d78e3eaba6a9a0228f77fc15c0d16e6a5d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookC.fbx",
+        "bytes": 17852,
+        "sha256": "99b76e8485562d701fd4f0835e87ea91fe532f7fae84b8b3842f8b7be6d68110"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookD.fbx",
+        "bytes": 17852,
+        "sha256": "275f4587e15749dc0af18b1e35ed64d1c907d9cdd3b7439074b8250c6f19fe26"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookE.fbx",
+        "bytes": 17852,
+        "sha256": "633458e9dacf9f7c962ca90ae1f02ddd02da4ee1bc902ca001840ace13a623f6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookF.fbx",
+        "bytes": 17852,
+        "sha256": "038a1b1516405141c5eb584cf2570e1e0875fdd97326539e45dab9fd8c859635"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookOpenA.fbx",
+        "bytes": 27644,
+        "sha256": "b7e25240967246b8d484404995c669c596526cb2f2d502dac985d0ce5616c3c8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookOpenB.fbx",
+        "bytes": 27644,
+        "sha256": "c15f170ef1c8b2f7230efd73f2fb1e5931be1e1969dbebadbed0627af77fb97b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookcase.fbx",
+        "bytes": 33980,
+        "sha256": "b0a868c431596e853ba8742ba61a0a039d6e4de5a10d33cdd4428582d0da58b9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookcaseFilled.fbx",
+        "bytes": 59564,
+        "sha256": "ab45a332646ca2ac3a6078caaeeed6187fca71710a7d241b339d02e3dc6ecbc6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookcaseFilled_broken.fbx",
+        "bytes": 53372,
+        "sha256": "6825cdbfab58120be8305eba18a5e45ef9f7d92562237bbbe10ef8a42b813b14"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookcaseWide.fbx",
+        "bytes": 33916,
+        "sha256": "1d576571fd3bc048dc5afc9ce079f0969f6bb159a1decadcaceaac3201122213"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookcaseWideFilled.fbx",
+        "bytes": 67612,
+        "sha256": "2f904f827446624e9f0022d44c806129c675b61dbd42b12150a7ad2a8211b1c3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookcaseWideFilled_broken.fbx",
+        "bytes": 61884,
+        "sha256": "4297a8f2ca0b1fc29374961e7c8698f0bbd7754da740205ff72cb2cab677030f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookcaseWide_broken.fbx",
+        "bytes": 34428,
+        "sha256": "02999985d436ff08ea9cd64aa01914ba66470e153181325999d3c753582bbe2c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bookcase_broken.fbx",
+        "bytes": 33468,
+        "sha256": "72b751b59edcc8c47518504c40d422ee263100593e56e7eca1364a65a180986a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bricks.fbx",
+        "bytes": 25356,
+        "sha256": "a29f7d72a9221441784546731ec6833cc6120ac189e9ef99bd6f7fd411adf575"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/bucket.fbx",
+        "bytes": 39164,
+        "sha256": "a6c528fd6b8d0ae60e66f52b904012ceb96f08008dafa1e483056c88b853889e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chair.fbx",
+        "bytes": 73340,
+        "sha256": "2bf8934ce0cb0ea00d4f8683dea1388e6eed10dedb45d42418d9d1519baec379"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chestTop_common.fbx",
+        "bytes": 24828,
+        "sha256": "2854eae22984f240b00db124d55061e809e85f5228a3ba42acf4f1fb36d0d399"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chestTop_common_empty.fbx",
+        "bytes": 24828,
+        "sha256": "749a55d7bfa941e0d22d8943f8647a9f6b2a6854407c476cbd3108f3de874bbe"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chestTop_rare.fbx",
+        "bytes": 28652,
+        "sha256": "b02def3b1b4c59f6a814e60d7a24e9afcdfa8c06883c759de87a03475f3ea234"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chestTop_rare_mimic.fbx",
+        "bytes": 69980,
+        "sha256": "dc29e9cb4c75e0649bde80ce5a1fb69bbd63e76309d253c3a3c3e7b728911661"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chestTop_uncommon.fbx",
+        "bytes": 28028,
+        "sha256": "597eee514058f73b6169bcc22c5ccb5c384a29859c022c6fb614543229bb32fe"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chestTop_uncommon_mimic.fbx",
+        "bytes": 70300,
+        "sha256": "202c087376a92fd64154a5eb3da1ff7483ddc74c863b672f22af9e63e5a883d2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chest_common.fbx",
+        "bytes": 27196,
+        "sha256": "d2cbabe93ca1183f975f036f94a963949545d5f83a013f0b45cac898a0f991f8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chest_common_empty.fbx",
+        "bytes": 87964,
+        "sha256": "2ec3b81b9c56025773a5b13a00471c39699e01eaa457366dfe20bdb237dbee79"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chest_rare.fbx",
+        "bytes": 18588,
+        "sha256": "0724ca58f5a47138586d6e62fc14f4711ef229fb80fb31121722396f47f908c3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chest_rare_mimic.fbx",
+        "bytes": 60732,
+        "sha256": "d0f0205dea10ffa3a6c9d030c52f845fc3a8c1181c8d38bc2b114c0c94129c6c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chest_uncommon.fbx",
+        "bytes": 28540,
+        "sha256": "77875f2f6e93cd98e2d1fe8d443e3028d0cba30081a490dc7d61c976313145ed"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/chest_uncommon_mimic.fbx",
+        "bytes": 61532,
+        "sha256": "a379684915e8124b75fe04f65c825cef3e90a8f0bd3541d1c62730bc3532e7be"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/coin.fbx",
+        "bytes": 37916,
+        "sha256": "0492a2de6422fb101e68caae0e90a5a5aceba2153819272cd237c003ff13b9ef"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/coinsLarge.fbx",
+        "bytes": 93196,
+        "sha256": "2edd57d139844f367efdd05421634f1a12638afce45deda31f3b63f12f5a277d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/coinsMedium.fbx",
+        "bytes": 46540,
+        "sha256": "4413894895cb354b062a56ce69556c875d6db0826ca6d0a06602109155568107"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/coinsSmall.fbx",
+        "bytes": 29708,
+        "sha256": "701616eaea1de188799e8ff65cffc280d2be34850b94f551a874f968d6664a52"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/crate.fbx",
+        "bytes": 46252,
+        "sha256": "67e7d2f897b3a1e5ffab39d3e859b1bb419a4059fc0743d1c803dcebcd718ece"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/crateDark.fbx",
+        "bytes": 46252,
+        "sha256": "bd7ff7840568ffab818a87ef01c141f86ac0803ed9c6d4586baae86bfd586444"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/cratePlatform_large.fbx",
+        "bytes": 47068,
+        "sha256": "5b0b415f8ad098a76c13743dba4b97a4b5cdfc40e36b0a0dbf366a38f42e672c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/cratePlatform_medium.fbx",
+        "bytes": 47004,
+        "sha256": "aa3603fdb3d58fc0344d91f62bf1c38fad10f73a045064c13fbb0ff1a44a51db"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/cratePlatform_small.fbx",
+        "bytes": 46572,
+        "sha256": "6097704d02e769dfe39d1adfc2747ac74b5c07a7c1f3a1b7a766e5f659b94a9e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/crossbow_common.fbx",
+        "bytes": 25884,
+        "sha256": "331098fe84b7b7d3b5f020fed7d7b7646566fb8a997bd4018964c70bfa53ed98"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/crossbow_rare.fbx",
+        "bytes": 32476,
+        "sha256": "c65f618da53d7ddd24200a5b88f3a3d353ea0453314d90d9d7f312b1da8e4657"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/crossbow_uncommon.fbx",
+        "bytes": 29564,
+        "sha256": "b3c32d54b8e3fff6c441b1eac7d9a544c84e0afbf8a81813ef6893c181e8ebb5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/dagger_common.fbx",
+        "bytes": 20092,
+        "sha256": "db87e7f619cb26c7dc1fb9f21dbf52bf154de209ff2b31e19c987ca20b4c6827"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/dagger_rare.fbx",
+        "bytes": 29948,
+        "sha256": "da638a880fd7ad2e6ea3ae6d5f16c258ea443d94d04d87bf7b4bdb6cb68deba5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/dagger_uncommon.fbx",
+        "bytes": 24732,
+        "sha256": "09d19cd047cdd9629d571e915bb49ebc1a447b34177fd4fc9312adc19008ca25"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/door.fbx",
+        "bytes": 26684,
+        "sha256": "921fc06ff7de46c59a7522b79213f166f4078c90e90e89724edabeeb2b994778"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/door_gate.fbx",
+        "bytes": 26956,
+        "sha256": "85d99d7f3182452a8fc1ceb339a75d190e63e401be6859ace19e1054ec1c2b1a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/floorDecoration_shatteredBricks.fbx",
+        "bytes": 50604,
+        "sha256": "71dd01723b32778f1c57a7455f0106d2ace4402516330329164ec5cbc76cea1b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/floorDecoration_tilesLarge.fbx",
+        "bytes": 20892,
+        "sha256": "f591254d663bda3056a8a43846d31e81283efd561b253b6355182fce6e05d04e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/floorDecoration_tilesSmall.fbx",
+        "bytes": 26700,
+        "sha256": "8fb3b8f8a1179b567fc79c89f2ed9be2a013dadd523664a375cb3352355e3182"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/floorDecoration_wood.fbx",
+        "bytes": 16892,
+        "sha256": "865792325d007fc502c40e32971aca64bf355e957d2fd34fba0a2a4e350da053"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/floorDecoration_woodLeft.fbx",
+        "bytes": 16316,
+        "sha256": "db71236d65a63fbaf927632c09ed4414aa737af28dff7b4624d090ec0e5a6f0c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/floorDecoration_woodRight.fbx",
+        "bytes": 16300,
+        "sha256": "c9215fb6086985f483ebf4945a62d863bacf6383dea3957bcbee910a7b428c64"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/hammer_common.fbx",
+        "bytes": 28380,
+        "sha256": "9feb68a0e0bad5484aab5369daa9b84fd2f9f8e09d942114c2f19899bb02ae81"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/hammer_rare.fbx",
+        "bytes": 52300,
+        "sha256": "bd1d70a541d181a4909093ff73fe69ec63b7f60a631229f37bfb48611761678e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/hammer_uncommon.fbx",
+        "bytes": 26268,
+        "sha256": "403cded5615771cbb1d1c8743262b5fb91a507c443b565c383bdb218054a3c9a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/lootSackA.fbx",
+        "bytes": 50156,
+        "sha256": "73b607b6758bc5ec65b1dc2154d07dd722120e972154ff1457767547c7f88d49"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/lootSackB.fbx",
+        "bytes": 44316,
+        "sha256": "c80681168fa8bdb6584d66110e88095a1d236d76ca63b53592acba06b1bddc8c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/mug.fbx",
+        "bytes": 42460,
+        "sha256": "249cf8de37f42347a6a7bee73f777d55d183362036aae39cefd76fa8c0c3c827"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/pillar.fbx",
+        "bytes": 94636,
+        "sha256": "39e74f2bb794bd78bc24999a5c47843abad58ad4f151179a27d9cf8c55378f97"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/pillar_broken.fbx",
+        "bytes": 91340,
+        "sha256": "20853c50b4d4d368d5ad18b13b0858619da17989bf9f325b2c3963348c54b5ce"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/plate.fbx",
+        "bytes": 22604,
+        "sha256": "d9f178e10c9c1431d7bdc939eea1ca002b224e9f1fc05a3008317e0b6aed4f6a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/plateFull.fbx",
+        "bytes": 39676,
+        "sha256": "219f415a1ce29cede3820956c0b0be512e4074fc0b95ff35c9733cceaa18d9fe"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/plateHalf.fbx",
+        "bytes": 35372,
+        "sha256": "573500a72b6bf4dfbaa8e7bffb11a951e1de241f3d6f916a3b1ebc2848d108bd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potA.fbx",
+        "bytes": 33308,
+        "sha256": "204322b371911d7743812611d98eb5c3d832899258b193b61bfdb1abc54d0018"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potA_decorated.fbx",
+        "bytes": 34396,
+        "sha256": "84b5c2e564d581a38e62d6bf06775dec28df1222fcd13ba6acee58d453892e32"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potB.fbx",
+        "bytes": 33452,
+        "sha256": "89a80941780ae71f4ae150108cd778c15a090a3e1abadd740197ddfb10d93cb3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potB_decorated.fbx",
+        "bytes": 34524,
+        "sha256": "6b526344fa1856c720da450d26e3709b41aac2c43cf04b7a09a7b0ccabc38287"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potC.fbx",
+        "bytes": 32556,
+        "sha256": "dbb1525a30aea60b68f2782a75e77aa475c32b523d0eae1af40f9d28bf1a99c0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potC_decorated.fbx",
+        "bytes": 33724,
+        "sha256": "77e9b7b05a280a59713f3fd54e93b452f81f635bf1aa6df69c4efd3bd7b18e45"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potionLarge_blue.fbx",
+        "bytes": 43052,
+        "sha256": "891148e864c356f83c85a1760c48bd031c2abd32b2878122e86cc59e4f2d2ba9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potionLarge_green.fbx",
+        "bytes": 43052,
+        "sha256": "5d823b3d92a707d58e08bb44012cb6ce8d76548ff75e19d4fd2f2b76ba1e4118"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potionLarge_red.fbx",
+        "bytes": 43052,
+        "sha256": "741b1a595b1ed29734cc87c192ea0ce4997dc847710da75a820392d1fcb6c635"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potionMedium_blue.fbx",
+        "bytes": 42044,
+        "sha256": "a493a4945daf6dd5c5b39467d8fe0d289bc65ec8f48fdcd326b793976d4d60a8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potionMedium_green.fbx",
+        "bytes": 42044,
+        "sha256": "843db571fc27a3d76841a7525714a178724e7d1bab007cc2ade0d274989ecb90"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potionMedium_red.fbx",
+        "bytes": 42028,
+        "sha256": "5bd259f3696813f89f71baa1ef012fd642fc40abf41c95dabac9b6edec5f2842"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potionSmall_blue.fbx",
+        "bytes": 42924,
+        "sha256": "5dae2c9a0ca4a1dd0ca5b7e50d278f6c1fc7ff64566ffdc448dd3e7c7577da04"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potionSmall_green.fbx",
+        "bytes": 42924,
+        "sha256": "d3b6d8748ef75d854e34f62749119f52dbbabaf06f0043e128c87e011d98fd04"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/potionSmall_red.fbx",
+        "bytes": 42924,
+        "sha256": "cc7a2084de49faf90fa5a4cefeebed5b7802a99d10a8e21c5e25a636f96bd5e4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/pots.fbx",
+        "bytes": 100732,
+        "sha256": "f0c2a43cf7ae8e145455cccd7501ebf67c94c3dcfc3c1282b57166d146c5fc70"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/quiver_empty.fbx",
+        "bytes": 21996,
+        "sha256": "56fc024c03107c028f2e9624bc80d7a6ea08972ab15d9519a9b762d6d3ccaceb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/quiver_full.fbx",
+        "bytes": 28892,
+        "sha256": "c6e8469bd21182eaf9f3601bb8efd2f754f3501f17b5c188d56e3135b010c39f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/quiver_half_full.fbx",
+        "bytes": 25292,
+        "sha256": "aef046c070ae8ff881bef9c86b39e8523241ad57a23b4d1885e83aa5a542deba"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_high.fbx",
+        "bytes": 20124,
+        "sha256": "231da59f075f7ad9159e1efc8e7fabfefe47443240b304fb5cd159b1ed48a316"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_high_cornerBoth.fbx",
+        "bytes": 21052,
+        "sha256": "2ae3fbd9132772252480af7c7bd5a5b80370eebc19833bb9684dc601b802fbfa"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_high_cornerLeft.fbx",
+        "bytes": 20764,
+        "sha256": "6e52de5b6ca62791a38d7540f9d6ac87ecc1a470b0d35243d46a3bde346bd3c3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_high_cornerRight.fbx",
+        "bytes": 20892,
+        "sha256": "6a1e677a25cde8def8bbf63f1a0969601462f344d13f60920a0d26e2c05fc59a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_high_railing.fbx",
+        "bytes": 20828,
+        "sha256": "f38f882b031ed4dedfceff5a0383bdea8a64205775b594f85f161d1af9099f0e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_low.fbx",
+        "bytes": 17100,
+        "sha256": "99dae2acc9a783ff34a3b5c767c96e7a864f9d21b9bab863586091e0b029ded9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_low_cornerBoth.fbx",
+        "bytes": 19804,
+        "sha256": "8382fff3a7dfb6a3c11b8889491c3a9a5cf1d3baf37a94484bc8d175203387f2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_low_cornerLeft.fbx",
+        "bytes": 19164,
+        "sha256": "fc3104125b0b99cec5c02382035d67032ed5ed5a666182b072dd521c8650bd8a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_low_cornerRight.fbx",
+        "bytes": 19260,
+        "sha256": "620a5f4fea59e9591bb32dcabf3297ead16de0157e62a34d838632890ac7cf85"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_low_railing.fbx",
+        "bytes": 18908,
+        "sha256": "e49f2d5d7ca5850352848dc8dd9ff5ec314cc19fe607ecb77683e87775b02a35"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_medium.fbx",
+        "bytes": 18732,
+        "sha256": "0ff12f927f92435c185c17cb489cf6b6d73e0c47fac5cf7dca636a63e98e75b1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_medium_cornerBoth.fbx",
+        "bytes": 19692,
+        "sha256": "9240111fd427dd01ed91f75533a58d6a1bada5fe49a8e2f7e939afc1c13527a6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_medium_cornerLeft.fbx",
+        "bytes": 19484,
+        "sha256": "605fc2f872a0f369761a8fb9a1646de11b3b79e8da07932fb1c38e9c92eb77b4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_medium_cornerRight.fbx",
+        "bytes": 19580,
+        "sha256": "586f96f0a26ef89e2d5fccc7e811b2ef177cafa1cf84b60c5dd53a53e7dd96c6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_medium_railing.fbx",
+        "bytes": 19532,
+        "sha256": "480871a27dd2a9a8f7a0fae2df11ffbb0e4f2674ab8f04e2236b315c5ea73473"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_high.fbx",
+        "bytes": 17116,
+        "sha256": "155528803449f4a2c8b422be8aad5bb9630e299822a180fa06455229549ba0fb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_high_cornerLeft.fbx",
+        "bytes": 17740,
+        "sha256": "7d1b0a6ca5e842ceeb93ceb1f246a7e0917c38a1b6c3bca8a4ea904b4e718bbc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_high_cornerRight.fbx",
+        "bytes": 17916,
+        "sha256": "897b7a02cfd69c445677fd92d35e02e70a02cf76293858497cf1e8fe86c5fd71"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_high_long.fbx",
+        "bytes": 17836,
+        "sha256": "3af21e9d94d1b4a58f487aa3d947b405a15e29e2552e46f2ba8bbcf9b9913b27"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_high_railing.fbx",
+        "bytes": 17452,
+        "sha256": "6b568ef4ecb6e0cabf0d5b7175fbd2f84aece7e204cf86383bc88636e7409663"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_high_railing_long.fbx",
+        "bytes": 18732,
+        "sha256": "2411f0dc468d62241e314590919ddd33f6f2c4a6e119272f01aaf61faa01c273"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_low.fbx",
+        "bytes": 15740,
+        "sha256": "fffc1dc65de186c82f71ed9b4d233b897e40a8705da30e092ec7e16dcb680339"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_low_cornerLeft.fbx",
+        "bytes": 16748,
+        "sha256": "bfa7118a3ef90ea5be8e1052fc8a15d0ef6ecfbd368cd866f4e2b5e26127e0a0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_low_cornerRight.fbx",
+        "bytes": 16732,
+        "sha256": "85d81da578bbeaa640e8fd34c1da8857d0091211383b9d3d319049ae69363171"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_low_long.fbx",
+        "bytes": 15980,
+        "sha256": "935c9131c44d1a7fb14f7be04d35d958f22620c8d4cd975a97e1a2c4346ea1ef"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_low_railing.fbx",
+        "bytes": 16332,
+        "sha256": "d947008cac7ea19dc01a01332c8bdb6db37ee3040eb649c9c426932c6e2d3a44"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_low_railing_long.fbx",
+        "bytes": 16684,
+        "sha256": "62a04eb9c5fe2c39b070586a330551684fff1915d7efbf677ac5dfd02f7b46d8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_medium.fbx",
+        "bytes": 16332,
+        "sha256": "2328437b7323e3f7e4c29a0dc5b0808a1be45db4fcfb8cf1b2b14c0901ec6293"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_medium_cornerLeft.fbx",
+        "bytes": 16956,
+        "sha256": "d695762d1cca7af31337fcfc33dc779584c6bc17ea3cc4630ebf00cca65e676f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_medium_cornerRight.fbx",
+        "bytes": 16940,
+        "sha256": "101d12bc168a2fd1cdb44cc4bdbfe7e70f1f99153e224068e61dfc46c4ae3775"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_medium_long.fbx",
+        "bytes": 16844,
+        "sha256": "1bb62f14ae4acfca2a8aa692481d60645c24f6eac88ccb3f95c25cfb15838b51"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_medium_railing.fbx",
+        "bytes": 16684,
+        "sha256": "af23a109c2bf634a81ab45b121a94b54fe1dd8d7f002fdda245c49a79635da32"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_small_medium_railing_long.fbx",
+        "bytes": 17660,
+        "sha256": "a3909b8a9eccd62d0075895092a9cab46e4c9e2c77b16a1082e0f23eea00d7b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/scaffold_stairs.fbx",
+        "bytes": 16252,
+        "sha256": "19d5d631d1b6559919f9d2788b296277d74c0a2d7ba55f8af85000f87d1a4006"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/shield_common.fbx",
+        "bytes": 37292,
+        "sha256": "9a19cc17417b7f20da17c9925bfdc37e210a7e161af5a895bc3705e30fc59d20"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/shield_rare.fbx",
+        "bytes": 23836,
+        "sha256": "c5f46c1c9989123bfdcb5dd5a921dded4aa874c754c960b6cf354b53493ba385"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/shield_uncommon.fbx",
+        "bytes": 27036,
+        "sha256": "a7b675d5547affe2db3e51ca7d7ff57bcfd546154fc39ec647706b97bed2b37c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/spellBook.fbx",
+        "bytes": 33996,
+        "sha256": "09ccbefae1be6f04fe5d8f7234d5da4382bdd1e3ad331e1afda76402266b730e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/staff_common.fbx",
+        "bytes": 22380,
+        "sha256": "8a8c2fb0a9155572812ff75d89ce089cbd33046b0f52bb9710ed899af78e7758"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/staff_rare.fbx",
+        "bytes": 36620,
+        "sha256": "2bd094d149101e9244750a3fb4d9589c2cea30aa1d9f9a7547582091ee549060"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/staff_uncommon.fbx",
+        "bytes": 23004,
+        "sha256": "2f48fc20a2c4dd9ab0b4cb680ff0b8f8adfcaea6f1f4326825ac75f9283e776c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/stairs.fbx",
+        "bytes": 29020,
+        "sha256": "16440fa33bbc6ab83a92b98dfed5eea5609cc5d713ad89a96d76d0f91e047041"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/stairs_wide.fbx",
+        "bytes": 36412,
+        "sha256": "198d3b7a1059077779c5c2b460db4d1ee052b8d50388f427c392bf2403bc7a1d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/stool.fbx",
+        "bytes": 57852,
+        "sha256": "093e6262471dad2120bdb36bdced720865859b3019919bc263a64ea984e3dcc2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/sword_common.fbx",
+        "bytes": 24572,
+        "sha256": "d6a58d8c656f7b8bb6a0ca546d9097357dd86a3f7de5177515b386cd9d9f6f9e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/sword_rare.fbx",
+        "bytes": 36956,
+        "sha256": "82d1af875433a2e27bc891d4fa94d849e7e3378829ca1f36b9e947c2e7a7738a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/sword_uncommon.fbx",
+        "bytes": 28412,
+        "sha256": "0a46ea98c2a25211550cb1c5a9ac57c01e9244b2fc92d90b2d9755bc3e4f6b08"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tableLarge.fbx",
+        "bytes": 55676,
+        "sha256": "a015891d87e65b4c87ce500d723ebfc17b4f392778a9b36767465d2f54b1f843"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tableMedium.fbx",
+        "bytes": 48460,
+        "sha256": "3b8d4da9bede926321d4bcc0b5adf946fa6326e28a35a6ee861e1fc320695664"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tableSmall.fbx",
+        "bytes": 48572,
+        "sha256": "d3b22080e6e797848fae89ffb77a10818845f9598c504dac2b5b6a1f1465e5f0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileBrickA_large.fbx",
+        "bytes": 126124,
+        "sha256": "006043b6ee7a762c1ea5c26bb86f8369dfaa8070abee9117fb4352edb3f69d00"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileBrickA_medium.fbx",
+        "bytes": 67836,
+        "sha256": "07fb0e416b808b2d7195033fb2ebb90b1a5aeb0acc9c1a9ab8229112f1aa3ebc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileBrickA_small.fbx",
+        "bytes": 35660,
+        "sha256": "9fae81ece7338c75cbf2a2584421830afcda4b6470a1b1ffb872117cf50fc8ea"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileBrickB_large.fbx",
+        "bytes": 21484,
+        "sha256": "1a320d38bfcc6979f43d7b81978f38b92d9cf91ab830f5a932507f5ed25af681"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileBrickB_largeCrackedA.fbx",
+        "bytes": 29980,
+        "sha256": "d0d342a6eb773693de1fed60d2969515452802e4f9aab7deb4df6de1f34cb38e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileBrickB_largeCrackedB.fbx",
+        "bytes": 84748,
+        "sha256": "362a0149097b7eae022115528ac91044125d77f6e1c51ed93655e24fda4ef409"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileBrickB_medium.fbx",
+        "bytes": 18028,
+        "sha256": "7fa0aebdffbcc4f46e57bb511dfc2ae8a722cdc29cb7096d939d8159ccebbdc2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileBrickB_small.fbx",
+        "bytes": 15836,
+        "sha256": "756ec0fff9ec3081a8404c840f0b8639a0727bf6f511cc7a11991874e9e04385"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileSpikes.fbx",
+        "bytes": 24604,
+        "sha256": "8b4212cc680fc44e4100ebe9c761108710bd8634d837cea638d87cbdea17b01f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileSpikes_large.fbx",
+        "bytes": 60748,
+        "sha256": "4803a4ce326b0ca8786a87a7edad6099ba08ce6faac5ea45222deaac1251d240"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/tileSpikes_shallow.fbx",
+        "bytes": 24540,
+        "sha256": "4502990c8542bc1017d0ffaa9b659dbc2418d5d1447530757457afa02e4fac4c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/torch.fbx",
+        "bytes": 28284,
+        "sha256": "4e3126a3d078ac95d51bc0d8a8dda0236957503468169264639fae5a14e0f589"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/torchWall.fbx",
+        "bytes": 34972,
+        "sha256": "58b160543fe459d3a7bbb0274bd1e6ebbc0a1fa24f4ea1d6b1ccc2e170a5eedc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/trapdoor.fbx",
+        "bytes": 37036,
+        "sha256": "d2d43ffc6c280e9158b691c326d52ebd593c62ab38b1045d94c41bc53193c4c4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall.fbx",
+        "bytes": 181468,
+        "sha256": "afd778309954a75b6f1adad89c723f7e333cab90609ec671bc3bea259bb839d1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallCorner.fbx",
+        "bytes": 195132,
+        "sha256": "43572352f3e930f5e6ecc2c9d7d67d570924c438d1f08f1a8c0f9068008d4ac0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallDecorationA.fbx",
+        "bytes": 202828,
+        "sha256": "669d85d46cf557c2a851049b6d19df41bfc8a7546c2474888ec0a857d7821f35"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallDecorationB.fbx",
+        "bytes": 164828,
+        "sha256": "675463f13bf792cf7e09cdfa5bed5c883e8d06cae61e559a869d1576a29ee4b1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallIntersection.fbx",
+        "bytes": 283452,
+        "sha256": "f7b82d175900a05722dcd8c963143c2acc905d43d01336d46e5e913a4b96c87f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSingle.fbx",
+        "bytes": 100876,
+        "sha256": "8306a56c589520f4e807331d265aca02cf884c146f33cafbb773553cc3c8cfcc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSingle_broken.fbx",
+        "bytes": 71580,
+        "sha256": "fd7f24b34d14b8e7a8d0d4b1a30b3d6d7e6b0cdac5d348baf46c767ceabb2fa3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSingle_corner.fbx",
+        "bytes": 85788,
+        "sha256": "8c122ed7fb762bcd97bd0f51920e9900b7860eb04c3d57a2c3fb0fad20e6bcbc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSingle_decorationA.fbx",
+        "bytes": 120908,
+        "sha256": "eaee8e030e1a50f38ecd44f4be5fa16396a9ee9e37b1cb4162214c9244c0610d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSingle_decorationB.fbx",
+        "bytes": 102044,
+        "sha256": "31e4cfb2efdc48d6b655334ac75b3f7e67f7c5bbdad29d084658cf5c4e83c9ba"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSingle_door.fbx",
+        "bytes": 145996,
+        "sha256": "bec72f18d8f662183d9973131fa5e2d89ebcb4c19d7bc6553871deb8048cda4b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSingle_split.fbx",
+        "bytes": 151980,
+        "sha256": "48997a9519bc7dba8a6cdb740188525983dd117f49cb76f36dd73a1496808d4f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSingle_window.fbx",
+        "bytes": 148796,
+        "sha256": "b89c198c86d1909750f9127a313336b61e1c1e13cd0a6f78e3930d3caef2edb5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSingle_windowGate.fbx",
+        "bytes": 153868,
+        "sha256": "6b4aedad4ad73d29daedb41f11d5f963249e5f7acac1d8ff3b3d714a7d5dafd9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wallSplit.fbx",
+        "bytes": 235516,
+        "sha256": "5ce9026325a85d9995291f5d2d7378b7f7e51c8d21933bbeaaed056ef14c61ea"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall_broken.fbx",
+        "bytes": 121868,
+        "sha256": "2832d0bb4792f3fa9b25ffb4b18a6f07c25268d3e4dbbd2810d6ef2594154b42"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall_door.fbx",
+        "bytes": 274284,
+        "sha256": "af54b71dcf699f0d4139a5ce9f27cd8de76d787890c98552097080b04949d03b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall_end.fbx",
+        "bytes": 137964,
+        "sha256": "e24cb89e078db32ac9560804fd224eaa9fce9ed342d405632ced487f7f16f408"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall_end_broken.fbx",
+        "bytes": 116732,
+        "sha256": "b43d9a0fd0198e77468907b7c632a524a25cbc09e9ac93167b99711c576287a2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall_gate.fbx",
+        "bytes": 55564,
+        "sha256": "b33c3112d4896f1c8f9877205056000a93d33ad597b7ebd9bcbbd0dcac411c76"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall_gateCorner.fbx",
+        "bytes": 60188,
+        "sha256": "1b4972e4e5ad2de1a9568397c775cd63fae74c6d561fccc50675ae413cd48e80"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall_gateDoor.fbx",
+        "bytes": 41036,
+        "sha256": "a1b7b3b5977f2462d12ea4a33ba03cebcc0518cbef3e1c50cdc37e2d2476efd3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall_window.fbx",
+        "bytes": 275132,
+        "sha256": "5e792817f41878ddbebb760aa24db44098b610c0f0a297124c44c0627f6564ac"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/wall_windowGate.fbx",
+        "bytes": 281292,
+        "sha256": "3433c6fe01a08766e040d5c59f3bc814138db0d91617b1e46cc36ad50fa53eb9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/fbx/weaponRack.fbx",
+        "bytes": 43740,
+        "sha256": "caa60b7772569de9c451aeaf8bf33da1b3cfe8a9c7a4b2b56db654b86ae670ec"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/arrow.gltf.glb",
+        "bytes": 9224,
+        "sha256": "a054c0f4e8377bf646fb332fedf29dc4ef8026d26d10fb8dd2cd04fe9537b4cf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/artifact.gltf.glb",
+        "bytes": 31392,
+        "sha256": "612ec2fc9efcada08457aebee4925109540b0080383ce123b40ea717ac9148bb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/axeDouble_common.gltf.glb",
+        "bytes": 14188,
+        "sha256": "a486e14e29906d4f9c024a0828262d9d0b7f59dc6fab525af8a527950d8d28cc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/axeDouble_rare.gltf.glb",
+        "bytes": 40768,
+        "sha256": "dd947d30a246ea28eb9c448d144605fe9c032cd551d9fbccc4e5cc83da215c8d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/axeDouble_uncommon.gltf.glb",
+        "bytes": 22876,
+        "sha256": "d25f0cb8b1dede5657140daf94d0afa1357c08cdc558fc4ed539b436c730f4be"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/axe_common.gltf.glb",
+        "bytes": 12840,
+        "sha256": "50d6f4601bc8a17c1348dbd8493259095ebbf2f266b688cde499bd2a1ef01985"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/axe_rare.gltf.glb",
+        "bytes": 35440,
+        "sha256": "605f4fd039b1ee876e33519be1c8ff597acf8eb62aaaea94da7eaabfc4fd65d5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/axe_uncommon.gltf.glb",
+        "bytes": 18648,
+        "sha256": "c391c8989232d9771aee20c367f4b153c770bca43c0d3d7c9b14cbd741287d37"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/banner.gltf.glb",
+        "bytes": 10296,
+        "sha256": "87ec2d7da3c47c99f49d09e9038eff44d7bed2920383f1863e3a94229a3e022b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/barrel.gltf.glb",
+        "bytes": 45528,
+        "sha256": "f19c6b87187cf836031d3c3316ce13876087d649220500f528c629b6b2c73f77"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/barrelDark.gltf.glb",
+        "bytes": 45444,
+        "sha256": "8d97d18e6f24ef8869f6765d1e755f84f8eba6e6ff795d533b0ce87dd3a6ce3e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bench.gltf.glb",
+        "bytes": 45844,
+        "sha256": "8cf3955d4d5d6d37ea82c2f2bdcaf034b813e07437167f6f6a0ce2f2947e5ac1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookA.gltf.glb",
+        "bytes": 16980,
+        "sha256": "e54d4e41e2ecdeae2ec0d723977ff7f66b524354e5b454d3a6847fce5f0bb493"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookB.gltf.glb",
+        "bytes": 17016,
+        "sha256": "f8ef9f754d5dc23eaade50f87dc1b6cc4277020474150dc4a087279ad4481939"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookC.gltf.glb",
+        "bytes": 6528,
+        "sha256": "e0802eb4d820ac90def9888d22dae6d64c230d2d584ca3c88b5296a44b92182c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookD.gltf.glb",
+        "bytes": 6528,
+        "sha256": "d307fe995cf037d0db5012e33d832019520c3b3a0c54feed748a4233d0a0ad6c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookE.gltf.glb",
+        "bytes": 6560,
+        "sha256": "1cb71c644c6cda7cace6a2bf3cb520b034bf275c4174530b8061d024741decad"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookF.gltf.glb",
+        "bytes": 6548,
+        "sha256": "e7c13344d8b44e455f5397b5200ab8158e676b0b38af7e769e53ce521efdc38e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookOpenA.gltf.glb",
+        "bytes": 21976,
+        "sha256": "f4e8a88c95aecf25ca0bb1c5f5a191fcd053ab58c0569763a06b9660338e0b22"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookOpenB.gltf.glb",
+        "bytes": 21956,
+        "sha256": "83ec07e9a67bfe277f81a27563b10ebda3dc7e711661bc7e433e4284b406a81c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookcase.gltf.glb",
+        "bytes": 27204,
+        "sha256": "36140622d5149f7735a13d21247b3431632c0aefe18a0c467db163567cb6b8d3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookcaseFilled.gltf.glb",
+        "bytes": 58200,
+        "sha256": "e8fd8205df905b0e1112ad67826d516ccd08f6f60729e961914a1a31a63d5395"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookcaseFilled_broken.gltf.glb",
+        "bytes": 48232,
+        "sha256": "53b7a6b52e6b977506203f7260bc1bdf5a0c61a753170e42c0785bc77ad2ff32"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookcaseWide.gltf.glb",
+        "bytes": 27208,
+        "sha256": "b689efe4982f81d6eefbc34b44efeb1611230bc15d47a8d5e4e6877ef9910be8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookcaseWideFilled.gltf.glb",
+        "bytes": 71824,
+        "sha256": "2e246f71f72385f27acc628dd0ac4b271a77517ef1c9dcc6bfb77d9c54071b7a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookcaseWideFilled_broken.gltf.glb",
+        "bytes": 58792,
+        "sha256": "8f8a229e440c9d01b300b86b9939a50188688b673894fd376acd205067c1bbfa"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookcaseWide_broken.gltf.glb",
+        "bytes": 27216,
+        "sha256": "99ef4eb09703a3bfc153b98b668f4ce73719b1dae4697bf334518e30beccb02a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bookcase_broken.gltf.glb",
+        "bytes": 25740,
+        "sha256": "0019715661ed4666b7e3321f776ce7bf406d54091e0e73ea1b6e06545807a7ab"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bricks.gltf.glb",
+        "bytes": 12624,
+        "sha256": "52b8b5ab4f845807d202289e331aac15b9ebe4de6bf1579e90dc7512a5b16a33"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/bucket.gltf.glb",
+        "bytes": 44556,
+        "sha256": "af5367fd789fd8b0e6d179a96f1c0b8a37a08597e766ed08cd976a9e5d7a53e5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chair.gltf.glb",
+        "bytes": 58032,
+        "sha256": "a3dcab58f988acdca8ea2fc1beb3418b8998d78d019061c38f16a7900915e785"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chestTop_common.gltf.glb",
+        "bytes": 19800,
+        "sha256": "e523e7c25d66165ec2b84928bd8507d89e81becc5d9a2c6a371da74708eddd98"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chestTop_common_empty.gltf.glb",
+        "bytes": 19804,
+        "sha256": "4d8f42ecb80e46dd1697a9caa154833e3bf87a6642af758f09a716785e8cc025"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chestTop_rare.gltf.glb",
+        "bytes": 30628,
+        "sha256": "372ca13e03c9f9b7995a166dfc60099cb440e43b96f3f90f32e52b6fcd7bd11c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chestTop_rare_mimic.gltf.glb",
+        "bytes": 80828,
+        "sha256": "94733540e2a09587a7440ad60746af106552444af5b70f3d31e41ac2186fb7ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chestTop_uncommon.gltf.glb",
+        "bytes": 27728,
+        "sha256": "b38216cd27940ae912661e8590de866b2ef22d656abd21e211d0f81357b6c5e7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chestTop_uncommon_mimic.gltf.glb",
+        "bytes": 78780,
+        "sha256": "47877384628c53c2cd8836234a615e01827fb8a08ed8d3533c5c23b76aa436f5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chest_common.gltf.glb",
+        "bytes": 26396,
+        "sha256": "5d0d8f49b302ad12ec4a7ef274964d5bbba3792429fa2aaf786d3901d8ac2a7f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chest_common_empty.gltf.glb",
+        "bytes": 86696,
+        "sha256": "0481f07208b98076a879398ac3a3373cb86450a0e5aee0a780574c651a49a406"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chest_rare.gltf.glb",
+        "bytes": 9844,
+        "sha256": "04516f9bb0a26c0f70a0802defb00589634287ab79cfb4f682cf2f1798ce1366"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chest_rare_mimic.gltf.glb",
+        "bytes": 64600,
+        "sha256": "200ac159edc27efe5063ad1bfc4f59240d32939959847ee87f3a85d92c0b3d2e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chest_uncommon.gltf.glb",
+        "bytes": 29496,
+        "sha256": "d5846a3ed6bff703a48c6b00e787d05e7d4a1d5d055f04e835017b0c17c14d44"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/chest_uncommon_mimic.gltf.glb",
+        "bytes": 65492,
+        "sha256": "a5a15a7a356132c393fec0f333583a6ec437a4be097700e59b847fe9f5c6041e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/coin.gltf.glb",
+        "bytes": 34624,
+        "sha256": "c175eb12014118abee17654825b757239436e2e59795c0efd4f80e80ef299634"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/coinsLarge.gltf.glb",
+        "bytes": 123084,
+        "sha256": "dc8f7d343467715915e027380b8c71eb93997c2c5215aecdeea17f370a5bf2a0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/coinsMedium.gltf.glb",
+        "bytes": 50916,
+        "sha256": "b61bfe3bb9a65e1f81df8749f319c8966b730f54ae660c2a206f7848c2bf54ad"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/coinsSmall.gltf.glb",
+        "bytes": 22684,
+        "sha256": "62c6231f2af7e63c68275d0481adc01811933794b978447f0880128d629a1804"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/crate.gltf.glb",
+        "bytes": 61380,
+        "sha256": "e44441ab9b293771a3c04d37363f6782988533cbc8f701cbc7a4b48bf4d784be"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/crateDark.gltf.glb",
+        "bytes": 61296,
+        "sha256": "d4d0efe9e7126ff757d721302358e653607206ea82ec866eb36d44eafa0f68fd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/cratePlatform_large.gltf.glb",
+        "bytes": 61764,
+        "sha256": "d1bf525ada401c57e24c460bfdc484fd0871fc11bddf4400cb2b9d880912363e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/cratePlatform_medium.gltf.glb",
+        "bytes": 61768,
+        "sha256": "ef7dc298d6340c67fb9c377606ed8847de76bfd9010a97df91c99040e6e6d278"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/cratePlatform_small.gltf.glb",
+        "bytes": 61308,
+        "sha256": "dff4382bd9efab8f3f83416327e4e3df824524599de9df55e0d3b967ba8698f5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/crossbow_common.gltf.glb",
+        "bytes": 16532,
+        "sha256": "f83f697ffc9d38281fc6fb1a9a04c568eca3cd8786eadfdc061bd42164e196fc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/crossbow_rare.gltf.glb",
+        "bytes": 27220,
+        "sha256": "6ad97c2ffa7e738e061efc267e17ef1bc5c394e3a01a811e8ea3b92264b4dfe4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/crossbow_uncommon.gltf.glb",
+        "bytes": 21744,
+        "sha256": "d315b74c1a4cc972b6d24d7d30d9ca6b215c2c5445f7dbdad6dcf086f924ad64"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/dagger_common.gltf.glb",
+        "bytes": 7508,
+        "sha256": "8bf2d62ce4afa87613f7a9179cef6a565aca56e55460a0f383067463530ff6dd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/dagger_rare.gltf.glb",
+        "bytes": 23912,
+        "sha256": "dcd2448f98850d8c7fbdabf0e6e3edcd68acdd484e785ea211dc177814ab4010"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/dagger_uncommon.gltf.glb",
+        "bytes": 15708,
+        "sha256": "8ac19c3288bd835680d1daeb22025741b2215074d54dec6ed6d306664293fb76"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/door.gltf.glb",
+        "bytes": 25240,
+        "sha256": "4974fb57d8fe964543ef9b5a0efd66beb7a8432e7ee6a59c961a50d1cb2de467"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/door_gate.gltf.glb",
+        "bytes": 28236,
+        "sha256": "b4fa98a47cd5d6aab005c0d2900a045c8bac424d8b506073f91c6b75391f28c1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/floorDecoration_shatteredBricks.gltf.glb",
+        "bytes": 37076,
+        "sha256": "60a1a459f7d4ed6eebc294b5462d3b21e21dcaa4353966386a9d37c0a7b83122"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/floorDecoration_tilesLarge.gltf.glb",
+        "bytes": 24604,
+        "sha256": "513a0674f6815dfa51840dc7aecef3c115f7da266e36921cb1510265214a40ff"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/floorDecoration_tilesSmall.gltf.glb",
+        "bytes": 18460,
+        "sha256": "5962e6a06488634e84a4623b93a38dfbfb0246bfc4f2764e7d2f5c8b9aa613e5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/floorDecoration_wood.gltf.glb",
+        "bytes": 9220,
+        "sha256": "2914c34e9248bf5acb4985dc1fae69242a407fe8f2d99c828ae1229d75fda01a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/floorDecoration_woodLeft.gltf.glb",
+        "bytes": 6568,
+        "sha256": "3aef611ffa093ab3fc20e180a118bf4268d3c0d18d8aa54a234b53a5c620c2a3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/floorDecoration_woodRight.gltf.glb",
+        "bytes": 6568,
+        "sha256": "d1e775cfdf10ec50f965e8c78f87f609d8ba93d9531e08cca715d8c4ffe16411"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/hammer_common.gltf.glb",
+        "bytes": 16660,
+        "sha256": "608ba4fac1332b2935c1af1f545a071739e4558a9f6901685d282b062300e4ad"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/hammer_rare.gltf.glb",
+        "bytes": 65396,
+        "sha256": "887ee8dcdbca41b11199e2e4b1cee204bd20cff081117e1cf5257d4dae037894"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/hammer_uncommon.gltf.glb",
+        "bytes": 21340,
+        "sha256": "64ddba32df68b195b4f5bc437de6c693b5a4f14ce4f2735a79fbd6e83803eea4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/lootSackA.gltf.glb",
+        "bytes": 34188,
+        "sha256": "326bdf6e854f68a0c67f85a2400aff4fcfa77d6eb183e9393ea7a6024225d4d2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/lootSackB.gltf.glb",
+        "bytes": 33384,
+        "sha256": "edc03812a8df687a9409f0f23159c5cc6c8437fd97db5893c5006d5fc4cb12c1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/mug.gltf.glb",
+        "bytes": 46380,
+        "sha256": "f3c488abf08ab243ac643bbe7a05b5634e1f252f2730932fe4a71221aa89b172"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/pillar.gltf.glb",
+        "bytes": 120368,
+        "sha256": "1f88bf0f273e2a39a05de55755983a216bef623a1a7294ba719e84c203f86bf8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/pillar_broken.gltf.glb",
+        "bytes": 97536,
+        "sha256": "ab6b0b8cb6822edbe1117423f86605f401243b3bd549b4b01f975bad9aa70597"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/plate.gltf.glb",
+        "bytes": 11492,
+        "sha256": "71ef69eb73d9c7ea5482df07fb6d75007569305a8f4eb81a8d05adacc301425b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/plateFull.gltf.glb",
+        "bytes": 29904,
+        "sha256": "4671c71499209d8c9d96ea8ec1818b25fbba49020254e21cd30253cda4cf1625"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/plateHalf.gltf.glb",
+        "bytes": 24960,
+        "sha256": "9edc9e026d4a5152d446232206eb110bf2cd3fd55a1057d5e959d7e8e761fa05"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potA.gltf.glb",
+        "bytes": 21660,
+        "sha256": "e13732cadb8a9890fd14e9da6dfc3bf967c04984a5671721975bd097b221944f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potA_decorated.gltf.glb",
+        "bytes": 24128,
+        "sha256": "b6acb0247dd9ebf96fc37a6fb917c1d6ea3c437546d469e18b8ec2c4e3925f06"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potB.gltf.glb",
+        "bytes": 22484,
+        "sha256": "f2abd3bd11f35d764790693c8438d8fbf1baae2c1b3bfacd10b7e53a6163c1ed"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potB_decorated.gltf.glb",
+        "bytes": 24948,
+        "sha256": "f5a8564ba973a9225ab762cf9dd8cc773aabc42644ae8c3b259184f98f039517"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potC.gltf.glb",
+        "bytes": 21392,
+        "sha256": "ae1780ff5915b24e6f179477d0eebb6abbec6fd88e79d5eae91b98cba65127d8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potC_decorated.gltf.glb",
+        "bytes": 26384,
+        "sha256": "1c87a1202a3e0a895d4991d866bacb375864837df4242d0a04ee375461afab1d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potionLarge_blue.gltf.glb",
+        "bytes": 38332,
+        "sha256": "aa7418cc251b3aabd6c32633903c35f6d9849a96d1335a2fb0c8ce3f46aa5309"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potionLarge_green.gltf.glb",
+        "bytes": 38348,
+        "sha256": "8701d1cfcfa5cb464ac78d1763426937845b15cb6413d2a5e6324976e99e44ed"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potionLarge_red.gltf.glb",
+        "bytes": 38332,
+        "sha256": "3fa95a8ef8635fa1eb273c57869ae5d0a1901e9dd191b636e41978d2242a3312"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potionMedium_blue.gltf.glb",
+        "bytes": 37820,
+        "sha256": "b33fba02edb00d0a1c18696d376c784b4c4d3829fe47274c02f168e677bbb805"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potionMedium_green.gltf.glb",
+        "bytes": 37836,
+        "sha256": "e1bf7561a12cabbff1b9b1b7baaae9974361ecc59ae5eb38fcea0ecc10c1035f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potionMedium_red.gltf.glb",
+        "bytes": 37820,
+        "sha256": "31d4716b6ff21a15a8ee33b56ff5de40da1f7e1ce6883ad2088f181fa0bcd447"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potionSmall_blue.gltf.glb",
+        "bytes": 39096,
+        "sha256": "bc0dbbd120055b9ac04db235821d6a16b56f95c3e012d6f4d89818f3d63a35d9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potionSmall_green.gltf.glb",
+        "bytes": 39112,
+        "sha256": "8180ea1ddba6b9c46ca4c702626917d88386032f09f368c5866ab4184658b00b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/potionSmall_red.gltf.glb",
+        "bytes": 39096,
+        "sha256": "e9c9b23ccd5a23e49e701d7beef7d6a8df2f30e6a9146f4279a3b155616abb38"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/pots.gltf.glb",
+        "bytes": 101064,
+        "sha256": "458455d9c01b48cf00f51803a48976661e2a88546b02a685003392dd713b7e2a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/quiver_empty.gltf.glb",
+        "bytes": 9596,
+        "sha256": "24d6ec4e4c125837da6d326617552d5f3679be1da3fbb69a50186dc1367bcc43"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/quiver_full.gltf.glb",
+        "bytes": 22048,
+        "sha256": "2661f4293b38d125ec28c7ce5f43ef5bc2b2e904b877326ba2f8e7b2cb0d6110"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/quiver_half_full.gltf.glb",
+        "bytes": 14252,
+        "sha256": "91ebfc500840355c05970e48eb6b3cb72c8c2800528893b9a4c960ce75f77cc7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_high.gltf.glb",
+        "bytes": 22120,
+        "sha256": "dbc6643230a4dbd3f8deaf9b8aadceb3919c4c3a9eaf55b0a0b1818530d8bccc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_high_cornerBoth.gltf.glb",
+        "bytes": 25756,
+        "sha256": "f0dfab32913ae41db3fd5a7129582825fe55bc570b961bed356923120813592e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_high_cornerLeft.gltf.glb",
+        "bytes": 24668,
+        "sha256": "ffffeacc9745ece8d479d7c5274d73e8846ed8aa0baf1a3b52cb10006c3a7b41"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_high_cornerRight.gltf.glb",
+        "bytes": 24668,
+        "sha256": "59107dc55cc1149364dd1873126ad086f89e360c5df040d5a94a11f3f41927dd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_high_railing.gltf.glb",
+        "bytes": 24928,
+        "sha256": "994187b533aa5a3724093fe8bf8582503a08ca2fb276099ca02134d2d72793ef"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_low.gltf.glb",
+        "bytes": 9536,
+        "sha256": "10a80fd96dfd2a9edddea5f6d7f2e82b5b2a2f1288564e08c1c742f2c173ccbc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_low_cornerBoth.gltf.glb",
+        "bytes": 20732,
+        "sha256": "6b559d75fb56df09d5a7f2aa89b9384d68320b0a66041288bb71d2ac1fae479f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_low_cornerLeft.gltf.glb",
+        "bytes": 17964,
+        "sha256": "63b001ba825ca5106d1c914ad07f000fb4793a9bf4ca5f43d1d3c6054690f1de"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_low_cornerRight.gltf.glb",
+        "bytes": 17968,
+        "sha256": "7b760838c211f87a57e51a09e7409abccb493a7885b07fcd5038c6b2ae4f2a7c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_low_railing.gltf.glb",
+        "bytes": 17388,
+        "sha256": "36d23fe36a1488495ae20cccffd3fb6726637f6c47d049f1d093a03362c5dc80"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_medium.gltf.glb",
+        "bytes": 17084,
+        "sha256": "bb5a6959663cda1d2219de843a591e63b1dd05d91a11a026fa22e57bef74f366"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_medium_cornerBoth.gltf.glb",
+        "bytes": 20716,
+        "sha256": "6eead0eedab11f81dec58cd15416cd00dc19f4c15e0b67688d267d188e5242d6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_medium_cornerLeft.gltf.glb",
+        "bytes": 19628,
+        "sha256": "9d242096159f0216577fa0c44ce603fefe874ebef0a39a4b08832e10b17701e3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_medium_cornerRight.gltf.glb",
+        "bytes": 19628,
+        "sha256": "f2cdf305471bb358423becc031eede77bd03c39e0dbab1348689e7226d5e7df1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_medium_railing.gltf.glb",
+        "bytes": 19892,
+        "sha256": "f113e9d0cf91432beab85f226b412d9e9e201d348f8123a07d8fb01c8608d3eb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_high.gltf.glb",
+        "bytes": 11168,
+        "sha256": "467b43f0fc71d251d4c123409cbf7a0bf790eb5823d52351722a90a90a003d1b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_high_cornerLeft.gltf.glb",
+        "bytes": 13704,
+        "sha256": "47dec243c2f534cf95fa7ac68ea121912a4949538a25e1a16094c47af4d8025f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_high_cornerRight.gltf.glb",
+        "bytes": 13720,
+        "sha256": "37ea63c9000b7d7b7892985ceed821d3510d691caa86e382039a3f29f4d6908d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_high_long.gltf.glb",
+        "bytes": 14536,
+        "sha256": "1af4f231d843c4e37afe3ac8eca936868613587366aa15b320c413a59135e240"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_high_railing.gltf.glb",
+        "bytes": 12580,
+        "sha256": "7d11c790c22dde562980cf036cba9b88ded677d7778a37d24783d96eaf7c57c3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_high_railing_long.gltf.glb",
+        "bytes": 18464,
+        "sha256": "c25240383bc47ff5a64808652124cf4f04a4b2f1596ef8a539e5871ab8e73a00"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_low.gltf.glb",
+        "bytes": 4448,
+        "sha256": "00fc580dcac4f577abf80e6a493ce118916c5488dda7d944637b65819639c864"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_low_cornerLeft.gltf.glb",
+        "bytes": 9500,
+        "sha256": "763047bfe8efce6ea899e1b170d9a25c360e33c996d29591af4acdf143262dd6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_low_cornerRight.gltf.glb",
+        "bytes": 9504,
+        "sha256": "d6f350e35da08b4f6eacbe2404b47ff5b5663f077ccbe482bb4f12fb135e7f29"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_low_long.gltf.glb",
+        "bytes": 5296,
+        "sha256": "9d1ee45c1478bcebea9fa0b6c78def58e89e14c30612718ef132cbb361d08094"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_low_railing.gltf.glb",
+        "bytes": 7540,
+        "sha256": "04c328fd917b1755161f4efc81eaf91cd9263f225cc0d8e9d60d3254608ab516"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_low_railing_long.gltf.glb",
+        "bytes": 9224,
+        "sha256": "e0efc237aba1fe1f70c932e7ca8aaa8c5a384cfa4786aef406f504ad347ca5f1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_medium.gltf.glb",
+        "bytes": 7796,
+        "sha256": "7a4f530877b12460d9de22fe1e7040191dbb0e9f6953791248d280eb4bafde11"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_medium_cornerLeft.gltf.glb",
+        "bytes": 10324,
+        "sha256": "e2dffa51d4a2bf010e84de7baed872c1830c0954e388cb5045d6ea2773ac63ac"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_medium_cornerRight.gltf.glb",
+        "bytes": 10328,
+        "sha256": "f941a69fd4543884442e6d6436311931bd0e837c2ae0b28c6eefde6fb882904d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_medium_long.gltf.glb",
+        "bytes": 10320,
+        "sha256": "253be7ab9d335a9931aa59b26691d1e87be0a20d1c1e906c26950df8c97d93d7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_medium_railing.gltf.glb",
+        "bytes": 9204,
+        "sha256": "d95c086708b53880d1b298f948502c2a9bd2b8bfa05fb0f520d72ce5f4719cc6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_small_medium_railing_long.gltf.glb",
+        "bytes": 14252,
+        "sha256": "8fba2733d78c8a258daeec1f5416d0f2a574c42f10a02eb45d704d51ce82e567"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/scaffold_stairs.gltf.glb",
+        "bytes": 6160,
+        "sha256": "269ba3a9476816084a2795ce2ea518f91eca6e73f05fc468df8d706c0e26ba18"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/shield_common.gltf.glb",
+        "bytes": 34496,
+        "sha256": "aebb517844cf3123cbaefd99984795660bd7167daeb7a3723155d32fe9ab4c55"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/shield_rare.gltf.glb",
+        "bytes": 14456,
+        "sha256": "6a792865e14abc1a6f3119809c1c7865844f666eb62f4a86764c6c45ee2fad9f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/shield_uncommon.gltf.glb",
+        "bytes": 24368,
+        "sha256": "5950f023de0cb63adb70a77fe66a1dc19afac718ca75130d8e132a7d197b800d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/spellBook.gltf.glb",
+        "bytes": 33460,
+        "sha256": "ea4e496786fd33ecde674fdea255f185aea376e52e89ecf300265f30c2d49c36"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/staff_common.gltf.glb",
+        "bytes": 13444,
+        "sha256": "57b02ec5381b21b19c78d7f25ef954d4b103e0984d9ed07c3ca0be26ce0d3f26"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/staff_rare.gltf.glb",
+        "bytes": 35412,
+        "sha256": "ac2d50923b32df996d0d14bff97bfc7cdb13476caf929b212e6e224629160e78"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/staff_uncommon.gltf.glb",
+        "bytes": 14116,
+        "sha256": "1a81fb32a93ee9109e951090be5c2c1daa20ed314a7f569e727017600169f7e2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/stairs.gltf.glb",
+        "bytes": 50412,
+        "sha256": "8ca2b64b71959a690f2314c6170860511b2caae76ae290b97cfddc1c64c8006f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/stairs_wide.gltf.glb",
+        "bytes": 72808,
+        "sha256": "efbc979f41e53f7f900e495aa38bf5306f642d71dae78dfa5e6d836b8b764f38"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/stool.gltf.glb",
+        "bytes": 45844,
+        "sha256": "f60d2ac0f93e74d8fce406b2a5633073763803b8a61c594c237d458e14058008"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/sword_common.gltf.glb",
+        "bytes": 13244,
+        "sha256": "22c01669f09c02ed85c9efda2f5739d39e100aa6760cb92328405c4769ca4c54"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/sword_rare.gltf.glb",
+        "bytes": 30472,
+        "sha256": "33661968321a5d2dc69e38d4d2401ece7ddc18f74e32f658dd822e52be8c6403"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/sword_uncommon.gltf.glb",
+        "bytes": 17568,
+        "sha256": "8cd4b7dcc74835adbe8d8579b6134e8a863fbfe033a4bd5fc08d04e64437c77d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tableLarge.gltf.glb",
+        "bytes": 49040,
+        "sha256": "8bc33fffa1b5a2cc5e0328fdc2a0f4afe71c36b088507b6692da3e24b4e88dac"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tableMedium.gltf.glb",
+        "bytes": 40900,
+        "sha256": "239df15625d3b4f0983f0b4b3e5814c8d3cc9c5098638461341875f45aeafb4b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tableSmall.gltf.glb",
+        "bytes": 40932,
+        "sha256": "9ac80db824b895d9d1db64920ecf33f174c558fd6f6f47af5813d995e81ba75d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileBrickA_large.gltf.glb",
+        "bytes": 164860,
+        "sha256": "88ef6c8371103d85a14814bd050a82d23ac3ff8f42739b46973f0a58b7946417"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileBrickA_medium.gltf.glb",
+        "bytes": 83096,
+        "sha256": "18ff0aee0cf742f60506361a7f76a23a387ecbed1c5d9b723999efac9f2e152e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileBrickA_small.gltf.glb",
+        "bytes": 34024,
+        "sha256": "125d3dea5d1ab3d7aaa086ad77da931bdc98c0d4b771906b46c5f3fbd552b79e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileBrickB_large.gltf.glb",
+        "bytes": 27092,
+        "sha256": "3690cad0ccd70bf771a7a2b23664fc727cef60aea929dfb381aa4388b9e6b836"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileBrickB_largeCrackedA.gltf.glb",
+        "bytes": 46992,
+        "sha256": "148344645105073e690cfc852984b875579c74f69a47f7e143c7bd1cb5d6c226"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileBrickB_largeCrackedB.gltf.glb",
+        "bytes": 107844,
+        "sha256": "36076399fef31241932558b431e118e0dd913868bb0d218e45c5fa8bddfb4ed0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileBrickB_medium.gltf.glb",
+        "bytes": 12812,
+        "sha256": "49818bf43c78d623bda050ea026bab88bcb5ece25c1ab6ea8aa932a946b02c4d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileBrickB_small.gltf.glb",
+        "bytes": 4124,
+        "sha256": "b2e496ef22feb4fb176685395668aa190052a918d2f309656fe7e6d47e10ba89"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileSpikes.gltf.glb",
+        "bytes": 19996,
+        "sha256": "10a0e4d1fe1a8c74796ca6f6f02ea0b2587aa944ce9b1b620f7d99d18574f3a8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileSpikes_large.gltf.glb",
+        "bytes": 90080,
+        "sha256": "97f7178b53ff3afb6df7621699c41782565a871847806222f5222bf05041c45d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/tileSpikes_shallow.gltf.glb",
+        "bytes": 20000,
+        "sha256": "26030570f2a929453f2508f81e42c6ee064d1b0d00d83df920b3849b8d1fd343"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/torch.gltf.glb",
+        "bytes": 20908,
+        "sha256": "c14b4d153dbc10d3f559f0c43709d919791990c0991727a059b024b0bbd482dd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/torchWall.gltf.glb",
+        "bytes": 28080,
+        "sha256": "ecbecf072df20548f4b9c8e1b824bba39dfef6efd2eb9cedfe1ddc4fceff4fd5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/trapdoor.gltf.glb",
+        "bytes": 48904,
+        "sha256": "1a08b4525e7b41c1b44c5573c662d29d134e12f98f4c307a6ead321a06b61e2d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall.gltf.glb",
+        "bytes": 223708,
+        "sha256": "47d547ec47917bc90f8afc34f299573b33cbe7379c113b475d36a0d3ac752e9d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallCorner.gltf.glb",
+        "bytes": 235316,
+        "sha256": "c26a4f6d13640ec236a5a255c9370e5927586b5e147a9d0f34ecc188044199d5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallDecorationA.gltf.glb",
+        "bytes": 258424,
+        "sha256": "2b988fea456670f1e73c67d97302bc6b05efa7b19e2df0e98d123d0289a8b769"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallDecorationB.gltf.glb",
+        "bytes": 198292,
+        "sha256": "c3ef53e2af0d1db70bddd6640503489903deea5279ba1eba84151a2f8aa9a5c7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallIntersection.gltf.glb",
+        "bytes": 349876,
+        "sha256": "4c19d7f0e343787649e4c6b7d7d3d855a092c6e3c0e8836d0c5971e7f466ee2a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSingle.gltf.glb",
+        "bytes": 113600,
+        "sha256": "bf9a20374aa575052f1b1a808bab07e29c40a7ccdaafba2c440f2ee84b8890b2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSingle_broken.gltf.glb",
+        "bytes": 79096,
+        "sha256": "e131f176ef474dacc8fd8ac22c50f33c71f5cb4c0871a8036c69b2b440b22dc8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSingle_corner.gltf.glb",
+        "bytes": 89676,
+        "sha256": "04b03a8c0203fa5c3214aa615bd0e91b09d4bedf521b2e173cec85c8dde77a99"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSingle_decorationA.gltf.glb",
+        "bytes": 144776,
+        "sha256": "bc3b36cb6c57b109d9fd2298eb540b1ff6bac64603c13edcadf50eafb4b533ed"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSingle_decorationB.gltf.glb",
+        "bytes": 116872,
+        "sha256": "5a0556b0685a75d7b57d11b0e33c4afd47d857642ad809611bc6263f44b0005d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSingle_door.gltf.glb",
+        "bytes": 163864,
+        "sha256": "6ea8308978c4c21f6c50e40b6d67ff1428eb7fd01938bceef38cbc65cf4b2034"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSingle_split.gltf.glb",
+        "bytes": 176644,
+        "sha256": "904f5634bbc6ba213e1bd9e411f35a4b9b2e4af33823a1fbf2d3f1814409e5bf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSingle_window.gltf.glb",
+        "bytes": 166420,
+        "sha256": "9a44d95f8f7d14ed319f289c891edf6f0fc7168684b5c083e72617731f05497f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSingle_windowGate.gltf.glb",
+        "bytes": 180436,
+        "sha256": "c9a6b4421b5d9416e736772085a958b7c88a1ef4623ad761c09133e655d7e5e3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wallSplit.gltf.glb",
+        "bytes": 287444,
+        "sha256": "1b2429460edba8b591907b604f2ce67adab5fd73e7801c28e53a06930781a10a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall_broken.gltf.glb",
+        "bytes": 151476,
+        "sha256": "91ca4e023e3c31ac99fef48ea4e53378c8e8a33af30ccdf3aae0b9f459fc9827"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall_door.gltf.glb",
+        "bytes": 332492,
+        "sha256": "38bb0d14acc83dbea11cc8d30ff7c76c4b01603ede28f044d12022539799b058"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall_end.gltf.glb",
+        "bytes": 165476,
+        "sha256": "f5cef521b721822259b22d8e4ad664e81c1510713493a57e660ea8aabc47cdc3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall_end_broken.gltf.glb",
+        "bytes": 132328,
+        "sha256": "cbc44b9b806914ddb5e2b25d22f3201a7ce7730301e9dc6c2783738984c04162"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall_gate.gltf.glb",
+        "bytes": 71284,
+        "sha256": "efe6f315306ece1fd172e290df39ad78ed7d3abc3b150e6e66b20272542ca5c7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall_gateCorner.gltf.glb",
+        "bytes": 80984,
+        "sha256": "bd5963e373db0fdf8c6ede42a15539c690169b1285703e0bfb13bcd335f478c1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall_gateDoor.gltf.glb",
+        "bytes": 52716,
+        "sha256": "19cd638150d14c3557158cc3dc4a448383476dad056c54ac6506a3c37c034644"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall_window.gltf.glb",
+        "bytes": 331120,
+        "sha256": "a689938738a1d3655340924b736d5bc4e16ff7869925ca30f9bc2ce1732de382"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/wall_windowGate.gltf.glb",
+        "bytes": 345136,
+        "sha256": "67e577615f5c0caf8114d6b02409fc2b6697f5bb3d53961fdbfa3bd12a57bd1c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/gltf/weaponRack.gltf.glb",
+        "bytes": 38592,
+        "sha256": "deb9b473281712a4e8de7738a6bb3f4400089387674d22000604028d359f6c3f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/arrow.mtl",
+        "bytes": 562,
+        "sha256": "3a5f55dd56202b4825cdba68528a358cb20e1430a3ab4e5c595cb6bb1fa7ae65"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/arrow.obj",
+        "bytes": 9385,
+        "sha256": "e44a6626090c81fd73c961590f99b2d0e01e17f98ce64645a8713d1b5d62648d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/artifact.mtl",
+        "bytes": 387,
+        "sha256": "9103728ff9217fe35de0d5cf19803d50a9800710568da1d2b4e720694a4dc97d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/artifact.obj",
+        "bytes": 53197,
+        "sha256": "8cc6cee142325f77936544ea98a502dc35eded448ec38fd01cfaa7dfa9722fce"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axeDouble_common.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axeDouble_common.obj",
+        "bytes": 20913,
+        "sha256": "958e049524f2597d373effc04b96bccf5eef8136501cef050937f03adaa3d2a4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axeDouble_rare.mtl",
+        "bytes": 715,
+        "sha256": "3bc9a053604e44c88ba93e739f8c175b4de7681a7c6f30808b28cd5b74f57e3c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axeDouble_rare.obj",
+        "bytes": 63077,
+        "sha256": "25add0f44e9d9c4252e4afc7612ee69b597e154536d77da1b718348c015a402b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axeDouble_uncommon.mtl",
+        "bytes": 558,
+        "sha256": "588441f41bf3a84da65d66f36eacd7e0dbe95d3ab131d6d11fb4ca1e69e3789e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axeDouble_uncommon.obj",
+        "bytes": 37179,
+        "sha256": "22f1221015a0d80ed474c55298bee29e75f089afd6e57149f77f48d430a39215"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axe_common.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axe_common.obj",
+        "bytes": 17580,
+        "sha256": "9f8d63af558a21181aba291cd3c8f0fe21d70960f32f7539b4e8d89158b0a865"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axe_rare.mtl",
+        "bytes": 715,
+        "sha256": "3bc9a053604e44c88ba93e739f8c175b4de7681a7c6f30808b28cd5b74f57e3c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axe_rare.obj",
+        "bytes": 55082,
+        "sha256": "84e97e5ad88031ac35a9a3ac71dd2d720fc3eed544347cd1cdcbe713a0a69fff"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axe_uncommon.mtl",
+        "bytes": 558,
+        "sha256": "588441f41bf3a84da65d66f36eacd7e0dbe95d3ab131d6d11fb4ca1e69e3789e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/axe_uncommon.obj",
+        "bytes": 29460,
+        "sha256": "f30e8f46d72d930d86e258a55b02eca103e8a88cb60f44e3a5dc78c5be2a775f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/banner.mtl",
+        "bytes": 565,
+        "sha256": "8e9a6b8e77231123f0110f8b89ce0c51c8830832421a8d06e9856416c0d4f3a6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/banner.obj",
+        "bytes": 9989,
+        "sha256": "d9b6e119c0740e1073028ee172a3dfe0f12e02269f53be63f078bb9acb2c051e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/barrel.mtl",
+        "bytes": 558,
+        "sha256": "1464e9d7ac027daf36df16d4bb023de0511ae9ac240ff9d9e9e76e5a6ca040ed"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/barrel.obj",
+        "bytes": 58770,
+        "sha256": "4aaa87321dd47f02e09474289593651df6eb07718430e3239b538a98e27c5b2c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/barrelDark.mtl",
+        "bytes": 557,
+        "sha256": "84fcfbfba2629875be105910f864969922c08a426dcaf0149c843e33471c378d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/barrelDark.obj",
+        "bytes": 58777,
+        "sha256": "66703948120e723f77574178e9dc506296edddf3c5c4acade804ed2b98c6d67f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bench.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bench.obj",
+        "bytes": 98998,
+        "sha256": "2cce61dc38a06f378bc3b207d7dfe4d05907666dbc3aa2c82526d724204502c2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookA.mtl",
+        "bytes": 558,
+        "sha256": "bef756684480602932000eb61c19364602a826831ea48f6de25d23b862674cc1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookA.obj",
+        "bytes": 17058,
+        "sha256": "f2acab25487d400e57d8469738d8a70a1ec30cdc4a0f6564e1d05204cf7e0e5d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookB.mtl",
+        "bytes": 559,
+        "sha256": "d4fdc902780ca9f50fa0c49ffca13cdec89009814b00d12f0e96db3a15732858"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookB.obj",
+        "bytes": 17059,
+        "sha256": "d989a7198444ea3adc1474f54f3ee7f71c15ac8e2a12cea7af76e28293524f23"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookC.mtl",
+        "bytes": 390,
+        "sha256": "6dc88f2cb6dcfd2fd9f4fd427878a13ed1c4b6400849debdff7e42406df56450"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookC.obj",
+        "bytes": 5400,
+        "sha256": "42c7ba6dc7b17f9d3e28b17364b58b8946acfcc5cab156e2bc1457f006c8a161"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookD.mtl",
+        "bytes": 393,
+        "sha256": "fa32ebd1f649dcaf73de2ab3fad763a0cbf0510a31eb70599a6074530d8950bd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookD.obj",
+        "bytes": 5403,
+        "sha256": "96a6c15cf2829c60f0285270bfc3a66a611a1313522e412a768c0d9d4b7249c1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookE.mtl",
+        "bytes": 394,
+        "sha256": "ae57e662a24eb90a57d3d3aba289e22e88ea84f3f87677db29d4605e239ddc33"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookE.obj",
+        "bytes": 5404,
+        "sha256": "d7beed5e113be011b686175feaebf29d51bec96fc40fdbe1fecfd6622fb23a10"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookF.mtl",
+        "bytes": 393,
+        "sha256": "402085cb06c465dfda989c4f55029bf7b026d5d6348d17e0b464d8e5129961a9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookF.obj",
+        "bytes": 5403,
+        "sha256": "a6052256eb17a3270e4366b59abe8641e625543ec7f5c26be254681a94d335af"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookOpenA.mtl",
+        "bytes": 558,
+        "sha256": "a3d877614f8b4cc0f8f2b7ddcedc0b8dbdb79540c0e7ef25ada61728be93e84a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookOpenA.obj",
+        "bytes": 27060,
+        "sha256": "85c2cb34210c094904aae2ab5d71ba4582cf950b44115b03a0976e904fd54457"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookOpenB.mtl",
+        "bytes": 554,
+        "sha256": "b1457118f4d952d34130ab99d7b90085bca3e9d10a476fae1957614e665dc094"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookOpenB.obj",
+        "bytes": 27056,
+        "sha256": "207b4dccaafa58222b3d073d259e551b4294732298d4309dd0ed811f8d521bb7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcase.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcase.obj",
+        "bytes": 54579,
+        "sha256": "ef3648d2d97cf3f500f474d59b217f35ac9eb093c5e5c5ef738e7b6f7506a86c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseFilled.mtl",
+        "bytes": 1393,
+        "sha256": "64651010b8abf527a097eafc6f7cea748c54a0e12784f64223f9e3011cb2dc97"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseFilled.obj",
+        "bytes": 106751,
+        "sha256": "d8d0437cd4998eb81e2f3db7f866c0e07e46050cc28a65160f134bc13a08791b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseFilled_broken.mtl",
+        "bytes": 1229,
+        "sha256": "6101fb58266595b2c792bc1d0cc69a6c8a3b430b9641f10a8e082c10d496be0d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseFilled_broken.obj",
+        "bytes": 88668,
+        "sha256": "f802276e67eefcd0164207236e9ad61ac208a0ad1e310912262cab6d78be2b56"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseWide.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseWide.obj",
+        "bytes": 54599,
+        "sha256": "7b7696aceffaece92179c0816dd642040e1fa216fb104e63096b891bef86d3c2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseWideFilled.mtl",
+        "bytes": 1561,
+        "sha256": "60aeec38378f8de9813bc9c0b00b2dc15ae40553052be59a8bfdea8ee662d416"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseWideFilled.obj",
+        "bytes": 127567,
+        "sha256": "33a17f83cb475e07a6408064a427465d02d2b5e7bd18d2000062bbda5931fc06"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseWideFilled_broken.mtl",
+        "bytes": 1393,
+        "sha256": "64651010b8abf527a097eafc6f7cea748c54a0e12784f64223f9e3011cb2dc97"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseWideFilled_broken.obj",
+        "bytes": 110400,
+        "sha256": "7937229425bd2b60324553959991bcf504aabc5e4910411670fc0e69583fbf39"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseWide_broken.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcaseWide_broken.obj",
+        "bytes": 55561,
+        "sha256": "74e85b02f8053d5ae292d06e2212010d07e908933d1e3616ddd855d33ee06ccd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcase_broken.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bookcase_broken.obj",
+        "bytes": 52358,
+        "sha256": "f70163d1bc4d66b7b7eb7179e222e8972dc464dc9f272dc66c2d33d2be71e639"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bricks.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bricks.obj",
+        "bytes": 25248,
+        "sha256": "cec685303c0a01567c45974cc5f35b963cf5a687e5f7a13b1919e3113dd1ca48"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bucket.mtl",
+        "bytes": 394,
+        "sha256": "d98b143c6337f84739caab27ef652337029268699fb902c968f4982b53f9f972"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/bucket.obj",
+        "bytes": 60155,
+        "sha256": "7c6954c9df36782313948dcd227949e61b55e607553a1ed1e76c578aacd406a5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chair.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chair.obj",
+        "bytes": 126310,
+        "sha256": "40d82357e9ab41701d0fe2f5568101cb720e9bf416d729dcf071299f5e7e7259"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_common.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_common.obj",
+        "bytes": 25349,
+        "sha256": "be22a378b28a1d79bad5270f4dde02648d0190fd53d85fc9de9645bb13f84f40"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_common_empty.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_common_empty.obj",
+        "bytes": 25361,
+        "sha256": "c3a9c665dd8c3469b8a21e2130ff0902e8299882db3c639b4969e71a9e7bf4a5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_rare.mtl",
+        "bytes": 389,
+        "sha256": "5842aa6c6c39bd2135ae30658ad91c16c67c9ea02ca2d0a031ffca10d5b6e7c5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_rare.obj",
+        "bytes": 37196,
+        "sha256": "38f53938be0f78cc7daca30527dc1ad79525945e276254d4ea719026b278476d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_rare_mimic.mtl",
+        "bytes": 553,
+        "sha256": "f95d0233ec9b4ae1d3db14beabac6ef67257469be014e2df4ca2462ba7a3a39c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_rare_mimic.obj",
+        "bytes": 147753,
+        "sha256": "169574aaa728ff7dd3b6da9f64d17804bc23acae44c63809dfebd1282529cf5e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_uncommon.mtl",
+        "bytes": 394,
+        "sha256": "d98b143c6337f84739caab27ef652337029268699fb902c968f4982b53f9f972"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_uncommon.obj",
+        "bytes": 34853,
+        "sha256": "a3f5b8d4fea867c52ae9915dd60975d90c3ace7fe370b1875be628fca2477b68"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_uncommon_mimic.mtl",
+        "bytes": 722,
+        "sha256": "8e21461ebba3a6dd4d162cccd416e4c98e9379a5052d69cdb3014229361b24cc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chestTop_uncommon_mimic.obj",
+        "bytes": 145301,
+        "sha256": "a9c9817b79d66f09e4f28ee7706f33f63c772cb1cc102c166d1aec10cd522ce5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_common.mtl",
+        "bytes": 718,
+        "sha256": "e617418e954eb38c2e57275dd140bab0f17c677da71a751147947fb75d4fff33"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_common.obj",
+        "bytes": 26458,
+        "sha256": "3304ffa4f0cf5aeae1a3af31e4091ca882868ee115035bcd5704d5472b9d5def"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_common_empty.mtl",
+        "bytes": 721,
+        "sha256": "747ccab8d9eb3bc1f647495c76659847b7f411cde304813f32b9a6f1c74328fa"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_common_empty.obj",
+        "bytes": 173857,
+        "sha256": "6954ff29fd7d0b4136c08c49b38d4f516f4c76c746ebf74c44432c4f3a731518"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_rare.mtl",
+        "bytes": 389,
+        "sha256": "5842aa6c6c39bd2135ae30658ad91c16c67c9ea02ca2d0a031ffca10d5b6e7c5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_rare.obj",
+        "bytes": 8737,
+        "sha256": "de463e4fc1378901330baa069f98b9a995b4053538fe5a0e878ccf86886caff8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_rare_mimic.mtl",
+        "bytes": 553,
+        "sha256": "f95d0233ec9b4ae1d3db14beabac6ef67257469be014e2df4ca2462ba7a3a39c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_rare_mimic.obj",
+        "bytes": 124978,
+        "sha256": "e48a6e6f2c4de90a7db5b7e0232584cf05b97f0a95c7c2972ec2f60f2af8727f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_uncommon.mtl",
+        "bytes": 719,
+        "sha256": "eec17d7b00f8cf72ebc54c328d693dba68872874b3a739d8a1dc3e06baba9f44"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_uncommon.obj",
+        "bytes": 30715,
+        "sha256": "818a15c54e70217fbc5f7b19038ecf047e607b048d8fda5b48d79b60724fea46"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_uncommon_mimic.mtl",
+        "bytes": 722,
+        "sha256": "8e21461ebba3a6dd4d162cccd416e4c98e9379a5052d69cdb3014229361b24cc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/chest_uncommon_mimic.obj",
+        "bytes": 125023,
+        "sha256": "12171c10f49f11d9d28b3102dfd71d5a5494faaf505bdb3093e2bc8ec740f946"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/coin.mtl",
+        "bytes": 225,
+        "sha256": "7fe970ad2646b9d210115e2d7856c35d999d644e2397e9d5df0d476c794d6723"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/coin.obj",
+        "bytes": 63955,
+        "sha256": "211f2feca24f5c77f801f25fc44fa0a21ed39c83cb0bab5dc7f10b350659d329"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/coinsLarge.mtl",
+        "bytes": 225,
+        "sha256": "7fe970ad2646b9d210115e2d7856c35d999d644e2397e9d5df0d476c794d6723"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/coinsLarge.obj",
+        "bytes": 203738,
+        "sha256": "5c2e548ff8ec94b7144e8aea3c1f094903c3bc0e15e539a34f34b179d9fb9c98"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/coinsMedium.mtl",
+        "bytes": 225,
+        "sha256": "7fe970ad2646b9d210115e2d7856c35d999d644e2397e9d5df0d476c794d6723"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/coinsMedium.obj",
+        "bytes": 80361,
+        "sha256": "ad56d8567a80e754b00b3b3266be1cc126e5a176e79a7663218120418ef8788c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/coinsSmall.mtl",
+        "bytes": 225,
+        "sha256": "7fe970ad2646b9d210115e2d7856c35d999d644e2397e9d5df0d476c794d6723"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/coinsSmall.obj",
+        "bytes": 38334,
+        "sha256": "a01cd1f7026185e4293145d2624873d9c5adfcf9c9479fd66f15b4bb4f08c627"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crate.mtl",
+        "bytes": 394,
+        "sha256": "d98b143c6337f84739caab27ef652337029268699fb902c968f4982b53f9f972"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crate.obj",
+        "bytes": 88728,
+        "sha256": "caecfa3673c2f58cd2373a63b3308b98023911c7178dec59ba200868ffe41cdf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crateDark.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crateDark.obj",
+        "bytes": 88735,
+        "sha256": "5ca5202de02d0ecba4aa23554345b3bb09ea4cf7df20cc4605c203e397c6ea11"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/cratePlatform_large.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/cratePlatform_large.obj",
+        "bytes": 89732,
+        "sha256": "d2f515db47972e6272ef290e8f3847579b39c85f9cf13169db138ee9d8f0196d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/cratePlatform_medium.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/cratePlatform_medium.obj",
+        "bytes": 89684,
+        "sha256": "8d01fee60a0fd176e9ee1ec50fd9f1ba91f79398f3dc7bfa304d59f0a0b42447"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/cratePlatform_small.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/cratePlatform_small.obj",
+        "bytes": 88607,
+        "sha256": "be208161547c0668429127a48b86c559a5333ba4db273f357fe362ad134188d6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crossbow_common.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crossbow_common.obj",
+        "bytes": 26489,
+        "sha256": "7ff6e0db2b0e9c8304e44dab33ba10ae1bfba0ee8ef333edec31ff0154af94c6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crossbow_rare.mtl",
+        "bytes": 389,
+        "sha256": "5842aa6c6c39bd2135ae30658ad91c16c67c9ea02ca2d0a031ffca10d5b6e7c5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crossbow_rare.obj",
+        "bytes": 44568,
+        "sha256": "5432f007e8143ac81b452eaf7bd98c8021d95628b3ce33589256784f275fce51"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crossbow_uncommon.mtl",
+        "bytes": 394,
+        "sha256": "d98b143c6337f84739caab27ef652337029268699fb902c968f4982b53f9f972"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/crossbow_uncommon.obj",
+        "bytes": 37657,
+        "sha256": "ebc4ff00630de4a136a77ca13fd42cbd247a31744e21bde09b261f471284f4d1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/dagger_common.mtl",
+        "bytes": 561,
+        "sha256": "9f89349753f27c8048e71d5e99b56db150033d19abc523b079ab98588e45a178"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/dagger_common.obj",
+        "bytes": 7971,
+        "sha256": "4a8763ea0a46cff010c0280f40321a03356cb0b0200ffd33fb69c3a514adf5d4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/dagger_rare.mtl",
+        "bytes": 715,
+        "sha256": "3bc9a053604e44c88ba93e739f8c175b4de7681a7c6f30808b28cd5b74f57e3c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/dagger_rare.obj",
+        "bytes": 32145,
+        "sha256": "3a109d62646d79d9cd4f44741d9336188729fb62e1cdbd8d86eca7c83bbb9251"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/dagger_uncommon.mtl",
+        "bytes": 558,
+        "sha256": "588441f41bf3a84da65d66f36eacd7e0dbe95d3ab131d6d11fb4ca1e69e3789e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/dagger_uncommon.obj",
+        "bytes": 20115,
+        "sha256": "e8633b46dfa3b99f40cae3d4396255623bab362ae8e65e8129bfc71b87c283f6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/door.mtl",
+        "bytes": 394,
+        "sha256": "d98b143c6337f84739caab27ef652337029268699fb902c968f4982b53f9f972"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/door.obj",
+        "bytes": 29476,
+        "sha256": "471dcbab9a05b44a1d6efa7e099c84eb14a83c8a9fb0df996303930abaa43e7f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/door_gate.mtl",
+        "bytes": 394,
+        "sha256": "a73bc577c0a7ef383c5c2233a2a768a8eadef43ed606b9d3e7211560deaad60a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/door_gate.obj",
+        "bytes": 30311,
+        "sha256": "69a7f7b0e42d56f8dc8c3f4c3a0b1c8640326604efcdade4e4c558a55b998d8e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_shatteredBricks.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_shatteredBricks.obj",
+        "bytes": 82368,
+        "sha256": "f8f46f774ca1fc00504301dd80c424dea06e227d2651b083e3c69b2a54cf0263"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_tilesLarge.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_tilesLarge.obj",
+        "bytes": 24254,
+        "sha256": "1cfd41e26c365d8c82ff58f71523458e9fbf4215ddec4906d0cc1872a0b5ba15"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_tilesSmall.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_tilesSmall.obj",
+        "bytes": 29292,
+        "sha256": "a3cb82e8bc1adfcb9ea1ca783edaf3329c7ba7cf41585a19c4e9e49ffc3ca35a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_wood.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_wood.obj",
+        "bytes": 7391,
+        "sha256": "542d909621ddf0ab09b858d824469ff883bb6a8f6d2ba1ccfbe6eec4918a77a4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_woodLeft.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_woodLeft.obj",
+        "bytes": 5064,
+        "sha256": "68728328840a221b88aa5a898731530e70e64a563d1e368ac60b248797094d58"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_woodRight.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/floorDecoration_woodRight.obj",
+        "bytes": 5080,
+        "sha256": "8515372aecd4d73358e51ce675859487c5c4dfbdafa6a2f422588d075ada3692"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/hammer_common.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/hammer_common.obj",
+        "bytes": 29056,
+        "sha256": "8b93a84dd11eb6eccc1b2b036c7b98af97ad2ec8ab7a86207385203cca01970e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/hammer_rare.mtl",
+        "bytes": 551,
+        "sha256": "bb423b739c957642b5c87642b5c9f645e8c39df7453a50a96f2675a30d1593b5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/hammer_rare.obj",
+        "bytes": 94119,
+        "sha256": "0b2e2130a40cd9fba93f0bc792ddebd79763d014e20b5c04f435d16b1b556de9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/hammer_uncommon.mtl",
+        "bytes": 558,
+        "sha256": "588441f41bf3a84da65d66f36eacd7e0dbe95d3ab131d6d11fb4ca1e69e3789e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/hammer_uncommon.obj",
+        "bytes": 24939,
+        "sha256": "f51f3a37380bb43214ef48504cfb73aadc8086ff5db21c72628706ad5d142cf9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/lootSackA.mtl",
+        "bytes": 394,
+        "sha256": "cd9b472be893bf5527b99cb39584dd783de3b68274678d6a426f0aa06e9f8038"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/lootSackA.obj",
+        "bytes": 81699,
+        "sha256": "5fe000bd3d066cf208dfa2bef9b3fd944cbbd50ea6855e9cd94fe87afe692b7b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/lootSackB.mtl",
+        "bytes": 394,
+        "sha256": "cd9b472be893bf5527b99cb39584dd783de3b68274678d6a426f0aa06e9f8038"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/lootSackB.obj",
+        "bytes": 81589,
+        "sha256": "603acb1b1a6a25cea582b22d27f4869d262fac44fc1c50ee6120e7ddcf63a60b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/mug.mtl",
+        "bytes": 394,
+        "sha256": "d98b143c6337f84739caab27ef652337029268699fb902c968f4982b53f9f972"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/mug.obj",
+        "bytes": 68749,
+        "sha256": "bfc385c4d2d678a1cd4a45aabcaa587281ea6cbb2e202712b160b8afc10d2281"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/pillar.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/pillar.obj",
+        "bytes": 219636,
+        "sha256": "c1c2d40d53d8078bb3db8eff3241b9e8f64c7999a695845289e14a63cd5ad178"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/pillar_broken.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/pillar_broken.obj",
+        "bytes": 194603,
+        "sha256": "245e52cc7aa0ea379551cbb4358d71a5dfdb96c6ae58b4995863a56e6474639e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/plate.mtl",
+        "bytes": 224,
+        "sha256": "8988ee27d4954be5b67b374ef90b269a1dcff6a1162f9589e9e471b5c2cb811f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/plate.obj",
+        "bytes": 20968,
+        "sha256": "eaaa51c2c8e9eb3e06f46cf6b35d24639e9248610097168e8e7743843179f4f6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/plateFull.mtl",
+        "bytes": 388,
+        "sha256": "498f195e37e3b9caf1134e6ea805bf20161408965ea51c9cc8da66e39ef2cdc4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/plateFull.obj",
+        "bytes": 62398,
+        "sha256": "50936b1c05971586aae9919f428670251f4dc4fd996218eb3d88c047b612538d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/plateHalf.mtl",
+        "bytes": 388,
+        "sha256": "498f195e37e3b9caf1134e6ea805bf20161408965ea51c9cc8da66e39ef2cdc4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/plateHalf.obj",
+        "bytes": 49737,
+        "sha256": "6e590f4f6df98398da333e5f2f037dcd4d46cefdd035b6ea3cf5dcabdc57e4a2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potA.mtl",
+        "bytes": 226,
+        "sha256": "309d62ccd8b93693768c993014f8b91c6eddc9aa710b588595692c1dbc0660c9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potA.obj",
+        "bytes": 52359,
+        "sha256": "ea13cb8f06f7caed4f4aa8e8a3b1d8b0f2d20804ebedeb744fecb2cd04215748"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potA_decorated.mtl",
+        "bytes": 390,
+        "sha256": "4ba647954bddd9234651a021534e53790b77e7b34bb4ce726c25c67281f2b854"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potA_decorated.obj",
+        "bytes": 52394,
+        "sha256": "e47d73a43199b1e4257fc911a09e5c66fae1ae0bb3bd3eb30b77764088bc287a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potB.mtl",
+        "bytes": 226,
+        "sha256": "309d62ccd8b93693768c993014f8b91c6eddc9aa710b588595692c1dbc0660c9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potB.obj",
+        "bytes": 52983,
+        "sha256": "6ccb4d4e0d9dc4d9d9b23bb9c1da3b55d94ccb3ead3b2633e235eae8c2a665db"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potB_decorated.mtl",
+        "bytes": 390,
+        "sha256": "4ba647954bddd9234651a021534e53790b77e7b34bb4ce726c25c67281f2b854"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potB_decorated.obj",
+        "bytes": 53022,
+        "sha256": "129f1f58e22315ae10ae89c1035ce4e7d5dcffcafeb9446495ef885ad2480323"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potC.mtl",
+        "bytes": 226,
+        "sha256": "309d62ccd8b93693768c993014f8b91c6eddc9aa710b588595692c1dbc0660c9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potC.obj",
+        "bytes": 49730,
+        "sha256": "512b3fc7ba3ddcaec6888b01d87d979d09c19e8d27e50b02690cfa7e58c7004e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potC_decorated.mtl",
+        "bytes": 390,
+        "sha256": "4ba647954bddd9234651a021534e53790b77e7b34bb4ce726c25c67281f2b854"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potC_decorated.obj",
+        "bytes": 49759,
+        "sha256": "f3eb80af01593b9c140b947a24dd02384671d6e753035afc7a664fbb74d4819c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionLarge_blue.mtl",
+        "bytes": 553,
+        "sha256": "891d15e8bc509cb0f090070b99c541fb0cd2ebf45f1160519587a5b110de27a4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionLarge_blue.obj",
+        "bytes": 71786,
+        "sha256": "2f433f3f49904ff37af098da0bb797b8429a91b02184127dd24946d1d67fa17f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionLarge_green.mtl",
+        "bytes": 554,
+        "sha256": "b1180d2f247847892c0d61c7191020541aff70782367b53cf5f42dab76e031f2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionLarge_green.obj",
+        "bytes": 71789,
+        "sha256": "d0f4591d96c334b46c2804b90b15d44d0ae5722cab945d8271b35ae05b4866f5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionLarge_red.mtl",
+        "bytes": 552,
+        "sha256": "a31ebd99f57c35d7d026a9c73634a7620592b4af48ccbba543fba246f2f7a4c5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionLarge_red.obj",
+        "bytes": 71783,
+        "sha256": "6d34fdc02230a60c6b43ea109688877c9a1cf5fd431e195d11ecda6b9ad98490"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionMedium_blue.mtl",
+        "bytes": 553,
+        "sha256": "891d15e8bc509cb0f090070b99c541fb0cd2ebf45f1160519587a5b110de27a4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionMedium_blue.obj",
+        "bytes": 67791,
+        "sha256": "c1bf974a452d5ea3997bc7b18492574a04c840b2dd14d4a4c0f2839b0036e1bc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionMedium_green.mtl",
+        "bytes": 554,
+        "sha256": "b1180d2f247847892c0d61c7191020541aff70782367b53cf5f42dab76e031f2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionMedium_green.obj",
+        "bytes": 67794,
+        "sha256": "fe33a2c244acef379af0c7ba2a87caa1402891df5a09ebcc09a90f4594a18220"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionMedium_red.mtl",
+        "bytes": 552,
+        "sha256": "a31ebd99f57c35d7d026a9c73634a7620592b4af48ccbba543fba246f2f7a4c5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionMedium_red.obj",
+        "bytes": 67788,
+        "sha256": "dee5d592a2db66692fec5bb21bbbafb80a9d0d4fba59e5c3609e228224194d3e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionSmall_blue.mtl",
+        "bytes": 553,
+        "sha256": "891d15e8bc509cb0f090070b99c541fb0cd2ebf45f1160519587a5b110de27a4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionSmall_blue.obj",
+        "bytes": 71746,
+        "sha256": "112254cbf9529475c205fea0f0ef35f3f59bdcc47bd40a5a535a5b20542ff17a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionSmall_green.mtl",
+        "bytes": 554,
+        "sha256": "b1180d2f247847892c0d61c7191020541aff70782367b53cf5f42dab76e031f2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionSmall_green.obj",
+        "bytes": 71749,
+        "sha256": "54990d768798faac790dcb084d751a1836fb8cbc60d8d03adc87f833d0b029ab"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionSmall_red.mtl",
+        "bytes": 552,
+        "sha256": "a31ebd99f57c35d7d026a9c73634a7620592b4af48ccbba543fba246f2f7a4c5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/potionSmall_red.obj",
+        "bytes": 71743,
+        "sha256": "8336eff7bbac32a86a467684f5002fd3b92b240a04d255984147e7b7b07a1910"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/pots.mtl",
+        "bytes": 226,
+        "sha256": "309d62ccd8b93693768c993014f8b91c6eddc9aa710b588595692c1dbc0660c9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/pots.obj",
+        "bytes": 256497,
+        "sha256": "d237bf460b8da259c4e492442004327645c6eeb847a854fe7012e1e43cb89409"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/quiver_empty.mtl",
+        "bytes": 394,
+        "sha256": "d98b143c6337f84739caab27ef652337029268699fb902c968f4982b53f9f972"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/quiver_empty.obj",
+        "bytes": 13554,
+        "sha256": "2459ab86d8a9cfa3a5fc7f377d1fb8550634b30cab62a4e9bf285cfd42f378c1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/quiver_full.mtl",
+        "bytes": 562,
+        "sha256": "3a5f55dd56202b4825cdba68528a358cb20e1430a3ab4e5c595cb6bb1fa7ae65"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/quiver_full.obj",
+        "bytes": 32125,
+        "sha256": "e70e139d1d156591b5c0b9cf805265c5ba27c83375600ced4586faa79717f425"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/quiver_half_full.mtl",
+        "bytes": 562,
+        "sha256": "3a5f55dd56202b4825cdba68528a358cb20e1430a3ab4e5c595cb6bb1fa7ae65"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/quiver_half_full.obj",
+        "bytes": 19752,
+        "sha256": "fb5c3ae59326289904bc5886f4d627da7998567e11c0d8d31c93ea04c7d0ad19"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high.obj",
+        "bytes": 19816,
+        "sha256": "8c1dd3d9d82aad48a5a7aac1306a1ff61a7e8d05a598bdf7aecd3b6f58da7657"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high_cornerBoth.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high_cornerBoth.obj",
+        "bytes": 22825,
+        "sha256": "96bf9a2a2ddb328e2a2ac50f0027ff0eb65e0f7c490aaadf110c6f2b2f38981d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high_cornerLeft.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high_cornerLeft.obj",
+        "bytes": 21998,
+        "sha256": "83c0cf26f781cb6316ec17a74d123a0544dedecfdc8e210c597806937c2fc31c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high_cornerRight.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high_cornerRight.obj",
+        "bytes": 22008,
+        "sha256": "f675e13317a25836860ca3632d37ade050fdb95c97a67dca52de456daf6a6d2a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high_railing.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_high_railing.obj",
+        "bytes": 22242,
+        "sha256": "257f1f5bc3c421ae6c05be57519a91225f92738965cf131f1659c8ce227db6e7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low.obj",
+        "bytes": 7715,
+        "sha256": "626ac70cc373e554a8cbcff952085f50287efcbcec5d0782cb7e1350f782d81c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low_cornerBoth.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low_cornerBoth.obj",
+        "bytes": 17745,
+        "sha256": "a028213f38cf814649d02f9401b663f3746e5e9f29e98c6ae894219c6d609ca3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low_cornerLeft.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low_cornerLeft.obj",
+        "bytes": 15333,
+        "sha256": "4e30315bb32ae08c3690c685a8b0eb558de82f1e48d20fffdda7a78c7017888d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low_cornerRight.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low_cornerRight.obj",
+        "bytes": 15352,
+        "sha256": "cb8b549f4c10bd5e8afffb9a932111585a9f96ddf18154e4b5e7cbac6ffa0728"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low_railing.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_low_railing.obj",
+        "bytes": 14798,
+        "sha256": "e1f9d4177cb316accf23f3659480792cb92ab3cb74f2d8ab5cc5cbc5b03cfb42"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium.obj",
+        "bytes": 14724,
+        "sha256": "5e9adb8fdb83fc567c17d3edb953d476e1831d553264c46a1c7ba214ff516722"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium_cornerBoth.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium_cornerBoth.obj",
+        "bytes": 17733,
+        "sha256": "a133759e4908dfe7a7e1c2f50eee3fc10df5c03f8b96daa88d5c1540643eca03"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium_cornerLeft.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium_cornerLeft.obj",
+        "bytes": 16906,
+        "sha256": "a5934e08bf2ad9931eb0c419784c62ae3fce41eab691020d62e7582655e3f4fc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium_cornerRight.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium_cornerRight.obj",
+        "bytes": 16914,
+        "sha256": "dc65a1b9cbedf773d0e7ec9443cef388e644bbfb2162e06b5de41fa19cc33534"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium_railing.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_medium_railing.obj",
+        "bytes": 17146,
+        "sha256": "57342784de31d8a443188b174256316451b629bd7e23a0038e1cad9b5f34f84d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high.obj",
+        "bytes": 9236,
+        "sha256": "06cb91bc6e14ad38ea969c289ad3b787a48817b809d8253898219654af1df03e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_cornerLeft.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_cornerLeft.obj",
+        "bytes": 11344,
+        "sha256": "ca6ac97bb9cd9e1394bb5b7dc45af7cb6cc10e54517dea3b5a680f8ae481e7d3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_cornerRight.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_cornerRight.obj",
+        "bytes": 11353,
+        "sha256": "0c9963ff2251b5d3b4b26de78c904d7b9bd91efd7606feadcd83dc3e222c941b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_long.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_long.obj",
+        "bytes": 12382,
+        "sha256": "4ad903deba4abdd56c4dc897dfe340963f8e22aa26533cf77d6e575a7d4b381a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_railing.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_railing.obj",
+        "bytes": 10466,
+        "sha256": "36d34fb523a0a9de4a235121456c594376552143ea7591aab1655ed6d00998c8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_railing_long.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_high_railing_long.obj",
+        "bytes": 15968,
+        "sha256": "d830b96859d1d832250b3b1e55d5725e749a80a66967e44d69eeef0a0cca411f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low.obj",
+        "bytes": 3215,
+        "sha256": "baae939e09d6e66c59407e73864d0382e3f17d5042e25d4aee2bcc32826cd224"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_cornerLeft.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_cornerLeft.obj",
+        "bytes": 7466,
+        "sha256": "72d1c759676adc18e80b56857a6d6dadcadea814e3b0cd8b6abb439b3bb5f3bd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_cornerRight.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_cornerRight.obj",
+        "bytes": 7481,
+        "sha256": "1961e39c7936d8c397fe6f295cd44840bf09c3edf4d618525b92549eb79848f6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_long.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_long.obj",
+        "bytes": 3968,
+        "sha256": "e535a52c6d53589d5eee0db7db00ae67ae22b91cb3ba5b76f77fceeb3b826cd5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_railing.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_railing.obj",
+        "bytes": 5850,
+        "sha256": "ce443ccfe817e5b69f938f2b3503878b0d3d8dc53eeb686641fde67a5eb7997a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_railing_long.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_low_railing_long.obj",
+        "bytes": 7393,
+        "sha256": "923c9357f63b40278f7275a48a1e28d1aff9d351761e4a7d39e1b214aeeee235"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium.obj",
+        "bytes": 6192,
+        "sha256": "d04922e80b4f5783c7dd430e372cbb2e3ce6324837852202484841b538c07391"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_cornerLeft.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_cornerLeft.obj",
+        "bytes": 8240,
+        "sha256": "df1e1da4713256e207bbd20dab086607dca2d7d2174a2cbcf8af3d5dde58efa8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_cornerRight.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_cornerRight.obj",
+        "bytes": 8246,
+        "sha256": "7a678cba5e8fd382d9c18d297f0e2ee6b79da2e9e768869cf56d99164551b311"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_long.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_long.obj",
+        "bytes": 8489,
+        "sha256": "8079b71a1bc428af772e060a6e08190d31bdc533937e713799b176c5c68f0906"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_railing.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_railing.obj",
+        "bytes": 7392,
+        "sha256": "f08042215f931c5af270f4925650bf8e672f07b65fe34b9c84fbe1e0fbe0f74c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_railing_long.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_small_medium_railing_long.obj",
+        "bytes": 12042,
+        "sha256": "a72308b72f6c1024acbad7cca3d5fbe0d730f8af986da18af97ff69468b024b1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_stairs.mtl",
+        "bytes": 229,
+        "sha256": "7b16d6672ead9d5f017a1fab65af2235e03b6e3d76e88aa8d3becabbe2040dbf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/scaffold_stairs.obj",
+        "bytes": 4741,
+        "sha256": "2a5eaa38067270df3517ceddfbc0fef576803504d6a10bd8cf2efc06c47c372d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/shield_common.mtl",
+        "bytes": 558,
+        "sha256": "52361aa371899bc3d40a4567c9e0bf333d5e853dfb9d9cd8dbe7df9ac035351f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/shield_common.obj",
+        "bytes": 48258,
+        "sha256": "997791ba15fb7a88c0b0aa83d7ca7179f861001fc2f1a2ebc9da3a9433b244f6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/shield_rare.mtl",
+        "bytes": 551,
+        "sha256": "bb423b739c957642b5c87642b5c9f645e8c39df7453a50a96f2675a30d1593b5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/shield_rare.obj",
+        "bytes": 15063,
+        "sha256": "0b059c9a6d90f7eb75c5ae09a33aae57317f4ff9ee18f2806ba8e8c7fa915968"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/shield_uncommon.mtl",
+        "bytes": 394,
+        "sha256": "d98b143c6337f84739caab27ef652337029268699fb902c968f4982b53f9f972"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/shield_uncommon.obj",
+        "bytes": 29796,
+        "sha256": "e284ba2688d932cb01760cc7dbb69f0b28f39f2c0c3a407291f47b48818aec57"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/spellBook.mtl",
+        "bytes": 720,
+        "sha256": "94e6150e4740b8351e9ab7ae4cf02485fd7f43e2d92cd21b5e391b12b59be72a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/spellBook.obj",
+        "bytes": 38977,
+        "sha256": "e0b9707f07d2c3c1939ef8a0a79f7c666e81f9f6fc738f54a0449f28bf228983"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/staff_common.mtl",
+        "bytes": 393,
+        "sha256": "ed33b2dfd54e2a9e471581443eacdfc06ac736835077566b59317f2b0654a6b2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/staff_common.obj",
+        "bytes": 16156,
+        "sha256": "f8b7fc7b5f86234635835c7814fdc7a4b5e9be95c5af1e202b501d3c41274a06"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/staff_rare.mtl",
+        "bytes": 551,
+        "sha256": "bb423b739c957642b5c87642b5c9f645e8c39df7453a50a96f2675a30d1593b5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/staff_rare.obj",
+        "bytes": 52087,
+        "sha256": "238b70485b69e1340e8a3eb211bfa9f82055b748627595b6bff35e74fc41f5a0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/staff_uncommon.mtl",
+        "bytes": 395,
+        "sha256": "720e1a461e003ca79a0e391c36e46eb3c553c2e0b3789239cf792baf91230391"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/staff_uncommon.obj",
+        "bytes": 17915,
+        "sha256": "08e7227ee28ff27fe1444d640af6f679ff03585d98adfd9be4a142889ac175f2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/stairs.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/stairs.obj",
+        "bytes": 38317,
+        "sha256": "d5f5921ffde85789aef6fabf8cc65cb509797b64f45aa92752a64fcff4e72894"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/stairs_wide.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/stairs_wide.obj",
+        "bytes": 59432,
+        "sha256": "b9e33de2edbb8412ef34fae61a5a3e1d22567b1c95bb21adaa619f1d0d8b5e74"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/stool.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/stool.obj",
+        "bytes": 98998,
+        "sha256": "9d7dccda302059e707ee5dd6cac4f9caf4b45f235065c500466081dc58b87525"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/sword_common.mtl",
+        "bytes": 561,
+        "sha256": "9f89349753f27c8048e71d5e99b56db150033d19abc523b079ab98588e45a178"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/sword_common.obj",
+        "bytes": 18757,
+        "sha256": "cde4ec21fee6e89e75f7d46708fb663809b1ebe44e38744956f0504354a53acc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/sword_rare.mtl",
+        "bytes": 715,
+        "sha256": "3bc9a053604e44c88ba93e739f8c175b4de7681a7c6f30808b28cd5b74f57e3c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/sword_rare.obj",
+        "bytes": 49353,
+        "sha256": "db5f0c86f3fa2408e48b30ba1edb367664cd957fd1274c9b252e816c979f8b6c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/sword_uncommon.mtl",
+        "bytes": 558,
+        "sha256": "588441f41bf3a84da65d66f36eacd7e0dbe95d3ab131d6d11fb4ca1e69e3789e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/sword_uncommon.obj",
+        "bytes": 29879,
+        "sha256": "3fb7c35129fb0c918b0e46dfdfd1247252ab8a2e444156cebc28ad6b7e6b49f8"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tableLarge.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tableLarge.obj",
+        "bytes": 98489,
+        "sha256": "c86fffe3d1bb9136583841db59234490c98b16272fea2cfc2578ee2fe0bc1353"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tableMedium.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tableMedium.obj",
+        "bytes": 83291,
+        "sha256": "98fcc0e3d92ed44372ebdff9d8be9ba730504b99a3956c95a797c74880bc887c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tableSmall.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tableSmall.obj",
+        "bytes": 83289,
+        "sha256": "3024a2fb0aa88d349cfa269fb23446f6a55971d964f6146859f3a40949d5454c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickA_large.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickA_large.obj",
+        "bytes": 293551,
+        "sha256": "b4956f1256fdd413ea028371e4241f826f986898db4b93e754c8cd964e598018"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickA_medium.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickA_medium.obj",
+        "bytes": 140337,
+        "sha256": "38c8523f9098b934af4fe7b483113166b3e57e67ea27a6fb790a3a3c3b8dd316"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickA_small.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickA_small.obj",
+        "bytes": 52090,
+        "sha256": "42ae8dc92fbeec14a68e468505e086a8e427b6c3d633e3d965afeddd2d76b98a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_large.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_large.obj",
+        "bytes": 22188,
+        "sha256": "6eb6be5a94739cf102ddeedb6598aae3af462145e4c25d00694df0015b396c5a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_largeCrackedA.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_largeCrackedA.obj",
+        "bytes": 43107,
+        "sha256": "2b158f1fbd52f2332c5def9297b0d9bb0914f45708ace2bf176f6b178ad0463d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_largeCrackedB.mtl",
+        "bytes": 555,
+        "sha256": "ae7574d5af979b3ca3bb8e1193d3a5acd4f1a6302cc821e2ec46fd181ac9c5ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_largeCrackedB.obj",
+        "bytes": 176574,
+        "sha256": "66da1e86ca1f40346aadf5a8391646d2ffc149db243d05ec8775c86eadd917da"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_medium.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_medium.obj",
+        "bytes": 10109,
+        "sha256": "b04ff03a69d99afd818b3dfc6472ee020243e9e8d6e1c95b5aefe54549e9fd5f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_small.mtl",
+        "bytes": 226,
+        "sha256": "1ed9cac11385ab22b9f8fc54f28ce7c28238486afb5d6032502681aa8ebe2901"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileBrickB_small.obj",
+        "bytes": 3122,
+        "sha256": "8f6d68b3e14a2e5a641ec3fb8d62f12416c8ede13c609adc038aa48fee355198"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileSpikes.mtl",
+        "bytes": 557,
+        "sha256": "f93e621e628ff3abe8c6bd45bdfd912da13895df74e9c9aacba4dec0a4cc4952"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileSpikes.obj",
+        "bytes": 27447,
+        "sha256": "aa4fe965b4e22011b7445692622e61e32f8e22132f7a8a01155f512ced5518aa"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileSpikes_large.mtl",
+        "bytes": 557,
+        "sha256": "f93e621e628ff3abe8c6bd45bdfd912da13895df74e9c9aacba4dec0a4cc4952"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileSpikes_large.obj",
+        "bytes": 155270,
+        "sha256": "ed20a2edfd7c115ee565a5b4bb7f0e85110f0acc012fb675d184a631db2d093f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileSpikes_shallow.mtl",
+        "bytes": 557,
+        "sha256": "f93e621e628ff3abe8c6bd45bdfd912da13895df74e9c9aacba4dec0a4cc4952"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/tileSpikes_shallow.obj",
+        "bytes": 27273,
+        "sha256": "37676b9427315e6d0f6163eef0dce8e53f395f83912d2559de85261c4c47fd1a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/torch.mtl",
+        "bytes": 561,
+        "sha256": "9743677a3fdc227f7ec7da29e5769ec219be342a1373412096fa2b0c9beeea30"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/torch.obj",
+        "bytes": 32168,
+        "sha256": "f70c9a2e7699161948cac8cfadcd77f726120dbbc93b105cc91ceb71bb9ae943"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/torchWall.mtl",
+        "bytes": 729,
+        "sha256": "5241816b2ab2430027832f5c13bd51da91c52de97044ab06bccea57e755a46c7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/torchWall.obj",
+        "bytes": 44636,
+        "sha256": "62780f0dec3fc25706afe8f39c2743273612647d4d00c5ba3fcfa7b3325ce7cc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/trapdoor.mtl",
+        "bytes": 393,
+        "sha256": "c6f8e0903f18de68572c899ac5d10bbc3ad275059c726ec40f71429e4d7001ca"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/trapdoor.obj",
+        "bytes": 61949,
+        "sha256": "bb0203b631eea9d8a2f9e455b22a72f6b37ce6e9412acaa94003d5a08c64f2e7"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall.obj",
+        "bytes": 440999,
+        "sha256": "8af69cd6f0bccd26c39b4ca71b708f3670e0664d16266c7b3994dfa5b74566de"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallCorner.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallCorner.obj",
+        "bytes": 495219,
+        "sha256": "c32603764fb10ce347618947fbcac4f81b1a9b485881db405767b64e799e200a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallDecorationA.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallDecorationA.obj",
+        "bytes": 496355,
+        "sha256": "10919421c8e8110254e607da6b9e7e53cf14c984a2103a5394c4ded78401f701"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallDecorationB.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallDecorationB.obj",
+        "bytes": 393353,
+        "sha256": "f8c1bcc2c57052ee78a4960d9b29392bada60a52cb84569c1b0a262a5d538ffa"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallIntersection.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallIntersection.obj",
+        "bytes": 724986,
+        "sha256": "dcdb5cdad9ee495ee6b04b95f208159cc7e69a13755f3668eda7c42fd0546b2b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle.obj",
+        "bytes": 214239,
+        "sha256": "191b6ea7d84869c576167d44d2326339ca26c632cbbfeac25426485ee730fe17"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_broken.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_broken.obj",
+        "bytes": 141669,
+        "sha256": "92c7327529bd728b8d0e453c61ec603cd91545e73151bbd4ff535d3fbb470908"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_corner.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_corner.obj",
+        "bytes": 182674,
+        "sha256": "3c5a3ef54463344f1578339788c8baed05b4960e0115f6de81564fa251bef5d9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_decorationA.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_decorationA.obj",
+        "bytes": 265132,
+        "sha256": "132bb25913268ce7107b73e42132fb4736f801eb367df6e4a702cd095eac592b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_decorationB.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_decorationB.obj",
+        "bytes": 217704,
+        "sha256": "5b7413c68c841c1275da37e278250c84dc94e3cdb1a56fe17aba05335d5e4753"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_door.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_door.obj",
+        "bytes": 332385,
+        "sha256": "93f9e72202632a67b83ee73a87d3a10abe589ae94ee9f470d12cd7adfd03e684"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_split.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_split.obj",
+        "bytes": 364246,
+        "sha256": "ac183faef747dd5d779841aac51523fd9dcbfd09000270c0bb7e2dd885035969"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_window.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_window.obj",
+        "bytes": 336786,
+        "sha256": "9f20c48ebceca955842a182580cad316dcf4c2bb69a9f73589cc7ea7ef9d7bb3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_windowGate.mtl",
+        "bytes": 558,
+        "sha256": "365a05c9a08793c62fe3202444b149fb7d62a5ce4732cafb65ebcfa30acabff9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSingle_windowGate.obj",
+        "bytes": 352713,
+        "sha256": "5b1cc27acb9cdada284b7a523f6d3cb1b87cb9019187f910b343259fe45b2d2d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSplit.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wallSplit.obj",
+        "bytes": 591967,
+        "sha256": "43da4cd7ac6c3f3bfadf96358a59fcabf0053133a344727031c94621b7b809a0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_broken.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_broken.obj",
+        "bytes": 288067,
+        "sha256": "abb8a1fadc6f491262773d949d6124facb7bfb87c8ce688ff8f1adf86401fab9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_door.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_door.obj",
+        "bytes": 687972,
+        "sha256": "f840a5007f0c66f7799957e4619e5f3d7b89f8c6980c24a1be87b35b8b2a1a82"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_end.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_end.obj",
+        "bytes": 334761,
+        "sha256": "12f2cfbf560938b206fee6af207cc3a1ed18a88ed40aff163c4719af0bd49d26"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_end_broken.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_end_broken.obj",
+        "bytes": 274968,
+        "sha256": "a70d960da8f970119b581b49d211baa674d30b45c0086f113575c5ce5a000b43"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_gate.mtl",
+        "bytes": 558,
+        "sha256": "365a05c9a08793c62fe3202444b149fb7d62a5ce4732cafb65ebcfa30acabff9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_gate.obj",
+        "bytes": 112802,
+        "sha256": "fe71476d383efb4f16570295912df8bd5a3a3c48e8a0dc1b26652f61001d89e1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_gateCorner.mtl",
+        "bytes": 558,
+        "sha256": "365a05c9a08793c62fe3202444b149fb7d62a5ce4732cafb65ebcfa30acabff9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_gateCorner.obj",
+        "bytes": 129566,
+        "sha256": "c7e6c7cfddc4c818662382f0fa77e077f6d9d9fb06ab264e0867fbce3f479af0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_gateDoor.mtl",
+        "bytes": 558,
+        "sha256": "365a05c9a08793c62fe3202444b149fb7d62a5ce4732cafb65ebcfa30acabff9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_gateDoor.obj",
+        "bytes": 69029,
+        "sha256": "1341a0500df3ca8566ae5416a6d62958e20fed68f44bb29fac513dad1a620ab2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_window.mtl",
+        "bytes": 394,
+        "sha256": "96f8fd2cb0f990382e5053778c2deb91c6d3cce502ffcce5de28ac0ef1cad5b6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_window.obj",
+        "bytes": 694676,
+        "sha256": "491ee44907a2a8573bd393b60626b94eccf0d5bbab8d6ffc5c794e3f7eb2c6e2"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_windowGate.mtl",
+        "bytes": 558,
+        "sha256": "365a05c9a08793c62fe3202444b149fb7d62a5ce4732cafb65ebcfa30acabff9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/wall_windowGate.obj",
+        "bytes": 710617,
+        "sha256": "be2526823ed4ffccbf006c27b75d7683123120b41d3701d6a5b0ad3a357aacd0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/weaponRack.mtl",
+        "bytes": 230,
+        "sha256": "6c221b63c76f4b7f1f93d7dcba32ec1135f1908af7d98ae340a943a146890bdb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Models/obj/weaponRack.obj",
+        "bytes": 70323,
+        "sha256": "8a9e3150fb75a6cbcd12e03ee7a7c26f722288aaed965b7548fea2916a17c489"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Overview.png",
+        "bytes": 2256978,
+        "sha256": "cdc1e3c50da6ca9ffa468623c8a7f91a65d472416ec4747ba602d26dbfc10d4e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Samples/Sample1.png",
+        "bytes": 747773,
+        "sha256": "5459d32261324882cd9bf052c89a1914d87824b72fead0c3789429fdeaf2e4b4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Samples/Sample2.png",
+        "bytes": 1132857,
+        "sha256": "effb44312a5f70ee5863a836db6f2cca745775543f74d5373c0c763022f37627"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/Samples/Sample3.png",
+        "bytes": 818218,
+        "sha256": "e8dee650f860fd086d002ca291f9eec3a0becfeb6005e395de2b20f2947b5769"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon/sha256-manifest.json",
+        "bytes": 94361,
+        "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 29815140,
-    "version": "c8480472e7b67c9c"
+    "bytes": 96347266,
+    "version": "779c443250cce91c"
   }
 };

@@ -1,0 +1,87 @@
+import { animationChoices } from './animation-options.js';
+export const faces=[
+  {id:'mage',label:'Face 1',file:'mageHeadA.glb'},
+  {id:'rogue',label:'Face 2',file:'rogueHeadA.glb'},
+];
+export function faceForType(type) {
+  return type==='skelly'?'skelly':type==='female'?'mage':'rogue';
+}
+export const hairs=[
+  {id:'none',label:'No hair'},
+  {id:'short',label:'Short',file:'knightHeadA.glb'},
+  {id:'swept',label:'Swept',file:'rogueHeadA.glb'},
+  {id:'long',label:'Long',file:'mageHeadA.glb'}
+];
+export const facialHairs=[
+  {id:'none',label:'Clean shaven'},
+  {id:'moustache',label:'Moustache'},
+  {id:'goatee',label:'Goatee'},
+  {id:'beard',label:'Full beard'}
+];
+export const eyebrows=[
+  {id:'natural',label:'Natural'},
+  {id:'bold',label:'Bold'},
+  {id:'angled',label:'Angled'},
+  {id:'none',label:'None'}
+];
+export const skinColours=[
+  {id:'porcelain',label:'Porcelain',colour:0xf8d9c7},
+  {id:'fair',label:'Fair',colour:0xf1bf9c},
+  {id:'peach',label:'Peach',colour:0xe9aa88},
+  {id:'warm',label:'Warm',colour:0xd99b70},
+  {id:'olive',label:'Olive',colour:0xc39a70},
+  {id:'tan',label:'Tan',colour:0xb97850},
+  {id:'caramel',label:'Caramel',colour:0xab704d},
+  {id:'brown',label:'Brown',colour:0x925638},
+  {id:'umber',label:'Umber',colour:0x78472f},
+  {id:'deep',label:'Deep',colour:0x633d30},
+  {id:'espresso',label:'Espresso',colour:0x44291f},
+  {id:'cool',label:'Cool',colour:0xd7adab}
+];
+export const hairColours=[
+  {id:'black',label:'Black',colour:0x29272b},
+  {id:'brown',label:'Brown',colour:0x684431},
+  {id:'auburn',label:'Auburn',colour:0xa75735},
+  {id:'blond',label:'Blond',colour:0xd5a45e},
+  {id:'silver',label:'Silver',colour:0xaeb8bb}
+];
+export const outfitColours=[
+  {id:'original',label:'Original',colour:null},
+  {id:'crimson',label:'Crimson',colour:0xb83f50},
+  {id:'azure',label:'Azure',colour:0x367dbd},
+  {id:'forest',label:'Forest',colour:0x32845a},
+  {id:'violet',label:'Violet',colour:0x7952b5},
+  {id:'gold',label:'Gold',colour:0xd39a32},
+  {id:'slate',label:'Slate',colour:0x64778d}
+];
+export const boneColours=[
+  {id:'ivory',label:'Ivory',colour:0xe7d8b8},
+  {id:'chalk',label:'Chalk',colour:0xe5e8e4},
+  {id:'frost',label:'Frost',colour:0xa8d9e7},
+  {id:'ashen',label:'Ashen',colour:0x85898f}
+];
+export const eyeColours=[
+  {id:'ice',label:'Ice blue',colour:0x39c8ff},
+  {id:'green',label:'Green',colour:0x72ff22},
+  {id:'violet',label:'Violet',colour:0xb669ff},
+  {id:'amber',label:'Amber',colour:0xffa52f}
+];
+export const bodyTypes=[
+  {id:'male',label:'Male'},
+  {id:'female',label:'Female'},
+  {id:'skelly',label:'Skelly'}
+];
+
+export function withAppearanceDefaults(choice={}) {
+  const legacy={Rowan:'mage',Mira:'rogue',Alden:'knight',Bran:'barbarian',Finn:'rogue',Ash:'skelly',Jack:'skelly',Witch:'mage'};
+  const face=choice.face||legacy[choice.person]||'mage';
+  const type=choice.type||(['skelly','jack','witch'].includes(face)?'skelly':choice.person==='Mira'?'female':'male');
+  return {
+    classId:'Mage',skinId:'Mage',hair:type==='female'?'long':'short',
+    facialHair:'none',eyebrows:'natural',skinColour:'fair',hairColour:'brown',
+    boneColour:'ivory',eyeColour:'ice',outfitColour:'original',showHat:true,...choice,type,
+    face:type==='skelly'?'skelly':face==='knight'?'rogue':
+      faces.some(f=>f.id===face)?face:faceForType(type),
+    animations:animationChoices(choice.animations)
+  };
+}
