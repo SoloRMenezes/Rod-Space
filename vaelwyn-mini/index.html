@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-B7_HMIux.js"></script>
+  <script type="module" crossorigin src="./assets/game-BAT6NPD3.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/appearance-VMNRv5L6.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-Duwx80Wb.css">
+  <link rel="stylesheet" crossorigin href="./assets/game-DWmRpfzA.css">
 </head>
 <body>
   <main id="game">
@@ -54,18 +55,23 @@
       <button id="mouse-lock-hint" hidden>Click to lock mouse · F for third person</button>
       <button id="admin-hud" type="button" title="Admin commands (−)">Admin</button>
       <div id="touch-controls" hidden aria-label="Touch controls">
-        <div class="touch-stick" aria-label="Movement joystick"><i></i></div>
+        <div class="touch-stick" aria-label="Movement joystick"><i></i>
+          <div class="touch-arrows">
+            <button type="button" data-direction="up" aria-label="Move forward">▲</button>
+            <button type="button" data-direction="left" aria-label="Move left">◀</button>
+            <button type="button" data-direction="down" aria-label="Move backward">▼</button>
+            <button type="button" data-direction="right" aria-label="Move right">▶</button>
+          </div>
+        </div>
         <div class="touch-actions">
           <button type="button" data-action="jump">Jump</button>
-          <button type="button" data-action="dash">Dash</button>
-          <button type="button" data-action="run" aria-pressed="false">Run</button>
-          <button type="button" data-action="use">Use</button>
+          <button type="button" data-action="dashRun" aria-label="Tap to dash, hold to run" aria-pressed="false">Dash / Run</button>
           <button type="button" data-action="inventory">Bag</button>
           <button type="button" data-action="grimoire">Spells</button>
         </div>
         <div class="touch-utilities">
-          <button type="button" data-action="camera">View</button>
-          <button type="button" data-action="pause">Pause</button>
+          <button type="button" data-action="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+          <button type="button" data-action="lock" aria-label="Lock aim to center" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
         </div>
       </div>
       <div id="prompt"></div><div id="toast" role="status"></div>
@@ -90,9 +96,10 @@
             <label class="held-model-control"><span data-i18n="Held model">Held model</span>
               <select id="held-model"><option value="" data-i18n="None">None</option></select>
             </label>
+            <div class="crafting"><div><h3 data-i18n="Crafting">Crafting</h3><span data-i18n="Coming later">Coming later</span></div><div class="craft-grid"><i></i><i></i><i></i><i></i></div></div>
           </div>
           <div class="storage-panel">
-            <div class="crafting"><div><h3 data-i18n="Crafting">Crafting</h3><span data-i18n="Coming later">Coming later</span></div><div class="craft-grid"><i></i><i></i><i></i><i></i></div></div>
+            <div class="relic-space"><h3>Relics</h3><span>Reserved for later</span></div>
             <h3 data-i18n="Backpack">Backpack</h3><div id="backpack" class="slot-grid"></div>
             <h3 data-i18n="Hotbar">Hotbar</h3><div id="inventory-hotbar" class="slot-grid"></div>
           </div>
@@ -119,6 +126,7 @@
           <label><span data-i18n="Shadows">Shadows</span><input id="setting-shadows" type="checkbox"></label>
           <label><span data-i18n="Left shoulder (Ctrl lock)">Left shoulder (Ctrl lock)</span><input id="setting-left-shoulder" type="checkbox"></label>
           <label><span data-i18n="Invert Y">Invert Y</span><input id="setting-invert" type="checkbox"></label>
+          <label class="touch-setting"><span>Movement controls</span><select id="setting-touch-layout"><option value="joystick">Joystick</option><option value="arrows">Directional arrows</option></select></label>
           <label><span data-i18n="Language">Language</span><select id="setting-language">
             <option value="en">English</option><option value="pt">Português</option>
             <option value="ja">日本語</option><option value="kana">にほんご（かなのみ）</option>

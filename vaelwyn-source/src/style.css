@@ -776,20 +776,44 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 }
 #customizer #hat-toggle{top:0;right:0;z-index:1}
 
+
+#inventory{background:transparent;backdrop-filter:none}
+#skin-preview{background:transparent;border-color:transparent}
+.equipment-panel .crafting{margin-top:12px}
+.relic-space{min-height:64px;border:1px dashed #75866a88;border-radius:4px;padding:8px 10px;margin-bottom:12px}
+.relic-space h3{margin:0}
+.relic-space span{font-size:11px;color:#b9c3aa}
+.abilities button.selected-spell{outline:2px solid #f1d594;outline-offset:1px;background:#51492f}
+.touch-setting{display:none!important}
+.touch-device .touch-setting{display:flex!important}
 #touch-controls{position:absolute;inset:0;pointer-events:none;touch-action:none}
 .touch-stick,.touch-actions,.touch-utilities{position:absolute;pointer-events:auto}
 .touch-stick{
-  left:max(16px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 48px);
+  left:max(16px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px);
   width:clamp(94px,27vh,145px);aspect-ratio:1;border:1px solid #d5ba7999;border-radius:50%;
-  background:#24372c70;display:grid;place-items:center;touch-action:none;
+  background:#24372c70;display:grid;place-items:center;touch-action:none;opacity:.38;transition:opacity .15s;
 }
+.touch-stick.active{opacity:1}
 .touch-stick i{width:42%;aspect-ratio:1;border-radius:50%;background:#c9b276a8;border:1px solid #f1d99d;pointer-events:none}
+.touch-arrows{display:none}
+.touch-stick[data-layout=arrows]{border:0;background:none;border-radius:0}
+.touch-stick[data-layout=arrows] i{display:none}
+.touch-stick[data-layout=arrows] .touch-arrows{display:grid;width:100%;height:100%;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px}
+.touch-arrows [data-direction=up]{grid-area:1/2}
+.touch-arrows [data-direction=left]{grid-area:2/1}
+.touch-arrows [data-direction=down]{grid-area:3/2}
+.touch-arrows [data-direction=right]{grid-area:2/3}
 .touch-actions{right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 48px);
-  display:grid;grid-template-columns:repeat(3,clamp(44px,11vh,58px));gap:5px}
-.touch-utilities{right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:5px}
+  display:grid;grid-template-columns:repeat(2,clamp(48px,12vh,68px));gap:5px}
+.touch-utilities{inset: max(8px,env(safe-area-inset-top)) 0 auto;pointer-events:none}
 #touch-controls button{min-width:44px;min-height:44px;padding:3px;background:#24372ddd;color:#f5efdc;
-  border:1px solid #c8ae72;border-radius:6px;font-size:12px;touch-action:manipulation}
+  border:1px solid #c8ae72;border-radius:6px;font-size:12px;touch-action:none;pointer-events:auto}
+#touch-controls .touch-arrows button{min-width:0;min-height:0}
 #touch-controls button:active,#touch-controls button[aria-pressed=true]{background:#665c39;color:#fff0c8}
+#touch-controls .touch-utilities button{position:absolute;top:0;width:44px;height:44px}
+.touch-utilities [data-action=pause]{left:50%;transform:translateX(-50%)}
+.touch-utilities [data-action=lock]{right:max(12px,env(safe-area-inset-right))}
+.touch-utilities svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .touch-device #mouse-lock-hint,.touch-device #admin-hud{display:none!important}
 .touch-device #aim-reticle{display:block!important;pointer-events:none}
 .touch-device #hotbar{pointer-events:auto;bottom:max(4px,env(safe-area-inset-bottom))}
@@ -802,36 +826,58 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 .touch-device .abilities button b{display:none}
 .touch-device .map-wrap{top:64px;right:max(12px,env(safe-area-inset-right));width:76px;height:76px}
 .touch-device #prompt{bottom:30%;font-size:12px}
-@media (pointer:coarse) and (orientation:portrait){
-  .touch-actions{grid-template-columns:repeat(2,44px)}
+@media (orientation:portrait){
   .touch-device #hotbar{bottom:4px;left:auto;right:5px;transform:none}
   .touch-device #hotbar .item-slot{width:23px}
 }
-@media (pointer:coarse) and (orientation:landscape) and (max-height:430px){
-  .touch-stick,.touch-actions{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 38px)}
+@media (orientation:landscape) and (max-height:500px){
+  .touch-stick{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 62px);width:clamp(86px,26vh,130px)}
+  .touch-actions{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 38px)}
   .touch-device .map-wrap{width:58px;height:58px;top:58px}
   .touch-device #hotbar .item-slot{height:30px;width:27px}
-}
-.touch-stick{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
-@media (pointer:coarse) and (orientation:landscape) and (max-height:500px){
-  .touch-stick{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 62px)}
-  .touch-actions{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 38px)}
   .touch-device #inventory{padding:8px}
-  .touch-device .inventory-panel{padding:10px 12px}
+  .touch-device .inventory-panel{padding:10px 12px;width:min(780px,100%)}
   .touch-device .inventory-panel header{padding-bottom:5px;margin-bottom:8px}
-  .touch-device .inventory-body{grid-template-columns:minmax(145px,26%) minmax(0,1fr);gap:10px}
+  .touch-device .inventory-body{grid-template-columns:minmax(155px,28%) minmax(0,1fr);gap:10px}
   .touch-device .equipment-panel{border-right:1px solid #a68e6044;border-bottom:0;padding:0 8px 0 0}
   .touch-device #skin-preview{height:110px;max-width:none}
   .touch-device .slot-grid{gap:3px;margin-bottom:8px}
-  .touch-device #customizer .customizer-panel{padding:8px 14px;gap:6px}
-  .touch-device #customizer .catalogue-header{grid-template-columns:minmax(0,1fr) minmax(140px,30%);padding-bottom:4px}
+  .touch-device .relic-space{min-height:38px;margin-bottom:6px;padding:4px 8px}
+  .touch-device #customizer{padding:6px}
+  .touch-device #customizer .customizer-panel{padding:8px 12px;gap:6px;max-height:100%;overflow:auto}
+  .touch-device #customizer .catalogue-header{grid-template-columns:minmax(0,1fr) minmax(130px,30%);padding-bottom:4px}
   .touch-device #customizer-title{font-size:24px}
-  .touch-device #customizer .customizer-body{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);grid-template-rows:minmax(0,1fr)}
-  .touch-device #customizer .catalogue-stage{width:auto}
-  .touch-device #customizer .catalogue-sidebar{max-height:none;padding:8px}
+  .touch-device #customizer .customizer-body{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);grid-template-rows:minmax(0,1fr);min-height:0;flex:1}
+  .touch-device #customizer .catalogue-stage{width:auto;min-height:0}
+  .touch-device #customizer .catalogue-sidebar{max-height:100%;min-height:0;overflow:auto;padding:8px}
   .touch-device #customizer .stage-caption{padding:3px 4px}
   .touch-device #customizer .outfit-colours{margin-top:4px;padding-top:4px}
-  .touch-device #customizer .customizer-panel footer{padding-top:4px}
+  .touch-device #customizer .customizer-panel footer{padding-top:4px;flex:none}
   .touch-device #grimoire{max-height:calc(100% - 12px)}
   .touch-device .grimoire-book{min-height:0}
+}
+.touch-device .setting-list .touch-setting{display:grid!important}
+@media (orientation:landscape) and (max-height:500px){
+  .touch-device .inventory-panel h3{margin-bottom:4px;font-size:15px}
+  .touch-device .inventory-panel h2{font-size:24px}
+  .touch-device .gear-column{gap:2px}
+  .touch-device .gear-column .item-slot{width:32px;height:32px}
+  .touch-device .gear-column .item-slot img{width:18px;height:18px}
+  .touch-device .slot-label{font-size:7px}
+  .touch-device .equipment-view{gap:2px}
+  .touch-device #gear-stats{margin-top:4px;line-height:1.2}
+  .touch-device .held-model-control{margin-top:4px;font-size:11px;gap:3px}
+  .touch-device .held-model-control select{padding:3px}
+  .touch-device .equipment-panel .crafting{margin:5px 0 0;padding:4px 6px}
+  .touch-device .craft-grid{grid-template-columns:repeat(2,12px);gap:2px}
+  .touch-device .craft-grid i{height:12px}
+  .touch-device .storage-panel .slot-grid{grid-template-columns:repeat(9,minmax(0,34px))}
+  .touch-device .storage-panel .item-slot img{width:20px;height:20px}
+  .touch-device .inventory-panel footer{padding-top:4px;font-size:9px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .touch-device #customizer .catalogue-stage{overflow:auto;scrollbar-width:thin}
+  .touch-device #customizer .preview-frame{flex:1 0 115px;min-height:115px}
+  .touch-device #customizer .stage-caption{flex:none}
+  .touch-device #customizer .outfit-colours,.touch-device #customizer .animation-control{flex:none}
 }

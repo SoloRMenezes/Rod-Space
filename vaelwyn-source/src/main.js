@@ -22,6 +22,7 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe, ridgeRadius, roadRoutes } from './world.js';
 import { Inventory, itemIcon, itemInfo } from './inventory.js';
 import { setHeldModel } from './held-model.js';
+import { gearCatalog } from './gear-catalog.js';
 import { settings, bindSettings } from './settings.js';
 import { t, preventOrphan } from './locale.js';
 import { createGrimoire } from './grimoire.js';
@@ -129,7 +130,7 @@ const dashEffects=createDashEffects(scene,groundY);
 let yaw=-.22,pitch=.1,vertical=0,jumpY=0,grounded=true;
 let facingTarget=yaw+Math.PI;
 let health=100,mana=100,castTime=0,damageCooldown=0;
-let barrierTime=0,lanternTime=0;
+let barrierTime=0,lanternTime=0,selectedSpell=null,attackCooldown=0;
 const position=new THREE.Vector3(-1,0,23);
 const keys=new Set();
 const hostiles=[], effects=[];
@@ -200,7 +201,7 @@ function updateVillageNpcs(dt) {
 function nearbyVillager() {
   if(!world)return null;
   camera.updateMatrixWorld();
-  aimRay.setFromCamera(mouseLocked||touchControls.enabled?new THREE.Vector2(0,0):cursorAim,camera);
+  aimRay.setFromCamera(mouseLocked||touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
   return targetVillager(villageNpcs,position,aimRay.ray,groundY);
 }
 function talkToVillager() {
@@ -667,7 +668,7 @@ function getBlinkAim() {
     };
   }
   camera.updateMatrixWorld();
-  aimRay.setFromCamera(mouseLocked || touchControls.enabled ? new THREE.Vector2(0,0) : cursorAim,camera);
+  aimRay.setFromCamera(mouseLocked || touchControls.aimLocked ? new THREE.Vector2(0,0) : cursorAim,camera);
   world.floor.updateWorldMatrix(true,true);
   const hit=aimRay.intersectObject(world.floor,true)[0];
   if(hit) {
@@ -712,6 +713,7 @@ function castSpell(name) {
   return true;
 }
 function updatePulse(dt) {
+  attackCooldown=Math.max(0,attackCooldown-dt);
   castTime=Math.max(0,castTime-dt);
   barrierTime=Math.max(0,barrierTime-dt);
   lanternTime=Math.max(0,lanternTime-dt);
@@ -811,6 +813,8 @@ function resetJourney() {
   lootedCaches.clear();
   position.set(-1,groundY(-1,23),23);yaw=-.22;facingTarget=yaw+Math.PI;player.rotation.y=facingTarget;pitch=.1;health=mana=100;
   dayPhase=.25;wasNight=false;respawnTimer=0;lastRegion=null;eliteTimer=2;
+  selectedSpell=null;attackCooldown=0;
+  for(const button of spellButtons){button.classList.remove('selected-spell');button.setAttribute('aria-pressed','false');}
   barrierTime=lanternTime=castTime=0;deathTime=null;castHeldKey=null;
   jumpY=vertical=0;grounded=true;dashTime=0;dashEffects.clear();player.position.copy(position);save();
 }
@@ -991,12 +995,23 @@ const saveSelector=createSaveSelector({
   }
 });
 $('play').addEventListener('click',()=>saveSelector.show());
-spellButtons.forEach(button=>button.addEventListener('click',()=>castSpell(button.dataset.spell)));
+function selectSpell(name) {
+  selectedSpell=selectedSpell===name?null:name;
+  for(const button of spellButtons) {
+    const selected=button.dataset.spell===selectedSpell;
+    button.classList.toggle('selected-spell',selected);
+    button.setAttribute('aria-pressed',String(selected));
+  }
+}
+spellButtons.forEach(button=>{
+  button.setAttribute('aria-pressed','false');
+  button.addEventListener('click',()=>selectSpell(button.dataset.spell));
+});
 $('close-inventory').addEventListener('click',closeInventory);
 function nearbyCampCache() {
   if(!world)return null;
   camera.updateMatrixWorld();
-  aimRay.setFromCamera(mouseLocked||touchControls.enabled?new THREE.Vector2(0,0):cursorAim,camera);
+  aimRay.setFromCamera(mouseLocked||touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
   return targetedCampCache(campCaches,lootedCaches,position,aimRay.ray,groundY);
 }
 function searchCampCache() {
@@ -1013,7 +1028,7 @@ function searchCampCache() {
 function updateCampPrompt() {
   const prompt=$('prompt'),active=playing && !paused && !entry && !inventory.open && !grimoire.open && !talkingNpc;
   const npc=active?nearbyVillager():null,cache=active && !npc?nearbyCampCache():null;
-  const use=touchControls.enabled?'Use':'Right-click';
+  const use=touchControls.enabled?'Tap':'Click';
   prompt.textContent=npc?use+' · Talk to '+npc.def.name:cache?use+' · Search supplies':'';
   prompt.classList.toggle('visible',!!(npc||cache));
 }
@@ -1151,7 +1166,7 @@ document.addEventListener('keydown',e=>{
   if(/^Digit[1-9]$/.test(e.code))inventory.select(Number(e.code.slice(5))-1);
 });
 function triggerDash() {
-  if(!playing || paused || inventory.open || grimoire.open || admin.open || deathTime!==null || dashCooldown>0)return;
+  if(!playing || paused || inventory.open || grimoire.open || admin.open || admin.flight || deathTime!==null || dashCooldown>0)return;
   let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)+touchControls.vector.forward;
   let side=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+touchControls.vector.side;
   if(!f && !side)f=1;
@@ -1221,17 +1236,49 @@ document.querySelector('#grimoire').addEventListener('close',()=>{
   if(firstPerson)requestMouse();
 });
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+function worldAction() {
+  if(!playing || paused || entry || inventory.open || grimoire.open || admin.open || talkingNpc || deathTime!==null)return;
+  if(selectedSpell){castSpell(selectedSpell);return;}
+  if(talkToVillager() || searchCampCache())return;
+  attackTarget();
+}
+function attackTarget() {
+  if(attackCooldown>0)return;
+  const kind=gearCatalog.find(e=>e.id===inventory.state.heldModel)?.kind;
+  if(!['axe','dagger','fistweapon','halberd','hammer','spear','sword','bow','staff','wand'].includes(kind))return;
+  camera.updateMatrixWorld();
+  aimRay.setFromCamera(mouseLocked || touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
+  let nearest=null,best=Infinity;
+  for(const h of hostiles) {
+    const p=h.root.position, distance=Math.hypot(p.x-position.x,p.z-position.z);
+    const reach=kind==='bow'?12:3.2;
+    if(distance>reach)continue;
+    tmp.copy(p);tmp.y+=1;
+    const along=tmp.clone().sub(aimRay.ray.origin).dot(aimRay.ray.direction);
+    if(along<0 || along>=best || aimRay.ray.distanceToPoint(tmp)>(h.elite?1.5:.85))continue;
+    nearest=h;best=along;
+  }
+  attackCooldown=.45;
+  if(!nearest)return;
+  nearest.health=Math.max(0,nearest.health-15);nearest.stun=.25;
+  if(nearest.health===0) {
+    const index=hostiles.indexOf(nearest);
+    dissolve(nearest,0x9fffe8);removeHostile(nearest,true);hostiles.splice(index,1);
+  } else spellBurst(nearest.root.position,0xf5c181);
+}
+renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 renderer.domElement.addEventListener('mousedown',e=>{
-  if(e.button!==2 || !playing || paused || entry || inventory.open || grimoire.open)return;
-  e.preventDefault();
-  if(!mouseLocked)updateCursorAim(e);
-  if(!talkToVillager())searchCampCache();
+  if(e.button===2 && !touchControls.enabled) {
+    e.preventDefault();if(!mouseLocked)updateCursorAim(e);
+    if(!talkToVillager())searchCampCache();
+  } else if(e.button===0 && mouseLocked)worldAction();
 });
+let lookStartX=0,lookStartY=0,lookMoved=false;
 renderer.domElement.addEventListener('pointerdown',e=>{
-  if(!playing || paused || inventory.open || mouseLocked || firstPerson && !touchControls.enabled)return;
+  if(!playing || paused || inventory.open || grimoire.open || admin.open || mouseLocked || firstPerson && !touchControls.enabled)return;
+  if(e.button!==0 || lookPointer!==null)return;
   updateCursorAim(e);
-  if(e.pointerType==='mouse' && e.button!==0)return;
-  lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
+  lookPointer=e.pointerId;lookStartX=lastLookX=e.clientX;lookStartY=lastLookY=e.clientY;lookMoved=false;
   renderer.domElement.setPointerCapture(e.pointerId);
 });
 function updateCursorAim(e) {
@@ -1243,6 +1290,7 @@ function updateCursorAim(e) {
 renderer.domElement.addEventListener('pointermove',e=>{
   if(!mouseLocked)updateCursorAim(e);
   if(mouseLocked || e.pointerId!==lookPointer || !playing || paused || inventory.open)return;
+  if(Math.hypot(e.clientX-lookStartX,e.clientY-lookStartY)>9)lookMoved=true;
   const gain=e.pointerType==='touch'?1.7:1;
   look((e.clientX-lastLookX)*gain,(e.clientY-lastLookY)*gain);
   lastLookX=e.clientX;lastLookY=e.clientY;
@@ -1251,7 +1299,13 @@ document.addEventListener('mousemove',e=>{
   if(!nativeMouse && mouseLocked && playing && !paused && !inventory.open)look(e.movementX,e.movementY);
 });
 for(const event of ['pointerup','pointercancel','lostpointercapture']) {
-  renderer.domElement.addEventListener(event,e=>{if(e.pointerId===lookPointer)lookPointer=null;});
+  renderer.domElement.addEventListener(event,e=>{
+    if(e.pointerId!==lookPointer)return;
+    if(event==='pointerup' && !lookMoved && Math.hypot(e.clientX-lookStartX,e.clientY-lookStartY)<=9) {
+      updateCursorAim(e);worldAction();
+    }
+    lookPointer=null;
+  });
 }
 document.addEventListener('wheel',e=>{
   if((mouseLocked || e.target===renderer.domElement) && playing && !paused && !inventory.open) {
@@ -1392,12 +1446,11 @@ const touchControls=createTouchControls(action=>{
   if(!playing || paused || entry || inventory.open || grimoire.open || admin.open || talkingNpc)return;
   if(action==='jump' && grounded){vertical=6.2;grounded=false;}
   if(action==='dash')triggerDash();
-  if(action==='use' && !talkToVillager() && !searchCampCache())toast('Nothing in reach.');
   if(action==='inventory')openInventory();
   if(action==='grimoire'){touchControls.reset();grimoire.show();}
-  if(action==='camera')setZoom(firstPerson?lastThirdZoom:0);
   if(action==='pause')pause();
-});
+},settings.touchLayout);
+$('setting-touch-layout').addEventListener('change',()=>touchControls.setLayout(settings.touchLayout));
 document.getElementById('hotbar').addEventListener('click',e=>{
   if(!touchControls.enabled)return;
   const button=e.target.closest('.item-slot');

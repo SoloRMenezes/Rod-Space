@@ -1,14 +1,22 @@
-export function createTouchControls(onAction) {
+export function createTouchControls(onAction,layout='joystick') {
   const coarse=matchMedia('(pointer:coarse)');
   const root=document.getElementById('touch-controls');
   const stick=root.querySelector('.touch-stick');
   const knob=stick.querySelector('i');
-  const run=root.querySelector('[data-action="run"]');
-  const vector={forward:0,side:0};
-  let pointer=null,running=false,enabled=false;
+  const arrows=stick.querySelector('.touch-arrows');
+  const dash=root.querySelector('[data-action="dashRun"]');
+  const lock=root.querySelector('[data-action="lock"]');
+  const vector={forward:0,side:0},directions=new Map();
+  let pointer=null,running=false,enabled=false,aimLocked=false,dashPointer=null,holdTimer;
   function reset() {
     pointer=null;vector.forward=vector.side=0;knob.style.transform='';
-    running=false;run.setAttribute('aria-pressed','false');
+    directions.clear();stick.classList.remove('active');
+    clearTimeout(holdTimer);dashPointer=null;running=false;dash.setAttribute('aria-pressed','false');
+  }
+  function setLayout(value) {
+    reset();layout=value==='arrows'?'arrows':'joystick';
+    stick.dataset.layout=layout;
+    stick.setAttribute('aria-label',layout==='arrows'?'Directional movement':'Movement joystick');
   }
   function updateDevice() {
     enabled=coarse.matches || navigator.maxTouchPoints>0 && matchMedia('(any-pointer:coarse)').matches;
@@ -28,23 +36,52 @@ export function createTouchControls(onAction) {
     knob.style.transform='translate('+x+'px,'+y+'px)';
   }
   stick.addEventListener('pointerdown',e=>{
-    if(pointer!==null)return;
-    e.preventDefault();pointer=e.pointerId;stick.setPointerCapture(pointer);move(e);
+    if(layout!=='joystick' || pointer!==null)return;
+    e.preventDefault();pointer=e.pointerId;stick.setPointerCapture(pointer);
+    stick.classList.add('active');move(e);
   });
   stick.addEventListener('pointermove',move);
+  function updateDirections() {
+    let x=0,y=0;
+    for(const direction of directions.values()) {
+      x+=direction==='right'?1:direction==='left'?-1:0;
+      y+=direction==='up'?1:direction==='down'?-1:0;
+    }
+    const length=Math.max(1,Math.hypot(x,y));
+    vector.side=x/length;vector.forward=y/length;
+    stick.classList.toggle('active',directions.size>0);
+  }
+  for(const button of arrows.querySelectorAll('button')) {
+    button.addEventListener('pointerdown',e=>{
+      e.preventDefault();button.setPointerCapture(e.pointerId);
+      directions.set(e.pointerId,button.dataset.direction);updateDirections();
+    });
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,e=>{
+      directions.delete(e.pointerId);updateDirections();
+    });
+  }
   for(const type of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(type,e=>{
-    if(e.pointerId===pointer){pointer=null;vector.forward=vector.side=0;knob.style.transform='';}
+    if(e.pointerId===pointer){pointer=null;vector.forward=vector.side=0;knob.style.transform='';stick.classList.remove('active');}
+  });
+  dash.addEventListener('pointerdown',e=>{
+    if(dashPointer!==null)return;
+    e.preventDefault();dashPointer=e.pointerId;dash.setPointerCapture(e.pointerId);
+    onAction('dash');
+    holdTimer=setTimeout(()=>{running=true;dash.setAttribute('aria-pressed','true');},220);
+  });
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])dash.addEventListener(type,e=>{
+    if(e.pointerId!==dashPointer)return;
+    clearTimeout(holdTimer);dashPointer=null;running=false;dash.setAttribute('aria-pressed','false');
   });
   for(const button of root.querySelectorAll('[data-action]')) {
+    if(button===dash)continue;
     button.addEventListener('click',()=>{
-      const action=button.dataset.action;
-      if(action==='run') {
-        running=!running;button.setAttribute('aria-pressed',String(running));
-      } else onAction(action);
+      if(button===lock){aimLocked=!aimLocked;lock.setAttribute('aria-pressed',String(aimLocked));return;}
+      onAction(button.dataset.action);
     });
   }
   coarse.addEventListener('change',updateDevice);
   window.addEventListener('blur',reset);
-  updateDevice();
-  return {vector,reset,get enabled(){return enabled;},get running(){return running;}};
+  setLayout(layout);updateDevice();
+  return {vector,reset,setLayout,get enabled(){return enabled;},get running(){return running;},get aimLocked(){return aimLocked;}};
 }
