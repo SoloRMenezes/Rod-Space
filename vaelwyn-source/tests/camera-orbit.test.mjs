@@ -10,7 +10,7 @@ test('vertical orbit reaches near overhead and low angles',()=>{
   assert.ok(low.height<0);
   assert.ok(high.height>7);
   assert.ok(high.horizontal<.5);
-  assert.ok(low.horizontal>=2.2);
+  assert.equal(low.horizontal,6.2);
   assert.ok(high.ahead<.2);
   assert.ok(high.horizontal<orbitOffset(6.2,.1).horizontal);
 });

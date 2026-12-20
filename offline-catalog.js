@@ -16505,9 +16505,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "853b2677cf679a8a79500cc7b7a585f3e1528d436d7cda7558df8082f8e6aaa6"
       },
       {
-        "path": "vaelwyn-mini/assets/game-lxDqqHS3.js",
-        "bytes": 108339,
-        "sha256": "a29346aab4a7c2d72675dbab1792bbae697ad02f522be9d80fa82e1c8cf34c48"
+        "path": "vaelwyn-mini/assets/game-FOi3jrdv.js",
+        "bytes": 108351,
+        "sha256": "efe0668fb8d2ea3ce5d72e1a06718adb021b3bae0df467bb4a6b5489ce3ba791"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17032,7 +17032,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 10879,
-        "sha256": "a6839ffb00b196de6efb5f8f5235f50995c13b151799267b7422fed12afdb465"
+        "sha256": "ece87f717cb98a3b6da3d1ea9fe1990489f37df43e8faba8f55ecaf8480dd0a6"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/fbx/Rig_Medium/Rig_Medium_General.fbx",
@@ -22810,7 +22810,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 125122471,
-    "version": "356ed3e5e0406d38"
+    "bytes": 125122483,
+    "version": "54026c164cbf3e68"
   }
 };

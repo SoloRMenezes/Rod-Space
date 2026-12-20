@@ -11,10 +11,10 @@ export function orbitOffset(zoom,pitch,pull=1) {
   const distance=zoom*pull;
   const height=1.9*pull+Math.sin(pitch)*distance;
   const clearance=Math.max(0,Math.min(1,(3.4-height)/1.1))*2.2;
-  const horizontal=Math.max(Math.min(distance,clearance),distance*Math.cos(pitch));
+  const horizontal=Math.max(Math.min(distance,clearance),distance*Math.cos(Math.max(0,pitch)));
   return {
     horizontal,
     height,
-    ahead:Math.min(2.8,zoom*.45)*Math.max(0,Math.cos(pitch))
+    ahead:Math.min(2.8,zoom*.45)*Math.cos(Math.max(0,pitch))
   };
 }
