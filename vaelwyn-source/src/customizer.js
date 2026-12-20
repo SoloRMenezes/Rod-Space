@@ -1,4 +1,4 @@
-import { races, findRaceSkin } from './character-catalogue.js';
+import { races } from './character-catalogue.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { characterIcon } from './character-icons.js';
 import { animationSlots, animationChoices, gameplayClip } from './animation-options.js';
@@ -117,6 +117,13 @@ export function createCustomizer({makeActor,onApply}) {
       if(selectedSkin(choice).native && !assets.nativeSkins?.[selectedSkin(choice).native]) {
         status.textContent='Loading character…';status.hidden=false;apply.disabled=true;
       }
+      const raceModel=races.find(r=>r.id===choice.race)?.model;
+      if(raceModel && !assets.raceModels?.[raceModel]) {
+        status.textContent='Loading race…';status.hidden=false;apply.disabled=true;
+      }
+      if(choice.accessory!=='none' && choice.accessory && !assets.accessories?.[choice.accessory]) {
+        status.textContent='Loading accessories…';status.hidden=false;apply.disabled=true;
+      }
       await ensureCharacterSkin(assets,choice);
       if(request!==buildRequest)return;
       if(actor){scene.remove(actor.root);releaseActor(actor);}
@@ -137,7 +144,7 @@ export function createCustomizer({makeActor,onApply}) {
   let category='person',skinByClass=new Map(),thumbnailFrame=0,thumbnailRenderer,thumbnailCamera;
   const thumbnails=new Map(), classCards=new Map();
   function thumbnailKey(choice) {
-    return [choice.type,choice.race,choice.classId,choice.skinId,choice.face,choice.hair,choice.facialHair,choice.eyebrows,choice.skinColour,choice.hairColour,choice.outfitColour,choice.showHat,choice.boneColour,choice.eyeColour].join(':');
+    return [choice.type,choice.race,choice.classId,choice.skinId,choice.face,choice.hair,choice.facialHair,choice.eyebrows,choice.skinColour,choice.hairColour,choice.outfitColour,choice.showHat,choice.accessory,choice.boneColour,choice.eyeColour].join(':');
   }
   function thumbnail(choice) {
     const key=thumbnailKey(choice);
@@ -165,8 +172,8 @@ export function createCustomizer({makeActor,onApply}) {
   }
   function selectClass(cls) {
     draft.classId=cls.id;
-    const skin=cls.skins.find(s=>s.id===skinByClass.get(cls.id))||cls.skins.find(s=>s.race===draft.race)||cls.skins[0];
-    draft.skinId=skin.id;draft.race=skin.race;
+    const skin=cls.skins.find(s=>s.id===skinByClass.get(cls.id))||cls.skins[0];
+    draft.skinId=skin.id;
   }
   function refresh() {rebuild(draft);renderChoices();}
   function makeCard(label,select) {
@@ -182,6 +189,7 @@ export function createCustomizer({makeActor,onApply}) {
   const optionGroups=[
     ['type','Body type',bodyTypes],
     ['race','Race',races],
+    ['accessory','Accessories',[{id:'none',label:'None'},{id:'glasses',label:'Glasses'},{id:'sunglasses',label:'Sunglasses'}]],
     ['face','Face',faces],
     ['hair','Hair',hairs],['facialHair','Facial hair',facialHairs],['eyebrows','Eyebrows',eyebrows],
     ['skinColour','Skin colour',skinColours],['hairColour','Hair colour',hairColours],
@@ -244,11 +252,12 @@ export function createCustomizer({makeActor,onApply}) {
   }
   function syncOptions() {
     const skin=selectedSkin(draft);
-    const fixed=!!skin.native;
-    hatToggle.disabled=fixed || (!skin.legacyHead && !['Mage','Rogue_Hooded','Knight','Barbarian','Bone_Mage','Bone_Rogue','Bone_Warrior'].includes(skin.outfit));
+    const fixed=!!skin.native || draft.race!=='human';
+    const nativeHat=draft.race==='human' && ['Witch','Druid'].includes(skin.native);
+    hatToggle.disabled=!nativeHat && (fixed || (!skin.legacyHead && !['Mage','Rogue_Hooded','Knight','Barbarian'].includes(skin.outfit)));
     const note=byId('preset-note');
-    note.hidden=!fixed && draft.race!=='skeleton';
-    note.textContent=t(fixed?'This skin uses its original model and appearance.':'Skeletons use a fixed body.');
+    note.hidden=draft.race==='human';
+    note.textContent=t('Race models retain their original facial features.');
     outfitPanel.hidden=fixed;
     hatToggle.setAttribute('aria-pressed',String(draft.showHat));
     hatToggle.title=hatToggle.disabled?t('No headgear'):t('Hat');
@@ -256,9 +265,9 @@ export function createCustomizer({makeActor,onApply}) {
     outfitValue.textContent=t((outfitColours.find(v=>v.id===draft.outfitColour)||outfitColours[0]).label);
     for(const [key,control] of optionControls) {
       const boneOption=key==='boneColour'||key==='eyeColour';
-      const editableHuman=!fixed && draft.race==='human';
-      const editableBones=!fixed && draft.race==='skeleton';
-      control.row.hidden=key==='race'||key==='type'?false:boneOption?!editableBones:!editableHuman;
+      const editableHuman=draft.race==='human';
+      const editableBones=false;
+      control.row.hidden=key==='race'||key==='type'||key==='accessory'?false:boneOption?!editableBones:!editableHuman;
       if(key==='type')for(const button of control.buttons.values())button.disabled=!editableHuman;
       if(control.select)control.select.value=draft[key];
       for(const [id,button] of control.buttons)button.setAttribute('aria-pressed',String(draft[key]===id && (key!=='type'||editableHuman)));
@@ -268,13 +277,7 @@ export function createCustomizer({makeActor,onApply}) {
   function changeOption(key,value) {
     draft[key]=value;
     if(key==='type')draft.face=faceForType(value);
-    if(key==='race') {
-      const match=findRaceSkin(value,draft.classId);
-      if(match) {
-        Object.assign(draft,match);
-        skinByClass.set(match.classId,match.skinId);
-      }
-    }
+
     syncOptions();refresh();
   }
   for(const [key,label,values] of optionGroups) {
@@ -290,8 +293,8 @@ export function createCustomizer({makeActor,onApply}) {
         button.addEventListener('click',()=>changeOption(key,value.id));
         group.append(button);buttons.set(value.id,button);
       }
-    } else if(key==='race') {
-      const select=document.createElement('select');select.id='race-select';
+    } else if(key==='race'||key==='accessory') {
+      const select=document.createElement('select');select.id=key+'-select';
       select.setAttribute('aria-label',t(label));
       for(const value of values) {
         const option=document.createElement('option');option.value=value.id;option.textContent=t(value.label);select.append(option);
@@ -328,7 +331,6 @@ export function createCustomizer({makeActor,onApply}) {
     if(classCards.size)return;
     function chooseSkin(cls,skin) {
       skinByClass.set(cls.id,skin.id);selectClass(cls);
-      draft.race=skin.race;
       syncOptions();
     }
     for(const cls of classes) {
@@ -352,6 +354,8 @@ export function createCustomizer({makeActor,onApply}) {
       prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
       if(cls.skins.length===1){prev.hidden=true;next.hidden=true;}
       nav.append(prev,label,next);
+      wrap.dataset.classId=cls.id;
+      card.button.title=t(cls.role);
       card.button.append(family);
       wrap.append(card.button,nav);
       byId('class-catalogue').append(wrap);
@@ -367,7 +371,8 @@ export function createCustomizer({makeActor,onApply}) {
     byId('catalogue-name').textContent=t(({person:'Character',class:'Classes',animations:'Animations'})[category]);
     if(category==='animations')renderAnimationCatalogue();
     sidebar.querySelectorAll('.catalogue-group').forEach(group=>{group.hidden=group.dataset.type!==category;});
-    byId('skin-name').textContent=t((races.find(x=>x.id===draft.race)||races[0]).label)+' · '+t(selectedSkin(draft).label);
+    byId('skin-name').textContent=t((races.find(x=>x.id===draft.race)||races[0]).label)+' · '+
+      t(classes.find(c=>c.id===draft.classId)?.label||draft.classId);
     const jobs=[];
     function updateImage(img,choice) {
       const key=thumbnailKey(choice);
@@ -380,11 +385,13 @@ export function createCustomizer({makeActor,onApply}) {
       const {cls}=card;
       const skin=cls.skins.find(s=>s.id===skinByClass.get(cls.id))||cls.skins.find(s=>s.race===draft.race)||cls.skins[0];
       card.label.textContent=t(skin.label);
-      const selected=draft.classId===cls.id && draft.skinId===skin.id;
+      const nav=card.wrap.querySelector('.class-skin-nav');
+      nav.hidden=cls.skins.length<2;
+      const selected=draft.classId===cls.id;
       card.wrap.dataset.selected=String(selected);
       card.button.setAttribute('aria-pressed',String(selected));
       if(category==='class')updateImage(card.img,{
-        ...draft,classId:cls.id,skinId:skin.id,race:skin.race
+        ...draft,classId:cls.id,skinId:skin.id
       });
     }
     cancelAnimationFrame(thumbnailFrame);

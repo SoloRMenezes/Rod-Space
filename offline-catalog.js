@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-DGV-Vprz.js",
-        "bytes": 614493,
-        "sha256": "732cf49953793aa5349d14387fa5d51b8725dce21c99916918e34c9712c31398"
+        "path": "vaelwyn-mini/assets/appearance-H8xl8oJf.js",
+        "bytes": 615512,
+        "sha256": "502b418761c71252c1e35419a1d448a0f277ebd1ce54798f38e74a61757f439c"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16505,9 +16505,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "ec618d343cb60793f2a2747e10ebfc8645d330bef14cb2f3269e2a99952e8acd"
       },
       {
-        "path": "vaelwyn-mini/assets/game-o0xf1eog.js",
-        "bytes": 104000,
-        "sha256": "1c1a6d63ee74630f852c12fede2bc094b6eeef6710e2581963c15b92e9f47093"
+        "path": "vaelwyn-mini/assets/game-edMjgAo7.js",
+        "bytes": 105160,
+        "sha256": "988261df7c3f5842581c023db3f5e164e3959f37234fe86d405d109f37d47284"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17032,7 +17032,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 10799,
-        "sha256": "e0b3ac997434031a0d7431822ee1a6ba717b847620dbc3c8cab2aad3924f8136"
+        "sha256": "524636ffa92b73a53ca71444d38b2afa4b763df474c0291bbcae39f53ff7e98e"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/fbx/Rig_Medium/Rig_Medium_General.fbx",
@@ -18413,6 +18413,16 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/packs/kaykit-characters/Witch.glb",
         "bytes": 320316,
         "sha256": "25a0435e34f76d9d13d56bbb01d8fb1d7b8b1be5eba596ef30799f1e1f40f54a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/extra-textures.json",
+        "bytes": 303,
+        "sha256": "0890c7d19641ca3f6853152eadec4492783155147ac9040fdeb58c515738fef4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/orc_texture_A.png",
+        "bytes": 14098,
+        "sha256": "2f61b15e687a4cd98d4c0992c9624d67b619f18089842bf1b7f40d60fba68018"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-characters/source-manifest.json",
@@ -22800,7 +22810,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 125093018,
-    "version": "86c47a6ce59275ea"
+    "bytes": 125109598,
+    "version": "d0576ea951d8a4c4"
   }
 };

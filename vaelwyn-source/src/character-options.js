@@ -1,4 +1,4 @@
-import { classes, selectedSkin, findRaceSkin } from './character-catalogue.js';
+import { classes, normalizeClass, normalizeRace } from './character-catalogue.js';
 import { animationChoices } from './animation-options.js';
 export const faces=[
   {id:'mage',label:'Face 1',file:'mageHeadA.glb'},
@@ -77,16 +77,19 @@ export function withAppearanceDefaults(choice={}) {
   const face=choice.face||legacy[choice.person]||'mage';
   const oldType=choice.type||(['skelly','jack','witch'].includes(face)?'skelly':choice.person==='Mira'?'female':'male');
   const type=oldType==='female'?'female':'male';
-  const skin=selectedSkin(choice);
-  const cls=classes.find(c=>c.id===choice.classId);
-  const removedSkin=!!choice.skinId && !!cls && !cls.skins.some(s=>s.id===choice.skinId);
-  const race=removedSkin?skin.race:choice.race||(oldType==='skelly'?'skeleton':skin.race)||'human';
-  const migrated=oldType==='skelly' && !choice.race && skin.race!=='skeleton'
-    ?findRaceSkin('skeleton',choice.classId):null;
+  const classId=normalizeClass(choice.classId);
+  const oldRaces={SkeletonMage:'skeleton',SkeletonRogue:'skeleton',BoneWarrior:'skeleton',
+    BoneMinion:'skeleton',Skeleton_Mage:'skeleton',Skeleton_Rogue:'skeleton',Skeleton_Warrior:'skeleton',
+    Skeleton_Minion:'skeleton',Necromancer:'skeleton',AvianSwordsman:'avian',OrcRaider:'orc',
+    PlantWarrior:'plant',Vampire:'vampire',Werewolf_Man:'werewolf',Tiefling:'tiefling'};
+  const race=normalizeRace(choice.race||oldRaces[choice.skinId]||(oldType==='skelly'?'skeleton':'human'));
+  const cls=classes.find(c=>c.id===classId);
+  const skinId=cls.skins.some(s=>s.id===choice.skinId)?choice.skinId:cls.skins[0].id;
   return {
-    classId:'Mage',skinId:'Mage',hair:type==='female'?'long':'short',
-    facialHair:'none',eyebrows:'natural',skinColour:'fair',hairColour:'brown',
-    boneColour:'ivory',eyeColour:'ice',outfitColour:'original',showHat:true,...choice,...(removedSkin?{skinId:skin.id}:{}),...(migrated||{}),type,race,
+    hair:type==='female'?'long':'short',facialHair:'none',eyebrows:'natural',
+    skinColour:'fair',hairColour:'brown',boneColour:'ivory',eyeColour:'ice',
+    outfitColour:'original',showHat:true,accessory:'none',...choice,classId,skinId,type,race,
+    accessory:['none','glasses','sunglasses'].includes(choice.accessory)?choice.accessory:'none',
     face:face==='knight'?'rogue':faces.some(f=>f.id===face)?face:faceForType(type),
     animations:animationChoices(choice.animations)
   };
