@@ -1,3 +1,4 @@
+import {clampCameraPitch,orbitOffset} from './camera-orbit.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
 import { createGoblinAsset } from './goblin-model.js';
@@ -527,10 +528,9 @@ function updateCamera(dt) {
     camera.lookAt(tmp.copy(camera.position).add(dir));
   } else {
     target.copy(position);
-    const ahead=Math.min(2.8,zoom*.45);
-    target.x-=Math.sin(yaw)*ahead;target.z-=Math.cos(yaw)*ahead;target.y+=1.7;
-    const distance=zoom*cameraPull;
-    tmp.set(Math.sin(yaw)*distance,1.9*cameraPull+Math.sin(pitch)*distance,Math.cos(yaw)*distance).add(position);
+    const orbit=orbitOffset(zoom,pitch,cameraPull);
+    target.x-=Math.sin(yaw)*orbit.ahead;target.z-=Math.cos(yaw)*orbit.ahead;target.y+=1.7;
+    tmp.set(Math.sin(yaw)*orbit.horizontal,orbit.height,Math.cos(yaw)*orbit.horizontal).add(position);
     if(mouseLocked) {
       const shoulder=settings.leftShoulder?-.85:.85;
       const rightX=Math.cos(yaw)*shoulder,rightZ=-Math.sin(yaw)*shoulder;
@@ -777,8 +777,8 @@ function quitToMenu() {
 function start() {
   if(!ready)return;
   playing=true;paused=false;$('pause-screen').hidden=true;$('menu').hidden=true;$('hud').hidden=true;
-  const distance=zoom*cameraPull;
-  camera.position.copy(position).add(new THREE.Vector3(Math.sin(yaw)*distance,1.9*cameraPull+Math.sin(pitch)*distance,Math.cos(yaw)*distance));
+  const orbit=orbitOffset(zoom,pitch,cameraPull);
+  camera.position.copy(position).add(new THREE.Vector3(Math.sin(yaw)*orbit.horizontal,orbit.height,Math.cos(yaw)*orbit.horizontal));
   player.visible=!firstPerson;
 }
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
@@ -1009,7 +1009,7 @@ document.addEventListener('pointerlockerror',()=>{
 function look(dx,dy) {
   const sensitivity=.003*settings.sensitivity/100;
   yaw-=dx*sensitivity;
-  pitch=Math.max(-.8,Math.min(1.05,pitch+dy*sensitivity*(settings.invert?-1:1)));
+  pitch=clampCameraPitch(pitch+dy*sensitivity*(settings.invert?-1:1));
 }
 let lookPointer=null,lastLookX=0,lastLookY=0;
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());

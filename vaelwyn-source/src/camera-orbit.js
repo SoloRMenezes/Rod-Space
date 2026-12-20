@@ -1,0 +1,20 @@
+export const minCameraPitch=-1.35;
+export const maxCameraPitch=1.52;
+
+export function clampCameraPitch(pitch) {
+  return Math.max(minCameraPitch,Math.min(maxCameraPitch,pitch));
+}
+
+// Keep the camera clear of the character at steep angles. The ground
+// constraint is applied by the caller using the terrain height.
+export function orbitOffset(zoom,pitch,pull=1) {
+  const distance=zoom*pull;
+  const height=1.9*pull+Math.sin(pitch)*distance;
+  const clearance=Math.max(0,Math.min(1,(3.4-height)/1.1))*2.2;
+  const horizontal=Math.max(Math.min(distance,clearance),distance*Math.cos(pitch));
+  return {
+    horizontal,
+    height,
+    ahead:Math.min(2.8,zoom*.45)*Math.max(0,Math.cos(pitch))
+  };
+}
