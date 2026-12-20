@@ -45,7 +45,7 @@ export function createCustomizer({makeActor,onApply}) {
   const card=document.getElementById('character-card'),dialog=document.getElementById('customizer');
   const menuHost=document.getElementById('menu-character-preview'),host=document.getElementById('customizer-preview');
   let appearance=withAppearanceDefaults(loadAppearance()),draft={...appearance},assets,renderer,scene,camera,actor,angle=0;
-  let dragging=false,lastX=0,previewClip='Idle',previewFinished=null,buildRequest=0,session=null;
+  let previewFraming=false,dragging=false,lastX=0,previewClip='Idle',previewFinished=null,buildRequest=0,session=null;
   const animationSelect=document.getElementById('preview-animation');
   function playPreview() {
     if(!actor)return;
@@ -536,9 +536,10 @@ export function createCustomizer({makeActor,onApply}) {
       const target=dialog.open?host:menuHost,w=target.clientWidth,h=target.clientHeight;
       if(!w || !h)return;
       const ratio=renderer.getPixelRatio();
-      if(renderer.domElement.width!==Math.floor(w*ratio) || renderer.domElement.height!==Math.floor(h*ratio)) {
+      if(renderer.domElement.width!==Math.floor(w*ratio) || renderer.domElement.height!==Math.floor(h*ratio) || previewFraming!==dialog.open) {
         renderer.setSize(w,h,false);
-        const aspect=w/h,half=Math.max(1.25,1.18/aspect);
+        previewFraming=dialog.open;
+        const aspect=w/h,half=previewFraming?Math.max(1.13,1.08/aspect):Math.max(1.25,1.18/aspect);
         camera.left=-half*aspect;camera.right=half*aspect;
         camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();
       }

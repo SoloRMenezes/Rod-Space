@@ -769,3 +769,9 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #save-close:focus-visible,.save-edit:focus-visible,.save-delete:focus-visible{outline:2px solid #e3c88a;outline-offset:2px}
 #edit-save-name-field:not([hidden]){display:flex;align-items:center;gap:12px;margin:10px 0;color:#e3c88a}
 #edit-save-name{font:inherit;color:#f5efdc;background:#252b2d;border:1px solid #a68e6077;border-radius:4px;padding:8px;max-width:260px}
+
+/* Keep the name field above the flexible preview row when editing a save. */
+#customizer .customizer-panel:has(#edit-save-name-field:not([hidden])){
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+}
+#customizer #hat-toggle{top:0;right:0;z-index:1}

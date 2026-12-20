@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-fullscreenescape');
-const SHELL = 'rod-shell-fullscreenescape-6d7da44aa4d52f4c';
+importScripts('./offline-catalog.js?v=20261220-previewalign');
+const SHELL = 'rod-shell-previewalign-1c58be94a50825a0';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
