@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/index-DqaxvTGg.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B_XUZ0Eq.css">
+  <script type="module" crossorigin src="./assets/game-CVuZ6GzO.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/appearance-DyM3aKpC.js">
+  <link rel="stylesheet" crossorigin href="./assets/game-Cf2xs8SK.css">
 </head>
 <body>
   <main id="game">
@@ -126,15 +127,21 @@
           <div class="catalogue-stage">
             <div id="customizer-preview" aria-label="Character preview"></div>
             <div class="stage-caption"><strong id="skin-name"></strong><span data-i18n="Drag to rotate">Drag to rotate</span></div>
+            <label class="animation-control"><span data-i18n="Preview animation">Preview animation</span> <select id="preview-animation"></select></label>
           </div>
-          <aside class="catalogue-sidebar" aria-label="Persona and class catalogue">
+          <aside class="catalogue-sidebar" aria-label="Character and class settings">
             <section class="catalogue-group" data-type="person">
-              <h3 data-i18n="Personas">Personas</h3>
-              <div id="persona-catalogue" class="catalogue-grid"></div>
+              <h3 data-i18n="Character">Character</h3>
+              <div id="persona-options" class="persona-options"></div>
             </section>
             <section class="catalogue-group" data-type="class">
               <h3 data-i18n="Classes">Classes</h3>
               <div id="class-catalogue" class="catalogue-grid"></div>
+            </section>
+            <section class="catalogue-group" data-type="animations" hidden>
+              <h3 data-i18n="Animations">Animations</h3>
+              <p class="animation-help">Choose the animations used during gameplay. Preview each one before applying.</p>
+              <div id="animation-catalogue" class="animation-catalogue"></div>
             </section>
           </aside>
         </div>

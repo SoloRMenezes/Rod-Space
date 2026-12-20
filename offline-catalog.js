@@ -16190,6 +16190,86 @@ self.OFFLINE_CATALOG = {
     "page": "vaelwyn-mini/index.html",
     "files": [
       {
+        "path": "vaelwyn-mini/assets/animations/kaykit/LICENSE.txt",
+        "bytes": 165,
+        "sha256": "b1f03ab4da3d936917424fad1d039140f3d342255d6f94a5d307c7a139314140"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Large_CombatMelee.glb",
+        "bytes": 1025388,
+        "sha256": "485dcde864e015f76901b0832d9dceadecfa3fc1f9fa31df2423a6af9ec66ad8"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Large_General.glb",
+        "bytes": 700336,
+        "sha256": "ec263b40704d996692033fc716fc0fcaa11a5089393845fe27877e5f773b2f3e"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Large_MovementAdvanced.glb",
+        "bytes": 601624,
+        "sha256": "fe5161d66734d3123eed22d9196fd0e627025f5bb52e25d96c3158046993caaf"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Large_MovementBasic.glb",
+        "bytes": 584676,
+        "sha256": "2798a62b6f2a1f0f73b8481468fc0aeb7dd3118ceeb1be7db2fc947b7a1221ad"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Large_Simulation.glb",
+        "bytes": 589952,
+        "sha256": "fd25a4521cc8cd31f5345848a652590523f7eacec643d6dc6924dbeb444e617c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Large_Special.glb",
+        "bytes": 575264,
+        "sha256": "7d7254b1e98145f73173b006d0b0a8b1a4c03a2ea22580568bd7aee359d763c2"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_CombatMelee.glb",
+        "bytes": 999416,
+        "sha256": "c55e6ec1c79e83ae21d46fe1cd921c1b64be8b9a524a24517e51c6ba99231459"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_CombatRanged.glb",
+        "bytes": 1014852,
+        "sha256": "7fef1fc0e7b0feafd34b8e12d23f514c8c1f9d068047a691b854b56f1774dff5"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_General.glb",
+        "bytes": 828240,
+        "sha256": "5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_MovementAdvanced.glb",
+        "bytes": 719628,
+        "sha256": "8b2317cf81e3f24149e4b791c27e1932bebd46cd378ed962e7d27d642fad8c56"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_MovementBasic.glb",
+        "bytes": 689624,
+        "sha256": "11422afd50abf7e8c92ea107e2e0bc94abd38023d6d15f55ad580347efbfa29e"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_Simulation.glb",
+        "bytes": 855904,
+        "sha256": "ab6ffeed40c8281dd0ce0506534eadf7385151f1c266643a10fa2a0f0a7ba3b1"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_Special.glb",
+        "bytes": 924308,
+        "sha256": "74047dd2178fbed388656051664158e921b7bfc613abb119860aeb7b646bd640"
+      },
+      {
+        "path": "vaelwyn-mini/assets/animations/kaykit/Rig_Medium_Tools.glb",
+        "bytes": 1461204,
+        "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
+      },
+      {
+        "path": "vaelwyn-mini/assets/appearance-DyM3aKpC.js",
+        "bytes": 604008,
+        "sha256": "c9973aad8328d122c54edd47185ac19614106a289b75900cd15763bdd41d6ecc"
+      },
+      {
         "path": "vaelwyn-mini/assets/characters/Adventurer_Mage.glb",
         "bytes": 352472,
         "sha256": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
@@ -16265,14 +16345,234 @@ self.OFFLINE_CATALOG = {
         "sha256": "5d822abca4e08c5a91d329e5372b3dc605cba8d994f752cb0f7dfdb7a0a79954"
       },
       {
-        "path": "vaelwyn-mini/assets/index-B_XUZ0Eq.css",
-        "bytes": 33762,
-        "sha256": "8a7b7b05f809e542eebe7d6116a1ede467de26da30b99a699075f41a8b5a5cc0"
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/LICENSE.txt",
+        "bytes": 630,
+        "sha256": "a673c10f2a586e5b4aa0be7ee3fc9b45f77abe65d0b8e4e5435d5f4e7cae69f3"
       },
       {
-        "path": "vaelwyn-mini/assets/index-DqaxvTGg.js",
-        "bytes": 662210,
-        "sha256": "91f09e4ba6ea0b7baf2553df7ec4524568233a329411fca98ad38a91080f026b"
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/barbarianHeadA.glb",
+        "bytes": 71452,
+        "sha256": "08c24f39caf612218f24c96b09a09e62817a440220cee3c9054d8ff726ff755d"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/barbarianHeadB.glb",
+        "bytes": 71444,
+        "sha256": "0a73984d61cc9a616b4ff307e7ffcee6a33f45f013d6c5ed0b5ac91ea3c768d6"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/barbarianHeadC.glb",
+        "bytes": 71432,
+        "sha256": "2486c82c97f2a1c54ba8a02b7e8f752e91de287bb34a898ff1a7fe78b8f0b897"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/knightHeadA.glb",
+        "bytes": 58488,
+        "sha256": "0eeb4ed693c1845a6cd21950fe7e7186dafb67c6707074191e2c508c7153ade9"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/knightHeadB.glb",
+        "bytes": 58692,
+        "sha256": "4a5f049050eb5c1123ba7cc451d9e0b84a1fa085b15bc26debadb623d1a4bde6"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/knightHeadC.glb",
+        "bytes": 58468,
+        "sha256": "4c6ff9ceea1b2d32bb9f93954677166491de9ddbe4ceb716a8762337662f4f05"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/mageHeadA.glb",
+        "bytes": 92072,
+        "sha256": "7a3ef8aecc5f833a2f68beb640e4bdd6870158d922f3d0076817c9a037c14633"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/mageHeadB.glb",
+        "bytes": 92056,
+        "sha256": "b97a0fd3145a654f20b16b459070ce5b3e9578ae8dc51425cbc3e1debfa1561f"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/mageHeadC.glb",
+        "bytes": 91852,
+        "sha256": "bebe5caf100df619951241854b18e4038f118a8393d34f8065859c72ecd747dd"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/rogueHeadA.glb",
+        "bytes": 60000,
+        "sha256": "a0eaa1df7c349cd75ccc2a15e2beb0238d12e850c856bd114e7000352f14ae52"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/rogueHeadB.glb",
+        "bytes": 60164,
+        "sha256": "ede55159ea2cde5f4ded079f4dbbb46c101e0986b00873500a356ed5c7b5d2c4"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/rogueHeadC.glb",
+        "bytes": 60180,
+        "sha256": "f0cf99bb6b09438f7eaaf5c0af078a9014e24e565a501610d4ebf818188c0dbe"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-heads/skull.glb",
+        "bytes": 37568,
+        "sha256": "979b4b4faaac0dda226444ceb40e539d21db77f3585e61e3c56a0d5555f7758a"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-spooktober/Jack.glb",
+        "bytes": 120732,
+        "sha256": "73790161e5cc5e70480669b7c2a3371659e804e16a9137eef82ede31fd7990d3"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-spooktober/LICENSE.txt",
+        "bytes": 642,
+        "sha256": "3179aba6b2d9f910d32a1a37e87c859efe132aee433c07f46ba6984a6ef5915b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-spooktober/README.txt",
+        "bytes": 331,
+        "sha256": "ea3fa26bd7c6e598755b5dad74acc31ac8f452ff866309b23144be3403523bc9"
+      },
+      {
+        "path": "vaelwyn-mini/assets/characters/legacy-spooktober/Witch.glb",
+        "bytes": 136528,
+        "sha256": "85b5102f8f523d49ece06ab52abba97eda7461714cbaec09baa304f7dbd75fbb"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Bush_1_A_Color1.bin",
+        "bytes": 2352,
+        "sha256": "66ba041776959c19849954c9d2393528783461ca6dd11ebe1c1f6b9026b63c0c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Bush_1_A_Color1.gltf",
+        "bytes": 3054,
+        "sha256": "bc6cf33dbed296a181d8afbd82ffe1c44ee5e57cb095f9efdf4b63e93c165b70"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Bush_2_B_Color1.bin",
+        "bytes": 2440,
+        "sha256": "b0f7b67b91b9696946e5ae616abbe139811d0949049876ed43a5a4f69b970aa0"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Bush_2_B_Color1.gltf",
+        "bytes": 3057,
+        "sha256": "a56841ace35231c41b81f3038f5bd180fd0c6ffbd8bc0ab3070bd31e99e58aad"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Bush_3_A_Color1.bin",
+        "bytes": 5248,
+        "sha256": "7f4893327535d30c255da52eac62d1feb2b5688ed9b4f79a48787acdd0cfa6fe"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Bush_3_A_Color1.gltf",
+        "bytes": 3059,
+        "sha256": "c1806cb5331a53bbd57a57fa678dce6484ac45e8b609caf4c619d3dae0fcd7b8"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Grass_2_SingleSided_Mesh.bin",
+        "bytes": 660,
+        "sha256": "1d13ca7efcc9889653b5f4d5de5eedc7c13d6226c3f12069c31db2f933e2a5d3"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Grass_2_SingleSided_Mesh.gltf",
+        "bytes": 2357,
+        "sha256": "b9343e52cab22f857798ac7f60777bd4487261aad8f112ac96da64833bc98810"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/LICENSE.txt",
+        "bytes": 1469,
+        "sha256": "987811fa42c7548ad487324531813b0210ee6d1ebd410089e881820630e3be54"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Rock_1_A_Color1.bin",
+        "bytes": 2848,
+        "sha256": "1c94027b4b01e479f14c6a0288445f2ec74c4971bd5154095c4ea261ddea5b95"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Rock_1_A_Color1.gltf",
+        "bytes": 3032,
+        "sha256": "ca24326b9c24556227c68df64933122f34a972cd38b6e95c53353fefa97dbc80"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Rock_2_C_Color1.bin",
+        "bytes": 3336,
+        "sha256": "6ec3a29d90b0aed5a4a0be8aaad34e50d9171fcec1d0463ff100564feb2c0e9c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Rock_2_C_Color1.gltf",
+        "bytes": 3054,
+        "sha256": "22ef2dedc006b9a5bffaa2b4f8779face5a92c34e2bb813d1e2904fa7c554cbf"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_1_A_Color1.bin",
+        "bytes": 17484,
+        "sha256": "76a10ffa74960d730f0895a2599e5d56cc50a553d6624a14422420eb9b083979"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_1_A_Color1.gltf",
+        "bytes": 3061,
+        "sha256": "9d972eba9d61fc563cb7c3248f1be057190859ce2554ad2032df27c3d09e06c6"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_1_B_Color1.bin",
+        "bytes": 19016,
+        "sha256": "5d4129bdc6f13a24e076f7fa870c6695dc20491f4820c54153fe9d1d90b40522"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_1_B_Color1.gltf",
+        "bytes": 3058,
+        "sha256": "03f4773b06adf252ac8ca0a9bfdc77f315c1f4036b6151796f110b4897e586c5"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_2_A_Color1.bin",
+        "bytes": 8192,
+        "sha256": "fd413ad809ff30939faf1190194654892066aba94f67ec6f96ce257fa5b34e35"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_2_A_Color1.gltf",
+        "bytes": 3057,
+        "sha256": "793570b93cd350b935bc88c766317675890f102d157965d2aca3d8daef5ee49b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_2_B_Color1.bin",
+        "bytes": 11688,
+        "sha256": "90e260b69154a83b1799d68778fb35ddeaaf5f0eb69ac67384c99770ed7bf821"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_2_B_Color1.gltf",
+        "bytes": 3059,
+        "sha256": "3094d793c2625c2543c1c8106864426f6c61cfe13b2cff0a2c133aec23065408"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_3_A_Color1.bin",
+        "bytes": 29740,
+        "sha256": "ea2f20e847bd3bcf748b9f1cf9932abe45967db8dcacfeafaea1f07e3da6a2e9"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_3_A_Color1.gltf",
+        "bytes": 3061,
+        "sha256": "a5140f21978004544844df4c2969625724c2c263e74f798716ea9e115216a230"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_4_A_Color1.bin",
+        "bytes": 12568,
+        "sha256": "eeb22bdc0ece9941865139476afcaf5dadd8285751321770886d1a065b8512d6"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/Tree_4_A_Color1.gltf",
+        "bytes": 3061,
+        "sha256": "14f8f50af9f9cf8d2bb488cae15613f9e2ed6ce0002d2aa11721a2efc2ba3010"
+      },
+      {
+        "path": "vaelwyn-mini/assets/forest/forest_texture.png",
+        "bytes": 48679,
+        "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
+      },
+      {
+        "path": "vaelwyn-mini/assets/game-CVuZ6GzO.js",
+        "bytes": 81101,
+        "sha256": "8eba38aadf09de5d96643ee5a69724b41c888491c36e4fdcb5a10271efaf7aa7"
+      },
+      {
+        "path": "vaelwyn-mini/assets/game-Cf2xs8SK.css",
+        "bytes": 38248,
+        "sha256": "61d4dadf3c335ba2a7c2933b4366d188b9a2cd45e15f2bf0c3d3c2505cc08b29"
       },
       {
         "path": "vaelwyn-mini/assets/medieval/LICENSE.txt",
@@ -16476,11 +16776,11 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 9200,
-        "sha256": "81e38484abdc4c312982c696d78a04eaf61b24edd3501ec5723d0fa91943ccba"
+        "bytes": 9792,
+        "sha256": "bc162491af0caf51bf383de424d41dec05d44bef98e314df4fa602782c59d4be"
       }
     ],
-    "bytes": 15615904,
-    "version": "93ae420442c7677b"
+    "bytes": 28558883,
+    "version": "dfe6aaaca8af438c"
   }
 };
