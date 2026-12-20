@@ -16565,14 +16565,334 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-D19Xjark.css",
-        "bytes": 39203,
-        "sha256": "310e9e1b576289e8936a11a762c111d2e14341b7a1380daa8324503055c65418"
+        "path": "vaelwyn-mini/assets/game-CvoB-UkH.js",
+        "bytes": 86047,
+        "sha256": "827acddcbdb1fadeae27724c9d116a35f16eb27119f357c0bbd7b9c233a8726f"
       },
       {
-        "path": "vaelwyn-mini/assets/game-RAUO3hri.js",
-        "bytes": 82760,
-        "sha256": "00718462a578ab99f51ca4204288ffc5d6d7f3ac21ed31ac26055c5213ba6efc"
+        "path": "vaelwyn-mini/assets/game-DosPhNj8.css",
+        "bytes": 39480,
+        "sha256": "a0c85a81875a850660e1dde96a1509664b5e52944094792b85dca0a45ead47ce"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
+        "bytes": 1484,
+        "sha256": "cef02a74a4f2f24cec8fe9c63ee98f8b095d1f7b72b3a1af417db6458dd0b278"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/arrow_A.bin",
+        "bytes": 3488,
+        "sha256": "6ad254651117d72fbeb6f4da2415bbf1f47e4f44c196d845355fb7376898f3ca"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/arrow_A.gltf",
+        "bytes": 3031,
+        "sha256": "5bad1b841eb691d61c2229b2e4c8830002752fcf1ab5a2547bfc35cad74685c9"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/arrow_B.bin",
+        "bytes": 26396,
+        "sha256": "3685a0a4feedcbdff6b1097374be565b67341a9c5be9ea1cab799d1235a9b972"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/arrow_B.gltf",
+        "bytes": 3039,
+        "sha256": "dc55236fb90c6b72f7cc9bb55b547dfd919a8f5ff335a53414d4938a51974d4e"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/axe_A.bin",
+        "bytes": 47012,
+        "sha256": "37ee058a478aed5df61accacbb745baf7e73ebccce1f350042389bd2bedd3ba8"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/axe_A.gltf",
+        "bytes": 3039,
+        "sha256": "94441195e9a690a58119bf78d6dabe90a313afc5d8a97d84604661d16840535c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/axe_B.bin",
+        "bytes": 49460,
+        "sha256": "3ef2aa6ae5777668cc22b048a50ad503ef9de87df936d501874d48b9c567fe84"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/axe_B.gltf",
+        "bytes": 3038,
+        "sha256": "675b5a1da2b2b003962ee7999ef07f4e8ff8233d085d10e023156bcae36048c6"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/axe_C.bin",
+        "bytes": 36476,
+        "sha256": "d37bd736a6ec17ac5911410f73beb06bc8f3fa0c46eb76ce5bff07ee372917a7"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/axe_C.gltf",
+        "bytes": 3037,
+        "sha256": "afb302b8f3dd916d98156eb940ac968de8c592642df0a32567c69f7ce02f5292"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/bow_A.bin",
+        "bytes": 36552,
+        "sha256": "b0b2f61713f1c1f8c44f8bf6f291723587993f2f4e3b688a2e4cbdfbe3c3e68f"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/bow_A.gltf",
+        "bytes": 4239,
+        "sha256": "479ba466ddcf3e11656fc1a7f414b7b5be23fe1d652fb992e1ee8eee0d5ef4dd"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/bow_A_withString.bin",
+        "bytes": 48272,
+        "sha256": "9b37ca7c90f9e621bef63b7fe0fc5bb9aebc2862248ccfb498b0c0faab1b8e48"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/bow_A_withString.gltf",
+        "bytes": 4312,
+        "sha256": "a01fc3f9412b414efa62aed49e3556bb270d6dce11011fafded55f6af75bb152"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/bow_B.bin",
+        "bytes": 165112,
+        "sha256": "a095106726bc1f258c91d398ea6b3663b2ec8aae87f67bee4f2cebde0fa24d3c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/bow_B.gltf",
+        "bytes": 4273,
+        "sha256": "b3a51fd8d2533cfe5aef83ba5ae04e845e9d5e80b22d4d15d48fba96372439b7"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/bow_B_withString.bin",
+        "bytes": 173472,
+        "sha256": "9fd233703aba359ef255037554af62b7c6920fd5565c7378ba753d5416052bcd"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/bow_B_withString.gltf",
+        "bytes": 4306,
+        "sha256": "7c6d4d8e5b568d022f3fe14dbe048fa4862f17d8055ef4bf1a28c83de4ba97c8"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/dagger_A.bin",
+        "bytes": 17476,
+        "sha256": "99bb9f33a2c859fbec0056c40889eb803da3c1f64b8ca039e35c0ae2121ce750"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/dagger_A.gltf",
+        "bytes": 3042,
+        "sha256": "a1f98d2184ebd1d91c853173ce6f56c89787d3177ed54b50e036e8c33cbb800c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/dagger_B.bin",
+        "bytes": 20004,
+        "sha256": "64e070a22aa1b38920815df3548baecdfd8d0d3f995777fad362dbb7eb8fdab0"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/dagger_B.gltf",
+        "bytes": 3041,
+        "sha256": "38ed89d667417ef0b92c6259e0c2fa97b7f5f3b83fc18d9f3a9e8387f091a60a"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/fistweapon_A.bin",
+        "bytes": 10332,
+        "sha256": "6e2136c2bbf9d9154189b8a7be79132ceacf2c74f35f175ec2c4cef87cc2fff4"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/fistweapon_A.gltf",
+        "bytes": 3051,
+        "sha256": "a9f24c5b04631488d4b295fe3b718073cf6b96f38c2e300836a569acee65c46b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/fistweapon_A_stacked.bin",
+        "bytes": 20664,
+        "sha256": "ec75277a042e93b96bf7254f5bbb3d99035e741b4eb699fc35e614a0279f6d4c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/fistweapon_A_stacked.gltf",
+        "bytes": 3082,
+        "sha256": "9cf2c428d24f54b094c8ebbb1b5f18b3aa007d62530b093228968dadabe6a2ae"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/fistweapon_B.bin",
+        "bytes": 10920,
+        "sha256": "6d1c9c02f5e678ed2347b9bac61cc5d66bc3a26c6cacdc975dddc9154f8b4d33"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/fistweapon_B.gltf",
+        "bytes": 3055,
+        "sha256": "8c1a0decb26f4b5ed3e52e30b0fe544fff3a430f5cbd2fac8cfe194201f32823"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/fistweapon_B_stacked.bin",
+        "bytes": 21744,
+        "sha256": "9a158c8bb5bd7b5ba3fd4a518889b4bf378bd394f853cec7309138ca9615821e"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/fistweapon_B_stacked.gltf",
+        "bytes": 3080,
+        "sha256": "60393d6bdbe62f4f7a171f5e423d3cd284caef26ea6224d7f2a971fc2c92ea0d"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/halberd.bin",
+        "bytes": 64112,
+        "sha256": "9a1f589764623a8b8289abcf97d242f352a134bc8274bc14ed77d984bfb04015"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/halberd.gltf",
+        "bytes": 3044,
+        "sha256": "0b9d3f0c56525c181b6088f652caf2eec25216d9ec5abdb59646582392ef791e"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/hammer_A.bin",
+        "bytes": 23240,
+        "sha256": "da08cee13731cc62eebb987c709ec7220a5d5ee95076ba89b5206d3d68a80cd1"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/hammer_A.gltf",
+        "bytes": 3042,
+        "sha256": "499544e3488326e5d51851c05a1fd77b515fe10e6c00ff54150e17feabd3b5ea"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/hammer_B.bin",
+        "bytes": 28976,
+        "sha256": "3c60075409aad2202fb33709bc872773f04af0d987eb8aca888186109c5def6b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/hammer_B.gltf",
+        "bytes": 3043,
+        "sha256": "90ed7353fefc6b63d8f3dac157f966205b7a5ffbeb1556a230dd6e69f04c8d82"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/hammer_C.bin",
+        "bytes": 32400,
+        "sha256": "f41f00fccda5d8aef905dc8828e2a5ccccc4971056fe1d92fe80e1325aff9fa3"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/hammer_C.gltf",
+        "bytes": 3045,
+        "sha256": "238cddce1fededc0833a7b4b7fd08e41013893728afd5df05ee8c4c9352cb439"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/shield_A.bin",
+        "bytes": 14604,
+        "sha256": "274bf02beaf4a9c8e936b62e18189c2bf11ceda1f1720b6c86dffe6ad42e60df"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/shield_A.gltf",
+        "bytes": 3042,
+        "sha256": "3634e520841d408a021c247c613084299e3a57458a4d3fa1ee84a9ba37fd5d9b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/shield_B.bin",
+        "bytes": 15840,
+        "sha256": "16ae59caefcb170de13ee252e669deacb3a396697a4487b5e08f314b6fbdb9bb"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/shield_B.gltf",
+        "bytes": 3039,
+        "sha256": "4dfe59a9d33a950cbac48cdef2c7cb09b95482949ad07e815722d7537726c6b6"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/shield_C.bin",
+        "bytes": 27888,
+        "sha256": "254470c082fc712214acdd1625195de8d907acd43eda00b0b59744c6fcdd15db"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/shield_C.gltf",
+        "bytes": 3040,
+        "sha256": "047cf9da3e52c8d8f38932d9a5649e86e7ee28c5e692d7efa767d67a64378d95"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/spear_A.bin",
+        "bytes": 52736,
+        "sha256": "2fff457925f370c4e4ef7bfb7434bcefcc054a96c569c653be8df5687931c59d"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/spear_A.gltf",
+        "bytes": 3045,
+        "sha256": "7299baf7d4f948b7839d616746c791fa57af74a9ccb8903692715f1fd8c947e4"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/staff_A.bin",
+        "bytes": 21016,
+        "sha256": "2c08abd861d4a57a85b058e1f0d5b96054bb43d1a993dd6669d3118ebbe1ac2b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/staff_A.gltf",
+        "bytes": 3040,
+        "sha256": "f369dd0b26fb9cb922141e8ac2772b4bf99a18df04e2d8848e9679f8b35fbc80"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/staff_B.bin",
+        "bytes": 32560,
+        "sha256": "0d8db36107969448593704ea70b4ee59b4e9ce6ff4390eb3ffde2f6db1f7efd9"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/staff_B.gltf",
+        "bytes": 3041,
+        "sha256": "15f6015928ddb4aba4d523606571e1648942ad81c1e8ea239f1c87e3aac93833"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_A.bin",
+        "bytes": 13496,
+        "sha256": "5b3d293758c6a33d792d7c2a055c71d84848e77a1c9d0f203508cc9955db4aeb"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_A.gltf",
+        "bytes": 3035,
+        "sha256": "137cc318e9f36339a088524243071187da8adff3b5735f1d5330ed1577f54851"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_B.bin",
+        "bytes": 20232,
+        "sha256": "f076069f94986ec221cb46c71a16bc966be47ff35544db8c7f7b6623fdaf2c64"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_B.gltf",
+        "bytes": 3040,
+        "sha256": "265840768f36afc22fc75e7a5a8c98fd33d199b2b4a6b76653fd2bd37fb8093f"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_C.bin",
+        "bytes": 16976,
+        "sha256": "d47c90f6991c4d8bcd551afc3903d2f7404b93b0ebfd469076b6f696e3a8b6ca"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_C.gltf",
+        "bytes": 3038,
+        "sha256": "f18406c1792f90ba214bd836d88be06b498252f6e937a3bbd5e36a0617650573"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_D.bin",
+        "bytes": 25980,
+        "sha256": "41d025afce9fe509b1244e9e136a48af6a675ca3cb80a3450328af95c59155e4"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_D.gltf",
+        "bytes": 3038,
+        "sha256": "3a475e38d3f6a52da3829b4bc78cc8a67c3945408b188f7e9092ab5c53a740ea"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_E.bin",
+        "bytes": 29872,
+        "sha256": "01db950a538d33ae2a0bcc78ffe48a03236542b9c02c0de526eba3be1f8a590a"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/sword_E.gltf",
+        "bytes": 3036,
+        "sha256": "94fa216bac0984dac29cb7d0a4ebea4b1981c131624d0fc9ecec142b230ee998"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/wand_A.bin",
+        "bytes": 19644,
+        "sha256": "ec6c0221b6fc29a4ab6874d6a66051539ff2a8cf59f7adc334ea15e2a3ace45e"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/wand_A.gltf",
+        "bytes": 3036,
+        "sha256": "f914bb6a9a5d581e5f46da466a9e6cb925727997bbe0924e2fcc41e7db68f0d2"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-gear/weapons_bits_texture.png",
+        "bytes": 17508,
+        "sha256": "c153429a49928594b00b53c07c4ab3d6352087b7f5df6c272d4aedfdb99a40be"
       },
       {
         "path": "vaelwyn-mini/assets/medieval/LICENSE.txt",
@@ -16776,11 +17096,11 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 10319,
-        "sha256": "aa8e0284310b92396b1ae266526c8e904477c501d1dcab612a37a5c646ebb698"
+        "bytes": 10528,
+        "sha256": "b3fb57950ec0b22888f20fc32133874c93d22106502ad7ffe93a617a832cc58f"
       }
     ],
-    "bytes": 28564289,
-    "version": "da8cec40623c0d91"
+    "bytes": 29813315,
+    "version": "da1007e833db4faa"
   }
 };
