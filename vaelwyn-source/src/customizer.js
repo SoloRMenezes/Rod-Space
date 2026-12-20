@@ -147,8 +147,8 @@ export function createCustomizer({makeActor,onApply}) {
   function thumbnailKey(choice) {
     return [choice.type,choice.race,choice.raceVariant,choice.orcColour,choice.classId,choice.skinId,choice.face,choice.hair,choice.facialHair,choice.eyebrows,choice.skinColour,choice.hairColour,choice.outfitColour,choice.showHat,choice.accessory,JSON.stringify(choice.glassesOffset),JSON.stringify(choice.hatOffset),choice.boneColour,choice.eyeColour].join(':');
   }
-  function thumbnail(choice) {
-    const key=thumbnailKey(choice);
+  function thumbnail(choice,portrait=false) {
+    const key=(portrait?'portrait:':'')+thumbnailKey(choice);
     if(thumbnails.has(key))return thumbnails.get(key);
     if(!scene)return null;
     if(!thumbnailRenderer) {
@@ -160,6 +160,10 @@ export function createCustomizer({makeActor,onApply}) {
       thumbnailCamera.top=1.25;thumbnailCamera.bottom=-1.25;
       thumbnailCamera.updateProjectionMatrix();
     }
+    thumbnailRenderer.setSize(256,portrait?320:256,false);
+    const half=portrait?1.03:1.25,aspect=portrait?256/320:1;
+    thumbnailCamera.left=-half*aspect;thumbnailCamera.right=half*aspect;
+    thumbnailCamera.top=half;thumbnailCamera.bottom=-half;thumbnailCamera.updateProjectionMatrix();
     const stage=new THREE.Scene();
     scene.children.filter(o=>o.isLight).forEach(o=>stage.add(o.clone()));
     const preview=makeActor(choice);
@@ -509,7 +513,7 @@ export function createCustomizer({makeActor,onApply}) {
     async thumbnail(value) {
       if(!assets)return null;
       await ensureCharacterSkin(assets,value);
-      return thumbnail(value);
+      return thumbnail(value,true);
     },
     init(loaded) {
       assets=loaded;

@@ -4,9 +4,9 @@ export function createSaveSelector({getSlots,thumbnail,onPlay,onNew,onEdit,onDel
   const dialog=document.getElementById('save-selector'),grid=document.getElementById('save-grid');
   const form=document.getElementById('new-save-form'),name=document.getElementById('save-name');
   const status=document.getElementById('save-status');
-  let generation=0,busy=false;
+  const confirmation=document.getElementById('delete-save-dialog');
+  let generation=0,busy=false,pendingDelete=null;
   function showGrid() {
-    dialog.querySelector('h2').textContent=t('Choose a save');
     form.querySelector('label').textContent=t('Save name');
     document.getElementById('new-save-cancel').textContent=t('Back');
     form.querySelector('[type=submit]').textContent=t('Customize character');
@@ -24,22 +24,25 @@ export function createSaveSelector({getSlots,thumbnail,onPlay,onNew,onEdit,onDel
       const cls=document.createElement('small');cls.textContent=t(slot.appearance.classId);
       play.append(img,title,cls);
       play.onclick=()=>run(()=>onPlay(slot.id));
-      const tools=document.createElement('div');tools.className='save-tools';
-      const edit=document.createElement('button');edit.type='button';edit.textContent=t('Customize character');
+      const edit=document.createElement('button');edit.type='button';edit.className='save-edit';
+      edit.setAttribute('aria-label',t('Customize character')+' '+slot.name);
+      edit.title=t('Customize character');
+      edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 11-11 4 4L8 20H4z M13 7l4 4"/></svg>';
       edit.onclick=()=>{dialog.close();onEdit(slot.id);};
-      const del=document.createElement('button');del.type='button';del.textContent=t('Delete');
+      const del=document.createElement('button');del.type='button';del.className='save-delete';del.textContent='×';
+      del.setAttribute('aria-label',t('Delete')+' '+slot.name);del.title=t('Delete');
       del.onclick=()=>{
-        if(del.dataset.confirm!=='yes'){
-          del.dataset.confirm='yes';del.textContent=t('Confirm delete');return;
-        }
-        onDelete(slot.id);showGrid();
+        pendingDelete=slot.id;
+        document.getElementById('delete-save-message').textContent=slot.name;
+        confirmation.showModal();
+        document.getElementById('delete-save-cancel').focus();
       };
-      tools.append(edit,del);card.append(play,tools);grid.append(card);
+      card.append(play,edit,del);grid.append(card);
       jobs.push({slot,img});
     }
     const add=document.createElement('button');add.type='button';add.className='save-add';
     add.innerHTML='<span aria-hidden="true">+</span>';
-    const label=document.createElement('strong');label.textContent=t('New save');add.append(label);
+    add.setAttribute('aria-label',t('New save'));add.title=t('New save');
     add.onclick=()=>{grid.hidden=true;form.hidden=false;status.textContent='';name.value='';name.focus();};
     grid.append(add);
     (async()=>{
@@ -61,6 +64,12 @@ export function createSaveSelector({getSlots,thumbnail,onPlay,onNew,onEdit,onDel
     catch(error){console.error(error);status.textContent=t('Could not load this save.');}
     finally {busy=false;}
   }
+  document.getElementById('delete-save-cancel').onclick=()=>confirmation.close();
+  document.getElementById('delete-save-confirm').onclick=()=>{
+    if(pendingDelete!==null)onDelete(pendingDelete);
+    confirmation.close();pendingDelete=null;showGrid();
+  };
+  confirmation.addEventListener('close',()=>{pendingDelete=null;});
   document.getElementById('save-close').onclick=()=>{if(!busy)dialog.close();};
   document.getElementById('new-save-cancel').onclick=showGrid;
   form.onsubmit=e=>{

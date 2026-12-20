@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-De3IILF1.js"></script>
+  <script type="module" crossorigin src="./assets/game-Dxir04CJ.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/appearance-DGt_HqC2.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-DEP019Qr.css">
+  <link rel="stylesheet" crossorigin href="./assets/game-BktZZigM.css">
 </head>
 <body>
   <main id="game">
@@ -124,9 +124,9 @@
       <button id="menu-settings" type="button" data-i18n="Settings">Settings</button>
       </div>
     </section>
-    <dialog id="save-selector" aria-labelledby="save-title">
+    <dialog id="save-selector" aria-label="Choose a save">
       <div class="save-panel">
-        <header><h2 id="save-title">Choose a save</h2><button id="save-close" type="button" aria-label="Close">×</button></header>
+        <button id="save-close" type="button" aria-label="Close">×</button>
         <div id="save-grid" class="save-grid"></div>
         <form id="new-save-form" hidden>
           <label for="save-name">Save name</label>
@@ -135,6 +135,10 @@
         </form>
         <p id="save-status" role="status"></p>
       </div>
+    </dialog>
+    <dialog id="delete-save-dialog" aria-labelledby="delete-save-title">
+      <h2 id="delete-save-title">Delete save?</h2><p id="delete-save-message"></p>
+      <div><button id="delete-save-cancel" type="button">Cancel</button><button id="delete-save-confirm" type="button">Delete</button></div>
     </dialog>
     <dialog id="admin-panel" aria-labelledby="admin-title">
       <div class="admin-content">
