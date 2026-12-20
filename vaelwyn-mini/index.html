@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-DW7mR3Lg.js"></script>
+  <script type="module" crossorigin src="./assets/game-Dq9xD80X.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/appearance-nLalxI3a.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-DpSWpdiO.css">
+  <link rel="stylesheet" crossorigin href="./assets/game-K1yO9UFE.css">
 </head>
 <body>
   <main id="game">
@@ -56,6 +56,10 @@
       <div id="prompt"></div><div id="toast" role="status"></div>
 
     </div>
+    <dialog id="villager-dialog" aria-labelledby="villager-name">
+      <small id="villager-role"></small><h2 id="villager-name"></h2>
+      <p id="villager-line"></p><button id="villager-close" type="button">Leave</button>
+    </dialog>
     <section id="inventory" hidden aria-label="Inventory" data-i18n-aria="Inventory" role="dialog" aria-modal="true">
       <div class="inventory-panel">
         <header><h2 data-i18n="Inventory">Inventory</h2><button id="close-inventory" aria-label="E / Esc">E / Esc</button></header>

@@ -1,3 +1,5 @@
+import { createVillageNpcs, targetVillager, routePosition } from './village-npcs.js';
+import { loadModel } from './character-library.js';
 import {adminEntities,parseAdminCommand,isAdminShortcut} from './admin-commands.js';
 import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
@@ -171,6 +173,36 @@ function animateActor(actor,name,dt) {
   }
   actor.animation.update(dt);
 }
+let villageNpcs=[],villageTime=0,talkingNpc=null;
+function updateVillageNpcs(dt) {
+  villageTime+=dt;
+  villageNpcs.forEach((npc,i)=>{
+    const route=routePosition(npc.def,villageTime,i*2.7);
+    npc.root.position.set(route.x,groundY(route.x,route.z),route.z);
+    npc.root.rotation.y=turnTowards(npc.root.rotation.y,route.angle,dt,5);
+    // Distant residents retain their position without running a skeleton mixer.
+    if(Math.hypot(position.x-route.x,position.z-route.z)<45)
+      animateActor(npc.actor,route.moving?'Walking_A':'Idle',dt);
+  });
+}
+function nearbyVillager() {
+  if(!world)return null;
+  camera.updateMatrixWorld();
+  aimRay.setFromCamera(mouseLocked?new THREE.Vector2(0,0):cursorAim,camera);
+  return targetVillager(villageNpcs,position,aimRay.ray,groundY);
+}
+function talkToVillager() {
+  const npc=nearbyVillager();if(!npc)return false;
+  talkingNpc=npc;keys.clear();releaseMouse();
+  $('villager-name').textContent=npc.def.name;
+  $('villager-role').textContent=npc.def.role;
+  $('villager-line').textContent=npc.def.line;
+  $('villager-dialog').showModal();return true;
+}
+$('villager-dialog').addEventListener('close',()=>{
+  talkingNpc=null;keys.clear();if(firstPerson)requestMouse();
+});
+$('villager-close').onclick=()=>$('villager-dialog').close();
 let playerActor,deathTime=null,castHeldKey=null;
 function preparePlayerPose() {
   if(!playerActor || !player)return;
@@ -910,9 +942,10 @@ function searchCampCache() {
   return true;
 }
 function updateCampPrompt() {
-  const prompt=$('prompt'),near=playing && !paused && !entry && !inventory.open && !grimoire.open && !!nearbyCampCache();
-  prompt.textContent=near?'Right-click · Search supplies':'';
-  prompt.classList.toggle('visible',near);
+  const prompt=$('prompt'),active=playing && !paused && !entry && !inventory.open && !grimoire.open && !talkingNpc;
+  const npc=active?nearbyVillager():null,cache=active && !npc?nearbyCampCache():null;
+  prompt.textContent=npc?'Right-click · Talk to '+npc.def.name:cache?'Right-click · Search supplies':'';
+  prompt.classList.toggle('visible',!!(npc||cache));
 }
 const adminDialog=$('admin-panel');
 function refreshAdmin() {
@@ -993,7 +1026,7 @@ document.addEventListener('keydown',e=>{
     if(admin.open && e.target===$('admin-command'))return;
     e.preventDefault();if(!e.repeat)toggleAdmin();return;
   }
-  if(admin.open)return;
+  if(admin.open || talkingNpc)return;
   if(!playing || entry)return;
   if((e.code==='ControlLeft' || e.code==='ControlRight') && !paused && !inventory.open) {
     if(nativeMouse)return; // macOS handles modifier changes in the host.
@@ -1120,7 +1153,7 @@ renderer.domElement.addEventListener('mousedown',e=>{
   if(e.button!==2 || !playing || paused || entry || inventory.open || grimoire.open)return;
   e.preventDefault();
   if(!mouseLocked)updateCursorAim(e);
-  searchCampCache();
+  if(!talkToVillager())searchCampCache();
 });
 renderer.domElement.addEventListener('pointerdown',e=>{
   if(!playing || paused || inventory.open || mouseLocked || firstPerson)return;
@@ -1158,7 +1191,7 @@ window.addEventListener('resize',()=>{
 });
 let nativeMouseMode='inactive';
 function syncMouseMode() {
-  const active=playing && !paused && !entry && !inventory.open && !grimoire.open && !admin.open;
+  const active=playing && !paused && !entry && !inventory.open && !grimoire.open && !admin.open && !talkingNpc;
   const mode=mouseLockMode(active,firstPerson);
   $('mouse-lock-hint').hidden=mode!=='required' || mouseLocked;
   if(nativeMouse && mode!==nativeMouseMode) {
@@ -1174,7 +1207,7 @@ function frame() {
   if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   updateEntry(performance.now());
-  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !admin.open && (!firstPerson || mouseLocked)) {
+  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !admin.open && !talkingNpc && (!firstPerson || mouseLocked)) {
     if(!admin.frozen)dayPhase=(dayPhase+realDt/cycleSeconds)%1;
     const zoomDirection=(keys.has('KeyO')?1:0)-(keys.has('KeyI')?1:0);
     if(zoomDirection)setZoom(zoom+zoomDirection*dt*12);
@@ -1186,7 +1219,7 @@ function frame() {
       deathTime+=dt;
       if(deathTime>=duration+1.25){resetJourney();toast('Returned to Hollowmere.');}
     } else {
-      updatePlayer(dt);updateHostiles(dt);updatePulse(dt);updateDrops();
+      updatePlayer(dt);updateHostiles(dt);updatePulse(dt);updateDrops();updateVillageNpcs(dt);
       mana=Math.min(100,mana+dt*(9+inventory.stats().regen));
       if(isSafe(position.x,position.z))health=Math.min(100,health+dt*8);
       if(health<=0){deathTime=0;castHeldKey=null;keys.clear();dashEffects.clear();}
@@ -1264,6 +1297,7 @@ async function init() {
       boneWarrior:playerAssets.Bone_Warrior,rogue:playerAssets.Rogue,knight:playerAssets.Knight,mage:playerAssets.Mage
     });
     campEffects=createCampEffects(scene,groundY);
+    villageNpcs=await createVillageNpcs({scene,loadModel,makeCharacter:(asset,h)=>character({...asset,animations:clips},h),ground:groundY});
     const appearance=customizer.appearance;
     await ensureCharacterSkin(playerAssets,appearance);
     playerActor=makePlayerActor(appearance);player=new THREE.Group();

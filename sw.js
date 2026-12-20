@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-adminkeyfix');
-const SHELL = 'rod-shell-adminkeyfix-e302825b422353b1';
+importScripts('./offline-catalog.js?v=20261220-villagers');
+const SHELL = 'rod-shell-villagers-220ebbe97165294d';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
