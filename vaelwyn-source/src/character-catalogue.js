@@ -6,24 +6,40 @@ export const races=[
   {id:'avian',label:'Avian',model:'AvianSwordsman'},
   {id:'orc',label:'Orc',model:'OrcRaider'},
   {id:'plant',label:'Plant',model:'PlantWarrior'},
-  {id:'vampire',label:'Vampire',model:'Vampire'},
   {id:'werewolf',label:'Werewolf',model:'Werewolf_Man'},
-  {id:'skeleton',label:'Skeleton',model:'Skeleton_Mage'},
-  {id:'tiefling',label:'Tiefling',model:'Tiefling'}
+  {id:'skeleton',label:'Skeleton',model:'Skeleton_Minion',variants:[
+    {id:'minion',label:'Minion',model:'Skeleton_Minion'},
+    {id:'mage',label:'Mage skull',model:'Skeleton_Mage'},
+    {id:'rogue',label:'Rogue skull',model:'Skeleton_Rogue'},
+    {id:'warrior',label:'Warrior skull',model:'Skeleton_Warrior'}]}
 ];
+export function raceModel(choice={}) {
+  const race=races.find(r=>r.id===choice.race);
+  return race?.variants?.find(v=>v.id===choice.raceVariant)?.model||race?.model;
+}
 export const classes=[
-  {id:'Mage',label:'Mage',role:'Practises magic',skins:[
-    editable('Mage','Mage','Mage'),native('Witch','Witch')
+  {id:'Mage',label:'Mage',main:true,role:'Magic damage and control',skins:[
+    editable('Mage','Mage','Mage'),native('Witch','Witch'),native('Necromancer','Necromancer')
   ]},
-  {id:'Rogue',label:'Rogue',role:'Uses stealth and quick strikes',skins:[
-    editable('Rogue','Rogue','Rogue'),editable('Hooded','Hooded Rogue','Rogue_Hooded')
-  ]},
-  {id:'Knight',label:'Knight',role:'Fights in armour',skins:[editable('Knight','Knight','Knight')]},
+  {id:'Cleric',label:'Cleric',main:true,role:'Healing and support',skins:[native('Cleric','Cleric')]},
+  {id:'Paladin',label:'Paladin',main:true,role:'Armoured frontline and protection',skins:[native('Paladin','Paladin')]},
+  {id:'Rogue',label:'Rogue',main:true,role:'Stealth and single-target damage',skins:[editable('Rogue','Rogue','Rogue')]},
+  {id:'Knight',label:'Knight',role:'Armoured fighter',skins:[editable('Knight','Knight','Knight')]},
   {id:'Barbarian',label:'Barbarian',role:'Fights with brute strength',skins:[editable('Barbarian','Barbarian','Barbarian')]},
-  {id:'Ranger',label:'Ranger',role:'Tracks and scouts',skins:[editable('Ranger','Ranger','Ranger')]},
+  {id:'Ranger',label:'Ranger',role:'Tracks and scouts',skins:[editable('Ranger','Ranger','Ranger'),native('Marksman','Marksman')]},
   {id:'Druid',label:'Druid',role:'Practises nature magic',skins:[native('Druid','Druid')]},
-  {id:'Paladin',label:'Paladin',role:'Defends with sacred power',skins:[native('Paladin','Paladin')]},
-  {id:'Cleric',label:'Cleric',role:'Provides divine support',skins:[native('Cleric','Cleric')]}
+  {id:'Ninja',label:'Ninja',role:'Fast, evasive fighter',skins:[native('Ninja','Ninja')]}
+];
+// Non-class models supply individual appearance parts.
+export const partSources=[
+  {id:'ActionFigure',label:'Action figure'},
+  {id:'Animatronic_Normal',label:'Animatronic'},
+  {id:'Caveman',label:'Caveman'},
+  {id:'Hoarder',label:'Hoarder'},
+  {id:'Lorekeeper',label:'Lorekeeper'},
+  {id:'MagicalGirl',label:'Magical girl'},
+  {id:'Survivalist',label:'Survivalist'},
+  {id:'ToySoldier',label:'Toy soldier'}
 ];
 // Reserved for future NPCs and story scenes. These never appear as player classes.
 export const npcCharacters=[

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
-import { faces,skinColours,hairColours,outfitColours,boneColours,eyeColours,withAppearanceDefaults } from './character-options.js';
+import { faces,hairs,eyebrows,skinColours,orcColours,hairColours,outfitColours,boneColours,eyeColours,withAppearanceDefaults } from './character-options.js';
 
 export const outfits = [
   {id:'Mage',label:'Mage'}, {id:'Rogue',label:'Rogue'},
@@ -11,7 +11,7 @@ export const outfits = [
 ];
 
 export { classes, selectedSkin } from './character-catalogue.js';
-import { selectedSkin, races } from './character-catalogue.js';
+import { selectedSkin, raceModel } from './character-catalogue.js';
 
 const prefix='limbcopy_';
 const clipCache=new WeakMap();
@@ -32,7 +32,28 @@ function isHead(name) {
 const ancestryColours={avian:0x478cb1,orc:0x8cad40,plant:0x648f42,vampire:0xd9c4bf,
   werewolf:0x82715f,skeleton:0xe7d8b8,tiefling:0xd45349};
 function skinTint(choice) {
+  if(choice.race==='orc')return (orcColours.find(c=>c.id===choice.orcColour)||orcColours[0]).colour;
   return ancestryColours[choice.race]??(skinColours.find(x=>x.id===choice.skinColour)||skinColours[0]).colour;
+}
+function tintOrc(mesh,colour) {
+  const change=m=>{
+    if(!m.map)return m;
+    const copy=m.clone(),tint=new THREE.Color(colour);
+    copy.roughness=1;copy.metalness=0;copy.userData.ownedAppearance=true;
+    copy.onBeforeCompile=shader=>{
+      shader.uniforms.orcTint={value:tint};
+      shader.fragmentShader='uniform vec3 orcTint;\n'+shader.fragmentShader;
+      shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+        #include <map_fragment>
+        float greenMask = smoothstep(0.0, 0.06, diffuseColor.g - max(diffuseColor.r, diffuseColor.b));
+        float shade = dot(diffuseColor.rgb, vec3(0.2126,0.7152,0.0722));
+        diffuseColor.rgb = mix(diffuseColor.rgb, orcTint * clamp(shade / 0.25, 0.4, 1.6), greenMask);
+      `);
+    };
+    copy.customProgramCacheKey=()=> 'kaykit-orc-tint';
+    return copy;
+  };
+  mesh.material=Array.isArray(mesh.material)?mesh.material.map(change):change(mesh.material);
 }
 function colourMaterial(mesh,colour) {
   const change=m=>{
@@ -137,6 +158,60 @@ function meshPieces(mesh) {
   const pieces=[...groups.values()];
   pieceCache.set(geometry,pieces);return pieces;
 }
+// Bake the donor head into head-bone coordinates. Disconnected components
+// let us reuse hair and brows without importing the donor's outfit.
+const donorParts=new WeakMap();
+function getDonorParts(asset) {
+  if(!asset)return null;
+  if(donorParts.has(asset))return donorParts.get(asset);
+  const scene=asset.scene,head=scene.getObjectByName('head');
+  scene.updateMatrixWorld(true);
+  let mesh;
+  scene.traverse(o=>{
+    if(o.isMesh && /_Head(?:_\d+)?$/.test(o.name) &&
+      (!mesh || o.geometry.attributes.position.count>mesh.geometry.attributes.position.count))mesh=o;
+  });
+  if(!head || !mesh)return null;
+  const geometry=mesh.geometry.clone(),position=geometry.attributes.position;
+  const inverse=head.matrixWorld.clone().invert(),point=new THREE.Vector3();
+  for(let i=0;i<position.count;i++) {
+    mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld).applyMatrix4(inverse);
+    position.setXYZ(i,point.x,point.y,point.z);
+  }
+  geometry.deleteAttribute('skinIndex');geometry.deleteAttribute('skinWeight');
+  geometry.computeVertexNormals();
+  const baked=new THREE.Mesh(geometry,mesh.material);
+  const pieces=meshPieces(baked);
+  const main=pieces.reduce((a,b)=>a.indices.length>b.indices.length?a:b);
+  const bounds=piece=>{
+    const box=new THREE.Box3();
+    for(const i of piece.indices)box.expandByPoint(point.fromBufferAttribute(position,i));
+    return box;
+  };
+  const parts={baked,pieces,main,bounds};
+  donorParts.set(asset,parts);return parts;
+}
+function donorPart(socket,assets,source,kind,colour) {
+  const parts=getDonorParts(assets.partModels?.[source]);
+  if(!parts)return false;
+  const {baked,pieces,main,bounds}=parts;
+  const candidates=pieces.filter(piece=>{
+    if(kind==='face')return piece===main;
+    if(piece===main)return false;
+    const b=bounds(piece);
+    if(kind==='brows')return b.min.y>.37 && b.max.y<.72 && b.min.z>.22 && b.max.y>.48;
+    return (b.max.y>.78 || (b.min.z<-.2 && b.max.y>.55)) && b.max.y-b.min.y>.13;
+  });
+  if(!candidates.length)return false;
+  const geometry=baked.geometry.clone();
+  geometry.setIndex(candidates.flatMap(piece=>piece.indices));
+  geometry.userData.ownedAppearance=true;
+  const part=new THREE.Mesh(geometry,baked.material);
+  part.position.y=.11;
+  if(kind==='face')tintSkin(part,colour);
+  else colourMaterial(part,colour);
+  socket.add(part);return true;
+}
 function addFaceParts(socket,assets,choice,hooded=false) {
 
   function parts(file) {
@@ -176,18 +251,23 @@ function addFaceParts(socket,assets,choice,hooded=false) {
   // Helmet heads have an open scalp. Use the complete unhelmeted head meshes
   // so bald characters remain closed from every angle.
   const face=faces.find(f=>f.id===choice.face)||faces[0];
-  const list=parts(face.file);
+  const list=parts(face.file||faces[0].file);
   // The face choice changes the nose and mouth. Eye shape follows the
   // character type independently of hair, brows and facial hair.
   const eyes=parts(choice.type==='female'?'mageHeadA.glb':'knightHeadA.glb');
-  add(list[0],skin);add(eyes[1]);
+  if(!face.source || !donorPart(socket,assets,face.source,'face',skin))add(list[0],skin);
+  add(eyes[1]);
   // The legacy heads provide separate KayKit brow, hair and beard meshes.
-  if(choice.eyebrows==='bold')
+  const browSource=eyebrows.find(v=>v.id===choice.eyebrows)?.source;
+  const hairSource=hairs.find(v=>v.id===choice.hair)?.source;
+  if(browSource)donorPart(socket,assets,browSource,'brows',hair);
+  else if(choice.eyebrows==='bold')
     add(parts('barbarianHeadA.glb')[2],hair,p=>p.minY>.45);
   else if(choice.eyebrows==='angled')
     add(parts('knightHeadA.glb')[2],hair,p=>p.minY>.45 && p.maxY<.8);
   else if(choice.eyebrows!=='none')
     add(parts('mageHeadA.glb')[2],hair);
+  if(!hooded && hairSource)donorPart(socket,assets,hairSource,'hair',hair);
   if(!hooded && choice.hair==='short')add(parts('knightHeadA.glb')[2],hair,p=>p.maxY>.8);
   if(!hooded && choice.hair==='swept')add(parts('rogueHeadA.glb')[2],hair);
   if(!hooded && choice.hair==='long')add(parts('mageHeadA.glb')[3],hair);
@@ -216,13 +296,13 @@ function attachAccessory(head,assets,kind) {
   let accessory=accessoryCache.get(source);
   if(!accessory) {
     source.scene.updateMatrixWorld(true);
-    const node=source.scene.getObjectByName(kind==='glasses'?'Protagonist_A_Glasses':'Driver_Sunglasses');
+    const node=source.scene.getObjectByName(kind==='glasses'?'Protagonist_A_Glasses':kind==='loreGlasses'?'Lorekeeper_Glasses':'Driver_Sunglasses');
     const sourceHead=source.scene.getObjectByName('head');
     if(!node || !sourceHead)return;
     const point=new THREE.Vector3(),inverse=sourceHead.matrixWorld.clone().invert();
     accessory=new THREE.Group();
     const material=m=>{
-      if(kind!=='glasses' || !/glass/i.test(m.name))return m;
+      if(kind==='sunglasses' || !/glass/i.test(m.name))return m;
       const lens=m.clone();lens.transparent=true;lens.opacity=.22;lens.depthWrite=false;return lens;
     };
     node.traverse(mesh=>{
@@ -243,9 +323,10 @@ function attachAccessory(head,assets,kind) {
 // Keep class equipment on the body while transferring the ancestry's head
 // to the same KayKit skeleton. Class selection never changes ancestry.
 function finishAppearance(scene,assets,saved) {
-  const raceModel=races.find(r=>r.id===saved.race)?.model;
-  if(raceModel) {
-    const source=assets.raceModels?.[raceModel]?.scene;
+  const sealedHelmet=saved.classId==='Paladin' && saved.showHat;
+  const ancestryModel=raceModel(saved);
+  if(ancestryModel) {
+    const source=assets.raceModels?.[ancestryModel]?.scene;
     let targetMesh;
     const heads=[];
     scene.traverse(o=>{if(o.isSkinnedMesh && !targetMesh)targetMesh=o;});
@@ -256,17 +337,54 @@ function finishAppearance(scene,assets,saved) {
       scene.traverse(o=>{
         if(o.isMesh && /_(Head|Skull|Jaw|Eyes|Antlers)$/.test(o.name))o.visible=false;
       });
-      for(const sourceHead of heads) {
+      if(saved.race==='skeleton' || saved.race==='werewolf') {
+        const limbs=[];
+        source?.traverse(o=>{if(o.isSkinnedMesh && /_(ArmLeft|ArmRight|LegLeft|LegRight)$/.test(o.name))limbs.push(o);});
+        if(limbs.length===4) {
+          scene.traverse(o=>{if(o.isMesh && /_(ArmLeft|ArmRight|LegLeft|LegRight)$/.test(o.name))o.visible=false;});
+          for(const limb of limbs) {
+            const bones=limb.skeleton.bones.map(b=>scene.getObjectByName(b.name));
+            if(!bones.every(Boolean))continue;
+            const copy=limb.clone(false);
+            copy.bind(new THREE.Skeleton(bones,limb.skeleton.boneInverses.map(m=>m.clone())),limb.bindMatrix);
+            if(saved.race==='skeleton')colourMaterial(copy,(boneColours.find(c=>c.id===saved.boneColour)||boneColours[0]).colour);
+            scene.add(copy);
+          }
+        }
+      }
+      for(const sourceHead of sealedHelmet?[]:heads) {
         const bones=sourceHead.skeleton.bones.map(b=>scene.getObjectByName(b.name));
         if(!bones.every(Boolean))continue;
         const head=sourceHead.clone(false);
         head.bind(new THREE.Skeleton(bones,sourceHead.skeleton.boneInverses.map(m=>m.clone())),sourceHead.bindMatrix);
+        if(saved.race==='orc')tintOrc(head,skinTint(saved));
+        if(saved.race==='skeleton') {
+          if(/_(Head|Skull|Jaw)$/.test(head.name))colourMaterial(head,(boneColours.find(c=>c.id===saved.boneColour)||boneColours[0]).colour);
+          if(/_Eyes$/.test(head.name)) {
+            const glow=(eyeColours.find(c=>c.id===saved.eyeColour)||eyeColours[0]).colour;
+            const change=m=>{const copy=m.clone();copy.color.setHex(glow);copy.emissive.setHex(glow);
+              copy.emissiveIntensity=1.5;copy.userData.ownedAppearance=true;return copy;};
+            head.material=Array.isArray(head.material)?head.material.map(change):change(head.material);
+          }
+        }
         scene.add(head);
       }
     }
   }
-  attachAccessory(scene.getObjectByName('head'),assets,saved.accessory);
+  if(!sealedHelmet)attachAccessory(scene.getObjectByName('head'),assets,saved.accessory);
   return scene;
+}
+function attachPaladinHelmet(scene,assets) {
+  const source=assets.partModels?.Paladin_with_Helmet?.scene;
+  const helmets=[];
+  source?.traverse(o=>{if(o.isSkinnedMesh && /_Helmet(?:_\d+)?$/.test(o.name))helmets.push(o);});
+  for(const helmet of helmets) {
+    const bones=helmet.skeleton.bones.map(b=>scene.getObjectByName(b.name));
+    if(!bones.every(Boolean))continue;
+    const copy=helmet.clone(false);
+    copy.bind(new THREE.Skeleton(bones,helmet.skeleton.boneInverses.map(m=>m.clone())),helmet.bindMatrix);
+    scene.add(copy);
+  }
 }
 function humanClassFace(scene,assets,saved,model) {
   const headBone=scene.getObjectByName('head');
@@ -286,7 +404,7 @@ function humanClassFace(scene,assets,saved,model) {
       o.visible=false;
     }
     if(/_(Glasses|Goggles)$/.test(o.name))o.visible=false;
-    if(!saved.showHat && /_(Hat|Helmet|Hood)$/.test(o.name))o.visible=false;
+    if(!saved.showHat && /_(Hat|Helmet|Hood|Crown|Headband)(?:_\d+)?$/.test(o.name))o.visible=false;
     if(/_(ArmLeft|ArmRight|LegLeft|LegRight)$/.test(o.name))tintSkin(o,colour);
   });
   const socket=new THREE.Group();socket.name='custom-face';socket.position.y=-.11;
@@ -299,23 +417,29 @@ export function composeAppearance(assets, appearance) {
     if(!asset)throw new Error('Character skin is not loaded: '+skin.native);
     const scene=clone(asset.scene);
     humanClassFace(scene,assets,saved,skin.native);
+    if(skin.native==='Paladin' && saved.showHat) {
+      const face=scene.getObjectByName('custom-face');
+      if(face)face.visible=false;
+      attachPaladinHelmet(scene,assets);
+    }
     return {scene:finishAppearance(scene,assets,saved),animations:asset.animations};
   }
   // Skeleton is a race. The face compositor still uses its skull path internally.
   const choice={...saved,type:skin.race==='skeleton'?'skelly':saved.type};
-  const base=assets[skin.outfit]||assets.Mage;
+  const outfit=skin.outfit==='Rogue' && saved.showHat?'Rogue_Hooded':skin.outfit;
+  const base=assets[outfit]||assets.Mage;
   const boneBody=skin.outfit.startsWith('Bone_');
   const skellyFace=!!skin.skeleton || choice.type==='skelly' || boneBody;
   const nativeSkeleton=boneBody && skellyFace;
   const body=clone(base.scene);
-  const hooded=skin.outfit==='Rogue_Hooded' && choice.showHat;
+  const hooded=outfit==='Rogue_Hooded' && choice.showHat;
   const legacyHead=!skellyFace && skin.legacyHead;
   const replaceArms=skellyFace!==boneBody;
   const colour=skinTint(choice);
   const cloth=(outfitColours.find(x=>x.id===choice.outfitColour)||outfitColours[0]).colour;
   body.traverse(o=>{
     if((isHead(o.name) && !hooded && !nativeSkeleton)||(replaceArms && /_(Arm|Leg)(Left|Right)$/.test(o.name)))o.visible=false;
-    if(skin.outfit==='Rogue_Hooded' && /_Head$/.test(o.name))o.userData.includeInBounds=true;
+    if(hooded && /_Head$/.test(o.name))o.userData.includeInBounds=true;
     if(legacyHead && /_Hat$/.test(o.name)) {
       o.visible=false;o.userData.cosmeticHidden=true;
     }
@@ -349,7 +473,7 @@ export function composeAppearance(assets, appearance) {
       o.material=Array.isArray(o.material)?o.material.map(change):change(o.material);
     }
     if(!boneBody && !skellyFace && /_(Arm(Left|Right)|Leg(Left|Right)|Body)$/.test(o.name))tintSkin(o,colour);
-    tintCloth(o,skin.outfit,cloth);
+    tintCloth(o,outfit,cloth);
   });
   const scene=new THREE.Group();scene.add(body);
   const headBone=body.getObjectByName('head');

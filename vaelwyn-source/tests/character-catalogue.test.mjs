@@ -36,3 +36,17 @@ test('every referenced model exists in the source pack',()=>{
   assert.equal(readFileSync(new URL('../public/assets/characters/legacy-spooktober/Jack.glb',import.meta.url)).toString('ascii',0,4),'glTF');
   for(const file of files)assert.equal(readFileSync(new URL(file+'.glb',dir)).toString('ascii',0,4),'glTF',file);
 });
+test('main roles, removable headgear and curated part sources',async()=>{
+  const {partSources,raceModel}=await import('../src/character-catalogue.js');
+  const {orcColours,faces,hairs,eyebrows}=await import('../src/character-options.js');
+  assert.deepEqual(classes.filter(c=>c.main).map(c=>c.id),['Mage','Cleric','Paladin','Rogue']);
+  for(const id of ['Paladin','Rogue'])assert.equal(classes.find(c=>c.id===id).skins.length,1);
+  assert.ok(orcColours.length>=5);
+  assert.equal(raceModel({race:'skeleton',raceVariant:'rogue'}),'Skeleton_Rogue');
+  assert.equal(raceModel({race:'orc'}),'OrcRaider');
+  for(const source of partSources) {
+    for(const options of [faces,hairs,eyebrows])assert.ok(options.some(o=>o.source===source.id));
+    const file=new URL('../public/packs/kaykit-characters/'+source.id+'.glb',import.meta.url);
+    assert.equal(readFileSync(file).toString('ascii',0,4),'glTF');
+  }
+});

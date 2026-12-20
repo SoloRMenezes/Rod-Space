@@ -647,3 +647,5 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #customizer .class-card .class-family{padding:7px 2px 3px}
 #customizer .class-card .class-skin-nav{margin-top:3px;border-top:1px solid #a68e6055;min-height:34px}
 #customizer .class-card .class-skin-nav .class-name{white-space:normal;overflow-wrap:anywhere;padding:4px 2px}
+
+#customizer .class-group-title{grid-column:1/-1;margin:8px 0 0;font-size:14px;color:#e3c88a}

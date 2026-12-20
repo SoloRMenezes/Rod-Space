@@ -1,6 +1,7 @@
 import { TextureLoader, SRGBColorSpace } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { selectedSkin, races, normalizeRace } from './character-catalogue.js';
+import { selectedSkin, raceModel } from './character-catalogue.js';
+import {faces,hairs,eyebrows} from './character-options.js';
 
 const loader=new GLTFLoader();
 const pending=new Map();
@@ -36,13 +37,23 @@ export async function ensureCharacterSkin(assets,choice) {
       assets.nativeSkins[skin.native]={scene:model.scene,animations:assets.Mage.animations};
     }
   }
-  const raceModel=races.find(r=>r.id===normalizeRace(choice.race))?.model;
-  if(raceModel) {
+  const ancestryModel=raceModel(choice);
+  if(ancestryModel) {
     assets.raceModels ||= {};
-    if(!assets.raceModels[raceModel])assets.raceModels[raceModel]=await loadModel(raceModel);
+    if(!assets.raceModels[ancestryModel])assets.raceModels[ancestryModel]=await loadModel(ancestryModel);
   }
-  if(choice.accessory==='glasses'||choice.accessory==='sunglasses') {
-    const source=choice.accessory==='glasses'?'Protagonist_A':'Driver';
+  for(const [options,key] of [[faces,'face'],[hairs,'hair'],[eyebrows,'eyebrows']]) {
+    const source=options.find(v=>v.id===choice[key])?.source;
+    if(!source)continue;
+    assets.partModels ||= {};
+    if(!assets.partModels[source])assets.partModels[source]=await loadModel(source);
+  }
+  if(choice.classId==='Paladin' && choice.showHat) {
+    assets.partModels ||= {};
+    if(!assets.partModels.Paladin_with_Helmet)assets.partModels.Paladin_with_Helmet=await loadModel('Paladin_with_Helmet');
+  }
+  if(['glasses','sunglasses','loreGlasses'].includes(choice.accessory)) {
+    const source=choice.accessory==='glasses'?'Protagonist_A':choice.accessory==='loreGlasses'?'Lorekeeper':'Driver';
     assets.accessories ||= {};
     if(!assets.accessories[choice.accessory])assets.accessories[choice.accessory]=await loadModel(source);
   }
