@@ -214,10 +214,23 @@ private final class VaelwynMouseBridge: NSObject, WKScriptMessageHandler {
         webView = view
         monitor = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged, .keyDown]) { [weak self] event in
             guard let self else { return event }
+            if self.forwardFullscreenEscape(event) { return nil }
             if self.forwardAdminKey(event) { return nil }
             self.handle(event)
             return event
         }
+    }
+
+    // Keep the game in the native full-screen space while Escape controls its menus.
+    private func forwardFullscreenEscape(_ event: NSEvent) -> Bool {
+        guard event.type == .keyDown, event.keyCode == 53,
+              event.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty,
+              let view = webView, let window = view.window, event.window === window,
+              window.isKeyWindow, window.styleMask.contains(.fullScreen), isGame(view) else { return false }
+        if !event.isARepeat {
+            view.evaluateJavaScript("window.__vaelwynNativeMouse?.escape()", completionHandler: nil)
+        }
+        return true
     }
 
     // Route the shortcut before WebKit handles keyboard-layout or pointer-lock events.

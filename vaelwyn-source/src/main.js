@@ -107,6 +107,15 @@ if(nativeMouse) {
   window.__vaelwynNativeMouse={
     state(locked) { setMouseLocked(locked); },
     admin() { toggleAdmin(); },
+    escape() {
+      const options={key:'Escape',code:'Escape',bubbles:true,cancelable:true};
+      const unhandled=document.dispatchEvent(new KeyboardEvent('keydown',options));
+      if(unhandled) {
+        const dialog=[...document.querySelectorAll('dialog[open]')].at(-1);
+        if(dialog && dialog.dispatchEvent(new Event('cancel',{cancelable:true})))dialog.close();
+      }
+      document.dispatchEvent(new KeyboardEvent('keyup',options));
+    },
     failed() { lockPending=false;toast('Mouse lock is unavailable.'); },
     move(dx,dy) { if(mouseLocked && playing && !paused && !inventory.open && !grimoire.open)look(dx,dy); }
   };
