@@ -14,3 +14,12 @@ test('swimming and equipment still modify every speed',()=>{
     assert.equal(playerSpeed({...mode,swimming:true,bonus:.08}),base*.55*1.08);
   }
 });
+
+test('flight uses Space and either Shift, leaving C for spells',async()=>{
+  const {flightVertical}=await import('../src/movement-speed.js');
+  assert.equal(flightVertical(new Set(['Space'])),1);
+  assert.equal(flightVertical(new Set(['ShiftLeft'])), -1);
+  assert.equal(flightVertical(new Set(['ShiftRight'])), -1);
+  assert.equal(flightVertical(new Set(['Space','ShiftLeft'])),0);
+  assert.equal(flightVertical(new Set(['KeyC'])),0);
+});

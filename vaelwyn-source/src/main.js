@@ -1,7 +1,7 @@
 import {adminEntities,parseAdminCommand} from './admin-commands.js';
 import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
-import {playerSpeed,runAnimationRate} from './movement-speed.js';
+import {playerSpeed,runAnimationRate,flightVertical} from './movement-speed.js';
 import {clampCameraPitch,orbitOffset} from './camera-orbit.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
@@ -481,9 +481,9 @@ function updatePlayer(dt) {
   if(forward||side){const length=Math.hypot(forward,side);forward/=length;side/=length;}
   const swimming=lakeRadius(position.x,position.z)<.94;
   const shifting=keys.has('ShiftLeft')||keys.has('ShiftRight');
-  shiftTime=shifting?shiftTime+dt:0;
-  const running=shifting && shiftTime>.22;
-  const speed=admin.flight ? admin.speed*(shifting?3:1) :
+  shiftTime=shifting && !admin.flight?shiftTime+dt:0;
+  const running=!admin.flight && shifting && shiftTime>.22;
+  const speed=admin.flight ? admin.speed :
     playerSpeed({dashing:dashTime>0,running,swimming,bonus:inventory.stats().speed});
   const dashing=dashTime>0;
   dashTime=Math.max(0,dashTime-dt);
@@ -496,7 +496,7 @@ function updatePlayer(dt) {
   if(travel(position.x,position.z+dz)) position.z+=dz;
   const ground=groundY(position.x,position.z);
   if(admin.flight) {
-    const rise=(keys.has('Space')?1:0)-(keys.has('KeyC')?1:0);
+    const rise=flightVertical(keys);
     position.y=Math.max(ground,Math.min(500,position.y+rise*speed*dt));
     jumpY=position.y-ground;vertical=0;grounded=false;
   } else {
@@ -938,7 +938,7 @@ function runAdmin(command) {
     if(c.name==='fly') {
       admin.flight=!admin.flight;
       if(!admin.flight){jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);player.position.copy(position);}
-      else {vertical=0;grounded=false;}
+      else {vertical=0;grounded=false;dashTime=shiftTime=0;dashEffects.clear();}
     } else if(c.name==='speed')admin.speed=c.value;
     else if(c.name==='time')dayPhase=((c.value-6)/24%1+1)%1;
     else if(c.name==='freeze')admin.frozen=!admin.frozen;
@@ -1029,7 +1029,7 @@ document.addEventListener('keydown',e=>{
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code))e.preventDefault();
   keys.add(e.code);
   if(e.repeat)return;
-  if(admin.flight && ['ShiftLeft','ShiftRight','Space','KeyC'].includes(e.code)){e.preventDefault();return;}
+  if(admin.flight && ['ShiftLeft','ShiftRight','Space'].includes(e.code)){e.preventDefault();return;}
   if(e.code==='ShiftLeft' || e.code==='ShiftRight') {
     shiftTime=0;
     if(dashCooldown<=0 && deathTime===null) {

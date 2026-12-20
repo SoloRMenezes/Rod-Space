@@ -9,7 +9,7 @@ Alternatively, run `npm install` followed by `npm run dev` and open the local ad
 
 ## Admin commands
 
-Press `-` during gameplay to open the admin panel. Press `-` or Escape to close it. Flight uses WASD, Space to rise, C to descend and Shift to boost.
+Press `-` during gameplay to open the admin panel. Press `-` or Escape to close it. Flight uses WASD, Space to rise and Shift to descend at the configured speed. C remains a spell.
 
 Commands include `/fly`, `/speed 22`, `/time day`, `/time 18.5`, `/freeze`, `/spawn goblin 3`, `/clear` and `/heal`. Clear removes only admin-spawned entities. Time accepts hours from 0 to 24 and the presets sunrise, day, sunset and night.
 
