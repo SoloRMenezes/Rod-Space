@@ -1,3 +1,5 @@
+import { races, findRaceSkin } from './character-catalogue.js';
+import { ensureCharacterSkin } from './character-library.js';
 import { characterIcon } from './character-icons.js';
 import { animationSlots, animationChoices, gameplayClip } from './animation-options.js';
 import * as THREE from 'three';
@@ -26,9 +28,6 @@ export function loadAppearance() {
     }
     if(saved && classes.some(c=>c.id===saved.classId)) {
       const normalized=withAppearanceDefaults(saved);
-      if(selectedSkin(normalized).skeleton) {
-        normalized.type='skelly';normalized.face=faceForType('skelly');
-      }
       return normalized;
     }
     const previous=JSON.parse(localStorage.getItem('vaelwyn-mini-character-v2'));
@@ -45,7 +44,7 @@ export function createCustomizer({makeActor,onApply}) {
   const card=document.getElementById('character-card'),dialog=document.getElementById('customizer');
   const menuHost=document.getElementById('menu-character-preview'),host=document.getElementById('customizer-preview');
   let appearance=withAppearanceDefaults(loadAppearance()),draft={...appearance},assets,renderer,scene,camera,actor,angle=0;
-  let dragging=false,lastX=0,previewClip='Idle',previewFinished=null;
+  let dragging=false,lastX=0,previewClip='Idle',previewFinished=null,buildRequest=0;
   const animationSelect=document.getElementById('preview-animation');
   function playPreview() {
     if(!actor)return;
@@ -110,12 +109,26 @@ export function createCustomizer({makeActor,onApply}) {
     });
     owned.forEach(material=>material.dispose());geometries.forEach(geometry=>geometry.dispose());
   }
-  function rebuild(choice) {
+  async function rebuild(choice) {
     if(!assets || !scene)return;
-    if(actor){scene.remove(actor.root);releaseActor(actor);}
-    actor=makeActor(choice);
-    scene.add(actor.root);
-    fillAnimations();playPreview();
+    const request=++buildRequest,status=byId('skin-load-status'),apply=byId('customizer-apply');
+    status.hidden=true;apply.disabled=false;
+    try {
+      if(selectedSkin(choice).native && !assets.nativeSkins?.[selectedSkin(choice).native]) {
+        status.textContent='Loading character…';status.hidden=false;apply.disabled=true;
+      }
+      await ensureCharacterSkin(assets,choice);
+      if(request!==buildRequest)return;
+      if(actor){scene.remove(actor.root);releaseActor(actor);}
+      actor=makeActor(choice);
+      scene.add(actor.root);
+      fillAnimations();playPreview();
+      status.hidden=true;apply.disabled=false;
+    } catch(error) {
+      if(request!==buildRequest)return;
+      console.error(error);status.textContent='Character could not load. Select another skin.';
+      status.hidden=false;apply.disabled=true;
+    }
   }
   function mount(target) {
     target.append(renderer.domElement);
@@ -124,7 +137,7 @@ export function createCustomizer({makeActor,onApply}) {
   let category='person',skinByClass=new Map(),thumbnailFrame=0,thumbnailRenderer,thumbnailCamera;
   const thumbnails=new Map(), classCards=new Map();
   function thumbnailKey(choice) {
-    return [choice.type,choice.classId,choice.skinId,choice.face,choice.hair,choice.facialHair,choice.eyebrows,choice.skinColour,choice.hairColour,choice.outfitColour,choice.showHat,choice.boneColour,choice.eyeColour].join(':');
+    return [choice.type,choice.race,choice.classId,choice.skinId,choice.face,choice.hair,choice.facialHair,choice.eyebrows,choice.skinColour,choice.hairColour,choice.outfitColour,choice.showHat,choice.boneColour,choice.eyeColour].join(':');
   }
   function thumbnail(choice) {
     const key=thumbnailKey(choice);
@@ -152,7 +165,8 @@ export function createCustomizer({makeActor,onApply}) {
   }
   function selectClass(cls) {
     draft.classId=cls.id;
-    draft.skinId=skinByClass.get(cls.id)||cls.skins[0].id;
+    const skin=cls.skins.find(s=>s.id===skinByClass.get(cls.id))||cls.skins.find(s=>s.race===draft.race)||cls.skins[0];
+    draft.skinId=skin.id;draft.race=skin.race;
   }
   function refresh() {rebuild(draft);renderChoices();}
   function makeCard(label,select) {
@@ -166,7 +180,8 @@ export function createCustomizer({makeActor,onApply}) {
     return {button,img,text};
   }
   const optionGroups=[
-    ['type','Character type',bodyTypes],
+    ['type','Body type',bodyTypes],
+    ['race','Race',races],
     ['face','Face',faces],
     ['hair','Hair',hairs],['facialHair','Facial hair',facialHairs],['eyebrows','Eyebrows',eyebrows],
     ['skinColour','Skin colour',skinColours],['hairColour','Hair colour',hairColours],
@@ -229,27 +244,36 @@ export function createCustomizer({makeActor,onApply}) {
   }
   function syncOptions() {
     const skin=selectedSkin(draft);
-    hatToggle.disabled=!skin.legacyHead && !['Mage','Rogue_Hooded','Knight','Barbarian','Bone_Mage','Bone_Rogue','Bone_Warrior'].includes(skin.outfit);
+    const fixed=!!skin.native;
+    hatToggle.disabled=fixed || (!skin.legacyHead && !['Mage','Rogue_Hooded','Knight','Barbarian','Bone_Mage','Bone_Rogue','Bone_Warrior'].includes(skin.outfit));
+    const note=byId('preset-note');
+    note.hidden=!fixed && draft.race!=='skeleton';
+    note.textContent=t(fixed?'This skin uses its original model and appearance.':'Skeletons use a fixed body.');
+    outfitPanel.hidden=fixed;
     hatToggle.setAttribute('aria-pressed',String(draft.showHat));
     hatToggle.title=hatToggle.disabled?t('No headgear'):t('Hat');
     for(const [id,button] of outfitButtons)button.setAttribute('aria-pressed',String(draft.outfitColour===id));
     outfitValue.textContent=t((outfitColours.find(v=>v.id===draft.outfitColour)||outfitColours[0]).label);
     for(const [key,control] of optionControls) {
       const boneOption=key==='boneColour'||key==='eyeColour';
-      control.row.hidden=key==='type'?false:boneOption?draft.type!=='skelly':draft.type==='skelly';
-      for(const [id,button] of control.buttons)button.setAttribute('aria-pressed',String(draft[key]===id));
+      const editableHuman=!fixed && draft.race==='human';
+      const editableBones=!fixed && draft.race==='skeleton';
+      control.row.hidden=key==='race'||key==='type'?false:boneOption?!editableBones:!editableHuman;
+      if(key==='type')for(const button of control.buttons.values())button.disabled=!editableHuman;
+      if(control.select)control.select.value=draft[key];
+      for(const [id,button] of control.buttons)button.setAttribute('aria-pressed',String(draft[key]===id && (key!=='type'||editableHuman)));
       if(control.value)control.value.textContent=t(control.values.find(v=>v.id===draft[key])?.label||control.values[0].label);
     }
   }
   function changeOption(key,value) {
     draft[key]=value;
-    if(key==='type') {
-      if(value!=='skelly' && selectedSkin(draft).skeleton) {
-        const cls=classes.find(c=>c.id===draft.classId)||classes[0];
-        const human=cls.skins.find(s=>!s.skeleton);
-        if(human){draft.skinId=human.id;skinByClass.set(cls.id,human.id);}
+    if(key==='type')draft.face=faceForType(value);
+    if(key==='race') {
+      const match=findRaceSkin(value,draft.classId);
+      if(match) {
+        Object.assign(draft,match);
+        skinByClass.set(match.classId,match.skinId);
       }
-      draft.face=faceForType(draft.type);
     }
     syncOptions();refresh();
   }
@@ -266,6 +290,14 @@ export function createCustomizer({makeActor,onApply}) {
         button.addEventListener('click',()=>changeOption(key,value.id));
         group.append(button);buttons.set(value.id,button);
       }
+    } else if(key==='race') {
+      const select=document.createElement('select');select.id='race-select';
+      select.setAttribute('aria-label',t(label));
+      for(const value of values) {
+        const option=document.createElement('option');option.value=value.id;option.textContent=t(value.label);select.append(option);
+      }
+      select.addEventListener('change',()=>changeOption(key,select.value));
+      row.append(select);control.select=select;
     } else if(values[0].colour!==undefined) {
       const group=document.createElement('div');group.className='appearance-swatches';row.append(group);
       for(const value of values) {
@@ -296,16 +328,12 @@ export function createCustomizer({makeActor,onApply}) {
     if(classCards.size)return;
     function chooseSkin(cls,skin) {
       skinByClass.set(cls.id,skin.id);selectClass(cls);
-      if(skin.skeleton && draft.type!=='skelly') {
-        draft.type='skelly';draft.face=faceForType('skelly');
-      } else if(!skin.skeleton && draft.type==='skelly') {
-        draft.type='male';draft.face=faceForType('male');
-      }
+      draft.race=skin.race;
       syncOptions();
     }
     for(const cls of classes) {
       const wrap=document.createElement('div');wrap.className='class-card';
-      const current=()=>cls.skins.find(s=>s.id===skinByClass.get(cls.id))||cls.skins[0];
+      const current=()=>cls.skins.find(s=>s.id===skinByClass.get(cls.id))||cls.skins.find(s=>s.race===draft.race)||cls.skins[0];
       const card=makeCard(t(cls.label),()=>chooseSkin(cls,current()));
       card.button.classList.add('class-thumbnail');card.text.remove();
       const family=document.createElement('span');family.className='class-family';
@@ -330,7 +358,7 @@ export function createCustomizer({makeActor,onApply}) {
     }
   }
   function renderChoices() {
-    buildCards();
+    buildCards();syncOptions();
     const sidebar=document.querySelector('#customizer .catalogue-sidebar');
     if(sidebar.dataset.activeType!==category) {
       sidebar.dataset.activeType=category;sidebar.scrollTop=0;
@@ -338,7 +366,7 @@ export function createCustomizer({makeActor,onApply}) {
     byId('catalogue-name').textContent=t(({person:'Character',class:'Classes',animations:'Animations'})[category]);
     if(category==='animations')renderAnimationCatalogue();
     sidebar.querySelectorAll('.catalogue-group').forEach(group=>{group.hidden=group.dataset.type!==category;});
-    byId('skin-name').textContent=t((bodyTypes.find(x=>x.id===draft.type)||bodyTypes[0]).label)+' · '+t(selectedSkin(draft).label);
+    byId('skin-name').textContent=t((races.find(x=>x.id===draft.race)||races[0]).label)+' · '+t(selectedSkin(draft).label);
     const jobs=[];
     function updateImage(img,choice) {
       const key=thumbnailKey(choice);
@@ -349,22 +377,25 @@ export function createCustomizer({makeActor,onApply}) {
     }
     for(const card of classCards.values()) {
       const {cls}=card;
-      const skin=cls.skins.find(s=>s.id===skinByClass.get(cls.id))||cls.skins[0];
+      const skin=cls.skins.find(s=>s.id===skinByClass.get(cls.id))||cls.skins.find(s=>s.race===draft.race)||cls.skins[0];
       card.label.textContent=t(skin.label);
       const selected=draft.classId===cls.id && draft.skinId===skin.id;
       card.wrap.dataset.selected=String(selected);
       card.button.setAttribute('aria-pressed',String(selected));
       if(category==='class')updateImage(card.img,{
-        ...draft,classId:cls.id,skinId:skin.id,
-        type:skin.skeleton?'skelly':draft.type==='skelly'?'male':draft.type,
-        face:skin.skeleton?'skelly':draft.type==='skelly'?faceForType('male'):draft.face
+        ...draft,classId:cls.id,skinId:skin.id,race:skin.race
       });
     }
     cancelAnimationFrame(thumbnailFrame);
     let cursor=0;
-    function drawNext() {
+    async function drawNext() {
       if(cursor>=jobs.length || !dialog.open)return;
       const {img,choice,key}=jobs[cursor++];
+      try {await ensureCharacterSkin(assets,choice);} catch(error) {
+        console.warn('Character thumbnail unavailable',error);
+        thumbnailFrame=requestAnimationFrame(drawNext);return;
+      }
+      if(!dialog.open || img.dataset.wanted!==key)return;
       const url=thumbnail(choice);
       if(url && img.dataset.wanted===key) {img.src=url;img.hidden=false;}
       thumbnailFrame=requestAnimationFrame(drawNext);
@@ -384,7 +415,7 @@ export function createCustomizer({makeActor,onApply}) {
       try {localStorage.setItem(storageKey,JSON.stringify(appearance));} catch {}
       onApply(appearance);
     }
-    cancelAnimationFrame(thumbnailFrame);dialog.close();angle=0;previewClip='Idle_A';animationSelect.value=previewClip;rebuild(appearance);mount(menuHost);
+    cancelAnimationFrame(thumbnailFrame);++buildRequest;dialog.close();angle=0;previewClip='Idle_A';animationSelect.value=previewClip;rebuild(appearance);mount(menuHost);
   }
   card.addEventListener('click',()=>{
     if(!assets || dialog.open)return;

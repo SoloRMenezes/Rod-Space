@@ -1,3 +1,4 @@
+import { ensureCharacterSkin } from './character-library.js';
 import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
 import { createGoblinAsset } from './goblin-model.js';
 import { outfitPath, animationPath, headPath } from './kaykit-packs.js';
@@ -1148,6 +1149,7 @@ async function init() {
     });
     campEffects=createCampEffects(scene,groundY);
     const appearance=customizer.appearance;
+    await ensureCharacterSkin(playerAssets,appearance);
     playerActor=makePlayerActor(appearance);player=new THREE.Group();
     player.add(playerActor.root);scene.add(player);
     position.y=groundY(position.x,position.z);

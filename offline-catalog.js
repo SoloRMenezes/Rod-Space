@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-Bfjbt1p_.js",
-        "bytes": 611380,
-        "sha256": "277a384b472a8064dc63bf045198fd04de1b6e208f426fdf91e8e472aee05be8"
+        "path": "vaelwyn-mini/assets/appearance-AZT-w1UQ.js",
+        "bytes": 614881,
+        "sha256": "cdd29500827637548e8e5469eb2b33655ec9b6c333b428a17a3a38a02c61d0cd"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16500,14 +16500,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-BFqB8Xh2.css",
-        "bytes": 39707,
-        "sha256": "89c76b772d7d28716cf6c88f1a8a5aa27696cec25cd83f48a3562f89913310b3"
+        "path": "vaelwyn-mini/assets/game-Bf21K05a.js",
+        "bytes": 104043,
+        "sha256": "d670999e2bff33051b3511adb214ce63650edfdad5b47f06ceee0545caac5c42"
       },
       {
-        "path": "vaelwyn-mini/assets/game-BUhz6qug.js",
-        "bytes": 102542,
-        "sha256": "d952e8dfd77219ad39affefcc51735c50cdd6037c2c8c2526b01e099bb7e4f0a"
+        "path": "vaelwyn-mini/assets/game-CbQkk0-e.css",
+        "bytes": 39931,
+        "sha256": "6f3486254b27a7dfae8376c4bdba79c056d42cabc573a6bb16b25e5ecb9e93b7"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17031,8 +17031,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 10614,
-        "sha256": "b435f49a4ce1aa0221e2fa0be7e13b4f2c3004ee97d53542f196668b9a0f0ed4"
+        "bytes": 10799,
+        "sha256": "c9863c2db0f2dcaac5ccb74a6900a926acbd0b9d7781ef5399823ec6adb8fdbe"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/fbx/Rig_Medium/Rig_Medium_General.fbx",
@@ -18093,6 +18093,331 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/packs/kaykit-adventurers/sha256-manifest.json",
         "bytes": 21641,
         "sha256": "743ee384ffadc5a9272f10e9fb958fc36329782e85e26d107e5c76a095e4d5b5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/4GTN.glb",
+        "bytes": 896028,
+        "sha256": "2a6d7417b01732c850b3fb5dd4ecc1c0294302857778186f100902dce015023d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/4GTN_Forgotten.glb",
+        "bytes": 1205072,
+        "sha256": "309d27f2af5bb0d551d479834df6edfcff73be6cea5de96ec03f066a512fd9f3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/ActionFigure.glb",
+        "bytes": 450672,
+        "sha256": "4acf8abc51c816cd847cff6c152ce6d98419b886c2882d2fa750c5651723cbc6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Animatronic_Creepy.glb",
+        "bytes": 335568,
+        "sha256": "9456186ed8711139b0d06984450876f965f4d8167cc077777b89f23526e458a0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Animatronic_Normal.glb",
+        "bytes": 267676,
+        "sha256": "94cb280ace0bcb13980ea3db37a3d7f4f9d97a8e5432ff64337fad40c280736b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/AvianSwordsman.glb",
+        "bytes": 370096,
+        "sha256": "2886d76c0feae9d1e09329c268c86e35878b8dcfe5f7982c38492201a209f993"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Barbarian.glb",
+        "bytes": 386648,
+        "sha256": "d37824a1d6e8e8af57ef9ae4a87e9271c3986210fbc432fb44670749a577ccac"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Barbarian_Large.glb",
+        "bytes": 686880,
+        "sha256": "809a7eca2bff3069a864b04150d7983c1d0b320e9176d6a3d158dc5482921adb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/BlackKnight.glb",
+        "bytes": 494772,
+        "sha256": "91cfdbfc7d9b8f541c5d50716eca8d4edae3dcda9b78c07422a9c0ac4919019d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Caveman.glb",
+        "bytes": 239884,
+        "sha256": "cfcb1f1ee37805b1d74002e7bc977b4f92c7347a3ab34c742b93149af394da32"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Clanker.glb",
+        "bytes": 1576020,
+        "sha256": "c345c3895d2693fb1cab15c17cccfdd4e4ae7d8889f0624199a65617fd1091c1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Cleric.glb",
+        "bytes": 484680,
+        "sha256": "b141444e8dd524f6d2a4c8c77595c2651fda2520eb67aa3a89e24e452b2cb98e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Clown.glb",
+        "bytes": 277428,
+        "sha256": "ea5cec1752e1752647dbd4b3e899ad86cccd4c91f1cd0e0f4dcf596b1f9f2cf4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/CombatMech.glb",
+        "bytes": 660896,
+        "sha256": "2a62c2c2b4939c7e3b4f8fd755d333aa44121d7514bdf36f6a4dc2ef738c6adf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Driver.glb",
+        "bytes": 196408,
+        "sha256": "582b11064e158f718384f7f9b451079fa7e1b8ccd81f28fdf874d3e98d69155c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Druid.glb",
+        "bytes": 465800,
+        "sha256": "43c6141be32f60ef8f1e0e1aed90caf6acd1d88c2fa469ec59d92ff23280c106"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Engineer.glb",
+        "bytes": 455468,
+        "sha256": "3398a54498a8a6a3babb43ac5f04aa8ae133d35848ed32139ffab097dcf0942a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Farmer_A.glb",
+        "bytes": 334696,
+        "sha256": "1c0941fdeff102b85ea61c62a2ed1ebf6512be7dd92023b8561674a79530f21a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Farmer_B.glb",
+        "bytes": 390844,
+        "sha256": "1076adce6afda18f0d5f112fa63af298e9e9c20bb2111697914bb55fb6cdbf33"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/FrostGolem.glb",
+        "bytes": 929548,
+        "sha256": "4fe720a98d9a8f048a0aa16b2e81ec77dff8a5ed3ef5e67d02976dfcf5209a53"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Helper_A.glb",
+        "bytes": 265644,
+        "sha256": "bb51251fd2ff31595d0f3cc2957fba45209d53f2b9d532febc7735125e72eb1e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Helper_B.glb",
+        "bytes": 255060,
+        "sha256": "cb83ae69b65543d00488dd56c5f00c81224b9f7bec6ff03ed44851a740f5c09f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Hiker.glb",
+        "bytes": 548768,
+        "sha256": "d8911b38a9d802db5b80da44a0c70d651c323001a2382d7b2d71dc04f726a7cd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Hoarder.glb",
+        "bytes": 1214164,
+        "sha256": "7d46b93dd2e0e3bb2579177e0ce98e208029b0e4fc8d246e9150e4c68f5778c5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/KayKit-CC0-License.txt",
+        "bytes": 1718,
+        "sha256": "9f02357d1a4fdd7c6ed69eac5f4bf2171e34971c89d60e905af10a8db6bcc6e5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Knight.glb",
+        "bytes": 341688,
+        "sha256": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Lorekeeper.glb",
+        "bytes": 584144,
+        "sha256": "e4c908acb5eb1fa90761f0fb1e3b685c7bf4a1101e4f810ca3a327f688822c23"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Mage.glb",
+        "bytes": 352472,
+        "sha256": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/MagicalGirl.glb",
+        "bytes": 437752,
+        "sha256": "e4f21e110e9c1c74aa1f3f468585bb2cf489dda856c4e1e1ad5425fa72b10612"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Mannequin_Large.glb",
+        "bytes": 541784,
+        "sha256": "21a55e38b9d989dc243a7dd2bbf3c21766695925b875c33da9423e6a07e8528a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Mannequin_Medium.glb",
+        "bytes": 420044,
+        "sha256": "368a4c0733280bc810c004b81f31408f43c00e307cf914061e80f192ba25685b"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Marksman.glb",
+        "bytes": 664844,
+        "sha256": "424311aae7d4201c0dd7ace4f2eef080d8b0ef0747b18578e30abc838ecd4d13"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Monster.glb",
+        "bytes": 222236,
+        "sha256": "a701b5f731d580c8b98c00177c554ba62189698f3e2ac1de719bca1f502043d1"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/MonsterCostume.glb",
+        "bytes": 244672,
+        "sha256": "f46a0e9d00c29d84701c65b5ea5410408c24c0f36f9eb2808aab7853fa80516e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Monstrosity.glb",
+        "bytes": 654416,
+        "sha256": "af7a340394d3600614bfc6079aabe9582c1cfb0f8dc2aae7d802c1ce55fa4dcd"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Necromancer.glb",
+        "bytes": 409184,
+        "sha256": "625bab7ea54ab1ae831b73e7dcd1eb05fdf1702a30d06a42be49d33c7aaf7942"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Ninja.glb",
+        "bytes": 277796,
+        "sha256": "5e7fc34eef2011f4d4cf534acad039f2edc18be42d4542cc7c776a62142129e0"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/OrcBrute.glb",
+        "bytes": 754444,
+        "sha256": "ee4aecd0c60d72ab49e4028dc4a30b8445a00f8401988463bab5589f4be27c94"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/OrcRaider.glb",
+        "bytes": 339036,
+        "sha256": "be86374970e9f89fdc75ac1049fd1c58ebdfef3de2e03869e4b714f1b4fe0528"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Paladin.glb",
+        "bytes": 306352,
+        "sha256": "2513ec020fab4973b1cf35fd7e3618265cabbc8eee7315cc20292a97ab30c28c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Paladin_with_Helmet.glb",
+        "bytes": 354808,
+        "sha256": "9059e382b8da8bb86edbcb8d39e526d2b6993f8d93d93348b3db69e44c7a4636"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/PlantWarrior.glb",
+        "bytes": 374448,
+        "sha256": "e4d8de30e6ddb7cb15f3a7b15ce555aa61ed135563910e3150b9a4c766552487"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Protagonist_A.glb",
+        "bytes": 511488,
+        "sha256": "e7b18de009072c45d0c05c829c11eb80bb848a1be6d2ad507659ee05fcd8eb97"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Protagonist_B.glb",
+        "bytes": 461532,
+        "sha256": "61b81c9d942d2ef11905654c28cb7f1011dba0a7e074006f1121dcddcb2fae6c"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Ranger.glb",
+        "bytes": 484712,
+        "sha256": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Robot_One.glb",
+        "bytes": 369508,
+        "sha256": "90ea36ee5fc2a1dcdfc904cdfffd4225a8f031b3df22bdfdf4c7e72e168674fa"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Robot_Two.glb",
+        "bytes": 357844,
+        "sha256": "5a1c0b24e1c41805507206221770b3651bf98c939fd0e76d9d75bfbce85b7b06"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Rogue.glb",
+        "bytes": 409188,
+        "sha256": "cae5d9b2f08d53f7b4ab2617d9f42f021c546eb10920455fdcd82a110867fae4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Rogue_Hooded.glb",
+        "bytes": 381432,
+        "sha256": "e8f3233c6db190506fbef3ad855683e6cb8bd7350de637d923e14a08aef088dc"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Skeleton_Golem.glb",
+        "bytes": 397816,
+        "sha256": "5012c8a8c3483c12ff9231ae8d03449e0d6dabe542967e2cb4d4ba9fb4234870"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Skeleton_Mage.glb",
+        "bytes": 269920,
+        "sha256": "ed4f715cdab0d6f1c536ccbd301c4432ee99db7cddcccc555d3360da39fb446e"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Skeleton_Minion.glb",
+        "bytes": 322764,
+        "sha256": "1976f68b5b47710d6edbe99cc9c0459a390cf067ad5443157e942be8a6ffab58"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Skeleton_Rogue.glb",
+        "bytes": 335420,
+        "sha256": "846d1a30461ac542a7dcf9ab814732235c01d01f2c6fcccc4bbebfcb6aebe9ab"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Skeleton_Warrior.glb",
+        "bytes": 371728,
+        "sha256": "c6a9a2b90423651ba9c4c83e9270d6fba11faf033f83e1c30d0c05f263c3bc39"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/SpaceRanger.glb",
+        "bytes": 309684,
+        "sha256": "302f8aef4af43d0fb00abe8f7a237fbdf5baed356c8c11efe5e038f3177ca854"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/SpaceRanger_FlightMode.glb",
+        "bytes": 413232,
+        "sha256": "91aeb8cc18d8581c4f05a8aec880e5db80a762ac8503b2a476d1bfd7cae0164d"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Superhero.glb",
+        "bytes": 213916,
+        "sha256": "5d7a6387147c681a3e596daa9ef78ff5356a66f92701ba4c0d53b14ff1268022"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Survivalist.glb",
+        "bytes": 367456,
+        "sha256": "d1a28187cdaea1c497ba80d92bd3f4142a69439bb4fc0abb270fed757ae27b43"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Tiefling.glb",
+        "bytes": 525132,
+        "sha256": "76294d982e646aea58a66c0149d0eee9339fe0897792e98638bf3134c85fb5db"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/ToySoldier.glb",
+        "bytes": 417948,
+        "sha256": "de23660681950cde682de7d337e406a4c06da6c529aba7c658b8a5f0a047ae50"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Vampire.glb",
+        "bytes": 348188,
+        "sha256": "53843b4310ddc4abaf719f8f33dd988b72f9c8b71f89764c0abbd38649295448"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Werewolf_Man.glb",
+        "bytes": 208888,
+        "sha256": "d4b3701a3dc2e419050f59e5b9e9035978787b07746b5ce1b918e9ada9b916b5"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Werewolf_Wolf.glb",
+        "bytes": 230060,
+        "sha256": "71f92d89576403b10db38a572e86e54af09738147a096443bde6c1c932ea6ec3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/Witch.glb",
+        "bytes": 320316,
+        "sha256": "25a0435e34f76d9d13d56bbb01d8fb1d7b8b1be5eba596ef30799f1e1f40f54a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-characters/source-manifest.json",
+        "bytes": 22605,
+        "sha256": "32c187e655a00109e0b87552ec2af73e3da013f12fad36486e13410ccf5bae9c"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-dungeon/CharacterOverview.png",
@@ -22475,7 +22800,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 96366287,
-    "version": "c9e797bdd84402c5"
+    "bytes": 125093033,
+    "version": "0992d09b55fc04bb"
   }
 };

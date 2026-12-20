@@ -1,0 +1,380 @@
+[
+  {
+    "file": "KayKit Adventurers 2.0/Barbarian.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/adventurers-2.0/Characters/gltf/Barbarian.glb",
+    "bytes": 386648,
+    "sha256": "d37824a1d6e8e8af57ef9ae4a87e9271c3986210fbc432fb44670749a577ccac"
+  },
+  {
+    "file": "KayKit Adventurers 2.0/Barbarian_Large.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/adventurers-2.0/Characters/gltf/Barbarian_Large.glb",
+    "bytes": 686880,
+    "sha256": "809a7eca2bff3069a864b04150d7983c1d0b320e9176d6a3d158dc5482921adb"
+  },
+  {
+    "file": "KayKit Adventurers 2.0/Druid.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/adventurers-2.0/Characters/gltf/Druid.glb",
+    "bytes": 465800,
+    "sha256": "43c6141be32f60ef8f1e0e1aed90caf6acd1d88c2fa469ec59d92ff23280c106"
+  },
+  {
+    "file": "KayKit Adventurers 2.0/Engineer.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/adventurers-2.0/Characters/gltf/Engineer.glb",
+    "bytes": 455468,
+    "sha256": "3398a54498a8a6a3babb43ac5f04aa8ae133d35848ed32139ffab097dcf0942a"
+  },
+  {
+    "file": "KayKit Adventurers 2.0/Knight.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/adventurers-2.0/Characters/gltf/Knight.glb",
+    "bytes": 341688,
+    "sha256": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
+  },
+  {
+    "file": "KayKit Adventurers 2.0/Mage.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/adventurers-2.0/Characters/gltf/Mage.glb",
+    "bytes": 352472,
+    "sha256": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
+  },
+  {
+    "file": "KayKit Adventurers 2.0/Ranger.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/adventurers-2.0/Characters/gltf/Ranger.glb",
+    "bytes": 484712,
+    "sha256": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
+  },
+  {
+    "file": "KayKit Adventurers 2.0/Rogue.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/adventurers-2.0/Characters/gltf/Rogue.glb",
+    "bytes": 409188,
+    "sha256": "cae5d9b2f08d53f7b4ab2617d9f42f021c546eb10920455fdcd82a110867fae4"
+  },
+  {
+    "file": "KayKit Adventurers 2.0/Rogue_Hooded.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/adventurers-2.0/Characters/gltf/Rogue_Hooded.glb",
+    "bytes": 381432,
+    "sha256": "e8f3233c6db190506fbef3ad855683e6cb8bd7350de637d923e14a08aef088dc"
+  },
+  {
+    "file": "KayKit Character Animations 1.1/Mannequin_Large.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/character-animations-1.1/Mannequin%20Character/characters/Mannequin_Large.glb",
+    "bytes": 541784,
+    "sha256": "21a55e38b9d989dc243a7dd2bbf3c21766695925b875c33da9423e6a07e8528a"
+  },
+  {
+    "file": "KayKit Character Animations 1.1/Mannequin_Medium.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/character-animations-1.1/Mannequin%20Character/characters/Mannequin_Medium.glb",
+    "bytes": 420044,
+    "sha256": "368a4c0733280bc810c004b81f31408f43c00e307cf914061e80f192ba25685b"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/OrcRaider.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/1%20-%20July%202023%20-%20Orc%20Raider/character/OrcRaider.glb",
+    "bytes": 339036,
+    "sha256": "be86374970e9f89fdc75ac1049fd1c58ebdfef3de2e03869e4b714f1b4fe0528"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Paladin.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/10%20-%20April%202024%20-%20Paladin/characters/gltf/Paladin.glb",
+    "bytes": 306352,
+    "sha256": "2513ec020fab4973b1cf35fd7e3618265cabbc8eee7315cc20292a97ab30c28c"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Paladin_with_Helmet.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/10%20-%20April%202024%20-%20Paladin/characters/gltf/Paladin_with_Helmet.glb",
+    "bytes": 354808,
+    "sha256": "9059e382b8da8bb86edbcb8d39e526d2b6993f8d93d93348b3db69e44c7a4636"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Clown.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/11%20-%20May%202024%20-%20Clown/characters/Clown.glb",
+    "bytes": 277428,
+    "sha256": "ea5cec1752e1752647dbd4b3e899ad86cccd4c91f1cd0e0f4dcf596b1f9f2cf4"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Robot_One.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/12%20-%20June%202024%20-%20Robot/characters/Robot_One.glb",
+    "bytes": 369508,
+    "sha256": "90ea36ee5fc2a1dcdfc904cdfffd4225a8f031b3df22bdfdf4c7e72e168674fa"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Robot_Two.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/12%20-%20June%202024%20-%20Robot/characters/Robot_Two.glb",
+    "bytes": 357844,
+    "sha256": "5a1c0b24e1c41805507206221770b3651bf98c939fd0e76d9d75bfbce85b7b06"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Driver.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/2%20-%20August%202023%20-%20Driver/character/gltf/Driver.glb",
+    "bytes": 196408,
+    "sha256": "582b11064e158f718384f7f9b451079fa7e1b8ccd81f28fdf874d3e98d69155c"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Monster.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/3%20-%20September%202023%20-%20Monster%20Costume/character/gltf/Monster.glb",
+    "bytes": 222236,
+    "sha256": "a701b5f731d580c8b98c00177c554ba62189698f3e2ac1de719bca1f502043d1"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/MonsterCostume.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/3%20-%20September%202023%20-%20Monster%20Costume/character/gltf/MonsterCostume.glb",
+    "bytes": 244672,
+    "sha256": "f46a0e9d00c29d84701c65b5ea5410408c24c0f36f9eb2808aab7853fa80516e"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Werewolf_Man.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/4%20-%20October%202023%20-%20Werewolf/characters/gltf/Werewolf_Man.glb",
+    "bytes": 208888,
+    "sha256": "d4b3701a3dc2e419050f59e5b9e9035978787b07746b5ce1b918e9ada9b916b5"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Werewolf_Wolf.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/4%20-%20October%202023%20-%20Werewolf/characters/gltf/Werewolf_Wolf.glb",
+    "bytes": 230060,
+    "sha256": "71f92d89576403b10db38a572e86e54af09738147a096443bde6c1c932ea6ec3"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Animatronic_Creepy.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/5%20-%20November%202023%20-%20Animatronic/characters/gltf/Animatronic_Creepy.glb",
+    "bytes": 335568,
+    "sha256": "9456186ed8711139b0d06984450876f965f4d8167cc077777b89f23526e458a0"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Animatronic_Normal.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/5%20-%20November%202023%20-%20Animatronic/characters/gltf/Animatronic_Normal.glb",
+    "bytes": 267676,
+    "sha256": "94cb280ace0bcb13980ea3db37a3d7f4f9d97a8e5432ff64337fad40c280736b"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/ActionFigure.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/6%20-%20December%202023%20-%20Action%20Figure/character/gltf/ActionFigure.glb",
+    "bytes": 450672,
+    "sha256": "4acf8abc51c816cd847cff6c152ce6d98419b886c2882d2fa750c5651723cbc6"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/SpaceRanger.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/7%20-%20January%202024%20-%20Space%20Ranger/character/SpaceRanger.glb",
+    "bytes": 309684,
+    "sha256": "302f8aef4af43d0fb00abe8f7a237fbdf5baed356c8c11efe5e038f3177ca854"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/SpaceRanger_FlightMode.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/7%20-%20January%202024%20-%20Space%20Ranger/character/SpaceRanger_FlightMode.glb",
+    "bytes": 413232,
+    "sha256": "91aeb8cc18d8581c4f05a8aec880e5db80a762ac8503b2a476d1bfd7cae0164d"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Ninja.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/8%20-%20February%202024%20-%20Ninja/character/Ninja.glb",
+    "bytes": 277796,
+    "sha256": "5e7fc34eef2011f4d4cf534acad039f2edc18be42d4542cc7c776a62142129e0"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 4/Survivalist.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-4/9%20-%20March%202024%20-%20Survivalist/character/Survivalist.glb",
+    "bytes": 367456,
+    "sha256": "d1a28187cdaea1c497ba80d92bd3f4142a69439bb4fc0abb270fed757ae27b43"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/CombatMech.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/1%20-%20July%202024%20-%20Combat%20Mech/characters/CombatMech.glb",
+    "bytes": 660896,
+    "sha256": "2a62c2c2b4939c7e3b4f8fd755d333aa44121d7514bdf36f6a4dc2ef738c6adf"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Protagonist_A.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/10%20-%20April%202025%20-%20Protagonists/characters/Protagonist_A.glb",
+    "bytes": 511488,
+    "sha256": "e7b18de009072c45d0c05c829c11eb80bb848a1be6d2ad507659ee05fcd8eb97"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Protagonist_B.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/10%20-%20April%202025%20-%20Protagonists/characters/Protagonist_B.glb",
+    "bytes": 461532,
+    "sha256": "61b81c9d942d2ef11905654c28cb7f1011dba0a7e074006f1121dcddcb2fae6c"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Hiker.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/11%20-%20May%202025%20-%20Hiker/characters/Hiker.glb",
+    "bytes": 548768,
+    "sha256": "d8911b38a9d802db5b80da44a0c70d651c323001a2382d7b2d71dc04f726a7cd"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Tiefling.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/12%20-%20June%202025%20-%20Tiefling/characters/Tiefling.glb",
+    "bytes": 525132,
+    "sha256": "76294d982e646aea58a66c0149d0eee9339fe0897792e98638bf3134c85fb5db"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Superhero.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/2%20-%20August%202024%20-%20Superhero/characters/Superhero.glb",
+    "bytes": 213916,
+    "sha256": "5d7a6387147c681a3e596daa9ef78ff5356a66f92701ba4c0d53b14ff1268022"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/BlackKnight.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/3%20-%20September%202024%20-%20Black%20Knight/characters/BlackKnight.glb",
+    "bytes": 494772,
+    "sha256": "91cfdbfc7d9b8f541c5d50716eca8d4edae3dcda9b78c07422a9c0ac4919019d"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Vampire.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/4%20-%20October%202024%20-%20Vampire/characters/Vampire.glb",
+    "bytes": 348188,
+    "sha256": "53843b4310ddc4abaf719f8f33dd988b72f9c8b71f89764c0abbd38649295448"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Witch.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/5%20-%20November%202024%20-%20Witch/characters/Witch.glb",
+    "bytes": 320316,
+    "sha256": "25a0435e34f76d9d13d56bbb01d8fb1d7b8b1be5eba596ef30799f1e1f40f54a"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Helper_A.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/6%20-%20December%202024%20-%20Helpers/characters/Helper_A.glb",
+    "bytes": 265644,
+    "sha256": "bb51251fd2ff31595d0f3cc2957fba45209d53f2b9d532febc7735125e72eb1e"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Helper_B.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/6%20-%20December%202024%20-%20Helpers/characters/Helper_B.glb",
+    "bytes": 255060,
+    "sha256": "cb83ae69b65543d00488dd56c5f00c81224b9f7bec6ff03ed44851a740f5c09f"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/FrostGolem.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/7%20-%20January%202025%20-%20FrostGolem/characters/FrostGolem.glb",
+    "bytes": 929548,
+    "sha256": "4fe720a98d9a8f048a0aa16b2e81ec77dff8a5ed3ef5e67d02976dfcf5209a53"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Caveman.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/8%20-%20February%202025%20-%20Caveman/characters/Caveman.glb",
+    "bytes": 239884,
+    "sha256": "cfcb1f1ee37805b1d74002e7bc977b4f92c7347a3ab34c742b93149af394da32"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 5/Clanker.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-5/9%20-%20March%202025%20-%20Clanker/characters/Clanker.glb",
+    "bytes": 1576020,
+    "sha256": "c345c3895d2693fb1cab15c17cccfdd4e4ae7d8889f0624199a65617fd1091c1"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/Lorekeeper.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/1%20-%20July%202025%20-%20Lorekeeper/characters/Lorekeeper.glb",
+    "bytes": 584144,
+    "sha256": "e4c908acb5eb1fa90761f0fb1e3b685c7bf4a1101e4f810ca3a327f688822c23"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/Marksman.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/10%20-%20April%202026%20-%20Marksman/characters/Marksman.glb",
+    "bytes": 664844,
+    "sha256": "424311aae7d4201c0dd7ace4f2eef080d8b0ef0747b18578e30abc838ecd4d13"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/MagicalGirl.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/11%20-%20May%202026%20-%20Magical%20Girl/characters/MagicalGirl.glb",
+    "bytes": 437752,
+    "sha256": "e4f21e110e9c1c74aa1f3f468585bb2cf489dda856c4e1e1ad5425fa72b10612"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/Farmer_A.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/12%20-%20June%202026%20-%20Farmers/characters/Farmer_A.glb",
+    "bytes": 334696,
+    "sha256": "1c0941fdeff102b85ea61c62a2ed1ebf6512be7dd92023b8561674a79530f21a"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/Farmer_B.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/12%20-%20June%202026%20-%20Farmers/characters/Farmer_B.glb",
+    "bytes": 390844,
+    "sha256": "1076adce6afda18f0d5f112fa63af298e9e9c20bb2111697914bb55fb6cdbf33"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/OrcBrute.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/2%20-%20August%202025%20-%20Orc%20Brute/characters/OrcBrute.glb",
+    "bytes": 754444,
+    "sha256": "ee4aecd0c60d72ab49e4028dc4a30b8445a00f8401988463bab5589f4be27c94"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/Cleric.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/3%20-%20September%202025%20-%20Cleric/characters/Cleric.glb",
+    "bytes": 484680,
+    "sha256": "b141444e8dd524f6d2a4c8c77595c2651fda2520eb67aa3a89e24e452b2cb98e"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/Monstrosity.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/4%20-%20October%202025%20-%20Monstrosity/characters/Monstrosity.glb",
+    "bytes": 654416,
+    "sha256": "af7a340394d3600614bfc6079aabe9582c1cfb0f8dc2aae7d802c1ce55fa4dcd"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/PlantWarrior.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/5%20-%20November%202025%20-%20Plant%20Warrior/characters/PlantWarrior.glb",
+    "bytes": 374448,
+    "sha256": "e4d8de30e6ddb7cb15f3a7b15ce555aa61ed135563910e3150b9a4c766552487"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/ToySoldier.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/6%20-%20December%202025%20-%20Toy%20Soldier/characters/ToySoldier.glb",
+    "bytes": 417948,
+    "sha256": "de23660681950cde682de7d337e406a4c06da6c529aba7c658b8a5f0a047ae50"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/4GTN.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/7%20-%20January%202026%20-%204GTN/characters/4GTN.glb",
+    "bytes": 896028,
+    "sha256": "2a6d7417b01732c850b3fb5dd4ecc1c0294302857778186f100902dce015023d"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/4GTN_Forgotten.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/7%20-%20January%202026%20-%204GTN/characters/4GTN_Forgotten.glb",
+    "bytes": 1205072,
+    "sha256": "309d27f2af5bb0d551d479834df6edfcff73be6cea5de96ec03f066a512fd9f3"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/Hoarder.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/8%20-%20February%202026%20-%20Hoarder/characters/Hoarder.glb",
+    "bytes": 1214164,
+    "sha256": "7d46b93dd2e0e3bb2579177e0ce98e208029b0e4fc8d246e9150e4c68f5778c5"
+  },
+  {
+    "file": "KayKit Mystery Monthly Series 6/AvianSwordsman.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/mystery-monthly-series-6/9%20-%20March%202026%20-%20Avian%20Swordsman/characters/AvianSwordsman.glb",
+    "bytes": 370096,
+    "sha256": "2886d76c0feae9d1e09329c268c86e35878b8dcfe5f7982c38492201a209f993"
+  },
+  {
+    "file": "KayKit Skeletons 1.1/Necromancer.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/skeletons-1.1/characters/gltf/Necromancer.glb",
+    "bytes": 409184,
+    "sha256": "625bab7ea54ab1ae831b73e7dcd1eb05fdf1702a30d06a42be49d33c7aaf7942"
+  },
+  {
+    "file": "KayKit Skeletons 1.1/Skeleton_Golem.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/skeletons-1.1/characters/gltf/Skeleton_Golem.glb",
+    "bytes": 397816,
+    "sha256": "5012c8a8c3483c12ff9231ae8d03449e0d6dabe542967e2cb4d4ba9fb4234870"
+  },
+  {
+    "file": "KayKit Skeletons 1.1/Skeleton_Mage.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/skeletons-1.1/characters/gltf/Skeleton_Mage.glb",
+    "bytes": 269920,
+    "sha256": "ed4f715cdab0d6f1c536ccbd301c4432ee99db7cddcccc555d3360da39fb446e"
+  },
+  {
+    "file": "KayKit Skeletons 1.1/Skeleton_Minion.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/skeletons-1.1/characters/gltf/Skeleton_Minion.glb",
+    "bytes": 322764,
+    "sha256": "1976f68b5b47710d6edbe99cc9c0459a390cf067ad5443157e942be8a6ffab58"
+  },
+  {
+    "file": "KayKit Skeletons 1.1/Skeleton_Rogue.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/skeletons-1.1/characters/gltf/Skeleton_Rogue.glb",
+    "bytes": 335420,
+    "sha256": "846d1a30461ac542a7dcf9ab814732235c01d01f2c6fcccc4bbebfcb6aebe9ab"
+  },
+  {
+    "file": "KayKit Skeletons 1.1/Skeleton_Warrior.glb",
+    "source": "https://raw.githubusercontent.com/GeorgeQLe/assets-kaykit-3d-characters/main/assets/kaykit/skeletons-1.1/characters/gltf/Skeleton_Warrior.glb",
+    "bytes": 371728,
+    "sha256": "c6a9a2b90423651ba9c4c83e9270d6fba11faf033f83e1c30d0c05f263c3bc39"
+  }
+]

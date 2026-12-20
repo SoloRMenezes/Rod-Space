@@ -10,36 +10,8 @@ export const outfits = [
   {id:'Bone_Rogue',label:'Bone Rogue'}, {id:'Bone_Warrior',label:'Bone Warrior'}
 ];
 
-// Skins share the class animation set and equipment behaviour.
-export const classes=[
-  {id:'Mage',label:'Mage',skins:[
-    {id:'Mage',label:'Mage',outfit:'Mage'},
-    {id:'SkeletonMage',label:'Skelly Mage',outfit:'Bone_Mage',skeleton:true},
-    {id:'Witch',label:'Witch',outfit:'Mage',legacyHead:'LegacyWitch'},
-    {id:'Jack',label:'Jack',outfit:'Mage',legacyHead:'LegacyJack'},
-  ]},
-  {id:'Rogue',label:'Rogue',skins:[
-    {id:'Rogue',label:'Rogue',outfit:'Rogue'},
-    {id:'Hooded',label:'Hooded Rogue',outfit:'Rogue_Hooded'},
-    {id:'SkeletonRogue',label:'Skelly Rogue',outfit:'Bone_Rogue',skeleton:true}
-  ]},
-  {id:'Knight',label:'Knight',skins:[
-    {id:'Knight',label:'Knight',outfit:'Knight'},
-    {id:'BoneWarrior',label:'Skelly Warrior',outfit:'Bone_Warrior',skeleton:true},
-  ]},
-  {id:'Barbarian',label:'Barbarian',skins:[
-    {id:'Barbarian',label:'Barbarian',outfit:'Barbarian'},
-    {id:'BoneMinion',label:'Skelly Minion',outfit:'Bone_Minion',skeleton:true}
-  ]},
-  {id:'Ranger',label:'Ranger',skins:[
-    {id:'Ranger',label:'Ranger',outfit:'Ranger'}
-  ]}
-];
-export function selectedSkin(appearance) {
-  const legacy={SkellyWarrior:'Knight',SkellyMinion:'Barbarian'};
-  const cls=classes.find(c=>c.id===(legacy[appearance.classId]||appearance.classId))||classes[0];
-  return cls.skins.find(s=>s.id===appearance.skinId)||cls.skins[0];
-}
+export { classes, selectedSkin } from './character-catalogue.js';
+import { selectedSkin } from './character-catalogue.js';
 
 const prefix='limbcopy_';
 const clipCache=new WeakMap();
@@ -230,7 +202,14 @@ function addFaceParts(socket,assets,choice,hooded=false) {
   }
 }
 export function composeAppearance(assets, appearance) {
-  const choice=withAppearanceDefaults(appearance),skin=selectedSkin(choice);
+  const saved=withAppearanceDefaults(appearance),skin=selectedSkin(saved);
+  if(skin.native) {
+    const asset=assets.nativeSkins?.[skin.native];
+    if(!asset)throw new Error('Character skin is not loaded: '+skin.native);
+    return {scene:asset.scene,animations:asset.animations};
+  }
+  // Skeleton is a race. The face compositor still uses its skull path internally.
+  const choice={...saved,type:skin.race==='skeleton'?'skelly':saved.type};
   const base=assets[skin.outfit]||assets.Mage;
   const boneBody=skin.outfit.startsWith('Bone_');
   const skellyFace=!!skin.skeleton || choice.type==='skelly' || boneBody;

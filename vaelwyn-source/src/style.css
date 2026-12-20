@@ -640,3 +640,5 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #menu-settings:hover,#menu-settings:focus-visible{border-color:#e1c47f;background:#354b39}
 
 #pause-screen{z-index:6}
+#customizer .appearance-field select{width:100%;margin-top:8px;background:#293b31;color:#f3ead4;border:1px solid #77846c;border-radius:4px;padding:8px}
+#customizer .appearance-types button:disabled{opacity:.55;cursor:default}
