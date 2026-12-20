@@ -1,17 +1,18 @@
+import { bindTouchPress } from './touch-press.js';
+
 export function createTouchControls(onAction,layout='joystick') {
   const coarse=matchMedia('(pointer:coarse)');
   const root=document.getElementById('touch-controls');
   const stick=root.querySelector('.touch-stick');
   const knob=stick.querySelector('i');
   const arrows=stick.querySelector('.touch-arrows');
-  const dash=root.querySelector('[data-action="dashRun"]');
   const lock=root.querySelector('[data-action="lock"]');
   const vector={forward:0,side:0},directions=new Map();
-  let pointer=null,running=false,enabled=false,aimLocked=false,dashPointer=null,holdTimer;
+  let pointer=null,running=false,enabled=false,aimLocked=false,lastForwardTap=-Infinity,runningPointer=null;
   function reset() {
     pointer=null;vector.forward=vector.side=0;knob.style.transform='';
-    directions.clear();stick.classList.remove('active');
-    clearTimeout(holdTimer);dashPointer=null;running=false;dash.setAttribute('aria-pressed','false');
+    directions.clear();stick.classList.remove('active','running');
+    running=false;runningPointer=null;lastForwardTap=-Infinity;
   }
   function setLayout(value) {
     reset();layout=value==='arrows'?'arrows':'joystick';
@@ -28,12 +29,14 @@ export function createTouchControls(onAction,layout='joystick') {
     if(e.pointerId!==pointer)return;
     const rect=stick.getBoundingClientRect(),radius=rect.width*.34;
     let x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
-    const length=Math.hypot(x,y);
-    if(length>radius){x*=radius/length;y*=radius/length;}
+    const distance=Math.hypot(x,y);
+    running=distance>=radius*.9;
+    if(distance>radius){x*=radius/distance;y*=radius/distance;}
     const strength=Math.hypot(x,y)/radius;
     const scale=strength<.12?0:(strength-.12)/(.88*radius);
     vector.side=x*scale;vector.forward=-y*scale;
     knob.style.transform='translate('+x+'px,'+y+'px)';
+    stick.classList.toggle('running',running);
   }
   stick.addEventListener('pointerdown',e=>{
     if(layout!=='joystick' || pointer!==null)return;
@@ -50,32 +53,35 @@ export function createTouchControls(onAction,layout='joystick') {
     const length=Math.max(1,Math.hypot(x,y));
     vector.side=x/length;vector.forward=y/length;
     stick.classList.toggle('active',directions.size>0);
+    stick.classList.toggle('running',running);
   }
   for(const button of arrows.querySelectorAll('button')) {
     button.addEventListener('pointerdown',e=>{
+      if(layout!=='arrows')return;
       e.preventDefault();button.setPointerCapture(e.pointerId);
-      directions.set(e.pointerId,button.dataset.direction);updateDirections();
+      const direction=button.dataset.direction;
+      if(direction==='up') {
+        const now=performance.now();
+        if(now-lastForwardTap<300){runningPointer=e.pointerId;running=true;lastForwardTap=-Infinity;}
+        else lastForwardTap=now;
+      }
+      directions.set(e.pointerId,direction);updateDirections();
     });
     for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,e=>{
-      directions.delete(e.pointerId);updateDirections();
+      directions.delete(e.pointerId);
+      if(e.pointerId===runningPointer){runningPointer=null;running=false;}
+      if(type==='pointercancel')lastForwardTap=-Infinity;
+      updateDirections();
     });
   }
   for(const type of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(type,e=>{
-    if(e.pointerId===pointer){pointer=null;vector.forward=vector.side=0;knob.style.transform='';stick.classList.remove('active');}
-  });
-  dash.addEventListener('pointerdown',e=>{
-    if(dashPointer!==null)return;
-    e.preventDefault();dashPointer=e.pointerId;dash.setPointerCapture(e.pointerId);
-    onAction('dash');
-    holdTimer=setTimeout(()=>{running=true;dash.setAttribute('aria-pressed','true');},220);
-  });
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])dash.addEventListener(type,e=>{
-    if(e.pointerId!==dashPointer)return;
-    clearTimeout(holdTimer);dashPointer=null;running=false;dash.setAttribute('aria-pressed','false');
+    if(e.pointerId===pointer){
+      pointer=null;vector.forward=vector.side=0;running=false;knob.style.transform='';
+      stick.classList.remove('active','running');
+    }
   });
   for(const button of root.querySelectorAll('[data-action]')) {
-    if(button===dash)continue;
-    button.addEventListener('click',()=>{
+    bindTouchPress(button,()=>{
       if(button===lock){aimLocked=!aimLocked;lock.setAttribute('aria-pressed',String(aimLocked));return;}
       onAction(button.dataset.action);
     });

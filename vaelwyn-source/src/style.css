@@ -881,3 +881,31 @@ body:has(#customizer[open]) #menu{visibility:hidden}
   .touch-device #customizer .stage-caption{flex:none}
   .touch-device #customizer .outfit-colours,.touch-device #customizer .animation-control{flex:none}
 }
+
+/* Size the game to the visible viewport, including during Safari toolbar changes. */
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+#game{
+  position:fixed;inset:auto;
+  top:var(--game-top,0px);left:var(--game-left,0px);
+  width:var(--game-width,100%);height:var(--game-height,100dvh);
+  overflow:hidden;
+}
+#customizer{
+  inset:auto;top:var(--game-top,0px);left:var(--game-left,0px);
+  width:var(--game-width,100%);height:var(--game-height,100dvh);
+}
+.touch-device #viewport canvas,.touch-device .abilities button{touch-action:none}
+.touch-stick.running{opacity:1;border-color:#f1d594}
+.touch-stick.running i{background:#e8c67b}
+.touch-stick.running[data-layout=arrows] [data-direction=up]{background:#665c39}
+.touch-device #hotbar{
+  bottom:max(4px,env(safe-area-inset-bottom));
+}
+@media (orientation:landscape) and (max-height:360px){
+  .touch-device .abilities button{width:38px;height:38px;min-width:38px;min-height:38px}
+  .touch-device .map-wrap{top:54px;width:48px;height:48px}
+  .touch-device #hotbar .item-slot{width:24px;height:28px}
+  .touch-actions{bottom:calc(max(6px,env(safe-area-inset-bottom)) + 34px)}
+  .touch-stick{bottom:calc(max(6px,env(safe-area-inset-bottom)) + 49px);width:80px}
+  .touch-device .mana{width:95px}
+}

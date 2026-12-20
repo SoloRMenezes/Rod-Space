@@ -24,6 +24,7 @@ import { Inventory, itemIcon, itemInfo } from './inventory.js';
 import { setHeldModel } from './held-model.js';
 import { gearCatalog } from './gear-catalog.js';
 import { settings, bindSettings } from './settings.js';
+import { bindTouchPress } from './touch-press.js';
 import { t, preventOrphan } from './locale.js';
 import { createGrimoire } from './grimoire.js';
 import { createCustomizer } from './customizer.js';
@@ -41,7 +42,7 @@ scene.fog=new THREE.FogExp2(dayHorizon.clone(),.0026);
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.08,650);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.setSize(innerWidth,innerHeight);
+renderer.setSize(innerWidth,innerHeight,false);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -1005,7 +1006,7 @@ function selectSpell(name) {
 }
 spellButtons.forEach(button=>{
   button.setAttribute('aria-pressed','false');
-  button.addEventListener('click',()=>selectSpell(button.dataset.spell));
+  bindTouchPress(button,()=>selectSpell(button.dataset.spell));
 });
 $('close-inventory').addEventListener('click',closeInventory);
 function nearbyCampCache() {
@@ -1274,8 +1275,14 @@ renderer.domElement.addEventListener('mousedown',e=>{
   } else if(e.button===0 && mouseLocked)worldAction();
 });
 let lookStartX=0,lookStartY=0,lookMoved=false;
+const touchLooks=new Map();
 renderer.domElement.addEventListener('pointerdown',e=>{
   if(!playing || paused || inventory.open || grimoire.open || admin.open || mouseLocked || firstPerson && !touchControls.enabled)return;
+  if(e.pointerType==='touch') {
+    e.preventDefault();
+    touchLooks.set(e.pointerId,{startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false});
+    renderer.domElement.setPointerCapture(e.pointerId);return;
+  }
   if(e.button!==0 || lookPointer!==null)return;
   updateCursorAim(e);
   lookPointer=e.pointerId;lookStartX=lastLookX=e.clientX;lookStartY=lastLookY=e.clientY;lookMoved=false;
@@ -1288,6 +1295,13 @@ function updateCursorAim(e) {
   );
 }
 renderer.domElement.addEventListener('pointermove',e=>{
+  const touch=touchLooks.get(e.pointerId);
+  if(touch) {
+    if(!playing || paused || inventory.open)return;
+    if(Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)>9)touch.moved=true;
+    if(touch.moved)look((e.clientX-touch.x)*1.7,(e.clientY-touch.y)*1.7);
+    touch.x=e.clientX;touch.y=e.clientY;return;
+  }
   if(!mouseLocked)updateCursorAim(e);
   if(mouseLocked || e.pointerId!==lookPointer || !playing || paused || inventory.open)return;
   if(Math.hypot(e.clientX-lookStartX,e.clientY-lookStartY)>9)lookMoved=true;
@@ -1300,6 +1314,14 @@ document.addEventListener('mousemove',e=>{
 });
 for(const event of ['pointerup','pointercancel','lostpointercapture']) {
   renderer.domElement.addEventListener(event,e=>{
+    const touch=touchLooks.get(e.pointerId);
+    if(touch) {
+      touchLooks.delete(e.pointerId);
+      if(event==='pointerup' && !touch.moved && Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)<=9) {
+        updateCursorAim(e);worldAction();
+      }
+      return;
+    }
     if(e.pointerId!==lookPointer)return;
     if(event==='pointerup' && !lookMoved && Math.hypot(e.clientX-lookStartX,e.clientY-lookStartY)<=9) {
       updateCursorAim(e);worldAction();
@@ -1313,9 +1335,28 @@ document.addEventListener('wheel',e=>{
   }
 },{passive:false});
 window.addEventListener('blur',pause);
-window.addEventListener('resize',()=>{
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
-});
+// Match the visible viewport as Safari's browser chrome and safe areas change.
+let viewportWidth=0,viewportHeight=0;
+function resizeViewport() {
+  const view=window.visualViewport;
+  const width=Math.max(1,Math.round(view?.width||innerWidth));
+  const height=Math.max(1,Math.round(view?.height||innerHeight));
+  const style=document.documentElement.style;
+  style.setProperty('--game-width',width+'px');
+  style.setProperty('--game-height',height+'px');
+  style.setProperty('--game-left',Math.round(view?.offsetLeft||0)+'px');
+  style.setProperty('--game-top',Math.round(view?.offsetTop||0)+'px');
+  if(width!==viewportWidth || height!==viewportHeight) {
+    viewportWidth=width;viewportHeight=height;
+    camera.aspect=width/height;camera.updateProjectionMatrix();
+    renderer.setSize(width,height,false);
+  }
+}
+window.addEventListener('resize',resizeViewport);
+window.addEventListener('orientationchange',resizeViewport);
+window.visualViewport?.addEventListener('resize',resizeViewport);
+window.visualViewport?.addEventListener('scroll',resizeViewport);
+resizeViewport();
 let nativeMouseMode='inactive';
 function syncMouseMode() {
   const active=playing && !paused && !entry && !inventory.open && !grimoire.open && !admin.open && !talkingNpc;
