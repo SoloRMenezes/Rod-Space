@@ -206,26 +206,68 @@ p,footer,#toast,.setting-list label{text-wrap:pretty;overflow-wrap:break-word}
 #aim-reticle{position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);
   border:1px solid #fff1cd;border-radius:50%;box-shadow:0 0 3px #1c3027;pointer-events:none}
 
-#grimoire{width:min(590px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;
-  color:#f5efdc;background:#263a2e;border:1px solid #bda56c;border-radius:6px;box-shadow:0 20px 70px #101a16bb}
+#grimoire{width:min(980px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);
+  padding:9px;overflow:auto;color:#463221;background:#493021;border:2px solid #8a6743;
+  border-radius:14px 12px 12px 14px;box-shadow:0 20px 70px #101a16bb, inset 0 0 0 2px #302016}
 #grimoire::backdrop{background:#102019a8;backdrop-filter:blur(4px)}
-.grimoire-page{padding:clamp(16px,4vw,28px)}
-.grimoire-page header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bda56c66;padding-bottom:12px}
-.grimoire-page h2,.grimoire-detail h3{font-family:Georgia,serif;font-weight:500;margin:0;color:#e3c88a}
-.grimoire-page h2{font-size:clamp(26px,5vw,38px)}
-.grimoire-close,.grimoire-spells button{background:#1c3025;color:#f5efdc;border:1px solid #a68e6077;border-radius:4px;padding:8px 10px}
-.grimoire-content{display:grid;grid-template-columns: minmax(120px,1fr) minmax(0,1.15fr);gap:18px;margin-top:16px}
-.grimoire-spells{display:flex;flex-direction:column;gap:5px}
-.grimoire-spells button{display:flex;align-items:center;gap:8px;text-align:left}
-.grimoire-spells button[aria-pressed=true]{border-color:#e3c88a;background:#40513b}
-#grimoire svg{width:26px;height:26px;fill:none;stroke:#e3c88a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.grimoire-spells kbd{margin-left:auto;color:#e3c88a;font:700 11px system-ui}
-.grimoire-detail{padding:12px;background:#1c3025;border:1px solid #a68e6044;border-radius:4px}
-.grimoire-detail svg{width:44px!important;height:44px!important}
-.grimoire-detail h3{font-size:22px;margin-top:5px}
-.grimoire-detail p{line-height:1.45;text-wrap:pretty}
-.grimoire-detail small{color:#d8bc7c}
-@media(max-width:420px){.grimoire-content{grid-template-columns:1fr;gap:8px}}
+.grimoire-book{display:grid;grid-template-columns:1fr 1fr;min-height:450px;
+  border:1px solid #9a754c;border-radius:6px;overflow:hidden}
+.book-leaf{position:relative;min-width:0;padding:clamp(18px,3vw,34px);
+  background-color:#ead6a9;background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23755632' opacity='.12' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 50% 40%,#f8e9c9 12%,#e6cc98 75%,#c7a46d 100%)}
+.book-index{box-shadow:inset -16px 0 20px -17px #59401f; border-right:1px solid #a68a5e}
+.book-study{box-shadow:inset 13px 0 20px -17px #59401f}
+.book-leaf::before{content:"";position:absolute;inset:9px;border:1px solid #84623c55;
+  border-radius:3px;pointer-events:none}
+.book-caption,.spell-school{font:700 10px/1.3 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#765535}
+.grimoire-page h2,#grimoire h2,#grimoire h3{font-family:Georgia,serif;font-weight:500;line-height:1.1;margin:5px 0 12px;color:#43301e}
+#grimoire h2{font-size:clamp(30px,4vw,48px)}
+.book-index header{border-bottom:1px solid #9a774e}
+.grimoire-spells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:18px}
+.grimoire-spells button{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 5px;
+  text-align:left;color:#493323;background:transparent;border:1px solid transparent;border-radius:5px}
+.grimoire-spells button:hover,.grimoire-spells button[aria-pressed=true]{background:#b68d4b28;border-color:#967046}
+.grimoire-spells button:focus-visible,.grimoire-close:focus-visible{outline:2px solid #62401e;outline-offset:2px}
+.spell-medallion{display:grid;place-items:center;flex:none;width:38px;height:38px;border:2px solid #ac854b;
+  border-radius:50%;background:#34473f;box-shadow:inset 0 0 0 2px #67735a}
+#grimoire .spell-medallion svg{width:24px;height:24px;fill:none;stroke:#f2d794;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#grimoire .spell-core{fill:currentColor}
+.spell-name{font-family:Georgia,serif;font-size:15px;overflow-wrap:anywhere}
+.grimoire-spells kbd{margin-left:auto;font:600 10px system-ui;color:#72563a}
+.book-ornament{font:42px Georgia,serif;text-align:center;color:#8e6945;opacity:.65;margin-top:12px}
+@media(min-width:651px){
+  .grimoire-spells{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+  .grimoire-spells button{position:relative;flex-direction:column;justify-content:center;gap:6px;padding:12px 4px;min-height:96px;text-align:center}
+  .spell-medallion{width:50px;height:50px}
+  #grimoire .spell-medallion svg{width:30px;height:30px}
+  .grimoire-spells kbd{position:absolute;right:5px;top:4px}
+  .book-ornament{margin-top:20px}
+}
+.grimoire-spells [data-spell=pulse] .spell-medallion{background:#465b58}
+.grimoire-spells [data-spell=heal] .spell-medallion{background:#526c4b}
+.grimoire-spells [data-spell=blink] .spell-medallion{background:#555477}
+.grimoire-spells [data-spell=barrier] .spell-medallion{background:#3e6273}
+.grimoire-spells [data-spell=lantern] .spell-medallion{background:#785830}
+
+.grimoire-close{position:absolute;right:17px;top:17px;color:#61492f;background:#e8d1a2;
+  border:1px solid #98764e;border-radius:4px;padding:4px 8px;font-size:12px}
+.grimoire-detail{font-family:Georgia,serif}
+.grimoire-detail h3{font-size:clamp(30px,4vw,45px);border-bottom:1px solid #9a774e;padding-bottom:8px}
+.spell-school{display:block;padding-right:60px;margin-top:4px}
+.spell-art{margin:0 auto;max-width:330px}
+.spell-illustration{display:block;width:100%;height:auto;color:#735337}
+.diagram-guide{stroke:currentColor;stroke-width:.7;opacity:.45}
+.diagram-ink{stroke:currentColor;stroke-width:1.6}
+.grimoire-detail p{font-size:clamp(16px,2vw,20px);line-height:1.45;margin:8px 0 14px}
+.spell-facts{font:600 12px system-ui;color:#765535;border-top:1px solid #9a774e77;padding-top:9px}
+@media(max-width:650px){
+  #grimoire{padding:5px;width:calc(100% - 16px);max-height:calc(100% - 16px)}
+  .grimoire-book{grid-template-columns:1fr;min-height:0}
+  .book-leaf{padding:16px}.book-index{border-right:0;border-bottom:1px solid #a68a5e}
+  .book-ornament{display:none}.grimoire-spells{margin-top:8px;gap:2px}
+  .spell-art{max-width:190px}.grimoire-close{position:fixed;right:19px;top:19px}
+}
 
 /* Title and character selection */
 #menu{display:grid;place-items:center;padding:24px;

@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-villagers');
-const SHELL = 'rod-shell-villagers-220ebbe97165294d';
+importScripts('./offline-catalog.js?v=20261220-grimoirebook');
+const SHELL = 'rod-shell-grimoirebook-76da7359265b271a';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
