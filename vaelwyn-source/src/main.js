@@ -1,3 +1,4 @@
+import {playerSpeed,runAnimationRate} from './movement-speed.js';
 import {clampCameraPitch,orbitOffset} from './camera-orbit.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
@@ -162,7 +163,7 @@ function animateActor(actor,name,dt) {
     }
     const dodge=name.startsWith('Dodge_');
     const fade=(dodge || actor.name?.startsWith('Dodge_')) ? .055 : .18;
-    next.setEffectiveTimeScale(dodge?actor.clips[clipName].duration/.19:1);
+    next.setEffectiveTimeScale(dodge?actor.clips[clipName].duration/.19:actor.animationChoices && name==='Running_A'?runAnimationRate:1);
     next.fadeIn(fade).play();
     if(actor.action) actor.action.fadeOut(fade);
     actor.action=next; actor.name=name;actor.clipName=clipName;
@@ -481,7 +482,8 @@ function updatePlayer(dt) {
   const swimming=lakeRadius(position.x,position.z)<.94;
   const shifting=keys.has('ShiftLeft')||keys.has('ShiftRight');
   shiftTime=shifting?shiftTime+dt:0;
-  const speed=(dashTime>0?13:shifting && shiftTime>.22?7:4.2)*(swimming ? .55 : 1)*(1+inventory.stats().speed);
+  const running=shifting && shiftTime>.22;
+  const speed=playerSpeed({dashing:dashTime>0,running,swimming,bonus:inventory.stats().speed});
   const dashing=dashTime>0;
   dashTime=Math.max(0,dashTime-dt);
   dashCooldown=Math.max(0,dashCooldown-dt);
@@ -504,7 +506,6 @@ function updatePlayer(dt) {
     facingTarget=Math.atan2(travelledX,travelledZ);
   }
   player.rotation.y=turnTowards(player.rotation.y,facingTarget,dt,dashing?12:9);
-  const running=shifting && shiftTime>.22;
   const casting=castHeldKey && keys.has(castHeldKey)?'Spellcast_Hold':castTime>0?'Spellcast':null;
   animateActor(playerActor,dashing?dashClip:casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
   dashEffects.update(dt,position,dashX,dashZ,dashing);
