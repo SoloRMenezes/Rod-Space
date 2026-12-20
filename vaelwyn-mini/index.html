@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-Dxir04CJ.js"></script>
+  <script type="module" crossorigin src="./assets/game-UwinPnux.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/appearance-DGt_HqC2.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-BktZZigM.css">
+  <link rel="stylesheet" crossorigin href="./assets/game-BkSdukWm.css">
 </head>
 <body>
   <main id="game">
@@ -124,9 +124,9 @@
       <button id="menu-settings" type="button" data-i18n="Settings">Settings</button>
       </div>
     </section>
-    <dialog id="save-selector" aria-label="Choose a save">
+    <dialog id="save-selector" aria-label="Choose a save" tabindex="-1" autofocus>
       <div class="save-panel">
-        <button id="save-close" type="button" aria-label="Close">×</button>
+        <button id="save-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         <div id="save-grid" class="save-grid"></div>
         <form id="new-save-form" hidden>
           <label for="save-name">Save name</label>
@@ -162,6 +162,7 @@
             <div><button id="catalogue-prev" aria-label="Switch catalogue">‹</button><strong id="catalogue-name" aria-live="polite"></strong><button id="catalogue-next" aria-label="Switch catalogue">›</button></div>
           </div>
         </header>
+        <label id="edit-save-name-field" hidden><span data-i18n="Save name">Save name</span><input id="edit-save-name" maxlength="40" required></label>
         <div class="customizer-body">
           <div class="catalogue-stage">
             <div class="preview-frame">

@@ -947,8 +947,9 @@ async function activateSlot(id) {
 function editSlot(id) {
   const slot=slots.find(s=>s.id===id);if(!slot)return;
   customizer.openFor(slot.appearance,{
-    onApply(appearance) {
-      slot.appearance=appearance;slot.updatedAt=Date.now();
+    name:slot.name,
+    onApply(appearance,name) {
+      slot.name=name;slot.appearance=appearance;slot.updatedAt=Date.now();
       if(!writeSlots(localStorage,slots))toast('Could not save your journey.');
       saveSelector.show();
     },

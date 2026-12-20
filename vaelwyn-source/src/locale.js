@@ -78,6 +78,7 @@ const words={
   'Confirm delete':['Confirmar eliminação','削除を確認','さくじょを かくにん'],
   'New save':['Nova gravação','新しいセーブ','あたらしい セーブ'],
   'Choose a save':['Escolher gravação','セーブを選択','セーブを えらぶ'],
+  'Edit save':['Editar gravação','セーブを編集','セーブを へんしゅう'],
   'Save name':['Nome da gravação','セーブ名','セーブめい'],
   'Back':['Voltar','戻る','もどる'],
   'Loading character…':['A carregar personagem…','キャラクターを読み込み中…','キャラクターを よみこみちゅう…'],

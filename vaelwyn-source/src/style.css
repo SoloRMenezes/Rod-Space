@@ -762,3 +762,10 @@ body:has(#customizer[open]) #menu{visibility:hidden}
   .save-play img{height:clamp(140px,25vh,220px)}
   .save-add{min-height:calc(clamp(140px,25vh,220px) + 56px)}
 }
+
+#save-selector:focus{outline:none}
+#save-close{display:grid;place-items:center;width:34px;height:34px;padding:0;line-height:1;border:1px solid transparent;border-radius:4px}
+#save-close svg,.save-delete svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#save-close:focus-visible,.save-edit:focus-visible,.save-delete:focus-visible{outline:2px solid #e3c88a;outline-offset:2px}
+#edit-save-name-field:not([hidden]){display:flex;align-items:center;gap:12px;margin:10px 0;color:#e3c88a}
+#edit-save-name{font:inherit;color:#f5efdc;background:#252b2d;border:1px solid #a68e6077;border-radius:4px;padding:8px;max-width:260px}

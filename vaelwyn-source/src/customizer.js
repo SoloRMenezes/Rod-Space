@@ -480,12 +480,23 @@ export function createCustomizer({makeActor,onApply}) {
   function openFor(initial,callbacks=null) {
     if(!assets || dialog.open)return;
     session=callbacks;
+    const nameField=document.getElementById('edit-save-name-field');
+    const nameInput=document.getElementById('edit-save-name');
+    nameField.hidden=typeof callbacks?.name!=='string';
+    nameInput.value=callbacks?.name??'';
+    nameInput.setCustomValidity('');
     draft={...initial,animations:animationChoices(initial.animations)};syncOptions();angle=0;
     skinByClass=new Map([[draft.classId,draft.skinId]]);
     category='person';rebuild(draft);renderChoices();mount(host);dialog.showModal();
   }
   function close(apply=false) {
     if(!dialog.open)return;
+    const nameInput=document.getElementById('edit-save-name');
+    const editedName=nameInput.value.trim();
+    if(apply && typeof session?.name==='string' && !editedName) {
+      nameInput.setCustomValidity('Enter a save name.');
+      nameInput.reportValidity();return;
+    }
     const callbacks=session;session=null;
     if(apply && !callbacks) {
       appearance={...draft};onApply(appearance);
@@ -493,10 +504,11 @@ export function createCustomizer({makeActor,onApply}) {
     const result={...draft};
     cancelAnimationFrame(thumbnailFrame);++buildRequest;dialog.close();angle=0;previewClip='Idle_A';animationSelect.value=previewClip;rebuild(appearance);mount(menuHost);
     if(callbacks) {
-      if(apply)callbacks.onApply?.(result);
+      if(apply)callbacks.onApply?.(result,editedName);
       else callbacks.onCancel?.();
     }
   }
+  document.getElementById('edit-save-name').addEventListener('input',e=>e.target.setCustomValidity(''));
   card.addEventListener('click',()=>openFor(appearance));
   document.getElementById('customizer-cancel').addEventListener('click',()=>close());
   document.getElementById('customizer-apply').addEventListener('click',()=>close(true));

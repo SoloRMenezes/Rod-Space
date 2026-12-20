@@ -25,11 +25,11 @@ export function createSaveSelector({getSlots,thumbnail,onPlay,onNew,onEdit,onDel
       play.append(img,title,cls);
       play.onclick=()=>run(()=>onPlay(slot.id));
       const edit=document.createElement('button');edit.type='button';edit.className='save-edit';
-      edit.setAttribute('aria-label',t('Customize character')+' '+slot.name);
-      edit.title=t('Customize character');
+      edit.setAttribute('aria-label',t('Edit save')+' '+slot.name);
+      edit.title=t('Edit save');
       edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 11-11 4 4L8 20H4z M13 7l4 4"/></svg>';
       edit.onclick=()=>{dialog.close();onEdit(slot.id);};
-      const del=document.createElement('button');del.type='button';del.className='save-delete';del.textContent='×';
+      const del=document.createElement('button');del.type='button';del.className='save-delete';del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
       del.setAttribute('aria-label',t('Delete')+' '+slot.name);del.title=t('Delete');
       del.onclick=()=>{
         pendingDelete=slot.id;
@@ -79,7 +79,7 @@ export function createSaveSelector({getSlots,thumbnail,onPlay,onNew,onEdit,onDel
   dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
   dialog.addEventListener('close',()=>{if(!dialog.open)generation++;});
   return {
-    show(){if(dialog.open)return;dialog.showModal();showGrid();},
+    show(){if(dialog.open)return;dialog.showModal();dialog.focus({preventScroll:true});showGrid();},
     get open(){return dialog.open;}
   };
 }
