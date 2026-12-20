@@ -14,6 +14,7 @@ export const hairs=[
   {id:'short',label:'Short',file:'knightHeadA.glb'},
   {id:'swept',label:'Swept',file:'rogueHeadA.glb'},
   {id:'long',label:'Long',file:'mageHeadA.glb'},
+  {id:'afro',label:'Afro'},
   ...partSources.map(s=>({id:'part-'+s.id,label:s.label,source:s.id})),
 ];
 export const facialHairs=[

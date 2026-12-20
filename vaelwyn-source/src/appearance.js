@@ -1,3 +1,4 @@
+import {makeAfro} from './afro-hair.js';
 import {fitOffsets,glassesPlacement} from './equipment-fit.js';
 import * as THREE from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
@@ -269,6 +270,7 @@ function addFaceParts(socket,assets,choice,hooded=false) {
     add(parts('knightHeadA.glb')[2],hair,p=>p.minY>.45 && p.maxY<.8);
   else if(choice.eyebrows!=='none')
     add(parts('mageHeadA.glb')[2],hair);
+  if(!hooded && choice.hair==='afro')socket.add(makeAfro(hair));
   if(!hooded && hairSource)donorPart(socket,assets,hairSource,'hair',hair);
   if(!hooded && choice.hair==='short')add(parts('knightHeadA.glb')[2],hair,p=>p.maxY>.8);
   if(!hooded && choice.hair==='swept')add(parts('rogueHeadA.glb')[2],hair);
