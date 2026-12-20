@@ -536,7 +536,7 @@ export function composeAppearance(assets, appearance) {
       if(o.isSkinnedMesh && /Knight_(Body|Cape)$/.test(o.name))armour.push(o);
     });
     if(armour.length===2) {
-      body.traverse(o=>{if(/Barbarian_(Body|BearHat)$/.test(o.name))o.visible=false;});
+      body.traverse(o=>{if(/Barbarian_Body$/.test(o.name))o.visible=false;});
       for(const source of armour) {
         const bones=source.skeleton.bones.map(b=>body.getObjectByName(b.name));
         if(!bones.every(Boolean))continue;

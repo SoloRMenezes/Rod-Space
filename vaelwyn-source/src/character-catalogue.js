@@ -17,7 +17,7 @@ export const races=[
 export function headgearCoversHair(choice={}) {
   if(!choice.showHat)return false;
   const skin=selectedSkin(choice);
-  return ['Rogue','Knight'].includes(skin.outfit) ||
+  return ['Rogue','Knight','Barbarian'].includes(skin.outfit) ||
     ['Paladin','Druid'].includes(skin.native);
 }
 export function raceModel(choice={}) {

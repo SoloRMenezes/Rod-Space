@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-BbS0mcKP.js",
-        "bytes": 624016,
-        "sha256": "0a20b000d8b7252a193d68e12f632a9e6bf8eace26aecc38de735cf3e6696c13"
+        "path": "vaelwyn-mini/assets/appearance-Cy5bTy2V.js",
+        "bytes": 624018,
+        "sha256": "37b5985be6b0cc32fde160def9b5788d2b2ea5fa0d0a16a8a8d0eee551017007"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16500,9 +16500,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-CGgVRWx9.js",
-        "bytes": 108555,
-        "sha256": "30f062c8b9d424852ecb4c25fef7a4ab7151a909cbb2ef6f2e37a00d074eb892"
+        "path": "vaelwyn-mini/assets/game-BqjbC1DC.js",
+        "bytes": 108532,
+        "sha256": "a1e8042c9526f7fafb7c92a39a1195101375393c896fbdef9961c4d9795958db"
       },
       {
         "path": "vaelwyn-mini/assets/game-CcvX-0KP.css",
@@ -17032,7 +17032,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 10879,
-        "sha256": "731c9af677a2009586e08f6e21969d7852a9a563116067dff99bdb4746aa0167"
+        "sha256": "6dfaf7f9e5e63ef9ec41319bd6355ca5f950c5f3cb444244787a9ef09ee0037d"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-adventurers/Animations/fbx/Rig_Medium/Rig_Medium_General.fbx",
@@ -22810,7 +22810,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 125123100,
-    "version": "a18c567dc3156e1b"
+    "bytes": 125123079,
+    "version": "21aef56a2ea02f33"
   }
 };

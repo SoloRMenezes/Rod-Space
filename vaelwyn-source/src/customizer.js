@@ -257,7 +257,7 @@ export function createCustomizer({makeActor,onApply}) {
     const skin=selectedSkin(draft);
     const fixed=!!skin.native || draft.race!=='human';
     const nativeHat=['Witch','Druid','Paladin','Necromancer','Ninja','Marksman','MagicalGirl'].includes(skin.native);
-    const editableHat=skin.outfit==='Rogue'||skin.outfit==='Mage'||skin.outfit==='Knight'||(skin.outfit==='Barbarian' && draft.classId!=='Warrior');
+    const editableHat=skin.outfit==='Rogue'||skin.outfit==='Mage'||skin.outfit==='Knight'||skin.outfit==='Barbarian';
     hatToggle.disabled=!(nativeHat||editableHat);
     const note=byId('preset-note');
     note.hidden=draft.race==='human';
