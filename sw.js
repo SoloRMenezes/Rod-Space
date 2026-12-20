@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-kitcamp');
-const SHELL = 'rod-shell-kitcamp-7822aa3693324667';
+importScripts('./offline-catalog.js?v=20261220-mouselock');
+const SHELL = 'rod-shell-mouselock-cb5bbb124c7cdbc2';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

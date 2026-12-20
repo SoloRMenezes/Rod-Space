@@ -1,3 +1,4 @@
+import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
 import {playerSpeed,runAnimationRate} from './movement-speed.js';
 import {clampCameraPitch,orbitOffset} from './camera-orbit.js';
@@ -97,13 +98,14 @@ const nativeMouse=window.webkit?.messageHandlers?.vaelwynMouse;
 function nativeMouseMessage(message) { nativeMouse?.postMessage(message); }
 function setMouseLocked(locked) {
   mouseLocked=locked;
+  if(locked)lockPending=false;
   $('aim-reticle').hidden=!locked;
   if(locked)lookPointer=null;
 }
 if(nativeMouse) {
   window.__vaelwynNativeMouse={
     state(locked) { setMouseLocked(locked); },
-    failed() { toast('Mouse lock is unavailable. Use left-click drag to look.'); },
+    failed() { lockPending=false;toast('Mouse lock is unavailable.'); },
     move(dx,dy) { if(mouseLocked && playing && !paused && !inventory.open && !grimoire.open)look(dx,dy); }
   };
 }
@@ -548,7 +550,9 @@ function updateCamera(dt) {
 }
 function setZoom(value) {
   zoom=Math.max(0,Math.min(12,value));
+  const wasFirstPerson=firstPerson;
   firstPerson=zoom<1.2;
+  if(firstPerson && !wasFirstPerson)requestMouse();
   if(!firstPerson)lastThirdZoom=zoom;
   if(player)player.visible=!firstPerson;
 }
@@ -770,6 +774,7 @@ function pause() {
 function resume() {
   if(!paused)return;
   paused=false;$('pause-screen').hidden=true;$('hud').hidden=false;
+  if(firstPerson)requestMouse();
 }
 function quitToMenu() {
   save();paused=false;playing=false;keys.clear();
@@ -870,6 +875,7 @@ function openInventory() {
 function closeInventory() {
   if(!inventory.open)return;
   inventory.hide();keys.clear();
+  if(firstPerson)requestMouse();
 }
 $('play').addEventListener('click',beginEntry);
 $('reset').addEventListener('click',()=>{
@@ -908,6 +914,7 @@ document.addEventListener('keydown',e=>{
   if(!playing || entry)return;
   if((e.code==='ControlLeft' || e.code==='ControlRight') && !paused && !inventory.open) {
     if(nativeMouse)return; // macOS handles modifier changes in the host.
+    if(!canToggleMouseLock(firstPerson))return;
     if(!e.repeat) {
       if(mouseLocked || lockPending)releaseMouse();else requestMouse();
     }
@@ -984,10 +991,14 @@ function releaseMouse() {
 function requestMouse() {
   if(!playing || paused || inventory.open || grimoire.open || entry || mouseLocked)return;
   lockPending=true;
+  if(nativeMouse) {
+    nativeMouseMessage({type:'lock'});
+    return;
+  }
   const failed=()=>{
     if(!lockPending)return;
     lockPending=false;
-    if(playing && !paused)toast('Mouse lock was blocked. Use left-click drag to look.');
+    if(playing && !paused && !firstPerson)toast('Mouse lock was blocked. Use left-click drag to look.');
   };
   try {
     if(!renderer.domElement.requestPointerLock){failed();return;}
@@ -1008,7 +1019,7 @@ document.addEventListener('pointerlockchange',()=>{
 document.addEventListener('pointerlockerror',()=>{
   if(!lockPending)return;
   lockPending=false;
-  if(playing && !paused)toast('Mouse lock was blocked. Use left-click drag to look.');
+  if(playing && !paused && !firstPerson)toast('Mouse lock was blocked. Use left-click drag to look.');
 });
 function look(dx,dy) {
   const sensitivity=.003*settings.sensitivity/100;
@@ -1016,6 +1027,10 @@ function look(dx,dy) {
   pitch=clampCameraPitch(pitch+dy*sensitivity*(settings.invert?-1:1));
 }
 let lookPointer=null,lastLookX=0,lastLookY=0;
+$('mouse-lock-hint').addEventListener('click',requestMouse);
+document.querySelector('#grimoire').addEventListener('close',()=>{
+  if(firstPerson)requestMouse();
+});
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 renderer.domElement.addEventListener('mousedown',e=>{
   if(e.button!==2 || !playing || paused || entry || inventory.open || grimoire.open)return;
@@ -1024,7 +1039,7 @@ renderer.domElement.addEventListener('mousedown',e=>{
   searchCampCache();
 });
 renderer.domElement.addEventListener('pointerdown',e=>{
-  if(!playing || paused || inventory.open || mouseLocked)return;
+  if(!playing || paused || inventory.open || mouseLocked || firstPerson)return;
   updateCursorAim(e);
   if(e.pointerType==='mouse' && e.button!==0)return;
   lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
@@ -1057,23 +1072,24 @@ window.addEventListener('blur',pause);
 window.addEventListener('resize',()=>{
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
 });
-let nativeMouseActive=false;
-function syncNativeMouse() {
-  if(!nativeMouse)return;
+let nativeMouseMode='inactive';
+function syncMouseMode() {
   const active=playing && !paused && !entry && !inventory.open && !grimoire.open;
-  if(active!==nativeMouseActive) {
-    nativeMouseActive=active;
-    nativeMouseMessage({type:'active',active});
+  const mode=mouseLockMode(active,firstPerson);
+  $('mouse-lock-hint').hidden=mode!=='required' || mouseLocked;
+  if(nativeMouse && mode!==nativeMouseMode) {
+    nativeMouseMode=mode;
+    nativeMouseMessage({type:'active',active,required:mode==='required'});
   }
 }
 let mapTimer=0,saveTimer=0;
 function frame() {
-  syncNativeMouse();
+  syncMouseMode();
   updateCampPrompt();
   requestAnimationFrame(frame);
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   updateEntry(performance.now());
-  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open) {
+  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && (!firstPerson || mouseLocked)) {
     dayPhase=(dayPhase+realDt/cycleSeconds)%1;
     const zoomDirection=(keys.has('KeyO')?1:0)-(keys.has('KeyI')?1:0);
     if(zoomDirection)setZoom(zoom+zoomDirection*dt*12);

@@ -13,7 +13,7 @@ Alternatively, run `npm install` followed by `npm run dev` and open the local ad
 | --- | --- |
 | WASD / arrows | Move |
 | Mouse drag | Look around |
-| Ctrl | Toggle mouse lock for free look |
+| Ctrl | Toggle mouse lock in third person |
 | Tap Shift | Dash in the movement direction, or forward when standing still |
 | Hold Shift | Dash, then run |
 | Hold Space | Jump repeatedly |
@@ -43,7 +43,7 @@ The pause menu includes Resume, Settings and Quit to Menu. Settings save locally
 
 Hollowmere sits inside a snowy mountain ring. Four roads lead north, south, east and west through mountain passes. The ward reaches beyond the ridge. Skellys spawn at night in forest packs of 4–10 outside it, pursue nearby travellers and dissolve if they cross into it. Ward dissolves grant no XP or loot. The pulse pushes and briefly stuns nearby skellys. They avoid the ward, wait at its edge for up to a minute, then patrol again. Third-person Blink targets the terrain under the cursor, or the centre reticle when mouse lock is active.
 
-A full day and night lasts 20 minutes of active play. Existing skellys can remain after dawn. Ctrl requests browser mouse lock, which may require clicking the world if the browser blocks the request. Escape releases the lock and pauses.
+A full day and night lasts 20 minutes of active play. Existing skellys can remain after dawn. First person automatically locks the mouse. If the browser blocks the request, click the lock prompt. Escape pauses and releases the mouse.
 
 The two images in `references/later` are saved for future ideas and are not part of this design.
 

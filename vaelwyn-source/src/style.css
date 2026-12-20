@@ -663,3 +663,6 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #customizer .equipment-fit button{background:#30483b;color:#f3e5c7;border:1px solid #a68e6088;border-radius:4px;cursor:pointer}
 #customizer .equipment-fit button:hover{background:#405541;border-color:#e3c88a}
 #customizer .equipment-fit button:focus-visible,#customizer .equipment-fit input:focus-visible{outline:2px solid #e3c88a;outline-offset:2px}
+
+#mouse-lock-hint{position:absolute;left:50%;top:60%;transform:translateX(-50%);
+  color:#f5efdc;background:#20372d;border:1px solid #d7b26e;border-radius:5px;padding:10px 15px;cursor:pointer}

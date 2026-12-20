@@ -203,6 +203,7 @@ private final class VaelwynMouseBridge: NSObject, WKScriptMessageHandler {
     weak var webView: WKWebView?
     private var monitor: Any?
     private var active = false
+    private var required = false
     private var locked = false
     private var controlDown = false
     private var dx: CGFloat = 0
@@ -229,7 +230,11 @@ private final class VaelwynMouseBridge: NSObject, WKScriptMessageHandler {
               let type = body["type"] as? String else { return }
         if type == "active" {
             active = body["active"] as? Bool ?? false
+            required = body["required"] as? Bool ?? false
             if !active { unlock() }
+            else if required { lock() }
+        } else if type == "lock" {
+            if active { lock() }
         } else if type == "unlock" {
             unlock()
         }
@@ -242,9 +247,8 @@ private final class VaelwynMouseBridge: NSObject, WKScriptMessageHandler {
             defer { controlDown = down }
             guard down && !controlDown && active &&
                 event.modifierFlags.intersection([.command, .option, .shift]).isEmpty else { return }
+            if required { return }
             if locked { unlock() } else { lock() }
-        } else if event.type == .keyDown && event.keyCode == 53 && locked {
-            unlock()
         } else if locked && [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged].contains(event.type) {
             dx += event.deltaX
             dy += event.deltaY
@@ -265,7 +269,7 @@ private final class VaelwynMouseBridge: NSObject, WKScriptMessageHandler {
     }
 
     private func lock() {
-        guard !locked else { return }
+        guard !locked, active, webView?.window?.isKeyWindow == true else { return }
         guard CGAssociateMouseAndMouseCursorPosition(0) == .success else {
             webView?.evaluateJavaScript("window.__vaelwynNativeMouse?.failed()", completionHandler: nil)
             return
@@ -287,6 +291,7 @@ private final class VaelwynMouseBridge: NSObject, WKScriptMessageHandler {
 
     func deactivate() {
         active = false
+        required = false
         controlDown = false
         unlock()
     }
