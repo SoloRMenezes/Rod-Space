@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-classskins');
-const SHELL = 'rod-shell-classskins-dfe6aaaca8af438c';
+importScripts('./offline-catalog.js?v=20261220-outfitcolours');
+const SHELL = 'rod-shell-outfitcolours-f828b2d89e4c6fff';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
