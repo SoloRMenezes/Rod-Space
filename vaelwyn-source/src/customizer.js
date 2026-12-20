@@ -350,9 +350,10 @@ export function createCustomizer({makeActor,onApply}) {
       prev.setAttribute('aria-label','Previous skin for '+t(cls.label));
       next.setAttribute('aria-label','Next skin for '+t(cls.label));
       prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
-      if(cls.skins.length===1){prev.style.visibility='hidden';next.style.visibility='hidden';}
-      nav.append(prev,label,next);wrap.append(card.button,family);
-      if(cls.skins.length>1)wrap.append(nav);
+      if(cls.skins.length===1){prev.hidden=true;next.hidden=true;}
+      nav.append(prev,label,next);
+      card.button.append(family);
+      wrap.append(card.button,nav);
       byId('class-catalogue').append(wrap);
       classCards.set(cls.id,{...card,wrap,cls,label});
     }

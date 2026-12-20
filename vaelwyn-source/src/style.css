@@ -642,3 +642,8 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #pause-screen{z-index:6}
 #customizer .appearance-field select{width:100%;margin-top:8px;background:#293b31;color:#f3ead4;border:1px solid #77846c;border-radius:4px;padding:8px}
 #customizer .appearance-types button:disabled{opacity:.55;cursor:default}
+#customizer .class-card{display:flex;flex-direction:column;align-self:start}
+#customizer .class-card .class-thumbnail{width:100%;text-align:center}
+#customizer .class-card .class-family{padding:7px 2px 3px}
+#customizer .class-card .class-skin-nav{margin-top:3px;border-top:1px solid #a68e6055;min-height:34px}
+#customizer .class-card .class-skin-nav .class-name{white-space:normal;overflow-wrap:anywhere;padding:4px 2px}
