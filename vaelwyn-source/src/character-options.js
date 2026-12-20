@@ -1,3 +1,4 @@
+import {fitOffsets} from './equipment-fit.js';
 import { classes, normalizeClass, normalizeRace, partSources } from './character-catalogue.js';
 import { animationChoices } from './animation-options.js';
 export const faces=[
@@ -100,7 +101,8 @@ export function withAppearanceDefaults(choice={}) {
     hair:type==='female'?'long':'short',facialHair:'none',eyebrows:'natural',
     skinColour:'fair',hairColour:'brown',boneColour:'ivory',eyeColour:'ice',
     outfitColour:'original',showHat:true,accessory:'none',orcColour:'moss',raceVariant:'minion',...choice,classId,skinId,type,race,
-    accessory:['none','glasses','sunglasses','loreGlasses'].includes(choice.accessory)?choice.accessory:'none',
+    accessory:['none','glasses','sunglasses','loreGlasses','witchGlasses'].includes(choice.accessory)?choice.accessory:'none',
+    glassesOffset:fitOffsets(choice.glassesOffset),hatOffset:fitOffsets(choice.hatOffset),
     face:face==='knight'?'rogue':faces.some(f=>f.id===face)?face:faceForType(type),
     animations:animationChoices(choice.animations)
   };

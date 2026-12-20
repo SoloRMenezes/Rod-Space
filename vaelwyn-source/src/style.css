@@ -649,3 +649,13 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #customizer .class-card .class-skin-nav .class-name{white-space:normal;overflow-wrap:anywhere;padding:4px 2px}
 
 #customizer .class-group-title{grid-column:1/-1;margin:8px 0 0;font-size:14px;color:#e3c88a}
+#customizer .equipment-fit{padding:9px 10px;border:1px solid #a68e6055;background:#20332d;border-radius:4px}
+#customizer .equipment-fit[hidden]{display:none}
+#customizer .equipment-fit-title{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e3c88a;font-size:14px;font-weight:650;margin-bottom:8px}
+#customizer .equipment-fit-title button{font-size:12px;padding:3px 8px}
+#customizer .equipment-fit-axes{display:flex;flex-wrap:wrap;gap:8px 14px}
+#customizer .equipment-fit-axis{display:flex;align-items:center;gap:3px;font-size:13px}
+#customizer .equipment-fit-axis span{font-weight:650;margin-right:3px}
+#customizer .equipment-fit-axis button{padding:2px 6px;min-width:25px;min-height:27px}
+#customizer .equipment-fit-axis input{width:53px;min-width:0;padding:3px 2px;text-align:center;color:#f5ead1;background:#263a31;border:1px solid #a68e6088;border-radius:3px;appearance:textfield}
+#customizer .equipment-fit-axis input::-webkit-inner-spin-button{appearance:none}

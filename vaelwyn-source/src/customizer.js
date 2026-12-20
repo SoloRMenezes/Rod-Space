@@ -1,3 +1,4 @@
+import {fitAxes,fitStep,fitLimit,fitValue,fitOffsets} from './equipment-fit.js';
 import { races,raceModel } from './character-catalogue.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { characterIcon } from './character-icons.js';
@@ -144,7 +145,7 @@ export function createCustomizer({makeActor,onApply}) {
   let category='person',skinByClass=new Map(),thumbnailFrame=0,thumbnailRenderer,thumbnailCamera;
   const thumbnails=new Map(), classCards=new Map();
   function thumbnailKey(choice) {
-    return [choice.type,choice.race,choice.raceVariant,choice.orcColour,choice.classId,choice.skinId,choice.face,choice.hair,choice.facialHair,choice.eyebrows,choice.skinColour,choice.hairColour,choice.outfitColour,choice.showHat,choice.accessory,choice.boneColour,choice.eyeColour].join(':');
+    return [choice.type,choice.race,choice.raceVariant,choice.orcColour,choice.classId,choice.skinId,choice.face,choice.hair,choice.facialHair,choice.eyebrows,choice.skinColour,choice.hairColour,choice.outfitColour,choice.showHat,choice.accessory,JSON.stringify(choice.glassesOffset),JSON.stringify(choice.hatOffset),choice.boneColour,choice.eyeColour].join(':');
   }
   function thumbnail(choice) {
     const key=thumbnailKey(choice);
@@ -191,13 +192,13 @@ export function createCustomizer({makeActor,onApply}) {
     ['race','Race',races],
     ['raceVariant','Skeleton appearance',races.find(r=>r.id==='skeleton').variants],
     ['orcColour','Orc skin colour',orcColours],
-    ['accessory','Accessories',[{id:'none',label:'None'},{id:'glasses',label:'Glasses'},{id:'sunglasses',label:'Sunglasses'},{id:'loreGlasses',label:'Round glasses'}]],
+    ['accessory','Glasses',[{id:'none',label:'None'},{id:'glasses',label:'Classic frames'},{id:'sunglasses',label:'Sunglasses'},{id:'loreGlasses',label:'Round frames'},{id:'witchGlasses',label:'Witch frames'}]],
     ['face','Face',faces],
     ['hair','Hair',hairs],['facialHair','Facial hair',facialHairs],['eyebrows','Eyebrows',eyebrows],
     ['skinColour','Skin colour',skinColours],['hairColour','Hair colour',hairColours],
     ['boneColour','Bone colour',boneColours],['eyeColour','Eye glow',eyeColours]
   ];
-  const optionControls=new Map();
+  const optionControls=new Map(),fitPanels=new Map();
   const hatToggle=byId('hat-toggle');
   hatToggle.addEventListener('click',()=>changeOption('showHat',!draft.showHat));
   const outfitButtons=new Map();
@@ -255,8 +256,8 @@ export function createCustomizer({makeActor,onApply}) {
   function syncOptions() {
     const skin=selectedSkin(draft);
     const fixed=!!skin.native || draft.race!=='human';
-    const nativeHat=['Witch','Druid','Paladin','Necromancer','Ninja','Marksman','Cleric'].includes(skin.native);
-    const editableHat=skin.outfit==='Rogue'||skin.outfit==='Mage'||skin.outfit==='Knight'||skin.outfit==='Barbarian'||skin.outfit==='Ranger';
+    const nativeHat=['Witch','Druid','Paladin','Necromancer','Ninja','Marksman'].includes(skin.native);
+    const editableHat=skin.outfit==='Rogue'||skin.outfit==='Mage'||skin.outfit==='Knight'||skin.outfit==='Barbarian';
     hatToggle.disabled=!(nativeHat||editableHat);
     const note=byId('preset-note');
     note.hidden=draft.race==='human';
@@ -266,6 +267,11 @@ export function createCustomizer({makeActor,onApply}) {
     hatToggle.title=hatToggle.disabled?t('No headgear'):t('Hat');
     for(const [id,button] of outfitButtons)button.setAttribute('aria-pressed',String(draft.outfitColour===id));
     outfitValue.textContent=t((outfitColours.find(v=>v.id===draft.outfitColour)||outfitColours[0]).label);
+    for(const [key,panel] of fitPanels) {
+      panel.row.hidden=key==='glassesOffset'?draft.accessory==='none':(!draft.showHat||hatToggle.disabled);
+      const offsets=fitOffsets(draft[key]);
+      for(const [axis,input] of panel.inputs)input.value=offsets[axis].toFixed(2);
+    }
     for(const [key,control] of optionControls) {
       const boneOption=key==='boneColour'||key==='eyeColour';
       const editableHuman=draft.race==='human';
@@ -332,6 +338,42 @@ export function createCustomizer({makeActor,onApply}) {
     }
     byId('persona-options').append(row);optionControls.set(key,control);
   }
+  function changeFit(key,axis,value) {
+    const offsets=fitOffsets(draft[key]);
+    if(axis)offsets[axis]=fitValue(value);
+    draft[key]=axis?offsets:fitOffsets();
+    syncOptions();
+    rebuild(draft);
+  }
+  function makeFitPanel(key,label) {
+    const row=document.createElement('div');row.className='equipment-fit';
+    const title=document.createElement('div');title.className='equipment-fit-title';
+    const name=document.createElement('span');name.textContent=t(label);
+    const reset=document.createElement('button');reset.type='button';reset.textContent=t('Reset');
+    reset.addEventListener('click',()=>changeFit(key));title.append(name,reset);row.append(title);
+    const controls=document.createElement('div');controls.className='equipment-fit-axes';row.append(controls);
+    const inputs=new Map();
+    for(const axis of fitAxes) {
+      const field=document.createElement('div');field.className='equipment-fit-axis';
+      const labelEl=document.createElement('span');labelEl.textContent=axis.toUpperCase();
+      const minus=document.createElement('button'),plus=document.createElement('button'),input=document.createElement('input');
+      minus.type=plus.type='button';minus.textContent='−';plus.textContent='+';
+      minus.setAttribute('aria-label',t(label)+' '+axis.toUpperCase()+' −');
+      plus.setAttribute('aria-label',t(label)+' '+axis.toUpperCase()+' +');
+      input.type='number';input.min=-fitLimit;input.max=fitLimit;input.step=fitStep;
+      input.setAttribute('aria-label',t(label)+' '+axis.toUpperCase());
+      minus.addEventListener('click',()=>changeFit(key,axis,fitOffsets(draft[key])[axis]-fitStep));
+      plus.addEventListener('click',()=>changeFit(key,axis,fitOffsets(draft[key])[axis]+fitStep));
+      input.addEventListener('change',()=>changeFit(key,axis,input.value));
+      field.append(labelEl,minus,input,plus);controls.append(field);inputs.set(axis,input);
+    }
+    fitPanels.set(key,{row,inputs});
+    return row;
+  }
+  const accessoryRow=optionControls.get('accessory').row;
+  const glassesFit=makeFitPanel('glassesOffset','Glasses position');
+  const hatFit=makeFitPanel('hatOffset','Hat position');
+  accessoryRow.after(glassesFit,hatFit);
   syncOptions();
   function buildCards() {
     if(classCards.size)return;

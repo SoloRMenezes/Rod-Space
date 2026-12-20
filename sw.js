@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-headgear');
-const SHELL = 'rod-shell-headgear-79fd8e042c94664b';
+importScripts('./offline-catalog.js?v=20261220-equipment-fit');
+const SHELL = 'rod-shell-equipment-fit-8c21939d9615f6fb';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

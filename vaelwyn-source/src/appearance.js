@@ -1,3 +1,4 @@
+import {fitOffsets} from './equipment-fit.js';
 import * as THREE from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { faces,hairs,eyebrows,skinColours,orcColours,hairColours,outfitColours,boneColours,eyeColours,withAppearanceDefaults } from './character-options.js';
@@ -290,13 +291,13 @@ function addFaceParts(socket,assets,choice,hooded=false) {
 // Bake the accessory's rest pose into head-local coordinates. The source
 // glasses are skinned, while the driver's sunglasses are rigid.
 const accessoryCache=new WeakMap();
-function attachAccessory(head,assets,kind) {
+function attachAccessory(head,assets,kind,offset) {
   const source=assets.accessories?.[kind];
   if(!head || !source)return;
   let accessory=accessoryCache.get(source);
   if(!accessory) {
     source.scene.updateMatrixWorld(true);
-    const node=source.scene.getObjectByName(kind==='glasses'?'Protagonist_A_Glasses':kind==='loreGlasses'?'Lorekeeper_Glasses':'Driver_Sunglasses');
+    const node=source.scene.getObjectByName(kind==='glasses'?'Protagonist_A_Glasses':kind==='loreGlasses'?'Lorekeeper_Glasses':kind==='witchGlasses'?'Witch_Glasses':'Driver_Sunglasses');
     const sourceHead=source.scene.getObjectByName('head');
     if(!node || !sourceHead)return;
     const point=new THREE.Vector3(),inverse=sourceHead.matrixWorld.clone().invert();
@@ -318,7 +319,11 @@ function attachAccessory(head,assets,kind) {
     });
     accessoryCache.set(source,accessory);
   }
-  head.add(accessory.clone(true));
+  const copy=accessory.clone(true),fit=fitOffsets(offset);
+  copy.name='fitted-glasses';
+  // Keep the frames slightly forward of the custom face surface.
+  copy.position.set(fit.x,fit.y,fit.z+.05);
+  head.add(copy);
 }
 // Keep class equipment on the body while transferring the ancestry's head
 // to the same KayKit skeleton. Class selection never changes ancestry.
@@ -335,7 +340,8 @@ function finishAppearance(scene,assets,saved) {
       const socket=scene.getObjectByName('custom-face');
       if(socket)socket.visible=false;
       scene.traverse(o=>{
-        if(o.isMesh && /_(Head|Skull|Jaw|Eyes|Antlers)$/.test(o.name))o.visible=false;
+        if(o.isMesh && /_(Head|Skull|Jaw|Eyes|Antlers)$/.test(o.name) &&
+          !(saved.classId==='Rogue' && saved.showHat && o.name==='RogueHooded_Head'))o.visible=false;
       });
       if(saved.race==='skeleton' || saved.race==='werewolf') {
         const limbs=[];
@@ -371,7 +377,37 @@ function finishAppearance(scene,assets,saved) {
       }
     }
   }
-  if(!sealedHelmet)attachAccessory(scene.getObjectByName('head'),assets,saved.accessory);
+  if(!sealedHelmet)attachAccessory(scene.getObjectByName('head'),assets,saved.accessory,saved.glassesOffset);
+  return scene;
+}
+// Translate only headgear vertices in head-local coordinates. Moving a
+// skinned mesh node alone has no effect on its bound vertices.
+function fitHeadgear(scene,saved) {
+  if(!saved.showHat)return;
+  const fit=fitOffsets(saved.hatOffset);
+  if(!fit.x && !fit.y && !fit.z)return;
+  const head=scene.getObjectByName('head');
+  if(!head)return;
+  scene.updateMatrixWorld(true);
+  scene.traverse(mesh=>{
+    if(!mesh.isMesh || !mesh.visible)return;
+    const isGear=/_(Hat|Helmet|HelmetVisor|BearHat|Hood|Crown|Headband|Antlers|Head_GhillieSuit)(?:_\d+)?$/.test(mesh.name);
+    const hood=saved.classId==='Rogue' && /^RogueHooded_(Head|Mask)$/.test(mesh.name);
+    if(!isGear && !hood)return;
+    const inverse=(mesh.isSkinnedMesh?mesh.bindMatrix:mesh.matrixWorld).clone().invert();
+    const transform=inverse.multiply(head.matrixWorld);
+    const origin=new THREE.Vector3().applyMatrix4(transform);
+    const delta=new THREE.Vector3(fit.x,fit.y,fit.z).applyMatrix4(transform).sub(origin);
+    mesh.geometry=mesh.geometry.clone();
+    mesh.geometry.userData.ownedAppearance=true;
+    mesh.geometry.translate(delta.x,delta.y,delta.z);
+    mesh.geometry.computeBoundingBox();mesh.geometry.computeBoundingSphere();
+    if(mesh.isSkinnedMesh){mesh.boundingBox=null;mesh.boundingSphere=null;}
+  });
+}
+function finishEquipment(scene,assets,saved) {
+  finishAppearance(scene,assets,saved);
+  fitHeadgear(scene,saved);
   return scene;
 }
 function attachPaladinHelmet(scene,assets) {
@@ -404,6 +440,8 @@ function humanClassFace(scene,assets,saved,model) {
       o.visible=false;
     }
     if(/_(Glasses|Goggles)$/.test(o.name))o.visible=false;
+    if(model==='Marksman' && (/_FaceNet$/.test(o.name) || /_NightvisionGoggles$/.test(o.name) ||
+      (!saved.showHat && /_Head_GhillieSuit$/.test(o.name))))o.visible=false;
     if(!saved.showHat && /_(Hat|Helmet|Hood|Crown|Headband)(?:_\d+)?$/.test(o.name))o.visible=false;
     if(/_(ArmLeft|ArmRight|LegLeft|LegRight)$/.test(o.name))tintSkin(o,colour);
   });
@@ -422,7 +460,7 @@ export function composeAppearance(assets, appearance) {
       if(face)face.visible=false;
       attachPaladinHelmet(scene,assets);
     }
-    return {scene:finishAppearance(scene,assets,saved),animations:asset.animations};
+    return {scene:finishEquipment(scene,assets,saved),animations:asset.animations};
   }
   // Skeleton is a race. The face compositor still uses its skull path internally.
   const choice={...saved,type:skin.race==='skeleton'?'skelly':saved.type};
@@ -514,5 +552,5 @@ export function composeAppearance(assets, appearance) {
     });
     scene.add(donor);
   }
-  return {scene:finishAppearance(scene,assets,saved),animations:combinedClips(base.animations,replaceArms)};
+  return {scene:finishEquipment(scene,assets,saved),animations:combinedClips(base.animations,replaceArms)};
 }

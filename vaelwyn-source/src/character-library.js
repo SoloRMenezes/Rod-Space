@@ -52,8 +52,8 @@ export async function ensureCharacterSkin(assets,choice) {
     assets.partModels ||= {};
     if(!assets.partModels.Paladin_with_Helmet)assets.partModels.Paladin_with_Helmet=await loadModel('Paladin_with_Helmet');
   }
-  if(['glasses','sunglasses','loreGlasses'].includes(choice.accessory)) {
-    const source=choice.accessory==='glasses'?'Protagonist_A':choice.accessory==='loreGlasses'?'Lorekeeper':'Driver';
+  if(['glasses','sunglasses','loreGlasses','witchGlasses'].includes(choice.accessory)) {
+    const source=choice.accessory==='glasses'?'Protagonist_A':choice.accessory==='loreGlasses'?'Lorekeeper':choice.accessory==='witchGlasses'?'Witch':'Driver';
     assets.accessories ||= {};
     if(!assets.accessories[choice.accessory])assets.accessories[choice.accessory]=await loadModel(source);
   }
