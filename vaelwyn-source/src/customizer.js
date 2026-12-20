@@ -45,7 +45,7 @@ export function createCustomizer({makeActor,onApply}) {
   const card=document.getElementById('character-card'),dialog=document.getElementById('customizer');
   const menuHost=document.getElementById('menu-character-preview'),host=document.getElementById('customizer-preview');
   let appearance=withAppearanceDefaults(loadAppearance()),draft={...appearance},assets,renderer,scene,camera,actor,angle=0;
-  let dragging=false,lastX=0,previewClip='Idle',previewFinished=null,buildRequest=0;
+  let dragging=false,lastX=0,previewClip='Idle',previewFinished=null,buildRequest=0,session=null;
   const animationSelect=document.getElementById('preview-animation');
   function playPreview() {
     if(!actor)return;
@@ -473,22 +473,27 @@ export function createCustomizer({makeActor,onApply}) {
       renderChoices();
     });
   }
+  function openFor(initial,callbacks=null) {
+    if(!assets || dialog.open)return;
+    session=callbacks;
+    draft={...initial,animations:animationChoices(initial.animations)};syncOptions();angle=0;
+    skinByClass=new Map([[draft.classId,draft.skinId]]);
+    category='person';rebuild(draft);renderChoices();mount(host);dialog.showModal();
+  }
   function close(apply=false) {
     if(!dialog.open)return;
-    if(apply) {
-      appearance={...draft};
-      try {localStorage.setItem(storageKey,JSON.stringify(appearance));} catch {}
-      onApply(appearance);
+    const callbacks=session;session=null;
+    if(apply && !callbacks) {
+      appearance={...draft};onApply(appearance);
     }
+    const result={...draft};
     cancelAnimationFrame(thumbnailFrame);++buildRequest;dialog.close();angle=0;previewClip='Idle_A';animationSelect.value=previewClip;rebuild(appearance);mount(menuHost);
+    if(callbacks) {
+      if(apply)callbacks.onApply?.(result);
+      else callbacks.onCancel?.();
+    }
   }
-  card.addEventListener('click',()=>{
-    if(!assets || dialog.open)return;
-    draft={...appearance,animations:animationChoices(appearance.animations)};syncOptions();angle=0;
-    skinByClass=new Map([[draft.classId,draft.skinId]]);
-    category='person';
-    rebuild(draft);renderChoices();mount(host);dialog.showModal();
-  });
+  card.addEventListener('click',()=>openFor(appearance));
   document.getElementById('customizer-cancel').addEventListener('click',()=>close());
   document.getElementById('customizer-apply').addEventListener('click',()=>close(true));
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
@@ -497,6 +502,15 @@ export function createCustomizer({makeActor,onApply}) {
   for(const name of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(name,()=>{dragging=false;});
   return {
     get appearance(){return {...appearance};},
+    openFor,
+    setAppearance(value) {
+      appearance=withAppearanceDefaults(value);rebuild(appearance);
+    },
+    async thumbnail(value) {
+      if(!assets)return null;
+      await ensureCharacterSkin(assets,value);
+      return thumbnail(value);
+    },
     init(loaded) {
       assets=loaded;
       renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
@@ -507,7 +521,7 @@ export function createCustomizer({makeActor,onApply}) {
       camera.position.set(0,1.05,5);camera.lookAt(0,.92,0);
       scene.add(new THREE.HemisphereLight(0xffefd7,0xa9c7db,2.1));
       const light=new THREE.DirectionalLight(0xffe6bc,2.5);light.position.set(3,5,4);scene.add(light);
-      rebuild(appearance);mount(menuHost);card.hidden=false;
+      rebuild(appearance);mount(menuHost);
     },
     render(dt,menuVisible) {
       if(!renderer || (!menuVisible && !dialog.open))return;

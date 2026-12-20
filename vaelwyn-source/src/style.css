@@ -727,3 +727,27 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #villager-dialog small{color:#e5c88c}
 #villager-dialog h2{margin:4px 0 12px}
 #villager-dialog button{background:#e5c88c;color:#21342b;border:0;border-radius:4px;padding:8px 18px;cursor:pointer}
+
+#save-selector{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;
+  color:#f5efdc;background:#21342b;border:1px solid #aa925f;border-radius:8px;box-shadow:0 20px 70px #101a16bb}
+#save-selector::backdrop{background:#102019a8;backdrop-filter:blur(4px)}
+.save-panel{padding:clamp(16px,3vw,30px)}
+.save-panel header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.save-panel h2{font:500 clamp(26px,4vw,40px) Georgia,serif;color:#e3c88a;margin:0}
+#save-close{font-size:25px;line-height:1;background:transparent;color:#e3c88a;border:0}
+.save-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(155px,100%),1fr));gap:12px}
+.save-card,.save-add{background:#354a39;border:1px solid #ad966977;border-radius:6px;overflow:hidden}
+.save-play,.save-add{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f5efdc}
+.save-play{background:transparent;border:0;padding:8px 8px 4px;gap:3px}
+.save-play img{width:100%;height:clamp(125px,25vh,220px);object-fit:contain;background:#304335;border-radius:4px}
+.save-play strong,.save-add strong{font:600 19px Georgia,serif;overflow-wrap:anywhere}
+.save-play small{color:#d8bc7c}
+.save-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:7px}
+.save-tools button,#new-save-form button{background:#263a2e;color:#f5efdc;border:1px solid #a68e6077;border-radius:4px;padding:5px 8px;font-size:12px}
+.save-add{min-height:180px;gap:8px}
+.save-add span{font:400 64px/1 Georgia,serif;color:#e3c88a}
+.save-play:hover,.save-add:hover,.save-tools button:hover{background:#465b43}
+#new-save-form{max-width:380px;margin:12px auto;display:grid;gap:12px}
+#save-name{font:inherit;color:#f5efdc;background:#1c3025;border:1px solid #a68e6077;border-radius:4px;padding:10px}
+#new-save-form div{display:flex;justify-content:flex-end;gap:8px}
+#save-status:empty{display:none}

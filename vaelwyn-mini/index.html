@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-BooksWXU.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/appearance-nLalxI3a.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-CgRufT0k.css">
+  <script type="module" crossorigin src="./assets/game-De3IILF1.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/appearance-DGt_HqC2.js">
+  <link rel="stylesheet" crossorigin href="./assets/game-DEP019Qr.css">
 </head>
 <body>
   <main id="game">
@@ -120,10 +120,22 @@
       </button>
       <div class="menu-content"><h1>Vaelwyn <i>Mini</i></h1>
       <button id="play" disabled data-i18n="Loading the valley…">Loading the valley…</button>
-      <button id="reset" hidden data-i18n="Start a new journey">Start a new journey</button>
+
       <button id="menu-settings" type="button" data-i18n="Settings">Settings</button>
       </div>
     </section>
+    <dialog id="save-selector" aria-labelledby="save-title">
+      <div class="save-panel">
+        <header><h2 id="save-title">Choose a save</h2><button id="save-close" type="button" aria-label="Close">×</button></header>
+        <div id="save-grid" class="save-grid"></div>
+        <form id="new-save-form" hidden>
+          <label for="save-name">Save name</label>
+          <input id="save-name" maxlength="40" required autocomplete="off" placeholder="e.g. Elara">
+          <div><button type="button" id="new-save-cancel">Back</button><button type="submit">Customize character</button></div>
+        </form>
+        <p id="save-status" role="status"></p>
+      </div>
+    </dialog>
     <dialog id="admin-panel" aria-labelledby="admin-title">
       <div class="admin-content">
         <header><h2 id="admin-title">Admin commands</h2><button id="admin-close" type="button" aria-label="Close admin panel">×</button></header>

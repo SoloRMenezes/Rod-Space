@@ -1,3 +1,5 @@
+import { readSlots,writeSlots,makeSlot,defaultAppearance } from './save-slots.js';
+import { createSaveSelector } from './save-selector.js';
 import { createVillageNpcs, targetVillager, routePosition } from './village-npcs.js';
 import { loadModel } from './character-library.js';
 import {adminEntities,parseAdminCommand,isAdminShortcut} from './admin-commands.js';
@@ -760,15 +762,19 @@ function drawMap() {
   ctx.fillStyle='#fff4c9';ctx.strokeStyle='#344135';ctx.lineWidth=1.5;
   ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(4,5);ctx.lineTo(0,3);ctx.lineTo(-4,5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
 }
-const saveKey='vaelwyn-mini-journey-v1';
-function save() {
-  if(!ready)return;
-  try {localStorage.setItem(saveKey,JSON.stringify({x:position.x,z:position.z,yaw,facing:player?.rotation.y,facingTarget,health,mana,
-    dayPhase,inventory:inventory.state,lootedCaches:[...lootedCaches],drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))}));} catch {}
+const slots=readSlots(localStorage,customizer.appearance);
+let activeSlot=null,switchingSave=false;
+function save(force=false) {
+  if(!ready || switchingSave || !activeSlot || (!playing && !force))return;
+  const slot=slots.find(s=>s.id===activeSlot);if(!slot)return;
+  slot.appearance=customizer.appearance;
+  slot.journey={x:position.x,z:position.z,yaw,facing:player?.rotation.y,facingTarget,health,mana,
+    dayPhase,inventory:inventory.state,lootedCaches:[...lootedCaches],drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))};
+  slot.updatedAt=Date.now();
+  if(!writeSlots(localStorage,slots))toast('Could not save your journey.');
 }
-function restore() {
+function restore(s) {
   try {
-    const s=JSON.parse(localStorage.getItem(saveKey));
     if(!s || !Number.isFinite(s.x) || !Number.isFinite(s.z) || basinRadius(s.x,s.z)>=worldLimit)return false;
     position.set(s.x,groundY(s.x,s.z),s.z);
     yaw=Number.isFinite(s.yaw)?s.yaw:yaw;
@@ -791,7 +797,7 @@ function restore() {
 }
 function resetJourney() {
   lootedCaches.clear();
-  position.set(-1,groundY(-1,23),23);yaw=-.22;facingTarget=yaw+Math.PI;pitch=.1;health=mana=100;
+  position.set(-1,groundY(-1,23),23);yaw=-.22;facingTarget=yaw+Math.PI;player.rotation.y=facingTarget;pitch=.1;health=mana=100;
   dayPhase=.25;wasNight=false;respawnTimer=0;lastRegion=null;eliteTimer=2;
   barrierTime=lanternTime=castTime=0;deathTime=null;castHeldKey=null;
   jumpY=vertical=0;grounded=true;dashTime=0;dashEffects.clear();player.position.copy(position);save();
@@ -819,7 +825,7 @@ function quitToMenu() {
   save();paused=false;playing=false;keys.clear();admin.flight=false;admin.frozen=false;
   jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);
   $('pause-screen').hidden=true;$('hud').hidden=true;$('menu').hidden=false;
-  setLabel($('play'),'Continue journey');$('reset').hidden=false;player.visible=false;
+  setLabel($('play'),'Play');player.visible=false;
 }
 function start() {
   if(!ready)return;
@@ -917,11 +923,59 @@ function closeInventory() {
   inventory.hide();keys.clear();
   if(firstPerson)requestMouse();
 }
-$('play').addEventListener('click',beginEntry);
-$('reset').addEventListener('click',()=>{
-  for(const d of droppedItems)scene.remove(d.sprite);
-  droppedItems.length=0;inventory.reset();resetJourney();beginEntry();
+async function activateSlot(id) {
+  const slot=slots.find(s=>s.id===id);
+  if(!slot)throw new Error('Save not found');
+  await ensureCharacterSkin(playerAssets,slot.appearance);
+  switchingSave=true;
+  try {
+    activeSlot=id;
+    for(const d of droppedItems)scene.remove(d.sprite);
+    droppedItems.length=0;
+    for(const h of hostiles){scene.remove(h.root,h.bar);h.actor.animation.stopAllAction();}
+    hostiles.length=0;eliteCooldowns.clear();
+    for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}
+    effects.length=0;
+    inventory.reset();resetJourney();
+    if(slot.journey)restore(slot.journey);
+    customizer.setAppearance(slot.appearance);
+    player.remove(playerActor.root);playerActor=makePlayerActor(slot.appearance);player.add(playerActor.root);
+    applyEquipment(playerActor.root);preparePlayerPose();inventory.replacePreview(playerActor);
+  } finally {switchingSave=false;}
+  save(true);beginEntry();
+}
+function editSlot(id) {
+  const slot=slots.find(s=>s.id===id);if(!slot)return;
+  customizer.openFor(slot.appearance,{
+    onApply(appearance) {
+      slot.appearance=appearance;slot.updatedAt=Date.now();
+      if(!writeSlots(localStorage,slots))toast('Could not save your journey.');
+      saveSelector.show();
+    },
+    onCancel(){saveSelector.show();}
+  });
+}
+const saveSelector=createSaveSelector({
+  getSlots:()=>slots,thumbnail:appearance=>customizer.thumbnail(appearance),
+  onPlay:activateSlot,
+  onNew(name) {
+    customizer.openFor(defaultAppearance(),{
+      onApply(appearance) {
+        const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+        slots.push(makeSlot(name,appearance,id));
+        if(!writeSlots(localStorage,slots))toast('Could not save your journey.');
+        saveSelector.show();
+      },
+      onCancel(){saveSelector.show();}
+    });
+  },
+  onEdit:editSlot,
+  onDelete(id) {
+    const index=slots.findIndex(s=>s.id===id);
+    if(index>=0){slots.splice(index,1);if(activeSlot===id)activeSlot=null;writeSlots(localStorage,slots);}
+  }
 });
+$('play').addEventListener('click',()=>saveSelector.show());
 spellButtons.forEach(button=>button.addEventListener('click',()=>castSpell(button.dataset.spell)));
 $('close-inventory').addEventListener('click',closeInventory);
 function nearbyCampCache() {
@@ -1303,16 +1357,14 @@ async function init() {
     playerActor=makePlayerActor(appearance);player=new THREE.Group();
     player.add(playerActor.root);scene.add(player);
     position.y=groundY(position.x,position.z);
-    const saved=restore();
-    if(!saved)player.rotation.y=facingTarget;
+    player.rotation.y=facingTarget;
     applyEquipment(playerActor.root);
     preparePlayerPose();
     wardLine();drawMapBase();drawMap();
     // Shader compilation must not hold the loading screen indefinitely on WebKit.
     player.visible=false;
     customizer.init(playerAssets);
-    ready=true;$('play').disabled=false;setLabel($('play'),saved?'Continue journey':'Enter Hollowmere');
-    $('reset').hidden=!saved;
+    ready=true;$('play').disabled=false;setLabel($('play'),'Play');
   } catch(error) {
     console.error(error);setLabel($('play'),'Could not load the valley. Reload to retry.');
   }
