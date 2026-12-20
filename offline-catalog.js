@@ -16240,9 +16240,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "5d822abca4e08c5a91d329e5372b3dc605cba8d994f752cb0f7dfdb7a0a79954"
       },
       {
-        "path": "vaelwyn-mini/assets/index-1G54C0wJ.js",
-        "bytes": 661991,
-        "sha256": "6116337a021ca367d161fef6f7c791667db308db65ff6ae0dce4a166ba3ff5f0"
+        "path": "vaelwyn-mini/assets/index-CayDjBzW.js",
+        "bytes": 662210,
+        "sha256": "91f09e4ba6ea0b7baf2553df7ec4524568233a329411fca98ad38a91080f026b"
       },
       {
         "path": "vaelwyn-mini/assets/index-D-aJ8y9k.css",
@@ -16452,10 +16452,10 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 9200,
-        "sha256": "02bf6e60b86e8ea70e5e56512e68582d26d14f478ecdc9f8e22d7d68cb448476"
+        "sha256": "14652fabbc2f7cbe69929e6b865def53155b65a03cbdee7a961c5a80b36e6b8d"
       }
     ],
-    "bytes": 15615609,
-    "version": "bb142fe66f06afe0"
+    "bytes": 15615828,
+    "version": "67c8eb835595e4bc"
   }
 };
