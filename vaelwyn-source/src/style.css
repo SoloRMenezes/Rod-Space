@@ -659,3 +659,7 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #customizer .equipment-fit-axis button{padding:2px 6px;min-width:25px;min-height:27px}
 #customizer .equipment-fit-axis input{width:53px;min-width:0;padding:3px 2px;text-align:center;color:#f5ead1;background:#263a31;border:1px solid #a68e6088;border-radius:3px;appearance:textfield}
 #customizer .equipment-fit-axis input::-webkit-inner-spin-button{appearance:none}
+
+#customizer .equipment-fit button{background:#30483b;color:#f3e5c7;border:1px solid #a68e6088;border-radius:4px;cursor:pointer}
+#customizer .equipment-fit button:hover{background:#405541;border-color:#e3c88a}
+#customizer .equipment-fit button:focus-visible,#customizer .equipment-fit input:focus-visible{outline:2px solid #e3c88a;outline-offset:2px}

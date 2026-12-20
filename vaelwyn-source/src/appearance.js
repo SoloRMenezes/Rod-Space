@@ -1,4 +1,4 @@
-import {fitOffsets} from './equipment-fit.js';
+import {fitOffsets,glassesPlacement} from './equipment-fit.js';
 import * as THREE from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { faces,hairs,eyebrows,skinColours,orcColours,hairColours,outfitColours,boneColours,eyeColours,withAppearanceDefaults } from './character-options.js';
@@ -321,8 +321,9 @@ function attachAccessory(head,assets,kind,offset) {
   }
   const copy=accessory.clone(true),fit=fitOffsets(offset);
   copy.name='fitted-glasses';
-  // Keep the frames slightly forward of the custom face surface.
-  copy.position.set(fit.x,fit.y,fit.z+.05);
+  const placement=glassesPlacement(kind);
+  copy.position.set(fit.x,fit.y+placement.y,fit.z+placement.z);
+  copy.scale.x=placement.width;
   head.add(copy);
 }
 // Keep class equipment on the body while transferring the ancestry's head

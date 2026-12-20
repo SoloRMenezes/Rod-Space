@@ -9,3 +9,10 @@ export function fitValue(value) {
 export function fitOffsets(value) {
   return Object.fromEntries(fitAxes.map(axis=>[axis,fitValue(value?.[axis])]));
 }
+
+// Source frames have different rest poses and widths.
+export function glassesPlacement(kind) {
+  if(kind==='loreGlasses')return {y:.04,z:.03,width:1.22};
+  if(kind==='sunglasses')return {y:-.025,z:.05,width:1};
+  return {y:-.03,z:.07,width:1};
+}

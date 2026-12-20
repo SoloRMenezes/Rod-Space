@@ -16,3 +16,10 @@ test('glasses and hat positions save independently across class changes',()=>{
   assert.deepEqual(changed.hatOffset,{x:0,y:.1,z:-.03});
   assert.equal(withAppearanceDefaults({accessory:'none'}).accessory,'none');
 });
+test('round frames have a wider, raised default fit',async()=>{
+  const {glassesPlacement}=await import('../src/equipment-fit.js');
+  const round=glassesPlacement('loreGlasses'),classic=glassesPlacement('glasses');
+  assert.ok(round.y>classic.y);
+  assert.ok(round.width>classic.width);
+  assert.ok(classic.z>0);
+});
