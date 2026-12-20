@@ -16265,9 +16265,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-BH1koKCH.js",
-        "bytes": 605554,
-        "sha256": "ec0bede0fbd1e0a64be810cf8a13315ab591f1b1dbd33530639715fa6e3510d0"
+        "path": "vaelwyn-mini/assets/appearance-DrRV8rpe.js",
+        "bytes": 605933,
+        "sha256": "97155a17d245625ab4f390ae45fbe8a11eccb1c990738beecbcce364d6c80a11"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurer_Mage.glb",
@@ -16565,9 +16565,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-Djdg6Mzr.js",
+        "path": "vaelwyn-mini/assets/game-BiuUPYpL.js",
         "bytes": 82220,
-        "sha256": "7bae0f263fd0f42993f2d8dc1782db5150d4aad4970009b70adab6ad504dfd72"
+        "sha256": "d6deeddaab43290451df56bae2d8a88fd3c49bc6e1274173831226d593475d50"
       },
       {
         "path": "vaelwyn-mini/assets/game-M1zYD7kI.css",
@@ -16777,10 +16777,10 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 9861,
-        "sha256": "d1b4fe6b02a9cc1503cbab719517b0fa030fd8a1baeabe488edd5f21d56c84b2"
+        "sha256": "b51545e609d3c1cbba46a5c4851363f9d997408c2723dd12ed37a1f32cea4d8c"
       }
     ],
-    "bytes": 28562006,
-    "version": "f828b2d89e4c6fff"
+    "bytes": 28562385,
+    "version": "7161688b0adbb043"
   }
 };
