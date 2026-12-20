@@ -19,17 +19,16 @@ export const classes=[
   {id:'Rogue',label:'Rogue',skins:[
     editable('Rogue','Rogue','Rogue'),native('Rogue','Rogue original'),native('Rogue_Hooded','Hooded Rogue original'),native('Skeleton_Rogue','Skelly Rogue original','skeleton'),editable('Hooded','Hooded Rogue','Rogue_Hooded'),
     editable('SkeletonRogue','Skelly Rogue','Bone_Rogue','skeleton'),
-    native('Ninja','Ninja'),native('4GTN','4GTN','construct'),native('4GTN_Forgotten','Forgotten 4GTN','construct')
+    native('Ninja','Ninja')
   ]},
   {id:'Knight',label:'Knight',skins:[
     editable('Knight','Knight','Knight'),native('Knight','Knight original'),native('Skeleton_Warrior','Skelly Warrior original','skeleton'),editable('BoneWarrior','Skelly Warrior','Bone_Warrior','skeleton'),
-    native('BlackKnight','Black Knight'),native('ToySoldier','Toy Soldier','construct'),
-    native('Skeleton_Golem','Skeleton Golem','skeleton')
+    native('ToySoldier','Toy Soldier','construct')
   ]},
   {id:'Barbarian',label:'Barbarian',skins:[
     editable('Barbarian','Barbarian','Barbarian'),native('Barbarian','Barbarian original'),native('Skeleton_Minion','Skelly Minion original','skeleton'),editable('BoneMinion','Skelly Minion','Bone_Minion','skeleton'),
-    native('Barbarian_Large','Large Barbarian'),native('OrcRaider','Orc Raider','orc'),
-    native('OrcBrute','Orc Brute','orc'),native('Caveman','Caveman'),native('Monstrosity','Monstrosity','monster')
+    native('OrcRaider','Orc Raider','orc'),
+    native('Caveman','Caveman')
   ]},
   {id:'Ranger',label:'Ranger',skins:[
     editable('Ranger','Ranger','Ranger'),native('Ranger','Ranger original'),native('Marksman','Marksman'),native('Hiker','Hiker'),
@@ -47,20 +46,17 @@ export const classes=[
   {id:'Engineer',label:'Engineer',skins:[
     native('Engineer','Engineer'),native('Driver','Driver'),
     native('Robot_One','Robot One','construct'),native('Robot_Two','Robot Two','construct'),
-    native('Clanker','Clanker','construct'),native('CombatMech','Combat Mech','construct'),
+    native('CombatMech','Combat Mech','construct'),
     native('Helper_A','Helper A','construct'),native('Helper_B','Helper B','construct'),
     native('ActionFigure','Action Figure','construct'),native('Animatronic_Normal','Animatronic','construct'),
-    native('Animatronic_Creepy','Creepy Animatronic','construct'),native('FrostGolem','Frost Golem','construct')
+    native('Animatronic_Creepy','Creepy Animatronic','construct')
   ]},
   {id:'Adventurer',label:'Adventurer',skins:[
     native('Protagonist_A','Protagonist A'),native('Protagonist_B','Protagonist B'),
     native('Superhero','Superhero'),native('Farmer_A','Farmer A'),native('Farmer_B','Farmer B'),
     native('Hoarder','Hoarder'),native('Clown','Clown'),native('MonsterCostume','Monster Costume')
   ]},
-  {id:'Monster',label:'Monster',skins:[native('Monster','Monster','monster')]},
-  {id:'Training',label:'Training',skins:[
-    native('Mannequin_Medium','Medium Mannequin','construct'),native('Mannequin_Large','Large Mannequin','construct')
-  ]}
+  {id:'Monster',label:'Monster',skins:[native('Monster','Monster','monster')]}
 ];
 export function selectedSkin(choice) {
   const aliases={SkellyWarrior:'Knight',SkellyMinion:'Barbarian'};

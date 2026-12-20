@@ -1,4 +1,4 @@
-import { selectedSkin, findRaceSkin } from './character-catalogue.js';
+import { classes, selectedSkin, findRaceSkin } from './character-catalogue.js';
 import { animationChoices } from './animation-options.js';
 export const faces=[
   {id:'mage',label:'Face 1',file:'mageHeadA.glb'},
@@ -78,13 +78,15 @@ export function withAppearanceDefaults(choice={}) {
   const oldType=choice.type||(['skelly','jack','witch'].includes(face)?'skelly':choice.person==='Mira'?'female':'male');
   const type=oldType==='female'?'female':'male';
   const skin=selectedSkin(choice);
-  const race=choice.race||(oldType==='skelly'?'skeleton':skin.race)||'human';
+  const cls=classes.find(c=>c.id===choice.classId);
+  const removedSkin=!!choice.skinId && !!cls && !cls.skins.some(s=>s.id===choice.skinId);
+  const race=removedSkin?skin.race:choice.race||(oldType==='skelly'?'skeleton':skin.race)||'human';
   const migrated=oldType==='skelly' && !choice.race && skin.race!=='skeleton'
     ?findRaceSkin('skeleton',choice.classId):null;
   return {
     classId:'Mage',skinId:'Mage',hair:type==='female'?'long':'short',
     facialHair:'none',eyebrows:'natural',skinColour:'fair',hairColour:'brown',
-    boneColour:'ivory',eyeColour:'ice',outfitColour:'original',showHat:true,...choice,...(migrated||{}),type,race,
+    boneColour:'ivory',eyeColour:'ice',outfitColour:'original',showHat:true,...choice,...(removedSkin?{skinId:skin.id}:{}),...(migrated||{}),type,race,
     face:face==='knight'?'rogue':faces.some(f=>f.id===face)?face:faceForType(type),
     animations:animationChoices(choice.animations)
   };
