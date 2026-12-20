@@ -1,3 +1,5 @@
+import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
+import { createGoblinAsset } from './goblin-model.js';
 import { outfitPath, animationPath, headPath } from './kaykit-packs.js';
 import { gameplayClip, animationPlayback } from './animation-options.js';
 import * as THREE from 'three';
@@ -82,7 +84,7 @@ function updateSky(focus) {
 
 const loader=new GLTFLoader();
 const clock=new THREE.Clock();
-let world, player, skeletonAsset;
+let world, player, skeletonAsset, campEffects;
 const encounterAssets={},eliteCooldowns=new Map();
 let encounterTime=0,lastRegion=null,eliteTimer=2;
 let playing=false, paused=false, ready=false, firstPerson=false;
@@ -113,7 +115,7 @@ let barrierTime=0,lanternTime=0;
 const position=new THREE.Vector3(-1,0,23);
 const keys=new Set();
 const hostiles=[], effects=[];
-const droppedItems=[],dropMaterials=new Map();
+const droppedItems=[],dropMaterials=new Map(),lootedCaches=new Set();
 const healthBarGeometry=new THREE.PlaneGeometry(1,1);
 const healthBarBack=new THREE.MeshBasicMaterial({color:0x302b2b,side:THREE.DoubleSide});
 const healthBarFill=new THREE.MeshBasicMaterial({color:0xd77963,side:THREE.DoubleSide});
@@ -243,11 +245,24 @@ function spawnPack(region) {
     if(count)return;
   }
 }
+function spawnCampGoblins() {
+  const {x,z}=goblinCamp;
+  if(Math.hypot(position.x-x,position.z-z)>75)return;
+  for(const [dx,dz] of [[-15,0],[-10,1],[0,-9],[2,8],[13,0],[0,15]]) {
+    if(hostiles.length>=32)break;
+    spawnHostile(x+dx,z+dz,'goblin',null,'goblins');
+  }
+}
 function spawnElites() {
   for(const [region,data] of Object.entries(regions)) {
     if(data.nightOnly && !isNight())continue;
     for(const elite of data.elites) {
       if(hostiles.some(h=>h.elite===elite.id) || (eliteCooldowns.get(elite.id)||0)>encounterTime)continue;
+      if(elite.id==='gulk') {
+        if(Math.hypot(position.x-goblinCamp.x,position.z-goblinCamp.z)<65)
+          spawnHostile(goblinCamp.x+5,goblinCamp.z+2,'goblin',{...elite,asset:encounterAssets.goblin},region);
+        continue;
+      }
       // Fixed lairs along each region's centre line.
       const [ux,uz]=region==='skeletons'?[0,-1]:region==='humanoids'?[1,0]:region==='goblins'?[-1,0]:[0,1];
       const tx=ux*elite.distance,tz=-5+uz*elite.distance;
@@ -344,7 +359,7 @@ function updateHostiles(dt) {
       if(distance<15) toast('The ward dissolved a hostile creature.');
       continue;
     }
-    p.y=height(p.x,p.z);
+    p.y=groundY(p.x,p.z);
     h.bar.visible=(h.health<h.maxHealth || !!h.elite) && distance<40;
     if(h.elite && distance<18 && !h.announced) {
       h.announced=true;
@@ -386,6 +401,7 @@ function updateHostiles(dt) {
         scene.remove(h.root,h.bar);h.actor.animation.stopAllAction();hostiles.splice(i,1);
       }
     }
+    spawnCampGoblins();
     if(hostiles.length<28)spawnPack(region);
   }
   eliteTimer+=dt;
@@ -593,8 +609,8 @@ function getBlinkAim() {
   }
   camera.updateMatrixWorld();
   aimRay.setFromCamera(mouseLocked ? new THREE.Vector2(0,0) : cursorAim,camera);
-  world.floor.updateWorldMatrix(true,false);
-  const hit=aimRay.intersectObject(world.floor,false)[0];
+  world.floor.updateWorldMatrix(true,true);
+  const hit=aimRay.intersectObject(world.floor,true)[0];
   if(hit) {
     // Aim at the point under the cursor, measured from the player's feet.
     aimDirection.copy(hit.point).sub(position);
@@ -659,10 +675,12 @@ function updatePulse(dt) {
 const map=$('map'), ctx=map.getContext('2d');
 const mapBase=document.createElement('canvas');mapBase.width=mapBase.height=180;
 const mc=mapBase.getContext('2d'), mapScale=180/410;
-const mapX=x=>90+x*mapScale, mapY=z=>90+(z+5)*mapScale;
+let mapCenterX=0,mapCenterZ=-5;
+const mapX=x=>90+(x-mapCenterX)*mapScale, mapY=z=>90+(z-mapCenterZ)*mapScale;
 function drawMapBase() {
+  mc.clearRect(0,0,180,180);
   for(let py=0;py<180;py+=2) for(let px=0;px<180;px+=2) {
-    const x=(px+1-90)/mapScale,z=(py+1-90)/mapScale-5,y=height(x,z);
+    const x=(px+1-90)/mapScale+mapCenterX,z=(py+1-90)/mapScale+mapCenterZ,y=height(x,z);
     mc.fillStyle=lakeRadius(x,z)<1.02?'#4c91a4':y>22?'#dde5de':y>11?'#818b78':y>5?'#718b59':'#829e61';
     mc.fillRect(px,py,2,2);
   }
@@ -677,9 +695,17 @@ function drawMapBase() {
     const x=mapX(Math.cos(a)*r*1.05),y=mapY(-5+Math.sin(a)*r);
     if(i===0)mc.moveTo(x,y);else mc.lineTo(x,y);
   }
-  mc.stroke();mc.fillStyle='#e6c58e';mc.fillRect(85,85,7,7);
+  mc.stroke();mc.fillStyle='#e6c58e';mc.fillRect(mapX(0)-3,mapY(-5)-3,7,7);
+  const cx=mapX(goblinCamp.x),cy=mapY(goblinCamp.z);
+  mc.fillStyle='#d99955';mc.beginPath();mc.moveTo(cx,cy-4);mc.lineTo(cx+4,cy);
+  mc.lineTo(cx,cy+4);mc.lineTo(cx-4,cy);mc.closePath();mc.fill();
 }
 function drawMap() {
+  if(Math.hypot(position.x-mapCenterX,position.z-mapCenterZ)>85) {
+    mapCenterX=Math.round(position.x/64)*64;
+    mapCenterZ=Math.round((position.z+5)/64)*64-5;
+    drawMapBase();
+  }
   ctx.drawImage(mapBase,0,0);
   ctx.fillStyle='#a64639';
   for(const h of hostiles) {
@@ -693,7 +719,7 @@ const saveKey='vaelwyn-mini-journey-v1';
 function save() {
   if(!ready)return;
   try {localStorage.setItem(saveKey,JSON.stringify({x:position.x,z:position.z,yaw,facing:player?.rotation.y,facingTarget,health,mana,
-    dayPhase,inventory:inventory.state,drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))}));} catch {}
+    dayPhase,inventory:inventory.state,lootedCaches:[...lootedCaches],drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))}));} catch {}
 }
 function restore() {
   try {
@@ -708,6 +734,8 @@ function restore() {
     health=Number.isFinite(s.health)?Math.max(1,Math.min(100,s.health)):100;
     mana=Number.isFinite(s.mana)?Math.max(0,Math.min(100,s.mana)):100;
     inventory.restore(s.inventory);
+    if(Array.isArray(s.lootedCaches))for(const id of s.lootedCaches)
+      if(campCaches.some(c=>c.id===id))lootedCaches.add(id);
     if(Array.isArray(s.drops))for(const d of s.drops) {
       if(d?.stack && itemInfo(d.stack.id) && Number.isInteger(d.stack.count) && d.stack.count>0 &&
         d.stack.count<=(itemInfo(d.stack.id).stack||1) && Number.isFinite(d.x) && Number.isFinite(d.z) && basinRadius(d.x,d.z)<worldLimit)
@@ -717,6 +745,7 @@ function restore() {
   } catch {return false;}
 }
 function resetJourney() {
+  lootedCaches.clear();
   position.set(-1,groundY(-1,23),23);yaw=-.22;facingTarget=yaw+Math.PI;pitch=.1;health=mana=100;
   dayPhase=.25;wasNight=false;respawnTimer=0;lastRegion=null;eliteTimer=2;
   barrierTime=lanternTime=castTime=0;deathTime=null;castHeldKey=null;
@@ -846,6 +875,25 @@ $('reset').addEventListener('click',()=>{
 });
 spellButtons.forEach(button=>button.addEventListener('click',()=>castSpell(button.dataset.spell)));
 $('close-inventory').addEventListener('click',closeInventory);
+function nearbyCampCache() {
+  return campCaches.find(c=>!lootedCaches.has(c.id) && Math.hypot(position.x-c.x,position.z-c.z)<2.2);
+}
+function searchCampCache() {
+  const cache=nearbyCampCache();
+  if(!cache)return false;
+  const stack=cache.loot;
+  if(inventory.add({...stack})) {
+    lootedCaches.add(cache.id);
+    toast('Found '+itemInfo(stack.id).name+(stack.count>1?' ×'+stack.count:'')+'.');
+    save();
+  } else toast('Inventory full.');
+  return true;
+}
+function updateCampPrompt() {
+  const prompt=$('prompt'),near=playing && !paused && !entry && !inventory.open && !grimoire.open && !!nearbyCampCache();
+  prompt.textContent=near?'E · Search supplies':'';
+  prompt.classList.toggle('visible',near);
+}
 document.addEventListener('keydown',e=>{
   if(titleSettingsOpen) {
     if(e.code==='Escape' && !e.repeat){e.preventDefault();closeSettings();}
@@ -885,7 +933,9 @@ document.addEventListener('keydown',e=>{
   }
   if(e.code==='KeyE' || e.code==='KeyQ') {
     e.preventDefault();if(e.repeat)return;
-    if(e.code==='KeyE')openInventory();else inventory.drop();
+    if(e.code==='KeyE') {
+      if(!searchCampCache())openInventory();
+    } else inventory.drop();
     return;
   }
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code))e.preventDefault();
@@ -1008,6 +1058,7 @@ function syncNativeMouse() {
 let mapTimer=0,saveTimer=0;
 function frame() {
   syncNativeMouse();
+  updateCampPrompt();
   requestAnimationFrame(frame);
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   updateEntry(performance.now());
@@ -1046,6 +1097,7 @@ function frame() {
   if(player && !playing)player.visible=false;
   updateCamera(dt);
   if(world)world.updateOcclusion(occlusionPosition.set(position.x,groundY(position.x,position.z),position.z),playing && !firstPerson,camera.position);
+  campEffects?.(clock.elapsedTime,position);
   sky.position.copy(camera.position);
   const focus=playing?position:new THREE.Vector3(0,0,0);
   updateSky(focus);
@@ -1091,9 +1143,10 @@ async function init() {
       playerAssets[id]=asset;
     });
     Object.assign(encounterAssets,{
-      skeleton:skeletonAsset,boneRogue:playerAssets.Bone_Rogue,boneMage:playerAssets.Bone_Mage,
+      goblin:createGoblinAsset(),skeleton:skeletonAsset,boneRogue:playerAssets.Bone_Rogue,boneMage:playerAssets.Bone_Mage,
       boneWarrior:playerAssets.Bone_Warrior,rogue:playerAssets.Rogue,knight:playerAssets.Knight,mage:playerAssets.Mage
     });
+    campEffects=createCampEffects(scene,groundY);
     const appearance=customizer.appearance;
     playerActor=makePlayerActor(appearance);player=new THREE.Group();
     player.add(playerActor.root);scene.add(player);

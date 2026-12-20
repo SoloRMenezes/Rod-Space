@@ -9,12 +9,14 @@ export function createCameraOcclusion(parent) {
   const centre={value:new THREE.Vector3()};
   const enabled={value:0};
   const cameraPosition={value:new THREE.Vector3()};
-  const batches=[];
+  const batches=[],materials=new Map();
   const lastCentre=new THREE.Vector3(Infinity,Infinity,Infinity);
   const lastCamera=new THREE.Vector3(Infinity,Infinity,Infinity);
   const matrix=new THREE.Matrix4();
 
   function materialFor(source,overlay) {
+    const key=source.uuid+':'+overlay;
+    if(materials.has(key))return materials.get(key);
     const material=source.clone();
     if(overlay) {
       material.transparent=true;
@@ -68,7 +70,7 @@ export function createCameraOcclusion(parent) {
       `);
     };
     material.customProgramCacheKey=()=> 'local-occlusion-'+(overlay?'overlay':'opaque');
-    return material;
+    materials.set(key,material);return material;
   }
 
   function register(instances,matrices) {
@@ -86,7 +88,13 @@ export function createCameraOcclusion(parent) {
       const s=sphere.clone().applyMatrix4(m);
       return {x:s.center.x,y:s.center.y,z:s.center.z,r:s.radius};
     });
-    batches.push({overlay,matrices,bounds});
+    const box=new THREE.Box3();
+    for(const b of bounds) {
+      box.expandByPoint(new THREE.Vector3(b.x-b.r,b.y-b.r,b.z-b.r));
+      box.expandByPoint(new THREE.Vector3(b.x+b.r,b.y+b.r,b.z+b.r));
+    }
+    const sphereBounds=box.getBoundingSphere(new THREE.Sphere());
+    batches.push({overlay,matrices,bounds,centre:sphereBounds.center,radius:sphereBounds.radius});
   }
 
   function update(position,active,camera) {
@@ -104,7 +112,10 @@ export function createCameraOcclusion(parent) {
     lastCentre.copy(position);lastCamera.copy(cameraPosition.value);
     const cam=cameraPosition.value;
     const sx=cam.x-position.x,sz=cam.z-position.z,segmentLength=sx*sx+sz*sz;
-    for(const {overlay,matrices,bounds} of batches) {
+    for(const {overlay,matrices,bounds,centre:bc,radius} of batches) {
+      if(Math.hypot(bc.x-position.x,bc.z-position.z)>radius+Math.sqrt(segmentLength)+corridorRadius+refreshDistance) {
+        overlay.visible=false;continue;
+      }
       let count=0;
       for(let i=0;i<bounds.length;i++) {
         const b=bounds[i],dx=b.x-position.x,dz=b.z-position.z;

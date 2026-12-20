@@ -1,6 +1,6 @@
 import { basinRadius } from './world.js';
 
-export const worldLimit=190;
+export const worldLimit=740;
 export function regionAt(x,z) {
   if(basinRadius(x,z)<92)return null;
   if(Math.abs(x)>Math.abs(z+5))return x>0?'humanoids':'goblins';
@@ -23,8 +23,8 @@ export const regions={
     ]
   },
   goblins:{
-    label:'Skirmisher Thicket',common:['boneRogue','rogue','boneRogue'],
-    elites:[{id:'gulk',label:'Gulk',model:'boneWarrior',height:3.4,hp:250,damage:17,speed:2.7,distance:145}]
+    label:'Skirmisher Thicket',common:['goblin'],
+    elites:[{id:'gulk',label:'Gulk',model:'goblin',height:2.4,hp:250,damage:17,speed:2.7,distance:145}]
   },
   wildlife:{
     label:'Wraithwood',common:['boneRogue','boneMage'],
@@ -32,6 +32,7 @@ export const regions={
   }
 };
 export const commonModels={
+  goblin:{height:1.35,hp:65,damage:8,speed:3.2},
   skeleton:{height:1.75,hp:100,damage:10,speed:3.1},
   boneRogue:{height:1.7,hp:85,damage:9,speed:3.5},
   boneMage:{height:1.8,hp:100,damage:11,speed:2.8},

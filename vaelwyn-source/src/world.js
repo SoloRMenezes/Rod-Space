@@ -1,3 +1,4 @@
+import { buildGoblinCamp, goblinCamp, campCaches } from './goblin-camp.js';
 import { dungeonPropPath } from './kaykit-packs.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -32,63 +33,92 @@ export function height(x,z) {
   const mountains=36*crest*crest**.35*jagged*pass;
   const rolling=smooth((r-35)/30)*(1.2*Math.sin(x*.08)*Math.cos(z*.07)+1);
   const lake=2.8*(1-smooth((lakeRadius(x,z)-.70)/.38));
-  return mountains+rolling-lake;
+  const outside=smooth((r-200)/90);
+  const hills=outside*(3.2*noise(x*.012,z*.012)+1.5*noise(x*.027,z*.027));
+  const rim=24*smooth((r-710)/65)*(.85+.15*noise(x*.04,z*.04));
+  return mountains+rolling-lake+hills+rim;
 }
 export const roadRoutes=[
-  [[0,0],[0,-30],[-2,-60],[0,-85],[0,-130]],
-  [[0,0],[0,30],[2,60],[0,85],[0,130]],
-  [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],[90,-5],[130,-5]],
-  [[0,0],[-28,-2],[-55,2],[-84,-5],[-130,-5]]
+  [[0,0],[0,-30],[-2,-60],[0,-85],[0,-130],[-15,-220],[12,-350],[-25,-520],[0,-705]],
+  [[0,0],[0,30],[2,60],[0,85],[0,130],[14,220],[-18,350],[22,520],[0,700]],
+  [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],[130,-5],[220,-18],[350,8],[520,-20],[730,-5]],
+  [[0,0],[-28,-2],[-55,2],[-84,-5],[-130,-5],[-210,14],[-350,-12],[-520,10],[-730,-5]],
+  [[-85,-65],[-150,-130],[-265,-245],[-410,-400],[-525,-535]],
+  [[85,-65],[150,-130],[265,-245],[410,-400],[525,-535]],
+  [[-85,65],[-150,130],[-265,245],[-410,400],[-525,525]],
+  [[85,65],[150,130],[265,245],[410,400],[525,525]],
+  [[-210,14],[-210,20],[-210,30]]
 ];
 const roadCurves=roadRoutes.map(points=>new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z))));
-const roadSamples=roadCurves.flatMap(curve=>curve.getPoints(240));
-// Share the rendered road triangles with ground queries.
-const roadRibbons=roadCurves.map(curve=>{
-  const vertices=[];
-  for(let i=0;i<=240;i++) {
-    const p=curve.getPoint(i/240), tangent=curve.getTangent(i/240);
-    const width=1.65+.08*Math.sin(i*.7);
+const roadSamples=roadCurves.map(c=>c.getPoints(Math.ceil(c.getLength()/1.5)));
+const roadCellSize=12, roadCells=new Map(), sampleCells=new Map();
+for(const samples of roadSamples)for(const p of samples) {
+  const key=Math.floor(p.x/roadCellSize)+','+Math.floor(p.z/roadCellSize);
+  if(!sampleCells.has(key))sampleCells.set(key,[]);
+  sampleCells.get(key).push(p);
+}
+function nearRoad(x,z,range) {
+  const cx=Math.floor(x/roadCellSize),cz=Math.floor(z/roadCellSize),n=Math.ceil(range/roadCellSize);
+  for(let i=cx-n;i<=cx+n;i++)for(let j=cz-n;j<=cz+n;j++) {
+    const cell=sampleCells.get(i+','+j);
+    if(cell && cell.some(p=>(p.x-x)**2+(p.z-z)**2<range*range))return true;
+  }
+  return false;
+}
+function fineTile(x,z) {return x>=-240 && x<240 && z>=-245 && z<235;}
+function terrainVertex(x,z) {
+  // Match the eight-unit edge of adjacent coarse tiles.
+  if((x===-240 || x===240) && z>=-245 && z<=235) {
+    const a=Math.floor((z+245)/8)*8-245,t=(z-a)/8;
+    return height(x,a)*(1-t)+height(x,a+8)*t;
+  }
+  if((z===-245 || z===235) && x>=-240 && x<=240) {
+    const a=Math.floor((x+240)/8)*8-240,t=(x-a)/8;
+    return height(a,z)*(1-t)+height(a+8,z)*t;
+  }
+  return height(x,z);
+}
+function terrainSurface(x,z) {
+  const step=fineTile(x,z)?2:8;
+  const gx=Math.floor((x+800)/step)*step-800,gz=Math.floor((z+805)/step)*step-805;
+  const fx=(x-gx)/step,fz=(z-gz)/step;
+  const a=terrainVertex(gx,gz),b=terrainVertex(gx,gz+step);
+  const d=terrainVertex(gx+step,gz),c=terrainVertex(gx+step,gz+step);
+  return fx+fz<=1?a*(1-fx-fz)+b*fz+d*fx:b*(1-fx)+d*(1-fz)+c*(fx+fz-1);
+}
+const roadRibbons=roadCurves.map((curve,routeIndex)=>{
+  const vertices=[],segments=Math.ceil(curve.getLength()/2);
+  for(let i=0;i<=segments;i++) {
+    const p=curve.getPointAt(i/segments),tangent=curve.getTangentAt(i/segments);
+    const r=basinRadius(p.x,p.z),width=(routeIndex===8?.85:1.65+4.95*smooth((r-115)/110))+.07*Math.sin(i*.7);
     for(const side of [-1,1]) {
       const x=p.x+side*tangent.z*width,z=p.z-side*tangent.x*width;
-      vertices.push({x,y:height(x,z)+.18,z});
+      vertices.push({x,y:terrainSurface(x,z)+.18,z});
+    }
+  }
+  for(let i=0;i<segments;i++) {
+    const k=i*2;
+    for(const tri of [[vertices[k],vertices[k+2],vertices[k+1]],[vertices[k+1],vertices[k+2],vertices[k+3]]]) {
+      const xs=tri.map(v=>v.x),zs=tri.map(v=>v.z);
+      for(let x=Math.floor(Math.min(...xs)/roadCellSize);x<=Math.floor(Math.max(...xs)/roadCellSize);x++)
+        for(let z=Math.floor(Math.min(...zs)/roadCellSize);z<=Math.floor(Math.max(...zs)/roadCellSize);z++) {
+          const key=x+','+z;if(!roadCells.has(key))roadCells.set(key,[]);roadCells.get(key).push(tri);
+        }
     }
   }
   return vertices;
 });
-const roadCells=new Map(),roadCellSize=8;
-for(const vertices of roadRibbons)for(let i=0;i<240;i++) {
-  const k=i*2;
-  for(const tri of [[vertices[k],vertices[k+2],vertices[k+1]],
-    [vertices[k+1],vertices[k+2],vertices[k+3]]]) {
-    const xs=tri.map(v=>v.x),zs=tri.map(v=>v.z);
-    for(let x=Math.floor(Math.min(...xs)/roadCellSize);x<=Math.floor(Math.max(...xs)/roadCellSize);x++)
-      for(let z=Math.floor(Math.min(...zs)/roadCellSize);z<=Math.floor(Math.max(...zs)/roadCellSize);z++) {
-        const key=x+','+z;
-        if(!roadCells.has(key))roadCells.set(key,[]);
-        roadCells.get(key).push(tri);
-      }
-  }
-}
 export function surfaceHeight(x,z) {
-  // PlaneGeometry uses a two-unit grid with a diagonal from b to d.
-  const gx=Math.floor((x+220)/2)*2-220,gz=Math.floor((z+225)/2)*2-225;
-  const fx=(x-gx)/2,fz=(z-gz)/2;
-  const a=height(gx,gz),b=height(gx,gz+2),d=height(gx+2,gz),c=height(gx+2,gz+2);
-  let y=fx+fz<=1?a*(1-fx-fz)+b*fz+d*fx:b*(1-fx)+d*(1-fz)+c*(fx+fz-1);
+  let y=terrainSurface(x,z);
   const triangles=roadCells.get(Math.floor(x/roadCellSize)+','+Math.floor(z/roadCellSize));
   if(triangles)for(const [a,b,c] of triangles) {
     const det=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);
     if(Math.abs(det)<1e-8)continue;
     const u=((b.z-c.z)*(x-c.x)+(c.x-b.x)*(z-c.z))/det;
     const v=((c.z-a.z)*(x-c.x)+(a.x-c.x)*(z-c.z))/det;
-    if(u>=-1e-6 && v>=-1e-6 && u+v<=1.000001)
-      y=Math.max(y,u*a.y+v*b.y+(1-u-v)*c.y);
+    if(u>=-1e-6 && v>=-1e-6 && u+v<=1.000001)y=Math.max(y,u*a.y+v*b.y+(1-u-v)*c.y);
   }
   return y;
-}
-
-function nearRoad(x,z,range) {
-  return roadSamples.some(p=>(p.x-x)**2+(p.z-z)**2<range*range);
 }
 function randomGenerator(seed) {
   return () => { seed = (seed*1664525+1013904223) >>> 0; return seed/4294967296; };
@@ -103,35 +133,35 @@ function standard(color, extra={}) {
 export async function makeWorld(scene) {
   const rand = randomGenerator(14281);
   const group = new THREE.Group(); scene.add(group);
-  const terrain = new THREE.PlaneGeometry(440, 440, 220, 220);
-  terrain.rotateX(-Math.PI/2); terrain.translate(0,0,-5);
-  const pos = terrain.attributes.position;
-  for(let i=0;i<pos.count;i++) pos.setY(i,height(pos.getX(i),pos.getZ(i)));
-  terrain.computeVertexNormals();
-  const ground = terrain.toNonIndexed();
-  const gp = ground.attributes.position, colors = [];
-  const a = new THREE.Color(0x739951), b = new THREE.Color(0x92ad64), c = new THREE.Color();
-  const rock=new THREE.Color(0x737d80), snow=new THREE.Color(0xcbd8db), sand=new THREE.Color(0xb6a475);
-  const normals=ground.attributes.normal;
-  for(let i=0;i<gp.count;i++) {
-    const x=gp.getX(i), z=gp.getZ(i);
-    c.copy(a).lerp(b,clamp(.48+.19*Math.sin(x*.15)+.15*Math.cos(z*.18)+.06*Math.sin(x*.67+z*.51)));
-    const y=gp.getY(i);
-    c.lerp(sand,1-smooth((lakeRadius(x,z)-.94)/.15));
-    c.lerp(rock,smooth((y-7)/9));
-    const snowLine=smooth((y-15+Math.sin(x*.21)*1.3)/6);
-    const slopeCover=.35+.65*smooth((normals.getY(i)-.48)/.39);
-    c.lerp(snow,snowLine*slopeCover);
-    colors.push(c.r,c.g,c.b);
+  const floor=new THREE.Group();group.add(floor);
+  const a=new THREE.Color(0x739951),b=new THREE.Color(0x92ad64),c=new THREE.Color();
+  const rock=new THREE.Color(0x737d80),snow=new THREE.Color(0xcbd8db),sand=new THREE.Color(0xb6a475);
+  const groundMaterial=standard(0xffffff,{vertexColors:true,flatShading:true});
+  for(let x=-800;x<800;x+=80)for(let z=-805;z<795;z+=80) {
+    const segments=fineTile(x+40,z+40)?40:10;
+    const tile=new THREE.PlaneGeometry(80,80,segments,segments);
+    tile.rotateX(-Math.PI/2);tile.translate(x+40,0,z+40);
+    const pos=tile.attributes.position;
+    for(let i=0;i<pos.count;i++)pos.setY(i,terrainVertex(pos.getX(i),pos.getZ(i)));
+    tile.computeVertexNormals();
+    const ground=tile.toNonIndexed(),gp=ground.attributes.position,normals=ground.attributes.normal,colors=[];
+    for(let i=0;i<gp.count;i++) {
+      const xx=gp.getX(i),zz=gp.getZ(i),y=gp.getY(i);
+      c.copy(a).lerp(b,clamp(.48+.19*Math.sin(xx*.15)+.15*Math.cos(zz*.18)+.06*Math.sin(xx*.67+zz*.51)));
+      c.lerp(sand,1-smooth((lakeRadius(xx,zz)-.94)/.15));
+      c.lerp(rock,smooth((y-7)/9));
+      c.lerp(snow,smooth((y-15+Math.sin(xx*.21)*1.3)/6)*(.35+.65*smooth((normals.getY(i)-.48)/.39)));
+      colors.push(c.r,c.g,c.b);
+    }
+    ground.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    const patch=mesh(ground,groundMaterial,floor);patch.receiveShadow=true;
+    tile.dispose();
   }
-  ground.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-  const floor = mesh(ground,standard(0xffffff,{vertexColors:true,flatShading:true}),group);
-  floor.receiveShadow=true;
 
   const roadMat=standard(0xb7a075);
   for(const ribbon of roadRibbons) {
     const verts=ribbon.flatMap(v=>[v.x,v.y,v.z]),indices=[];
-    for(let i=0;i<240;i++) {
+    for(let i=0;i<ribbon.length/2-1;i++) {
       const k=i*2;indices.push(k,k+2,k+1,k+1,k+2,k+3);
     }
     const roadGeo=new THREE.BufferGeometry();
@@ -157,7 +187,7 @@ export async function makeWorld(scene) {
     rock:'Rock_1_A_Color1',rockC:'Rock_2_C_Color1',grass:'Grass_2_SingleSided_Mesh'
   };
   const models={};
-  const dungeonProps={crate:'crate',barrel:'barrel',bench:'bench',pot:'potA',bookcase:'bookcaseFilled'};
+  const dungeonProps={crate:'crate',barrel:'barrel',bench:'bench',pot:'potA',bookcase:'bookcaseFilled',chest:'chest_common'};
   const paths=[
     ...Object.entries(names).map(([key,name])=>[key,'medieval/'+name]),
     ...Object.entries(forestNames).map(([key,name])=>[key,'forest/'+name]),
@@ -175,22 +205,26 @@ export async function makeWorld(scene) {
     normalized.updateMatrixWorld(true);
     models[key]=normalized;
   }));
-  const collisions=[];
-  const batches=new Map();
-  function place(key,x,z,h,rotation=0,collide=0) {
-    const item=models[key].clone(true);
-    item.scale.multiplyScalar(h);
-    item.rotation.y=rotation;
-    item.position.set(x,surfaceHeight(x,z),z);
-    item.updateMatrixWorld(true);
-    item.traverse(o=>{
-      if(!o.isMesh) return;
-      const id=o.geometry.uuid+':'+o.material.uuid;
-      if(!batches.has(id)) batches.set(id,{geometry:o.geometry,material:o.material,matrices:[]});
-      batches.get(id).matrices.push(o.matrixWorld.clone());
-    });
-    if(collide) collisions.push({x,z,r:collide});
+  const collisions=[],batches=new Map(),parts={};
+  for(const [key,model] of Object.entries(models)) {
+    model.updateMatrixWorld(true);parts[key]=[];
+    model.traverse(o=>{if(o.isMesh)parts[key].push({geometry:o.geometry,material:o.material,matrix:o.matrixWorld.clone()});});
   }
+  function emit(geometry,material,matrix) {
+    const e=matrix.elements,chunk=Math.floor(e[12]/160)+','+Math.floor(e[14]/160);
+    const id=geometry.uuid+':'+material.uuid+':'+chunk;
+    if(!batches.has(id))batches.set(id,{geometry,material,matrices:[]});
+    batches.get(id).matrices.push(matrix);
+  }
+  const up=new THREE.Vector3(0,1,0),rotation=new THREE.Quaternion(),placement=new THREE.Matrix4();
+  function place(key,x,z,h,angle=0,collide=0) {
+    rotation.setFromAxisAngle(up,angle);
+    placement.compose(new THREE.Vector3(x,surfaceHeight(x,z),z),rotation,new THREE.Vector3(h,h,h));
+    for(const part of parts[key])
+      emit(part.geometry,part.material,new THREE.Matrix4().multiplyMatrices(placement,part.matrix));
+    if(collide)collisions.push({x,z,r:collide});
+  }
+  const campClear=(x,z)=>Math.hypot(x-goblinCamp.x,z-goblinCamp.z)<goblinCamp.radius;
   const buildings=[
     ['tavern',-8,3,7.2,1.1,3.8],['homeA',8,7,5.1,-1.2,2.7],
     ['homeB',-8,15,5.2,1.5,2.8],['homeA',8,20,5.2,-1.4,2.8],
@@ -208,7 +242,7 @@ export async function makeWorld(scene) {
   ])place(key,x,z,h,r);
   // Keep the road, village and the stones clear of vegetation.
   const clear = (x,z,r) => !nearRoad(x,z,4+r) &&
-    basinRadius(x,z)<110 && height(x,z)<12 && lakeRadius(x,z)>1.18 &&
+    basinRadius(x,z)<110 && height(x,z)<12 && lakeRadius(x,z)>1.18 && !campClear(x,z) &&
     !(Math.abs(x)<28 && z>-28 && z<31);
   // Jittered spacing keeps the woodland dense without overlapping trunks.
   const forestSites=[];
@@ -216,6 +250,7 @@ export async function makeWorld(scene) {
     const x=gx+(rand()-.5)*3.1,z=gz+(rand()-.5)*3.1;
     const r=basinRadius(x,z);
     const density=noise(x*.034,z*.034);
+    if(campClear(x,z))continue;
     if(!clear(x,z,2) && !(r<198 && height(x,z)<13 && lakeRadius(x,z)>1.18 &&
       !nearRoad(x,z,6) && !(Math.abs(x)<28 && z>-28 && z<31))) continue;
     if(r>198 || density<-.57 || rand()<.10)continue;
@@ -224,10 +259,19 @@ export async function makeWorld(scene) {
     place(key,x,z,8+rand()*7,rand()*Math.PI*2,1.05);
     
   }
+  // Wider-spaced woodland and clearings beyond the original ridge.
+  for(let gx=-750;gx<=750;gx+=12)for(let gz=-755;gz<=745;gz+=12) {
+    const x=gx+(rand()-.5)*8,z=gz+(rand()-.5)*8,r=basinRadius(x,z);
+    if(r<201 || r>730 || height(x,z)>12 || campClear(x,z) || nearRoad(x,z,10))continue;
+    if(noise(x*.015,z*.015)<-.35 || rand()<.18)continue;
+    const keys=['treeA','treeB','treeC','treeD','treeE','treeF'];
+    place(keys[Math.floor(rand()*keys.length)],x,z,8+rand()*9,rand()*Math.PI*2,1.05);
+    if(rand()<.24)place(rand()<.5?'bushA':'rock',x+2,z+2,.7+rand()*1.5,rand()*6.28);
+  }
   // Encounter sites sit in clearings between trunks throughout the outer forest.
-  for(let x=-200;x<=200;x+=7)for(let z=-205;z<=195;z+=7) {
+  for(let x=-750;x<=750;x+=14)for(let z=-755;z<=745;z+=14) {
     const sx=x+(rand()-.5)*3,sz=z+(rand()-.5)*3,r=basinRadius(sx,sz);
-    if(!isSafe(sx,sz) && r<190 && height(sx,sz)<12 && lakeRadius(sx,sz)>1.2 && !nearRoad(sx,sz,3))
+    if(!isSafe(sx,sz) && r<730 && height(sx,sz)<12 && lakeRadius(sx,sz)>1.2 && !campClear(sx,sz) && !nearRoad(sx,sz,8))
       forestSites.push({x:sx,z:sz});
   }
   for(let i=0;i<45;i++) {
@@ -250,6 +294,10 @@ export async function makeWorld(scene) {
       place('grass',x,z,.2+rand()*.45,rand()*Math.PI*2);
     }
   }
+  buildGoblinCamp(emit,(x,z,r)=>collisions.push({x,z,r}),surfaceHeight);
+  for(const [i,{x,z}] of campCaches.entries())place('chest',x,z,.85,[.2,-.7,1.5][i],.55);
+  for(const [key,x,z,h] of [['barrel',-221,35,1.1],['crate',-199,34,.9],['pot',-212,48,.7],['crate',-219,32,.8]])
+    place(key,x,z,h,.5);
   const occlusion=createCameraOcclusion(group);
   for(const batch of batches.values()) {
     const instances=new THREE.InstancedMesh(batch.geometry,batch.material,batch.matrices.length);
