@@ -309,14 +309,6 @@ export function createCustomizer({makeActor,onApply}) {
         button.addEventListener('click',()=>changeOption(key,value.id));
         group.append(button);buttons.set(value.id,button);
       }
-    } else if(key==='race'||key==='raceVariant'||key==='accessory') {
-      const select=document.createElement('select');select.id=key+'-select';
-      select.setAttribute('aria-label',t(label));
-      for(const value of values) {
-        const option=document.createElement('option');option.value=value.id;option.textContent=t(value.label);select.append(option);
-      }
-      select.addEventListener('change',()=>changeOption(key,select.value));
-      row.append(select);control.select=select;
     } else if(values[0].colour!==undefined) {
       const group=document.createElement('div');group.className='appearance-swatches';row.append(group);
       for(const value of values) {

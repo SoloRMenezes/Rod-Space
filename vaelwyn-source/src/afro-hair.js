@@ -27,6 +27,16 @@ export function makeAfro(colour) {
     const size=.105+variation*.033;
     add(new THREE.IcosahedronGeometry(1,1),x*.60,py,pz,size,size*(.85+variation*.25),size,.87+variation*.13,a);
   }
+  // Follow the forehead with a continuous row of curls, including the temples.
+  for(let i=0;i<15;i++) {
+    const angle=(i/14-.5)*Math.PI*.94;
+    const x=Math.sin(angle)*.58;
+    const z=-.10+Math.cos(angle)*.49;
+    const variation=(Math.sin(i*12.7)+1)/2;
+    const y=.65+Math.cos(angle)*.025+variation*.018;
+    const size=.105+variation*.018;
+    add(new THREE.IcosahedronGeometry(1,1),x,y,z,size,size*.94,size,.88+variation*.12,angle);
+  }
   const geometry=mergeGeometries(pieces);
   for(const piece of pieces)piece.dispose();
   geometry.userData.ownedAppearance=true;
