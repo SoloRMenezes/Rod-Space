@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-BiuUPYpL.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/appearance-DrRV8rpe.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-M1zYD7kI.css">
+  <script type="module" crossorigin src="./assets/game-RAUO3hri.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/appearance-Cant_Io-.js">
+  <link rel="stylesheet" crossorigin href="./assets/game-D19Xjark.css">
 </head>
 <body>
   <main id="game">
@@ -125,8 +125,15 @@
         </header>
         <div class="customizer-body">
           <div class="catalogue-stage">
-            <div id="customizer-preview" aria-label="Character preview"></div>
+            <div class="preview-frame">
+              <div id="customizer-preview" aria-label="Character preview"></div>
+              <button id="hat-toggle" type="button" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c0-1.2 4-2 9-2s9 .8 9 2-4 2-9 2-9-.8-9-2Z"/><path d="m7 15 3-9 5-2 2 11M8 12.5c2 .8 6 .8 8 0"/></svg>
+                <span data-i18n="Hat">Hat</span>
+              </button>
+            </div>
             <div class="stage-caption"><strong id="skin-name"></strong><span data-i18n="Drag to rotate">Drag to rotate</span></div>
+            <div id="outfit-colours" class="outfit-colours"></div>
             <label class="animation-control"><span data-i18n="Preview animation">Preview animation</span> <select id="preview-animation"></select></label>
           </div>
           <aside class="catalogue-sidebar" aria-label="Character and class settings">
@@ -137,7 +144,6 @@
             <section class="catalogue-group" data-type="class">
               <h3 data-i18n="Classes">Classes</h3>
               <div id="class-catalogue" class="catalogue-grid"></div>
-              <div id="outfit-colours" class="outfit-colours"></div>
             </section>
             <section class="catalogue-group" data-type="animations" hidden>
               <h3 data-i18n="Animations">Animations</h3>

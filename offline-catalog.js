@@ -16265,9 +16265,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-DrRV8rpe.js",
-        "bytes": 605933,
-        "sha256": "97155a17d245625ab4f390ae45fbe8a11eccb1c990738beecbcce364d6c80a11"
+        "path": "vaelwyn-mini/assets/appearance-Cant_Io-.js",
+        "bytes": 606273,
+        "sha256": "542e8c1cf1a54292b302f97ac3ec58fa028ae7ae9985dfa6d12ce1e5ab95f1b1"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurer_Mage.glb",
@@ -16565,14 +16565,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-BiuUPYpL.js",
-        "bytes": 82220,
-        "sha256": "d6deeddaab43290451df56bae2d8a88fd3c49bc6e1274173831226d593475d50"
+        "path": "vaelwyn-mini/assets/game-D19Xjark.css",
+        "bytes": 39203,
+        "sha256": "310e9e1b576289e8936a11a762c111d2e14341b7a1380daa8324503055c65418"
       },
       {
-        "path": "vaelwyn-mini/assets/game-M1zYD7kI.css",
-        "bytes": 38637,
-        "sha256": "7e3d93f6c7fde3a1b85dbf904bd521cd9e948a639c285b83414c90e1c641f516"
+        "path": "vaelwyn-mini/assets/game-RAUO3hri.js",
+        "bytes": 82760,
+        "sha256": "00718462a578ab99f51ca4204288ffc5d6d7f3ac21ed31ac26055c5213ba6efc"
       },
       {
         "path": "vaelwyn-mini/assets/medieval/LICENSE.txt",
@@ -16776,11 +16776,11 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 9861,
-        "sha256": "b51545e609d3c1cbba46a5c4851363f9d997408c2723dd12ed37a1f32cea4d8c"
+        "bytes": 10319,
+        "sha256": "aa8e0284310b92396b1ae266526c8e904477c501d1dcab612a37a5c646ebb698"
       }
     ],
-    "bytes": 28562385,
-    "version": "7161688b0adbb043"
+    "bytes": 28564289,
+    "version": "da8cec40623c0d91"
   }
 };
