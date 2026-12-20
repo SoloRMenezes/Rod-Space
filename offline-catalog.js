@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-BE3mmbIU.js",
+        "path": "vaelwyn-mini/assets/appearance-nLalxI3a.js",
         "bytes": 621911,
-        "sha256": "16280dd2caa291a310bd6f1b91032f74ecd559b743c5e47719a93ad834ef3fe1"
+        "sha256": "10f3edb6893dd372c2bdb845832d38fbfdbc92db7d189a7696a47d480fd30683"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16500,14 +16500,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
+        "path": "vaelwyn-mini/assets/game-9x-rk43l.js",
+        "bytes": 104771,
+        "sha256": "0e460073e66efa45f83f478b908983699c6fc16b4a28df48741c21119e9de9ee"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-CNdlMBKl.css",
         "bytes": 42057,
         "sha256": "c30cd573d6bf128de0a115428f38c58bd0cd7133a961658363e8086644a4af1b"
-      },
-      {
-        "path": "vaelwyn-mini/assets/game-SngKYzbM.js",
-        "bytes": 104781,
-        "sha256": "f911e266923a27a364286a7e1680a7bfd470637a5110689d1792bfe502b63910"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17032,7 +17032,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 10972,
-        "sha256": "60d61464c59a799f6dfcf7108acb42569c83b84abf2a05e60dca65f6abed7259"
+        "sha256": "dd3dc83adf5b45813f0cfa292daeeee69cd0eb3172b9f5b4f5a5ecb6eb96dc14"
       },
       {
         "path": "vaelwyn-mini/packs/godot-skies/README.md",
@@ -22910,7 +22910,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 127242277,
-    "version": "46e454d7999332e5"
+    "bytes": 127242267,
+    "version": "d91744791ea6947e"
   }
 };

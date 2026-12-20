@@ -33,7 +33,7 @@ scene.background=dayHorizon.clone();
 scene.fog=new THREE.FogExp2(dayHorizon.clone(),.0026);
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.08,650);
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -72,7 +72,7 @@ function updateSky(focus) {
   ambient.groundColor.copy(nightGround).lerp(dayGround,day);
   if(altitude>=0) {
     lightDirection.copy(sunDirection);
-    sun.color.copy(warmLight).lerp(dayLight,noon);
+    sun.color.copy(warmLight).lerp(dayLight,THREE.MathUtils.smoothstep(altitude,.05,.65));
     sun.intensity=2.7*THREE.MathUtils.smoothstep(altitude,-.05,.32);
   } else {
     lightDirection.copy(sunDirection).negate();
@@ -1082,6 +1082,7 @@ function frame() {
   syncMouseMode();
   updateCampPrompt();
   requestAnimationFrame(frame);
+  if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   updateEntry(performance.now());
   if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && (!firstPerson || mouseLocked)) {
@@ -1127,21 +1128,26 @@ function frame() {
 }
 async function init() {
   try {
-    const result=await Promise.all([
-      makeWorld(scene),
-      loader.loadAsync(import.meta.env.BASE_URL+'assets/characters/Skeleton_Minion.glb'),
-      ...outfits.map(({id})=>loader.loadAsync(outfitPath(id)))
-    ]);
-    world=result[0];skeletonAsset=result[1];
     const animationSets=['General','MovementBasic','MovementAdvanced','CombatMelee','CombatRanged','Simulation','Special','Tools'];
     const headFiles=['mageHeadA.glb','rogueHeadA.glb','knightHeadA.glb','barbarianHeadA.glb','skull.glb'];
     const assetRoot=import.meta.env.BASE_URL+'assets/';
-    const [animationAssets,headAssets,legacyJack,legacyWitch]=await Promise.all([
-      Promise.all(animationSets.map(name=>loader.loadAsync(animationPath(name)))),
-      Promise.all(headFiles.map(name=>loader.loadAsync(headPath(name)))),
-      loader.loadAsync(assetRoot+'characters/legacy-spooktober/Jack.glb'),
-      loader.loadAsync(assetRoot+'characters/legacy-spooktober/Witch.glb')
+    // Start independent downloads before the synchronous terrain construction.
+    const [extras,result]=await Promise.all([
+      Promise.all([
+        Promise.all(animationSets.map(name=>loader.loadAsync(animationPath(name)))),
+        Promise.all(headFiles.map(name=>loader.loadAsync(headPath(name)))),
+        loader.loadAsync(assetRoot+'characters/legacy-spooktober/Jack.glb'),
+        loader.loadAsync(assetRoot+'characters/legacy-spooktober/Witch.glb'),
+        loadGoblinAssets([])
+      ]),
+      Promise.all([
+        loader.loadAsync(import.meta.env.BASE_URL+'assets/characters/Skeleton_Minion.glb'),
+        ...outfits.map(({id})=>loader.loadAsync(outfitPath(id))),
+        makeWorld(scene)
+      ])
     ]);
+    const [animationAssets,headAssets,legacyJack,legacyWitch,goblins]=extras;
+    world=result[result.length-1];skeletonAsset=result[0];
     const clips=[],seen=new Set();
     for(const set of animationAssets)for(const clip of set.animations) {
       if(clip.name==='T-Pose'||seen.has(clip.name))continue;
@@ -1160,12 +1166,12 @@ async function init() {
     playerAssets={legacyHeads:Object.fromEntries(headFiles.map((name,i)=>[name,headAssets[i]])),
       LegacyJack:legacyJack,LegacyWitch:legacyWitch};
     outfits.forEach(({id},i)=>{
-      const asset=result[i+2];
+      const asset=result[i+1];
       asset.animations=clips;
       playerAssets[id]=asset;
     });
     Object.assign(encounterAssets,{
-      ...await loadGoblinAssets(clips),skeleton:skeletonAsset,boneRogue:playerAssets.Bone_Rogue,boneMage:playerAssets.Bone_Mage,
+      goblin:{...goblins.goblin,animations:clips},goblinChief:{...goblins.goblinChief,animations:clips},skeleton:skeletonAsset,boneRogue:playerAssets.Bone_Rogue,boneMage:playerAssets.Bone_Mage,
       boneWarrior:playerAssets.Bone_Warrior,rogue:playerAssets.Rogue,knight:playerAssets.Knight,mage:playerAssets.Mage
     });
     campEffects=createCampEffects(scene,groundY);
@@ -1179,14 +1185,7 @@ async function init() {
     applyEquipment(playerActor.root);
     preparePlayerPose();
     wardLine();drawMapBase();drawMap();
-    // Compile the skinned character before enabling Play.
-    player.visible=true;
-    try {
-      if(renderer.compileAsync)await renderer.compileAsync(player,camera,scene);
-      else renderer.compile(player,camera,scene);
-    } catch(error) {
-      console.warn('Character shader warm-up failed',error);
-    }
+    // Shader compilation must not hold the loading screen indefinitely on WebKit.
     player.visible=false;
     customizer.init(playerAssets);
     ready=true;$('play').disabled=false;setLabel($('play'),saved?'Continue journey':'Enter Hollowmere');
