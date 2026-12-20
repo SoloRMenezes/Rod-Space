@@ -1,4 +1,5 @@
 import { createTouchControls } from './touch-controls.js';
+import {pinchZoomDistance,approachZoom,preventSafariPinch,minTouchZoom} from './pinch-zoom.js';
 import { readSlots,writeSlots,makeSlot,defaultAppearance } from './save-slots.js';
 import { createSaveSelector } from './save-selector.js';
 import {createVillageNpcs, targetVillager, routePosition, nextVillagerLine } from './village-npcs.js';
@@ -128,7 +129,7 @@ if(nativeMouse) {
 }
 
 let entry=null,cameraPull=1,hudEntranceTimer;
-let zoom=6.2,lastThirdZoom=6.2;
+let zoom=6.2,lastThirdZoom=6.2,touchZoomTarget=null;
 let dashTime=0,shiftTime=0,dashX=0,dashZ=-1,dashCooldown=0,dashClip='Dodge_Forward';
 const dashEffects=createDashEffects(scene,groundY);
 let yaw=-.22,pitch=.1,vertical=0,jumpY=0,grounded=true;
@@ -612,7 +613,8 @@ function updateCamera(dt) {
     camera.lookAt(target);
   }
 }
-function setZoom(value) {
+function setZoom(value,fromTouch=false) {
+  if(!fromTouch)touchZoomTarget=null;
   zoom=Math.max(0,Math.min(12,value));
   const wasFirstPerson=firstPerson;
   firstPerson=zoom<1.2;
@@ -1282,11 +1284,23 @@ renderer.domElement.addEventListener('mousedown',e=>{
 });
 let lookStartX=0,lookStartY=0,lookMoved=false;
 const touchLooks=new Map();
+preventSafariPinch(renderer.domElement);
+function touchSpan(){
+  const [a,b]=touchLooks.values();
+  return b?Math.hypot(a.x-b.x,a.y-b.y):0;
+}
+function clearTouchLooks(){touchLooks.clear();touchZoomTarget=null;}
+window.addEventListener('blur',clearTouchLooks);
+
 renderer.domElement.addEventListener('pointerdown',e=>{
   if(!playing || paused || inventory.open || grimoire.open || admin.open || mouseLocked || firstPerson && !touchControls.enabled)return;
   if(e.pointerType==='touch') {
     e.preventDefault();
     touchLooks.set(e.pointerId,{startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false});
+    if(touchLooks.size>1){
+      // Neither finger may become a world tap when a pinch ends.
+      for(const touch of touchLooks.values())touch.moved=true;
+    }
     renderer.domElement.setPointerCapture(e.pointerId);return;
   }
   if(e.button!==0 || lookPointer!==null)return;
@@ -1303,7 +1317,17 @@ function updateCursorAim(e) {
 renderer.domElement.addEventListener('pointermove',e=>{
   const touch=touchLooks.get(e.pointerId);
   if(touch) {
-    if(!playing || paused || inventory.open)return;
+    if(!playing || paused || inventory.open || grimoire.open || worldMap.open)return;
+    if(touchLooks.size>=2){
+      const previous=touchSpan();
+      touch.x=e.clientX;touch.y=e.clientY;touch.moved=true;
+      const current=touchSpan();
+      if(previous>=8 && current>=8){
+        const base=touchZoomTarget??Math.max(minTouchZoom,zoom);
+        touchZoomTarget=pinchZoomDistance(base,previous,current);
+      }
+      return;
+    }
     if(Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)>9)touch.moved=true;
     if(touch.moved)look((e.clientX-touch.x)*1.7,(e.clientY-touch.y)*1.7);
     touch.x=e.clientX;touch.y=e.clientY;return;
@@ -1323,6 +1347,12 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']) {
     const touch=touchLooks.get(e.pointerId);
     if(touch) {
       touchLooks.delete(e.pointerId);
+      // A remaining finger can look immediately, but cannot cast on release.
+      if(touch.moved || touchLooks.size){
+        for(const remaining of touchLooks.values()){
+          remaining.moved=true;remaining.startX=remaining.x;remaining.startY=remaining.y;
+        }
+      }
       if(event==='pointerup' && !touch.moved && Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)<=9) {
         updateCursorAim(e);worldAction();
       }
@@ -1385,6 +1415,12 @@ function frame() {
     if(!admin.frozen)dayPhase=(dayPhase+realDt/cycleSeconds)%1;
     const zoomDirection=(keys.has('KeyO')?1:0)-(keys.has('KeyI')?1:0);
     if(zoomDirection)setZoom(zoom+zoomDirection*dt*12);
+    else if(touchZoomTarget!==null){
+      const next=approachZoom(Math.max(minTouchZoom,zoom),touchZoomTarget,dt);
+      // Leave first person only when the pinch actually requests a wider view.
+      if(!firstPerson || touchZoomTarget>minTouchZoom+.01)setZoom(next,true);
+      if(next===touchZoomTarget)touchZoomTarget=null;
+    }
     damageCooldown=Math.max(0,damageCooldown-dt);
     if(deathTime!==null) {
       const deathClip=playerActor.clips[gameplayClip('Death',playerActor.animationChoices)];

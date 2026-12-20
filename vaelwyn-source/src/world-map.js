@@ -3,6 +3,7 @@ import {worldLimit,regions} from './encounters.js';
 import {goblinCamp} from './goblin-camp.js';
 
 import {headingPoint} from './map-projection.js';
+import {preventSafariPinch} from './pinch-zoom.js';
 const extent=worldLimit+35;
 const landmarks=[
   {x:0,z:-5,name:'Hollowmere',kind:'village'},
@@ -25,6 +26,7 @@ export function createWorldMap() {
   const canvas=dialog.querySelector('canvas'),gc=canvas.getContext('2d');
   let base=null,centerX=0,centerZ=0,zoom=1,latest=null;
   const pointers=new Map();
+  preventSafariPinch(canvas);
   function build() {
     if(base)return;
     const size=768;
@@ -107,9 +109,10 @@ export function createWorldMap() {
   }
   function clamp(){centerX=Math.max(-extent,Math.min(extent,centerX));centerZ=Math.max(-extent,Math.min(extent,centerZ));}
   function local(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
-  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,local(e));});
+  canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,local(e));});
   canvas.addEventListener('pointermove',e=>{
     if(!pointers.has(e.pointerId))return;
+    e.preventDefault();
     const before=[...pointers.values()],old=pointers.get(e.pointerId),now=local(e);
     pointers.set(e.pointerId,now);const after=[...pointers.values()],{w,h}=dimensions(),scale=scaleFor(w,h);
     const mid=a=>[a.reduce((s,p)=>s+p[0],0)/a.length,a.reduce((s,p)=>s+p[1],0)/a.length];

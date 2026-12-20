@@ -21,7 +21,7 @@ export function orbitOffset(zoom,pitch,pull=1) {
 
 // A lower, closer shoulder view keeps the character and the aim line visible.
 export function shoulderOffset(zoom,pitch,pull=1) {
-  const distance=Math.min(3.2,zoom)*pull;
+  const distance=Math.min(6.2,Math.max(0,zoom)*(3.2/6.2))*pull;
   return {
     horizontal:distance*Math.cos(pitch),
     height:1.65+Math.sin(pitch)*distance,

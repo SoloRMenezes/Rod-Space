@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-mapspells');
-const SHELL = 'rod-shell-mapspells-3da7001b239066da';
+importScripts('./offline-catalog.js?v=20261220-pinchzoom');
+const SHELL = 'rod-shell-pinchzoom-36ddd5b62ff5865c';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

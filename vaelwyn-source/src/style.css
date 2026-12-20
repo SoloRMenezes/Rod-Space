@@ -1064,3 +1064,6 @@ button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:b
   .touch-device #grimoire .grimoire-close{position:absolute;top:5px;right:5px}
   .touch-device #grimoire .book-ornament{display:none}
 }
+
+/* Keep pinch gestures inside the 3D view and map on Safari. */
+#viewport canvas,.world-map-view canvas{touch-action:none;overscroll-behavior:none}
