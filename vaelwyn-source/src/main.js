@@ -27,6 +27,9 @@ import { settings, bindSettings } from './settings.js';
 import { bindTouchPress } from './touch-press.js';
 import { t, preventOrphan } from './locale.js';
 import { createGrimoire } from './grimoire.js';
+import { createWorldMap } from './world-map.js';
+import { createSpellEffects } from './spell-effects.js';
+import { spellCosts,spellKeys,spellCooldowns } from './spell-catalog.js';
 import { createCustomizer } from './customizer.js';
 import { composeAppearance, outfits } from './appearance.js';
 import { worldLimit, regionAt, regions, commonModels } from './encounters.js';
@@ -358,6 +361,7 @@ function updateHostiles(dt) {
   const playerSafe=isSafe(position.x,position.z);
   for(let i=hostiles.length-1;i>=0;i--){
     const h=hostiles[i], p=h.root.position;
+    h.slowTime=Math.max(0,(h.slowTime||0)-dt);
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
     if(!playerSafe && distance<29)h.alert=9;
     if(!playerSafe) {
@@ -369,7 +373,8 @@ function updateHostiles(dt) {
       h.stun=Math.max(0,h.stun-dt);
     } else if(h.alert>0 && distance>(playerSafe ? .05 : 1.5)) {
       const dx=(position.x-p.x)/distance,dz=(position.z-p.z)/distance;
-      const nx=p.x+dx*dt*h.speed,nz=p.z+dz*dt*h.speed;
+      const speed=h.speed*(h.slowTime>0?.5:1);
+      const nx=p.x+dx*dt*speed,nz=p.z+dz*dt*speed;
       const blockedByWard=!h.adminSpawn && wardMargin(nx,nz)<1;
       if(blockedByWard) {
         // Approach the edge without stepping into the protected area.
@@ -428,7 +433,7 @@ function updateHostiles(dt) {
     if(!isSafe(position.x,position.z) && distance<1.6 && !(h.stun>0) && damageCooldown<=0) {
       if(barrierTime>0) {
         barrierTime=0;spellBurst(position,0x93d9ff);toast('Barrier absorbed the hit.');
-      } else health=Math.max(0,health-Math.max(1,h.damage-inventory.stats().armor));
+      } else health=Math.max(0,health-Math.max(1,(h.damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));
       damageCooldown=.85;
     }
     animateActor(h.actor,moving?'Walking_A':'Idle',dt);
@@ -618,10 +623,20 @@ function setZoom(value) {
 
 const pulses=[];
 const blinkDistance=15;
-const spellCosts={pulse:25,heal:30,blink:20,barrier:30,lantern:10};
-const spellKeys={KeyZ:'pulse',KeyX:'heal',KeyC:'blink',KeyV:'barrier',KeyB:'lantern'};
+const cooldowns={};
 const spellButtons=[...document.querySelectorAll('[data-spell]')];
-const grimoire=createGrimoire(spellCosts,spellKeys,castSpell,()=>{keys.clear();releaseMouse();});
+const grimoire=createGrimoire(spellCosts,spellKeys,name=>{
+  selectSpell(name);grimoire.close();
+},()=>{keys.clear();releaseMouse();});
+const spellEffects=createSpellEffects(scene,{groundY,canMove,getHostiles:()=>hostiles,
+  hit(h,damage){
+    const i=hostiles.indexOf(h);if(i<0)return;
+    h.health=Math.max(0,h.health-damage);
+    if(!h.health){dissolve(h,0x9fffe8);removeHostile(h,true);hostiles.splice(i,1);}
+  },
+  heal(amount){health=Math.min(100,health+amount);}
+});
+spellEffects.setPlayerGetter(()=>position);
 const barrierMesh=new THREE.Mesh(
   new THREE.SphereGeometry(1.05,20,14),
   new THREE.MeshBasicMaterial({color:0x83ceff,wireframe:true,transparent:true,opacity:.27,depthWrite:false})
@@ -687,10 +702,19 @@ function getBlinkAim() {
   return {direction:aimDirection.copy(aimRay.ray.direction),distance:blinkDistance};
 }
 function castSpell(name) {
-  if(!playing || paused || deathTime!==null || castTime>0 || !Object.hasOwn(spellCosts,name))return;
+  if(!playing || paused || deathTime!==null || castTime>0 || cooldowns[name]>0 || !Object.hasOwn(spellCosts,name))return;
   if(name==='heal' && health>=100){toast('Health is already full.');return;}
   if(mana<spellCosts[name]){toast('Not enough mana.');return;}
   mana-=spellCosts[name];castTime=name==='blink' ? .3 : .65;
+  cooldowns[name]=spellCooldowns[name];
+  if(['fireball','frost','wind'].includes(name)){
+    const aim=getBlinkAim();
+    if(aim){
+      if(name==='wind')spellEffects.wind(position,aim.direction);
+      else spellEffects.projectile(name,position,aim.direction);
+    }
+  }
+  if(name==='grove'||name==='ward')spellEffects.zone(name,position);
   if(name==='pulse')pulse();
   if(name==='heal') {
     health=Math.min(100,health+30);spellBurst(position,0x8fffa8);
@@ -719,6 +743,8 @@ function castSpell(name) {
   return true;
 }
 function updatePulse(dt) {
+  for(const name of Object.keys(cooldowns))cooldowns[name]=Math.max(0,cooldowns[name]-dt);
+  spellEffects.update(dt);
   attackCooldown=Math.max(0,attackCooldown-dt);
   castTime=Math.max(0,castTime-dt);
   barrierTime=Math.max(0,barrierTime-dt);
@@ -739,49 +765,17 @@ function updatePulse(dt) {
     if(p.life<=0){scene.remove(r);r.geometry.dispose();r.material.dispose();pulses.splice(i,1);}
   }
 }
-const map=$('map'), ctx=map.getContext('2d');
-const mapBase=document.createElement('canvas');mapBase.width=mapBase.height=180;
-const mc=mapBase.getContext('2d'), mapScale=180/410;
-let mapCenterX=0,mapCenterZ=-5;
-const mapX=x=>90+(x-mapCenterX)*mapScale, mapY=z=>90+(z-mapCenterZ)*mapScale;
-function drawMapBase() {
-  mc.clearRect(0,0,180,180);
-  for(let py=0;py<180;py+=2) for(let px=0;px<180;px+=2) {
-    const x=(px+1-90)/mapScale+mapCenterX,z=(py+1-90)/mapScale+mapCenterZ,y=height(x,z);
-    mc.fillStyle=lakeRadius(x,z)<1.02?'#4c91a4':y>22?'#dde5de':y>11?'#818b78':y>5?'#718b59':'#829e61';
-    mc.fillRect(px,py,2,2);
-  }
-  mc.strokeStyle='#c2ab7b';mc.lineWidth=1.5;
-  for(const route of roadRoutes) {
-    mc.beginPath();route.forEach(([x,z],i)=>i?mc.lineTo(mapX(x),mapY(z)):mc.moveTo(mapX(x),mapY(z)));mc.stroke();
-  }
-  mc.strokeStyle='#a5e5d1';mc.lineWidth=1;
-  mc.beginPath();
-  for(let i=0;i<=180;i++){
-    const a=i/180*Math.PI*2,r=77+3*Math.sin(a*5)+2*Math.cos(a*9)+13;
-    const x=mapX(Math.cos(a)*r*1.05),y=mapY(-5+Math.sin(a)*r);
-    if(i===0)mc.moveTo(x,y);else mc.lineTo(x,y);
-  }
-  mc.stroke();mc.fillStyle='#e6c58e';mc.fillRect(mapX(0)-3,mapY(-5)-3,7,7);
-  const cx=mapX(goblinCamp.x),cy=mapY(goblinCamp.z);
-  mc.fillStyle='#d99955';mc.beginPath();mc.moveTo(cx,cy-4);mc.lineTo(cx+4,cy);
-  mc.lineTo(cx,cy+4);mc.lineTo(cx-4,cy);mc.closePath();mc.fill();
+const worldMap=createWorldMap();
+function drawMap(){worldMap.draw({x:position.x,z:position.z,yaw},hostiles);}
+function drawMapBase(){drawMap();}
+let mapWasLocked=false;
+function openWorldMap(){
+  if(!playing || paused || inventory.open || grimoire.open || admin.open || talkingNpc)return;
+  mapWasLocked=mouseLocked || lockPending;
+  keys.clear();touchControls.reset();releaseMouse();drawMap();worldMap.show();
 }
-function drawMap() {
-  if(Math.hypot(position.x-mapCenterX,position.z-mapCenterZ)>85) {
-    mapCenterX=Math.round(position.x/64)*64;
-    mapCenterZ=Math.round((position.z+5)/64)*64-5;
-    drawMapBase();
-  }
-  ctx.drawImage(mapBase,0,0);
-  ctx.fillStyle='#a64639';
-  for(const h of hostiles) {
-    ctx.beginPath();ctx.arc(mapX(h.root.position.x),mapY(h.root.position.z),1.8,0,Math.PI*2);ctx.fill();
-  }
-  ctx.save();ctx.translate(mapX(position.x),mapY(position.z));ctx.rotate(-yaw);
-  ctx.fillStyle='#fff4c9';ctx.strokeStyle='#344135';ctx.lineWidth=1.5;
-  ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(4,5);ctx.lineTo(0,3);ctx.lineTo(-4,5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
-}
+$('open-world-map').addEventListener('click',openWorldMap);
+worldMap.dialog.addEventListener('close',()=>{keys.clear();if(firstPerson || mapWasLocked)requestMouse();mapWasLocked=false;});
 const slots=readSlots(localStorage,customizer.appearance);
 let activeSlot=null,switchingSave=false;
 function save(force=false) {
@@ -820,6 +814,7 @@ function resetJourney() {
   position.set(-1,groundY(-1,23),23);yaw=-.22;facingTarget=yaw+Math.PI;player.rotation.y=facingTarget;pitch=.1;health=mana=100;
   dayPhase=.25;wasNight=false;respawnTimer=0;lastRegion=null;eliteTimer=2;
   selectedSpell=null;attackCooldown=0;
+  spellEffects.clear();for(const name of Object.keys(cooldowns))delete cooldowns[name];
   for(const button of spellButtons){button.classList.remove('selected-spell');button.setAttribute('aria-pressed','false');}
   barrierTime=lanternTime=castTime=0;deathTime=null;castHeldKey=null;
   jumpY=vertical=0;grounded=true;dashTime=0;dashEffects.clear();player.position.copy(position);save();
@@ -1118,6 +1113,9 @@ document.addEventListener('keydown',e=>{
     if(admin.open && e.target===$('admin-command'))return;
     e.preventDefault();if(!e.repeat)toggleAdmin();return;
   }
+  if(worldMap.open){
+    if(['KeyM','Escape'].includes(e.code)){e.preventDefault();if(!e.repeat)worldMap.close();}return;
+  }
   if(admin.open || talkingNpc)return;
   if(!playing || entry)return;
   if((e.code==='ControlLeft' || e.code==='ControlRight') && !paused && !inventory.open) {
@@ -1142,6 +1140,7 @@ document.addEventListener('keydown',e=>{
     }
     return;
   }
+  if(e.code==='KeyM' && !inventory.open){e.preventDefault();if(!e.repeat)openWorldMap();return;}
   if(e.code==='KeyG' && !inventory.open) {
     e.preventDefault();if(!e.repeat)grimoire.show();return;
   }
@@ -1201,7 +1200,7 @@ function releaseMouse() {
 }
 function requestMouse() {
   if(touchControls.enabled)return;
-  if(!playing || paused || inventory.open || grimoire.open || admin.open || entry || mouseLocked)return;
+  if(!playing || paused || inventory.open || grimoire.open || worldMap.open || admin.open || entry || mouseLocked)return;
   lockPending=true;
   if(nativeMouse) {
     nativeMouseMessage({type:'lock'});
@@ -1374,7 +1373,7 @@ function syncMouseMode() {
     nativeMouseMessage({type:'active',active,required:mode==='required'});
   }
 }
-let mapTimer=0,saveTimer=0;
+let saveTimer=0;
 function frame() {
   syncMouseMode();
   updateCampPrompt();
@@ -1382,7 +1381,7 @@ function frame() {
   if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   updateEntry(performance.now());
-  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !admin.open && !talkingNpc && (!firstPerson || mouseLocked || touchControls.enabled)) {
+  if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !worldMap.open && !admin.open && !talkingNpc && (!firstPerson || mouseLocked || touchControls.enabled)) {
     if(!admin.frozen)dayPhase=(dayPhase+realDt/cycleSeconds)%1;
     const zoomDirection=(keys.has('KeyO')?1:0)-(keys.has('KeyI')?1:0);
     if(zoomDirection)setZoom(zoom+zoomDirection*dt*12);
@@ -1403,11 +1402,13 @@ function frame() {
     $('mana-value').textContent=Math.floor(mana);$('mana-fill').style.width=mana+'%';
     for(const button of spellButtons) {
       const name=button.dataset.spell;
+      button.classList.toggle('on-cooldown',cooldowns[name]>0);
+      button.style.setProperty('--cooldown',Math.max(0,cooldowns[name]||0)/(spellCooldowns[name]||1)*100+'%');
       button.disabled=mana<spellCosts[name] || (name==='heal' && health>=100);
       button.classList.toggle('active',(name==='barrier' && barrierTime>0)||(name==='lantern' && lanternTime>0));
     }
-    mapTimer+=dt;saveTimer+=dt;
-    if(mapTimer>.1){drawMap();mapTimer=0;}
+    saveTimer+=dt;
+    drawMap();
     if(saveTimer>4){save();saveTimer=0;}
   }
   // Keep the idle pose moving while the fog reveals the character.

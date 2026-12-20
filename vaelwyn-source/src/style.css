@@ -1016,3 +1016,51 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
   #inventory .inventory-panel{width:min(750px,100%)}
   #inventory .inventory-body{grid-template-columns:minmax(0,34%) minmax(0,1fr)}
 }
+
+/* Map and spell controls */
+button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:block}
+.map-wrap canvas{display:block}
+#world-map{width:min(1000px,calc(100% - max(24px,env(safe-area-inset-left)) - max(24px,env(safe-area-inset-right))));
+  height:min(760px,calc(100% - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom))));
+  max-width:none;max-height:none;box-sizing:border-box;padding:14px 18px;background:#23392e;color:#f5ead0;
+  border:1px solid #ad945f;border-radius:10px}
+#world-map[open]{display:flex;flex-direction:column;gap:10px}
+#world-map::backdrop{background:#102019b8;backdrop-filter:blur(3px)}
+#world-map header,#world-map footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+#world-map h2{font:500 clamp(20px,4vh,32px) Georgia,serif;margin:0;color:#e8c98a}
+#world-map button,.spell-select{background:#344a39;color:#f5ead0;border:1px solid #9c8759;border-radius:5px;padding:7px 12px;cursor:pointer}
+#world-map .map-close{font-size:23px;line-height:1;padding:5px 10px}
+.world-map-view{flex:1;min-height:0;overflow:hidden;border:1px solid #718467;background:#344638}
+.world-map-view canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.world-map-view canvas:active{cursor:grabbing}
+#world-map footer>div{display:flex;gap:5px}
+.map-location{font-size:12px;color:#d9cba7}
+.abilities{display:grid;grid-template-columns:repeat(2,49px);gap:5px;max-height:calc(100% - 170px)}
+.abilities button[data-spell=fireball]{color:#ffab76}
+.abilities button[data-spell=frost]{color:#a7e6ff}
+.abilities button[data-spell=wind]{color:#b3efd9}
+.abilities button[data-spell=grove]{color:#a9e49b}
+.abilities button[data-spell=ward]{color:#e6c988}
+.abilities button.on-cooldown::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(#101b15a8 var(--cooldown),transparent 0)}
+.spell-select{margin-top:12px;background:#705436;color:#fff4d9}
+.grimoire-spells [data-spell=fireball] .spell-medallion{background:#89472c}
+.grimoire-spells [data-spell=frost] .spell-medallion{background:#39677b}
+.grimoire-spells [data-spell=wind] .spell-medallion{background:#42695e}
+.grimoire-spells [data-spell=grove] .spell-medallion{background:#526c4b}
+.grimoire-spells [data-spell=ward] .spell-medallion{background:#765b35}
+.touch-device .abilities{display:grid;grid-template-columns:repeat(5,44px);gap:3px;max-height:none}
+@media (max-height:500px){
+  .touch-device .abilities{grid-template-columns:repeat(5,38px)}
+  #world-map{padding:7px 10px;gap:5px}
+  #world-map button{padding:4px 8px}
+  .touch-device #grimoire .grimoire-book{display:grid;grid-template-columns:1fr 1fr}
+  .touch-device #grimoire .book-leaf{min-width:0;padding:10px}
+  .touch-device #grimoire .grimoire-spells{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+  .touch-device #grimoire .grimoire-spells button{min-height:0;padding:3px;gap:3px;flex-direction:row}
+  .touch-device #grimoire .spell-medallion{width:24px;height:24px;flex:none}
+  .touch-device #grimoire .spell-medallion svg{width:17px;height:17px}
+  .touch-device #grimoire .spell-art{max-width:110px;margin:4px auto}
+  .touch-device #grimoire .grimoire-close{position:absolute;top:5px;right:5px}
+  .touch-device #grimoire .book-ornament{display:none}
+}

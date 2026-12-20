@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-VMNRv5L6.js",
+        "path": "vaelwyn-mini/assets/appearance-ZF92lgJN.js",
         "bytes": 626716,
-        "sha256": "6c9c48b0d154208935dad79d74adcdd71f2138a7bb54e1129c43b19d5b846d29"
+        "sha256": "6a106e6c6a1a8e36cba443cf8e515349ef1db2026246f26b3ea2a03a96818462"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16500,14 +16500,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-BunxM4DA.js",
-        "bytes": 132840,
-        "sha256": "ff6c9026c10a6ff987bbc8072f46bdc9fb9c1d227a60505717a5e2b2c1fd9c96"
+        "path": "vaelwyn-mini/assets/game-B8xueF-f.js",
+        "bytes": 143033,
+        "sha256": "f88af4f42e725f88c13383f042d73711d363aa3d55e2518df45280f7aec39897"
       },
       {
-        "path": "vaelwyn-mini/assets/game-F0Eyj3Nu.css",
-        "bytes": 64422,
-        "sha256": "52daed402548eb9359c47bdebdef96c493b9b1a431f40038ea7fd677f7935147"
+        "path": "vaelwyn-mini/assets/game-CtLLMfAj.css",
+        "bytes": 67704,
+        "sha256": "2282dbfce9bf16e07d71cc1e2d249cc67fc89945e3899a4dc670a64307b58a9b"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17031,8 +17031,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 16722,
-        "sha256": "8c1726475cce527044f294d33c2778310c819e63ea167cbad4784453ac39fba4"
+        "bytes": 18598,
+        "sha256": "3422c8f1ed691a3228e1bfc44b0f7df9466a90f8ad841975ceed04e7d98c57b2"
       },
       {
         "path": "vaelwyn-mini/packs/godot-skies/README.md",
@@ -22910,7 +22910,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 127303256,
-    "version": "9002c314a11e8c35"
+    "bytes": 127318607,
+    "version": "3da7001b239066da"
   }
 };

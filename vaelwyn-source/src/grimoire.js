@@ -1,15 +1,9 @@
 import { t } from './locale.js';
 import { spellIllustration } from './spell-illustrations.js';
 
-const spells=[
-  ['pulse','Pulse','Damages and pushes nearby enemies.','Force'],
-  ['heal','Heal','Restores 30 health.','Restoration'],
-  ['blink','Blink','Teleports up to 15 metres towards your aim.','Movement'],
-  ['barrier','Barrier','Absorbs one hit for up to 8 seconds.','Protection'],
-  ['lantern','Lantern','Lights the area for 25 seconds.','Light']
-];
+import {spells,spellCooldowns} from './spell-catalog.js';
 
-export function createGrimoire(costs,keys,_cast,onOpen) {
+export function createGrimoire(costs,keys,onSelect,onOpen) {
   const dialog=document.createElement('dialog');
   dialog.id='grimoire';
   dialog.setAttribute('aria-labelledby','grimoire-title');
@@ -24,7 +18,7 @@ export function createGrimoire(costs,keys,_cast,onOpen) {
         <button type="button" class="grimoire-close"></button>
         <article class="grimoire-detail">
           <small class="spell-school"></small><h3></h3>
-          <div class="spell-art"></div><p></p><div class="spell-facts"></div>
+          <div class="spell-art"></div><p></p><div class="spell-facts"></div><button type="button" class="spell-select">Select spell</button>
         </article>
       </section>
     </div>`;
@@ -57,7 +51,7 @@ export function createGrimoire(costs,keys,_cast,onOpen) {
     detail.querySelector('h3').textContent=t(label);
     detail.querySelector('.spell-art').innerHTML=spellIllustration(id);
     detail.querySelector('p').textContent=t(description);
-    detail.querySelector('.spell-facts').textContent=t('Mana cost')+' · '+costs[id]+'   /   '+keyFor(id);
+    detail.querySelector('.spell-facts').textContent=t('Mana cost')+' · '+costs[id]+'  /  '+spellCooldowns[id]+'s  /  '+keyFor(id);
   }
   function render() {
     dialog.querySelector('h2').textContent=t('Grimoire');
@@ -69,6 +63,7 @@ export function createGrimoire(costs,keys,_cast,onOpen) {
     });
     select(selected);
   }
+  dialog.querySelector('.spell-select').addEventListener('click',()=>onSelect(spells[selected][0]));
   close.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close();});
   return {
