@@ -84,6 +84,8 @@ export class Inventory {
     this.open=false;this.cursor=null;this.preview=null;this.dragSlot=null;
     this.panel=document.getElementById('inventory');
     this.heldSelect=document.getElementById('held-model');
+    this.heldPicker=document.getElementById('held-picker');
+    document.getElementById('choose-held').addEventListener('click',()=>this.heldPicker.showModal());
     for(const entry of gearCatalog) {
       const option=document.createElement('option');option.value=entry.id;option.textContent=entry.label;
       this.heldSelect.append(option);
@@ -218,7 +220,18 @@ export class Inventory {
       if(!hud)button.draggable=true;
     } else button.title=t(gear?labels[key.split(':')[1]]:'Empty slot');
     if(gear) {
-      const label=document.createElement('span');label.className='slot-label';label.textContent=t(labels[key.split(':')[1]]);button.append(label);
+      const slot=key.split(':')[1];
+      button.setAttribute('aria-label',t(labels[slot])+(s?' · '+t(items[s.id].name):''));
+      if(!s) {
+        const paths={
+          head:'M4 15c0-7 3-11 8-11s8 4 8 11l-3 5H7z',
+          chest:'m8 4 4 3 4-3 6 5-4 5-2-2v9H8v-9l-2 2-4-5z',
+          legs:'M6 3h12l-1 18h-5l-1-11-1 11H5z',
+          feet:'M5 4h8v10l6 2 2 4H4z',
+          offhand:'M12 3 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z'
+        };
+        button.innerHTML='<svg class="slot-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[slot]+'"/></svg>';
+      }
     }
     if(key.startsWith('hot:')) {
       const n=document.createElement('span');n.className='slot-number';n.textContent=Number(key.split(':')[1])+1;button.append(n);
@@ -237,7 +250,18 @@ export class Inventory {
     fill('inventory-hotbar',this.state.hot.map((_,i)=>'hot:'+i));
     fill('hotbar',this.state.hot.map((_,i)=>'hot:'+i),false,true);
     const s=this.stats();
-    document.getElementById('gear-stats').textContent=t('Armor')+' '+s.armor+'  ·  '+t('Energy')+' +'+s.regen+'/s  ·  '+t('Speed')+' +'+Math.round(s.speed*100)+'%';
+    const stats=document.getElementById('gear-stats');
+    const entries=[
+      ['Armor',s.armor,'M12 3 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z'],
+      ['Energy',s.regen,'m13 2-9 12h7l-1 8 10-13h-7z'],
+      ['Speed',Math.round(s.speed*100)+'%','m3 7 6 5-6 5m8-10 6 5-6 5m7-10 5 5-5 5']
+    ];
+    stats.replaceChildren(...entries.map(([label,value,path])=>{
+      const badge=document.createElement('span');
+      badge.title=t(label)+' '+value;badge.setAttribute('aria-label',badge.title);
+      badge.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+      badge.append(document.createTextNode(String(value)));return badge;
+    }));
   }
   show(asset) {
     this.open=true;this.cursor=null;this.panel.hidden=false;this.render();
@@ -269,14 +293,15 @@ export class Inventory {
     if(asset.clips.Idle)mixer.clipAction(asset.clips.Idle).play();
     scene.add(next);this.preview.model=next;this.preview.animation=mixer;
   }
-  hide() {this.open=false;this.cursor=null;this.panel.hidden=true;}
+  hide() {if(this.heldPicker.open)this.heldPicker.close();this.open=false;this.cursor=null;this.panel.hidden=true;}
   renderPreview(dt) {
     if(!this.open||!this.preview)return;
     const {renderer,camera,scene,model,animation}=this.preview;
     const host=document.getElementById('skin-preview'),w=host.clientWidth,h=host.clientHeight;
     if(!w||!h)return;
     if(renderer.domElement.width!==Math.floor(w*renderer.getPixelRatio()) || renderer.domElement.height!==Math.floor(h*renderer.getPixelRatio())) {
-      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+      renderer.setSize(w,h,false);camera.aspect=w/h;
+      camera.position.z=3.8*Math.max(1,.7/camera.aspect);camera.updateProjectionMatrix();
     }
     model.rotation.y=this.preview.angle;animation.update(dt);renderer.render(scene,camera);
   }

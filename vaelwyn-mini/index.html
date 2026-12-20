@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-JGwjkT_C.js"></script>
+  <script type="module" crossorigin src="./assets/game-BunxM4DA.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/appearance-VMNRv5L6.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-3pf9v0rn.css">
+  <link rel="stylesheet" crossorigin href="./assets/game-F0Eyj3Nu.css">
 </head>
 <body>
   <main id="game">
@@ -84,30 +84,43 @@
     </dialog>
     <section id="inventory" hidden aria-label="Inventory" data-i18n-aria="Inventory" role="dialog" aria-modal="true">
       <div class="inventory-panel">
-        <header><h2 data-i18n="Inventory">Inventory</h2><button id="close-inventory" aria-label="E / Esc">E / Esc</button></header>
         <div class="inventory-body">
-          <div class="equipment-panel">
-            <h3 data-i18n="Equipment">Equipment</h3>
+          <div class="equipment-panel" aria-label="Equipment">
             <div class="equipment-view">
               <div id="armor-slots" class="gear-column"></div>
-              <div id="skin-preview" aria-label="Character preview"></div>
-              <div id="offhand-slot" class="gear-column"></div>
+              <div class="preview-column">
+                <div id="skin-preview" aria-label="Character preview"></div>
+                <div id="gear-stats" aria-label="Equipment statistics"></div>
+              </div>
+              <div class="gear-column">
+                <div id="offhand-slot"></div>
+                <button id="choose-held" class="item-slot" type="button" aria-label="Choose held weapon" title="Choose held weapon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 5-5m-4-3 7 7m-3-7L19 3l2 2-8 9z"/></svg>
+                </button>
+              </div>
             </div>
-            <div id="gear-stats"></div>
-            <label class="held-model-control"><span data-i18n="Held model">Held model</span>
-              <select id="held-model"><option value="" data-i18n="None">None</option></select>
-            </label>
-            <div class="crafting"><div><h3 data-i18n="Crafting">Crafting</h3><span data-i18n="Coming later">Coming later</span></div><div class="craft-grid"><i></i><i></i><i></i><i></i></div></div>
           </div>
           <div class="storage-panel">
-            <div class="relic-space"><h3>Relics</h3><span>Reserved for later</span></div>
-            <h3 data-i18n="Backpack">Backpack</h3><div id="backpack" class="slot-grid"></div>
-            <h3 data-i18n="Hotbar">Hotbar</h3><div id="inventory-hotbar" class="slot-grid"></div>
+            <div class="inventory-tools">
+              <div class="crafting" role="img" aria-label="Crafting slots"><div class="craft-grid"><i></i><i></i><i></i><i></i></div></div>
+              <div class="relic-space" role="img" aria-label="Relic slots"><i>◇</i><i>◇</i></div>
+              <button id="close-inventory" type="button" aria-label="Close inventory" title="Close inventory">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div id="backpack" class="slot-grid" aria-label="Backpack"></div>
+            <div id="inventory-hotbar" class="slot-grid" aria-label="Inventory hotbar"></div>
           </div>
         </div>
-        <footer data-i18n="Click to move · Shift-click to equip or transfer · Q to drop">Click to move · Shift-click to equip or transfer · Q to drop</footer>
       </div>
     </section>
+    <dialog id="held-picker" aria-labelledby="held-picker-title">
+      <form method="dialog">
+        <h2 id="held-picker-title">Held weapon</h2>
+        <select id="held-model" aria-label="Held weapon"><option value="">None</option></select>
+        <button type="submit">Done</button>
+      </form>
+    </dialog>
     <section id="pause-screen" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pause-title">
       <div id="pause-main" class="pause-wrap">
         <h2 id="pause-title" data-i18n="Game paused">Game paused</h2>

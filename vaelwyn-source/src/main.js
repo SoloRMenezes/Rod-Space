@@ -939,12 +939,13 @@ bindSettings(()=>{
 function openInventory() {
   if(!playing || paused || inventory.open || !playerActor)return;
   touchControls.reset();
-  keys.clear();releaseMouse();inventory.show(playerActor);
+  keys.clear();releaseMouse();$('hud').hidden=true;inventory.show(playerActor);
   applyEquipment(inventory.preview?.model);
 }
 function closeInventory() {
   if(!inventory.open)return;
   inventory.hide();keys.clear();
+  if(playing && !paused)$('hud').hidden=false;
   if(firstPerson)requestMouse();
 }
 async function activateSlot(id) {
@@ -1144,6 +1145,7 @@ document.addEventListener('keydown',e=>{
   if(e.code==='KeyG' && !inventory.open) {
     e.preventDefault();if(!e.repeat)grimoire.show();return;
   }
+  if($('held-picker').open)return;
   if(inventory.open) {
     if(['KeyE','Escape','KeyQ'].includes(e.code)) {
       e.preventDefault();if(e.repeat)return;

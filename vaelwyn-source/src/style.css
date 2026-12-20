@@ -935,3 +935,84 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
   .touch-device .abilities{top:58px}
   .touch-device .map-wrap{top:108px}
 }
+
+/* Inventory owns the viewport while open. Slots carry their own visual cues. */
+#inventory{
+  background:#15251caa;backdrop-filter:none;
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right))
+    max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+}
+#inventory .inventory-panel{
+  --inv-slot:clamp(24px,min(48px,calc((var(--game-height,100dvh) - 52px)/5),
+    calc((var(--game-width,100vw)*.68 - 58px)/9)),48px);
+  width:min(880px,100%);padding:10px;overflow:auto;
+  border-radius:6px;max-height:100%;
+}
+#inventory .inventory-body{
+  display:grid;grid-template-columns:minmax(0,29%) minmax(0,1fr);gap:10px;align-items:stretch;
+}
+#inventory .equipment-panel{border:0;padding:0;min-width:0}
+#inventory .equipment-view{
+  display:grid;grid-template-columns:var(--inv-slot) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;gap:4px;height:100%;align-items:center;
+}
+#inventory #armor-slots{grid-column:1;grid-row:1/3;align-self:center;gap:4px}
+#inventory .preview-column{grid-column:2;grid-row:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#inventory #skin-preview{width:100%;height:auto;min-height:0;flex:1;background:transparent;border:0;max-width:none}
+#inventory .equipment-view > .gear-column:last-child{
+  grid-column:2;grid-row:2;flex-direction:row;gap:4px;justify-content:center;
+}
+#inventory .item-slot{
+  width:var(--inv-slot);height:var(--inv-slot);aspect-ratio:1;align-content:center;
+  border-radius:4px;background:#1a2c23;border:1px solid #75866a99;
+}
+#inventory .item-slot.picked,#inventory .item-slot.selected{border-color:#e4c583}
+#inventory .item-slot img{width:80%;height:80%}
+#inventory .item-slot svg{width:66%;height:66%;fill:none;stroke:#b6a879;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#inventory .slot-glyph{opacity:.55}
+#inventory #gear-stats{margin:0;text-align:center;font-size:10px;line-height:1.25;color:#c5cfb6}
+#inventory .storage-panel{min-width:0}
+#inventory .inventory-tools{display:flex;align-items:center;gap:6px;margin-bottom:6px;height:var(--inv-slot)}
+#inventory .crafting{
+  width:var(--inv-slot);height:var(--inv-slot);padding:3px;margin:0;
+  display:grid;place-items:center;border:1px solid #75866a99;background:#1a2c23;
+}
+#inventory .craft-grid{width:100%;height:100%;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:2px}
+#inventory .craft-grid i{height:auto;min-height:0}
+#inventory .relic-space{display:flex;gap:4px;min-height:0;border:0;padding:0;margin:0}
+#inventory .relic-space i{
+  width:var(--inv-slot);height:var(--inv-slot);display:grid;place-items:center;font-style:normal;
+  font-size:calc(var(--inv-slot)*.55);color:#b6a87999;background:#1a2c23;border:1px solid #75866a99;border-radius:4px;
+}
+#inventory #close-inventory{
+  margin-left:auto;width:var(--inv-slot);height:var(--inv-slot);padding:0;display:grid;place-items:center;
+  border:1px solid #a68e6088;border-radius:4px;
+}
+#close-inventory svg{width:65%;height:65%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#inventory .slot-grid{
+  display:grid;grid-template-columns:repeat(9,var(--inv-slot));gap:4px;margin:0;
+}
+#inventory #inventory-hotbar{margin-top:8px;padding-top:0;border-top:0}
+#held-picker{color:#f5efdc;background:#24372c;border:1px solid #a68e60;border-radius:6px;max-width:90vw}
+#held-picker::backdrop{background:#10201988}
+#held-picker form{display:grid;gap:10px}
+#held-picker h2{font:500 22px Georgia,serif;margin:0;color:#e3c88a}
+#held-picker select,#held-picker button{color:#f5efdc;background:#304737;border:1px solid #a68e6088;border-radius:4px;padding:8px}
+@media (orientation:portrait){
+  #inventory .inventory-panel{--inv-slot:clamp(24px,calc((var(--game-width,100vw) - 66px)/9),44px)}
+  #inventory .inventory-body{grid-template-columns:1fr}
+  #inventory .equipment-view{height:150px;grid-template-columns:var(--inv-slot) minmax(0,1fr) var(--inv-slot);grid-template-rows:1fr}
+  #inventory .equipment-view > .gear-column:last-child{grid-column:3;grid-row:1;flex-direction:column}
+  #inventory #armor-slots{grid-row:1}
+}
+#inventory .equipment-view{align-items:stretch}
+#inventory .preview-column{align-self:stretch;height:100%}
+#inventory .equipment-view > .gear-column:last-child{align-self:end}
+#inventory #gear-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:3px 6px}
+#gear-stats span{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+#gear-stats svg{width:12px;height:12px;fill:none;stroke:#d9c18a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#inventory .craft-grid i{display:block;width:100%;height:100%;border:1px solid #75866a88;background:#17271e}
+@media (min-width:900px) and (min-height:500px){
+  #inventory .inventory-panel{width:min(750px,100%)}
+  #inventory .inventory-body{grid-template-columns:minmax(0,34%) minmax(0,1fr)}
+}
