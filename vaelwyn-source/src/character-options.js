@@ -96,7 +96,9 @@ export function withAppearanceDefaults(choice={}) {
     PlantWarrior:'plant',Vampire:'vampire',Werewolf_Man:'werewolf',Tiefling:'tiefling'};
   const race=normalizeRace(choice.race||oldRaces[choice.skinId]||(oldType==='skelly'?'skeleton':'human'));
   const cls=classes.find(c=>c.id===classId);
-  const skinId=cls.skins.some(s=>s.id===choice.skinId)?choice.skinId:cls.skins[0].id;
+  const legacySkin=['Knight','Barbarian','Caveman','Ninja'].includes(choice.classId)?choice.classId:null;
+  const requestedSkin=choice.skinId||legacySkin;
+  const skinId=cls.skins.some(s=>s.id===requestedSkin)?requestedSkin:cls.skins[0].id;
   return {
     hair:type==='female'?'long':'short',facialHair:'none',eyebrows:'natural',
     skinColour:'fair',hairColour:'brown',boneColour:'ivory',eyeColour:'ice',

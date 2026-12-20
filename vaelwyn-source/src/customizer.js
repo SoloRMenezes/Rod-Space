@@ -1,5 +1,5 @@
 import {fitAxes,fitStep,fitLimit,fitValue,fitOffsets} from './equipment-fit.js';
-import { races,raceModel } from './character-catalogue.js';
+import { races,raceModel,isKnownClass,normalizeClass } from './character-catalogue.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { characterIcon } from './character-icons.js';
 import { animationSlots, animationChoices, gameplayClip } from './animation-options.js';
@@ -22,12 +22,12 @@ export function loadAppearance() {
   try {
     const saved=JSON.parse(localStorage.getItem(storageKey));
     if(saved?.classId==='SkellyWarrior' || saved?.skinId==='BoneBarbarian') {
-      saved.classId='Knight';saved.skinId='BoneWarrior';
+      saved.classId='Warrior';saved.skinId='Warrior';
     }
     if(saved?.classId==='SkellyMinion' || saved?.skinId==='BoneRanger') {
-      saved.classId='Barbarian';saved.skinId='BoneMinion';
+      saved.classId='Warrior';saved.skinId='Warrior';
     }
-    if(saved && classes.some(c=>c.id===saved.classId)) {
+    if(saved && isKnownClass(saved.classId)) {
       const normalized=withAppearanceDefaults(saved);
       return normalized;
     }
@@ -256,7 +256,7 @@ export function createCustomizer({makeActor,onApply}) {
   function syncOptions() {
     const skin=selectedSkin(draft);
     const fixed=!!skin.native || draft.race!=='human';
-    const nativeHat=['Witch','Druid','Paladin','Necromancer','Ninja','Marksman'].includes(skin.native);
+    const nativeHat=['Witch','Druid','Paladin','Necromancer','Ninja','Marksman','MagicalGirl'].includes(skin.native);
     const editableHat=skin.outfit==='Rogue'||skin.outfit==='Mage'||skin.outfit==='Knight'||skin.outfit==='Barbarian';
     hatToggle.disabled=!(nativeHat||editableHat);
     const note=byId('preset-note');
@@ -426,6 +426,8 @@ export function createCustomizer({makeActor,onApply}) {
     byId('catalogue-name').textContent=t(({person:'Character',class:'Classes',animations:'Animations'})[category]);
     if(category==='animations')renderAnimationCatalogue();
     sidebar.querySelectorAll('.catalogue-group').forEach(group=>{group.hidden=group.dataset.type!==category;});
+    const activeClass=classes.find(c=>c.id===draft.classId);
+    byId('class-role').textContent=t(activeClass?.role||'');
     byId('skin-name').textContent=t((races.find(x=>x.id===draft.race)||races[0]).label)+' · '+
       t(classes.find(c=>c.id===draft.classId)?.label||draft.classId);
     const jobs=[];

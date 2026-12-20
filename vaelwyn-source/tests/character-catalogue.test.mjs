@@ -24,7 +24,9 @@ test('changing class preserves face and colours',()=>{
   }
 });
 test('old NPC and race selections migrate',()=>{
-  assert.equal(normalizeClass('Engineer'),'Knight');
+  assert.equal(normalizeClass('Engineer'),'Paladin');
+  assert.equal(withAppearanceDefaults({classId:'Knight'}).skinId,'Knight');
+  assert.equal(withAppearanceDefaults({classId:'Barbarian'}).skinId,'Barbarian');
   const old=withAppearanceDefaults({classId:'Druid',skinId:'Werewolf_Man'});
   assert.equal(old.race,'werewolf');assert.equal(old.classId,'Druid');
   assert.equal(withAppearanceDefaults({classId:'Rogue',skinId:'SkeletonRogue'}).race,'skeleton');
@@ -39,8 +41,12 @@ test('every referenced model exists in the source pack',()=>{
 test('main roles, removable headgear and curated part sources',async()=>{
   const {partSources,raceModel}=await import('../src/character-catalogue.js');
   const {orcColours,faces,hairs,eyebrows}=await import('../src/character-options.js');
-  assert.deepEqual(classes.filter(c=>c.main).map(c=>c.id),['Mage','Cleric','Paladin','Rogue']);
-  for(const id of ['Paladin','Rogue'])assert.equal(classes.find(c=>c.id===id).skins.length,1);
+  assert.deepEqual(classes.filter(c=>c.main).map(c=>c.id),['Mage','Cleric','Warrior','Paladin','Rogue']);
+  const skins=id=>classes.find(c=>c.id===id).skins.map(s=>s.id);
+  assert.ok(skins('Mage').includes('MagicalGirl'));
+  assert.ok(skins('Paladin').includes('Knight'));
+  for(const id of ['Barbarian','Caveman'])assert.ok(skins('Rogue').includes(id));
+  assert.ok(!classes.some(c=>['Knight','Barbarian','Caveman'].includes(c.id)));
   assert.ok(orcColours.length>=5);
   assert.equal(raceModel({race:'skeleton',raceVariant:'rogue'}),'Skeleton_Rogue');
   assert.equal(raceModel({race:'orc'}),'OrcRaider');
@@ -52,9 +58,11 @@ test('main roles, removable headgear and curated part sources',async()=>{
 });
 test('full headgear hides hair only while equipped',async()=>{
   const {headgearCoversHair}=await import('../src/character-catalogue.js');
-  for(const classId of ['Rogue','Paladin','Knight']) {
-    assert.equal(headgearCoversHair({classId,showHat:true}),true);
-    assert.equal(headgearCoversHair({classId,showHat:false}),false);
+  for(const choice of [{classId:'Rogue',skinId:'Rogue'},{classId:'Paladin',skinId:'Paladin'},
+    {classId:'Paladin',skinId:'Knight'}]) {
+    assert.equal(headgearCoversHair({...choice,showHat:true}),true);
+    assert.equal(headgearCoversHair({...choice,showHat:false}),false);
   }
-  assert.equal(headgearCoversHair({classId:'Mage',showHat:true}),false);
+  for(const choice of [{classId:'Mage',skinId:'MagicalGirl'},{classId:'Rogue',skinId:'Barbarian'}])
+    assert.equal(headgearCoversHair({...choice,showHat:true}),false);
 });

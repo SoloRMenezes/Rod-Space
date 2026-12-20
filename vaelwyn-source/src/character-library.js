@@ -48,7 +48,7 @@ export async function ensureCharacterSkin(assets,choice) {
     assets.partModels ||= {};
     if(!assets.partModels[source])assets.partModels[source]=await loadModel(source);
   }
-  if(choice.classId==='Paladin' && choice.showHat) {
+  if(skin.native==='Paladin' && choice.showHat) {
     assets.partModels ||= {};
     if(!assets.partModels.Paladin_with_Helmet)assets.partModels.Paladin_with_Helmet=await loadModel('Paladin_with_Helmet');
   }

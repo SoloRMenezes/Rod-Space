@@ -13,9 +13,12 @@ export const races=[
     {id:'rogue',label:'Rogue skull',model:'Skeleton_Rogue'},
     {id:'warrior',label:'Warrior skull',model:'Skeleton_Warrior'}]}
 ];
-// Full headgear hides scalp hair while equipped. The hairstyle remains saved.
+// Headgear follows the selected appearance, including skins shared by a class.
 export function headgearCoversHair(choice={}) {
-  return !!choice.showHat && ['Rogue','Paladin','Knight'].includes(choice.classId);
+  if(!choice.showHat)return false;
+  const skin=selectedSkin(choice);
+  return ['Rogue','Knight'].includes(skin.outfit) ||
+    skin.native==='Paladin';
 }
 export function raceModel(choice={}) {
   const race=races.find(r=>r.id===choice.race);
@@ -23,16 +26,22 @@ export function raceModel(choice={}) {
 }
 export const classes=[
   {id:'Mage',label:'Mage',main:true,role:'Magic damage and control',skins:[
-    editable('Mage','Mage','Mage'),native('Witch','Witch'),native('Necromancer','Necromancer')
+    editable('Mage','Mage','Mage'),native('Witch','Witch'),native('MagicalGirl','Magical Girl'),
+    native('Necromancer','Necromancer')
   ]},
   {id:'Cleric',label:'Cleric',main:true,role:'Healing and support',skins:[native('Cleric','Cleric')]},
-  {id:'Paladin',label:'Paladin',main:true,role:'Armoured frontline and protection',skins:[native('Paladin','Paladin')]},
-  {id:'Rogue',label:'Rogue',main:true,role:'Stealth and single-target damage',skins:[editable('Rogue','Rogue','Rogue')]},
-  {id:'Knight',label:'Knight',role:'Armoured fighter',skins:[editable('Knight','Knight','Knight')]},
-  {id:'Barbarian',label:'Barbarian',role:'Fights with brute strength',skins:[editable('Barbarian','Barbarian','Barbarian')]},
+  {id:'Warrior',label:'Warrior',main:true,role:'Durable frontline fighter who absorbs pressure',skins:[
+    editable('Warrior','Warrior','Barbarian')
+  ]},
+  {id:'Paladin',label:'Paladin',main:true,role:'Technical armoured fighter who relies on timing and precision',skins:[
+    native('Paladin','Paladin'),editable('Knight','Knight','Knight')
+  ]},
+  {id:'Rogue',label:'Rogue',main:true,role:'Evasive fighter who uses positioning and quick strikes',skins:[
+    editable('Rogue','Rogue','Rogue'),editable('Barbarian','Barbarian','Barbarian'),
+    native('Caveman','Caveman'),native('Ninja','Ninja')
+  ]},
   {id:'Ranger',label:'Ranger',role:'Tracks and scouts',skins:[editable('Ranger','Ranger','Ranger'),native('Marksman','Marksman')]},
-  {id:'Druid',label:'Druid',role:'Practises nature magic',skins:[native('Druid','Druid')]},
-  {id:'Ninja',label:'Ninja',role:'Fast, evasive fighter',skins:[native('Ninja','Ninja')]}
+  {id:'Druid',label:'Druid',role:'Practises nature magic',skins:[native('Druid','Druid')]}
 ];
 // Non-class models supply individual appearance parts.
 export const partSources=[
@@ -56,13 +65,17 @@ export const npcCharacters=[
   {model:'Driver',role:'Driver',scene:'isekai-intro',storyRole:'Causes the protagonists’ deaths'},
   {model:'Hiker',role:'Traveller'},{model:'Survivalist',role:'Traveller'},
   {model:'Hoarder',role:'Merchant'},{model:'Superhero',role:'Story character'},
-  {model:'MonsterCostume',role:'Costumed villager'},{model:'MagicalGirl',role:'Story character'},
+  {model:'MonsterCostume',role:'Costumed villager'},
   {model:'Lorekeeper',role:'Scribe'},{model:'Jack',role:'Story character',legacy:true},
-  {model:'Ninja',role:'Story character'},{model:'Marksman',role:'Traveller'},
-  {model:'Caveman',role:'Villager'},{model:'SpaceRanger',role:'Story character'},
+  {model:'Marksman',role:'Traveller'},
+  {model:'SpaceRanger',role:'Story character'},
   {model:'SpaceRanger_FlightMode',role:'Story character'}
 ];
-const aliases={Engineer:'Knight',Adventurer:'Ranger',Monster:'Barbarian',Training:'Knight',SkellyWarrior:'Knight',SkellyMinion:'Barbarian'};
+const aliases={Knight:'Paladin',Barbarian:'Rogue',Ninja:'Rogue',Engineer:'Paladin',Adventurer:'Ranger',
+  Monster:'Warrior',Training:'Warrior',SkellyWarrior:'Warrior',SkellyMinion:'Warrior'};
+export function isKnownClass(id) {
+  return classes.some(c=>c.id===id)||Object.hasOwn(aliases,id);
+}
 const raceAliases={beast:'werewolf'};
 export function normalizeRace(race) {
   const id=raceAliases[race]||race;

@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-fit-calibration');
-const SHELL = 'rod-shell-fit-calibration-8f6388d9ee5918ba';
+importScripts('./offline-catalog.js?v=20261220-roles');
+const SHELL = 'rod-shell-roles-ac787d939dd087c0';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

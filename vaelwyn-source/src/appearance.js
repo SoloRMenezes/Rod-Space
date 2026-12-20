@@ -193,13 +193,14 @@ function getDonorParts(asset) {
   donorParts.set(asset,parts);return parts;
 }
 function donorPart(socket,assets,source,kind,colour) {
-  const parts=getDonorParts(assets.partModels?.[source]);
+  const parts=getDonorParts(assets.partModels?.[source]||assets.nativeSkins?.[source]);
   if(!parts)return false;
   const {baked,pieces,main,bounds}=parts;
   const candidates=pieces.filter(piece=>{
     if(kind==='face')return piece===main;
     if(piece===main)return false;
     const b=bounds(piece);
+    if(kind==='bows')return b.min.y>.67 && b.max.z<.1;
     if(kind==='brows')return b.min.y>.37 && b.max.y<.72 && b.min.z>.22 && b.max.y>.48;
     return (b.max.y>.78 || (b.min.z<-.2 && b.max.y>.55)) && b.max.y-b.min.y>.13;
   });
@@ -210,7 +211,7 @@ function donorPart(socket,assets,source,kind,colour) {
   const part=new THREE.Mesh(geometry,baked.material);
   part.position.y=.11;
   if(kind==='face')tintSkin(part,colour);
-  else colourMaterial(part,colour);
+  else if(kind!=='bows') colourMaterial(part,colour);
   socket.add(part);return true;
 }
 function addFaceParts(socket,assets,choice,hooded=false) {
@@ -329,7 +330,7 @@ function attachAccessory(head,assets,kind,offset) {
 // Keep class equipment on the body while transferring the ancestry's head
 // to the same KayKit skeleton. Class selection never changes ancestry.
 function finishAppearance(scene,assets,saved) {
-  const sealedHelmet=saved.classId==='Paladin' && saved.showHat;
+  const sealedHelmet=selectedSkin(saved).native==='Paladin' && saved.showHat;
   const ancestryModel=raceModel(saved);
   if(ancestryModel) {
     const source=assets.raceModels?.[ancestryModel]?.scene;
@@ -444,10 +445,11 @@ function humanClassFace(scene,assets,saved,model) {
     if(model==='Marksman' && (/_FaceNet$/.test(o.name) || /_NightvisionGoggles$/.test(o.name) ||
       (!saved.showHat && /_Head_GhillieSuit$/.test(o.name))))o.visible=false;
     if(!saved.showHat && /_(Hat|Helmet|Hood|Crown|Headband)(?:_\d+)?$/.test(o.name))o.visible=false;
-    if(/_(ArmLeft|ArmRight|LegLeft|LegRight)$/.test(o.name))tintSkin(o,colour);
+    if(/_(ArmLeft|ArmRight|LegLeft|LegRight)$/.test(o.name) || (model==='Caveman' && /_Body$/.test(o.name)))tintSkin(o,colour);
   });
   const socket=new THREE.Group();socket.name='custom-face';socket.position.y=-.11;
   headBone.add(socket);addFaceParts(socket,assets,saved,headgearCoversHair(saved));
+  if(model==='MagicalGirl' && saved.showHat)donorPart(socket,assets,'MagicalGirl','bows');
 }
 export function composeAppearance(assets, appearance) {
   const saved=withAppearanceDefaults(appearance),skin=selectedSkin(saved);
