@@ -14999,13 +14999,28 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 22791,
-        "sha256": "826c2bbe32f0a22c0fa39e6480ac50c195c7d4cee62a9d33da142ab1c25a0605"
+        "bytes": 23181,
+        "sha256": "fae0f3617db2a8d9bb4e627e9f1150649dc5cd40a2b139cde648d1400322d98d"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 164157,
-        "sha256": "f24b68cbd9d2e972fb51b85893ccae1dbee9b99e823951eb5e7f24da71f7d9e4"
+        "bytes": 165898,
+        "sha256": "dfa898bf63b0157f5d0bf385fd38f570f953ebd9c3d20f6e6a94a6912c627012"
+      },
+      {
+        "path": "assets/atomic-circuit/curve.glb",
+        "bytes": 103356,
+        "sha256": "6a878cb4c0e0289fa0d5ab0fd736bdf9ce81b8fd7a6e5ce563fd75dc4c4c2755"
+      },
+      {
+        "path": "assets/atomic-circuit/straight.glb",
+        "bytes": 78552,
+        "sha256": "3931ec0bfed31802f77447ed9c34e75393a18494078daac3c2fe8ec079f4245f"
+      },
+      {
+        "path": "assets/atomic-circuit/tree.glb",
+        "bytes": 537728,
+        "sha256": "b4ab418ace6816a00cbb3f31de9b9aadb4c0093cf8e974a776a0217dc32da32c"
       },
       {
         "path": "assets/garage/workshop.jpg",
@@ -15313,6 +15328,16 @@ self.OFFLINE_CATALOG = {
         "sha256": "bd6a38688db2fec38dfa1a079580762d10e888cf29b10153769a7362806b6a4b"
       },
       {
+        "path": "atomic-circuit-layout.js",
+        "bytes": 3122,
+        "sha256": "2414b1792f95b8088cbc8bbe8e80171c5495401f3b3e1ecfc88eecd9429a69de"
+      },
+      {
+        "path": "atomic-circuit.js",
+        "bytes": 9714,
+        "sha256": "1ee7c09c8404c2d5849e4db9354dab07e8a4617867bcb082cb16331c7646ae2b"
+      },
+      {
         "path": "kaykit-city.js",
         "bytes": 13325,
         "sha256": "589f339ee574230a1f7f43733e79f1c5a7231b72088022e930045959b6d238d4"
@@ -15339,13 +15364,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tokyo-city-credits.md",
-        "bytes": 308,
-        "sha256": "5fd9de2fad0e7f86b92da35b8b552ddd54798475027d0ab41c5b95731d6a3111"
+        "bytes": 437,
+        "sha256": "11b29ade1ff744fc8f0cfafcb1470484116cd7c0cca8fc202216e491b551d9af"
       },
       {
         "path": "tokyo-city-districts.js",
-        "bytes": 4214,
-        "sha256": "f754e90bfcb8a0796f0abcb82eb6df5aa9b27c3c0b77c65aafe48ee7694ec766"
+        "bytes": 4467,
+        "sha256": "f55b9fa2e57c7b0659ab74985e8d3028ab022bcd67d98e757b04760f8c27f0e7"
       },
       {
         "path": "tokyo-cosmo-cars.js",
@@ -15358,8 +15383,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "cad833be4a17da3911aa9785b0d25529cc16b1430760db8901a42129fb7904e5"
       }
     ],
-    "bytes": 47533605,
-    "version": "00d74e859e136d1d"
+    "bytes": 48268590,
+    "version": "68ab6281d67dc9c8"
   },
   "web_weavers": {
     "name": "Web Weavers",

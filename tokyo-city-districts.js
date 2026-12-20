@@ -1,8 +1,9 @@
 import * as THREE from './assets/vendor/three.module.min.js';
+import { makeAtomicCircuit } from './atomic-circuit.js';
 import { makeKaykitCity } from './kaykit-city.js?v=20261219-road-layout';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 
-export const cityNames = { builder: 'GARDEN CITY', kaykit: 'KAYKIT CITY' };
+export const cityNames = { builder: 'GARDEN CITY', kaykit: 'KAYKIT CITY', circuit: 'ATOMIC CIRCUIT' };
 const configs = {
   builder: { streets: [-270,-180,-90,0,90,180,270], width: 23, ground: '#71936b', road: '#41494b', seed: 83 }
 };
@@ -12,7 +13,7 @@ const matte = color => new THREE.MeshStandardMaterial({color,roughness:.85});
 const rndFor = seed => () => ((seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const baseURL = new URL('./assets/tokyo-cities/',import.meta.url);
 const url = path => new URL(path,baseURL).href;
-let gardenWorld, kaykitWorld;
+let gardenWorld, kaykitWorld, circuitWorld;
 function surface(config) {
   const canvas=document.createElement('canvas');canvas.width=canvas.height=2048;
   const c=canvas.getContext('2d'), r=rndFor(config.seed), s=2048/(radius*2);
@@ -72,6 +73,10 @@ async function gardenCity(y) {
   return {group,colliders:[{type:'boundary',radius},...colliders],spawn:{x:0,z:-290,yaw:0},radius,canvas};
 }
 export function getCityWorld(id,y) {
+  if(id==='circuit') {
+    if(!circuitWorld) circuitWorld=makeAtomicCircuit(y).catch(error=>{circuitWorld=null;throw error});
+    return circuitWorld;
+  }
   if(id==='kaykit') {
     if(!kaykitWorld) kaykitWorld=makeKaykitCity(y).catch(error=>{kaykitWorld=null;throw error});
     return kaykitWorld;

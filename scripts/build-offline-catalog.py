@@ -34,6 +34,7 @@ def gather(page):
   if p.name=='3d_drift_racer.html':
    todo.extend(x for x in (root/'assets/vendor').glob('tokyo-*') if x.is_file())
    todo.extend(x for x in (root/'assets/tokyo-cities').rglob('*') if x.is_file())
+   todo.extend(x for x in (root/'assets/atomic-circuit').glob('*.glb') if x.is_file())
    todo.append(root/'tokyo-city-credits.md')
   if p.name.startswith('backrooms'):todo.extend(root.glob('backrooms*.html'))
   if p.name=='DND.html':

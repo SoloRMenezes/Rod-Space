@@ -3,7 +3,8 @@ import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 import { FINISHES, configureSurface, setSurfaceFinish, markRoofPanels, setGlassFinish } from './tokyo-car-finishes.js?v=20261219-paintfix';
 import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCar } from './tokyo-cosmo-cars.js?v=20261219-paintfix';
 import { createBaysideWorld } from './tokyo-bayside.js';
-import { cityNames, getCityWorld } from './tokyo-city-districts.js?v=20261219-road-layout';
+import { cityNames, getCityWorld } from './tokyo-city-districts.js?v=20261220-circuit';
+import { crossedCircuitGate } from './atomic-circuit-layout.js';
 import { advanceEngineSpeed } from './tokyo-driving.js?v=20261219-uncapped';
 
 const NITRO_EFFECTS=[
@@ -1118,6 +1119,25 @@ async function loadRx7Template(){
 
     const bayside = createBaysideWorld(roadSurfaceY);
     const cityWorlds = new Map();
+    const circuitRun={gate:0,lap:1,elapsed:0,best:Infinity,started:false};
+    function resetCircuitRun() {
+      Object.assign(circuitRun,{gate:0,lap:1,elapsed:0,best:Infinity,started:false});
+    }
+    function updateCircuitRun(previous,current,dt) {
+      const gates=cityWorlds.get('circuit')?.gates;
+      if(!gates)return;
+      if(!circuitRun.started && Math.hypot(current.x-previous.x,current.z-previous.z)>0.001)circuitRun.started=true;
+      if(circuitRun.started)circuitRun.elapsed+=dt;
+      if(crossedCircuitGate(previous,current,gates[circuitRun.gate])){
+        circuitRun.gate++;
+        if(circuitRun.gate===gates.length){
+          circuitRun.best=Math.min(circuitRun.best,circuitRun.elapsed);
+          circuitRun.lap++;circuitRun.gate=0;circuitRun.elapsed=0;
+          const ms=Math.round(circuitRun.best*1000);
+          showNotification('LAP COMPLETE · BEST '+Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')+'.'+String(ms%1000).padStart(3,'0'));
+        }
+      }
+    }
     scene.add(bayside.group);
     scene.userData.bayside = {radius:bayside.radius, roadWidth:bayside.roadWidth, buildings:bayside.buildings.length};
 
@@ -2063,6 +2083,7 @@ async function loadRx7Template(){
     }
 
     function resetCarToStart() {
+      resetCircuitRun();
       const spawn=cityWorlds.get(state.selectedMap)?.spawn;
       const p = spawn ? new THREE.Vector3(spawn.x,0,spawn.z) : state.selectedMap === "training" ? new THREE.Vector3() : state.selectedMap === "bayside" ? new THREE.Vector3(0,0,-580) : trackCurve.getPointAt(0);
       const tang = trackCurve.getTangentAt(0).normalize();
@@ -2177,6 +2198,12 @@ async function loadRx7Template(){
     function updateHUD(now, force = false) {
       if (!force && now - hudCache.lastUpdate < 66) return;
       hudCache.lastUpdate = now;
+      if(state.selectedMap==='circuit'){
+        const ms=Math.floor(circuitRun.elapsed*1000);
+        document.getElementById('circuit-time').textContent=
+          Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')+'.'+String(ms%1000).padStart(3,'0');
+        document.getElementById('circuit-progress').textContent='LAP '+circuitRun.lap+' · '+circuitRun.gate+'/8';
+      }
 
       const speed = Math.floor(Math.abs(state.currentSpeed) * 230);
       const gear = `G${Math.max(1, Math.min(5, Math.floor(Math.abs(state.currentSpeed) * 4.2) + 1))}`;
@@ -2287,7 +2314,7 @@ async function loadRx7Template(){
 
     function applyBrightness() {
       const level = state.brightness / 100;
-      const day = ['training','builder','kaykit'].includes(state.selectedMap), bay = state.selectedMap === 'bayside';
+      const day = ['training','builder','kaykit','circuit'].includes(state.selectedMap), bay = state.selectedMap === 'bayside';
       const district=Object.hasOwn(cityNames,state.selectedMap);
       ambient.intensity = (day ? 1.1 : bay ? .9 : district ? 1.05 : .65) * level; hemi.intensity = (day ? .8 : bay ? .85 : district ? .8 : .42) * level; sun.intensity = (day ? 1.3 : bay ? 1.4 : district ? 1 : .7) * level; sun.color.setHex(bay ? 0xffd5aa : 0xeaf3ff);
       scene.background.setHex(day ? 0xb8d5e8 : bay ? 0x7d9bac : bgColor); scene.fog.color.copy(scene.background); scene.fog.density = day || bay ? .00065 : district ? .00095 : .00165;
@@ -2952,6 +2979,9 @@ async function loadRx7Template(){
           }
         } else if (runTime - lastContactTime > 0.25) contactActive = false;
 
+        if(state.selectedMap==='circuit' && !motion.hit) {
+          updateCircuitRun(carGroup.position,nextPos,dt);
+        }
         carGroup.position.copy(nextPos);
         // Support each wheel on the road or curb. The difference across the axles
         // tilts the body as it climbs, while steering and sliding stay on the XZ plane.
@@ -3167,6 +3197,7 @@ async function loadRx7Template(){
 
     function applyMap() {
       const city=state.selectedMap==='tokyo',training=state.selectedMap==='training';
+      document.getElementById('circuit-hud').classList.toggle('hidden',state.selectedMap!=='circuit');
       tokyoMeshes.forEach(mesh=>{mesh.visible=city});
       trainingGround.visible=trainingEdge.visible=practiceScenery.visible=training;
       bayside.group.visible=state.selectedMap==='bayside';
