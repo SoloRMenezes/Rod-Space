@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-startupfix');
-const SHELL = 'rod-shell-startupfix-d91744791ea6947e';
+importScripts('./offline-catalog.js?v=20261220-treecollision');
+const SHELL = 'rod-shell-treecollision-e24fa4e6bb18c204';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

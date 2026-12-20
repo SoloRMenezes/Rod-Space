@@ -16500,9 +16500,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-9x-rk43l.js",
-        "bytes": 104771,
-        "sha256": "0e460073e66efa45f83f478b908983699c6fc16b4a28df48741c21119e9de9ee"
+        "path": "vaelwyn-mini/assets/game-CH_Oack_.js",
+        "bytes": 105540,
+        "sha256": "22b7b53d2add0005c7b093929ea6c8430d25b1e702b960236eae9555d6908f09"
       },
       {
         "path": "vaelwyn-mini/assets/game-CNdlMBKl.css",
@@ -17032,7 +17032,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 10972,
-        "sha256": "dd3dc83adf5b45813f0cfa292daeeee69cd0eb3172b9f5b4f5a5ecb6eb96dc14"
+        "sha256": "6066f4c46fd26e400a4e7de6ba29b20698ee7357188a78cffc04c2e90f643727"
       },
       {
         "path": "vaelwyn-mini/packs/godot-skies/README.md",
@@ -22910,7 +22910,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 127242267,
-    "version": "d91744791ea6947e"
+    "bytes": 127243036,
+    "version": "e24fa4e6bb18c204"
   }
 };

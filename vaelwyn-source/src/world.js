@@ -1,3 +1,4 @@
+import {trunkFootprint,treeCollisionAt} from './tree-collision.js';
 import { buildGoblinCamp, goblinCamp, campModels } from './goblin-camp.js';
 import { dungeonPropPath } from './kaykit-packs.js';
 import * as THREE from 'three';
@@ -212,6 +213,19 @@ export async function makeWorld(scene) {
     model.updateMatrixWorld(true);parts[key]=[];modelSizes[key]=model.userData.size;
     model.traverse(o=>{if(o.isMesh)parts[key].push({geometry:o.geometry,material:o.material,matrix:o.matrixWorld.clone()});});
   }
+  const trunks={};
+  const vertex=new THREE.Vector3();
+  for(const key of ['treeA','treeB','treeC','treeD','treeE','treeF']) {
+    const points=[];
+    for(const part of parts[key]) {
+      const positions=part.geometry.getAttribute('position');
+      for(let i=0;i<positions.count;i++) {
+        vertex.fromBufferAttribute(positions,i).applyMatrix4(part.matrix);
+        if(vertex.y>=-.0001 && vertex.y<=.12)points.push({x:vertex.x,y:vertex.y,z:vertex.z});
+      }
+    }
+    trunks[key]=trunkFootprint(points);
+  }
   function emit(geometry,material,matrix) {
     const e=matrix.elements,chunk=Math.floor(e[12]/160)+','+Math.floor(e[14]/160);
     const id=geometry.uuid+':'+material.uuid+':'+chunk;
@@ -224,7 +238,8 @@ export async function makeWorld(scene) {
     placement.compose(new THREE.Vector3(x,surfaceHeight(x,z),z),rotation,new THREE.Vector3(h,h,h));
     for(const part of parts[key])
       emit(part.geometry,part.material,new THREE.Matrix4().multiplyMatrices(placement,part.matrix));
-    if(collide)collisions.push({x,z,r:collide});
+    if(trunks[key])collisions.push(treeCollisionAt(trunks[key],x,z,h,angle));
+    else if(collide)collisions.push({x,z,r:collide});
   }
   const campClear=(x,z)=>Math.hypot(x-goblinCamp.x,z-goblinCamp.z)<goblinCamp.radius;
   const buildings=[
@@ -258,7 +273,7 @@ export async function makeWorld(scene) {
     if(r>198 || density<-.57 || rand()<.10)continue;
     const treeKeys=['treeA','treeB','treeC','treeD','treeE','treeF'];
     const key=treeKeys[Math.floor(rand()*treeKeys.length)];
-    place(key,x,z,8+rand()*7,rand()*Math.PI*2,1.05);
+    place(key,x,z,8+rand()*7,rand()*Math.PI*2);
     
   }
   // Wider-spaced woodland and clearings beyond the original ridge.
@@ -267,7 +282,7 @@ export async function makeWorld(scene) {
     if(r<201 || r>730 || height(x,z)>12 || campClear(x,z) || nearRoad(x,z,10))continue;
     if(noise(x*.015,z*.015)<-.35 || rand()<.18)continue;
     const keys=['treeA','treeB','treeC','treeD','treeE','treeF'];
-    place(keys[Math.floor(rand()*keys.length)],x,z,8+rand()*9,rand()*Math.PI*2,1.05);
+    place(keys[Math.floor(rand()*keys.length)],x,z,8+rand()*9,rand()*Math.PI*2);
     if(rand()<.24)place(rand()<.5?'bushA':'rock',x+2,z+2,.7+rand()*1.5,rand()*6.28);
   }
   // Encounter sites sit in clearings between trunks throughout the outer forest.
