@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-df0cJVSm.js",
-        "bytes": 626716,
-        "sha256": "f9e04261418f8fab0f51215a6fe16482ac9b943fe6f8f80e680e5be9dbd66944"
+        "path": "vaelwyn-mini/assets/appearance-QiTtfwt7.js",
+        "bytes": 628500,
+        "sha256": "adec39df9eb4d4feb6a18897682c16cfd52b43a9d229c68c50f0bba5bc4db7ef"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16500,9 +16500,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-DbBOTBL6.js",
-        "bytes": 148013,
-        "sha256": "40de250c366cd589199a6b4a6e2ee74255163550fccfa9f018ef158b5ae1d6d1"
+        "path": "vaelwyn-mini/assets/game-B6J0gr7Y.js",
+        "bytes": 150567,
+        "sha256": "f7286a1d002ca157688ba4b10b8ec63a240d2509f292b06595f4ca749af998c0"
       },
       {
         "path": "vaelwyn-mini/assets/game-PD2gpy0l.css",
@@ -17097,7 +17097,57 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 17650,
-        "sha256": "9e985e550ea5730160fada04ba70ebe2d9f6af041396403435c202d9d081606e"
+        "sha256": "dd4b6497f545cf117da5f1d61bd0b2a37180708c76bd5b3866c3e9ea94feffc3"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/README.md",
+        "bytes": 387,
+        "sha256": "503b209b3497a9cc525e879584bfc07fca92aa4dc5dd47d626a508bb318bf885"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/source/grass.gdshader",
+        "bytes": 2690,
+        "sha256": "46d46ce8ac4f90732686074aaddd5d17c0802252376e135bf5157c33f9f3be63"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/source/ground.gdshader",
+        "bytes": 574,
+        "sha256": "fcf1bec2196ac1e1896d1849e39658ca92980848a2a9a2769dddf7ed5d933021"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/source/palette_01.tres",
+        "bytes": 426,
+        "sha256": "9296a7ae2245560f067f0d6a460bb8d3cec11f7454f44f5cdc9869a5fea35c93"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/source/util/dither.gdshaderinc",
+        "bytes": 707,
+        "sha256": "2442617abb5de689075c18ea4fe72462ca063a12da938fdd2fbe39eecfba37d6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/textures/grass_basic_01.png",
+        "bytes": 58862,
+        "sha256": "3c54f7d0ab090f449c6d45b2df1802e06ebb4dbd21073c16cfcb27c1e3fe5128"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/textures/grass_basic_02.png",
+        "bytes": 66681,
+        "sha256": "aba7c7bc5695cacd6a82b1a2e59fa36a6c96cacedd769bd9aec19502a6264e5f"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/textures/grass_basic_03.png",
+        "bytes": 56807,
+        "sha256": "99d63284cff733f84a6760c5adf6093acc49a774650f166c6ceb2529a3f490be"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/textures/grass_basic_04.png",
+        "bytes": 54765,
+        "sha256": "79c2b716d6638e4e3da6bbbacd4a310cb9acaa418207a7a86a9357f8e188cb1a"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/textures/grass_basic_atlas.png",
+        "bytes": 259854,
+        "sha256": "73471dd753dc80b141dc1b958a834107205c23d7982fc6b01319921128b73995"
       },
       {
         "path": "vaelwyn-mini/packs/godot-skies/README.md",
@@ -22975,7 +23025,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 129238250,
-    "version": "0749811e593688c0"
+    "bytes": 129744341,
+    "version": "29c9cde77ee0e009"
   }
 };

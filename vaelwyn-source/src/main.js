@@ -1486,6 +1486,7 @@ function frame() {
   sky.position.copy(camera.position);
   const focus=playing?position:new THREE.Vector3(0,0,0);
   updateSky(focus);
+  world?.updateGrass(clock.elapsedTime);
   renderer.render(scene,camera);
 }
 async function init() {

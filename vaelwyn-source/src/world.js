@@ -1,4 +1,5 @@
 import {trunkFootprint,treeCollisionAt} from './tree-collision.js';
+import {createGrass,grassPalette} from './grass.js';
 import { buildGoblinCamp, goblinCamp, campModels } from './goblin-camp.js';
 import { dungeonPropPath } from './kaykit-packs.js';
 import * as THREE from 'three';
@@ -132,7 +133,7 @@ export async function makeWorld(scene) {
   const rand = randomGenerator(14281);
   const group = new THREE.Group(); scene.add(group);
   const floor=new THREE.Group();group.add(floor);
-  const a=new THREE.Color(0x739951),b=new THREE.Color(0x92ad64),c=new THREE.Color();
+  const palette=grassPalette(),c=new THREE.Color();
   const rock=new THREE.Color(0x737d80),snow=new THREE.Color(0xcbd8db),sand=new THREE.Color(0xb6a475);
   const groundMaterial=standard(0xffffff,{vertexColors:true,flatShading:true});
   for(let x=-800;x<800;x+=80)for(let z=-805;z<795;z+=80) {
@@ -145,7 +146,7 @@ export async function makeWorld(scene) {
     const ground=tile.toNonIndexed(),gp=ground.attributes.position,normals=ground.attributes.normal,colors=[];
     for(let i=0;i<gp.count;i++) {
       const xx=gp.getX(i),zz=gp.getZ(i),y=gp.getY(i);
-      c.copy(a).lerp(b,clamp(.48+.19*Math.sin(xx*.15)+.15*Math.cos(zz*.18)+.06*Math.sin(xx*.67+zz*.51)));
+      palette(.5+noise(xx*.04,zz*.04)*.24+.055*Math.sin(xx*.67+zz*.51),c);
       c.lerp(sand,1-smooth((lakeRadius(xx,zz)-.94)/.15));
       c.lerp(rock,smooth((y-7)/9));
       c.lerp(snow,smooth((y-15+Math.sin(xx*.21)*1.3)/6)*(.35+.65*smooth((normals.getY(i)-.48)/.39)));
@@ -355,5 +356,10 @@ export async function makeWorld(scene) {
     }
     return true;
   }
-  return {collisions,group,floor,forestSites,isClearAt,updateOcclusion:occlusion.update};
+  const grass=createGrass(group,{surfaceHeight,noise,canGrow:(x,z)=>{
+    const r=basinRadius(x,z);
+    return lakeRadius(x,z)>1.08 && height(x,z)<9 && !campClear(x,z) &&
+      !nearRoad(x,z,2.1+4.9*smooth((r-115)/110)) && isClearAt(x,z);
+  }});
+  return {collisions,group,floor,forestSites,isClearAt,updateGrass:grass.update,updateOcclusion:occlusion.update};
 }
