@@ -17,6 +17,7 @@ import { gameplayClip, animationPlayback } from './animation-options.js';
 import * as THREE from 'three';
 import { createSky } from './sky.js';
 import { createGameMusic } from './game-music.js';
+import { createUiSfx } from './ui-sfx.js';
 import { createDashEffects } from './dash-fx.js';
 import { turnTowards, dodgeDirection, facingForMovement } from './character-facing.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -39,6 +40,8 @@ import { worldLimit, regionAt, regions, commonModels } from './encounters.js';
 
 const $=id=>document.getElementById(id);
 const gameMusic=createGameMusic();
+const uiSfx=createUiSfx(()=>settings.sfx/100);
+document.addEventListener('click',e=>{if(e.isTrusted && e.target.closest('button:not(:disabled)'))uiSfx.play();});
 document.addEventListener('pointerdown',gameMusic.unlock,{capture:true});
 document.addEventListener('keydown',gameMusic.unlock,{capture:true});
 const scene=new THREE.Scene();
@@ -944,6 +947,7 @@ $('menu-settings').addEventListener('click',()=>openSettings(true));
 $('settings-back').addEventListener('click',closeSettings);
 let shadowsEnabled=renderer.shadowMap.enabled;
 bindSettings(()=>{
+  gameMusic.setVolume(settings.music/100);
   camera.fov=settings.fov;camera.updateProjectionMatrix();
   renderer.shadowMap.enabled=settings.shadows;
   if(shadowsEnabled!==settings.shadows) {

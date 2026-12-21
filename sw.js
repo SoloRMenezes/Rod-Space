@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=20261220-adminpanel');
-const SHELL = 'rod-shell-adminpanel-b39046ec70de5ddd';
+importScripts('./offline-catalog.js?v=20261220-audiooptions');
+const SHELL = 'rod-shell-audiooptions-537750f774a24dfb';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;

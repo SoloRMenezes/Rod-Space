@@ -141,6 +141,8 @@ const words={
   'Resume':['Retomar','再開','さいかい'],
   'Settings':['Definições','設定','せってい'],
   'Quit to Menu':['Guardar e sair para o menu','保存してメニューへ','ほぞんして メニューへ'],
+  'Music':['Música','音楽','おんがく'],
+  'SFX':['Efeitos sonoros','効果音','こうかおん'],
   'Mouse sensitivity':['Sensibilidade do rato','マウス感度','マウスかんど'],
   'Field of view':['Campo de visão','視野角','しやかく'],
   'Shadows':['Sombras','影','かげ'],
