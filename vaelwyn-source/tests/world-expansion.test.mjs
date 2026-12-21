@@ -11,7 +11,8 @@ import * as THREE from 'three';
 
 test('roads reach the outer world in every direction',()=>{
   assert.equal(worldLimit,740);
-  for(const route of roadRoutes.slice(0,8)) {
+  assert.equal(roadRoutes.length,5); // Four ward exits and the camp spur.
+  for(const route of roadRoutes.slice(0,4)) {
     const [x,z]=route.at(-1);
     assert.ok(basinRadius(x,z)>690);
     assert.ok(basinRadius(x,z)<worldLimit);

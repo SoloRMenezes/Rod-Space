@@ -30,7 +30,8 @@ import { t, preventOrphan } from './locale.js';
 import { createGrimoire } from './grimoire.js';
 import { createWorldMap } from './world-map.js';
 import { createSpellEffects } from './spell-effects.js';
-import { spellCosts,spellKeys,spellCooldowns } from './spell-catalog.js';
+import { spellCosts,spells,spellCooldowns } from './spell-catalog.js';
+import {defaultSpellLoadout,normalizeSpellLoadout,equipSpell,equippedSpellKeys,spellSlotKeys} from './spell-loadout.js';
 import { createCustomizer } from './customizer.js';
 import { composeAppearance, outfits } from './appearance.js';
 import { worldLimit, regionAt, regions, commonModels } from './encounters.js';
@@ -626,10 +627,27 @@ function setZoom(value,fromTouch=false) {
 const pulses=[];
 const blinkDistance=15;
 const cooldowns={};
-const spellButtons=[...document.querySelectorAll('[data-spell]')];
-const grimoire=createGrimoire(spellCosts,spellKeys,name=>{
-  selectSpell(name);grimoire.close();
-},()=>{keys.clear();releaseMouse();});
+const spellButtons=[...document.querySelectorAll('.abilities [data-spell]')];
+let equippedSpells=defaultSpellLoadout();
+function renderSpellLoadout(){
+  for(const [i,button] of spellButtons.entries()){
+    const id=equippedSpells[i],label=spells.find(s=>s[0]===id)[1],key=spellSlotKeys[i];
+    button.dataset.spell=id;
+    button.querySelector('use').setAttribute('href','#icon-'+id);
+    button.querySelector('b').textContent=key;
+    const caption=button.querySelector('[data-i18n]');
+    caption.dataset.i18n=label;caption.textContent=t(label);
+    button.title=t(label)+' ('+key+')';button.setAttribute('aria-label',button.title);
+    button.classList.remove('selected-spell','on-cooldown','active');
+    button.setAttribute('aria-pressed','false');button.disabled=false;
+  }
+}
+function equipFromGrimoire(id,slot){
+  equippedSpells=equipSpell(equippedSpells,id,slot);
+  selectedSpell=null;renderSpellLoadout();selectSpell(id);
+  grimoire.close();save(true);
+}
+const grimoire=createGrimoire(spellCosts,()=>equippedSpells,equipFromGrimoire,()=>{keys.clear();releaseMouse();});
 const spellEffects=createSpellEffects(scene,{groundY,canMove,getHostiles:()=>hostiles,
   hit(h,damage){
     const i=hostiles.indexOf(h);if(i<0)return;
@@ -785,7 +803,7 @@ function save(force=false) {
   const slot=slots.find(s=>s.id===activeSlot);if(!slot)return;
   slot.appearance=customizer.appearance;
   slot.journey={x:position.x,z:position.z,yaw,facing:player?.rotation.y,facingTarget,health,mana,
-    dayPhase,inventory:inventory.state,lootedCaches:[...lootedCaches],drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))};
+    dayPhase,equippedSpells:[...equippedSpells],inventory:inventory.state,lootedCaches:[...lootedCaches],drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))};
   slot.updatedAt=Date.now();
   if(!writeSlots(localStorage,slots))toast('Could not save your journey.');
 }
@@ -800,6 +818,7 @@ function restore(s) {
     if(Number.isFinite(s.dayPhase) && s.dayPhase>=0 && s.dayPhase<1)dayPhase=s.dayPhase;
     health=Number.isFinite(s.health)?Math.max(1,Math.min(100,s.health)):100;
     mana=Number.isFinite(s.mana)?Math.max(0,Math.min(100,s.mana)):100;
+    equippedSpells=normalizeSpellLoadout(s.equippedSpells);renderSpellLoadout();
     inventory.restore(s.inventory);
     if(Array.isArray(s.lootedCaches))for(const id of s.lootedCaches)
       if(campCaches.some(c=>c.id===id))lootedCaches.add(id);
@@ -958,6 +977,7 @@ async function activateSlot(id) {
     hostiles.length=0;eliteCooldowns.clear();
     for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}
     effects.length=0;
+    equippedSpells=defaultSpellLoadout();renderSpellLoadout();
     inventory.reset();resetJourney();
     if(slot.journey)restore(slot.journey);
     customizer.setAppearance(slot.appearance);
@@ -1170,7 +1190,8 @@ document.addEventListener('keydown',e=>{
   }
   if(e.code==='Escape')pause();
   if(e.code==='Space' && grounded){vertical=6.2;grounded=false;}
-  if(spellKeys[e.code] && castSpell(spellKeys[e.code]))castHeldKey=e.code;
+  const spell=equippedSpellKeys(equippedSpells)[e.code];
+  if(spell && castSpell(spell))castHeldKey=e.code;
   if(e.code==='KeyF')setZoom(firstPerson?lastThirdZoom:0);
   if(/^Digit[1-9]$/.test(e.code))inventory.select(Number(e.code.slice(5))-1);
 });

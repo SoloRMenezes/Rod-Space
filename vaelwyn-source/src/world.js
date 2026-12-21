@@ -39,15 +39,12 @@ export function height(x,z) {
   const rim=24*smooth((r-710)/65)*(.85+.15*noise(x*.04,z*.04));
   return mountains+rolling-lake+hills+rim;
 }
+// Four roads leave the ward. The short fifth route branches to the goblin camp.
 export const roadRoutes=[
   [[0,0],[0,-30],[-2,-60],[0,-85],[0,-130],[-15,-220],[12,-350],[-25,-520],[0,-705]],
   [[0,0],[0,30],[2,60],[0,85],[0,130],[14,220],[-18,350],[22,520],[0,700]],
   [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],[130,-5],[220,-18],[350,8],[520,-20],[730,-5]],
   [[0,0],[-28,-2],[-55,2],[-84,-5],[-130,-5],[-210,14],[-350,-12],[-520,10],[-730,-5]],
-  [[-85,-65],[-150,-130],[-265,-245],[-410,-400],[-525,-535]],
-  [[85,-65],[150,-130],[265,-245],[410,-400],[525,-535]],
-  [[-85,65],[-150,130],[-265,245],[-410,400],[-525,525]],
-  [[85,65],[150,130],[265,245],[410,400],[525,525]],
   [[-210,14],[-210,20],[-210,30]]
 ];
 const roadCurves=roadRoutes.map(points=>new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z))));
@@ -91,7 +88,7 @@ const roadRibbons=roadCurves.map((curve,routeIndex)=>{
   const vertices=[],segments=Math.ceil(curve.getLength()/2);
   for(let i=0;i<=segments;i++) {
     const p=curve.getPointAt(i/segments),tangent=curve.getTangentAt(i/segments);
-    const r=basinRadius(p.x,p.z),width=(routeIndex===8?.85:1.65+4.95*smooth((r-115)/110))+.07*Math.sin(i*.7);
+    const r=basinRadius(p.x,p.z),width=(routeIndex===4?.85:1.65+4.95*smooth((r-115)/110))+.07*Math.sin(i*.7);
     for(const side of [-1,1]) {
       const x=p.x+side*tangent.z*width,z=p.z-side*tangent.x*width;
       vertices.push({x,y:terrainSurface(x,z)+.18,z});

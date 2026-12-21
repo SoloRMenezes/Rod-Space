@@ -2,8 +2,9 @@ import { t } from './locale.js';
 import { spellIllustration } from './spell-illustrations.js';
 
 import {spells,spellCooldowns} from './spell-catalog.js';
+import {spellSlotKeys} from './spell-loadout.js';
 
-export function createGrimoire(costs,keys,onSelect,onOpen) {
+export function createGrimoire(costs,getLoadout,onEquip,onOpen) {
   const dialog=document.createElement('dialog');
   dialog.id='grimoire';
   dialog.setAttribute('aria-labelledby','grimoire-title');
@@ -18,7 +19,7 @@ export function createGrimoire(costs,keys,onSelect,onOpen) {
         <button type="button" class="grimoire-close"></button>
         <article class="grimoire-detail">
           <small class="spell-school"></small><h3></h3>
-          <div class="spell-art"></div><p></p><div class="spell-facts"></div><button type="button" class="spell-select">Select spell</button>
+          <div class="spell-art"></div><p></p><div class="spell-facts"></div><div class="spell-equip"><span>Equip to slot</span><div class="spell-slots"></div></div>
         </article>
       </section>
     </div>`;
@@ -41,8 +42,14 @@ export function createGrimoire(costs,keys,onSelect,onOpen) {
     list.append(button);return button;
   });
   function keyFor(id) {
-    return Object.entries(keys).find(([,v])=>v===id)?.[0].replace('Key','')||'';
+    const index=getLoadout().indexOf(id);
+    return index<0?'':spellSlotKeys[index];
   }
+  const slots=spellSlotKeys.map((key,i)=>{
+    const button=document.createElement('button');button.type='button';
+    button.addEventListener('click',()=>onEquip(spells[selected][0],i));
+    detail.querySelector('.spell-slots').append(button);return button;
+  });
   function select(index) {
     selected=index;
     const [id,label,description,school]=spells[index];
@@ -51,7 +58,12 @@ export function createGrimoire(costs,keys,onSelect,onOpen) {
     detail.querySelector('h3').textContent=t(label);
     detail.querySelector('.spell-art').innerHTML=spellIllustration(id);
     detail.querySelector('p').textContent=t(description);
-    detail.querySelector('.spell-facts').textContent=t('Mana cost')+' · '+costs[id]+'  /  '+spellCooldowns[id]+'s  /  '+keyFor(id);
+    detail.querySelector('.spell-facts').textContent=t('Mana cost')+' · '+costs[id]+'  /  '+spellCooldowns[id]+'s'+(keyFor(id)?'  /  '+keyFor(id):'');
+    slots.forEach((button,i)=>{
+      const equipped=getLoadout()[i],label=spells.find(s=>s[0]===equipped)[1];
+      button.textContent=spellSlotKeys[i]+' · '+t(label);
+      button.setAttribute('aria-pressed',String(equipped===id));
+    });
   }
   function render() {
     dialog.querySelector('h2').textContent=t('Grimoire');
@@ -63,7 +75,6 @@ export function createGrimoire(costs,keys,onSelect,onOpen) {
     });
     select(selected);
   }
-  dialog.querySelector('.spell-select').addEventListener('click',()=>onSelect(spells[selected][0]));
   close.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close();});
   return {

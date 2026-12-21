@@ -1067,3 +1067,16 @@ button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:b
 
 /* Keep pinch gestures inside the 3D view and map on Safari. */
 #viewport canvas,.world-map-view canvas{touch-action:none;overscroll-behavior:none}
+
+.abilities{grid-template-columns:repeat(2,49px)}
+.touch-device .abilities{grid-template-columns:repeat(5,44px)}
+.spell-equip{margin-top:12px;font:600 13px system-ui;color:#62492e}
+.spell-slots{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.spell-slots button{border:1px solid #a48a61;border-radius:4px;background:#e7ce9e;color:#503b26;
+  padding:4px 7px;font:600 11px system-ui;cursor:pointer}
+.spell-slots button[aria-pressed=true]{background:#705436;color:#fff4d9}
+@media (max-height:500px){
+  .touch-device .abilities{grid-template-columns:repeat(5,38px)}
+  .touch-device #grimoire .spell-equip{margin-top:4px}
+  .touch-device #grimoire .spell-slots button{padding:3px 4px;font-size:10px}
+}
