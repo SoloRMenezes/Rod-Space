@@ -740,6 +740,15 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #admin-command{flex:1;width:0}
 @media(max-width:480px){.admin-sections{grid-template-columns:1fr}}
 @media(max-height:500px) and (orientation:landscape){#admin-panel{padding:10px 14px;max-height:calc(100dvh - 12px)}.admin-content{gap:8px}.admin-section{padding:8px;gap:5px}}
+@media(max-height:500px) and (min-width:620px) and (orientation:landscape){
+  #admin-panel{width:min(920px,calc(100vw - 20px))}
+  .admin-sections{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .admin-content h2{font-size:23px}
+  .admin-section h3{font-size:17px}
+  .admin-fields{gap:4px}
+  .admin-content button,.admin-content select,.admin-content input:not([type=range]){padding:5px 7px}
+  .admin-content button{min-height:32px}
+}
 #admin-hud{position:absolute;right:25px;top:185px;pointer-events:auto;color:#f5efdc;background:#21342bcc;border:1px solid #aa925f;border-radius:4px;padding:5px 10px;font-size:12px}
 #villager-dialog{color:#f5efdc;background:#21342b;border:1px solid #aa925f;border-radius:6px;width:min(420px,90vw);padding:22px;box-shadow:0 12px 50px #101a16aa}
 #villager-dialog::backdrop{background:#10201766}

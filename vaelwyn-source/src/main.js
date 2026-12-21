@@ -1078,7 +1078,7 @@ function toggleAdmin() {
     if(firstPerson)requestMouse();
   } else if(playing && !paused && !entry && !inventory.open && !grimoire.open) {
     admin.open=true;keys.clear();releaseMouse();syncMouseMode();
-    refreshAdmin();adminDialog.showModal();$('admin-close').focus();
+    refreshAdmin();adminDialog.showModal();$('admin-title').focus({preventScroll:true});
   }
 }
 function runAdmin(command) {
