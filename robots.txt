@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://solormenezes.github.io/Rod-Space/sitemap.xml
