@@ -179,13 +179,42 @@
     </dialog>
     <dialog id="admin-panel" aria-labelledby="admin-title">
       <div class="admin-content">
-        <header><h2 id="admin-title">Admin commands</h2><button id="admin-close" type="button" aria-label="Close admin panel">×</button></header>
-        <div class="admin-row"><button id="admin-fly" type="button">Flight: off</button><label>Flight speed <input id="admin-speed" type="range" min="4" max="100" value="22"><output id="admin-speed-value">22</output></label></div>
-        <p>Flight controls · Space up · Shift down · Fixed speed</p>
-        <div class="admin-row"><label>Time <input id="admin-time" type="range" min="0" max="24" step=".1" value="12"><output id="admin-time-value">12:00</output></label><button id="admin-freeze" type="button">Freeze time</button></div>
-        <div class="admin-row"><label>Entity <select id="admin-entity"></select></label><label>Count <input id="admin-count" type="number" min="1" max="16" value="1"></label><button id="admin-spawn" type="button">Spawn</button></div>
-        <div class="admin-row"><button id="admin-clear" type="button">Clear spawned</button><button id="admin-heal" type="button">Heal</button></div>
-        <form id="admin-command-form"><label>Command <input id="admin-command" placeholder="/spawn goblin 3" autocomplete="off"></label><button>Run</button></form>
+        <header class="admin-header">
+          <div><p class="admin-kicker">World tools</p><h2 id="admin-title">Admin commands</h2></div>
+          <button id="admin-close" type="button" aria-label="Close admin panel">×</button>
+        </header>
+        <div class="admin-sections">
+          <section class="admin-section">
+            <h3>Flight</h3>
+            <button id="admin-fly" type="button" aria-pressed="false">Flight: off</button>
+            <label class="admin-range" for="admin-speed"><span>Speed</span><output id="admin-speed-value">22</output>
+              <input id="admin-speed" type="range" min="4" max="100" value="22"></label>
+            <p>Space to rise · Shift to descend</p>
+          </section>
+          <section class="admin-section">
+            <h3>World time</h3>
+            <label class="admin-range" for="admin-time"><span>Time</span><output id="admin-time-value">12:00</output>
+              <input id="admin-time" type="range" min="0" max="24" step=".1" value="12"></label>
+            <button id="admin-freeze" type="button" aria-pressed="false">Freeze time</button>
+          </section>
+          <section class="admin-section">
+            <h3>Entities</h3>
+            <div class="admin-fields">
+              <label>Entity <select id="admin-entity"></select></label>
+              <label>Count <input id="admin-count" type="number" min="1" max="16" value="1"></label>
+            </div>
+            <div class="admin-actions"><button id="admin-spawn" class="admin-primary" type="button">Spawn</button>
+              <button id="admin-clear" type="button">Clear spawned</button></div>
+          </section>
+          <section class="admin-section">
+            <h3>Player</h3>
+            <button id="admin-heal" type="button">Restore health &amp; mana</button>
+          </section>
+        </div>
+        <form id="admin-command-form">
+          <label for="admin-command">Command</label>
+          <div><input id="admin-command" placeholder="/spawn goblin 3" autocomplete="off"><button type="submit">Run</button></div>
+        </form>
         <p id="admin-status" role="status">Press − to close. Commands include /fly, /speed, /time, /freeze, /spawn, /clear and /heal.</p>
       </div>
     </dialog>

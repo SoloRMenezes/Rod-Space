@@ -709,18 +709,37 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 #mouse-lock-hint{position:absolute;left:50%;top:60%;transform:translateX(-50%);
   color:#f5efdc;background:#20372d;border:1px solid #d7b26e;border-radius:5px;padding:10px 15px;cursor:pointer}
 
-#admin-panel{color:#f5efdc;background:#21342b;border:1px solid #aa925f;border-radius:6px;width:min(470px,94vw);padding:20px;box-shadow:0 12px 50px #101a16aa}
-#admin-panel::backdrop{background:#10201766}
-.admin-content{display:grid;gap:12px}
-.admin-content header,.admin-row,#admin-command-form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.admin-content header{justify-content:space-between}
-.admin-content h2{font:500 27px Georgia,serif;color:#e3c88a;margin:0}
-.admin-content p{font-size:12px;color:#d4c7a6;margin:0;line-height:1.5}
-.admin-content button,.admin-content select,.admin-content input:not([type=range]){font:inherit;color:inherit;background:#304739;border:1px solid #907c54;border-radius:4px;padding:7px 10px}
-.admin-content button:hover{background:#405643}
-.admin-content label{display:flex;align-items:center;gap:7px;font-size:13px}
-#admin-count{width:62px}#admin-command{width:185px}
-
+#admin-panel{box-sizing:border-box;color:#f5efdc;background:#21342b;border:1px solid #aa925f;border-radius:8px;
+  width:min(660px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:clamp(14px,3vw,24px);
+  overflow:auto;box-shadow:0 12px 50px #101a16aa}
+#admin-panel::backdrop{background:#10201788}
+.admin-content{display:grid;gap:14px}
+.admin-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-kicker{font:600 11px/1.3 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#d4bd86;margin:0 0 3px}
+.admin-content h2{font:500 clamp(23px,4vw,32px)/1.1 Georgia,serif;color:#e3c88a;margin:0}
+.admin-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.admin-section{min-width:0;display:grid;align-content:start;gap:9px;padding:12px;background:#192b23;border:1px solid #a68e6055;border-radius:5px}
+.admin-section h3{font:500 19px/1.2 Georgia,serif;color:#e3c88a;margin:0}
+.admin-content p:not(.admin-kicker){font-size:12px;color:#d4c7a6;margin:0;line-height:1.45}
+.admin-content button,.admin-content select,.admin-content input:not([type=range]){box-sizing:border-box;font:inherit;color:inherit;
+  background:#304739;border:1px solid #907c54;border-radius:4px;padding:7px 10px;min-width:0}
+.admin-content button{cursor:pointer;min-height:34px}
+.admin-content button:hover,.admin-content button[aria-pressed=true]{background:#405643;border-color:#e3c88a}
+.admin-content button:focus-visible,.admin-content input:focus-visible,.admin-content select:focus-visible{outline:2px solid #e3c88a;outline-offset:2px}
+#admin-close{font-size:23px;line-height:1;padding:3px;width:34px;flex:none}
+.admin-range{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;font-size:13px}
+.admin-range output{color:#e3c88a;font-variant-numeric:tabular-nums}
+.admin-range input{grid-column:1/-1;width:100%;margin:0;accent-color:#d6b977}
+.admin-fields,.admin-actions{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.admin-fields label{display:grid;gap:3px;font-size:13px;min-width:0}
+.admin-fields label:first-child{flex:1}
+#admin-count{width:62px}
+.admin-content .admin-primary{background:#e3c88a;color:#21342b;border-color:#e3c88a;font-weight:650}
+#admin-command-form{display:grid;gap:5px;border-top:1px solid #a68e6055;padding-top:12px;font-size:13px}
+#admin-command-form>div{display:flex;gap:8px}
+#admin-command{flex:1;width:0}
+@media(max-width:480px){.admin-sections{grid-template-columns:1fr}}
+@media(max-height:500px) and (orientation:landscape){#admin-panel{padding:10px 14px;max-height:calc(100dvh - 12px)}.admin-content{gap:8px}.admin-section{padding:8px;gap:5px}}
 #admin-hud{position:absolute;right:25px;top:185px;pointer-events:auto;color:#f5efdc;background:#21342bcc;border:1px solid #aa925f;border-radius:4px;padding:5px 10px;font-size:12px}
 #villager-dialog{color:#f5efdc;background:#21342b;border:1px solid #aa925f;border-radius:6px;width:min(420px,90vw);padding:22px;box-shadow:0 12px 50px #101a16aa}
 #villager-dialog::backdrop{background:#10201766}

@@ -1066,6 +1066,7 @@ function refreshAdmin() {
   $('admin-fly').textContent='Flight: '+(admin.flight?'on':'off');
   $('admin-fly').setAttribute('aria-pressed',String(admin.flight));
   $('admin-freeze').textContent=admin.frozen?'Resume time':'Freeze time';
+  $('admin-freeze').setAttribute('aria-pressed',String(admin.frozen));
   $('admin-speed').value=admin.speed;$('admin-speed-value').textContent=admin.speed;
   const hour=(dayPhase*24+6)%24;
   $('admin-time').value=hour;
