@@ -1,3 +1,4 @@
+import {simplifyTreeGeometry,treeDetailLevel} from './tree-lod.js';
 import {trunkFootprint,treeCollisionAt} from './tree-collision.js';
 import {createGrass,grassPalette} from './grass.js';
 import { buildGoblinCamp, goblinCamp, campModels } from './goblin-camp.js';
@@ -224,8 +225,11 @@ export async function makeWorld(scene) {
     }
     trunks[key]=trunkFootprint(points);
   }
+  const treeGeometries=new Set();
+  for(const key of ['treeA','treeB','treeC','treeD','treeE','treeF'])
+    for(const part of parts[key])treeGeometries.add(part.geometry);
   function emit(geometry,material,matrix) {
-    const e=matrix.elements,chunk=Math.floor(e[12]/160)+','+Math.floor(e[14]/160);
+    const e=matrix.elements,cell=treeGeometries.has(geometry)?80:160,chunk=Math.floor(e[12]/cell)+','+Math.floor(e[14]/cell);
     const id=geometry.uuid+':'+material.uuid+':'+chunk;
     if(!batches.has(id))batches.set(id,{geometry,material,matrices:[]});
     batches.get(id).matrices.push(matrix);
@@ -320,11 +324,24 @@ export async function makeWorld(scene) {
   }
   buildGoblinCamp(placeCamp,(x,z,r)=>collisions.push({x,z,r}),surfaceHeight);
   const occlusion=createCameraOcclusion(group);
+  const treeLods=[],simplified=new Map();
   for(const batch of batches.values()) {
     const instances=new THREE.InstancedMesh(batch.geometry,batch.material,batch.matrices.length);
     batch.matrices.forEach((m,i)=>instances.setMatrixAt(i,m));
     instances.castShadow=true; instances.receiveShadow=true; group.add(instances);
     occlusion.register(instances,batch.matrices);
+    if(treeGeometries.has(batch.geometry)) {
+      if(!simplified.has(batch.geometry))simplified.set(batch.geometry,[6,3].map(n=>simplifyTreeGeometry(batch.geometry,n)));
+      const levels=simplified.get(batch.geometry).map(geometry=>{
+        const mesh=new THREE.InstancedMesh(geometry,batch.material,batch.matrices.length);
+        batch.matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));
+        mesh.receiveShadow=true;mesh.castShadow=false;mesh.visible=false;
+        mesh.computeBoundingSphere();group.add(mesh);return mesh;
+      });
+      instances.computeBoundingSphere();
+      treeLods.push({levels:[instances,...levels],centre:instances.boundingSphere.center.clone(),
+        radius:instances.boundingSphere.radius,level:0});
+    }
   }
   // Small patches of meadow flowers use instancing.
   const flowers=new THREE.InstancedMesh(new THREE.OctahedronGeometry(1),standard(0xffffff),1500);
@@ -361,5 +378,15 @@ export async function makeWorld(scene) {
     return lakeRadius(x,z)>1.08 && height(x,z)<9 && !campClear(x,z) &&
       !nearRoad(x,z,2.1+4.9*smooth((r-115)/110)) && isClearAt(x,z);
   }});
-  return {collisions,group,floor,forestSites,isClearAt,updateGrass:grass.update,updateOcclusion:occlusion.update};
+  let lodTimer=0;
+  function updateLods(camera,dt) {
+    lodTimer-=dt;if(lodTimer>0)return;lodTimer=.25;
+    for(const item of treeLods) {
+      const distance=Math.max(0,camera.distanceTo(item.centre)-Math.min(30,item.radius*.4));
+      const level=treeDetailLevel(distance);
+      if(level===item.level)continue;
+      item.level=level;item.levels.forEach((mesh,i)=>{mesh.visible=i===level;});
+    }
+  }
+  return {collisions,group,floor,forestSites,isClearAt,updateLods,updateGrass:grass.update,updateOcclusion:occlusion.update};
 }

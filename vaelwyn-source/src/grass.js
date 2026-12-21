@@ -55,10 +55,20 @@ export function createGrass(parent,{surfaceHeight,canGrow,noise}){
   for(let x=-86;x<=86;x+=.78)for(let z=-91;z<=81;z+=.78)scatter(x,z,.78,true);
   for(let x=-260;x<=260;x+=1.35)for(let z=-265;z<=255;z+=1.35)scatter(x,z,1.35,false);
   const group=new THREE.Group();parent.add(group);
+  const patches=[];
   for(const items of chunks.values()){
     const patch=new THREE.InstancedMesh(geometry,material,items.length);
     items.forEach(([matrix,tint],i)=>{patch.setMatrixAt(i,matrix);patch.setColorAt(i,tint);});
-    patch.receiveShadow=true;group.add(patch);
+    patch.receiveShadow=true;patch.computeBoundingSphere();group.add(patch);patches.push(patch);
   }
-  return {update(time){wind.value=time;},dispose(){group.removeFromParent();geometry.dispose();material.dispose();atlas.dispose();}};
+  let lastCheck=-Infinity;
+  return {update(time,camera){wind.value=time;
+    if(camera && time-lastCheck>.3) {
+      lastCheck=time;
+      for(const patch of patches) {
+        const sphere=patch.boundingSphere;
+        patch.visible=camera.distanceTo(sphere.center)<95+sphere.radius;
+      }
+    }
+  },dispose(){group.removeFromParent();geometry.dispose();material.dispose();atlas.dispose();}};
 }

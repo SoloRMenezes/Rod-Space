@@ -198,6 +198,7 @@
             <label class="admin-range" for="admin-time"><span>Time</span><output id="admin-time-value">12:00</output>
               <input id="admin-time" type="range" min="0" max="24" step=".1" value="12"></label>
             <button id="admin-freeze" type="button" aria-pressed="false">Freeze time</button>
+            <button id="admin-fog" type="button" aria-pressed="true">Fog: on</button>
           </section>
           <section class="admin-section">
             <h3>Entities</h3>
@@ -217,7 +218,7 @@
           <label for="admin-command">Command</label>
           <div><input id="admin-command" placeholder="/spawn goblin 3" autocomplete="off"><button type="submit">Run</button></div>
         </form>
-        <p id="admin-status" role="status">Press − to close. Commands include /fly, /speed, /time, /freeze, /spawn, /clear and /heal.</p>
+        <p id="admin-status" role="status">Press − to close. Commands include /fly, /speed, /time, /freeze, /fog, /spawn, /clear and /heal.</p>
       </div>
     </dialog>
     <dialog id="customizer" aria-labelledby="customizer-title">

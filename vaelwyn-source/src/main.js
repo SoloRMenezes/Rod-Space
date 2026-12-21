@@ -51,7 +51,7 @@ const dayAmbient=new THREE.Color(0xd7edff),nightAmbient=new THREE.Color(0x9eb7e8
 const dayGround=new THREE.Color(0xb6a481),nightGround=new THREE.Color(0x555e7d);
 scene.background=dayHorizon.clone();
 scene.fog=new THREE.FogExp2(dayHorizon.clone(),.0026);
-const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.08,650);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.08,2200);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(innerWidth,innerHeight,false);
@@ -73,6 +73,7 @@ scene.add(sun,sun.target);
 const sunDirection=new THREE.Vector3(),lightDirection=new THREE.Vector3(),skyColor=new THREE.Color();
 const sunsetHorizon=new THREE.Color(0xf2a36e);
 const sky=createSky();
+sky.renderOrder=-1000;sky.material.depthTest=false;
 scene.add(sky);
 const cycleSeconds=20*60;
 let dayPhase=.25,wasNight=false;
@@ -86,7 +87,8 @@ function updateSky(focus) {
   skyColor.copy(nightHorizon).lerp(sunsetHorizon,sunset).lerp(dayHorizon,fullDay);
   sky.material.uniforms.sunDir.value.copy(sunDirection);
   sky.material.uniforms.time.value=clock.elapsedTime;
-  scene.fog.color.copy(skyColor);scene.background.copy(skyColor);
+  scene.fog.color.copy(skyColor);
+  scene.background.copy(skyColor);
   ambient.intensity=.38+day*1.72;
   ambient.color.copy(nightAmbient).lerp(dayAmbient,day);
   ambient.groundColor.copy(nightGround).lerp(dayGround,day);
@@ -108,7 +110,7 @@ let world, player, skeletonAsset, campEffects;
 const encounterAssets={},eliteCooldowns=new Map();
 let encounterTime=0,lastRegion=null,eliteTimer=2;
 let playing=false, paused=false, ready=false, firstPerson=false;
-const admin={open:false,flight:false,speed:22,frozen:false};
+const admin={open:false,flight:false,speed:22,frozen:false,fog:true};
 let mouseLocked=false,unlockIntent=false,lockPending=false;
 const nativeMouse=window.webkit?.messageHandlers?.vaelwynMouse;
 function nativeMouseMessage(message) { nativeMouse?.postMessage(message); }
@@ -869,7 +871,7 @@ function resume() {
   if(firstPerson)requestMouse();
 }
 function quitToMenu() {
-  save();paused=false;playing=false;keys.clear();admin.flight=false;admin.frozen=false;
+  save();paused=false;playing=false;keys.clear();admin.flight=false;admin.frozen=false;admin.fog=true;
   jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);
   $('pause-screen').hidden=true;$('hud').hidden=true;$('menu').hidden=false;
   setLabel($('play'),'Play');player.visible=false;
@@ -1071,6 +1073,8 @@ function refreshAdmin() {
   $('admin-fly').setAttribute('aria-pressed',String(admin.flight));
   $('admin-freeze').textContent=admin.frozen?'Resume time':'Freeze time';
   $('admin-freeze').setAttribute('aria-pressed',String(admin.frozen));
+  $('admin-fog').textContent='Fog: '+(admin.fog?'on':'off');
+  $('admin-fog').setAttribute('aria-pressed',String(admin.fog));
   $('admin-speed').value=admin.speed;$('admin-speed-value').textContent=admin.speed;
   const hour=(dayPhase*24+6)%24;
   $('admin-time').value=hour;
@@ -1095,6 +1099,7 @@ function runAdmin(command) {
     } else if(c.name==='speed')admin.speed=c.value;
     else if(c.name==='time')dayPhase=((c.value-6)/24%1+1)%1;
     else if(c.name==='freeze')admin.frozen=!admin.frozen;
+    else if(c.name==='fog')admin.fog=!admin.fog;
     else if(c.name==='heal'){health=100;mana=100;deathTime=null;}
     else if(c.name==='clear') {
       for(let i=hostiles.length-1;i>=0;i--)if(hostiles[i].adminSpawn) {
@@ -1130,6 +1135,7 @@ $('admin-close').onclick=toggleAdmin;
 adminDialog.addEventListener('cancel',e=>{e.preventDefault();toggleAdmin();});
 $('admin-fly').onclick=()=>runAdmin('fly');
 $('admin-freeze').onclick=()=>runAdmin('freeze');
+$('admin-fog').onclick=()=>runAdmin('fog');
 $('admin-clear').onclick=()=>runAdmin('clear');
 $('admin-heal').onclick=()=>runAdmin('heal');
 $('admin-speed').oninput=e=>runAdmin('speed '+e.target.value);
@@ -1486,12 +1492,17 @@ function frame() {
   customizer.render(dt,!playing && !$("menu").hidden);
   if(player && !playing)player.visible=false;
   updateCamera(dt);
+  if(world)world.updateLods(camera.position,dt);
   if(world)world.updateOcclusion(occlusionPosition.set(position.x,groundY(position.x,position.z),position.z),playing && !firstPerson,camera.position);
   campEffects?.(clock.elapsedTime,position);
   sky.position.copy(camera.position);
   const focus=playing?position:new THREE.Vector3(0,0,0);
+  // Keep the ground-level far plane tight while allowing aerial views across the world.
+  const far=admin.fog?THREE.MathUtils.lerp(720,2200,THREE.MathUtils.smoothstep(camera.position.y,65,250)):2200;
+  if(Math.abs(camera.far-far)>20){camera.far=far;camera.updateProjectionMatrix();}
+  scene.fog.density=admin.fog?THREE.MathUtils.lerp(.0026,.00055,THREE.MathUtils.smoothstep(camera.position.y,65,250)):0;
   updateSky(focus);
-  world?.updateGrass(clock.elapsedTime);
+  world?.updateGrass(clock.elapsedTime,camera.position);
   renderer.render(scene,camera);
 }
 async function init() {
