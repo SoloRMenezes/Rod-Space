@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-ZF92lgJN.js",
+        "path": "vaelwyn-mini/assets/appearance-df0cJVSm.js",
         "bytes": 626716,
-        "sha256": "6a106e6c6a1a8e36cba443cf8e515349ef1db2026246f26b3ea2a03a96818462"
+        "sha256": "f9e04261418f8fab0f51215a6fe16482ac9b943fe6f8f80e680e5be9dbd66944"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16500,14 +16500,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-Bxv9RbHG.css",
-        "bytes": 68466,
-        "sha256": "66d90521ffc9cf69159ad139cf6193032807fd703e69724e3febf40cd3fe8650"
+        "path": "vaelwyn-mini/assets/game-DbBOTBL6.js",
+        "bytes": 148013,
+        "sha256": "40de250c366cd589199a6b4a6e2ee74255163550fccfa9f018ef158b5ae1d6d1"
       },
       {
-        "path": "vaelwyn-mini/assets/game-D_tStD1g.js",
-        "bytes": 145113,
-        "sha256": "7c8e589a4b8f7743a7bada4650c668397bad40b818bbc4817449888bb364cbac"
+        "path": "vaelwyn-mini/assets/game-PD2gpy0l.css",
+        "bytes": 68881,
+        "sha256": "0d3db457d91d4bd4298c5f8c9969d82dd3905358b5cd7d882e012355be5b318e"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17030,9 +17030,74 @@ self.OFFLINE_CATALOG = {
         "sha256": "403c67294a6b5aded15d60a8f68e5ee41d36fce1d1bc1f81f2f37df9a38e6945"
       },
       {
+        "path": "vaelwyn-mini/game-assets/CREDITS.md",
+        "bytes": 485,
+        "sha256": "4da048f50ebb10793c8a9b88fc0810924d15b7ae0d77159f9ce6d1177384f23d"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/audio/combat.ogg",
+        "bytes": 965794,
+        "sha256": "949c801358f5dc5a940ad96e810d5496256adc4a446ad559d2cd3ae7ec002982"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/audio/explore.ogg",
+        "bytes": 870485,
+        "sha256": "138aabe5a98aa475876e6b90b0b1a3088fbb89c5fb6144182d8122e34f333efc"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/licenses/music.txt",
+        "bytes": 1508,
+        "sha256": "cfa288cbcea669331fcf9498b62c68a38d79ee43159dfa75ce0de892391e7bdf"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/licenses/vfx.txt",
+        "bytes": 566,
+        "sha256": "6a8ab7a1fa6473cf5f1c6e0f48cab1cbcf3110915af1016f28234b43522482eb"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/vfx/arcane-portal-ring.png",
+        "bytes": 10609,
+        "sha256": "201978761f55e991d57bae78afe0382ce7cbdfd6e7aa935f247e192c50099082"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/vfx/campfire-flame.png",
+        "bytes": 6738,
+        "sha256": "6154825cbff7e44e6e2d09640db703442f645850f39cc970962e93d7234a5f1e"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/vfx/fireball-blast.png",
+        "bytes": 10715,
+        "sha256": "92cc59b867e5e3503b3dd057f1d22a1df36c9a0cfdd6da9a36a8dd3a0f4b589c"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/vfx/frost-shatter.png",
+        "bytes": 9681,
+        "sha256": "65a425af077557059767de770ddbd764f8df3857999e35ee8cc5a418d4178f15"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/vfx/healing-aura.png",
+        "bytes": 13692,
+        "sha256": "4af053bed2ddc97999de9ab720a407871c3c2a05349b208139ac0f584e35fb9e"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/vfx/impact-hitstop-burst.png",
+        "bytes": 6210,
+        "sha256": "193dcad9e3aaf9c5794cf0d26ce7c0bc3a523b8a62766ac225ba5e75f78ee019"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/vfx/plasma-nova.png",
+        "bytes": 10368,
+        "sha256": "bfdd6d7e3e3394544863916997675c8d2c67cc4ab4b18bece98b3b0f0468dc7a"
+      },
+      {
+        "path": "vaelwyn-mini/game-assets/vfx/smoke-bomb-puff.png",
+        "bytes": 7583,
+        "sha256": "82bc52d9fb1769a288cd617ae813647fa055bf633b198e3cbb596ab833c04886"
+      },
+      {
         "path": "vaelwyn-mini/index.html",
         "bytes": 17650,
-        "sha256": "cb7e139a55b8410d368b8b8242ce7abb4eecaf1838f110b0f329dad6f6744223"
+        "sha256": "9e985e550ea5730160fada04ba70ebe2d9f6af041396403435c202d9d081606e"
       },
       {
         "path": "vaelwyn-mini/packs/godot-skies/README.md",
@@ -22910,7 +22975,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 127320501,
-    "version": "9f8dfd14f324434f"
+    "bytes": 129238250,
+    "version": "0749811e593688c0"
   }
 };

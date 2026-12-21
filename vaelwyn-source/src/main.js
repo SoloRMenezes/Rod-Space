@@ -16,6 +16,7 @@ import { outfitPath, animationPath, headPath } from './kaykit-packs.js';
 import { gameplayClip, animationPlayback } from './animation-options.js';
 import * as THREE from 'three';
 import { createSky } from './sky.js';
+import { createGameMusic } from './game-music.js';
 import { createDashEffects } from './dash-fx.js';
 import { turnTowards, dodgeDirection, facingForMovement } from './character-facing.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -37,6 +38,9 @@ import { composeAppearance, outfits } from './appearance.js';
 import { worldLimit, regionAt, regions, commonModels } from './encounters.js';
 
 const $=id=>document.getElementById(id);
+const gameMusic=createGameMusic();
+document.addEventListener('pointerdown',gameMusic.unlock,{capture:true});
+document.addEventListener('keydown',gameMusic.unlock,{capture:true});
 const scene=new THREE.Scene();
 const dayHorizon=new THREE.Color(0xc3deea),nightHorizon=new THREE.Color(0x263957);
 const warmLight=new THREE.Color(0xffc187),dayLight=new THREE.Color(0xffe6bc),moonLight=new THREE.Color(0x99b9ff);
@@ -727,6 +731,7 @@ function castSpell(name) {
   if(mana<spellCosts[name]){toast('Not enough mana.');return;}
   mana-=spellCosts[name];castTime=name==='blink' ? .3 : .65;
   cooldowns[name]=spellCooldowns[name];
+  spellEffects.castVisual(name,position);
   if(['fireball','frost','wind'].includes(name)){
     const aim=getBlinkAim();
     if(aim){
@@ -1431,6 +1436,8 @@ function frame() {
   requestAnimationFrame(frame);
   if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
+  gameMusic.update(dt,playing&&!paused&&!entry&&!inventory.open&&!grimoire.open&&!worldMap.open&&!admin.open&&!talkingNpc,
+    hostiles.some(h=>h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<22));
   updateEntry(performance.now());
   if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !worldMap.open && !admin.open && !talkingNpc && (!firstPerson || mouseLocked || touchControls.enabled)) {
     if(!admin.frozen)dayPhase=(dayPhase+realDt/cycleSeconds)%1;

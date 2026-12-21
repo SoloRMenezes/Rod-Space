@@ -1,12 +1,40 @@
 import * as THREE from 'three';
 
-export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal}) {
-  const effects=[],zones=[];
+export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,loadTexture=null}) {
+  const effects=[],zones=[],textures=new Map();
+  const frames={'campfire-flame':12,'fireball-blast':12,'frost-shatter':12,'healing-aura':16,
+    'arcane-portal-ring':12,'plasma-nova':12,'smoke-bomb-puff':14};
+  function sprite(name,size){
+    if(!textures.has(name)){
+      const url=`${import.meta.env?.BASE_URL??'./'}game-assets/vfx/${name}.png`;
+      const tex=loadTexture?loadTexture(url):new THREE.TextureLoader().load(url);
+      tex.magFilter=THREE.NearestFilter;textures.set(name,tex);
+    }
+    const map=textures.get(name).clone();
+    map.repeat.set(1/frames[name],1);map.offset.x=0;map.needsUpdate=true;
+    const m=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false}));
+    m.scale.set(size,size,1);m.userData.frames=frames[name];return m;
+  }
+  function animateSprite(m,t){
+    const frame=Math.min(m.userData.frames-1,Math.floor(t*m.userData.frames));
+    m.material.map.offset.x=frame/m.userData.frames;
+  }
+  function visual(name,p,size,life){
+    const m=add(sprite(name,size));m.name=name;m.position.copy(p);
+    effects.push({type:'visual',m,life,max:life,size});return m;
+  }
   function mesh(geometry,color,wireframe=false){
     return new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.85,wireframe,depthWrite:false}));
   }
   function add(m){scene.add(m);return m;}
-  function dispose(m){scene.remove(m);m.geometry.dispose();m.material.dispose();}
+  function dispose(m){
+    m.removeFromParent();
+    m.traverse(o=>{
+      if(!o.isSprite)o.geometry?.dispose();
+      if(o.isSprite)o.material.map?.dispose();
+      o.material?.dispose();
+    });
+  }
   function burst(p,color,radius=3){
     const m=add(mesh(new THREE.TorusGeometry(1,.035,6,40),color));
     m.rotation.x=Math.PI/2;m.position.copy(p);m.position.y=groundY(p.x,p.z)+.18;
@@ -14,12 +42,14 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal})
   }
   function projectile(id,p,direction){
     const color=id==='fireball'?0xff7838:0x9deaff;
-    const m=add(mesh(id==='fireball'?new THREE.IcosahedronGeometry(.34,1):new THREE.OctahedronGeometry(.23),color));
+    const m=add(mesh(id==='fireball'?new THREE.IcosahedronGeometry(.16,1):new THREE.OctahedronGeometry(.23),color));
     m.position.copy(p);m.position.y+=1.05;
-    const dir=direction.clone();dir.y=0;if(dir.lengthSq()<.01){dispose(m);return false;}dir.normalize();
+    const dir=direction.clone();if(dir.lengthSq()<.01){dispose(m);return false;}dir.normalize();
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
     if(id==='frost')m.scale.set(.65,3,.65);
-    effects.push({type:id,m,dir,life:id==='fireball'?1.1:1.3});return true;
+    const flame=sprite(id==='fireball'?'campfire-flame':'frost-shatter',id==='fireball'?1.5:.85);
+    m.add(flame);
+    effects.push({type:id,m,dir,life:id==='fireball'?1.1:1.3,age:0,trail:0,flame});return true;
   }
   function wind(p,direction){
     const dir=direction.clone();dir.y=0;dir.normalize();
@@ -38,7 +68,7 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal})
   }
   function zone(id,p){
     const old=zones.find(z=>z.id===id);
-    if(old){dispose(old.m);zones.splice(zones.indexOf(old),1);}
+    if(old){dispose(old.m);dispose(old.ticks);zones.splice(zones.indexOf(old),1);}
     const radius=id==='grove'?5:4,color=id==='grove'?0x86ef91:0x82cfff;
     const m=add(mesh(new THREE.RingGeometry(radius-.09,radius,64),color));
     m.rotation.x=-Math.PI/2;m.position.set(p.x,groundY(p.x,p.z)+.15,p.z);
@@ -53,30 +83,52 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal})
       if(e.type==='burst'){
         const t=1-Math.max(0,e.life)/e.max,s=.15+t*e.radius;
         e.m.scale.set(s,s,s);e.m.material.opacity=.85*(1-t);
+      } else if(e.type==='ember'){
+        const t=Math.max(0,e.life)/e.max;e.m.scale.setScalar(t);e.m.material.opacity=t;
+      } else if(e.type==='visual'){
+        const t=1-Math.max(0,e.life)/e.max;
+        animateSprite(e.m,t);e.m.material.opacity=1-t*.6;
+        e.m.scale.setScalar(e.size*(.75+t*.5));
       } else {
-        const old=e.m.position.clone(),step=Math.min(dt,.05)*(e.type==='fireball'?22:30);
-        e.m.position.addScaledVector(e.dir,step);
-        const p=e.m.position;
-        let target=null,best=Infinity;
-        for(const h of getHostiles()){
-          const q=h.root.position,dx=p.x-old.x,dz=p.z-old.z;
-          const t=Math.max(0,Math.min(1,((q.x-old.x)*dx+(q.z-old.z)*dz)/(step*step)));
-          const d=Math.hypot(q.x-old.x-t*dx,q.z-old.z-t*dz);
-          if(d<1.05&&t<best){target=h;best=t;}
+        const speed=e.type==='fireball'?22:30;
+        const travel=Math.min(dt,Math.max(0,e.life+dt))*speed;
+        const steps=Math.max(1,Math.ceil(travel/.3));
+        let target=null,blocked=false;
+        for(let step=0;step<steps;step++){
+          e.m.position.addScaledVector(e.dir,travel/steps);
+          const p=e.m.position;
+          blocked=!canMove(p.x,p.z)||p.y<=groundY(p.x,p.z)+.1;
+          if(blocked)break;
+          target=getHostiles().find(h=>{
+            const q=h.root.position;
+            return Math.hypot(q.x-p.x,q.z-p.z)<1.05&&p.y>q.y-.1&&p.y<q.y+2.3;
+          });
+          if(target)break;
         }
-        const blocked=!canMove(p.x,p.z);
-        if(target||blocked||e.life<=0){
+        e.age+=dt;e.trail-=dt;
+        animateSprite(e.flame,(e.age*12)%1);
+        if(e.type==='fireball'&&e.trail<=0&&e.life>0){
+          e.trail=.045;
+          const m=add(mesh(new THREE.IcosahedronGeometry(.09,0),0xff963b));
+          m.position.copy(e.m.position);
+          effects.push({type:'ember',m,life:.22,max:.22});
+        }
+        if(target||blocked){
+          const p=e.m.position.clone();
           if(e.type==='fireball'){
             for(const h of [...getHostiles()]){
-              const q=h.root.position,d=Math.hypot(q.x-p.x,q.z-p.z);
-              if(h===target||d<3.3)hit(h,h===target?38:18);
+              const q=h.root.position;
+              if(h===target||Math.hypot(q.x-p.x,q.z-p.z)<3.3)hit(h,h===target?38:18);
             }
-            burst(p,0xff7838,3.3);
+            visual('fireball-blast',p,3.8,.48);burst(p,0xff7838,2.4);
           } else {
             if(target){target.slowTime=Math.max(target.slowTime||0,4);hit(target,20);}
-            burst(p,0x9deaff,1.8);
+            visual('frost-shatter',p,2,.4);burst(p,0x9deaff,1.8);
           }
           e.life=0;
+        } else if(e.life<=0){
+          // A spent projectile extinguishes without dealing splash damage.
+          if(e.type==='fireball')visual('smoke-bomb-puff',e.m.position.clone(),1.1,.38);
         }
       }
       if(e.life<=0){dispose(e.m);effects.splice(i,1);}
@@ -88,6 +140,14 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal})
     }
   }
   let getPlayer=()=>({x:Infinity,z:Infinity});
-  return {projectile,wind,zone,inside,update,setPlayerGetter(fn){getPlayer=fn;},
-    clear(){for(const e of effects)dispose(e.m);effects.length=0;for(const z of zones){dispose(z.m);dispose(z.ticks);}zones.length=0;}};
+  function castVisual(id,p){
+    const art={pulse:'plasma-nova',heal:'healing-aura',blink:'arcane-portal-ring',
+      barrier:'arcane-portal-ring',lantern:'campfire-flame',grove:'healing-aura',
+      ward:'arcane-portal-ring',wind:'smoke-bomb-puff'}[id];
+    if(!art)return;
+    const q=p.clone();q.y+=1;
+    visual(art,q,id==='pulse'||id==='grove'||id==='ward'?3.2:1.8,.65);
+  }
+  return {projectile,wind,zone,inside,update,castVisual,setPlayerGetter(fn){getPlayer=fn;},
+    clear(){for(const e of effects)dispose(e.m);effects.length=0;for(const z of zones){dispose(z.m);dispose(z.ticks);}zones.length=0;},dispose(){for(const t of textures.values())t.dispose();}};
 }

@@ -22,7 +22,7 @@ test('projectiles hit, frost slows and zones expire',()=>{
   const scene=new THREE.Scene(),h={root:{position:new THREE.Vector3(0,0,-3)}};
   let damage=0,healing=0;
   const fx=createSpellEffects(scene,{groundY:()=>0,canMove:()=>true,getHostiles:()=>[h],
-    hit:(_,n)=>damage+=n,heal:n=>healing+=n});
+    hit:(_,n)=>damage+=n,heal:n=>healing+=n,loadTexture:()=>new THREE.Texture()});
   const p=new THREE.Vector3(),dir=new THREE.Vector3(0,0,-1);
   fx.setPlayerGetter(()=>p);
   fx.projectile('frost',p,dir);

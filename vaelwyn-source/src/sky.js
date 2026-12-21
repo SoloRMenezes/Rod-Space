@@ -39,7 +39,7 @@ export function createSky() {
         float blend = sunDir.y;
         float cloudValue = 0.0;
         if (t >= 0.0) {
-          vec3 wind = vec3(0.5, 0.0, 0.5) * time * 0.1;
+          vec3 wind = vec3(0.5, 0.0, 0.5) * time * 0.008;
           vec3 tiling = vec3(1.0) * 0.2;
           vec3 pos1 = eye * t * tiling + wind;
           vec3 pos2 = eye * t * tiling + wind * 0.5;

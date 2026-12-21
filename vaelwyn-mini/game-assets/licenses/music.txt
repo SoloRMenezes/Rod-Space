@@ -1,0 +1,11 @@
+Adaptive Forest RPG Music Pack — Exploration & Combat (Komorebi) — Usage License
+Copyright (c) 2026 Usagi Star Studio (https://usagi-star-studio.itch.io/)
+
+[English]
+Use and adapt the included audio and integration scripts in any number of personal or commercial games, trailers, videos and livestreams. You may distribute and sell projects incorporating them. Credit to Usagi Star Studio is optional. No standalone redistribution, resale or inclusion in asset packs. Do not register these assets with Content ID or similar systems. We do not register this music with Content ID. Third-party claims cannot be ruled out.
+
+[日本語]
+同梱の音声・実装スクリプトは、個人・商用を問わずゲーム、予告編、動画、配信で利用・改変でき、組み込んだ作品の公開・販売が可能です。作品数に制限はなく、クレジットは任意です。素材単体の再配布、再販、アセット集への収録、Content ID等への登録は禁止します。当方は本楽曲をContent IDに登録しません。第三者による申し立てを完全には防げません。
+
+Generative AI assisted with musical notes and arrangements, programming, visual layout and text. We rendered MIDI offline through FluidSynth using MuseScore_General (MIT), with Python DSP. Artwork was drawn in code. No generative audio model or image generator was used.
+音符・編曲・コード・画面構成・文書に生成AIを使用。生成オーディオAI不使用。

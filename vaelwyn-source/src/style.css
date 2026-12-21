@@ -1080,3 +1080,9 @@ button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:b
   .touch-device #grimoire .spell-equip{margin-top:4px}
   .touch-device #grimoire .spell-slots button{padding:3px 4px;font-size:10px}
 }
+
+/* Keep the equipped spells together above the play area. */
+#hud .abilities{left:max(22px,env(safe-area-inset-left));right:auto;top:max(24px,env(safe-area-inset-top));
+  bottom:auto;transform:none;display:flex;flex-flow:row nowrap;justify-content:flex-start;max-width:none;gap:7px;max-height:none}
+.touch-device #hud .abilities{left:max(12px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));gap:3px}
+@media(max-height:500px){.touch-device #hud .abilities{gap:3px}}

@@ -1,0 +1,6 @@
+CC0 1.0 Universal — Public Domain Dedication
+=============================================
+
+All pixel-art VFX sprites, PNG sprite sheets, animated GIF previews, JSON atlases, and Godot 4 .tres resource files included in RPG Combat & Spell Pixel VFX Pack by TESTUDIO are dedicated to the public domain under CC0 1.0 Universal.
+
+You may copy, modify, distribute, and use these assets freely in unlimited personal and commercial games, videos, streams, and apps without asking permission or giving attribution (though linking back to TESTUDIO is always appreciated!).
