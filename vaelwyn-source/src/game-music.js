@@ -15,7 +15,7 @@ export function createGameMusic(){
   }
   function update(dt,enabled,combat){
     const wasPlaying=playing;
-    playing=enabled&&!document.hidden;
+    playing=enabled;
     if(!unlocked)return;
     if(playing&&!wasPlaying)start();
     level+=Math.max(-dt*1.5,Math.min(dt*1.5,(playing?1:0)-level));

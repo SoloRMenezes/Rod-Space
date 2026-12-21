@@ -1447,7 +1447,7 @@ function frame() {
   requestAnimationFrame(frame);
   if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
-  gameMusic.update(dt,playing&&!paused&&!entry&&!inventory.open&&!grimoire.open&&!worldMap.open&&!admin.open&&!talkingNpc,
+  gameMusic.update(dt,playing,
     hostiles.some(h=>h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<22));
   updateEntry(performance.now());
   if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !worldMap.open && !admin.open && !talkingNpc && (!firstPerson || mouseLocked || touchControls.enabled)) {

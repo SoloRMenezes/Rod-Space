@@ -27,3 +27,16 @@ test('music volume scales both tracks independently of crossfade',()=>{
   assert.equal(tracks[0].volume,0);assert.equal(tracks[1].volume,0);
   delete globalThis.Audio;delete globalThis.document;
 });
+
+test('music keeps playing while the game session is open and fades on return to menu',()=>{
+  const tracks=[];
+  globalThis.Audio=class {constructor(){this.paused=true;tracks.push(this);} play(){this.paused=false;return Promise.resolve();} pause(){this.paused=true;}};
+  const music=createGameMusic();music.unlock();
+  for(let i=0;i<20;i++)music.update(.1,true,false);
+  assert.ok(tracks.every(t=>!t.paused));
+  for(let i=0;i<20;i++)music.update(.1,true,true);
+  assert.ok(tracks.every(t=>!t.paused));
+  for(let i=0;i<20;i++)music.update(.1,false,false);
+  assert.ok(tracks.every(t=>t.paused));
+  delete globalThis.Audio;
+});
