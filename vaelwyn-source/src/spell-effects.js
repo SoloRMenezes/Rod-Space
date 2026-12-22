@@ -1,7 +1,9 @@
 import * as THREE from 'three';
+import { createBinbunSpells } from './binbun-spells.js';
 
 export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,loadTexture=null}) {
   const effects=[],zones=[],textures=new Map();
+  const binbun=createBinbunSpells(loadTexture);
   const frames={'campfire-flame':12,'fireball-blast':12,'frost-shatter':12,'healing-aura':16,
     'arcane-portal-ring':12,'plasma-nova':12,'smoke-bomb-puff':14};
   function sprite(name,size){
@@ -28,6 +30,7 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
   }
   function add(m){scene.add(m);return m;}
   function dispose(m){
+    if(m.userData.binbun){binbun.release(m);return;}
     m.removeFromParent();
     m.traverse(o=>{
       if(!o.isSprite)o.geometry?.dispose();
@@ -41,15 +44,17 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
     effects.push({type:'burst',m,life:.55,max:.55,radius});
   }
   function projectile(id,p,direction){
-    const color=id==='fireball'?0xff7838:0x9deaff;
-    const m=add(mesh(id==='fireball'?new THREE.IcosahedronGeometry(.16,1):new THREE.OctahedronGeometry(.23),color));
-    m.position.copy(p);m.position.y+=1.05;
-    const dir=direction.clone();if(dir.lengthSq()<.01){dispose(m);return false;}dir.normalize();
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
-    if(id==='frost')m.scale.set(.65,3,.65);
-    const flame=sprite(id==='fireball'?'campfire-flame':'frost-shatter',id==='fireball'?1.5:.85);
-    m.add(flame);
-    effects.push({type:id,m,dir,life:id==='fireball'?1.1:1.3,age:0,trail:0,flame});return true;
+    const dir=direction.clone();if(dir.lengthSq()<.01)return false;dir.normalize();
+    const m=id==='fireball'?binbun.fireball():binbun.javelin();
+    m.userData.binbun=true;add(m);m.position.copy(p);m.position.y+=1.05;
+    if(id==='frost'){
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);m.scale.setScalar(.52);
+    } else m.scale.setScalar(.8);
+    effects.push({type:id,m,dir,life:id==='fireball'?1.1:1.3,age:0});return true;
+  }
+  function binImpact(p,fire){
+    const m=binbun.impact(fire);m.userData.binbun=true;add(m);m.position.copy(p);
+    effects.push({type:'binimpact',m,life:fire?.48:.42,max:fire?.48:.42});
   }
   function wind(p,direction){
     const dir=direction.clone();dir.y=0;dir.normalize();
@@ -78,6 +83,7 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
   }
   function inside(id,p){return zones.some(z=>z.id===id&&Math.hypot(p.x-z.m.position.x,p.z-z.m.position.z)<=z.radius);}
   function update(dt){
+    binbun.tick(dt);
     for(let i=effects.length-1;i>=0;i--){
       const e=effects[i];e.life-=dt;
       if(e.type==='burst'){
@@ -85,6 +91,10 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
         e.m.scale.set(s,s,s);e.m.material.opacity=.85*(1-t);
       } else if(e.type==='ember'){
         const t=Math.max(0,e.life)/e.max;e.m.scale.setScalar(t);e.m.material.opacity=t;
+      } else if(e.type==='binimpact'){
+        const t=1-Math.max(0,e.life)/e.max;
+        e.m.scale.setScalar((.6+Math.sin(t*Math.PI*.7)*1.5)*(1-t*.88));
+        binbun.animate(e.m,t);
       } else if(e.type==='visual'){
         const t=1-Math.max(0,e.life)/e.max;
         animateSprite(e.m,t);e.m.material.opacity=1-t*.6;
@@ -105,14 +115,7 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
           });
           if(target)break;
         }
-        e.age+=dt;e.trail-=dt;
-        animateSprite(e.flame,(e.age*12)%1);
-        if(e.type==='fireball'&&e.trail<=0&&e.life>0){
-          e.trail=.045;
-          const m=add(mesh(new THREE.IcosahedronGeometry(.09,0),0xff963b));
-          m.position.copy(e.m.position);
-          effects.push({type:'ember',m,life:.22,max:.22});
-        }
+        e.age+=dt;binbun.animate(e.m,e.age);
         if(target||blocked){
           const p=e.m.position.clone();
           if(e.type==='fireball'){
@@ -120,15 +123,15 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
               const q=h.root.position;
               if(h===target||Math.hypot(q.x-p.x,q.z-p.z)<3.3)hit(h,h===target?38:18);
             }
-            visual('fireball-blast',p,3.8,.48);burst(p,0xff7838,2.4);
+            binImpact(p,true);burst(p,0xff7838,2.4);
           } else {
             if(target){target.slowTime=Math.max(target.slowTime||0,4);hit(target,20);}
-            visual('frost-shatter',p,2,.4);burst(p,0x9deaff,1.8);
+            binImpact(p,false);burst(p,0x9deaff,1.8);
           }
           e.life=0;
         } else if(e.life<=0){
           // A spent projectile extinguishes without dealing splash damage.
-          if(e.type==='fireball')visual('smoke-bomb-puff',e.m.position.clone(),1.1,.38);
+          if(e.type==='fireball')binImpact(e.m.position.clone(),true);
         }
       }
       if(e.life<=0){dispose(e.m);effects.splice(i,1);}
@@ -149,5 +152,5 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
     visual(art,q,id==='pulse'||id==='grove'||id==='ward'?3.2:1.8,.65);
   }
   return {projectile,wind,zone,inside,update,castVisual,setPlayerGetter(fn){getPlayer=fn;},
-    clear(){for(const e of effects)dispose(e.m);effects.length=0;for(const z of zones){dispose(z.m);dispose(z.ticks);}zones.length=0;},dispose(){for(const t of textures.values())t.dispose();}};
+    clear(){for(const e of effects)dispose(e.m);effects.length=0;for(const z of zones){dispose(z.m);dispose(z.ticks);}zones.length=0;},dispose(){for(const t of textures.values())t.dispose();binbun.dispose();}};
 }
