@@ -82,12 +82,14 @@ export const hollowmereHomes=[
   }
 ];
 
-// Residential lanes on the west and south sides of the village.
+// Residential plots sit beside the saved road cells, with entrances facing the road.
 hollowmereHomes.push(...[
-  ['homeA',-22,-9,5.75],['homeB',-19,-18,5.9],
-  ['homeA',-10,-23,5.7],['homeB',-22,12,5.9],
-  ['homeA',-13,21,5.7],['homeB',5,23,5.9],
-  ['homeA',-23,23,5.7],['homeB',15,26,5.9]
-].map(([key,x,z,height])=>({
-  key,x,z,height,rotation:Math.atan2(-x,-z),radius:3.12
-})));
+  ['homeA',-22.143,-9.286,5.75,0],
+  ['homeB',-5.714,-20.714,5.9,1.5708],
+  ['homeA',-5.714,-27.857,5.7,1.5708],
+  ['homeB',-25.714,5,5.9,-2.7611],
+  ['homeA',-5.714,22.143,5.7,1.5708],
+  ['homeB',5,22.857,5.9,-1.5708],
+  ['homeA',-5.714,29.286,5.7,1.5708],
+  ['homeB',15.714,25.714,5.9,2.3562]
+].map(([key,x,z,height,rotation])=>({key,x,z,height,rotation,radius:3.12})));

@@ -50,3 +50,23 @@ test('new homes occupy clear, level ground away from paths and the lake',async()
       assert.ok(Math.hypot(home.x-other.x,home.z-other.z)>home.radius+other.radius);
   }
 });
+
+test('residential entrances face a nearby road edge',async()=>{
+  const {hollowmereHomes}=await import('../src/hollowmere-village.js');
+  const {CELL}=await import('../src/outer-terrain.js');
+  const n=data.heights.length;
+  const roadCenters=data.paths.map(i=>[(i%n+.5-n/2)*CELL,(Math.floor(i/n)+.5-n/2)*CELL]);
+  for(const home of hollowmereHomes.slice(10)){
+    let closest=Infinity,bestDot=-1;
+    for(const [x,z] of roadCenters){
+      const dx=Math.max(x-CELL/2,Math.min(home.x,x+CELL/2))-home.x;
+      const dz=Math.max(z-CELL/2,Math.min(home.z,z+CELL/2))-home.z;
+      const distance=Math.hypot(dx,dz);
+      if(distance<closest-1e-5){closest=distance;bestDot=-1;}
+      if(Math.abs(distance-closest)<1e-5 && distance>0)
+        bestDot=Math.max(bestDot,(Math.sin(home.rotation)*dx+Math.cos(home.rotation)*dz)/distance);
+    }
+    assert.ok(closest>=home.radius && closest<=home.radius+1.3,home.key+' road distance '+closest);
+    assert.ok(bestDot>.99,home.key+' entrance faces away from road');
+  }
+});
