@@ -11,7 +11,7 @@ import * as THREE from 'three';
 
 test('roads reach the outer world in every direction',()=>{
   assert.equal(worldLimit,740);
-  assert.equal(roadRoutes.length,5); // Four ward exits and the camp spur.
+  assert.equal(roadRoutes.length,4); // Four ward exits.
   for(const route of roadRoutes.slice(0,4)) {
     const [x,z]=route.at(-1);
     assert.ok(basinRadius(x,z)>690);
@@ -20,16 +20,17 @@ test('roads reach the outer world in every direction',()=>{
   assert.ok(roadRoutes[0].at(-1)[1]<0 && roadRoutes[1].at(-1)[1]>0);
   assert.ok(roadRoutes[2].at(-1)[0]>0 && roadRoutes[3].at(-1)[0]<0);
 });
-test('terrain is continuous across resolution boundaries',()=>{
-  for(const z of [-220,-130,0,180,220])for(const x of [-240,240])
-    assert.ok(Math.abs(surfaceHeight(x-.001,z)-surfaceHeight(x+.001,z))<.1);
-  for(const x of [-220,-130,0,180,220])for(const z of [-245,235])
-    assert.ok(Math.abs(surfaceHeight(x,z-.001)-surfaceHeight(x,z+.001))<.1);
-  for(const [x,z] of [[0,0],[-210,38],[350,8],[0,-700],[700,0]]) {
+test('outer terrain follows the kit grid and remains finite',async()=>{
+  const {CELL,GROUND,outerHeight}=await import('../src/outer-terrain.js');
+  for(const [x,z] of [[0,0],[-210,38],[350,8],[0,-700],[700,0],[320,270],[-440,380]]) {
     assert.ok(Number.isFinite(height(x,z)));
-    assert.ok(Number.isFinite(surfaceHeight(x,z)));
+    assert.equal(surfaceHeight(x,z),height(x,z));
+    const level=height(x,z)/GROUND;
+    assert.ok(level>=1 && level<=4 && Math.abs(level-Math.round(level))<1e-8);
+    if(Math.max(Math.abs(x),Math.abs(z))>122)assert.equal(height(x,z),outerHeight(x,z));
   }
 });
+
 test('camp is outside the ward and has distinct valid loot',()=>{
   assert.equal(isSafe(goblinCamp.x,goblinCamp.z),false);
   assert.equal(regionAt(goblinCamp.x,goblinCamp.z),'goblins');
@@ -49,5 +50,14 @@ test('goblin and chief use skinned KayKit rigs compatible with shared animation 
     for(const joint of ['root','hips','spine','upperarm.l','upperarm.r','upperleg.l','upperleg.r'])
       assert.ok(joints.includes(joint),name+' missing '+joint);
     assert.ok(gltf.meshes.some(m=>m.primitives.some(p=>p.attributes.JOINTS_0!==undefined)));
+  }
+});
+
+test('goblin camp is separated from every road',async()=>{
+  const {CatmullRomCurve3,Vector3}=await import('three');
+  for(const route of roadRoutes) {
+    const curve=new CatmullRomCurve3(route.map(([x,z])=>new Vector3(x,0,z)));
+    for(const p of curve.getPoints(Math.ceil(curve.getLength()/1.5)))
+      assert.ok(Math.hypot(p.x-goblinCamp.x,p.z-goblinCamp.z)>goblinCamp.radius+10);
   }
 });
