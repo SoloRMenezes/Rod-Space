@@ -1,74 +1,130 @@
 import * as THREE from 'three';
+import {bindBinbunMaterial} from './binbun-material.js';
+import {CELL} from './outer-terrain.js';
 
-// Colors and offsets from Binbun's palette_01.tres.
-export function grassPalette(){
-  const colors=[new THREE.Color(0xa8ca58),new THREE.Color(0x75a743),new THREE.Color(0x468232)];
-  return (value,out=new THREE.Color())=>{
-    const t=THREE.MathUtils.clamp((value-1/6)*3,0,2);
-    return t<1?out.copy(colors[0]).lerp(colors[1],t):out.copy(colors[1]).lerp(colors[2],t-1);
-  };
-}
-
-export function createGrass(parent,{surfaceHeight,canGrow,noise}){
-  const wind={value:0},palette=grassPalette(),color=new THREE.Color();
-  const atlas=new THREE.TextureLoader().load(`${import.meta.env?.BASE_URL??'./'}packs/godot-grass/textures/grass_basic_atlas.png`);
-  const material=new THREE.MeshLambertMaterial({color:0xffffff,alphaMap:atlas,alphaTest:.4,side:THREE.DoubleSide});
+// The demo uses one camera-facing 0.4 m quad per blade and 10,000
+// surface placements over 20 × 20 m. Placements come from Binbun's main.tscn.
+export function createGrass(parent,{surfaceHeight,canGrow}){
+  const base=import.meta.env?.BASE_URL??'./';
+  const atlas=new THREE.TextureLoader().load(base+'packs/godot-grass/textures/grass_basic_atlas.png');
+  const material=new THREE.MeshLambertMaterial({color:0xffffff,alphaMap:atlas,alphaTest:.1,side:THREE.DoubleSide});
   material.onBeforeCompile=shader=>{
-    shader.uniforms.grassTime=wind;
-    shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nuniform float grassTime;')
+    bindBinbunMaterial(shader);
+    // The source demo has zero wind velocity, so no wind samples are needed.
+    shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
+      varying vec3 vBinbunColor;
+      uniform sampler2D binbunNoise;
+      uniform sampler2D binbunPalette;`)
       .replace('#include <uv_vertex>',`#include <uv_vertex>
-        float tile = floor(fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5453)*4.0);
+        float tile=mod(float(gl_InstanceID),4.0);
         vAlphaMapUv=(vAlphaMapUv+vec2(mod(tile,2.0),floor(tile/2.0)))*0.5;`)
       .replace('#include <begin_vertex>',`#include <begin_vertex>
-        float sway=sin(grassTime*0.9+instanceMatrix[3].x*0.21+instanceMatrix[3].z*0.17);
-        transformed.x+=sway*0.10*uv.y*uv.y;`);
-    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',
-      '#include <normal_fragment_begin>\nnormal *= faceDirection;');
+        vec2 origin=instanceMatrix[3].xz;
+        float noiseValue=texture2D(binbunNoise,origin*0.1).r;
+        vBinbunColor=texture2D(binbunPalette,vec2(noiseValue,0.0)).rgb;
+        float distanceFade=1.0-smoothstep(48.0,65.0,distance(cameraPosition.xz,origin));
+        transformed.y*=distanceFade;`)
+      .replace('#include <project_vertex>',`
+        vec4 mvPosition=modelViewMatrix*vec4(instanceMatrix[3].xyz,1.0);
+        mvPosition.xy+=transformed.xy*instanceMatrix[0].x;
+        gl_Position=projectionMatrix*mvPosition;`);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
+      varying vec3 vBinbunColor;
+      float grassBayer(vec2 p){
+        int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5);
+        ivec2 q=ivec2(mod(floor(p),4.0));
+        return float(m[q.x+q.y*4])/16.0;
+      }`)
+      .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=vBinbunColor;')
+      .replace('#include <alphatest_fragment>',`
+        float coverage=clamp((diffuseColor.a-0.4)/0.2,0.0,1.0);
+        if(coverage<grassBayer(gl_FragCoord.xy)+0.01)discard;`)
+      .replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal *= faceDirection;');
   };
-  // Two intersecting quads with their pivots at ground level.
-  const geometry=new THREE.BufferGeometry(),positions=[],uv=[],normals=[],indices=[];
-  for(let plane=0;plane<2;plane++){
-    const dx=plane?0:.5,dz=plane ? .5 : 0,k=plane*4;
-    positions.push(-dx,0,-dz,dx,0,dz,-dx,1,-dz,dx,1,dz);
-    uv.push(0,0,1,0,0,1,1,1);normals.push(0,1,0,0,1,0,0,1,0,0,1,0);
-    indices.push(k,k+1,k+2,k+2,k+1,k+3);
-  }
-  geometry.setIndex(indices);
-  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-  geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
-  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  let seed=81295;
-  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-  const chunks=new Map(),dummy=new THREE.Object3D();
-  function scatter(x,z,spacing,near){
-    const px=x+(random()-.5)*spacing*.96,pz=z+(random()-.5)*spacing*.96,r=Math.hypot(px,pz+5);
-    if(r>260||(near?r>=85:r<85)||random()>(near ? .94 : r<145 ? .38 : .13)||!canGrow(px,pz))return;
-    const key=Math.floor(px/40)+','+Math.floor(pz/40);
-    if(!chunks.has(key))chunks.set(key,[]);
-    dummy.position.set(px,surfaceHeight(px,pz)-.025,pz);
-    dummy.rotation.y=random()*Math.PI;
-    const h=.23+random()*.32,w=.48+random()*.42;
-    dummy.scale.set(w,h,w);dummy.updateMatrix();
-    palette(.5+noise(px*.04,pz*.04)*.28+(random()-.5)*.24,color);
-    chunks.get(key).push([dummy.matrix.clone(),color.clone()]);
-  }
-  for(let x=-86;x<=86;x+=.78)for(let z=-91;z<=81;z+=.78)scatter(x,z,.78,true);
-  for(let x=-260;x<=260;x+=1.35)for(let z=-265;z<=255;z+=1.35)scatter(x,z,1.35,false);
+  const geometry=new THREE.PlaneGeometry(.4,.4,1,1);
+  geometry.translate(0,.2,0);
+  const normals=geometry.getAttribute('normal');
+  for(let i=0;i<normals.count;i++)normals.setXYZ(i,0,1,0);
   const group=new THREE.Group();parent.add(group);
-  const patches=[];
-  for(const items of chunks.values()){
-    const patch=new THREE.InstancedMesh(geometry,material,items.length);
-    items.forEach(([matrix,tint],i)=>{patch.setMatrixAt(i,matrix);patch.setColorAt(i,tint);});
-    patch.receiveShadow=true;patch.computeBoundingSphere();group.add(patch);patches.push(patch);
+  const chunks=new Map(),size=20,limits=[10000,2500,625];
+  let placements=null,disposed=false,lastCheck=-Infinity;
+  const ready=new THREE.FileLoader().setResponseType('arraybuffer')
+    .loadAsync(base+'packs/godot-grass/demo-placements.bin')
+    .then(data=>{if(!disposed)placements=new Float32Array(data);})
+    .catch(error=>console.error(error));
+  function tier(distance){return distance<32?0:distance<50?1:2;}
+  function ensureChunk(cx,cz,detail){
+    const key=cx+','+cz,limit=limits[detail];
+    let chunk=chunks.get(key);
+    if(!chunk){
+      chunk={cx,cz,mesh:null,processed:0,used:0,counts:new Map()};
+      chunks.set(key,chunk);
+    }
+    if(chunk.processed<limit){
+      const mesh=new THREE.InstancedMesh(geometry,material,limit);
+      const array=mesh.instanceMatrix.array;
+      if(chunk.mesh){
+        array.set(chunk.mesh.instanceMatrix.array);
+        group.remove(chunk.mesh);chunk.mesh.dispose();
+      }
+      // Terrain heights are constant within each block. Reuse them for the
+      // thousands of blades and their footprint checks in this chunk.
+      const heights=new Float64Array(16*16).fill(NaN);
+      function blockHeight(x,z){
+        const ix=Math.floor(x/CELL)-cx*14+1,iz=Math.floor(z/CELL)-cz*14+1;
+        if(ix<0||ix>=16||iz<0||iz>=16)return surfaceHeight(x,z);
+        const index=iz*16+ix;
+        if(Number.isNaN(heights[index]))heights[index]=surfaceHeight(x,z);
+        return heights[index];
+      }
+      const turn=((Math.imul(cx,73856093)^Math.imul(cz,19349663))>>>0)%4;
+      for(let i=chunk.processed;i<limit;i++){
+        let x=placements[i*3],z=placements[i*3+1];
+        for(let j=0;j<turn;j++){const old=x;x=-z;z=old;}
+        x+=(cx+.5)*size;z+=(cz+.5)*size;
+        const scale=placements[i*3+2];
+        const y=blockHeight(x,z),r=.2*scale;
+        if(canGrow(x,z,y)){
+          if(blockHeight(x-r,z-r)===y && blockHeight(x-r,z+r)===y &&
+             blockHeight(x+r,z-r)===y && blockHeight(x+r,z+r)===y){
+            const offset=chunk.used++*16;
+            array[offset]=array[offset+5]=array[offset+10]=scale;
+            array[offset+12]=x;array[offset+13]=y-.012;array[offset+14]=z;array[offset+15]=1;
+          }
+        }
+        if(i+1===625 || i+1===2500 || i+1===10000)chunk.counts.set(i+1,chunk.used);
+      }
+      chunk.processed=limit;chunk.counts.set(limit,chunk.used);chunk.mesh=mesh;
+      mesh.count=chunk.used;mesh.instanceMatrix.needsUpdate=true;
+      mesh.computeBoundingSphere();group.add(mesh);
+    }
+    return chunk;
   }
-  let lastCheck=-Infinity;
-  return {update(time,camera){wind.value=time;
-    if(camera && time-lastCheck>.3) {
-      lastCheck=time;
-      for(const patch of patches) {
-        const sphere=patch.boundingSphere;
-        patch.visible=camera.distanceTo(sphere.center)<95+sphere.radius;
+  return {ready,update(time,camera){
+    if(!placements || !camera || time-lastCheck<.12)return;
+    lastCheck=time;
+    const cx=Math.floor(camera.x/size),cz=Math.floor(camera.z/size),wanted=[];
+    for(let x=cx-4;x<=cx+4;x++)for(let z=cz-4;z<=cz+4;z++){
+      const distance=Math.hypot((x+.5)*size-camera.x,(z+.5)*size-camera.z);
+      if(distance>=76)continue;
+      const key=x+','+z,detail=tier(distance),chunk=chunks.get(key);
+      if(!chunk || chunk.processed<limits[detail])wanted.push({x,z,distance,detail});
+    }
+    wanted.sort((a,b)=>a.distance-b.distance);
+    for(const {x,z,detail} of wanted.slice(0,2))ensureChunk(x,z,detail);
+    for(const [key,chunk] of chunks){
+      const distance=Math.hypot((chunk.cx+.5)*size-camera.x,(chunk.cz+.5)*size-camera.z);
+      if(distance>95){group.remove(chunk.mesh);chunk.mesh.dispose();chunks.delete(key);continue;}
+      const detail=tier(distance);
+      chunk.mesh.visible=distance<76;
+      if(chunk.processed>=limits[detail]){
+        // A larger cached prefix may contain rejected placements. Store its
+        // accepted counts when upgrading so lower detail can reuse the mesh.
+        chunk.mesh.count=chunk.counts.get(limits[detail])??chunk.used;
       }
     }
-  },dispose(){group.removeFromParent();geometry.dispose();material.dispose();atlas.dispose();}};
+  },dispose(){
+    disposed=true;group.removeFromParent();for(const {mesh} of chunks.values())mesh?.dispose();
+    geometry.dispose();material.dispose();atlas.dispose();
+  }};
 }

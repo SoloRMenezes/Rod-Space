@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 
-export const goblinCamp={x:-210,z:38,radius:28};
+export const goblinCamp={x:-225,z:75,radius:28};
 export const campCaches=[
-  {id:'supplies',x:-217,z:34,loot:{id:'herb',count:6}},
-  {id:'salvage',x:-201,z:40,loot:{id:'stone',count:10}},
-  {id:'stash',x:-215,z:49,loot:{id:'scoutBoots',count:1}}
+  {id:'supplies',x:goblinCamp.x-7,z:goblinCamp.z-4,loot:{id:'herb',count:6}},
+  {id:'salvage',x:goblinCamp.x+9,z:goblinCamp.z+2,loot:{id:'stone',count:10}},
+  {id:'stash',x:goblinCamp.x-5,z:goblinCamp.z+11,loot:{id:'scoutBoots',count:1}}
 ];
 
 // Every solid camp prop is placed from the KayKit Dungeon pack.

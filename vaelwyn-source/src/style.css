@@ -1116,3 +1116,16 @@ button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:b
 @media(max-height:500px){.touch-device #hud .abilities{gap:3px}}
 
 #admin-title:focus{outline:none}
+.combat-slot .slot-glyph{width:24px;height:24px;fill:none;stroke:#e8cf93;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+#fps-counter{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:4px 9px;border:1px solid #c8b47d85;border-radius:4px;background:#20372dbd;color:#f5efdc;font:600 12px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;pointer-events:none}
+
+#asset-loading{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#304739,#14251e 75%);color:#f5efdc}
+.asset-loading-content{width:min(360px,calc(100% - 48px));text-align:center}
+.asset-loading-title{font:500 clamp(54px,9vw,92px)/1 Georgia,serif;letter-spacing:-.055em;color:#e4c583}
+#asset-loading-status{margin:28px 0 12px;font-size:14px;letter-spacing:.04em}
+#asset-loading-count{font-variant-numeric:tabular-nums;color:#e4c583}
+#asset-loading-progress{height:8px;overflow:hidden;border:1px solid #a68e60;border-radius:4px;background:#1a2c23}
+#asset-loading-bar{display:block;width:0;height:100%;background:#e4c583;transition:width .15s ease-out}
+#asset-loading-retry{margin:18px auto 0;padding:8px 18px;border:1px solid #a68e60;border-radius:4px;background:#304739;color:#f5efdc}
+@media(prefers-reduced-motion:reduce){#asset-loading-bar{transition:none}}

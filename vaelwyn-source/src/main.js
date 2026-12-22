@@ -1,3 +1,6 @@
+import {createLoadingScreen} from './loading-screen.js';
+import {createFpsCounter} from './fps-counter.js';
+import {moveAcrossTerrain,updateVertical} from './terrain-motion.js';
 import { createTouchControls } from './touch-controls.js';
 import {pinchZoomDistance,approachZoom,preventSafariPinch,minTouchZoom} from './pinch-zoom.js';
 import { readSlots,writeSlots,makeSlot,defaultAppearance } from './save-slots.js';
@@ -25,7 +28,6 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe, ridgeRadius, roadRoutes } from './world.js';
 import { Inventory, itemIcon, itemInfo } from './inventory.js';
 import { setHeldModel } from './held-model.js';
-import { gearCatalog } from './gear-catalog.js';
 import { settings, bindSettings } from './settings.js';
 import { bindTouchPress } from './touch-press.js';
 import { t, preventOrphan } from './locale.js';
@@ -39,6 +41,7 @@ import { composeAppearance, outfits } from './appearance.js';
 import { worldLimit, regionAt, regions, commonModels } from './encounters.js';
 
 const $=id=>document.getElementById(id);
+const loadingScreen=createLoadingScreen();
 const gameMusic=createGameMusic();
 const uiSfx=createUiSfx(()=>settings.sfx/100);
 document.addEventListener('click',e=>{if(e.isTrusted && e.target.closest('button:not(:disabled)'))uiSfx.play();});
@@ -145,10 +148,10 @@ const dashEffects=createDashEffects(scene,groundY);
 let yaw=-.22,pitch=.1,vertical=0,jumpY=0,grounded=true;
 let facingTarget=yaw+Math.PI;
 let health=100,mana=100,castTime=0,damageCooldown=0;
-let barrierTime=0,lanternTime=0,selectedSpell=null,attackCooldown=0;
+let barrierTime=0,lanternTime=0,selectedSpell=null,attackCooldown=0,attackTime=0;
 const position=new THREE.Vector3(-1,0,23);
 const keys=new Set();
-const hostiles=[], effects=[];
+const hostiles=[], effects=[],campRespawns=new Map();
 const droppedItems=[],dropMaterials=new Map(),lootedCaches=new Set();
 const healthBarGeometry=new THREE.PlaneGeometry(1,1);
 const healthBarBack=new THREE.MeshBasicMaterial({color:0x302b2b,side:THREE.DoubleSide});
@@ -294,6 +297,7 @@ function spawnHostile(x,z,model,elite=null,region=regionAt(x,z),adminSpawn=false
   return true;
 }
 function removeHostile(h,killed=false) {
+  if(h.campSlot!==undefined)campRespawns.set(h.campSlot,encounterTime+120);
   if(killed && h.elite)eliteCooldowns.set(h.elite,encounterTime+1200);
 }
 function spawnPack(region) {
@@ -317,9 +321,10 @@ function spawnPack(region) {
 function spawnCampGoblins() {
   const {x,z}=goblinCamp;
   if(Math.hypot(position.x-x,position.z-z)>75)return;
-  for(const [dx,dz] of [[-15,0],[-10,1],[0,-9],[2,8],[13,0],[0,15]]) {
+  for(const [slot,[dx,dz]] of [[-15,0],[-10,1],[0,-9],[2,8],[13,0],[0,15]].entries()) {
     if(hostiles.length>=32)break;
-    spawnHostile(x+dx,z+dz,'goblin',null,'goblins');
+    if(hostiles.some(h=>h.campSlot===slot) || (campRespawns.get(slot)||0)>encounterTime)continue;
+    if(spawnHostile(x+dx,z+dz,'goblin',null,'goblins'))hostiles.at(-1).campSlot=slot;
   }
 }
 function spawnElites() {
@@ -360,13 +365,9 @@ function dissolve(h,color=0x9ce9d5) {
   effects.push({particles,pieces,material,geo,life:1});
 }
 let respawnTimer=0;
-// Hostiles respect a small buffer outside the ward. Forced movement can still
-// push them across, where the ward dissolves them.
-function wardMargin(x,z) {
-  return basinRadius(x,z)-ridgeRadius(x,z)-13;
-}
+// Idle creatures avoid the ward. Pursuit can cross it, triggering dissolution.
 function canPatrol(x,z) {
-  return canMove(x,z) && wardMargin(x,z)>=1;
+  return canMove(x,z) && !isSafe(x,z);
 }
 function updateHostiles(dt) {
   const playerSafe=isSafe(position.x,position.z);
@@ -379,33 +380,17 @@ function updateHostiles(dt) {
       h.wardWait=0;
       h.alert=Math.max(0,h.alert-dt);
     }
-    let moving=false,waiting=false;
+    let moving=false;
     if(h.stun>0) {
       h.stun=Math.max(0,h.stun-dt);
     } else if(h.alert>0 && distance>(playerSafe ? .05 : 1.5)) {
       const dx=(position.x-p.x)/distance,dz=(position.z-p.z)/distance;
       const speed=h.speed*(h.slowTime>0?.5:1);
       const nx=p.x+dx*dt*speed,nz=p.z+dz*dt*speed;
-      const blockedByWard=!h.adminSpawn && wardMargin(nx,nz)<1;
-      if(blockedByWard) {
-        // Approach the edge without stepping into the protected area.
-        let lo=0,hi=1;
-        for(let step=0;step<8;step++) {
-          const mid=(lo+hi)/2,x=p.x+(nx-p.x)*mid,z=p.z+(nz-p.z)*mid;
-          if(wardMargin(x,z)>=1 && canMove(x,z))lo=mid;else hi=mid;
-        }
-        if(lo>.02) {
-          p.x+=(nx-p.x)*lo;p.z+=(nz-p.z)*lo;
-        }
-        waiting=playerSafe;
-        if(!playerSafe)h.alert=0;
-      } else {
-        const oldX=p.x,oldZ=p.z;
-        if(h.adminSpawn?canMove(nx,p.z):canPatrol(nx,p.z))p.x=nx;
-        if(h.adminSpawn?canMove(p.x,nz):canPatrol(p.x,nz))p.z=nz;
-        moving=p.x!==oldX || p.z!==oldZ;
-        waiting=playerSafe && !moving;
-      }
+      const oldX=p.x,oldZ=p.z;
+      if(canMove(nx,p.z))p.x=nx;
+      if(canMove(p.x,nz))p.z=nz;
+      moving=p.x!==oldX || p.z!==oldZ;
       h.root.rotation.y=Math.atan2(dx,dz);
     } else {
       const t=performance.now()*.00035+h.phase;
@@ -421,11 +406,17 @@ function updateHostiles(dt) {
         if(moving)h.root.rotation.y=Math.atan2(p.x-oldX,p.z-oldZ);
       }
     }
-    if(waiting && h.alert>0) {
-      h.wardWait+=dt;
-      if(h.wardWait>=60){h.alert=0;h.wardWait=0;}
+    for(const other of hostiles) {
+      if(other===h)continue;
+      const dx=p.x-other.root.position.x,dz=p.z-other.root.position.z;
+      const d=Math.hypot(dx,dz),spacing=h.elite||other.elite?1.9:1.35;
+      if(d>=spacing)continue;
+      const ux=d>.001?dx/d:Math.cos(h.phase),uz=d>.001?dz/d:Math.sin(h.phase);
+      const step=Math.min((spacing-d)*.5,dt*2);
+      if(canMove(p.x+ux*step,p.z))p.x+=ux*step;
+      if(canMove(p.x,p.z+uz*step))p.z+=uz*step;
     }
-    if(!h.adminSpawn && isSafe(p.x,p.z)) {
+    if(isSafe(p.x,p.z)) {
       dissolve(h);removeHostile(h);hostiles.splice(i,1);
       if(distance<15) toast('The ward dissolved a hostile creature.');
       continue;
@@ -482,7 +473,7 @@ function updateHostiles(dt) {
 }
 function groundY(x,z) {
   const y=surfaceHeight(x,z);
-  return lakeRadius(x,z)<1.08?Math.max(y,-.12):y;
+  return lakeRadius(x,z)<1.08?Math.max(y,1.4/2.1):y;
 }
 function canMove(x,z) {
   return basinRadius(x,z)<worldLimit && world.isClearAt(x,z);
@@ -561,21 +552,21 @@ function updatePlayer(dt) {
   const dx=(dashing?dashX:-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed*dt;
   const dz=(dashing?dashZ:-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed*dt;
   const oldX=position.x,oldZ=position.z;
-  const travel=admin.flight?(x,z)=>basinRadius(x,z)<worldLimit:canMove;
-  if(travel(position.x+dx,position.z)) position.x+=dx;
-  if(travel(position.x,position.z+dz)) position.z+=dz;
-  const ground=groundY(position.x,position.z);
   if(admin.flight) {
-    const rise=flightVertical(keys);
+    if(basinRadius(position.x+dx,position.z)<worldLimit)position.x+=dx;
+    if(basinRadius(position.x,position.z+dz)<worldLimit)position.z+=dz;
+    const ground=groundY(position.x,position.z),rise=flightVertical(keys);
     position.y=Math.max(ground,Math.min(500,position.y+rise*speed*dt));
     jumpY=position.y-ground;vertical=0;grounded=false;
   } else {
-  if(keys.has('Space') && grounded) {vertical=6.2;grounded=false;}
-  if(!grounded || jumpY>0) {
-    vertical-=17*dt;jumpY+=vertical*dt;
-    if(jumpY<=0){jumpY=0;vertical=0;grounded=true;}
-  }
-  position.y=ground+jumpY;
+    if(keys.has('Space') && grounded) {vertical=6.2;grounded=false;}
+    const next=moveAcrossTerrain({x:position.x,z:position.z,y:position.y,grounded},
+      dx,dz,canMove,groundY);
+    position.x=next.x;position.z=next.z;
+    const ground=groundY(position.x,position.z);
+    const fall=updateVertical({y:position.y,velocity:vertical,grounded},ground,dt);
+    position.y=fall.y;vertical=fall.velocity;grounded=fall.grounded;
+    jumpY=Math.max(0,position.y-ground);
   }
   player.position.copy(position);
   // Keep the last actual travel direction, including when a wall blocks movement.
@@ -583,8 +574,9 @@ function updatePlayer(dt) {
   facingTarget=facingForMovement(facingTarget,yaw,(mouseLocked || touchControls.aimLocked) && !firstPerson,
     travelledX,travelledZ);
   player.rotation.y=turnTowards(player.rotation.y,facingTarget,dt,dashing?12:9);
+  attackTime=Math.max(0,attackTime-dt);
   const casting=castHeldKey && keys.has(castHeldKey)?'Spellcast_Hold':castTime>0?'Spellcast':null;
-  animateActor(playerActor,dashing?dashClip:casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
+  animateActor(playerActor,dashing?dashClip:attackTime>0?'Melee_Attack':casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
   dashEffects.update(dt,position,dashX,dashZ,dashing);
   player.visible=!firstPerson;
   const safe=isSafe(position.x,position.z);
@@ -670,7 +662,7 @@ const barrierMesh=new THREE.Mesh(
   new THREE.SphereGeometry(1.05,20,14),
   new THREE.MeshBasicMaterial({color:0x83ceff,wireframe:true,transparent:true,opacity:.27,depthWrite:false})
 );
-const lanternLight=new THREE.PointLight(0xffdf8d,0,14,2);
+const lanternLight=new THREE.PointLight(0xffdf8d,0,24,2);
 const lanternOrb=new THREE.Mesh(new THREE.OctahedronGeometry(.18),
   new THREE.MeshBasicMaterial({color:0xffe6a3}));
 barrierMesh.visible=lanternOrb.visible=false;
@@ -844,7 +836,7 @@ function resetJourney() {
   lootedCaches.clear();
   position.set(-1,groundY(-1,23),23);yaw=-.22;facingTarget=yaw+Math.PI;player.rotation.y=facingTarget;pitch=.1;health=mana=100;
   dayPhase=.25;wasNight=false;respawnTimer=0;lastRegion=null;eliteTimer=2;
-  selectedSpell=null;attackCooldown=0;
+  selectedSpell=null;attackCooldown=0;attackTime=0;
   spellEffects.clear();for(const name of Object.keys(cooldowns))delete cooldowns[name];
   for(const button of spellButtons){button.classList.remove('selected-spell');button.setAttribute('aria-pressed','false');}
   barrierTime=lanternTime=castTime=0;deathTime=null;castHeldKey=null;
@@ -985,7 +977,7 @@ async function activateSlot(id) {
     for(const d of droppedItems)scene.remove(d.sprite);
     droppedItems.length=0;
     for(const h of hostiles){scene.remove(h.root,h.bar);h.actor.animation.stopAllAction();}
-    hostiles.length=0;eliteCooldowns.clear();
+    hostiles.length=0;eliteCooldowns.clear();campRespawns.clear();
     for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}
     effects.length=0;
     equippedSpells=defaultSpellLoadout();renderSpellLoadout();
@@ -1209,7 +1201,12 @@ document.addEventListener('keydown',e=>{
   const spell=equippedSpellKeys(equippedSpells)[e.code];
   if(spell && castSpell(spell))castHeldKey=e.code;
   if(e.code==='KeyF')setZoom(firstPerson?lastThirdZoom:0);
-  if(/^Digit[1-9]$/.test(e.code))inventory.select(Number(e.code.slice(5))-1);
+  if(/^Digit[1-9]$/.test(e.code)) {
+    const digit=Number(e.code.slice(5));
+    if(digit===1 && selectedSpell)selectSpell(selectedSpell);
+    inventory.select(digit===1?-1:digit-2);
+    if(digit===1)attackTarget();
+  }
 });
 function triggerDash() {
   if(!playing || paused || inventory.open || grimoire.open || admin.open || admin.flight || deathTime!==null || dashCooldown>0)return;
@@ -1289,27 +1286,32 @@ function worldAction() {
   attackTarget();
 }
 function attackTarget() {
-  if(attackCooldown>0)return;
-  const kind=gearCatalog.find(e=>e.id===inventory.state.heldModel)?.kind;
-  if(!['axe','dagger','fistweapon','halberd','hammer','spear','sword','bow','staff','wand'].includes(kind))return;
+  if(!playing || paused || entry || deathTime!==null || inventory.open || grimoire.open || admin.open || talkingNpc || attackCooldown>0)return;
+  if(inventory.state.selected!==-1)return;
   camera.updateMatrixWorld();
   aimRay.setFromCamera(mouseLocked || touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
+  const forward=aimRay.ray.direction;
+  const horizontal=Math.hypot(forward.x,forward.z)||1;
+  const centred=mouseLocked || touchControls.aimLocked || cursorAim.lengthSq()<.12;
   let nearest=null,best=Infinity;
   for(const h of hostiles) {
-    const p=h.root.position, distance=Math.hypot(p.x-position.x,p.z-position.z);
-    const reach=kind==='bow'?12:3.2;
-    if(distance>reach)continue;
-    tmp.copy(p);tmp.y+=1;
-    const along=tmp.clone().sub(aimRay.ray.origin).dot(aimRay.ray.direction);
-    if(along<0 || along>=best || aimRay.ray.distanceToPoint(tmp)>(h.elite?1.5:.85))continue;
-    nearest=h;best=along;
+    const p=h.root.position,dx=p.x-position.x,dz=p.z-position.z,distance=Math.hypot(dx,dz);
+    if(distance>3.2 || Math.abs(p.y-position.y)>2.4)continue;
+    tmp.copy(p);tmp.y+=h.elite?1.5:.85;
+    const aimed=aimRay.ray.distanceToPoint(tmp)<(h.elite?1.7:1.2) &&
+      tmp.clone().sub(aimRay.ray.origin).dot(forward)>0;
+    const facing=distance<.1?1:(dx*forward.x+dz*forward.z)/(distance*horizontal);
+    if(!aimed && !(centred && facing>.35))continue;
+    const score=distance+(aimed?0:1);
+    if(score<best){nearest=h;best=score;}
   }
-  attackCooldown=.45;
+  attackCooldown=.45;attackTime=.38;
   if(!nearest)return;
-  nearest.health=Math.max(0,nearest.health-15);nearest.stun=.25;
+  nearest.health=Math.max(0,nearest.health-20);nearest.stun=.25;
   if(nearest.health===0) {
     const index=hostiles.indexOf(nearest);
     dissolve(nearest,0x9fffe8);removeHostile(nearest,true);hostiles.splice(index,1);
+    toast('Hostile defeated.');
   } else spellBurst(nearest.root.position,0xf5c181);
 }
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
@@ -1441,7 +1443,10 @@ function syncMouseMode() {
   }
 }
 let saveTimer=0;
+const fpsCounter=createFpsCounter($('fps-counter'));
+document.addEventListener('visibilitychange',()=>fpsCounter.reset());
 function frame() {
+  fpsCounter.tick(performance.now());
   syncMouseMode();
   updateCampPrompt();
   requestAnimationFrame(frame);
@@ -1568,8 +1573,9 @@ async function init() {
     player.visible=false;
     customizer.init(playerAssets);
     ready=true;$('play').disabled=false;setLabel($('play'),'Play');
+    loadingScreen.complete();
   } catch(error) {
-    console.error(error);setLabel($('play'),'Could not load the valley. Reload to retry.');
+    console.error(error);loadingScreen.fail();setLabel($('play'),'Could not load the valley. Reload to retry.');
   }
 }
 const touchControls=createTouchControls(action=>{
@@ -1584,10 +1590,13 @@ $('setting-touch-layout').addEventListener('change',()=>touchControls.setLayout(
 document.getElementById('hotbar').addEventListener('click',e=>{
   if(!touchControls.enabled)return;
   const button=e.target.closest('.item-slot');
-  if(button) {
-    const index=[...button.parentElement.children].indexOf(button);
-    if(index>=0){inventory.select(index);inventory.render();}
-  }
+  if(!button)return;
+  const index=[...button.parentElement.children].indexOf(button);
+  if(index===0 && selectedSpell)selectSpell(selectedSpell);
+  if(index>=0)inventory.select(index-1);
+  if(index===0)attackTarget();
 });
-frame();init();
+frame();
+// Let the loading screen paint before world construction starts.
+requestAnimationFrame(()=>requestAnimationFrame(init));
 

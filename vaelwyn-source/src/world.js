@@ -1,11 +1,14 @@
 import {simplifyTreeGeometry,treeDetailLevel} from './tree-lod.js';
 import {trunkFootprint,treeCollisionAt} from './tree-collision.js';
-import {createGrass,grassPalette} from './grass.js';
+import {createGrass} from './grass.js';
+import {CELL,makeRoadCells,touchesPathCell} from './outer-terrain.js';
 import { buildGoblinCamp, goblinCamp, campModels } from './goblin-camp.js';
 import { dungeonPropPath } from './kaykit-packs.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createCameraOcclusion } from './camera-occlusion.js';
+import {hollowmereHomes} from './hollowmere-village.js';
+import {addHollowmereTerrain,addOuterTerrain,hollowmerePathCell,hollowmereHeight,hollowmereLake,inHollowmere} from './hollowmere-terrain.js';
 
 const clamp = x => Math.max(0, Math.min(1, x));
 const smooth = x => { x = clamp(x); return x*x*(3-2*x); };
@@ -17,37 +20,22 @@ function noise(x,z) {
   return a*(1-fz)+b*fz;
 }
 export const basinRadius = (x,z) => Math.hypot(x/1.05,z+5);
-export const lakeRadius = (x,z) => Math.hypot((x-35)/15,(z+4)/23);
+export const lakeRadius = (x,z) => Math.hypot((x-hollowmereLake.x)/hollowmereLake.rx,(z-hollowmereLake.z)/hollowmereLake.rz);
 export function ridgeRadius(x,z) {
   const angle=Math.atan2(z+5,x/1.05);
   return 77+3*Math.sin(angle*5)+2*Math.cos(angle*9);
 }
 export const isSafe = (x,z) => basinRadius(x,z)<ridgeRadius(x,z)+13;
+// The saved block terrain is the source of truth for rendering and movement.
 export function height(x,z) {
-  const r=basinRadius(x,z), angle=Math.atan2(z+5,x/1.05);
-  const ridge=ridgeRadius(x,z);
-  const distance=Math.abs(r-ridge)/24;
-  const crest=.35*(1-smooth(distance))+.65*Math.max(0,1-distance);
-  const peak=1-Math.abs(Math.sin(angle*8+.6*Math.sin(angle*3)));
-  const jagged=.65+.35*peak+.08*Math.sin(angle*6)
-    +.11*noise(x*.12,z*.12)+.045*noise(x*.32,z*.32);
-  // Four low passes connect the village roads to the land beyond the ridge.
-  const pass=1-.86*(1-smooth(Math.min(Math.abs(x/1.05),Math.abs(z+5))/15));
-  const mountains=36*crest*crest**.35*jagged*pass;
-  const rolling=smooth((r-35)/30)*(1.2*Math.sin(x*.08)*Math.cos(z*.07)+1);
-  const lake=2.8*(1-smooth((lakeRadius(x,z)-.70)/.38));
-  const outside=smooth((r-200)/90);
-  const hills=outside*(3.2*noise(x*.012,z*.012)+1.5*noise(x*.027,z*.027));
-  const rim=24*smooth((r-710)/65)*(.85+.15*noise(x*.04,z*.04));
-  return mountains+rolling-lake+hills+rim;
+  return hollowmereHeight(x,z);
 }
-// Four roads leave the ward. The short fifth route branches to the goblin camp.
+// Four roads leave the ward and continue into the outer world.
 export const roadRoutes=[
   [[0,0],[0,-30],[-2,-60],[0,-85],[0,-130],[-15,-220],[12,-350],[-25,-520],[0,-705]],
   [[0,0],[0,30],[2,60],[0,85],[0,130],[14,220],[-18,350],[22,520],[0,700]],
   [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],[130,-5],[220,-18],[350,8],[520,-20],[730,-5]],
-  [[0,0],[-28,-2],[-55,2],[-84,-5],[-130,-5],[-210,14],[-350,-12],[-520,10],[-730,-5]],
-  [[-210,14],[-210,20],[-210,30]]
+  [[0,0],[-28,-2],[-55,2],[-84,-5],[-130,-5],[-210,14],[-350,-12],[-520,10],[-730,-5]]
 ];
 const roadCurves=roadRoutes.map(points=>new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z))));
 const roadSamples=roadCurves.map(c=>c.getPoints(Math.ceil(c.getLength()/1.5)));
@@ -65,61 +53,26 @@ function nearRoad(x,z,range) {
   }
   return false;
 }
-function fineTile(x,z) {return x>=-240 && x<240 && z>=-245 && z<235;}
-function terrainVertex(x,z) {
-  // Match the eight-unit edge of adjacent coarse tiles.
-  if((x===-240 || x===240) && z>=-245 && z<=235) {
-    const a=Math.floor((z+245)/8)*8-245,t=(z-a)/8;
-    return height(x,a)*(1-t)+height(x,a+8)*t;
-  }
-  if((z===-245 || z===235) && x>=-240 && x<=240) {
-    const a=Math.floor((x+240)/8)*8-240,t=(x-a)/8;
-    return height(a,z)*(1-t)+height(a+8,z)*t;
-  }
-  return height(x,z);
+const outerRoadCells=makeRoadCells(roadSamples,(x,z)=>1.65+4.95*smooth((basinRadius(x,z)-115)/110));
+function pathCell(x,z) {
+  const wx=(x+.5)*3/2.1,wz=(z+.5)*3/2.1;
+  return inHollowmere(wx,wz)?hollowmerePathCell(x,z):outerRoadCells.has(x+','+z);
 }
-function terrainSurface(x,z) {
-  const step=fineTile(x,z)?2:8;
-  const gx=Math.floor((x+800)/step)*step-800,gz=Math.floor((z+805)/step)*step-805;
-  const fx=(x-gx)/step,fz=(z-gz)/step;
-  const a=terrainVertex(gx,gz),b=terrainVertex(gx,gz+step);
-  const d=terrainVertex(gx+step,gz),c=terrainVertex(gx+step,gz+step);
-  return fx+fz<=1?a*(1-fx-fz)+b*fz+d*fx:b*(1-fx)+d*(1-fz)+c*(fx+fz-1);
+function nearPath(x,z,radius=0) {return touchesPathCell(x,z,radius,pathCell);}
+// Most grass is far from a road. Cache a conservative cell-level check
+// before doing the exact distance test for individual blades.
+const grassPathCache=new Map();
+function grassNearPath(x,z) {
+  const ix=Math.floor(x/CELL),iz=Math.floor(z/CELL),key=ix+','+iz;
+  let nearby=grassPathCache.get(key);
+  if(nearby===undefined){
+    nearby=nearPath((ix+.5)*CELL,(iz+.5)*CELL,.65+CELL*Math.SQRT1_2);
+    if(grassPathCache.size>50000)grassPathCache.clear();
+    grassPathCache.set(key,nearby);
+  }
+  return nearby && nearPath(x,z,.65);
 }
-const roadRibbons=roadCurves.map((curve,routeIndex)=>{
-  const vertices=[],segments=Math.ceil(curve.getLength()/2);
-  for(let i=0;i<=segments;i++) {
-    const p=curve.getPointAt(i/segments),tangent=curve.getTangentAt(i/segments);
-    const r=basinRadius(p.x,p.z),width=(routeIndex===4?.85:1.65+4.95*smooth((r-115)/110))+.07*Math.sin(i*.7);
-    for(const side of [-1,1]) {
-      const x=p.x+side*tangent.z*width,z=p.z-side*tangent.x*width;
-      vertices.push({x,y:terrainSurface(x,z)+.18,z});
-    }
-  }
-  for(let i=0;i<segments;i++) {
-    const k=i*2;
-    for(const tri of [[vertices[k],vertices[k+2],vertices[k+1]],[vertices[k+1],vertices[k+2],vertices[k+3]]]) {
-      const xs=tri.map(v=>v.x),zs=tri.map(v=>v.z);
-      for(let x=Math.floor(Math.min(...xs)/roadCellSize);x<=Math.floor(Math.max(...xs)/roadCellSize);x++)
-        for(let z=Math.floor(Math.min(...zs)/roadCellSize);z<=Math.floor(Math.max(...zs)/roadCellSize);z++) {
-          const key=x+','+z;if(!roadCells.has(key))roadCells.set(key,[]);roadCells.get(key).push(tri);
-        }
-    }
-  }
-  return vertices;
-});
-export function surfaceHeight(x,z) {
-  let y=terrainSurface(x,z);
-  const triangles=roadCells.get(Math.floor(x/roadCellSize)+','+Math.floor(z/roadCellSize));
-  if(triangles)for(const [a,b,c] of triangles) {
-    const det=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);
-    if(Math.abs(det)<1e-8)continue;
-    const u=((b.z-c.z)*(x-c.x)+(c.x-b.x)*(z-c.z))/det;
-    const v=((c.z-a.z)*(x-c.x)+(a.x-c.x)*(z-c.z))/det;
-    if(u>=-1e-6 && v>=-1e-6 && u+v<=1.000001)y=Math.max(y,u*a.y+v*b.y+(1-u-v)*c.y);
-  }
-  return y;
-}
+export function surfaceHeight(x,z) {return height(x,z);}
 function randomGenerator(seed) {
   return () => { seed = (seed*1664525+1013904223) >>> 0; return seed/4294967296; };
 }
@@ -134,44 +87,11 @@ export async function makeWorld(scene) {
   const rand = randomGenerator(14281);
   const group = new THREE.Group(); scene.add(group);
   const floor=new THREE.Group();group.add(floor);
-  const palette=grassPalette(),c=new THREE.Color();
-  const rock=new THREE.Color(0x737d80),snow=new THREE.Color(0xcbd8db),sand=new THREE.Color(0xb6a475);
-  const groundMaterial=standard(0xffffff,{vertexColors:true,flatShading:true});
-  for(let x=-800;x<800;x+=80)for(let z=-805;z<795;z+=80) {
-    const segments=fineTile(x+40,z+40)?40:10;
-    const tile=new THREE.PlaneGeometry(80,80,segments,segments);
-    tile.rotateX(-Math.PI/2);tile.translate(x+40,0,z+40);
-    const pos=tile.attributes.position;
-    for(let i=0;i<pos.count;i++)pos.setY(i,terrainVertex(pos.getX(i),pos.getZ(i)));
-    tile.computeVertexNormals();
-    const ground=tile.toNonIndexed(),gp=ground.attributes.position,normals=ground.attributes.normal,colors=[];
-    for(let i=0;i<gp.count;i++) {
-      const xx=gp.getX(i),zz=gp.getZ(i),y=gp.getY(i);
-      palette(.5+noise(xx*.04,zz*.04)*.24+.055*Math.sin(xx*.67+zz*.51),c);
-      c.lerp(sand,1-smooth((lakeRadius(xx,zz)-.94)/.15));
-      c.lerp(rock,smooth((y-7)/9));
-      c.lerp(snow,smooth((y-15+Math.sin(xx*.21)*1.3)/6)*(.35+.65*smooth((normals.getY(i)-.48)/.39)));
-      colors.push(c.r,c.g,c.b);
-    }
-    ground.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-    const patch=mesh(ground,groundMaterial,floor);patch.receiveShadow=true;
-    tile.dispose();
-  }
-
-  const roadMat=standard(0xb7a075);
-  for(const ribbon of roadRibbons) {
-    const verts=ribbon.flatMap(v=>[v.x,v.y,v.z]),indices=[];
-    for(let i=0;i<ribbon.length/2-1;i++) {
-      const k=i*2;indices.push(k,k+2,k+1,k+1,k+2,k+3);
-    }
-    const roadGeo=new THREE.BufferGeometry();
-    roadGeo.setIndex(indices); roadGeo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
-    roadGeo.computeVertexNormals();
-    const road=mesh(roadGeo,roadMat,group); road.receiveShadow=true;
-  }
+  await addHollowmereTerrain(floor);
+  await addOuterTerrain(floor,outerRoadCells);
   const water=mesh(new THREE.CircleGeometry(1,64),standard(0x4297ac,{roughness:.27,metalness:.08}),group);
-  water.rotation.x=-Math.PI/2; water.scale.set(15*1.08,23*1.08,1);
-  water.position.set(35,-.12,-4); water.receiveShadow=true;
+  water.rotation.x=-Math.PI/2; water.scale.set(hollowmereLake.rx*1.35,hollowmereLake.rz*1.25,1);
+  water.position.set(hollowmereLake.x,1.4/2.1,hollowmereLake.z); water.receiveShadow=true;
 
   const loader=new GLTFLoader();
   const names={
@@ -184,7 +104,7 @@ export async function makeWorld(scene) {
     treeA:'Tree_1_A_Color1',treeB:'Tree_1_B_Color1',treeC:'Tree_2_A_Color1',
     treeD:'Tree_2_B_Color1',treeE:'Tree_3_A_Color1',treeF:'Tree_4_A_Color1',
     bushA:'Bush_1_A_Color1',bushB:'Bush_2_B_Color1',bushC:'Bush_3_A_Color1',
-    rock:'Rock_1_A_Color1',rockC:'Rock_2_C_Color1',grass:'Grass_2_SingleSided_Mesh'
+    rock:'Rock_1_A_Color1',rockC:'Rock_2_C_Color1'
   };
   const models={};
   const dungeonProps={crate:'crate',barrel:'barrel',bench:'bench',pot:'potA',bookcase:'bookcaseFilled',chest:'chest_common'};
@@ -212,7 +132,7 @@ export async function makeWorld(scene) {
     model.updateMatrixWorld(true);parts[key]=[];modelSizes[key]=model.userData.size;
     model.traverse(o=>{if(o.isMesh)parts[key].push({geometry:o.geometry,material:o.material,matrix:o.matrixWorld.clone()});});
   }
-  const trunks={};
+  const trunks={},treeSites=[];
   const vertex=new THREE.Vector3();
   for(const key of ['treeA','treeB','treeC','treeD','treeE','treeF']) {
     const points=[];
@@ -236,28 +156,23 @@ export async function makeWorld(scene) {
   }
   const up=new THREE.Vector3(0,1,0),rotation=new THREE.Quaternion(),placement=new THREE.Matrix4();
   function place(key,x,z,h,angle=0,collide=0) {
+    if((trunks[key] || key.startsWith('bush')) &&
+      nearPath(x,z,trunks[key]?h*.16:h*.75))return;
     rotation.setFromAxisAngle(up,angle);
     placement.compose(new THREE.Vector3(x,surfaceHeight(x,z),z),rotation,new THREE.Vector3(h,h,h));
     for(const part of parts[key])
       emit(part.geometry,part.material,new THREE.Matrix4().multiplyMatrices(placement,part.matrix));
-    if(trunks[key])collisions.push(treeCollisionAt(trunks[key],x,z,h,angle));
+    if(trunks[key]){collisions.push(treeCollisionAt(trunks[key],x,z,h,angle));treeSites.push({x,z});}
     else if(collide)collisions.push({x,z,r:collide});
   }
   const campClear=(x,z)=>Math.hypot(x-goblinCamp.x,z-goblinCamp.z)<goblinCamp.radius;
-  const buildings=[
-    ['tavern',-8,3,7.2,1.1,3.8],['homeA',8,7,5.1,-1.2,2.7],
-    ['homeB',-8,15,5.2,1.5,2.8],['homeA',8,20,5.2,-1.4,2.8],
-    ['market',8,-5,4.4,-1.4,2.6],['homeA',-11,-9,5.1,1.1,2.8],
-    ['church',-17,-20,9,1,4],['mill',-24,8,10,-.6,3.8],
-    ['homeB',15,-11,5.3,-1.4,2.7],['well',0,1,2.4,0,1.1]
-  ];
-  buildings.forEach(([key,x,z,h,r,c])=>place(key,x,z,h,r,c));
-  // KayKit Dungeon props furnish the village and its market.
+  hollowmereHomes.forEach(h=>place(h.key,h.x,h.z,h.height,h.rotation,h.radius));
+  // Furnish the village with the same supplied KayKit props.
   for(const [key,x,z,h,r] of [
-    ['crate',-11.8,5.2,.9,.3],['barrel',-11.6,6.6,1.1,.2],
-    ['bench',-5.3,6.7,.8,1.1],['pot',-5.6,13.2,.7,.4],
-    ['crate',11,-5.5,.9,1.4],['barrel',11.8,-4.5,1.1,.1],
-    ['pot',10.8,8.5,.7,1],['bookcase',-14.4,-9,2,1.1]
+    ['crate',-9,11,.9,.3],['barrel',-9,12.4,1.1,.2],
+    ['bench',-1,12,.8,1.1],['pot',-1,16,.7,.4],
+    ['crate',11,-.5,.9,1.4],['barrel',12,-1.5,1.1,.1],
+    ['pot',6,10.5,.7,1],['bookcase',-14,-7,2,1.1]
   ])place(key,x,z,h,r);
   // Keep the road, village and the stones clear of vegetation.
   const clear = (x,z,r) => !nearRoad(x,z,4+r) &&
@@ -287,6 +202,17 @@ export async function makeWorld(scene) {
     place(keys[Math.floor(rand()*keys.length)],x,z,8+rand()*9,rand()*Math.PI*2);
     if(rand()<.24)place(rand()<.5?'bushA':'rock',x+2,z+2,.7+rand()*1.5,rand()*6.28);
   }
+  // Surround the camp with trees while leaving its clearing open.
+  for(const [radius,count] of [[31,22],[38,27],[45,31]]) {
+    for(let i=0;i<count;i++) {
+      const a=(i+.35*rand())/count*Math.PI*2;
+      const r=radius+(rand()-.5)*2;
+      const x=goblinCamp.x+Math.cos(a)*r,z=goblinCamp.z+Math.sin(a)*r;
+      if(nearRoad(x,z,10) || treeSites.some(p=>Math.hypot(p.x-x,p.z-z)<4.5))continue;
+      const keys=['treeA','treeB','treeC','treeD','treeE','treeF'];
+      place(keys[Math.floor(rand()*keys.length)],x,z,9+rand()*6,rand()*Math.PI*2);
+    }
+  }
   // Encounter sites sit in clearings between trunks throughout the outer forest.
   for(let x=-750;x<=750;x+=14)for(let z=-755;z<=745;z+=14) {
     const sx=x+(rand()-.5)*3,sz=z+(rand()-.5)*3,r=basinRadius(sx,sz);
@@ -307,11 +233,7 @@ export async function makeWorld(scene) {
       const key=undergrowth[Math.floor(rand()*undergrowth.length)];
       place(key,x,z,.55+rand()*1.25,rand()*Math.PI*2);
     }
-    for(let j=0;j<4;j++) {
-      const x=px+(rand()-.5)*9,z=pz+(rand()-.5)*9;
-      if(!clear(x,z,.2))continue;
-      place('grass',x,z,.2+rand()*.45,rand()*Math.PI*2);
-    }
+
   }
   function placeCamp(key,x,z,dimensions,angle=0,elevation=0,tilt=0,pitch=0) {
     const name='camp_'+key,size=modelSizes[name];
@@ -373,11 +295,12 @@ export async function makeWorld(scene) {
     }
     return true;
   }
-  const grass=createGrass(group,{surfaceHeight,noise,canGrow:(x,z)=>{
+  const grass=createGrass(group,{surfaceHeight,canGrow:(x,z,y)=>{
     const r=basinRadius(x,z);
-    return lakeRadius(x,z)>1.08 && height(x,z)<9 && !campClear(x,z) &&
-      !nearRoad(x,z,2.1+4.9*smooth((r-115)/110)) && isClearAt(x,z);
+    return r<735 && lakeRadius(x,z)>1.08 && y<9 && !campClear(x,z) &&
+      !grassNearPath(x,z) && isClearAt(x,z);
   }});
+  await grass.ready;
   let lodTimer=0;
   function updateLods(camera,dt) {
     lodTimer-=dt;if(lodTimer>0)return;lodTimer=.25;

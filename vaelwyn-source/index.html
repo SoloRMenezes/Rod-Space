@@ -9,9 +9,20 @@
   <title>Vaelwyn Mini</title>
 </head>
 <body>
+  <section id="asset-loading" aria-label="Game loading">
+    <div class="asset-loading-content">
+      <span class="asset-loading-title">Vaelwyn</span>
+      <p id="asset-loading-status" role="status">Loading assets <span id="asset-loading-count">0 / 0</span></p>
+      <div id="asset-loading-progress" role="progressbar" aria-label="Assets loaded" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+        <i id="asset-loading-bar"></i>
+      </div>
+      <button id="asset-loading-retry" type="button" hidden>Retry</button>
+    </div>
+  </section>
   <main id="game">
     <div id="viewport"></div>
     <div id="hud" hidden>
+      <div id="fps-counter" aria-label="Frames per second">FPS —</div>
       <button id="open-world-map" class="map-wrap" aria-label="Open world map (M)" title="World map · M"><canvas id="map" width="180" height="180" aria-hidden="true"></canvas></button>
       <div class="mana">
         <div class="stat-pill health"><i id="health-fill"></i><div class="mana-label"><span data-i18n="HEALTH">HEALTH</span><b id="health-value">100</b></div></div>

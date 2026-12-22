@@ -6,14 +6,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-Blvpp7Ny.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/appearance-CnmUFir_.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-ac2tgn2D.css">
+  <script type="module" crossorigin src="./assets/game-eSv7we8R.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/appearance-BMGyfSDS.js">
+  <link rel="stylesheet" crossorigin href="./assets/game-5IDED64O.css">
 </head>
 <body>
+  <section id="asset-loading" aria-label="Game loading">
+    <div class="asset-loading-content">
+      <span class="asset-loading-title">Vaelwyn</span>
+      <p id="asset-loading-status" role="status">Loading assets <span id="asset-loading-count">0 / 0</span></p>
+      <div id="asset-loading-progress" role="progressbar" aria-label="Assets loaded" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+        <i id="asset-loading-bar"></i>
+      </div>
+      <button id="asset-loading-retry" type="button" hidden>Retry</button>
+    </div>
+  </section>
   <main id="game">
     <div id="viewport"></div>
     <div id="hud" hidden>
+      <div id="fps-counter" aria-label="Frames per second">FPS —</div>
       <button id="open-world-map" class="map-wrap" aria-label="Open world map (M)" title="World map · M"><canvas id="map" width="180" height="180" aria-hidden="true"></canvas></button>
       <div class="mana">
         <div class="stat-pill health"><i id="health-fill"></i><div class="mana-label"><span data-i18n="HEALTH">HEALTH</span><b id="health-value">100</b></div></div>
@@ -271,6 +282,5 @@
       </div>
     </dialog>
   </main>
-<script defer src="../rod-space-playtime.js" data-game="vaelwyn-mini"></script>
 </body>
 </html>

@@ -10,4 +10,4 @@ await mkdir(join(stage,'assets'),{recursive:true});
 for(const entry of await readdir(join(runtime,'assets'),{withFileTypes:true})) {
   if(entry.isDirectory())await cp(join(runtime,'assets',entry.name),join(stage,'assets',entry.name),{recursive:true});
 }
-for(const dir of ['packs','effects'])await cp(join(runtime,dir),join(stage,dir),{recursive:true});
+for(const dir of ['packs','effects','game-assets','hollowmere-kit'])await cp(join(runtime,dir),join(stage,dir),{recursive:true});

@@ -72,7 +72,7 @@ function starter() {
     heldModel:'',gear:{head:{id:'hood',count:1},chest:{id:'robe',count:1},legs:{id:'wraps',count:1},
       feet:{id:'boots',count:1},offhand:{id:'book',count:1}},
     hot:[{id:'timber',count:12},{id:'stone',count:8},{id:'herb',count:4},{id:'scoutBoots',count:1},...Array(5).fill(null)],
-    bag:Array(27).fill(null),selected:0
+    bag:Array(27).fill(null),selected:-1
   };
 }
 function validStack(s) {
@@ -157,7 +157,7 @@ export class Inventory {
     } else if(this.get(key)) {this.cursor=key;this.render();}
   }
   select(index) {
-    if(index<0||index>=9)return;
+    if(index< -1||index>=9)return;
     this.state.selected=index;this.changed();
   }
   drop() {
@@ -203,7 +203,7 @@ export class Inventory {
     for(const slot of gearSlots) {
       const s=clean(data.gear?.[slot]);this.state.gear[slot]=s && items[s.id].slot===slot?s:null;
     }
-    this.state.selected=Number.isInteger(data.selected)&&data.selected>=0&&data.selected<9?data.selected:0;
+    this.state.selected=Number.isInteger(data.selected)&&data.selected>=-1&&data.selected<9?data.selected:-1;
     this.render();
   }
   reset() {this.state=starter();this.cursor=null;this.changed();}
@@ -234,7 +234,7 @@ export class Inventory {
       }
     }
     if(key.startsWith('hot:')) {
-      const n=document.createElement('span');n.className='slot-number';n.textContent=Number(key.split(':')[1])+1;button.append(n);
+      const n=document.createElement('span');n.className='slot-number';const index=Number(key.split(':')[1]);n.textContent=index<8?index+2:'';button.append(n);
     }
     return button;
   }
@@ -248,7 +248,12 @@ export class Inventory {
     fill('offhand-slot',['gear:offhand'],true);
     fill('backpack',this.state.bag.map((_,i)=>'bag:'+i));
     fill('inventory-hotbar',this.state.hot.map((_,i)=>'hot:'+i));
-    fill('hotbar',this.state.hot.map((_,i)=>'hot:'+i),false,true);
+    fill('hotbar',this.state.hot.slice(0,8).map((_,i)=>'hot:'+i),false,true);
+    const combat=document.createElement('button');
+    combat.type='button';combat.className='item-slot combat-slot'+(this.state.selected===-1?' selected':'');
+    combat.title=t('Combat');combat.setAttribute('aria-label',t('Combat'));
+    combat.innerHTML='<svg class="slot-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12V8a2 2 0 0 1 4 0v3-6a2 2 0 0 1 4 0v6-5a2 2 0 0 1 4 0v6-3a2 2 0 0 1 4 0v5c0 5-3 8-8 8h-2c-3 0-5-2-7-5l-2-4c-1-3 2-4 4-2l3 3"/></svg><span class="slot-number">1</span>';
+    document.getElementById('hotbar').prepend(combat);
     const s=this.stats();
     const stats=document.getElementById('gear-stats');
     const entries=[

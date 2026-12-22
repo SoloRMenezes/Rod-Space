@@ -1,4 +1,5 @@
 import {height,lakeRadius,roadRoutes} from './world.js';
+import {hollowmereLake} from './hollowmere-terrain.js';
 import {worldLimit,regions} from './encounters.js';
 import {goblinCamp} from './goblin-camp.js';
 
@@ -7,7 +8,7 @@ import {preventSafariPinch} from './pinch-zoom.js';
 const extent=worldLimit+35;
 const landmarks=[
   {x:0,z:-5,name:'Hollowmere',kind:'village'},
-  {x:35,z:-4,name:'Lake',kind:'water'},
+  {x:hollowmereLake.x,z:hollowmereLake.z,name:'Lake',kind:'water'},
   {x:goblinCamp.x,z:goblinCamp.z,name:'Goblin Camp',kind:'camp'},
   ...[[0,-85,'North Pass'],[0,80,'South Pass'],[85,-5,'East Pass'],[-84,-5,'West Pass']].map(([x,z,name])=>({x,z,name,kind:'pass'}))
 ];

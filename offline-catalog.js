@@ -16255,9 +16255,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad"
       },
       {
-        "path": "vaelwyn-mini/assets/appearance-CnmUFir_.js",
-        "bytes": 628500,
-        "sha256": "c7af2e7f4b03da8006c3c1236804d2aa1b0d321ff8d658a6db6f0b936181b9e6"
+        "path": "vaelwyn-mini/assets/appearance-BMGyfSDS.js",
+        "bytes": 628545,
+        "sha256": "2788f6ca5f7886d24c47962adccdb5411546166cf7f195f60ec6e5e8b1f233fa"
       },
       {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
@@ -16500,14 +16500,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
-        "path": "vaelwyn-mini/assets/game-Blvpp7Ny.js",
-        "bytes": 154596,
-        "sha256": "6aef9b5061c70d8617554099bb4b6198c38a0820ac248572ff83e93a6d46b690"
+        "path": "vaelwyn-mini/assets/game-5IDED64O.css",
+        "bytes": 72439,
+        "sha256": "9c881cc0bac87ba121db66992df9c80295864601ca5af4d030a2e4d20f07b790"
       },
       {
-        "path": "vaelwyn-mini/assets/game-ac2tgn2D.css",
-        "bytes": 71050,
-        "sha256": "e227437873cdc3d1b988897259aab79eb5b8fef5ef816bb31bb627d7c86b8472"
+        "path": "vaelwyn-mini/assets/game-eSv7we8R.js",
+        "bytes": 220180,
+        "sha256": "24c8c5cb14c4a4a9dea4fc07f298caad870ea3cdd0db1554f73f2c3b87ccca47"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17095,14 +17095,204 @@ self.OFFLINE_CATALOG = {
         "sha256": "82bc52d9fb1769a288cd617ae813647fa055bf633b198e3cbb596ab833c04886"
       },
       {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_12x12x2_Color1.glb",
+        "bytes": 97172,
+        "sha256": "d8494c02740900fc62a08cd490e87c4e1ce3366f28d5149a6d16bde4705a3dd8"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_12x12x4_Color1.glb",
+        "bytes": 97940,
+        "sha256": "0b003eb0923e86cdce90427e8c9995915c5cade7de3a966d82ae7987c901d961"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_12x12x8_Color1.glb",
+        "bytes": 111204,
+        "sha256": "d0b0eec6ebba83d75a64aad27d232e647fa7e58e19fa5a2a594343185d1d69c3"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_2x2x2_Color1.glb",
+        "bytes": 37884,
+        "sha256": "bc45a0a9eb8481f17cb7c33935c5bf020ca9702c68fc54e2cb0473f05a5f5253"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_4x2x2_Color1.glb",
+        "bytes": 45388,
+        "sha256": "968bbb1b611eee9276c862e7e0fa9aa97635e8f1647caeb9b55b9001e2dcabd1"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_4x4x2_Color1.glb",
+        "bytes": 48980,
+        "sha256": "ab4e36db8ed6b30e79e8b331dd62f629126e13bcd4b1e5bf900bab21d5d9026d"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_4x4x4_Color1.glb",
+        "bytes": 48864,
+        "sha256": "ba4d5d232579b5670f19b3eae5dd3e0c4d71697b196bd0ee2c1533b5013c24c5"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_4x4x8_Color1.glb",
+        "bytes": 54704,
+        "sha256": "21464c22c30f90ad77ada752e199ac4c02ff04eaaceca9ad968f1697b993ebc9"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_8x8x2_Color1.glb",
+        "bytes": 72304,
+        "sha256": "2bb762ab4300e03dd353edf14efe7634d9d60d8a1b7b4175a5a02ecb0af62a4f"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_8x8x4_Color1.glb",
+        "bytes": 72560,
+        "sha256": "798eec41843c807bd04731b0b8d1670b9303103eccbced3cc3697086e04a9675"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_8x8x8_Color1.glb",
+        "bytes": 81024,
+        "sha256": "e39206619f00beb81668344aa111e07425cfc613df4ae43fd5ec76aeefef6d71"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_A_InnerCorner_Color1.glb",
+        "bytes": 27104,
+        "sha256": "04b0eb543cb36fac1779eafa00ea7417dd154b808fc0fbe89c6bab2862881ee9"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_A_OuterCorner_Color1.glb",
+        "bytes": 27676,
+        "sha256": "4bdfca5194b9d54b2f687ec35bafa222accf34d67348cfba54bb8569603df249"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_B_Side_Color1.glb",
+        "bytes": 27028,
+        "sha256": "5d92b9ce1267ab48e3311808317b5eb6e6517c02ae230bfb70913124e1c9fc22"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_C_InnerCorner_Color1.glb",
+        "bytes": 27104,
+        "sha256": "e8137a2f4dfa82f6add7849ab24881203c0bd2d1a183a015a465db76a83fff6e"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_C_OuterCorner_Color1.glb",
+        "bytes": 27676,
+        "sha256": "bd209818c5ff5b6eba422b9d8dc5ee506c29adf89ab2b9aae6c58856752112e6"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_D_Side_Color1.glb",
+        "bytes": 26996,
+        "sha256": "eaff3b38fc30081655b168f635d006df74f65f0412614a490db0d83d75246b74"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_E_Color1.glb",
+        "bytes": 28436,
+        "sha256": "a4ad8ff67858eff467567e2d7bc42df0b20ca6d12bbd937ad16974a88550ce84"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_F_Side_Color1.glb",
+        "bytes": 27024,
+        "sha256": "4c90e74d28c28b6c2d76ea16691b2f5c5e6b622314e081f2dbeff082239b8b2e"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_G_InnerCorner_Color1.glb",
+        "bytes": 27104,
+        "sha256": "ed504c2f53e449de93517e13a1db450231808fb671e06e10437b03b4d0ffa080"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_G_OuterCorner_Color1.glb",
+        "bytes": 27612,
+        "sha256": "6bc000c8d8ca23b4242f324f5900391282fc02734679e3cc66be888884c9c727"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_H_Side_Color1.glb",
+        "bytes": 26996,
+        "sha256": "bee277420711d2ae586ebe2a20b0cb474b08d7e837b7a5188ecec9075631a587"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_I_InnerCorner_Color1.glb",
+        "bytes": 27104,
+        "sha256": "fc1d3cd89df1fcfff095eeec4c5fe6ab1d10b84850c5c249136b2d931eb92746"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Cliff_I_OuterCorner_Color1.glb",
+        "bytes": 27612,
+        "sha256": "f5e38ecdfb18dd174813796a7ebca27ac01062533eadc55d4d041abb3b2bf6ba"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_A_InnerCorner_Color1.glb",
+        "bytes": 26544,
+        "sha256": "e74d8466605735865f9e8875d7da0aa945c5067744129c4e5e2ba5f0d18919ee"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_B_Side_Color1.glb",
+        "bytes": 29076,
+        "sha256": "1e9984a6f4d342096394ca68f4e572180230b3286448786041c811b15e246d77"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_C_OuterCorner_Color1.glb",
+        "bytes": 30740,
+        "sha256": "bcaf42bf40b8f8df90d25c0f4076b9230dba94e75c097c58f54b00c290c207e8"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_D_Side_Color1.glb",
+        "bytes": 29060,
+        "sha256": "d4cefdf1533a5a3773cb019ca6879fa294b02b024a227c901f1d644f93128dbc"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_E_Cap_Color1.glb",
+        "bytes": 34964,
+        "sha256": "a66970133e67fa439657cdb53f1d4e21b953c1b535ad9cad17d3f4f06e56f78a"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_E_Center_Color1.glb",
+        "bytes": 26072,
+        "sha256": "3429ff3142023b48bb451e63ee3d32472cb18d7d7361acd71c71635391f734f5"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_F_Side_Color1.glb",
+        "bytes": 29076,
+        "sha256": "5d36495636e69a4fb533666468f9c6ff36f3104ffc72c4c3abcc798b9913cb01"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_G_InnerCorner_Color1.glb",
+        "bytes": 26544,
+        "sha256": "58adc33dc3b0ce21dfbfa76cd853ecda0700ad189782e43f16bba398ab04a7d7"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_G_OuterCorner_Color1.glb",
+        "bytes": 30712,
+        "sha256": "f325959f4bcfa768450d83ac57022d458a97b91d1bba421d07c43cd7b6b40654"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_H_Side_Color1.glb",
+        "bytes": 29064,
+        "sha256": "b1497ff7d15f1fe5839bda93243c5183adbb7725e54300cbc725a2b8cf051c16"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_I_InnerCorner_Color1.glb",
+        "bytes": 26544,
+        "sha256": "b3bd29d60d25ee12a1e8b56b2d5d4bc26832b6d8b9acdbb53f7e92d2edc7e7f4"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/Hill_Top_I_OuterCorner_Color1.glb",
+        "bytes": 30712,
+        "sha256": "c774210075175c96868f180abe5302493f1610bd1a2584230a54f723e602987b"
+      },
+      {
+        "path": "vaelwyn-mini/hollowmere-kit/LICENSE.txt",
+        "bytes": 1718,
+        "sha256": "9f02357d1a4fdd7c6ed69eac5f4bf2171e34971c89d60e905af10a8db6bcc6e5"
+      },
+      {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 18921,
-        "sha256": "6150807b91d950e844e859aa063677350d5365191cadaa2909f545c4b6e56e5b"
+        "bytes": 19469,
+        "sha256": "e2a0a56832299ba40d755c6ee1ff10e01ee01c846b5774808a4322a6d9a28301"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/README.md",
         "bytes": 387,
         "sha256": "503b209b3497a9cc525e879584bfc07fca92aa4dc5dd47d626a508bb318bf885"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/demo-placements.bin",
+        "bytes": 120000,
+        "sha256": "54515bdf60e7e59fe79500961f70f9feed20fecc1cf1bcfa572aac706b6b3939"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/source/grass.gdshader",
@@ -17123,6 +17313,21 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/packs/godot-grass/source/util/dither.gdshaderinc",
         "bytes": 707,
         "sha256": "2442617abb5de689075c18ea4fe72462ca063a12da938fdd2fbe39eecfba37d6"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/textures/binbun-noise.png",
+        "bytes": 90243,
+        "sha256": "d61dcd422837c7de0e6da996a21b3d63425bfa56d8cb68fe3b1b97f1c39c21cb"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/textures/binbun-palette.png",
+        "bytes": 196,
+        "sha256": "9669aac1693d7b252509e7545c3c7db44ae79c240740cb83be3add78c7eb4caf"
+      },
+      {
+        "path": "vaelwyn-mini/packs/godot-grass/textures/binbun-wind.png",
+        "bytes": 546699,
+        "sha256": "1763ddc83c1c35116ca0249b71ba265d965203a07227c8514f2dac551981da68"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/textures/grass_basic_01.png",
@@ -23025,7 +23230,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 129751810,
-    "version": "cb8aa93bccbd992c"
+    "bytes": 132050836,
+    "version": "8e5e6ab49b61ad3a"
   }
 };
