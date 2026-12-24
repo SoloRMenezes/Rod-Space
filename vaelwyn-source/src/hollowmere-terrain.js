@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {bindBinbunMaterial} from './binbun-material.js';
+import {pathSplat,bindPathMaterial} from './path-material.js';
 import data from './hollowmere-world-data.js';
 import {CELL,GROUND,outerLevel,outerHeight} from './outer-terrain.js';
 import {renderAutoTerrain,TERRAIN_CELL} from './hollowmere-terrain-renderer.js';
@@ -41,9 +42,7 @@ export async function addHollowmereTerrain(parent) {
     for(let level=Math.max(0,Math.min(heights[z][x]-1,neighbor));level<heights[z][x];level++)
       records.push({name:TERRAIN_CELL,x:(x+.5-n/2)*3,y:level*2,z:(z+.5-n/2)*3,rotation:0});
   }
-  const pixels=new Uint8Array(n*n*4);
-  for(let i=0;i<n*n;i++)pixels[i*4+3]=255;
-  for(const i of data.paths)pixels[i*4]=255;
+  const pixels=pathSplat(n,data.paths);
   const mask=new THREE.DataTexture(pixels,n,n,THREE.RGBAFormat);
   mask.magFilter=mask.minFilter=THREE.NearestFilter;mask.needsUpdate=true;
   const materials=new Map();
@@ -52,7 +51,6 @@ export async function addHollowmereTerrain(parent) {
     const material=source.clone();
     material.onBeforeCompile=shader=>{
       bindBinbunMaterial(shader);
-      shader.uniforms.hollowmerePaths={value:mask};
       shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vHollowmerePosition;')
         .replace('#include <begin_vertex>',`#include <begin_vertex>
           vec4 hmPosition=vec4(position,1.0);
@@ -60,18 +58,9 @@ export async function addHollowmereTerrain(parent) {
             hmPosition=instanceMatrix*hmPosition;
           #endif
           vHollowmerePosition=(modelMatrix*hmPosition).xyz;`);
-      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHollowmerePosition;\nuniform sampler2D hollowmerePaths;')
-        .replace('#include <map_fragment>',`#include <map_fragment>
-          if(diffuseColor.g>diffuseColor.r*1.12 && diffuseColor.g>diffuseColor.b*1.15) {
-            diffuseColor.rgb=binbunColor(vHollowmerePosition);
-            float snow=smoothstep(${52/HOLLOWMERE_SCALE},${58/HOLLOWMERE_SCALE},vHollowmerePosition.y);
-            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.83,.91),snow);
-            vec2 uvHm=vHollowmerePosition.xz/${n*3/HOLLOWMERE_SCALE}+vec2(.5);
-            float path=texture2D(hollowmerePaths,uvHm).r;
-            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.47,.12),path*(1.-snow));
-          }`);
+      bindPathMaterial(shader,mask,n,CELL,'vHollowmerePosition');
     };
-    material.customProgramCacheKey=()=> 'hollowmere-game-v1';
+    material.customProgramCacheKey=()=> 'hollowmere-path-dirt-v2';
     materials.set(source,material);return material;
   }
   const terrain=await renderAutoTerrain(records,name=>loader.load(name),{
@@ -100,12 +89,12 @@ class GLTFLoaderCache {
 // Render the outer ground and hills with the same kit pieces as the village.
 export async function addOuterTerrain(parent,roadCells) {
   const loader=new GLTFLoaderCache(),half=560,side=half*2;
-  const pixels=new Uint8Array(side*side*4);
+  const indexes=[];
   for(const key of roadCells){
     const [x,z]=key.split(',').map(Number);
-    if(x>=-half&&x<half&&z>=-half&&z<half)pixels[((z+half)*side+x+half)*4]=255;
+    if(x>=-half&&x<half&&z>=-half&&z<half)indexes.push((z+half)*side+x+half);
   }
-  const mask=new THREE.DataTexture(pixels,side,side,THREE.RGBAFormat);
+  const mask=new THREE.DataTexture(pathSplat(side,indexes),side,side,THREE.RGBAFormat);
   mask.magFilter=mask.minFilter=THREE.NearestFilter;mask.needsUpdate=true;
   const materials=new Map();
   function paint(source){
@@ -113,7 +102,6 @@ export async function addOuterTerrain(parent,roadCells) {
     const m=source.clone();
     m.onBeforeCompile=shader=>{
       bindBinbunMaterial(shader);
-      shader.uniforms.outerPaths={value:mask};
       shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOuterPosition;')
         .replace('#include <begin_vertex>',`#include <begin_vertex>
           vec4 op=vec4(position,1.0);
@@ -121,18 +109,9 @@ export async function addOuterTerrain(parent,roadCells) {
             op=instanceMatrix*op;
           #endif
           vOuterPosition=(modelMatrix*op).xyz;`);
-      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOuterPosition;\nuniform sampler2D outerPaths;')
-        .replace('#include <map_fragment>',`#include <map_fragment>
-          if(diffuseColor.g>diffuseColor.r*1.12 && diffuseColor.g>diffuseColor.b*1.15){
-            diffuseColor.rgb=binbunColor(vOuterPosition);
-            float snow=smoothstep(${52/2.1},${58/2.1},vOuterPosition.y);
-            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.83,.91),snow);
-            vec2 uvOuter=vOuterPosition.xz/${(side*CELL).toFixed(1)}+vec2(.5);
-            float path=texture2D(outerPaths,uvOuter).r;
-            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.47,.12),path*(1.-snow));
-          }`);
+      bindPathMaterial(shader,mask,side,CELL,'vOuterPosition');
     };
-    m.customProgramCacheKey=()=> 'outer-kit-v1';materials.set(source,m);return m;
+    m.customProgramCacheKey=()=> 'outer-path-dirt-v2';materials.set(source,m);return m;
   }
   const top=await loader.load('Hill_Top_E_Center');
   const group=new THREE.Group();parent.add(group);

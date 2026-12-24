@@ -145,20 +145,34 @@
       </div>
       <div id="settings-panel" class="pause-wrap" hidden>
         <h2 id="settings-title" data-i18n="Settings">Settings</h2>
-        <div class="setting-list">
-          <label><span data-i18n="Music">Music</span><input id="setting-music" type="range" min="0" max="100" step="1"><output id="music-value"></output></label>
-          <label><span data-i18n="SFX">SFX</span><input id="setting-sfx" type="range" min="0" max="100" step="1"><output id="sfx-value"></output></label>
-          <label><span data-i18n="Mouse sensitivity">Mouse sensitivity</span><input id="setting-sensitivity" type="range" min="25" max="250" step="5"><output id="sensitivity-value"></output></label>
+        <nav class="settings-categories" aria-label="Settings categories">
+          <button type="button" class="pause-button" data-settings-page="video" data-i18n="Video Settings">Video Settings</button>
+          <button type="button" class="pause-button" data-settings-page="sound" data-i18n="Music & Sounds">Music &amp; Sounds</button>
+          <button type="button" class="pause-button" data-settings-page="language" data-i18n="Language">Language</button>
+          <button type="button" class="pause-button" data-settings-page="controls" data-i18n="Controls">Controls</button>
+        </nav>
+        <div class="setting-list" data-settings-section="video" hidden>
+          <label><span data-i18n="Brightness">Brightness</span><input id="setting-brightness" type="range" min="70" max="200" step="5"><output id="brightness-value"></output></label>
           <label><span data-i18n="Field of view">Field of view</span><input id="setting-fov" type="range" min="50" max="100" step="1"><output id="fov-value"></output></label>
           <label><span data-i18n="Shadows">Shadows</span><input id="setting-shadows" type="checkbox"></label>
+        </div>
+        <div class="setting-list" data-settings-section="sound" hidden>
+          <label><span data-i18n="Music">Music</span><input id="setting-music" type="range" min="0" max="100" step="1"><output id="music-value"></output></label>
+          <label><span data-i18n="SFX">SFX</span><input id="setting-sfx" type="range" min="0" max="100" step="1"><output id="sfx-value"></output></label>
+        </div>
+        <div class="setting-list" data-settings-section="controls" hidden>
+          <label><span data-i18n="Mouse sensitivity">Mouse sensitivity</span><input id="setting-sensitivity" type="range" min="25" max="250" step="5"><output id="sensitivity-value"></output></label>
           <label><span data-i18n="Left shoulder (Ctrl lock)">Left shoulder (Ctrl lock)</span><input id="setting-left-shoulder" type="checkbox"></label>
           <label><span data-i18n="Invert Y">Invert Y</span><input id="setting-invert" type="checkbox"></label>
           <label class="touch-setting"><span>Movement controls</span><select id="setting-touch-layout"><option value="joystick">Joystick</option><option value="arrows">Directional arrows</option></select></label>
+        </div>
+        <div class="setting-list" data-settings-section="language" hidden>
           <label><span data-i18n="Language">Language</span><select id="setting-language">
             <option value="en">English</option><option value="pt">Português</option>
             <option value="ja">日本語</option><option value="kana">にほんご（かなのみ）</option>
           </select></label>
         </div>
+        <button id="settings-reset" class="pause-button" type="button" data-i18n="Reset defaults" hidden>Reset defaults</button>
         <button id="settings-back" class="pause-button" data-i18n="Back">Back</button>
       </div>
     </section>

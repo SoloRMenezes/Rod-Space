@@ -29,7 +29,7 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe, ridgeRadius, roadRoutes } from './world.js';
 import { Inventory, itemIcon, itemInfo } from './inventory.js';
 import { setHeldModel } from './held-model.js';
-import { settings, bindSettings } from './settings.js';
+import { settings, bindSettings, showSettingsPage, settingsBack, brightnessExposure } from './settings.js';
 import { bindTouchPress } from './touch-press.js';
 import { t, preventOrphan } from './locale.js';
 import { createGrimoire } from './grimoire.js';
@@ -63,7 +63,7 @@ renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
+renderer.toneMappingExposure=brightnessExposure(settings.brightness);
 $('viewport').append(renderer.domElement);
 const ambient=new THREE.HemisphereLight(0xd7edff,0xb6a481,2.1);
 scene.add(ambient);
@@ -93,7 +93,7 @@ function updateSky(focus) {
   sky.material.uniforms.time.value=clock.elapsedTime;
   scene.fog.color.copy(skyColor);
   scene.background.copy(skyColor);
-  ambient.intensity=.38+day*1.72;
+  ambient.intensity=.60+day*1.50;
   ambient.color.copy(nightAmbient).lerp(dayAmbient,day);
   ambient.groundColor.copy(nightGround).lerp(dayGround,day);
   if(altitude>=0) {
@@ -102,7 +102,7 @@ function updateSky(focus) {
     sun.intensity=2.7*THREE.MathUtils.smoothstep(altitude,-.05,.32);
   } else {
     lightDirection.copy(sunDirection).negate();
-    sun.color.copy(moonLight);sun.intensity=.32*THREE.MathUtils.smoothstep(-altitude,-.05,.32);
+    sun.color.copy(moonLight);sun.intensity=.42*THREE.MathUtils.smoothstep(-altitude,-.05,.32);
   }
   sun.target.position.copy(focus);
   sun.position.copy(focus).addScaledVector(lightDirection,80);
@@ -970,9 +970,10 @@ function openSettings(fromTitle=false) {
   $('pause-main').hidden=true;$('settings-panel').hidden=false;
   $('pause-screen').hidden=false;
   $('pause-screen').setAttribute('aria-labelledby','settings-title');
-  $('setting-sensitivity').focus();
+  showSettingsPage();
 }
 function closeSettings() {
+  if(settingsBack())return;
   if(titleSettingsOpen) {
     titleSettingsOpen=false;
     $('menu').inert=false;
@@ -986,6 +987,7 @@ $('settings-back').addEventListener('click',closeSettings);
 let shadowsEnabled=renderer.shadowMap.enabled;
 bindSettings(()=>{
   gameMusic.setVolume(settings.music/100);
+  renderer.toneMappingExposure=brightnessExposure(settings.brightness);
   camera.fov=settings.fov;camera.updateProjectionMatrix();
   renderer.shadowMap.enabled=settings.shadows;
   if(shadowsEnabled!==settings.shadows) {
@@ -1225,7 +1227,7 @@ document.addEventListener('keydown',e=>{
   if(paused) {
     if(e.code==='Escape' && !e.repeat) {
       e.preventDefault();
-      if(!$('settings-panel').hidden)showPauseMain();else resume();
+      if(!$('settings-panel').hidden)closeSettings();else resume();
     }
     return;
   }
