@@ -5035,13 +5035,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 23184,
-        "sha256": "7200ea3c7b6c390bd799dfe6cb3905973327c4e1efccdec4b52d2a079d13d0ac"
+        "bytes": 23183,
+        "sha256": "679802730a917c1e951aed4cfd6b7bb0b01a4eb701c6a7dd8f0193625bcbe249"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 171126,
-        "sha256": "5f2d40abdcca75a98642f5ff9d4ad6116d94f1506a28856bd41d77a6c56c82f5"
+        "bytes": 170142,
+        "sha256": "cbd7ad2e7f437a967c584fe0186fd412f7993076ee8608d950696e86c0b9c014"
       },
       {
         "path": "Blackjack.html",
@@ -11564,8 +11564,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 671480001,
-    "version": "39e604cc0a667913"
+    "bytes": 671479016,
+    "version": "9dff8621c75fc683"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -14999,13 +14999,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 23184,
-        "sha256": "7200ea3c7b6c390bd799dfe6cb3905973327c4e1efccdec4b52d2a079d13d0ac"
+        "bytes": 23183,
+        "sha256": "679802730a917c1e951aed4cfd6b7bb0b01a4eb701c6a7dd8f0193625bcbe249"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 171126,
-        "sha256": "5f2d40abdcca75a98642f5ff9d4ad6116d94f1506a28856bd41d77a6c56c82f5"
+        "bytes": 170142,
+        "sha256": "cbd7ad2e7f437a967c584fe0186fd412f7993076ee8608d950696e86c0b9c014"
       },
       {
         "path": "assets/atomic-circuit/curve.glb",
@@ -15379,12 +15379,12 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "tokyo-driving.js",
-        "bytes": 824,
-        "sha256": "cad833be4a17da3911aa9785b0d25529cc16b1430760db8901a42129fb7904e5"
+        "bytes": 4763,
+        "sha256": "a7cdb32b5660640fbc3858b30468eb2b8d0777d13715111ed70390ad069b2ae4"
       }
     ],
-    "bytes": 48274620,
-    "version": "184095b89a220eac"
+    "bytes": 48277574,
+    "version": "dc6afd7ac7a38a6e"
   },
   "web_weavers": {
     "name": "Web Weavers",

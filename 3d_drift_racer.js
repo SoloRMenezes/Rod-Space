@@ -5,7 +5,7 @@ import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCa
 import { createBaysideWorld } from './tokyo-bayside.js';
 import { cityNames, getCityWorld } from './tokyo-city-districts.js?v=20261220-wide';
 import { crossedCircuitGate } from './atomic-circuit-layout.js?v=20261220-wide';
-import { advanceEngineSpeed } from './tokyo-driving.js?v=20261219-uncapped';
+import { advanceEngineSpeed, boxWallNormal, slideWallMotion } from './tokyo-driving.js?v=20261224-wallslide';
 
 const NITRO_EFFECTS=[
   {id:'flame',label:'Flame'}, {id:'rings',label:'Shock rings'},
@@ -1174,10 +1174,12 @@ async function loadRx7Template(){
       }
       return null;
     }
-    function contactNormal(c, x, z, dx, dz) {
+    function contactNormal(c, x, z, dx, dz, yaw) {
       let nx, nz;
       if (c.type === 'boundary') { nx = -x; nz = -z; }
       else if (c.type === 'box') {
+        const face=boxWallNormal(c,x,z,dx,dz,yaw,carFootprint);
+        if(face) return face;
         nx = x - Math.max(c.minX, Math.min(c.maxX, x));
         nz = z - Math.max(c.minZ, Math.min(c.maxZ, z));
       } else if (c.type === 'circle') { nx = x - c.x; nz = z - c.z; }
@@ -1189,25 +1191,6 @@ async function loadRx7Template(){
       const length = Math.hypot(nx, nz);
       if (length < 1e-6) return Math.abs(dx) > Math.abs(dz) ? { x: -Math.sign(dx), z: 0 } : { x: 0, z: -Math.sign(dz) };
       return { x: nx / length, z: nz / length };
-    }
-    function slideCarMotion(x, z, dx, dz, yaw) {
-      let hit = false;
-      const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.8));
-      const sx = dx / steps, sz = dz / steps;
-      for (let step = 0; step < steps; step++) {
-        const collider = findCarCollision(x + sx, z + sz, yaw);
-        if (!collider) { x += sx; z += sz; continue; }
-        hit = true;
-        const normal = contactNormal(collider, x, z, sx, sz);
-        const into = Math.min(0, sx * normal.x + sz * normal.z);
-        // Low wall friction keeps the tangent component moving and nudges it along the wall.
-        const tx = (sx - normal.x * into) * 1.18, tz = (sz - normal.z * into) * 1.18;
-        if (Math.hypot(tx, tz) > 1e-6 && !findCarCollision(x + tx, z + tz, yaw)) { x += tx; z += tz; }
-        else if (Math.abs(sx) >= Math.abs(sz) && !findCarCollision(x + sx, z, yaw)) x += sx;
-        else if (!findCarCollision(x, z + sz, yaw)) z += sz;
-        else if (!findCarCollision(x + sx, z, yaw)) x += sx;
-      }
-      return { x, z, hit };
     }
     let contactActive = false, lastContactTime = -Infinity, lastImpactSound = -Infinity;
     const crashBurst = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff8a26, transparent: true, opacity: 0, depthWrite: false }));
@@ -3053,29 +3036,31 @@ async function loadRx7Template(){
 
         // Reject rotation into geometry, then remove only blocked movement.
         if (findCarCollision(carGroup.position.x, carGroup.position.z, carGroup.rotation.y)) carGroup.rotation.y = previousYaw;
-        const motion = slideCarMotion(carGroup.position.x, carGroup.position.z, velocity.x * frameScale * drivingDistanceScale, velocity.z * frameScale * drivingDistanceScale, carGroup.rotation.y);
+        const motion = slideWallMotion(carGroup.position.x, carGroup.position.z,
+          velocity.x, velocity.z, frameScale * drivingDistanceScale, carGroup.rotation.y,
+          findCarCollision, contactNormal);
         nextPos.set(motion.x, carGroup.position.y, motion.z);
-        if (motion.hit) {
-          if (Math.abs(state.currentSpeed) * 230 >= 200) {
-            triggerCrashReset();
-            nextPos.copy(carGroup.position);
-            contactActive = false;
-            lastContactTime = -Infinity;
-          } else {
-            if (!contactActive) {
-              // First contact sheds the impact component but keeps the car sliding along the wall.
-              const travelScale = Math.max(frameScale * drivingDistanceScale, 0.001);
-              velocity.set((motion.x - carGroup.position.x) / travelScale, 0, (motion.z - carGroup.position.z) / travelScale);
-              state.currentSpeed = Math.sign(state.currentSpeed) * velocity.length();
-              audio.setDrifting(false);
-              playImpactSound();
-            } else {
-              velocity.set((motion.x - carGroup.position.x) / Math.max(frameScale * drivingDistanceScale, 0.001), 0, (motion.z - carGroup.position.z) / Math.max(frameScale * drivingDistanceScale, 0.001));
-              state.currentSpeed = Math.sign(state.currentSpeed) * velocity.length();
-            }
-            contactActive = true;
-            lastContactTime = runTime;
+        if (motion.crash) {
+          triggerCrashReset();
+          nextPos.copy(carGroup.position);
+        } else if (motion.hit) {
+          velocity.set(motion.vx,0,motion.vz);
+          const direction=Math.sign(state.currentSpeed)||1;
+          state.currentSpeed=direction*velocity.length();
+          if (!contactActive) {
+            audio.setDrifting(false);
+            playImpactSound();
           }
+          // Let a glancing car straighten into the slide rather than repeatedly
+          // forcing its nose into the same wall. Never rotate through geometry.
+          if(motion.grazing && velocity.lengthSq()>.0001){
+            const targetYaw=Math.atan2(velocity.x*direction,velocity.z*direction);
+            const delta=Math.atan2(Math.sin(targetYaw-carGroup.rotation.y),Math.cos(targetYaw-carGroup.rotation.y));
+            const candidateYaw=carGroup.rotation.y+delta*smooth(.28);
+            if(!findCarCollision(motion.x,motion.z,candidateYaw)) carGroup.rotation.y=candidateYaw;
+          }
+          contactActive = true;
+          lastContactTime = runTime;
         } else if (runTime - lastContactTime > 0.25) contactActive = false;
 
         if(state.selectedMap==='circuit' && !motion.hit) {
