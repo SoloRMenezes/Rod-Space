@@ -225,7 +225,7 @@ function updatePeers(dt){if(!shard)return;const now=performance.now(),a=activeIn
 function onShardWorld(next){if(!shard)return;localWorld=next;if(activeInstance?.layout){const d=next.dungeons[activeInstance.entrance.id];if(!d||d.clearedAt||d.generation!==activeInstance.generation){if(!entry&&!cellBusy)finishDungeon();}else sceneInstanceEnemies();}}
 async function setShard(create){if(activeInstance)throw Error('Return outdoors before joining a shard.');if(shard)throw Error('Leave your current shard first.');save(true);const c=await connectShard($('shard-code').value,create,onShardWorld,p=>shardPeers=p,e=>toast(e.message));soloSnapshot={world:localWorld,checkpoint,cellDrops};shard=c;localWorld=c.world;cellDrops={};checkpoint=null;for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;swapDrops();position.set(-1,groundY(-1,23),23);resetCellMotion();$('shard-code').value=c.code;$('shard-info').textContent='Connected. Share the invite code with up to 3 friends.';presenceAt=0;}
 async function leaveShard(){if(!shard)return;if(activeInstance)leaveCell();const c=shard;await c.close();shard=null;shardPeers=[];for(const v of peerActors.values())scene.remove(v.root);peerActors.clear();for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;localWorld=soloSnapshot.world;checkpoint=soloSnapshot.checkpoint;cellDrops=soloSnapshot.cellDrops;soloSnapshot=null;position.set(checkpoint?.x??-1,groundY(checkpoint?.x??-1,checkpoint?.z??23),checkpoint?.z??23);resetCellMotion();swapDrops();save(true);$('shard-info').textContent='Solo world';}
-function updateCellPrompt(){const el=$('cell-prompt');const t=playing&&!paused&&!entry&&!inventory.open&&!grimoire.open?nearbyCellTarget():null;el.hidden=!t;if(t){let label=t.label||('Enter '+t.name);if(t.type==='claim'&&localWorld.interiors[activeInstance.entrance.interiorId]?.ownerId===instanceActor().id)label='Your house';el.textContent=label+' · R / tap';}const info=$('cell-status');info.hidden=!activeInstance; if(activeInstance){const a=activeInstance;const h=localWorld.interiors[a.entrance.interiorId];info.textContent=a.entrance.name+(a.layout?' • Floor '+a.floor+'/'+a.entrance.floors:h?.ownerName?' • '+h.ownerName:'');}}
+function updateCellStatus(){const info=$('cell-status');info.hidden=!activeInstance; if(activeInstance){const a=activeInstance;const h=localWorld.interiors[a.entrance.interiorId];info.textContent=a.entrance.name+(a.layout?' • Floor '+a.floor+'/'+a.entrance.floors:h?.ownerName?' • '+h.ownerName:'');}}
 
 const droppedItems=[],dropMaterials=new Map(),lootedCaches=new Set();
 const healthBarGeometry=new THREE.PlaneGeometry(1,1);
@@ -1154,7 +1154,6 @@ $('switch-character').addEventListener('click',()=>{if(switchLocked()){toast('Ca
 $('shard-menu').addEventListener('click',()=>$('shard-dialog').showModal());
 $('shard-close').addEventListener('click',()=>$('shard-dialog').close());
 for(const [id,fn] of [['shard-create',()=>setShard(true)],['shard-join',()=>setShard(false)],['shard-leave',leaveShard]])$(id).addEventListener('click',async()=>{const buttons=$('shard-dialog').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);try{await fn();}catch(e){$('shard-info').textContent=e.message;}finally{buttons.forEach(b=>b.disabled=false);}});
-$('cell-prompt').addEventListener('click',interactCell);
 function selectSpell(name) {
   selectedSpell=selectedSpell===name?null:name;
   for(const button of spellButtons) {
@@ -1184,13 +1183,6 @@ function searchCampCache() {
     save();
   } else toast('Inventory full.');
   return true;
-}
-function updateCampPrompt() {
-  const prompt=$('prompt'),active=playing && !paused && !entry && !inventory.open && !grimoire.open && !talkingNpc;
-  const npc=active?nearbyVillager():null,cache=active && !npc?nearbyCampCache():null;
-  const use=touchControls.enabled?'Tap':'Click';
-  prompt.textContent=npc?use+' · Talk to '+npc.def.name:cache?use+' · Search supplies':'';
-  prompt.classList.toggle('visible',!!(npc||cache));
 }
 const adminDialog=$('admin-panel');
 function refreshAdmin() {
@@ -1311,7 +1303,6 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(e.ctrlKey || e.metaKey || e.altKey)return;
-  if(e.code==='KeyR'&&!paused&&!e.repeat&&interactCell()){e.preventDefault();return;}
   if(paused) {
     if(e.code==='Escape' && !e.repeat) {
       e.preventDefault();
@@ -1433,13 +1424,17 @@ $('mouse-lock-hint').addEventListener('click',requestMouse);
 document.querySelector('#grimoire').addEventListener('close',()=>{
   if(firstPerson)requestMouse();
 });
-renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
-function worldAction() {
-  if(!playing || paused || entry || inventory.open || grimoire.open || admin.open || talkingNpc || deathTime!==null)return;
+function canWorldAction() {
+  return playing && !paused && !entry && !inventory.open && !grimoire.open && !worldMap.open && !admin.open && !talkingNpc && deathTime===null;
+}
+function attackWorld() {
+  if(!canWorldAction())return;
   if(selectedSpell){castSpell(selectedSpell);return;}
-  if(interactCell())return;
-  if(talkToVillager() || searchCampCache())return;
   attackTarget();
+}
+function interactWorld() {
+  if(!canWorldAction())return;
+  if(!interactCell()&&!talkToVillager())searchCampCache();
 }
 function attackTarget() {
   if(!playing || paused || entry || deathTime!==null || inventory.open || grimoire.open || admin.open || talkingNpc || attackCooldown>0)return;
@@ -1472,8 +1467,8 @@ renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 renderer.domElement.addEventListener('mousedown',e=>{
   if(e.button===2 && !touchControls.enabled) {
     e.preventDefault();if(!mouseLocked)updateCursorAim(e);
-    if(!interactCell()&&!talkToVillager())searchCampCache();
-  } else if(e.button===0 && mouseLocked)worldAction();
+    interactWorld();
+  } else if(e.button===0 && mouseLocked && !touchControls.enabled)attackWorld();
 });
 let lookStartX=0,lookStartY=0,lookMoved=false;
 const touchLooks=new Map();
@@ -1482,17 +1477,26 @@ function touchSpan(){
   const [a,b]=touchLooks.values();
   return b?Math.hypot(a.x-b.x,a.y-b.y):0;
 }
-function clearTouchLooks(){touchLooks.clear();touchZoomTarget=null;}
+function cancelTouchHold(touch){clearTimeout(touch.holdTimer);touch.holdTimer=null;}
+function clearTouchLooks(){for(const touch of touchLooks.values())cancelTouchHold(touch);touchLooks.clear();touchZoomTarget=null;}
 window.addEventListener('blur',clearTouchLooks);
 
 renderer.domElement.addEventListener('pointerdown',e=>{
   if(!playing || paused || inventory.open || grimoire.open || admin.open || mouseLocked || firstPerson && !touchControls.enabled)return;
   if(e.pointerType==='touch') {
     e.preventDefault();
-    touchLooks.set(e.pointerId,{startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false});
+    const touch={startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false,held:false,holdTimer:null};
+    touchLooks.set(e.pointerId,touch);
     if(touchLooks.size>1){
-      // Neither finger may become a world tap when a pinch ends.
-      for(const touch of touchLooks.values())touch.moved=true;
+      // Neither finger may interact or attack during a pinch.
+      for(const t of touchLooks.values()){t.moved=true;cancelTouchHold(t);}
+    } else {
+      touch.holdTimer=setTimeout(()=>{
+        if(touchLooks.get(e.pointerId)!==touch || touch.moved || touchLooks.size!==1)return;
+        touch.held=true;
+        updateCursorAim({clientX:touch.x,clientY:touch.y});
+        interactWorld();
+      },400);
     }
     renderer.domElement.setPointerCapture(e.pointerId);return;
   }
@@ -1521,7 +1525,7 @@ renderer.domElement.addEventListener('pointermove',e=>{
       }
       return;
     }
-    if(Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)>9)touch.moved=true;
+    if(Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)>9){touch.moved=true;cancelTouchHold(touch);}
     if(touch.moved)look((e.clientX-touch.x)*1.7,(e.clientY-touch.y)*1.7);
     touch.x=e.clientX;touch.y=e.clientY;return;
   }
@@ -1539,21 +1543,21 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']) {
   renderer.domElement.addEventListener(event,e=>{
     const touch=touchLooks.get(e.pointerId);
     if(touch) {
-      touchLooks.delete(e.pointerId);
+      cancelTouchHold(touch);touchLooks.delete(e.pointerId);
       // A remaining finger can look immediately, but cannot cast on release.
       if(touch.moved || touchLooks.size){
         for(const remaining of touchLooks.values()){
-          remaining.moved=true;remaining.startX=remaining.x;remaining.startY=remaining.y;
+          remaining.moved=true;cancelTouchHold(remaining);remaining.startX=remaining.x;remaining.startY=remaining.y;
         }
       }
-      if(event==='pointerup' && !touch.moved && Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)<=9) {
-        updateCursorAim(e);worldAction();
+      if(event==='pointerup' && !touch.moved && !touch.held && Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)<=9) {
+        updateCursorAim(e);attackWorld();
       }
       return;
     }
     if(e.pointerId!==lookPointer)return;
     if(event==='pointerup' && !lookMoved && Math.hypot(e.clientX-lookStartX,e.clientY-lookStartY)<=9) {
-      updateCursorAim(e);worldAction();
+      updateCursorAim(e);attackWorld();
     }
     lookPointer=null;
   });
@@ -1602,7 +1606,7 @@ document.addEventListener('visibilitychange',()=>fpsCounter.reset());
 function frame() {
   fpsCounter.tick(performance.now());
   syncMouseMode();
-  if(!activeInstance)updateCampPrompt();else $('prompt').classList.remove('visible');updateCellPrompt();if(paused)$('switch-character').disabled=switchLocked();
+  updateCellStatus();if(paused)$('switch-character').disabled=switchLocked();
   requestAnimationFrame(frame);
   if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);

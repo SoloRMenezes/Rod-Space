@@ -31,7 +31,10 @@ Commands include `/fly`, `/speed 22`, `/time day`, `/time 18.5`, `/freeze`, `/sp
 | Scroll / I / O | Zoom in and out, reaching first person at minimum zoom |
 | F | Toggle first and third person |
 | E | Open or close inventory |
-| Right-click | Search a nearby, targeted supply cache |
+| Left-click | Attack or cast the selected spell |
+| Right-click | Interact with entrances, chests, NPCs and supply caches |
+| Mobile tap | Attack or cast the selected spell |
+| Mobile hold (0.4 seconds) | Interact; dragging looks around and pinching zooms |
 | G | Open or close the grimoire and view spells, keys and mana costs |
 | 1–9 | Select a hotbar slot |
 | Q | Drop one item from the selected slot |

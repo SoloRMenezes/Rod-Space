@@ -23,7 +23,6 @@
     <div id="viewport"></div>
     <div id="hud" hidden>
       <div id="cell-status" hidden style="position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#20372cdd;color:#f4dfb2;padding:8px 14px;border:1px solid #bba06a;border-radius:6px;pointer-events:none"></div>
-      <button id="cell-prompt" hidden style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%);padding:10px 16px;background:#20372c;color:#f4dfb2;border:1px solid #bba06a;border-radius:6px;pointer-events:auto"></button>
       <div id="fps-counter" aria-label="Frames per second">FPS —</div>
       <button id="open-world-map" class="map-wrap" aria-label="Open world map (M)" title="World map · M"><canvas id="map" width="180" height="180" aria-hidden="true"></canvas></button>
       <div class="mana">
@@ -88,7 +87,7 @@
           <button type="button" data-action="lock" aria-label="Lock aim to center" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
         </div>
       </div>
-      <div id="prompt"></div><div id="toast" role="status"></div>
+      <div id="toast" role="status"></div>
 
     </div>
     <dialog id="villager-dialog" aria-labelledby="villager-name">

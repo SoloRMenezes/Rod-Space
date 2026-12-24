@@ -16530,6 +16530,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "633d7daac0688bd9adb684a8b34285fe044135f92156a30af3cdf8df26658c02"
       },
       {
+        "path": "vaelwyn-mini/assets/game-BWcnSyfN.js",
+        "bytes": 264608,
+        "sha256": "1cfc664dd6946a4ab744d7b2418b18c6a538e53a450739ed88c438a8c4a483bf"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-BsMWDBxa.css",
         "bytes": 73715,
         "sha256": "3335eb173be4e49b68f62c73040f98b20cd0ce216e36639344477e5e3e72199f"
@@ -17366,8 +17371,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 22194,
-        "sha256": "6cf323244765603808a71473dde574bfe4bc3a53491277d6a7e3f28498d110e0"
+        "bytes": 21936,
+        "sha256": "81d7b8596115da712b8b59c671cacf1a95012468798822840fff53444fb7aa02"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/README.md",
@@ -23315,7 +23320,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 135600589,
-    "version": "8a2a6d0e8415a250"
+    "bytes": 135864939,
+    "version": "9a46c72d4cfa554e"
   }
 };
