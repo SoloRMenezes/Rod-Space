@@ -7,7 +7,7 @@ export function parseAdminCommand(input) {
     return n;
   };
   switch(name?.toLowerCase()) {
-    case 'fog': case 'fly': case 'freeze': case 'clear': case 'heal': return {name:name.toLowerCase()};
+    case 'unstuck': case 'fog': case 'fly': case 'freeze': case 'clear': case 'heal': return {name:name.toLowerCase()};
     case 'speed': return {name:'speed',value:number(args[0],4,100)};
     case 'time': {
       const presets={day:12,sunset:18,night:0, sunrise:6};
@@ -19,7 +19,7 @@ export function parseAdminCommand(input) {
       if(!entity)throw new Error('Choose an entity from the list.');
       return {name:'spawn',entity,count:Math.floor(number(args[1]??1,1,16))};
     }
-    default: throw new Error('Commands: fly, speed, time, freeze, fog, spawn, clear, heal.');
+    default: throw new Error('Commands: fly, unstuck, speed, time, freeze, fog, spawn, clear, heal.');
   }
 }
 

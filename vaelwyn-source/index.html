@@ -200,6 +200,7 @@
           <section class="admin-section">
             <h3>Flight</h3>
             <button id="admin-fly" type="button" aria-pressed="false">Flight: off</button>
+            <button id="admin-unstuck" type="button">Unstuck</button>
             <label class="admin-range" for="admin-speed"><span>Speed</span><output id="admin-speed-value">22</output>
               <input id="admin-speed" type="range" min="4" max="100" value="22"></label>
             <p>Space to rise · Shift to descend</p>
@@ -229,7 +230,7 @@
           <label for="admin-command">Command</label>
           <div><input id="admin-command" placeholder="/spawn goblin 3" autocomplete="off"><button type="submit">Run</button></div>
         </form>
-        <p id="admin-status" role="status">Press − to close. Commands include /fly, /speed, /time, /freeze, /fog, /spawn, /clear and /heal.</p>
+        <p id="admin-status" role="status">Press − to close. Commands include /fly, /unstuck, /speed, /time, /freeze, /fog, /spawn, /clear and /heal.</p>
       </div>
     </dialog>
     <dialog id="customizer" aria-labelledby="customizer-title">

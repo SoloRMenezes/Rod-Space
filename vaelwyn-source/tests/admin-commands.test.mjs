@@ -4,6 +4,7 @@ import {parseAdminCommand,isAdminShortcut} from '../src/admin-commands.js';
 
 test('admin commands parse controls, times and entities',()=>{
   assert.deepEqual(parseAdminCommand('/fly'),{name:'fly'});
+  assert.deepEqual(parseAdminCommand('/unstuck'),{name:'unstuck'});
   assert.deepEqual(parseAdminCommand('speed 42'),{name:'speed',value:42});
   assert.deepEqual(parseAdminCommand('time Night'),{name:'time',value:0});
   assert.deepEqual(parseAdminCommand('time 18.5'),{name:'time',value:18.5});

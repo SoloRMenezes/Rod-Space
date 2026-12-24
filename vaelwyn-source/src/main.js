@@ -8,6 +8,7 @@ import { createSaveSelector } from './save-selector.js';
 import {createVillageNpcs, targetVillager, routePosition, nextVillagerLine } from './village-npcs.js';
 import { loadModel } from './character-library.js';
 import {adminEntities,parseAdminCommand,isAdminShortcut} from './admin-commands.js';
+import {createPositionRecovery} from './position-recovery.js';
 import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
 import {playerSpeed,runAnimationRate,flightVertical} from './movement-speed.js';
@@ -150,6 +151,7 @@ let facingTarget=yaw+Math.PI;
 let health=100,mana=100,castTime=0,damageCooldown=0;
 let barrierTime=0,lanternTime=0,selectedSpell=null,attackCooldown=0,attackTime=0;
 const position=new THREE.Vector3(-1,0,23);
+const positionRecovery=createPositionRecovery(canMove,groundY);
 const keys=new Set();
 const hostiles=[], effects=[],campRespawns=new Map();
 const droppedItems=[],dropMaterials=new Map(),lootedCaches=new Set();
@@ -551,13 +553,15 @@ function updatePlayer(dt) {
   dashCooldown=Math.max(0,dashCooldown-dt);
   const dx=(dashing?dashX:-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed*dt;
   const dz=(dashing?dashZ:-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed*dt;
-  const oldX=position.x,oldZ=position.z;
+  const oldX=position.x,oldZ=position.z,oldY=position.y;
   if(admin.flight) {
     if(basinRadius(position.x+dx,position.z)<worldLimit)position.x+=dx;
     if(basinRadius(position.x,position.z+dz)<worldLimit)position.z+=dz;
     const ground=groundY(position.x,position.z),rise=flightVertical(keys);
     position.y=Math.max(ground,Math.min(500,position.y+rise*speed*dt));
     jumpY=position.y-ground;vertical=0;grounded=false;
+    if(oldX!==position.x || oldZ!==position.z)positionRecovery.track({x:oldX,y:oldY,z:oldZ},position);
+    else if(oldY!==position.y)positionRecovery.remember(position);
   } else {
     if(keys.has('Space') && grounded) {vertical=6.2;grounded=false;}
     const next=moveAcrossTerrain({x:position.x,z:position.z,y:position.y,grounded},
@@ -567,6 +571,7 @@ function updatePlayer(dt) {
     const fall=updateVertical({y:position.y,velocity:vertical,grounded},ground,dt);
     position.y=fall.y;vertical=fall.velocity;grounded=fall.grounded;
     jumpY=Math.max(0,position.y-ground);
+    if(oldX!==position.x || oldZ!==position.z)positionRecovery.remember(position);
   }
   player.position.copy(position);
   // Keep the last actual travel direction, including when a wall blocks movement.
@@ -804,7 +809,7 @@ function save(force=false) {
   if(!ready || switchingSave || !activeSlot || (!playing && !force))return;
   const slot=slots.find(s=>s.id===activeSlot);if(!slot)return;
   slot.appearance=customizer.appearance;
-  slot.journey={x:position.x,z:position.z,yaw,facing:player?.rotation.y,facingTarget,health,mana,
+  slot.journey={x:position.x,z:position.z,lastSafe:positionRecovery.snapshot(),yaw,facing:player?.rotation.y,facingTarget,health,mana,
     dayPhase,equippedSpells:[...equippedSpells],inventory:inventory.state,lootedCaches:[...lootedCaches],drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))};
   slot.updatedAt=Date.now();
   if(!writeSlots(localStorage,slots))toast('Could not save your journey.');
@@ -813,6 +818,9 @@ function restore(s) {
   try {
     if(!s || !Number.isFinite(s.x) || !Number.isFinite(s.z) || basinRadius(s.x,s.z)>=worldLimit)return false;
     position.set(s.x,groundY(s.x,s.z),s.z);
+    positionRecovery.reset(s.lastSafe);
+    const recovered=positionRecovery.recover(position);
+    if(recovered)position.set(recovered.x,recovered.y,recovered.z);
     yaw=Number.isFinite(s.yaw)?s.yaw:yaw;
     facingTarget=Number.isFinite(s.facingTarget)?s.facingTarget:
       Number.isFinite(s.facing)?s.facing:yaw+Math.PI;
@@ -834,7 +842,7 @@ function restore(s) {
 }
 function resetJourney() {
   lootedCaches.clear();
-  position.set(-1,groundY(-1,23),23);yaw=-.22;facingTarget=yaw+Math.PI;player.rotation.y=facingTarget;pitch=.1;health=mana=100;
+  position.set(-1,groundY(-1,23),23);positionRecovery.reset(position);yaw=-.22;facingTarget=yaw+Math.PI;player.rotation.y=facingTarget;pitch=.1;health=mana=100;
   dayPhase=.25;wasNight=false;respawnTimer=0;lastRegion=null;eliteTimer=2;
   selectedSpell=null;attackCooldown=0;attackTime=0;
   spellEffects.clear();for(const name of Object.keys(cooldowns))delete cooldowns[name];
@@ -863,6 +871,7 @@ function resume() {
   if(firstPerson)requestMouse();
 }
 function quitToMenu() {
+  if(!canMove(position.x,position.z))recoverStuckPosition(false);
   save();paused=false;playing=false;keys.clear();admin.flight=false;admin.frozen=false;admin.fog=true;
   jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);
   $('pause-screen').hidden=true;$('hud').hidden=true;$('menu').hidden=false;
@@ -1081,13 +1090,30 @@ function toggleAdmin() {
     refreshAdmin();adminDialog.showModal();$('admin-title').focus({preventScroll:true});
   }
 }
+function recoverStuckPosition(flight=admin.flight) {
+  const recovered=positionRecovery.recover(position,flight);
+  if(!recovered)return false;
+  position.set(recovered.x,recovered.y,recovered.z);
+  player.position.copy(position);
+  vertical=0;jumpY=Math.max(0,position.y-groundY(position.x,position.z));grounded=!flight;
+  dashTime=shiftTime=0;dashEffects.clear();keys.clear();touchControls.reset();
+  return true;
+}
 function runAdmin(command) {
   try {
     const c=parseAdminCommand(command);
     if(c.name==='fly') {
       admin.flight=!admin.flight;
-      if(!admin.flight){jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);player.position.copy(position);}
-      else {vertical=0;grounded=false;dashTime=shiftTime=0;dashEffects.clear();}
+      if(!admin.flight){
+        const recovered=recoverStuckPosition(false);
+        jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);player.position.copy(position);
+        positionRecovery.remember(position);
+        if(recovered){$('admin-status').textContent='Returned to last safe position.';refreshAdmin();save();return;}
+      } else {positionRecovery.remember(position);vertical=0;grounded=false;dashTime=shiftTime=0;dashEffects.clear();}
+    } else if(c.name==='unstuck') {
+      const recovered=recoverStuckPosition();
+      $('admin-status').textContent=recovered?'Returned to last safe position.':canMove(position.x,position.z)?'Already in a clear position.':'No safe position found.';
+      refreshAdmin();if(recovered)save();return;
     } else if(c.name==='speed')admin.speed=c.value;
     else if(c.name==='time')dayPhase=((c.value-6)/24%1+1)%1;
     else if(c.name==='freeze')admin.frozen=!admin.frozen;
@@ -1126,6 +1152,7 @@ $('admin-pause').onclick=()=>{
 $('admin-close').onclick=toggleAdmin;
 adminDialog.addEventListener('cancel',e=>{e.preventDefault();toggleAdmin();});
 $('admin-fly').onclick=()=>runAdmin('fly');
+$('admin-unstuck').onclick=()=>runAdmin('unstuck');
 $('admin-freeze').onclick=()=>runAdmin('freeze');
 $('admin-fog').onclick=()=>runAdmin('fog');
 $('admin-clear').onclick=()=>runAdmin('clear');
