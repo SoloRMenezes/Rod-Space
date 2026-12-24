@@ -167,6 +167,12 @@ export class Inventory {
     if(--stack.count===0)this.set(key,null);
     this.cursor=null;this.changed();
   }
+  canAdd(stack) {
+    if(!validStack(stack))return false;
+    const max=items[stack.id].stack||1;
+    const slots=[...this.state.hot,...this.state.bag];
+    return slots.reduce((n,s)=>n+(!s?max:s.id===stack.id?max-s.count:0),0)>=stack.count;
+  }
   add(stack) {
     if(!validStack(stack))return false;
     let remaining=stack.count;

@@ -22,6 +22,8 @@
   <main id="game">
     <div id="viewport"></div>
     <div id="hud" hidden>
+      <div id="cell-status" hidden style="position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#20372cdd;color:#f4dfb2;padding:8px 14px;border:1px solid #bba06a;border-radius:6px;pointer-events:none"></div>
+      <button id="cell-prompt" hidden style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%);padding:10px 16px;background:#20372c;color:#f4dfb2;border:1px solid #bba06a;border-radius:6px;pointer-events:auto"></button>
       <div id="fps-counter" aria-label="Frames per second">FPS —</div>
       <button id="open-world-map" class="map-wrap" aria-label="Open world map (M)" title="World map · M"><canvas id="map" width="180" height="180" aria-hidden="true"></canvas></button>
       <div class="mana">
@@ -140,6 +142,8 @@
           <button id="resume" class="pause-button primary" data-i18n="Resume">Resume</button>
           <button id="open-settings" class="pause-button" data-i18n="Settings">Settings</button>
           <button id="admin-pause" class="pause-button" type="button">Admin commands</button>
+          <button id="shard-menu" class="pause-button">Multiplayer Shard</button>
+          <button id="switch-character" class="pause-button">Switch Character</button>
           <button id="quit-menu" class="pause-button" data-i18n="Quit to Menu">Quit to Menu</button>
         </nav>
       </div>
@@ -296,5 +300,6 @@
     </dialog>
   </main>
   <script type="module" src="/src/main.js"></script>
+<dialog id="shard-dialog" style="color:#f4dfb2;background:#20372c;border:1px solid #bba06a;border-radius:8px;padding:24px;width:min(420px,90vw)"><h2>Multiplayer Shard</h2><p id="shard-info">Solo world. Sign in to Rod Space to play with friends.</p><input id="shard-code" placeholder="Invite code" maxlength="16" style="width:100%;margin-bottom:12px;padding:10px"><div style="display:grid;gap:8px"><button id="shard-create" class="pause-button">Create shard</button><button id="shard-join" class="pause-button">Join shard</button><button id="shard-leave" class="pause-button">Leave shard</button><button id="shard-close" class="pause-button">Back</button></div></dialog>
 </body>
 </html>

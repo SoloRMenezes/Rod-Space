@@ -1,3 +1,7 @@
+import {connectShard} from './shard.js';
+import {WORLD_ENTRANCES,entranceById} from './world-entrances.js';
+import {newWorldState,readWorldState,applyInstanceAction,dungeonLayout,floorState,enemyHP,chestState,mimicEnemy,remainingTime,floorComplete} from './instance-state.js';
+import {createInteriorScene,makeMimic,addDungeonEntrances} from './instance-scene.js';
 import {createLoadingScreen} from './loading-screen.js';
 import {createFpsCounter} from './fps-counter.js';
 import {moveAcrossSurfaces,updateVertical} from './terrain-motion.js';
@@ -26,7 +30,7 @@ import { createDashEffects } from './dash-fx.js';
 import { turnTowards, dodgeDirection, facingForMovement } from './character-facing.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
-import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe, ridgeRadius, roadRoutes } from './world.js';
+import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe as worldSafe, ridgeRadius, roadRoutes } from './world.js';
 import { Inventory, itemIcon, itemInfo } from './inventory.js';
 import { setHeldModel } from './held-model.js';
 import { settings, bindSettings, showSettingsPage, settingsBack, brightnessExposure } from './settings.js';
@@ -154,6 +158,75 @@ const position=new THREE.Vector3(-1,0,23);
 const positionRecovery=createPositionRecovery(canMove,groundY);
 const keys=new Set();
 const hostiles=[], effects=[],campRespawns=new Map();
+let activeInstance=null,storedOverworld=[],wardObject=null,mimicTemplate=null,exitGrace=0;
+let localWorld,checkpoint=null,cellDrops={},shard=null,soloSnapshot=null,shardPeers=[],peerActors=new Map(),presenceAt=0,lastCombat=-Infinity,cellBusy=false;
+try {const saved=JSON.parse(localStorage.getItem('rov-mini-world-v1')||'null');localWorld=readWorldState(saved?.world);checkpoint=saved?.checkpoint||null;cellDrops=saved?.drops||{};}catch{localWorld=newWorldState();}
+let ownerId=localStorage.getItem('rov-mini-owner');if(!ownerId){ownerId=crypto.randomUUID?.()||String(Date.now());localStorage.setItem('rov-mini-owner',ownerId);}
+function gameSafe(x,z){return activeInstance?activeInstance.entrance.kind==='house':worldSafe(x,z);}
+function instanceActor(){return {id:shard?.uid||ownerId,name:slots.find(s=>s.id===activeSlot)?.name||'Player'};}
+function instanceKey(){return activeInstance?activeInstance.entrance.id+':'+activeInstance.generation+':'+activeInstance.floor:'overworld';}
+function persistWorld(){if(shard)return;try{localStorage.setItem('rov-mini-world-v1',JSON.stringify({world:localWorld,checkpoint,drops:cellDrops}));}catch{}}
+function stashCellDrops(){cellDrops[instanceKey()]=droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}));}
+function swapDrops(){for(const d of droppedItems)scene.remove(d.sprite);droppedItems.length=0;for(const d of cellDrops[instanceKey()]||[])dropItem(d.stack,d.x,d.z,true);}
+function resetCellMotion(){vertical=jumpY=0;grounded=true;admin.flight=false;dashTime=0;dashEffects.clear();spellEffects.clear();for(const p of pulses){scene.remove(p.ring);p.ring.geometry.dispose();p.ring.material.dispose();}pulses.length=0;for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}effects.length=0;positionRecovery.reset(position);player.position.copy(position);}
+function setOverworldVisible(visible){world.group.visible=visible;sky.visible=visible;ambient.visible=visible;sun.visible=visible;if(wardObject)wardObject.visible=visible;for(const n of villageNpcs)n.root.visible=visible;}
+function sceneInstanceEnemies(){
+ if(!activeInstance?.layout)return;
+ const a=activeInstance,d=localWorld.dungeons[a.entrance.id],f=floorState(d,a.floor);
+ const desired=[...a.layout.enemies,...a.layout.chests.filter(c=>chestState(f,c.id).status==='mimic').map(mimicEnemy)];
+ for(const h of [...hostiles])if(h.instanceEnemy&&!desired.some(e=>e.id===h.instanceEnemy&&enemyHP(f,e)>0)){dissolve(h,0x9fffe8);hostiles.splice(hostiles.indexOf(h),1);}
+ for(const e of desired){const hp=enemyHP(f,e);if(hp<=0)continue;let h=hostiles.find(h=>h.instanceEnemy===e.id);if(!h){
+  const stats={...e,id:e.boss?e.id:undefined,asset:encounterAssets[e.model],actor:e.model==='mimic'&&mimicTemplate?{root:mimicTemplate.clone(true),animation:{stopAllAction(){},update(){}},clips:{}}:null};
+  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.adminSpawn=false;h.alert=0;h.label=e.label;}
+ }if(h)h.health=hp;}
+ a.view.updateChests(f);
+}
+function instanceMutation(type,args={}){const a=activeInstance,action={type,entranceId:a.entrance.id,floor:a.floor,generation:a.generation,...args};if(shard)return shard.act(action,instanceActor().name);const result=applyInstanceAction(localWorld,action,instanceActor());persistWorld();return result;}
+function hitHostile(h,amount){lastCombat=performance.now();if(h.instanceEnemy&&activeInstance){if(shard){if(h.pendingHit)return true;h.pendingHit=true;Promise.resolve(instanceMutation('damage',{enemyId:h.instanceEnemy,amount})).then(r=>{if(r.cleared)finishDungeon();}).catch(e=>toast(e.message)).finally(()=>h.pendingHit=false);return true;}const r=instanceMutation('damage',{enemyId:h.instanceEnemy,amount});sceneInstanceEnemies();if(r.cleared)finishDungeon();return hostiles.includes(h);}
+ h.health=Math.max(0,h.health-amount);if(!h.health){dissolve(h,0x9fffe8);removeHostile(h,true);hostiles.splice(hostiles.indexOf(h),1);return false;}return true;}
+async function loadCell(entrance,floor=1,restorePosition=null){
+ const d=entrance.kind==='dungeon'?localWorld.dungeons[entrance.id]:null;
+ const layout=d?dungeonLayout(entrance,d,floor):null;
+ const view=await createInteriorScene(entrance,layout,d?floorState(d,floor):null);
+ if(layout&&!mimicTemplate)mimicTemplate=await makeMimic();
+ if(!restorePosition)stashCellDrops();
+ if(!activeInstance){storedOverworld=hostiles.splice(0);for(const h of storedOverworld){h.root.visible=false;h.bar.visible=false;}}
+ else{for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;activeInstance.view.dispose();}
+ activeInstance={entrance,floor,generation:d?.generation||0,layout,view};scene.add(view.group);setOverworldVisible(false);
+ position.set(entrance.interiorSpawn.x,0,entrance.interiorSpawn.z);yaw=entrance.interiorSpawn.yaw;
+ if(restorePosition&&view.walkable(restorePosition.x,restorePosition.z)){position.set(restorePosition.x,0,restorePosition.z);yaw=restorePosition.yaw??yaw;}
+ scene.background.set(0x171821);scene.fog.color.set(0x171821);resetCellMotion();swapDrops();sceneInstanceEnemies();save(true);drawMap();
+}
+function leaveCell(){const a=activeInstance;if(!a)return;stashCellDrops();for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;a.view.dispose();activeInstance=null;setOverworldVisible(true);
+ hostiles.push(...storedOverworld);storedOverworld=[];for(const h of hostiles)h.root.visible=true;
+ const {x,z,yaw:angle}=a.entrance.exit;position.set(x,groundY(x,z),z);yaw=angle;resetCellMotion();
+ const safe=positionRecovery.recover(position);if(safe)position.set(safe.x,safe.y,safe.z);
+ exitGrace=performance.now()+3500;swapDrops();save(true);}
+function cellTransition(task){if(entry)return;keys.clear();releaseMouse();touchControls.reset();$('hud').hidden=true;$('transition-fog').hidden=false;$('transition-fog').style.opacity=0;
+ entry={kind:'cell',start:performance.now(),cover:.65,reveal:.85,task,loading:false,revealStart:null};}
+function enterEntrance(e){if(entry||cellBusy)return;cellBusy=true;const action={type:'enter',entranceId:e.id};Promise.resolve().then(()=>shard?shard.act(action,instanceActor().name):applyInstanceAction(localWorld,action,instanceActor())).then(()=>{persistWorld();cellTransition(()=>loadCell(e));}).catch(err=>toast(err.message)).finally(()=>cellBusy=false);}
+function finishDungeon(){if(entry)return;toast('Dungeon cleared! Entrance sealed.');cellTransition(async()=>leaveCell());}
+function nearbyCellTarget(){if(!activeInstance)return WORLD_ENTRANCES.filter(e=>Math.hypot(position.x-e.entry.x,position.z-e.entry.z)<e.reach&&Math.abs(position.y-e.entry.y)<3).sort((a,b)=>Math.hypot(position.x-a.entry.x,position.z-a.entry.z)-Math.hypot(position.x-b.entry.x,position.z-b.entry.z))[0];
+ return activeInstance.view.targets.filter(t=>Math.hypot(t.x-position.x,t.z-position.z)<2.6).sort((a,b)=>Math.hypot(a.x-position.x,a.z-position.z)-Math.hypot(b.x-position.x,b.z-position.z))[0];}
+function interactCell(){if(cellBusy||!playing||paused||entry||inventory.open||grimoire.open||admin.open||talkingNpc||deathTime!==null)return false;const t=nearbyCellTarget();if(!t)return false;if(!activeInstance){enterEntrance(t);return true;}
+ cellBusy=true;(async()=>{try {if(t.type==='exit'||t.type==='finish'){cellTransition(async()=>leaveCell());}
+ else if(t.type==='claim'){const h=localWorld.interiors[activeInstance.entrance.interiorId];if(h?.ownerId===instanceActor().id){toast('You own this house.');}else{await instanceMutation('claim');toast('House claimed!');}}
+ else if(t.type==='descend'){await instanceMutation('descend');const a=activeInstance;cellTransition(()=>loadCell(a.entrance,a.floor+1));}
+ else if(t.type==='chest'){const d=localWorld.dungeons[activeInstance.entrance.id],f=floorState(d,activeInstance.floor),status=chestState(f,t.id).status;if(status==='looted'){toast('Chest already looted.');return true;}
+ if(status!=='mimic'&&!(status==='sealed'&&t.mimic)&&!inventory.canAdd(t.loot)){toast('Inventory full.');return true;}
+ const result=await instanceMutation('chest',{chestId:t.id});if(result.mimic){toast('A mimic!');}else if(!result.already){inventory.add(t.loot);toast('Loot collected.');}sceneInstanceEnemies();save(true);if(result.cleared)finishDungeon();}
+ }catch(err){toast(err.message);}finally{cellBusy=false;}})();return true;}
+function peersHere(){const a=activeInstance;return shardPeers.filter(p=>Date.now()-(p.seenAt?.toMillis?.()||0)<12000&&p.cell===(a?.entrance.id||'')&&p.floor===(a?.floor||0)&&p.generation===(a?.generation||0));}
+function inCombat(){return performance.now()-lastCombat<10000||hostiles.some(h=>h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<12);}
+function switchLocked(){return !!shard&&peersHere().some(p=>p.combat||inCombat());}
+function updatePeers(dt){if(!shard)return;const now=performance.now(),a=activeInstance;if(now-presenceAt>1500){presenceAt=now;shard.presence({name:instanceActor().name.slice(0,80),x:position.x,y:position.y,z:position.z,yaw:player.rotation.y,cell:a?.entrance.id||'',floor:a?.floor||0,generation:a?.generation||0,combat:inCombat()}).catch(()=>{});}
+ const peers=peersHere();for(const [uid,v] of peerActors)if(!peers.some(p=>p.uid===uid)){scene.remove(v.root);peerActors.delete(uid);}
+ for(const p of peers){let v=peerActors.get(p.uid);if(!v){v=character(playerAssets.Mage,1.8);scene.add(v.root);v.root.position.set(p.x,p.y,p.z);peerActors.set(p.uid,v);}const t=new THREE.Vector3(p.x,p.y,p.z),moving=v.root.position.distanceTo(t)>.2;v.root.position.lerp(t,1-Math.exp(-dt*7));v.root.rotation.y=p.yaw;animateActor(v,moving?'Walking_A':'Idle',dt);}}
+function onShardWorld(next){if(!shard)return;localWorld=next;if(activeInstance?.layout){const d=next.dungeons[activeInstance.entrance.id];if(!d||d.clearedAt||d.generation!==activeInstance.generation){if(!entry&&!cellBusy)finishDungeon();}else sceneInstanceEnemies();}}
+async function setShard(create){if(activeInstance)throw Error('Return outdoors before joining a shard.');if(shard)throw Error('Leave your current shard first.');save(true);const c=await connectShard($('shard-code').value,create,onShardWorld,p=>shardPeers=p,e=>toast(e.message));soloSnapshot={world:localWorld,checkpoint,cellDrops};shard=c;localWorld=c.world;cellDrops={};checkpoint=null;for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;swapDrops();position.set(-1,groundY(-1,23),23);resetCellMotion();$('shard-code').value=c.code;$('shard-info').textContent='Connected. Share the invite code with up to 3 friends.';presenceAt=0;}
+async function leaveShard(){if(!shard)return;if(activeInstance)leaveCell();const c=shard;await c.close();shard=null;shardPeers=[];for(const v of peerActors.values())scene.remove(v.root);peerActors.clear();for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;localWorld=soloSnapshot.world;checkpoint=soloSnapshot.checkpoint;cellDrops=soloSnapshot.cellDrops;soloSnapshot=null;position.set(checkpoint?.x??-1,groundY(checkpoint?.x??-1,checkpoint?.z??23),checkpoint?.z??23);resetCellMotion();swapDrops();save(true);$('shard-info').textContent='Solo world';}
+function updateCellPrompt(){const el=$('cell-prompt');const t=playing&&!paused&&!entry&&!inventory.open&&!grimoire.open?nearbyCellTarget():null;el.hidden=!t;if(t){let label=t.label||('Enter '+t.name);if(t.type==='claim'&&localWorld.interiors[activeInstance.entrance.interiorId]?.ownerId===instanceActor().id)label='Your house';el.textContent=label+' · R / tap';}const info=$('cell-status');info.hidden=!activeInstance; if(activeInstance){const a=activeInstance;const h=localWorld.interiors[a.entrance.interiorId];info.textContent=a.entrance.name+(a.layout?' • Floor '+a.floor+'/'+a.entrance.floors:h?.ownerName?' • '+h.ownerName:'');}}
+
 const droppedItems=[],dropMaterials=new Map(),lootedCaches=new Set();
 const healthBarGeometry=new THREE.PlaneGeometry(1,1);
 const healthBarBack=new THREE.MeshBasicMaterial({color:0x302b2b,side:THREE.DoubleSide});
@@ -227,6 +300,7 @@ function nearbyVillager() {
   if(!world)return null;
   camera.updateMatrixWorld();
   aimRay.setFromCamera(mouseLocked||touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
+  if(activeInstance)return null;
   return targetVillager(villageNpcs,position,aimRay.ray,groundY);
 }
 function talkToVillager() {
@@ -294,15 +368,15 @@ function wardLine() {
   const g=new THREE.BufferGeometry();g.setIndex(indices);
   g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
   const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x9ee5d8,transparent:true,opacity:.38,side:THREE.DoubleSide,depthWrite:false}));
-  scene.add(m);
+  scene.add(m);wardObject=m;
 }
 function spawnHostile(x,z,model,elite=null,region=regionAt(x,z),adminSpawn=false) {
-  if(!region || !canMove(x,z) || (!adminSpawn && (isSafe(x,z) || regionAt(x,z)!==region ||
+  if(!region || !canMove(x,z) || (!adminSpawn && (gameSafe(x,z) || regionAt(x,z)!==region ||
     Math.hypot(x-position.x,z-position.z)<20)) ||
-    hostiles.some(h=>Math.hypot(h.root.position.x-x,h.root.position.z-z)<2.4))return false;
+    (!activeInstance&&hostiles.some(h=>Math.hypot(h.root.position.x-x,h.root.position.z-z)<2.4)))return false;
   const stats=elite||commonModels[model],asset=elite?.asset||encounterAssets[model];
-  if(!stats || !asset)return false;
-  const actor=character(asset,stats.height*(elite?1:.94+rand()*.12));
+  if(!stats || (!asset&&!elite?.actor))return false;
+  const actor=elite?.actor||character(asset,stats.height*(elite?1:.94+rand()*.12));
   if(elite?.tint && !elite.asset) {
     const tint=actor.root;
     tint.traverse(o=>{
@@ -393,10 +467,10 @@ function dissolve(h,color=0x9ce9d5) {
 let respawnTimer=0;
 // Idle creatures avoid the ward. Pursuit can cross it, triggering dissolution.
 function canPatrol(x,z) {
-  return canMove(x,z) && !isSafe(x,z);
+  return canMove(x,z) && !gameSafe(x,z);
 }
 function updateHostiles(dt) {
-  const playerSafe=isSafe(position.x,position.z);
+  const playerSafe=gameSafe(position.x,position.z);
   for(let i=hostiles.length-1;i>=0;i--){
     const h=hostiles[i], p=h.root.position;
     h.slowTime=Math.max(0,(h.slowTime||0)-dt);
@@ -442,7 +516,7 @@ function updateHostiles(dt) {
       if(canMove(p.x+ux*step,p.z))p.x+=ux*step;
       if(canMove(p.x,p.z+uz*step))p.z+=uz*step;
     }
-    if(isSafe(p.x,p.z)) {
+    if(gameSafe(p.x,p.z)) {
       dissolve(h);removeHostile(h);hostiles.splice(i,1);
       if(distance<15) toast('The ward dissolved a hostile creature.');
       continue;
@@ -452,19 +526,19 @@ function updateHostiles(dt) {
     if(h.elite && distance<18 && !h.announced) {
       h.announced=true;
       const elite=regions[h.region].elites.find(e=>e.id===h.elite);
-      if(elite)toast(elite.label);
+      if(elite||h.label)toast(h.label||elite.label);
     }
     h.bar.position.set(p.x,p.y+(h.elite?3.9:2.15),p.z);h.bar.quaternion.copy(camera.quaternion);
     const fraction=h.health/h.maxHealth,half=h.elite?.94:.47;
     h.fill.scale.x=half*2*fraction;
     h.fill.position.x=-half+half*fraction;
-    if(!isSafe(position.x,position.z) && distance<1.6 && !(h.stun>0) && damageCooldown<=0) {
+    if(!gameSafe(position.x,position.z) && distance<1.6 && !(h.stun>0) && damageCooldown<=0) {
       if(barrierTime>0) {
         barrierTime=0;spellBurst(position,0x93d9ff);toast('Barrier absorbed the hit.');
       } else health=Math.max(0,health-Math.max(1,(h.damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));
-      damageCooldown=.85;
+      lastCombat=performance.now();damageCooldown=.85;
     }
-    animateActor(h.actor,moving?'Walking_A':'Idle',dt);
+    if(!h.instanceEnemy?.startsWith('mimic-'))animateActor(h.actor,moving?'Walking_A':'Idle',dt);
   }
   for(let i=effects.length-1;i>=0;i--){
     const e=effects[i];e.life-=dt*1.3;
@@ -472,6 +546,7 @@ function updateHostiles(dt) {
     e.material.opacity=Math.max(0,e.life);
     if(e.life<=0){scene.remove(e.particles);e.material.dispose();e.geo.dispose();effects.splice(i,1);}
   }
+  if(activeInstance)return;
   encounterTime+=dt;
   const region=regionAt(position.x,position.z);
   if(region!==lastRegion) {
@@ -498,10 +573,12 @@ function updateHostiles(dt) {
   wasNight=isNight();
 }
 function groundY(x,z) {
+  if(activeInstance)return 0;
   const y=surfaceHeight(x,z);
   return lakeRadius(x,z)<1.08?Math.max(y,1.4/2.1):y;
 }
 function canMove(x,z) {
+  if(activeInstance)return activeInstance.view.walkable(x,z);
   return basinRadius(x,z)<worldLimit && world.isClearAt(x,z);
 }
 function dropItem(stack,x=position.x-Math.sin(yaw)*1.5,z=position.z-Math.cos(yaw)*1.5,armed=false) {
@@ -553,7 +630,7 @@ function updateDrops() {
     const d=droppedItems[i],distance=Math.hypot(position.x-d.x,position.z-d.z);
     d.sprite.position.set(d.x,groundY(d.x,d.z)+.6+Math.sin(performance.now()*.003+d.phase)*.1,d.z);
     if(distance>2.7)d.armed=true;
-    if(d.armed && distance<1 && inventory.add(d.stack)) {
+    if(d.armed && distance<1 && inventory.canAdd(d.stack) && inventory.add(d.stack)) {
       scene.remove(d.sprite);droppedItems.splice(i,1);save();
       toast(t('Picked up {item}.').replace('{item}',t(itemInfo(d.stack.id).name)));
     }
@@ -566,7 +643,7 @@ function updatePlayer(dt) {
   const length=Math.hypot(forward,side);
   if(length>1){forward/=length;side/=length;}
   const moving=!!(forward||side||dashTime>0);
-  const swimming=lakeRadius(position.x,position.z)<.94;
+  const swimming=!activeInstance&&lakeRadius(position.x,position.z)<.94;
   const shifting=keys.has('ShiftLeft')||keys.has('ShiftRight');
   shiftTime=shifting && !admin.flight?shiftTime+dt:0;
   const running=!admin.flight && (touchControls.running || shifting && shiftTime>.22);
@@ -578,6 +655,7 @@ function updatePlayer(dt) {
   const dx=(dashing?dashX:-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed*dt;
   const dz=(dashing?dashZ:-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed*dt;
   const oldX=position.x,oldZ=position.z,oldY=position.y;
+  if(activeInstance)admin.flight=false;
   if(admin.flight) {
     if(basinRadius(position.x+dx,position.z)<worldLimit)position.x+=dx;
     if(basinRadius(position.x,position.z+dz)<worldLimit)position.z+=dz;
@@ -588,12 +666,12 @@ function updatePlayer(dt) {
     else if(oldY!==position.y)positionRecovery.remember(position);
   } else {
     if(keys.has('Space') && grounded) {vertical=6.2;grounded=false;}
-    const clearAtHeight=(x,z,y)=>basinRadius(x,z)<worldLimit&&world.isClearAtHeight(x,z,y);
+    const clearAtHeight=(x,z,y)=>activeInstance?canMove(x,z):basinRadius(x,z)<worldLimit&&world.isClearAtHeight(x,z,y);
     const next=moveAcrossSurfaces({x:position.x,z:position.z,y:position.y,grounded},
-      dx,dz,clearAtHeight,groundY,world.objectSurfaceAt);
+      dx,dz,clearAtHeight,groundY,activeInstance?()=>-Infinity:world.objectSurfaceAt);
     position.x=next.x;position.z=next.z;position.y=next.y;grounded=next.grounded;
     const ground=groundY(position.x,position.z);
-    const floor=Math.max(ground,world.objectSurfaceAt(position.x,position.z,position.y+.025));
+    const floor=Math.max(ground,activeInstance?-Infinity:world.objectSurfaceAt(position.x,position.z,position.y+.025));
     let fall=updateVertical({y:position.y,velocity:vertical,grounded},floor,dt);
     if(fall.y>position.y&&!clearAtHeight(position.x,position.z,fall.y))
       fall={y:position.y,velocity:0,grounded:false};
@@ -612,7 +690,9 @@ function updatePlayer(dt) {
   animateActor(playerActor,dashing?dashClip:attackTime>0?'Melee_Attack':casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
   dashEffects.update(dt,position,dashX,dashZ,dashing);
   player.visible=!firstPerson;
-  const safe=isSafe(position.x,position.z);
+  if(!activeInstance&&!admin.flight&&grounded&&!entry&&performance.now()>exitGrace){const e=WORLD_ENTRANCES.find(e=>e.kind==='dungeon'&&Math.hypot(e.entry.x-position.x,e.entry.z-position.z)<e.triggerRadius&&!remainingTime(localWorld.dungeons[e.id]));if(e)enterEntrance(e);}
+  if(activeInstance)return;
+  const safe=gameSafe(position.x,position.z);
   if(safe!==updatePlayer.lastSafe){
     if(updatePlayer.lastSafe!==undefined) toast(safe?'Entered the Hollowmere ward.':'Left the Hollowmere ward.');
     updatePlayer.lastSafe=safe;
@@ -641,6 +721,7 @@ function updateCamera(dt) {
       tmp.x+=rightX;tmp.z+=rightZ;
       target.x+=rightX;target.z+=rightZ;
     }
+    if(activeInstance){const end=tmp.clone(),start=position.clone();start.y+=1.6;for(let i=1;i<=20;i++){const v=start.clone().lerp(end,i/20);if(!activeInstance.view.cameraClear(v.x,v.z)){tmp.copy(start).lerp(end,Math.max(0,(i-1)/20));break;}}}
     tmp.y=Math.max(tmp.y,groundY(tmp.x,tmp.z)+.6);
     if(entry || locked)camera.position.copy(tmp);
     else camera.position.lerp(tmp,1-Math.exp(-dt*14));
@@ -685,8 +766,7 @@ const grimoire=createGrimoire(spellCosts,()=>equippedSpells,equipFromGrimoire,()
 const spellEffects=createSpellEffects(scene,{groundY,canMove,getHostiles:()=>hostiles,
   hit(h,damage){
     const i=hostiles.indexOf(h);if(i<0)return;
-    h.health=Math.max(0,h.health-damage);
-    if(!h.health){dissolve(h,0x9fffe8);removeHostile(h,true);hostiles.splice(i,1);}
+    hitHostile(h,damage);
   },
   heal(amount){health=Math.min(100,health+amount);}
 });
@@ -716,8 +796,7 @@ function pulse() {
     const h=hostiles[i];
     const dx=h.root.position.x-position.x,dz=h.root.position.z-position.z,d=Math.hypot(dx,dz);
     if(d<9) {
-      h.health=Math.max(0,h.health-25);
-      if(h.health===0){dissolve(h,0x9fffe8);removeHostile(h,true);hostiles.splice(i,1);continue;}
+      if(!hitHostile(h,25))continue;
       h.stun=.38;h.alert=0;
       const ux=d>.01?dx/d:-Math.sin(yaw),uz=d>.01?dz/d:-Math.cos(yaw);
       const p=h.root.position;
@@ -744,8 +823,8 @@ function getBlinkAim() {
   }
   camera.updateMatrixWorld();
   aimRay.setFromCamera(mouseLocked || touchControls.aimLocked ? new THREE.Vector2(0,0) : cursorAim,camera);
-  world.floor.updateWorldMatrix(true,true);
-  const hit=aimRay.intersectObject(world.floor,true)[0];
+  const floor=activeInstance?.view.floor||world.floor;floor.updateWorldMatrix(true,true);
+  const hit=aimRay.intersectObject(floor,true)[0];
   if(hit) {
     // Aim at the point under the cursor, measured from the player's feet.
     aimDirection.copy(hit.point).sub(position);
@@ -821,11 +900,11 @@ function updatePulse(dt) {
   }
 }
 const worldMap=createWorldMap();
-function drawMap(){worldMap.draw({x:position.x,z:position.z,yaw},hostiles);}
+function drawMap(){if(activeInstance){const ctx=$('map').getContext('2d'),n=180,scale=5;ctx.fillStyle='#192d26';ctx.fillRect(0,0,n,n);ctx.save();ctx.translate(n/2,n/2);ctx.rotate(-yaw);ctx.translate(-position.x*scale,-position.z*scale);ctx.fillStyle='#bba982';for(const tile of activeInstance.view.tiles){const [x,z]=tile.split(',').map(Number);ctx.fillRect((x*2.6-1.3)*scale,(z*2.6-1.3)*scale,2.6*scale+.1,2.6*scale+.1);}ctx.fillStyle='#dd827b';for(const h of hostiles){ctx.beginPath();ctx.arc(h.root.position.x*scale,h.root.position.z*scale,2.5,0,Math.PI*2);ctx.fill();}ctx.restore();ctx.fillStyle='#f5e1a8';ctx.beginPath();ctx.moveTo(n/2,n/2-7);ctx.lineTo(n/2-5,n/2+5);ctx.lineTo(n/2+5,n/2+5);ctx.closePath();ctx.fill();return;}worldMap.draw({x:position.x,z:position.z,yaw},hostiles);}
 function drawMapBase(){drawMap();}
 let mapWasLocked=false;
 function openWorldMap(){
-  if(!playing || paused || inventory.open || grimoire.open || admin.open || talkingNpc)return;
+  if(activeInstance||!playing || paused || inventory.open || grimoire.open || admin.open || talkingNpc)return;
   mapWasLocked=mouseLocked || lockPending;
   keys.clear();touchControls.reset();releaseMouse();drawMap();worldMap.show();
 }
@@ -837,8 +916,8 @@ function save(force=false) {
   if(!ready || switchingSave || !activeSlot || (!playing && !force))return;
   const slot=slots.find(s=>s.id===activeSlot);if(!slot)return;
   slot.appearance=customizer.appearance;
-  slot.journey={x:position.x,z:position.z,y:grounded&&!admin.flight?position.y:undefined,lastSafe:positionRecovery.snapshot(),yaw,facing:player?.rotation.y,facingTarget,health,mana,
-    dayPhase,equippedSpells:[...equippedSpells],inventory:inventory.state,lootedCaches:[...lootedCaches],drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))};
+  checkpoint={x:position.x,z:position.z,y:grounded&&!admin.flight?position.y:undefined,lastSafe:positionRecovery.snapshot(),yaw,facing:player?.rotation.y,facingTarget,dayPhase,lootedCaches:[...lootedCaches],instance:activeInstance?{entranceId:activeInstance.entrance.id,floor:activeInstance.floor,generation:activeInstance.generation}:null};stashCellDrops();persistWorld();
+  slot.journey={health,mana,equippedSpells:[...equippedSpells],inventory:inventory.state};
   slot.updatedAt=Date.now();
   if(!writeSlots(localStorage,slots))toast('Could not save your journey.');
 }
@@ -886,7 +965,7 @@ function showPauseMain() {
   $('pause-screen').setAttribute('aria-labelledby','pause-title');$('pause-screen').focus();
 }
 function pause() {
-  if(!playing || paused)return;
+  if(!playing || paused || entry?.kind==='cell')return;
   touchControls.reset();
   if(admin.open){admin.open=false;adminDialog.close();keys.clear();}
   if(entry)finishEntry(false);
@@ -902,6 +981,7 @@ function resume() {
   if(firstPerson)requestMouse();
 }
 function isSupportedPosition(x,z,y) {
+  if(activeInstance)return canMove(x,z)&&Math.abs(y)<.04;
   const support=Math.max(groundY(x,z),world.objectSurfaceAt(x,z,y+.025));
   return Math.abs(y-support)<.04&&world.isClearAtHeight(x,z,y);
 }
@@ -943,6 +1023,7 @@ function finishEntry(animate=true) {
 }
 function updateEntry(now) {
   if(!entry)return;
+  if(entry.kind==='cell'){const e=entry,p=(now-e.start)/1000/e.cover;if(p<1){$('transition-fog').style.opacity=ease(p);return;}if(!e.loading){e.loading=true;$('transition-fog').style.opacity=1;Promise.resolve().then(e.task).catch(err=>toast(err.message)).finally(()=>{e.revealStart=performance.now();});}if(e.revealStart!==null){const r=(now-e.revealStart)/1000/e.reveal;$('transition-fog').style.opacity=1-ease(r);if(r>=1){finishEntry(false);if(firstPerson)requestMouse();}}return;}
   const elapsed=(now-entry.start)/1000;
   if(elapsed<entry.cover) {
     const p=ease(elapsed/entry.cover);
@@ -1014,28 +1095,28 @@ function closeInventory() {
   if(firstPerson)requestMouse();
 }
 async function activateSlot(id) {
-  const slot=slots.find(s=>s.id===id);
-  if(!slot)throw new Error('Save not found');
-  await ensureCharacterSkin(playerAssets,slot.appearance);
-  switchingSave=true;
+  const slot=slots.find(s=>s.id===id);if(!slot)throw Error('Save not found');
+  const switching=!!activeSlot||playing;await ensureCharacterSkin(playerAssets,slot.appearance);
+  if(switchLocked())throw Error('Cannot switch characters while in combat with another player.');
+  if(switching)save(true);switchingSave=true;
   try {
-    activeSlot=id;
-    for(const d of droppedItems)scene.remove(d.sprite);
-    droppedItems.length=0;
-    for(const h of hostiles){scene.remove(h.root,h.bar);h.actor.animation.stopAllAction();}
-    hostiles.length=0;eliteCooldowns.clear();campRespawns.clear();
-    for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}
-    effects.length=0;
-    equippedSpells=defaultSpellLoadout();renderSpellLoadout();
-    inventory.reset();resetJourney();
-    if(slot.journey)restore(slot.journey);
-    customizer.setAppearance(slot.appearance);
-    player.remove(playerActor.root);playerActor=makePlayerActor(slot.appearance);player.add(playerActor.root);
-    applyEquipment(playerActor.root);preparePlayerPose();inventory.replacePreview(playerActor);
+    activeSlot=id;const personal=slot.journey||{};
+    if(!switching){
+      const initial=checkpoint||personal;
+      resetJourney();
+      if(Number.isFinite(initial.x)&&Number.isFinite(initial.z)){
+        restore({...initial,inventory:null});if(initial.instance){const e=entranceById(initial.instance.entranceId),d=localWorld.dungeons[e?.id];if(e&&(e.kind==='house'||d&&!d.clearedAt&&d.generation===initial.instance.generation)){await loadCell(e,initial.instance.floor,initial);}else if(e){position.set(e.exit.x,groundY(e.exit.x,e.exit.z),e.exit.z);}}
+      }
+      if(checkpoint&&!activeInstance)swapDrops();else if(initial.drops&&!activeInstance)stashCellDrops();
+    }
+    health=Number.isFinite(personal.health)?Math.max(1,personal.health):100;mana=Number.isFinite(personal.mana)?Math.max(0,personal.mana):100;
+    equippedSpells=normalizeSpellLoadout(personal.equippedSpells);renderSpellLoadout();inventory.reset();if(personal.inventory)inventory.restore(personal.inventory);
+    customizer.setAppearance(slot.appearance);player.remove(playerActor.root);playerActor=makePlayerActor(slot.appearance);player.add(playerActor.root);applyEquipment(playerActor.root);preparePlayerPose();inventory.replacePreview(playerActor);player.position.copy(position);
   } finally {switchingSave=false;}
-  save(true);beginEntry();
+  save(true);if(playing)resume();else beginEntry();
 }
 function editSlot(id) {
+  if(switchLocked()){toast('Cannot switch characters during combat.');return;}
   const slot=slots.find(s=>s.id===id);if(!slot)return;
   customizer.openFor(slot.appearance,{
     name:slot.name,
@@ -1051,6 +1132,7 @@ const saveSelector=createSaveSelector({
   getSlots:()=>slots,thumbnail:appearance=>customizer.thumbnail(appearance),
   onPlay:activateSlot,
   onNew(name) {
+    if(switchLocked()){toast('Cannot switch characters during combat.');return;}
     customizer.openFor(defaultAppearance(),{
       onApply(appearance) {
         const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
@@ -1068,6 +1150,11 @@ const saveSelector=createSaveSelector({
   }
 });
 $('play').addEventListener('click',()=>saveSelector.show());
+$('switch-character').addEventListener('click',()=>{if(switchLocked()){toast('Cannot switch characters while in combat with another player.');return;}save(true);saveSelector.show();});
+$('shard-menu').addEventListener('click',()=>$('shard-dialog').showModal());
+$('shard-close').addEventListener('click',()=>$('shard-dialog').close());
+for(const [id,fn] of [['shard-create',()=>setShard(true)],['shard-join',()=>setShard(false)],['shard-leave',leaveShard]])$(id).addEventListener('click',async()=>{const buttons=$('shard-dialog').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);try{await fn();}catch(e){$('shard-info').textContent=e.message;}finally{buttons.forEach(b=>b.disabled=false);}});
+$('cell-prompt').addEventListener('click',interactCell);
 function selectSpell(name) {
   selectedSpell=selectedSpell===name?null:name;
   for(const button of spellButtons) {
@@ -1082,7 +1169,7 @@ spellButtons.forEach(button=>{
 });
 $('close-inventory').addEventListener('click',closeInventory);
 function nearbyCampCache() {
-  if(!world)return null;
+  if(activeInstance||!world)return null;
   camera.updateMatrixWorld();
   aimRay.setFromCamera(mouseLocked||touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
   return targetedCampCache(campCaches,lootedCaches,position,aimRay.ray,groundY);
@@ -1091,7 +1178,7 @@ function searchCampCache() {
   const cache=nearbyCampCache();
   if(!cache)return false;
   const stack=cache.loot;
-  if(inventory.add({...stack})) {
+  if(inventory.canAdd(stack)&&inventory.add({...stack})) {
     lootedCaches.add(cache.id);
     toast('Found '+itemInfo(stack.id).name+(stack.count>1?' ×'+stack.count:'')+'.');
     save();
@@ -1224,6 +1311,7 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(e.ctrlKey || e.metaKey || e.altKey)return;
+  if(e.code==='KeyR'&&!paused&&!e.repeat&&interactCell()){e.preventDefault();return;}
   if(paused) {
     if(e.code==='Escape' && !e.repeat) {
       e.preventDefault();
@@ -1349,6 +1437,7 @@ renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 function worldAction() {
   if(!playing || paused || entry || inventory.open || grimoire.open || admin.open || talkingNpc || deathTime!==null)return;
   if(selectedSpell){castSpell(selectedSpell);return;}
+  if(interactCell())return;
   if(talkToVillager() || searchCampCache())return;
   attackTarget();
 }
@@ -1374,10 +1463,8 @@ function attackTarget() {
   }
   attackCooldown=.45;attackTime=.38;
   if(!nearest)return;
-  nearest.health=Math.max(0,nearest.health-20);nearest.stun=.25;
-  if(nearest.health===0) {
-    const index=hostiles.indexOf(nearest);
-    dissolve(nearest,0x9fffe8);removeHostile(nearest,true);hostiles.splice(index,1);
+  nearest.stun=.25;
+  if(!hitHostile(nearest,20)) {
     toast('Hostile defeated.');
   } else spellBurst(nearest.root.position,0xf5c181);
 }
@@ -1385,7 +1472,7 @@ renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 renderer.domElement.addEventListener('mousedown',e=>{
   if(e.button===2 && !touchControls.enabled) {
     e.preventDefault();if(!mouseLocked)updateCursorAim(e);
-    if(!talkToVillager())searchCampCache();
+    if(!interactCell()&&!talkToVillager())searchCampCache();
   } else if(e.button===0 && mouseLocked)worldAction();
 });
 let lookStartX=0,lookStartY=0,lookMoved=false;
@@ -1515,15 +1602,15 @@ document.addEventListener('visibilitychange',()=>fpsCounter.reset());
 function frame() {
   fpsCounter.tick(performance.now());
   syncMouseMode();
-  updateCampPrompt();
+  if(!activeInstance)updateCampPrompt();else $('prompt').classList.remove('visible');updateCellPrompt();if(paused)$('switch-character').disabled=switchLocked();
   requestAnimationFrame(frame);
   if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   gameMusic.update(dt,playing,
     hostiles.some(h=>h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<22));
-  updateEntry(performance.now());
+  updateEntry(performance.now());if(shard)updatePeers(dt);
   if(playing && !paused && !entry && ready && !inventory.open && !grimoire.open && !worldMap.open && !admin.open && !talkingNpc && (!firstPerson || mouseLocked || touchControls.enabled)) {
-    if(!admin.frozen)dayPhase=(dayPhase+realDt/cycleSeconds)%1;
+    if(!activeInstance&&!admin.frozen)dayPhase=(dayPhase+realDt/cycleSeconds)%1;
     const zoomDirection=(keys.has('KeyO')?1:0)-(keys.has('KeyI')?1:0);
     if(zoomDirection)setZoom(zoom+zoomDirection*dt*12);
     else if(touchZoomTarget!==null){
@@ -1538,11 +1625,11 @@ function frame() {
       const duration=deathClip?.duration||1.5;
       animateActor(playerActor,deathTime>=duration?'Death_Pose':'Death',dt);
       deathTime+=dt;
-      if(deathTime>=duration+1.25){resetJourney();toast('Returned to Hollowmere.');}
+      if(deathTime>=duration+1.25){if(activeInstance)leaveCell();resetJourney();toast('Returned to Hollowmere.');}
     } else {
-      updatePlayer(dt);updateHostiles(dt);updatePulse(dt);updateDrops();updateVillageNpcs(dt);
+      updatePlayer(dt);updateHostiles(dt);updatePulse(dt);updateDrops();if(!activeInstance)updateVillageNpcs(dt);
       mana=Math.min(100,mana+dt*(9+inventory.stats().regen));
-      if(isSafe(position.x,position.z))health=Math.min(100,health+dt*8);
+      if(gameSafe(position.x,position.z))health=Math.min(100,health+dt*8);
       if(health<=0){deathTime=0;castHeldKey=null;keys.clear();dashEffects.clear();}
     }
     $('health-value').textContent=Math.ceil(health);$('health-fill').style.width=health+'%';
@@ -1564,17 +1651,16 @@ function frame() {
   customizer.render(dt,!playing && !$("menu").hidden);
   if(player && !playing)player.visible=false;
   updateCamera(dt);
-  if(world)world.updateLods(camera.position,dt);
-  if(world)world.updateOcclusion(occlusionPosition.set(position.x,groundY(position.x,position.z),position.z),playing && !firstPerson,camera.position);
-  campEffects?.(clock.elapsedTime,position);
+  if(world&&!activeInstance)world.updateLods(camera.position,dt);
+  if(world&&!activeInstance)world.updateOcclusion(occlusionPosition.set(position.x,groundY(position.x,position.z),position.z),playing && !firstPerson,camera.position);
+  if(!activeInstance)campEffects?.(clock.elapsedTime,position);
   sky.position.copy(camera.position);
   const focus=playing?position:new THREE.Vector3(0,0,0);
   // Keep the ground-level far plane tight while allowing aerial views across the world.
-  const far=admin.fog?THREE.MathUtils.lerp(720,2200,THREE.MathUtils.smoothstep(camera.position.y,65,250)):2200;
+  const far=activeInstance?125:admin.fog?THREE.MathUtils.lerp(720,2200,THREE.MathUtils.smoothstep(camera.position.y,65,250)):2200;
   if(Math.abs(camera.far-far)>20){camera.far=far;camera.updateProjectionMatrix();}
-  scene.fog.density=admin.fog?THREE.MathUtils.lerp(.0026,.00055,THREE.MathUtils.smoothstep(camera.position.y,65,250)):0;
-  updateSky(focus);
-  world?.updateGrass(clock.elapsedTime,camera.position);
+  scene.fog.density=activeInstance?.009:admin.fog?THREE.MathUtils.lerp(.0026,.00055,THREE.MathUtils.smoothstep(camera.position.y,65,250)):0;
+  if(!activeInstance){updateSky(focus);world?.updateGrass(clock.elapsedTime,camera.position);}
   renderer.render(scene,camera);
 }
 async function init() {
@@ -1625,7 +1711,8 @@ async function init() {
       goblin:{...goblins.goblin,animations:clips},goblinChief:{...goblins.goblinChief,animations:clips},skeleton:skeletonAsset,boneRogue:playerAssets.Bone_Rogue,boneMage:playerAssets.Bone_Mage,
       boneWarrior:playerAssets.Bone_Warrior,rogue:playerAssets.Rogue,knight:playerAssets.Knight,mage:playerAssets.Mage
     });
-    campEffects=createCampEffects(scene,groundY);
+    campEffects=createCampEffects(world.group,groundY);
+    addDungeonEntrances(world.group,WORLD_ENTRANCES.filter(e=>e.kind==='dungeon'),groundY).catch(console.error);
     villageNpcs=await createVillageNpcs({scene,loadModel,makeCharacter:(asset,h)=>character({...asset,animations:clips},h),ground:groundY});
     const appearance=customizer.appearance;
     await ensureCharacterSkin(playerAssets,appearance);

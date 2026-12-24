@@ -41,6 +41,48 @@ service cloud.firestore {
         && (!('lastPlayedAt' in data) || data.lastPlayedAt is timestamp);
     }
 
+    // Invite-only Vaelwyn Mini shard, max four authenticated account seats.
+    match /vaelwynShards/{code} {
+      function validShard(d) {
+        return d.keys().hasOnly(['owner','members','revision','world'])
+          && d.owner is string && d.members is list && d.members.size() >= 1
+          && d.members.size() <= 4 && d.members[0] == d.owner
+          && d.revision is int && d.revision >= 0 && d.world is map
+          && d.world.version == 1 && d.world.seed is string;
+      }
+      allow get: if isAuthenticated() && code.matches('^[A-F0-9]{16}$');
+      allow list: if false;
+      allow create: if isAuthenticated() && code.matches('^[A-F0-9]{16}$')
+        && validShard(request.resource.data) && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid] && request.resource.data.revision == 0;
+      allow update: if isAuthenticated() && validShard(request.resource.data)
+        && request.resource.data.owner == resource.data.owner && (
+          (request.auth.uid in resource.data.members && request.resource.data.members == resource.data.members
+            && request.resource.data.revision == resource.data.revision + 1
+            && request.resource.data.world.seed == resource.data.world.seed)
+          || (!(request.auth.uid in resource.data.members) && resource.data.members.size() < 4
+            && request.resource.data.members == resource.data.members.concat([request.auth.uid])
+            && request.resource.data.revision == resource.data.revision && request.resource.data.world == resource.data.world)
+          || (request.auth.uid != resource.data.owner && request.auth.uid in resource.data.members
+            && request.resource.data.members == resource.data.members.removeAll([request.auth.uid])
+            && request.resource.data.revision == resource.data.revision && request.resource.data.world == resource.data.world));
+      allow delete: if false;
+      match /presence/{uid} {
+        function member() {
+          return isAuthenticated() && request.auth.uid in get(/databases/$(database)/documents/vaelwynShards/$(code)).data.members;
+        }
+        allow read: if member();
+        allow delete: if member() && uid == request.auth.uid;
+        allow create, update: if member() && uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['name','x','y','z','yaw','cell','floor','generation','combat','seenAt'])
+          && request.resource.data.name is string && request.resource.data.name.size() <= 80
+          && request.resource.data.x is number && request.resource.data.y is number && request.resource.data.z is number
+          && request.resource.data.yaw is number && request.resource.data.cell is string
+          && request.resource.data.floor is int && request.resource.data.generation is int
+          && request.resource.data.combat is bool && request.resource.data.seenAt == request.time;
+      }
+    }
+
     // Existing LAN/online room behavior. Anonymous Firebase users remain valid.
     match /rooms/{roomId} {
       allow read: if isAuthenticated();
