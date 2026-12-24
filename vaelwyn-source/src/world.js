@@ -1,5 +1,6 @@
 import {simplifyTreeGeometry,treeDetailLevel} from './tree-lod.js';
 import {trunkFootprint,treeCollisionAt} from './tree-collision.js';
+import {buildingCollider,buildingBlocks} from './building-collision.js';
 import {createGrass} from './grass.js';
 import {CELL,makeRoadCells,touchesPathCell} from './outer-terrain.js';
 import { buildGoblinCamp, goblinCamp, campModels } from './goblin-camp.js';
@@ -163,10 +164,13 @@ export async function makeWorld(scene) {
     for(const part of parts[key])
       emit(part.geometry,part.material,new THREE.Matrix4().multiplyMatrices(placement,part.matrix));
     if(trunks[key]){collisions.push(treeCollisionAt(trunks[key],x,z,h,angle));treeSites.push({x,z});}
-    else if(collide)collisions.push({x,z,r:collide});
+    else if(Object.hasOwn(names,key)){
+      const collider=buildingCollider(parts[key],placement,surfaceHeight(x,z));
+      if(collider)collisions.push(collider);
+    } else if(collide)collisions.push({x,z,r:collide});
   }
   const campClear=(x,z)=>Math.hypot(x-goblinCamp.x,z-goblinCamp.z)<goblinCamp.radius;
-  hollowmereHomes.forEach(h=>place(h.key,h.x,h.z,h.height,h.rotation,h.radius));
+  hollowmereHomes.forEach(h=>place(h.key,h.x,h.z,h.height,h.rotation));
   // Furnish the village with the same supplied KayKit props.
   for(const [key,x,z,h,r] of [
     ['crate',-9,11,.9,.3],['barrel',-9,12.4,1.1,.2],
@@ -283,17 +287,20 @@ export async function makeWorld(scene) {
 
   const collisionCells=new Map(),cellSize=8;
   for(const c of collisions) {
-    const key=Math.floor(c.x/cellSize)+','+Math.floor(c.z/cellSize);
-    if(!collisionCells.has(key))collisionCells.set(key,[]);
-    collisionCells.get(key).push(c);
+    // Index every occupied cell, including wide and rotated building footprints.
+    const minX=c.type==='building'?c.minX:c.x-c.r, maxX=c.type==='building'?c.maxX:c.x+c.r;
+    const minZ=c.type==='building'?c.minZ:c.z-c.r, maxZ=c.type==='building'?c.maxZ:c.z+c.r;
+    for(let i=Math.floor((minX-.28)/cellSize);i<=Math.floor((maxX+.28)/cellSize);i++)
+      for(let j=Math.floor((minZ-.28)/cellSize);j<=Math.floor((maxZ+.28)/cellSize);j++){
+        const key=i+','+j;
+        if(!collisionCells.has(key))collisionCells.set(key,[]);
+        collisionCells.get(key).push(c);
+      }
   }
   function isClearAt(x,z) {
-    const cx=Math.floor(x/cellSize),cz=Math.floor(z/cellSize);
-    for(let i=cx-1;i<=cx+1;i++) for(let j=cz-1;j<=cz+1;j++) {
-      const cell=collisionCells.get(i+','+j);
-      if(cell && cell.some(c=>(x-c.x)**2+(z-c.z)**2<(c.r+.28)**2))return false;
-    }
-    return true;
+    const cell=collisionCells.get(Math.floor(x/cellSize)+','+Math.floor(z/cellSize));
+    if(!cell)return true;
+    return !cell.some(c=>c.type==='building'?buildingBlocks(c,x,z,.28):(x-c.x)**2+(z-c.z)**2<(c.r+.28)**2);
   }
   const grass=createGrass(group,{surfaceHeight,canGrow:(x,z,y)=>{
     const r=basinRadius(x,z);
