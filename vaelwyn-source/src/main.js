@@ -1,6 +1,6 @@
 import {createLoadingScreen} from './loading-screen.js';
 import {createFpsCounter} from './fps-counter.js';
-import {moveAcrossTerrain,updateVertical} from './terrain-motion.js';
+import {moveAcrossSurfaces,updateVertical} from './terrain-motion.js';
 import { createTouchControls } from './touch-controls.js';
 import {pinchZoomDistance,approachZoom,preventSafariPinch,minTouchZoom} from './pinch-zoom.js';
 import { readSlots,writeSlots,makeSlot,defaultAppearance } from './save-slots.js';
@@ -234,13 +234,37 @@ function talkToVillager() {
   talkingNpc=npc;keys.clear();touchControls.reset();releaseMouse();
   $('villager-name').textContent=npc.def.name;
   $('villager-role').textContent=npc.def.role;
-  $('villager-line').textContent=nextVillagerLine(npc);
-  $('villager-dialog').showModal();return true;
+  villagerText=nextVillagerLine(npc);
+  villagerShown=0;$('villager-line').textContent='';
+  $('villager-close').classList.remove('ready');
+  $('villager-dialog').showModal();
+  $('villager-close').focus({preventScroll:true});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finishVillagerText();
+  else villagerTimer=setInterval(()=>{
+    villagerShown=Math.min(villagerText.length,villagerShown+1);
+    $('villager-line').textContent=villagerText.slice(0,villagerShown);
+    if(villagerShown===villagerText.length)finishVillagerText();
+  },24);
+  return true;
 }
 $('villager-dialog').addEventListener('close',()=>{
-  talkingNpc=null;keys.clear();if(firstPerson)requestMouse();
+  clearInterval(villagerTimer);villagerTimer=null;talkingNpc=null;keys.clear();if(firstPerson)requestMouse();
 });
-$('villager-close').onclick=()=>$('villager-dialog').close();
+let villagerText='',villagerShown=0,villagerTimer=null;
+function finishVillagerText(){
+  clearInterval(villagerTimer);villagerTimer=null;villagerShown=villagerText.length;
+  $('villager-line').textContent=villagerText;$('villager-close').classList.add('ready');
+}
+function advanceVillager(){
+  if(villagerShown<villagerText.length)finishVillagerText();
+  else $('villager-dialog').close();
+}
+$('villager-close').onclick=advanceVillager;
+$('villager-dialog').addEventListener('keydown',e=>{
+  if(['Space','Enter','KeyE'].includes(e.code)){
+    e.preventDefault();e.stopPropagation();if(!e.repeat)advanceVillager();
+  }
+});
 let playerActor,deathTime=null,castHeldKey=null;
 function preparePlayerPose() {
   if(!playerActor || !player)return;
@@ -564,11 +588,15 @@ function updatePlayer(dt) {
     else if(oldY!==position.y)positionRecovery.remember(position);
   } else {
     if(keys.has('Space') && grounded) {vertical=6.2;grounded=false;}
-    const next=moveAcrossTerrain({x:position.x,z:position.z,y:position.y,grounded},
-      dx,dz,canMove,groundY);
-    position.x=next.x;position.z=next.z;
+    const clearAtHeight=(x,z,y)=>basinRadius(x,z)<worldLimit&&world.isClearAtHeight(x,z,y);
+    const next=moveAcrossSurfaces({x:position.x,z:position.z,y:position.y,grounded},
+      dx,dz,clearAtHeight,groundY,world.objectSurfaceAt);
+    position.x=next.x;position.z=next.z;position.y=next.y;grounded=next.grounded;
     const ground=groundY(position.x,position.z);
-    const fall=updateVertical({y:position.y,velocity:vertical,grounded},ground,dt);
+    const floor=Math.max(ground,world.objectSurfaceAt(position.x,position.z,position.y+.025));
+    let fall=updateVertical({y:position.y,velocity:vertical,grounded},floor,dt);
+    if(fall.y>position.y&&!clearAtHeight(position.x,position.z,fall.y))
+      fall={y:position.y,velocity:0,grounded:false};
     position.y=fall.y;vertical=fall.velocity;grounded=fall.grounded;
     jumpY=Math.max(0,position.y-ground);
     if(oldX!==position.x || oldZ!==position.z)positionRecovery.remember(position);
@@ -809,7 +837,7 @@ function save(force=false) {
   if(!ready || switchingSave || !activeSlot || (!playing && !force))return;
   const slot=slots.find(s=>s.id===activeSlot);if(!slot)return;
   slot.appearance=customizer.appearance;
-  slot.journey={x:position.x,z:position.z,lastSafe:positionRecovery.snapshot(),yaw,facing:player?.rotation.y,facingTarget,health,mana,
+  slot.journey={x:position.x,z:position.z,y:grounded&&!admin.flight?position.y:undefined,lastSafe:positionRecovery.snapshot(),yaw,facing:player?.rotation.y,facingTarget,health,mana,
     dayPhase,equippedSpells:[...equippedSpells],inventory:inventory.state,lootedCaches:[...lootedCaches],drops:droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}))};
   slot.updatedAt=Date.now();
   if(!writeSlots(localStorage,slots))toast('Could not save your journey.');
@@ -819,8 +847,11 @@ function restore(s) {
     if(!s || !Number.isFinite(s.x) || !Number.isFinite(s.z) || basinRadius(s.x,s.z)>=worldLimit)return false;
     position.set(s.x,groundY(s.x,s.z),s.z);
     positionRecovery.reset(s.lastSafe);
-    const recovered=positionRecovery.recover(position);
-    if(recovered)position.set(recovered.x,recovered.y,recovered.z);
+    if(Number.isFinite(s.y)&&isSupportedPosition(s.x,s.z,s.y))position.y=s.y;
+    else {
+      const recovered=positionRecovery.recover(position);
+      if(recovered)position.set(recovered.x,recovered.y,recovered.z);
+    }
     yaw=Number.isFinite(s.yaw)?s.yaw:yaw;
     facingTarget=Number.isFinite(s.facingTarget)?s.facingTarget:
       Number.isFinite(s.facing)?s.facing:yaw+Math.PI;
@@ -870,8 +901,12 @@ function resume() {
   paused=false;$('pause-screen').hidden=true;$('hud').hidden=false;
   if(firstPerson)requestMouse();
 }
+function isSupportedPosition(x,z,y) {
+  const support=Math.max(groundY(x,z),world.objectSurfaceAt(x,z,y+.025));
+  return Math.abs(y-support)<.04&&world.isClearAtHeight(x,z,y);
+}
 function quitToMenu() {
-  if(!canMove(position.x,position.z))recoverStuckPosition(false);
+  if(!canMove(position.x,position.z)&&!isSupportedPosition(position.x,position.z,position.y))recoverStuckPosition(false);
   save();paused=false;playing=false;keys.clear();admin.flight=false;admin.frozen=false;admin.fog=true;
   jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);
   $('pause-screen').hidden=true;$('hud').hidden=true;$('menu').hidden=false;
@@ -1091,6 +1126,7 @@ function toggleAdmin() {
   }
 }
 function recoverStuckPosition(flight=admin.flight) {
+  if(!flight&&isSupportedPosition(position.x,position.z,position.y))return false;
   const recovered=positionRecovery.recover(position,flight);
   if(!recovered)return false;
   position.set(recovered.x,recovered.y,recovered.z);
@@ -1105,8 +1141,10 @@ function runAdmin(command) {
     if(c.name==='fly') {
       admin.flight=!admin.flight;
       if(!admin.flight){
+        const supported=isSupportedPosition(position.x,position.z,position.y);
         const recovered=recoverStuckPosition(false);
-        jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);player.position.copy(position);
+        vertical=0;grounded=true;if(!supported)position.y=groundY(position.x,position.z);
+        jumpY=Math.max(0,position.y-groundY(position.x,position.z));player.position.copy(position);
         positionRecovery.remember(position);
         if(recovered){$('admin-status').textContent='Returned to last safe position.';refreshAdmin();save();return;}
       } else {positionRecovery.remember(position);vertical=0;grounded=false;dashTime=shiftTime=0;dashEffects.clear();}

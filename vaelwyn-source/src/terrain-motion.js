@@ -20,3 +20,25 @@ export function updateVertical({y,velocity,grounded},floor,dt) {
   if(y<=floor && velocity<=0)return {y:floor,velocity:0,grounded:true};
   return {y,velocity,grounded:false};
 }
+
+// Building stairs use discrete model risers; terrain retains its original cliff limit.
+export const OBJECT_STEP_HEIGHT=.45;
+export function moveAcrossSurfaces({x,z,y,grounded},dx,dz,canMove,ground,objects){
+  const count=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.10)),sx=dx/count,sz=dz/count;
+  let supported=grounded;
+  function tryMove(nx,nz){
+    const terrain=ground(nx,nz);
+    if(terrain>y+(supported?WALK_STEP_HEIGHT:.02)+1e-6)return;
+    const object=objects(nx,nz,y+(supported?OBJECT_STEP_HEIGHT:.02));
+    const surface=Math.max(terrain,object);
+    const stepDown=object>=terrain?OBJECT_STEP_HEIGHT:WALK_STEP_HEIGHT;
+    const snap=supported&&surface>=y-stepDown;
+    const feet=snap?surface:Math.max(y,surface);
+    if(!canMove(nx,nz,feet))return;
+    x=nx;z=nz;
+    if(snap){y=surface;}
+    else if(surface<y-.02)supported=false;
+  }
+  for(let i=0;i<count;i++){tryMove(x+sx,z);tryMove(x,z+sz);}
+  return {x,z,y,grounded:supported};
+}

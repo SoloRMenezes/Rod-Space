@@ -1,6 +1,6 @@
 import {simplifyTreeGeometry,treeDetailLevel} from './tree-lod.js';
 import {trunkFootprint,treeCollisionAt} from './tree-collision.js';
-import {buildingCollider,buildingBlocks} from './building-collision.js';
+import {buildingCollider,buildingBlocks,buildingBodyBlocks,buildingSurfaceAt} from './building-collision.js';
 import {createGrass} from './grass.js';
 import {CELL,makeRoadCells,touchesPathCell} from './outer-terrain.js';
 import { buildGoblinCamp, goblinCamp, campModels } from './goblin-camp.js';
@@ -164,7 +164,7 @@ export async function makeWorld(scene) {
     for(const part of parts[key])
       emit(part.geometry,part.material,new THREE.Matrix4().multiplyMatrices(placement,part.matrix));
     if(trunks[key]){collisions.push(treeCollisionAt(trunks[key],x,z,h,angle));treeSites.push({x,z});}
-    else if(Object.hasOwn(names,key)){
+    else if(Object.hasOwn(names,key)||Object.hasOwn(dungeonProps,key)){
       const collider=buildingCollider(parts[key],placement,surfaceHeight(x,z));
       if(collider)collisions.push(collider);
     } else if(collide)collisions.push({x,z,r:collide});
@@ -288,8 +288,8 @@ export async function makeWorld(scene) {
   const collisionCells=new Map(),cellSize=8;
   for(const c of collisions) {
     // Index every occupied cell, including wide and rotated building footprints.
-    const minX=c.type==='building'?c.minX:c.x-c.r, maxX=c.type==='building'?c.maxX:c.x+c.r;
-    const minZ=c.type==='building'?c.minZ:c.z-c.r, maxZ=c.type==='building'?c.maxZ:c.z+c.r;
+    const minX=c.type==='building'?c.volumeBounds.minX:c.x-c.r, maxX=c.type==='building'?c.volumeBounds.maxX:c.x+c.r;
+    const minZ=c.type==='building'?c.volumeBounds.minZ:c.z-c.r, maxZ=c.type==='building'?c.volumeBounds.maxZ:c.z+c.r;
     for(let i=Math.floor((minX-.28)/cellSize);i<=Math.floor((maxX+.28)/cellSize);i++)
       for(let j=Math.floor((minZ-.28)/cellSize);j<=Math.floor((maxZ+.28)/cellSize);j++){
         const key=i+','+j;
@@ -301,6 +301,18 @@ export async function makeWorld(scene) {
     const cell=collisionCells.get(Math.floor(x/cellSize)+','+Math.floor(z/cellSize));
     if(!cell)return true;
     return !cell.some(c=>c.type==='building'?buildingBlocks(c,x,z,.28):(x-c.x)**2+(z-c.z)**2<(c.r+.28)**2);
+  }
+  function nearbyColliders(x,z){
+    return collisionCells.get(Math.floor(x/cellSize)+','+Math.floor(z/cellSize))||[];
+  }
+  function isClearAtHeight(x,z,feet){
+    return !nearbyColliders(x,z).some(c=>c.type==='building'?buildingBodyBlocks(c,x,z,feet):
+      (x-c.x)**2+(z-c.z)**2<(c.r+.28)**2);
+  }
+  function objectSurfaceAt(x,z,ceiling){
+    let floor=-Infinity;
+    for(const c of nearbyColliders(x,z))if(c.type==='building')floor=Math.max(floor,buildingSurfaceAt(c,x,z,ceiling));
+    return floor;
   }
   const grass=createGrass(group,{surfaceHeight,canGrow:(x,z,y)=>{
     const r=basinRadius(x,z);
@@ -318,5 +330,5 @@ export async function makeWorld(scene) {
       item.level=level;item.levels.forEach((mesh,i)=>{mesh.visible=i===level;});
     }
   }
-  return {collisions,group,floor,forestSites,isClearAt,updateLods,updateGrass:grass.update,updateOcclusion:occlusion.update};
+  return {collisions,group,floor,forestSites,isClearAt,isClearAtHeight,objectSurfaceAt,updateLods,updateGrass:grass.update,updateOcclusion:occlusion.update};
 }

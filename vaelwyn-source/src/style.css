@@ -750,11 +750,19 @@ body:has(#customizer[open]) #menu{visibility:hidden}
   .admin-content button{min-height:32px}
 }
 #admin-hud{position:absolute;right:25px;top:185px;pointer-events:auto;color:#f5efdc;background:#21342bcc;border:1px solid #aa925f;border-radius:4px;padding:5px 10px;font-size:12px}
-#villager-dialog{color:#f5efdc;background:#21342b;border:1px solid #aa925f;border-radius:6px;width:min(420px,90vw);padding:22px;box-shadow:0 12px 50px #101a16aa}
-#villager-dialog::backdrop{background:#10201766}
-#villager-dialog small{color:#e5c88c}
-#villager-dialog h2{margin:4px 0 12px}
-#villager-dialog button{background:#e5c88c;color:#21342b;border:0;border-radius:4px;padding:8px 18px;cursor:pointer}
+#villager-dialog{position:fixed;inset:auto 0 max(20px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(760px,calc(100% - 44px));max-width:none;padding:0;overflow:visible;color:#f5efdc;background:transparent;border:0;text-shadow:0 1px 2px #14271e}
+#villager-dialog::backdrop{background:transparent}
+.villager-nameplate{display:table;position:relative;margin:0 0 -1px 18px;padding:8px 26px 8px 16px;min-width:125px;background:#233b30;border:1px solid #c8ae77;border-radius:8px 8px 0 0;box-shadow:0 2px 6px #101a1666}
+#villager-dialog h2{font-size:clamp(17px,2.4vw,23px);line-height:1.1;margin:0;font-weight:700}
+#villager-dialog small{display:block;color:#d9bd82;font-size:12px;margin-top:3px;letter-spacing:.04em}
+#villager-close{display:block;position:relative;width:100%;min-height:108px;padding:19px 43px 22px 22px;text-align:left;background:#20372f;border:2px solid #c8ae77;border-radius:9px;color:#f9f1dc;font-size:clamp(16px,2.3vw,23px);line-height:1.4;cursor:pointer;box-shadow:0 5px 16px #101a1677}
+#villager-close:focus-visible{outline:2px solid #f3d9a0;outline-offset:3px}
+.villager-next{position:absolute;bottom:10px;right:18px;color:#e5c88c;opacity:0}
+#villager-close.ready .villager-next{opacity:1;animation:villager-bob 1s ease-in-out infinite}
+@keyframes villager-bob{50%{transform:translateY(3px)}}
+@media(max-height:500px){#villager-dialog{bottom:max(8px,env(safe-area-inset-bottom));width:min(650px,calc(100% - 30px))}#villager-close{min-height:69px;padding:12px 35px 12px 14px}.villager-nameplate{padding:5px 16px}}
+@media(prefers-reduced-motion:reduce){#villager-close.ready .villager-next{animation:none}}
+body:has(#villager-dialog[open]) #hud{visibility:hidden}
 
 #save-selector{width:min(1120px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);
   padding:0;color:#f5efdc;background:transparent;border:0;box-shadow:none;overflow:auto}
