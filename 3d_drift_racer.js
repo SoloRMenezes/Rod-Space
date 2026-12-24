@@ -1444,6 +1444,103 @@ async function loadRx7Template(){
       return texture;
     })();
 
+    // Selective, low-resolution bloom: only the nitro emitters enter the
+    // glow buffer. The car writes depth so hidden exhausts do not glow through it.
+    const NITRO_BLOOM_LAYER = 30, NITRO_OCCLUDER_LAYER = 29;
+    const nitroBloomPasses = new WeakMap();
+    function renderNitroBloom(renderer, scene, camera, car, active) {
+      renderer.render(scene, camera);
+      if (!active || !car) return;
+      let pass = nitroBloomPasses.get(renderer);
+      if (!pass) {
+        const target = depthBuffer => new THREE.WebGLRenderTarget(1, 1, {
+          minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer
+        });
+        const quadScene = new THREE.Scene();
+        const quadCamera = new THREE.Camera();
+        const vertexShader = 'varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.0,1.0);}';
+        const blur = new THREE.ShaderMaterial({
+          uniforms: { source: {value:null}, stepUV: {value:new THREE.Vector2()} },
+          vertexShader,
+          fragmentShader: `
+            varying vec2 vUv; uniform sampler2D source; uniform vec2 stepUV;
+            void main(){
+              vec3 c=texture2D(source,vUv).rgb*0.227027;
+              c+=(texture2D(source,vUv+stepUV*1.384615).rgb+texture2D(source,vUv-stepUV*1.384615).rgb)*0.316216;
+              c+=(texture2D(source,vUv+stepUV*3.230769).rgb+texture2D(source,vUv-stepUV*3.230769).rgb)*0.070270;
+              gl_FragColor=vec4(c,1.0);
+            }`,
+          depthTest:false, depthWrite:false, toneMapped:false
+        });
+        const composite = new THREE.ShaderMaterial({
+          uniforms: { source: {value:null} }, vertexShader,
+          fragmentShader: `
+            varying vec2 vUv; uniform sampler2D source;
+            void main(){
+              vec3 c=texture2D(source,vUv).rgb*1.65;
+              gl_FragColor=vec4(c,clamp(max(max(c.r,c.g),c.b),0.0,1.0));
+              #include <colorspace_fragment>
+            }`,
+          transparent:true, depthTest:false, depthWrite:false, toneMapped:false,
+          blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneFactor,
+          blendSrcAlpha:THREE.OneFactor, blendDstAlpha:THREE.OneMinusSrcAlphaFactor
+        });
+        const quad = new THREE.Mesh(new THREE.PlaneGeometry(2,2),blur);
+        quad.frustumCulled=false; quadScene.add(quad);
+        pass={mask:target(true), ping:target(false), quadScene, quadCamera, quad, blur, composite,
+          depth:new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide}),
+          size:new THREE.Vector2(), clear:new THREE.Color()};
+        nitroBloomPasses.set(renderer,pass);
+      }
+      renderer.getDrawingBufferSize(pass.size);
+      const scale=Math.min(.29,640/Math.max(pass.size.x,pass.size.y));
+      const w=Math.max(2,Math.round(pass.size.x*scale)), h=Math.max(2,Math.round(pass.size.y*scale));
+      if(pass.mask.width!==w || pass.mask.height!==h){pass.mask.setSize(w,h);pass.ping.setSize(w,h);}
+      const mask=camera.layers.mask, background=scene.background, override=scene.overrideMaterial;
+      const autoClear=renderer.autoClear, clearAlpha=renderer.getClearAlpha();
+      renderer.getClearColor(pass.clear);
+      const changed=[];
+      try {
+        car.traverse(o=>{
+          if(o.isMesh && !o.layers.isEnabled(NITRO_BLOOM_LAYER) && !o.layers.isEnabled(NITRO_OCCLUDER_LAYER)){
+            o.layers.enable(NITRO_OCCLUDER_LAYER);changed.push(o);
+          }
+        });
+        renderer.autoClear=false;
+        scene.background=null;
+        renderer.setClearColor(0x000000,0);
+        renderer.setRenderTarget(pass.mask);
+        renderer.clear(true,true,true);
+        camera.layers.set(NITRO_OCCLUDER_LAYER);
+        scene.overrideMaterial=pass.depth;
+        renderer.render(scene,camera);
+        camera.layers.set(NITRO_BLOOM_LAYER);
+        scene.overrideMaterial=override;
+        renderer.render(scene,camera);
+        pass.quad.material=pass.blur;
+        pass.blur.uniforms.source.value=pass.mask.texture;
+        pass.blur.uniforms.stepUV.value.set(1.7/w,0);
+        renderer.setRenderTarget(pass.ping);
+        renderer.render(pass.quadScene,pass.quadCamera);
+        pass.blur.uniforms.source.value=pass.ping.texture;
+        pass.blur.uniforms.stepUV.value.set(0,1.7/h);
+        renderer.setRenderTarget(pass.mask);
+        renderer.render(pass.quadScene,pass.quadCamera);
+        renderer.setRenderTarget(null);
+        pass.quad.material=pass.composite;
+        pass.composite.uniforms.source.value=pass.mask.texture;
+        renderer.render(pass.quadScene,pass.quadCamera);
+      } finally {
+        for (const o of changed) o.layers.disable(NITRO_OCCLUDER_LAYER);
+        camera.layers.mask=mask;
+        scene.background=background;
+        scene.overrideMaterial=override;
+        renderer.setRenderTarget(null);
+        renderer.setClearColor(pass.clear,clearAlpha);
+        renderer.autoClear=autoClear;
+      }
+    }
+
     function createBoostFlame(length, radius) {
       const plume = new THREE.Group();
       const profile = [
@@ -1539,6 +1636,7 @@ async function loadRx7Template(){
       plume.rotation.x = Math.PI / 2;
       plume.visible = false;
       plume.userData.isBoostFlame = true;
+      plume.traverse(object => object.layers.enable(NITRO_BLOOM_LAYER));
       styleNitro(plume,state.nitroColor,state.nitroEffect);
       return plume;
     }
@@ -2080,7 +2178,7 @@ async function loadRx7Template(){
         garageNitroFlame.visible=true;
         animateNitro(garageNitroFlame,performance.now()/1000);
       } else if (garageNitroFlame) garageNitroFlame.visible=false;
-      garagePreviewRenderer.render(garagePreviewScene, garagePreviewCamera);
+      renderNitroBloom(garagePreviewRenderer, garagePreviewScene, garagePreviewCamera, garagePreviewCar, nitroPreview && garageNitroFlame?.visible);
     }
 
     function resetCarToStart() {
@@ -3168,7 +3266,7 @@ async function loadRx7Template(){
 
       drawMinimap(now);
       renderGaragePreview();
-      renderer.render(scene, camera);
+      renderNitroBloom(renderer, scene, camera, carGroup, state.isGameRunning && exhaustFlames.some(flame => flame.visible));
     }
 
     const minimap = document.getElementById('minimap'), mini = minimap.getContext('2d');

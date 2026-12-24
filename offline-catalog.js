@@ -5035,13 +5035,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 20279,
-        "sha256": "8e62a17905c117660d18f0f9ef5daf449c026fae820230cf53ae1aa647ffd88f"
+        "bytes": 23184,
+        "sha256": "7200ea3c7b6c390bd799dfe6cb3905973327c4e1efccdec4b52d2a079d13d0ac"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 140429,
-        "sha256": "2fb434dfc485190e2be06694fe177f533bec7088c3727675fcbb91731837e0b0"
+        "bytes": 171126,
+        "sha256": "5f2d40abdcca75a98642f5ff9d4ad6116d94f1506a28856bd41d77a6c56c82f5"
       },
       {
         "path": "Blackjack.html",
@@ -11564,8 +11564,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 671446399,
-    "version": "d7b3d93a59775cee"
+    "bytes": 671480001,
+    "version": "39e604cc0a667913"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -14999,13 +14999,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 23178,
-        "sha256": "2c70adf664ae8c1e31dee44996cc30669128ba98bb7b76fcadf2bb5a7d04c582"
+        "bytes": 23184,
+        "sha256": "7200ea3c7b6c390bd799dfe6cb3905973327c4e1efccdec4b52d2a079d13d0ac"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 165962,
-        "sha256": "996364fcbc524562c40172ebeec39876d2f7d17bd71ec3532a7ec2bd13e57e36"
+        "bytes": 171126,
+        "sha256": "5f2d40abdcca75a98642f5ff9d4ad6116d94f1506a28856bd41d77a6c56c82f5"
       },
       {
         "path": "assets/atomic-circuit/curve.glb",
@@ -15383,8 +15383,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "cad833be4a17da3911aa9785b0d25529cc16b1430760db8901a42129fb7904e5"
       }
     ],
-    "bytes": 48269450,
-    "version": "a2c5291a0e83f238"
+    "bytes": 48274620,
+    "version": "184095b89a220eac"
   },
   "web_weavers": {
     "name": "Web Weavers",
