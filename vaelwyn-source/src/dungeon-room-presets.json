@@ -11413,6 +11413,54 @@
           "y": 3.4,
           "z": -0.35,
           "angle": 1.5707963267948966
+        },
+        {
+          "model": "reference_chest_open",
+          "x": -1.7,
+          "y": 0,
+          "z": -1.15,
+          "angle": 1.5707963267948966,
+          "room8Treasure": true
+        },
+        {
+          "model": "kit_coin_stack_large",
+          "x": -2.9,
+          "y": 0,
+          "z": -1.2,
+          "angle": 0,
+          "room8Treasure": true
+        },
+        {
+          "model": "kit_coin_stack_large",
+          "x": -0.45,
+          "y": 0,
+          "z": -0.9,
+          "angle": 0,
+          "room8Treasure": true
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": -2.3,
+          "y": 0,
+          "z": -0.2,
+          "angle": 0.5,
+          "room8Treasure": true
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": -1.3,
+          "y": 0,
+          "z": -0.15,
+          "angle": 1,
+          "room8Treasure": true
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": -1.8,
+          "y": 0,
+          "z": -2.1,
+          "angle": 0,
+          "room8Treasure": true
         }
       ],
       "customLayout": {
