@@ -1,3 +1,4 @@
+import {MINING_PRESET,miningContains} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,upperLocal} from './dungeon-upper-chamber.js';
 import roomLibrary from './dungeon-room-presets.json';
 import {selectRoomPreset} from './dungeon-room-layout.js';
@@ -95,13 +96,14 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   const base=entry?-ENTRY_HEIGHT:0;
   if(entry)lowWallTiles.add(tile);
   const room=layout?.rooms.find(r=>{
+   if(r.presetId===MINING_PRESET)return miningContains(r,x,z);
    const bounds=treasureRoomBounds(r,TILE);
    return Math.abs(x-r.x)<bounds.x&&Math.abs(z-r.z)<bounds.z;
   });
   const variation=Math.abs(ix*31+iz*17)%19;
   const preset=room?selectRoomPreset(roomLibrary,room,layout.rooms.indexOf(room)):null;
   const floorModel=house?'floorDecoration_wood':preset?.floor==='wood'||(!preset&&room?.kind==='treasure')?'floorWood':!room&&variation===0?'floorRocks':'tileBrickA_large';
-  if(room?.presetId===UPPER_PRESET){
+  if(room?.presetId===UPPER_PRESET||room?.presetId===MINING_PRESET){
    // The authored chamber supplies its own floor tiles.
   }else if(floorModel==='floorRocks'){
    const placement=rockFloorPlacement(base,TILE,assets.get('floorRocks'),assets.get('tileBrickA_large'));
@@ -109,7 +111,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   }else batch(floorModel,x,base-.20,z,TILE,.20,TILE);
   for(const [dx,dz] of directions){
    if(tiles.has(key(ix+dx,iz+dz)))continue;
-   if(room?.presetId===JAIL_PRESET||room?.presetId===TREASURE_PRESET||room?.presetId===UPPER_PRESET)continue;
+   if(room?.presetId===JAIL_PRESET||room?.presetId===TREASURE_PRESET||room?.presetId===UPPER_PRESET||room?.presetId===MINING_PRESET)continue;
    const door=house&&ix===0&&iz===1&&dz===1;
    const wx=x+dx*TILE/2,wz=z+dz*TILE/2,angle=dx?Math.PI/2:0;
    // Continue masonry beneath the stairwell side walls down to the entrance floor.
@@ -205,7 +207,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
    const half=(r.size||5)*TILE/2,radius=((r.size||5)-1)/2;
    const stair=stairs.find(s=>Math.hypot(s.x-r.x,s.z-r.z)<6);
    for(const dx of [-1,1])for(const dz of [-1,1]){
-    if(r.presetId===JAIL_PRESET||r.presetId===TREASURE_PRESET)continue;
+    if(r.presetId===JAIL_PRESET||r.presetId===TREASURE_PRESET||r.presetId===UPPER_PRESET||r.presetId===MINING_PRESET)continue;
     const x=r.x+dx*(half-1.6),z=r.z+dz*(half-.35);
     const wallX=Math.round(r.x/TILE)+dx*radius,wallZ=Math.round(r.z/TILE)+dz*(radius+1);
     if(tiles.has(key(wallX,wallZ))||stair&&Math.hypot(x-stair.x,z-stair.z)<2.1)continue;
@@ -227,7 +229,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     if(!model)continue;
     const jail=r.presetId===JAIL_PRESET;
     const treasure=r.presetId===TREASURE_PRESET;
-    const upper=r.presetId===UPPER_PRESET;
+    const upper=r.presetId===UPPER_PRESET||r.presetId===MINING_PRESET;
     if((jail||treasure)&&p.model==='layout_stone'&&!(treasure&&p.y>0))continue;
     if(treasure&&((!p.y&&p.z===6.5&&Math.abs(p.x)<3.9)||(p.room8Treasure&&p.model==='reference_chest_open')))continue;
     const pose=jail||treasure||upper?jailWorldPose(r,p):{x:r.x+p.x,z:r.z+p.z,angle:p.angle||0};
@@ -235,14 +237,16 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     const collide=!upper&&!p.y&&!p.openPassage&&(p.blocking||treasureWall||(jail&&p.exterior&&!p.wallCorner)||model.collide);
     const obj=add(p.model,pose.x,p.y||0,pose.z,model.w,model.h,model.d,pose.angle,props,collide);
     if(upper){
-     const isTrigger=p.model==='layout_door'&&p.y>3&&Math.abs(p.x-1.3)<.01&&Math.abs(p.z+3.9)<.01;
+     const isTrigger=r.presetId===MINING_PRESET
+      ?p.model==='layout_door'&&Math.abs(p.x+1.3)<.01&&Math.abs(p.z-6.5)<.01
+      :p.model==='layout_door'&&p.y>3&&Math.abs(p.x-1.3)<.01&&Math.abs(p.z+3.9)<.01;
      if(isTrigger){
       const leaf=obj;
       const opened=add('reference_door_open',pose.x,p.y,pose.z,model.w,model.h,.8,pose.angle);
       opened.visible=false;
-      const target={id:r.id,type:'openEncounter',x:pose.x,z:pose.z,y:4.5,label:'Open upper chamber',enabled:true};
-      targets.push(target);upperDoors.push({room:r.id,leaf,opened,target,angle:pose.angle});
-     }else if(!['layout_stone','layout_stairs','layout_door','layout_frame'].includes(p.model)&&
+      const target={id:r.id,type:'openEncounter',x:pose.x,z:pose.z,y:(p.y||0)+1.2,label:r.presetId===MINING_PRESET?'Open mining chamber':'Open upper chamber',enabled:true};
+      targets.push(target);upperDoors.push({room:r.id,leaf,opened,target,angle:pose.angle,upperLayer:(p.y||0)>=3});
+     }else if(!['layout_stone','layout_stairs','layout_door','layout_frame','layout_openScaffold','layout_scaffoldDoor'].includes(p.model)&&
       (p.model.startsWith('layout_')||model.collide)){
       const c=Math.abs(Math.cos(pose.angle)),sn=Math.abs(Math.sin(pose.angle));
       obstacles.push({x:pose.x,z:pose.z,rx:(c*model.w+sn*model.d)/2,
@@ -321,7 +325,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
  function walkable(x,z,r=.31){
   const upperLayer=layout&&dungeonGroundHeight(layout,stairs,x,z)>=2.8;
   return tileWalkable(tiles,x,z,r+.21)&&
-  !gates.some(({gate:g,mesh})=>mesh.visible&&Math.abs(x-g.x)<(g.axis==='x'?.23:TILE*1.5)+r&&Math.abs(z-g.z)<(g.axis==='z'?.23:TILE*1.5)+r)&&!upperDoors.some(d=>d.leaf.visible&&upperLayer&&Math.abs((x-d.target.x)*Math.cos(d.angle)-(z-d.target.z)*Math.sin(d.angle))<.9+r&&Math.abs((x-d.target.x)*Math.sin(d.angle)+(z-d.target.z)*Math.cos(d.angle))<.22+r)&&
+  !gates.some(({gate:g,mesh})=>mesh.visible&&Math.abs(x-g.x)<(g.axis==='x'?.23:TILE*1.5)+r&&Math.abs(z-g.z)<(g.axis==='z'?.23:TILE*1.5)+r)&&!upperDoors.some(d=>d.leaf.visible&&d.upperLayer===upperLayer&&Math.abs((x-d.target.x)*Math.cos(d.angle)-(z-d.target.z)*Math.sin(d.angle))<.9+r&&Math.abs((x-d.target.x)*Math.sin(d.angle)+(z-d.target.z)*Math.cos(d.angle))<.22+r)&&
   !obstacles.some(o=>(o.upperLayer===undefined||o.upperLayer===upperLayer)&&Math.abs(x-o.x)<o.rx+r&&Math.abs(z-o.z)<o.rz+r);}
  function cameraClear(x,z){return tileWalkable(tiles,x,z,.13);}
  if(layout&&floorData)updateChests(floorData);

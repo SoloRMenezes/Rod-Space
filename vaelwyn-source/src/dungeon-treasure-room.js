@@ -3,7 +3,7 @@ import {jailWorldPose,JAIL_PRESET} from './dungeon-jail.js';
 export const TREASURE_PRESET='numbered-room-8';
 export function chooseTreasureRoom(rooms,edges,boss,rank){
  const choices=rooms.slice(1).filter(r=>{
-  if(r===boss||r.presetId===JAIL_PRESET)return false;
+  if(r===boss||r.presetId)return false;
   const links=edges.filter(e=>e.includes(r.id));
   if(links.length!==1)return false;
   const parent=rooms.find(n=>n.id===links[0].find(id=>id!==r.id));

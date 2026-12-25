@@ -1,3 +1,4 @@
+import {MINING_PRESET,miningEntered} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,upperChamberEntered} from './dungeon-upper-chamber.js';
 import {DUNGEON_WALL_HEIGHT,DUNGEON_FOG_COLOR,DUNGEON_FOG_DENSITY} from './dungeon-atmosphere.js';
 import {jailPursuitTarget} from './dungeon-jail.js';
@@ -212,7 +213,7 @@ function sceneInstanceEnemies(){
  for(const h of [...hostiles])if(h.instanceEnemy&&!desired.some(e=>e.id===h.instanceEnemy&&enemyHP(f,e)>0)){dissolve(h,0x9fffe8);hostiles.splice(hostiles.indexOf(h),1);}
  for(const e of desired){const hp=enemyHP(f,e);if(hp<=0)continue;let h=hostiles.find(h=>h.instanceEnemy===e.id);if(!h){
   const stats={...e,id:e.boss?e.id:undefined,asset:encounterAssets[e.model],actor:e.model==='mimic'&&mimicTemplate?{root:mimicTemplate.clone(true),animation:{stopAllAction(){},update(){}},clips:{}}:null};
-  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
+  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;h.encounterLevel=e.level??1;if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
    if(e.keyGates?.length){
     h.keyBearer=true;
     const gate=a.layout.gates.find(g=>g.id===e.keyGates[0]);
@@ -224,7 +225,7 @@ function sceneInstanceEnemies(){
 }
 function instanceMutation(type,args={}){const a=activeInstance,action={type,entranceId:a.entrance.id,floor:a.floor,generation:a.generation,...args};if(shard)return shard.act(action,instanceActor().name);const result=applyInstanceAction(localWorld,action,instanceActor());persistWorld();return result;}
 function collectDungeonKeys(result,h){
- if(result?.encounterCleared)toast('Upper chamber cleared.');
+ if(result?.encounterCleared)toast('Chamber cleared.');
  for(const key of result?.keys||[]){
   if(!inventory.add(key))dropItem(key,h.root.position.x,h.root.position.z,true);
   toast('Found '+itemInfo(key.id).name+' from the key bearer.');
@@ -280,7 +281,7 @@ async function openUpperEncounter(roomId){
   if(activeInstance!==a)return;
   sceneInstanceEnemies();
   a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
-  if(!result.already)toast('Skeletons! Clear the upper chamber.');
+  if(!result.already)toast('Skeletons! Clear the chamber.');
   save(true);
  }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
  finally{a.openingUpper=false;}
@@ -288,8 +289,9 @@ async function openUpperEncounter(roomId){
 function updateUpperEncounter(){
  const a=activeInstance;if(!a?.layout||a.openingUpper||performance.now()<(a.upperRetry||0))return;
  const f=floorState(localWorld.dungeons[a.entrance.id],a.floor);
- const room=a.layout.rooms.find(r=>r.presetId===UPPER_PRESET&&!f.encounters?.[r.id]&&
-  upperChamberEntered(r,position.x,position.z,position.y));
+ const room=a.layout.rooms.find(r=>!f.encounters?.[r.id]&&(
+  r.presetId===UPPER_PRESET&&upperChamberEntered(r,position.x,position.z,position.y)||
+  r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)));
  if(room)void openUpperEncounter(room.id);
 }
 function nearbyCellTarget(){if(!activeInstance)return WORLD_ENTRANCES.filter(e=>canUseEntrance(e,position)).sort((a,b)=>Math.hypot(position.x-a.entry.x,position.z-a.entry.z)-Math.hypot(position.x-b.entry.x,position.z-b.entry.z))[0];
@@ -305,6 +307,7 @@ function interactCell(){if(cellBusy||!playing||paused||entry||inventory.open||gr
   const key=inventory.findItem(g.lock+'Key',keyId);
   if(!key&&(g.keyGroup||!inventory.findItem('lockpick'))){toast(g.keyGroup?(g.treasureDoor?'Find the treasure room key.':'Find the key in the entrance chamber.'):'Find the matching key in the previous room or bring a lockpick.');return true;}
   const result=await instanceMutation('unlock',{gateId:g.id,method:key?'key':'lockpick',keyId:key?keyId:undefined});
+  if(result.encounterOpened){sceneInstanceEnemies();toast('Skeletons! Clear the chamber.');}
   if(!result.already){
    if(key)inventory.remove(key.id,1,keyId);
    else if(result.pickBroken)inventory.remove('lockpick',1);
@@ -621,7 +624,7 @@ function updateHostiles(dt) {
     h.slowTime=Math.max(0,(h.slowTime||0)-dt);
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
     const sameLevel=!h.encounter||Math.abs(position.y-p.y)<2;
-    const canStep=(x,z)=>canPatrol(x,z)&&(!h.encounter||groundY(x,z)>=3.1);
+    const canStep=(x,z)=>canPatrol(x,z)&&(!h.encounter||(h.encounterLevel?groundY(x,z)>=3.1:groundY(x,z)<.3));
     if(!sameLevel)h.alert=0;
     if(sameLevel && !playerSafe && distance<(h.jailExit?12:29))h.alert=9;
     if(!playerSafe) {

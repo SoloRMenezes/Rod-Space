@@ -1,3 +1,4 @@
+import {MINING_PRESET,chooseMiningChamber,miningChamberHeight,chamberSkeletons} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,chooseUpperChamber,upperChamberHeight,upperChamberEnemies} from './dungeon-upper-chamber.js';
 import {weaponIds} from './dungeon-weapons.js';
 import { entranceById } from './world-entrances.js';
@@ -33,11 +34,13 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   const isolated=version>=5?frontier.filter(([parent,gx,gz])=>
    dirs.filter(([dx,dz])=>used.has(tileKey(gx+dx,gz+dz))).length===1):frontier;
   const candidates=version>=4&&random()<.58?isolated.filter(([r])=>r===rooms.at(-1)):isolated;
-  const canExtend=([parent])=>parent.id!=='room-2'&&(version<10||parent.id!=='room-4')&&(version<11||parent.id!=='room-5');
+  const canExtend=([parent])=>parent.id!=='room-2'&&(version<10||parent.id!=='room-4')&&(version<11||parent.id!=='room-5')&&(version<12||parent.id!=='room-6');
   const allowed=version>=9?isolated.filter(canExtend):isolated;
   // Reserve a side branch for the treasure chamber, with an accessible parent.
   const side=hash(seed+':'+floor+':treasure-branch')%2?1:-1;
-  const pool=version>=11&&rooms.length===5
+  const pool=version>=12&&rooms.length===6
+   ? [[rooms[3],3*spineX-side*spineZ,3*spineZ+side*spineX]]
+   : version>=11&&rooms.length===5
    ? [[rooms[1],spineX+side*spineZ,spineZ-side*spineX]]
    : version>=10&&rooms.length===4
    ? [[rooms[1],spineX-side*spineZ,spineZ+side*spineX]]
@@ -56,7 +59,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  // Farthest room by graph distance is the boss room.
  const distances=new Map([[rooms[0].id,0]]),queue=[rooms[0].id];
  for(const a of queue)for(const e of edges){if(!e.includes(a))continue;const b=e.find(id=>id!==a);if(!distances.has(b)){distances.set(b,distances.get(a)+1);queue.push(b);}}
- const bossRoom=rooms.reduce((best,r)=>distances.get(r.id)>distances.get(best.id)?r:best,rooms[0]);
+ const bossRoom=rooms.filter(r=>version<12||r.id!=='room-6').reduce((best,r)=>distances.get(r.id)>distances.get(best.id)?r:best,rooms[0]);
  const tiles=new Set();
  for(const r of rooms)for(let dx=-extent;dx<=extent;dx++)for(let dz=-extent;dz<=extent;dz++)tiles.add(tileKey(r.gx*spacing+dx,r.gz*spacing+dz));
  const gates=[];
@@ -80,12 +83,17 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   const id=gates[i].id;
   if(id.startsWith(jail.id+'-')||id.endsWith('-'+jail.id))gates.splice(i,1);
  }
+ const mining=version>=12?chooseMiningChamber(rooms,edges):null;
  const treasure=version>=10?chooseTreasureRoom(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':treasure:'+id)):null;
  if(treasure)for(let i=gates.length-1;i>=0;i--)if(gates[i].id===treasure.edge.join('-'))gates.splice(i,1);
  const upper=version>=11?chooseUpperChamber(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':upper:'+id)):null;
  if(version>=7)applyRoomSizes(rooms,tiles,roomLibrary,TILE);
  const hpScale=(difficulty==='easy'?1:difficulty==='normal'?1.25:1.6)+(floor-1)*.12;
  for(const r of rooms.slice(1)){
+  if(r===mining){
+   enemies.push(...chamberSkeletons(r,roomLibrary.presets.find(p=>p.id===MINING_PRESET),hpScale));
+   continue;
+  }
   if(r===upper){
    const preset=roomLibrary.presets.find(p=>p.id===UPPER_PRESET);
    enemies.push(...upperChamberEnemies(r,preset,hpScale));
@@ -94,6 +102,10 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   if(r===treasure?.room){
    const chest=jailWorldPose(r,{x:-1.7,z:-1.15});
    chests.push({id:r.id+'-treasure',...chest,mimic:false,loot:{id:'stone',count:12}});
+   if(version>=12){
+    enemies.push(...chamberSkeletons(r,roomLibrary.presets.find(p=>p.id===r.presetId),hpScale));
+    continue;
+   }
    for(const [i,p] of [{x:0,z:-2.2},{x:1.7,z:-2.2}].entries()){
     enemies.push({id:r.id+'-treasure-guard-'+i,model:'skeleton',...jailWorldPose(r,p),
      hp:Math.round(75*hpScale),damage:Math.round(9*hpScale),height:1.75,speed:2.8});
@@ -148,7 +160,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  }
  // Separate seeded rolls keep trap placement independent of room and loot generation.
  if(wide)for(const r of rooms.slice(1)){
-  if(r===jail||r===treasure?.room||r===upper)continue;
+  if(r===jail||r===treasure?.room||r===upper||r===mining)continue;
   const roll=rng(hash(seed+':'+floor+':'+r.id+':hidden-traps'));
   const count=Math.floor(roll()*4),placed=[];
   for(let i=0;i<80&&placed.length<count;i++){
@@ -164,7 +176,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  if(treasure){
   const {room,parent,edge}=treasure,pos=treasureEntrance(room),id=edge.join('-');
   gates.push({id,...pos,axis:Math.abs(Math.sin(room.presetAngle))>.5?'x':'z',
-   room:parent.id,lock:'gold',keyGroup:id,treasureDoor:true});
+   room:parent.id,lock:'gold',keyGroup:id,treasureDoor:true,...(version>=12?{encounterRoom:room.id}:{})});
   pickupKeys.push({id,x:parent.x+1.6,z:parent.z-1.6,y:.08,label:'Treasure room key'});
  }
  // The entrance key opens every passage out of the first chamber.
@@ -189,7 +201,7 @@ export function floorComplete(layout,f){
  return layout.enemies.filter(e=>e.boss||e.encounter&&f.encounters?.[e.encounter]).every(e=>enemyHP(f,e)<=0);
 }
 export function remainingTime(d,now=Date.now()){return Math.max(0,(d?.cooldownUntil||0)-now);}
-function newDungeon(world,e,generation){return {generation,layoutVersion:11,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
+function newDungeon(world,e,generation){return {generation,layoutVersion:12,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
 export function applyInstanceAction(world,action,actor,now=Date.now()){
  const e=entranceById(action.entranceId);if(!e)throw Error('Unknown entrance.');
  if(e.kind==='house'){
@@ -218,7 +230,7 @@ export function applyInstanceAction(world,action,actor,now=Date.now()){
  const layout=dungeonLayout(e,d,floor),f=d.floors[String(floor)]??(d.floors[String(floor)]={hp:{},chests:{}});
  let encounterCleared=false;
  if(action.type==='openEncounter'){
-  const room=layout.rooms.find(r=>r.id===action.roomId&&r.presetId===UPPER_PRESET);
+  const room=layout.rooms.find(r=>r.id===action.roomId&&[UPPER_PRESET,MINING_PRESET].includes(r.presetId));
   if(!room)throw Error('Unknown encounter.');
   f.encounters??={};
   if(f.encounters[room.id])return {already:true};
@@ -267,10 +279,11 @@ export function applyInstanceAction(world,action,actor,now=Date.now()){
    gate.lock==='silver'&&hash(d.seed+':'+floor+':'+gate.id+':'+state.attempts)%2===0;
   if(action.method==='lockpick')state.attempts++;
   state.open=success;
+  if(success&&gate.encounterRoom){f.encounters??={};f.encounters[gate.encounterRoom]=true;}
   if(success&&gate.keyGroup)for(const sibling of layout.gates.filter(g=>g.keyGroup===gate.keyGroup)){
    f.gates[sibling.id]={attempts:0,open:true};
   }
-  return {opened:success,pickBroken:action.method==='lockpick'};
+  return {opened:success,pickBroken:action.method==='lockpick',encounterOpened:success&&!!gate.encounterRoom};
  }else if(action.type==='chest'){
   const c=layout.chests.find(v=>v.id===action.chestId);if(!c)throw Error('Unknown chest.');
   const state=chestState(f,c.id);
@@ -324,6 +337,10 @@ export function dungeonGroundHeight(layout,stairs,x,z){
   const along=rx*f.dx+rz*f.dz,across=rx*f.dz-rz*f.dx;
   if(along>=f.high&&along<=f.low&&Math.abs(across)<1.12)
    height=-ENTRY_HEIGHT*(f.low-along)/(f.low-f.high);
+ }
+ for(const room of layout.rooms)if(room.presetId===MINING_PRESET){
+  const upper=miningChamberHeight(room,x,z);
+  if(upper!==null)height=Math.max(height,upper);
  }
  for(const room of layout.rooms)if(room.presetId===UPPER_PRESET){
   const upper=upperChamberHeight(room,x,z);
