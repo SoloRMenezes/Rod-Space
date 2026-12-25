@@ -16570,6 +16570,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "251f339540ff759438290d64d84c8a5718da545f3f39d6bc6c4cb43d07254861"
       },
       {
+        "path": "vaelwyn-mini/assets/game-gpPO14lP.js",
+        "bytes": 362541,
+        "sha256": "36ba1b710c0f179daf7a772d458659f02febc73b6b55ea0353df445c2cce9c6b"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-6zJeyRIM.js",
         "bytes": 362213,
         "sha256": "048318cb85fbf5d5232ed3048fd5d424923b08d71b8e8499b5c2b3c28e59ead8"
