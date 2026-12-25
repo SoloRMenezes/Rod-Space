@@ -214,7 +214,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     const jail=r.presetId===JAIL_PRESET;
     if(jail&&p.model==='layout_stone')continue;
     const pose=jail?jailWorldPose(r,p):{x:r.x+p.x,z:r.z+p.z,angle:p.angle||0};
-    const collide=!p.y&&(p.blocking||(jail&&p.exterior&&!p.wallCorner)||model.collide);
+    const collide=!p.y&&!p.openPassage&&(p.blocking||(jail&&p.exterior&&!p.wallCorner)||model.collide);
     const obj=add(p.model,pose.x,p.y||0,pose.z,model.w,model.h,model.d,pose.angle,props,collide);
     if(p.pitch||p.roll){
      obj.rotation.set(p.pitch||0,pose.angle,p.roll||0);

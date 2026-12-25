@@ -25,11 +25,13 @@ test('every prisoner can walk through its open cell door into the corridor',()=>
  const preset=library.presets.find(p=>p.id===JAIL_PRESET);
  for(const angle of [0,Math.PI/2]){
   const room={x:20,z:-30,presetAngle:angle};
-  const obstacles=preset.props.filter(p=>!p.y&&(p.blocking||(p.exterior&&!p.wallCorner)||library.catalog[p.model].collide)).map(p=>{
+  const obstacles=preset.props.filter(p=>!p.y&&!p.openPassage&&(p.blocking||(p.exterior&&!p.wallCorner)||library.catalog[p.model].collide)).map(p=>{
    const pose=jailWorldPose(room,p),m=library.catalog[p.model],c=Math.abs(Math.cos(pose.angle)),s=Math.abs(Math.sin(pose.angle));
    return {...pose,rx:c*m.w/2+s*m.d/2,rz:s*m.w/2+c*m.d/2};
   });
   const blocked=p=>obstacles.some(o=>Math.abs(p.x-o.x)<o.rx+.31&&Math.abs(p.z-o.z)<o.rz+.31);
+  assert.equal(preset.props.filter(p=>p.mainDoor&&p.openPassage).length,2);
+  for(const z of [-11.7,11.7])assert.ok(!blocked(jailWorldPose(room,{x:0,z})));
   for(const cell of preset.skeletonCells)for(const spawn of cell.spawns){
    const p=jailWorldPose(room,spawn);
    assert.ok(!blocked(p));

@@ -9924,6 +9924,136 @@
           "z": 10.4,
           "angle": 1.5707963267948966,
           "upper": true
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "y": 0,
+          "z": -11.7,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north",
+          "mainDoorPart": true
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "y": 3.4,
+          "z": -11.7,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north",
+          "upper": true,
+          "mainDoorPart": true
+        },
+        {
+          "model": "reference_door_open",
+          "x": 0,
+          "y": 0,
+          "z": -11.7,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north",
+          "mainDoorPart": true,
+          "mainDoor": true,
+          "openPassage": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "y": 3.4,
+          "z": -11.7,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north",
+          "upper": true,
+          "mainDoorPart": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "y": 0,
+          "z": -11.7,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north",
+          "mainDoorPart": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "y": 3.4,
+          "z": -11.7,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north",
+          "upper": true,
+          "mainDoorPart": true
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "y": 0,
+          "z": 11.7,
+          "angle": 3.141592653589793,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoorPart": true
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "y": 3.4,
+          "z": 11.7,
+          "angle": 3.141592653589793,
+          "exterior": true,
+          "wallSide": "south",
+          "upper": true,
+          "mainDoorPart": true
+        },
+        {
+          "model": "reference_door_open",
+          "x": 0,
+          "y": 0,
+          "z": 11.7,
+          "angle": 3.141592653589793,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoorPart": true,
+          "mainDoor": true,
+          "openPassage": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "y": 3.4,
+          "z": 11.7,
+          "angle": 3.141592653589793,
+          "exterior": true,
+          "wallSide": "south",
+          "upper": true,
+          "mainDoorPart": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "y": 0,
+          "z": 11.7,
+          "angle": 3.141592653589793,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoorPart": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "y": 3.4,
+          "z": 11.7,
+          "angle": 3.141592653589793,
+          "exterior": true,
+          "wallSide": "south",
+          "upper": true,
+          "mainDoorPart": true
         }
       ],
       "customLayout": {
@@ -10598,22 +10728,28 @@
           "model": "layout_stone",
           "x": 5.2,
           "z": -2.6,
-          "y": 3.2,
-          "angle": 0
+          "y": 3,
+          "angle": 0,
+          "pitch": 0,
+          "roll": 0
         },
         {
           "model": "layout_stone",
           "x": 5.2,
           "z": 0,
-          "y": 3.2,
-          "angle": 0
+          "y": 3,
+          "angle": 0,
+          "pitch": 0,
+          "roll": 0
         },
         {
           "model": "layout_stone",
           "x": 5.2,
           "z": 2.6,
-          "y": 3.2,
-          "angle": 0
+          "y": 3,
+          "angle": 0,
+          "pitch": 0,
+          "roll": 0
         },
         {
           "model": "layout_stone",
