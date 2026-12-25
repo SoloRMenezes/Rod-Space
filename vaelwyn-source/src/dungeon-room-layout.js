@@ -6,6 +6,7 @@ import {TREASURE_PRESET,treasureRoomBounds} from './dungeon-treasure-room.js';
 export function selectRoomPreset(library,room,index){
  if(!room||index===0||room.kind==='trap')return null;
  if(room.kind==='boss')return room.presetId==='numbered-room-2'?library.presets.find(p=>p.id===room.presetId)||null:null;
+ if(room.presetId==='numbered-room-3')return library.presets.find(p=>p.id===room.presetId)||null;
  if(room.presetId===MINING_PRESET)return library.presets.find(p=>p.id===MINING_PRESET)||null;
  if(room.presetId===UPPER_PRESET)return library.presets.find(p=>p.id===UPPER_PRESET)||null;
  if(room.presetId===JAIL_PRESET)return library.presets.find(p=>p.id===JAIL_PRESET)||null;
@@ -19,6 +20,15 @@ export function applyRoomSizes(rooms,tiles,library,tile){
  for(const [index,room] of rooms.entries()){
   room.size=5;
   const preset=selectRoomPreset(library,room,index);
+  if(preset?.id==='numbered-room-3'){
+   // An odd tile count keeps the authored hall aligned with the dungeon grid.
+   const a=room.presetAngle||0,c=Math.cos(a),s=Math.sin(a);
+   for(let dx=-2;dx<=2;dx++)for(let dz=-4;dz<=4;dz++){
+    const x=room.x+(c*dx+s*dz)*tile,z=room.z+(-s*dx+c*dz)*tile;
+    tiles.add(Math.round(x/tile)+','+Math.round(z/tile));
+   }
+   continue;
+  }
   if(preset?.id===MINING_PRESET){
    room.size=8;
    for(let dx=-4;dx<=4;dx++)for(let dz=-2;dz<=2;dz++){

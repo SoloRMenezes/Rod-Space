@@ -216,6 +216,18 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     torchLighting.flame(x,base+2.48,z-dz*.08,0,-dz);
    }
    const wall=(dx,dz)=>!tiles.has(key(Math.round(r.x/TILE)+dx*(radius+1),Math.round(r.z/TILE)+dz*(radius+1)));
+   if(r.presetId==='numbered-room-3'){
+    const preset=selectRoomPreset(roomLibrary,r,index);
+    for(const p of preset.props){
+     if(p.exterior||p.model.startsWith('layout_')||p.model.startsWith('piece_floor_'))continue;
+     const m=roomLibrary.catalog[p.model];if(!m)continue;
+     const pose=jailWorldPose(r,p);
+     // Keep the keeper's end of the hall clear.
+     if(Math.abs(p.x)<2.4&&p.z< -4)continue;
+     add(p.model,pose.x,p.y||0,pose.z,m.w,m.h,m.d,pose.angle,props,!!m.collide&&!p.y);
+    }
+    continue;
+   }
    if(r===layout.bossRoom&&r.presetId==='numbered-room-2'){
     const preset=selectRoomPreset(roomLibrary,r,index);
     for(const p of preset.props){

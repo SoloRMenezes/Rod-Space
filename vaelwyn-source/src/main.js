@@ -213,7 +213,7 @@ function sceneInstanceEnemies(){
  for(const h of [...hostiles])if(h.instanceEnemy&&!desired.some(e=>e.id===h.instanceEnemy&&enemyHP(f,e)>0)){dissolve(h,0x9fffe8);hostiles.splice(hostiles.indexOf(h),1);}
  for(const e of desired){const hp=enemyHP(f,e);if(hp<=0)continue;let h=hostiles.find(h=>h.instanceEnemy===e.id);if(!h){
   const stats={...e,id:e.boss?e.id:undefined,asset:encounterAssets[e.model],actor:e.model==='mimic'&&mimicTemplate?{root:mimicTemplate.clone(true),animation:{stopAllAction(){},update(){}},clips:{}}:null};
-  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;h.encounterLevel=e.level??1;if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
+  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.instanceBoss=!!e.miniBoss;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;h.encounterLevel=e.level??1;if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
    if(e.keyGates?.length){
     h.keyBearer=true;
     const gate=a.layout.gates.find(g=>g.id===e.keyGates[0]);
@@ -632,7 +632,7 @@ function updateHostiles(dt) {
       h.alert=Math.max(0,h.alert-dt);
     }
     let moving=false;
-    if(h.instanceEnemy==='guardian'){
+    if(h.instanceEnemy==='guardian'||h.instanceBoss){
       h.stun=0;
       h.bossTimer=(h.bossTimer||0)+dt;
       if(distance<5.2&&!h.bossWindup&&h.bossTimer>=3.2){
@@ -659,9 +659,9 @@ function updateHostiles(dt) {
     }
     if(h.bossWindup) {
       // Hold position while the ground attack is telegraphed.
-    } else if(h.stun>0 && h.instanceEnemy!=='guardian') {
+    } else if(h.stun>0 && h.instanceEnemy!=='guardian'&&!h.instanceBoss) {
       h.stun=Math.max(0,h.stun-dt);
-    } else if(h.alert>0 && distance>(playerSafe ? .05 : h.instanceEnemy==='guardian'?1.5+(h.hitRadius||.7)*.4:1.5)) {
+    } else if(h.alert>0 && distance>(playerSafe ? .05 : (h.instanceEnemy==='guardian'||h.instanceBoss)?1.5+(h.hitRadius||.7)*.4:1.5)) {
       const target=jailPursuitTarget(h.jailExit,p,position);
       const targetDistance=Math.hypot(target.x-p.x,target.z-p.z);
       const dx=targetDistance?(target.x-p.x)/targetDistance:0,dz=targetDistance?(target.z-p.z)/targetDistance:0;
@@ -712,7 +712,7 @@ function updateHostiles(dt) {
       const elite=regions[h.region].elites.find(e=>e.id===h.elite);
       if(elite||h.label)toast(h.label||elite.label);
     }
-    h.bar.position.set(p.x,p.y+(h.instanceEnemy==='guardian'?h.hitHeight+.35:h.elite?3.9:2.15),p.z);h.bar.quaternion.copy(camera.quaternion);
+    h.bar.position.set(p.x,p.y+((h.instanceEnemy==='guardian'||h.instanceBoss)?h.hitHeight+.35:h.elite?3.9:2.15),p.z);h.bar.quaternion.copy(camera.quaternion);
     const fraction=h.health/h.maxHealth,half=h.elite?.94:.47;
     h.fill.scale.x=half*2*fraction;
     h.fill.position.x=-half+half*fraction;
@@ -1007,7 +1007,7 @@ function pulse() {
     const dx=h.root.position.x-position.x,dz=h.root.position.z-position.z,d=Math.hypot(dx,dz);
     if(d<9) {
       if(!hitHostile(h,25))continue;
-      if(h.instanceEnemy==='guardian')continue;
+      if(h.instanceEnemy==='guardian'||h.instanceBoss)continue;
       h.stun=.38;h.alert=0;
       const ux=d>.01?dx/d:-Math.sin(yaw),uz=d>.01?dz/d:-Math.cos(yaw);
       const p=h.root.position;
@@ -1896,7 +1896,7 @@ function frame() {
       if(deathTime>=duration+1.25){if(activeInstance)leaveCell();resetJourney();toast('Returned to Hollowmere.');}
     } else {
       updatePlayer(dt);updateUpperEncounter();updateStairTraversal();updateHarvest(dt);updateDungeonTraps(dt);updateHostiles(dt);updatePulse(dt);updateDrops();if(!activeInstance)updateVillageNpcs(dt);
-      const bossFight=activeInstance?.layout&&hostiles.some(h=>h.instanceEnemy==='guardian'&&h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<20);
+      const bossFight=activeInstance?.layout&&hostiles.some(h=>(h.instanceEnemy==='guardian'||h.instanceBoss)&&h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<20);
       mana=Math.min(100,mana+dt*(bossFight?3:9+inventory.stats().regen));
       if(gameSafe(position.x,position.z))health=Math.min(maxPlayerHealth(),health+dt*8);
       if(health<=0){deathTime=0;castHeldKey=null;keys.clear();dashEffects.clear();}

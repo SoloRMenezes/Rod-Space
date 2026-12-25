@@ -4541,7 +4541,15 @@
         "depth": 8
       },
       "reference": "user-room-03.png",
-      "finished": true
+      "finished": true,
+      "bossSpawn": {
+        "model": "skeletonGolem",
+        "x": 0,
+        "y": 0,
+        "z": -7.5,
+        "angle": 0,
+        "height": 4.2
+      }
     },
     {
       "id": "numbered-room-4",
@@ -6663,7 +6671,7 @@
           "model": "layout_woodStairs",
           "x": 0,
           "z": 0,
-          "y": -0.75,
+          "y": -3.4,
           "angle": 0,
           "pitch": 0,
           "roll": 0

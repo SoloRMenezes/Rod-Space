@@ -87,10 +87,30 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  const treasure=version>=10?chooseTreasureRoom(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':treasure:'+id)):null;
  if(treasure)for(let i=gates.length-1;i>=0;i--)if(gates[i].id===treasure.edge.join('-'))gates.splice(i,1);
  const upper=version>=11?chooseUpperChamber(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':upper:'+id)):null;
+ let bossHall=null;
+ if(version>=14){
+  const available=rooms.slice(1).filter(r=>r!==bossRoom&&!r.presetId);
+  const leaves=available.filter(r=>edges.filter(e=>e.includes(r.id)).length===1);
+  const choices=leaves.length?leaves:available;
+  if(choices.length){
+   bossHall=choices.reduce((a,b)=>hash(seed+':'+floor+':hall:'+a.id)<hash(seed+':'+floor+':hall:'+b.id)?a:b);
+   const edge=edges.find(e=>e.includes(bossHall.id));
+   const parent=rooms.find(r=>r.id===edge.find(id=>id!==bossHall.id));
+   bossHall.presetId='numbered-room-3';bossHall.kind='combat';
+   bossHall.presetAngle=Math.atan2(parent.gx-bossHall.gx,parent.gz-bossHall.gz);
+  }
+ }
  if(version>=13)bossRoom.presetId='numbered-room-2';
  if(version>=7)applyRoomSizes(rooms,tiles,roomLibrary,TILE);
  const hpScale=(difficulty==='easy'?1:difficulty==='normal'?1.25:1.6)+(floor-1)*.12;
  for(const r of rooms.slice(1)){
+  if(r===bossHall){
+   const spec=roomLibrary.presets.find(p=>p.id===r.presetId).bossSpawn;
+   enemies.push({id:r.id+'-hall-keeper',model:spec.model,...jailWorldPose(r,spec),
+    hp:Math.round(750*hpScale),damage:Math.round(23*hpScale),height:spec.height,speed:2.2,
+    miniBoss:true,label:'Hall Keeper'});
+   continue;
+  }
   if(r===mining){
    enemies.push(...chamberSkeletons(r,roomLibrary.presets.find(p=>p.id===MINING_PRESET),hpScale));
    continue;
@@ -219,7 +239,7 @@ export function floorComplete(layout,f){
  return layout.enemies.filter(e=>e.boss||e.encounter&&f.encounters?.[e.encounter]).every(e=>enemyHP(f,e)<=0);
 }
 export function remainingTime(d,now=Date.now()){return Math.max(0,(d?.cooldownUntil||0)-now);}
-function newDungeon(world,e,generation){return {generation,layoutVersion:13,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
+function newDungeon(world,e,generation){return {generation,layoutVersion:14,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
 export function applyInstanceAction(world,action,actor,now=Date.now()){
  const e=entranceById(action.entranceId);if(!e)throw Error('Unknown entrance.');
  if(e.kind==='house'){

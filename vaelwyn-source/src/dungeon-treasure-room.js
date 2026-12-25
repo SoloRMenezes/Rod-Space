@@ -20,6 +20,10 @@ export function chooseTreasureRoom(rooms,edges,boss,rank){
 }
 
 export function treasureRoomBounds(room,tile){
+ if(room.presetId==='numbered-room-3'){
+  const sideways=Math.abs(Math.sin(room.presetAngle||0))>.5;
+  return {x:(sideways?9:5)*tile/2,z:(sideways?5:9)*tile/2};
+ }
  if(room.presetId!==TREASURE_PRESET)return {x:(room.size||5)*tile/2,z:(room.size||5)*tile/2};
  const sideways=Math.abs(Math.sin(room.presetAngle||0))>.5;
  return {x:(sideways?5:7)*tile/2,z:(sideways?7:5)*tile/2};
