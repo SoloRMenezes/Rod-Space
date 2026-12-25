@@ -16570,6 +16570,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "251f339540ff759438290d64d84c8a5718da545f3f39d6bc6c4cb43d07254861"
       },
       {
+        "path": "vaelwyn-mini/assets/game-eTY-wLuM.js",
+        "bytes": 372860,
+        "sha256": "c53bf6477d8a719a7a5677c9ed2bef46614568fe3697ed8ae2cc8b487e3ff0b7"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-E0huu29A.js",
         "bytes": 372707,
         "sha256": "0edcfc3402cb1e92ef772795c38713fb7da6e5177924ebaaa3f56fb3960f1a67"
@@ -19598,6 +19603,11 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/floor_tile_big_grate_open.gltf.glb",
         "bytes": 35740,
         "sha256": "96d1e7a6b519ebe614e66342e0e43b3689017c339f586c5e783d9edf7631e7df"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/floor_spikes_insert.glb",
+        "bytes": 80652,
+        "sha256": "9a1066291a817c3daab8e4d091f482fe4c872db64cb2b88251f3807234c0bfe5"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/floor_tile_big_spikes.glb",
