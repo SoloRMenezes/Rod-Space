@@ -3,6 +3,7 @@ import {selectRoomPreset} from './dungeon-room-layout.js';
 import {JAIL_PRESET,jailWorldPose} from './dungeon-jail.js';
 import {TREASURE_PRESET,treasureRoomBounds} from './dungeon-treasure-room.js';
 import {rockFloorPlacement} from './dungeon-floor.js';
+import {showFloorUndersides} from './floor-materials.js';
 import {createTorchLighting} from './dungeon-lighting.js';
 import {createDungeonVisibility,dungeonChunkKey} from './dungeon-visibility.js';
 import {remasteredFile} from './dungeon-kit.js';
@@ -21,6 +22,7 @@ export function loadInstanceModel(name,remastered=false){
  const file=remastered?(remasteredFile(name)||roomLibrary.catalog[name]?.file):null,key=(file?'remastered:':'legacy:')+name;
  const path=file?import.meta.env.BASE_URL+'packs/kaykit-dungeon-remastered/Models/gltf/'+file:dungeonPropPath(name);
  if(!cache.has(key))cache.set(key,loader.loadAsync(path).then(g=>{
+  if(/^(layout_(stone|wood)|piece_floor_|floorRocks$|floorWood$|tileBrickA_large$|floorDecoration_wood$)/.test(name))showFloorUndersides(g.scene);
   const box=new THREE.Box3().setFromObject(g.scene),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
   return {scene:g.scene,size,center,minY:box.min.y,openDoor:file==='reference_door_open.glb'};
  }).catch(error=>{cache.delete(key);throw error;}));
