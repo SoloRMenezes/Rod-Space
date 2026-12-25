@@ -237,6 +237,11 @@ function hitHostile(h,amount){lastCombat=performance.now();if(h.instanceEnemy&&a
 async function loadCell(entrance,floor=1,restorePosition=null){
  const d=entrance.kind==='dungeon'?localWorld.dungeons[entrance.id]:null;
  const layout=d?dungeonLayout(entrance,d,floor):null;
+ if(layout&&!shard&&!restorePosition&&!activeInstance){
+  const f=floorState(d,floor);
+  for(const r of layout.rooms)if(r.presetId==='numbered-room-6'&&f.encounters?.[r.id])
+   applyInstanceAction(localWorld,{type:'resetArena',entranceId:entrance.id,floor,generation:d.generation,roomId:r.id},instanceActor());
+ }
  const view=await createInteriorScene(entrance,layout,d?floorState(d,floor):null);
  if(layout&&!mimicTemplate)mimicTemplate=await makeMimic();
  if(!restorePosition)stashCellDrops();
@@ -248,7 +253,14 @@ async function loadCell(entrance,floor=1,restorePosition=null){
  if(restorePosition&&view.walkable(restorePosition.x,restorePosition.z)){position.set(restorePosition.x,groundY(restorePosition.x,restorePosition.z),restorePosition.z);yaw=restorePosition.yaw??yaw;}
  scene.background.set(entrance.kind==='dungeon'?DUNGEON_FOG_COLOR:0x171821);scene.fog.color.copy(scene.background);resetCellMotion();swapDrops();sceneInstanceEnemies();save(true);drawMap();
 }
-function leaveCell(){const a=activeInstance;if(!a)return;stashCellDrops();for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;a.view.dispose();activeInstance=null;setOverworldVisible(true);
+function leaveCell(){const a=activeInstance;if(!a)return;
+ if(a.layout&&(!shard||deathTime!==null)){
+  const f=floorState(localWorld.dungeons[a.entrance.id],a.floor);
+  for(const r of a.layout.rooms)if(r.presetId==='numbered-room-6'&&f.encounters?.[r.id]){
+   Promise.resolve(instanceMutation('resetArena',{roomId:r.id})).catch(()=>{});
+  }
+ }
+ stashCellDrops();for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;a.view.dispose();activeInstance=null;setOverworldVisible(true);
  hostiles.push(...storedOverworld);storedOverworld=[];for(const h of hostiles)h.root.visible=true;
  const {x,z,yaw:angle}=a.entrance.exit;position.set(x,groundY(x,z),z);yaw=angle;resetCellMotion();
  const safe=positionRecovery.recover(position);if(safe)position.set(safe.x,safe.y,safe.z);
@@ -281,7 +293,8 @@ async function openUpperEncounter(roomId){
   if(activeInstance!==a)return;
   sceneInstanceEnemies();
   a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
-  if(!result.already)toast('Skeletons! Clear the chamber.');
+  if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
+   ?'The Bone King rises. Doors locked!':'Skeletons! Clear the chamber.');
   save(true);
  }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
  finally{a.openingUpper=false;}
@@ -291,7 +304,8 @@ function updateUpperEncounter(){
  const f=floorState(localWorld.dungeons[a.entrance.id],a.floor);
  const room=a.layout.rooms.find(r=>!f.encounters?.[r.id]&&(
   r.presetId===UPPER_PRESET&&upperChamberEntered(r,position.x,position.z,position.y)||
-  r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)));
+  r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)||
+  r.presetId==='numbered-room-6'&&Math.abs(position.x-r.x)<7.2&&Math.abs(position.z-r.z)<7.2));
  if(room)void openUpperEncounter(room.id);
 }
 function nearbyCellTarget(){if(!activeInstance)return WORLD_ENTRANCES.filter(e=>canUseEntrance(e,position)).sort((a,b)=>Math.hypot(position.x-a.entry.x,position.z-a.entry.z)-Math.hypot(position.x-b.entry.x,position.z-b.entry.z))[0];

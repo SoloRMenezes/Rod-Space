@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {dungeonPropPath} from './kaykit-packs.js';
-import {TILE, ENTRY_HEIGHT, room2StairClear, chestState, gateOpen, dungeonStairs, dungeonGroundHeight, dungeonEntryFlights, dungeonEntryTiles} from './instance-state.js';
+import {TILE, ENTRY_HEIGHT, room2StairClear, arenaLocked, chestState, gateOpen, dungeonStairs, dungeonGroundHeight, dungeonEntryFlights, dungeonEntryTiles} from './instance-state.js';
 const loader=new GLTFLoader(),cache=new Map();
 const key=(x,z)=>x+','+z;
 const directions=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -62,7 +62,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
  group.add(floor,props,lights);const obstacles=[],targets=[],chestMeshes=new Map(),placed=[],gates=[];
  const stairs=layout?dungeonStairs(layout):[],flights=layout?dungeonEntryFlights(layout):[];
  let entryKeyMesh=null,entryKeyTarget=null;
- const pickupKeyMeshes=[],upperDoors=[];
+ const pickupKeyMeshes=[],upperDoors=[],arenaDoors=[];
  const house=entrance.kind==='house',wide=['tavern','church','market'].includes(entrance.style);
  const radius=wide?2:1,tiles=layout?dungeonEntryTiles(layout):new Set(Array.from({length:(radius*2+1)*3},(_,i)=>key(i%(radius*2+1)-radius,Math.floor(i/(radius*2+1))-1)));
  function add(name,x,y,z,w,h,d,angle=0,parent=props,collide=false){
@@ -216,6 +216,16 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     torchLighting.flame(x,base+2.48,z-dz*.08,0,-dz);
    }
    const wall=(dx,dz)=>!tiles.has(key(Math.round(r.x/TILE)+dx*(radius+1),Math.round(r.z/TILE)+dz*(radius+1)));
+   if(r.presetId==='numbered-room-6'){
+    const preset=selectRoomPreset(roomLibrary,r,index);
+    for(const p of preset.props){
+     if(p.exterior||p.model==='layout_door'||p.model==='layout_stone'||(p.model.startsWith('piece_floor_')&&!p.model.startsWith('piece_floor_dirt_')))continue;
+     const m=roomLibrary.catalog[p.model];if(!m)continue;
+     const pose=jailWorldPose(r,p);
+     add(p.model,pose.x,p.y||0,pose.z,m.w,m.h,m.d,pose.angle,props,!!m.collide&&!p.y);
+    }
+    continue;
+   }
    if(r.presetId==='numbered-room-3'){
     const preset=selectRoomPreset(roomLibrary,r,index);
     for(const p of preset.props){
@@ -329,6 +339,18 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
    }
    gates.push({gate:g,mesh,lock,target});
   }
+  for(const d of layout.arenaDoors||[]){
+   const angle=d.axis==='x'?Math.PI/2:0,sideWidth=(TILE*3-3.5)/2;
+   add('wall_door',d.x,0,d.z,3.5,3.1,.45,angle);
+   for(const side of [-1,1]){
+    const offset=side*(1.75+sideWidth/2);
+    add('wallScaffold',d.x+Math.cos(angle)*offset,0,d.z-Math.sin(angle)*offset,
+     sideWidth,DUNGEON_WALL_LAYER*2,.45,angle,props,true);
+   }
+   add('wall',d.x,3.1,d.z,3.5,DUNGEON_WALL_LAYER*2-3.1,.45,angle);
+   const mesh=add('door',d.x,.03,d.z,1.8,2.75,.28,angle);
+   arenaDoors.push({door:d,mesh});
+  }
   // Traps remain invisible until a reveal spell is implemented.
   for(const c of layout.chests){
    const closed=add(c.gold?'kit_chest_gold':'chest_common',c.x,0,c.z,1.25,.78,.95,c.angle||0),open=add('chest_common_empty',c.x,0,c.z,1.25,.87,.95,c.angle||0);
@@ -336,6 +358,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   }
  }
  function updateChests(f){
+  for(const {door,mesh} of arenaDoors)mesh.visible=arenaLocked(door.room,layout,f);
   for(const d of upperDoors){d.leaf.visible=!f.encounters?.[d.room];d.opened.visible=!d.leaf.visible;d.target.enabled=d.leaf.visible;}
   for(const {mesh,target} of pickupKeyMeshes){mesh.visible=!f.keyOwners?.[target.keyGroup];target.enabled=mesh.visible;}
   if(entryKeyMesh){entryKeyMesh.visible=!f.keyOwners?.entry;entryKeyTarget.enabled=entryKeyMesh.visible;}
@@ -350,6 +373,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
  function walkable(x,z,r=.31){
   const upperLayer=layout&&dungeonGroundHeight(layout,stairs,x,z)>=2.8;
   return tileWalkable(tiles,x,z,r+.21)&&
+  !arenaDoors.some(({door:g,mesh})=>mesh.visible&&Math.abs(x-g.x)<(g.axis==='x'?.25:.95)+r&&Math.abs(z-g.z)<(g.axis==='z'?.25:.95)+r)&&
   !gates.some(({gate:g,mesh})=>mesh.visible&&Math.abs(x-g.x)<(g.axis==='x'?.23:TILE*1.5)+r&&Math.abs(z-g.z)<(g.axis==='z'?.23:TILE*1.5)+r)&&!upperDoors.some(d=>d.leaf.visible&&d.upperLayer===upperLayer&&Math.abs((x-d.target.x)*Math.cos(d.angle)-(z-d.target.z)*Math.sin(d.angle))<.9+r&&Math.abs((x-d.target.x)*Math.sin(d.angle)+(z-d.target.z)*Math.cos(d.angle))<.22+r)&&
   !obstacles.some(o=>(o.upperLayer===undefined||o.upperLayer===upperLayer)&&Math.abs(x-o.x)<o.rx+r&&Math.abs(z-o.z)<o.rz+r);}
  function cameraClear(x,z){return tileWalkable(tiles,x,z,.13);}

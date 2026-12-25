@@ -7887,7 +7887,15 @@
         "depth": 6
       },
       "reference": "user-room-06.png",
-      "finished": true
+      "finished": true,
+      "bossSpawn": {
+        "model": "boneWarrior",
+        "x": 0,
+        "y": 0,
+        "z": -3.6,
+        "angle": 0,
+        "height": 3.3
+      }
     },
     {
       "id": "numbered-room-7",

@@ -100,10 +100,37 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
    bossHall.presetAngle=Math.atan2(parent.gx-bossHall.gx,parent.gz-bossHall.gz);
   }
  }
+ let arena=null,arenaDoors=[];
+ if(version>=15){
+  const available=rooms.slice(1).filter(r=>r!==bossRoom&&!r.presetId);
+  const degree=r=>edges.filter(e=>e.includes(r.id)).length;
+  const ranked=available.slice().sort((a,b)=>
+   (degree(b)>1)-(degree(a)>1)||degree(b)-degree(a)||
+   hash(seed+':'+floor+':arena:'+a.id)-hash(seed+':'+floor+':arena:'+b.id));
+  arena=ranked[0]||null;
+  if(arena){
+   const links=edges.filter(e=>e.includes(arena.id));
+   const parent=rooms.find(r=>r.id===links[0].find(id=>id!==arena.id));
+   arena.presetId='numbered-room-6';arena.kind='combat';
+   arena.presetAngle=Math.atan2(parent.gx-arena.gx,parent.gz-arena.gz)+Math.PI/2;
+   arenaDoors=links.map(e=>{
+    const other=rooms.find(r=>r.id===e.find(id=>id!==arena.id));
+    const dx=Math.sign(other.gx-arena.gx),dz=Math.sign(other.gz-arena.gz);
+    return {room:arena.id,x:arena.x+dx*3.5*TILE,z:arena.z+dz*3.5*TILE,axis:dx?'x':'z'};
+   });
+  }
+ }
  if(version>=13)bossRoom.presetId='numbered-room-2';
  if(version>=7)applyRoomSizes(rooms,tiles,roomLibrary,TILE);
  const hpScale=(difficulty==='easy'?1:difficulty==='normal'?1.25:1.6)+(floor-1)*.12;
  for(const r of rooms.slice(1)){
+  if(r===arena){
+   const spec=roomLibrary.presets.find(p=>p.id===r.presetId).bossSpawn;
+   enemies.push({id:r.id+'-arena-king',model:spec.model,...jailWorldPose(r,spec),
+    hp:Math.round(900*hpScale),damage:Math.round(25*hpScale),height:spec.height,speed:2.25,
+    miniBoss:true,encounter:r.id,label:'Bone King'});
+   continue;
+  }
   if(r===bossHall){
    const spec=roomLibrary.presets.find(p=>p.id===r.presetId).bossSpawn;
    enemies.push({id:r.id+'-hall-keeper',model:spec.model,...jailWorldPose(r,spec),
@@ -161,7 +188,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   const roll=hash(seed+':'+floor+':'+g.id+':lock');
   if(roll%100>=60)continue;
   g.lock=roll%10<5?'bronze':roll%10<8?'silver':'gold';
-  let bearer=enemies.find(v=>v.id.startsWith(g.room+'-')&&!v.keyGates);
+  let bearer=enemies.find(v=>v.id.startsWith(g.room+'-')&&!v.keyGates&&!v.encounter&&!v.miniBoss);
   if(!bearer){
    const room=rooms.find(r=>r.id===g.room);
    bearer={id:g.room+'-keyguard-'+g.id,model:'skeleton',x:room.x+1.6,z:room.z-1.6,
@@ -227,7 +254,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  }
  const decorations=version>=10?addDungeonCaches({rooms,chests,enemies,gates,traps,pickupKeys,entryKey},
   roomLibrary,selectRoomPreset,id=>rng(hash(seed+':'+floor+':'+id+':supplies'))):[];
- return {floor,raisedEntrance:modern,tiles:[...tiles],rooms,edges,gates,traps,bossRoom,enemies,chests,decorations,entryKey,pickupKeys,spawn:{x:0,z:0},exit:{x:0,z:2.45},descent:{x:bossRoom.x+2.4,z:bossRoom.z+2.25},final};
+ return {floor,raisedEntrance:modern,tiles:[...tiles],rooms,edges,gates,arenaDoors,traps,bossRoom,enemies,chests,decorations,entryKey,pickupKeys,spawn:{x:0,z:0},exit:{x:0,z:2.45},descent:{x:bossRoom.x+2.4,z:bossRoom.z+2.25},final};
 }
 export function dungeonLayout(e,d,floor){return generateFloor(d.seed,floor,e.floors,e.difficulty,d.layoutVersion||1);}
 export function floorState(d,floor){return d.floors[String(floor)]||{hp:{},chests:{}};}
@@ -239,7 +266,7 @@ export function floorComplete(layout,f){
  return layout.enemies.filter(e=>e.boss||e.encounter&&f.encounters?.[e.encounter]).every(e=>enemyHP(f,e)<=0);
 }
 export function remainingTime(d,now=Date.now()){return Math.max(0,(d?.cooldownUntil||0)-now);}
-function newDungeon(world,e,generation){return {generation,layoutVersion:14,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
+function newDungeon(world,e,generation){return {generation,layoutVersion:15,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
 export function applyInstanceAction(world,action,actor,now=Date.now()){
  const e=entranceById(action.entranceId);if(!e)throw Error('Unknown entrance.');
  if(e.kind==='house'){
@@ -267,8 +294,16 @@ export function applyInstanceAction(world,action,actor,now=Date.now()){
  if(!Number.isInteger(floor)||floor<1||floor>d.unlocked||floor>e.floors)throw Error('Floor not unlocked.');
  const layout=dungeonLayout(e,d,floor),f=d.floors[String(floor)]??(d.floors[String(floor)]={hp:{},chests:{}});
  let encounterCleared=false;
+ if(action.type==='resetArena'){
+  const room=layout.rooms.find(r=>r.id===action.roomId&&r.presetId==='numbered-room-6');
+  if(!room)throw Error('Unknown arena.');
+  const boss=layout.enemies.find(e=>e.encounter===room.id&&e.miniBoss);
+  if(!boss||enemyHP(f,boss)<=0||!f.encounters?.[room.id])return {already:true};
+  delete f.encounters[room.id];delete f.hp[boss.id];
+  return {reset:true};
+ }
  if(action.type==='openEncounter'){
-  const room=layout.rooms.find(r=>r.id===action.roomId&&[UPPER_PRESET,MINING_PRESET].includes(r.presetId));
+  const room=layout.rooms.find(r=>r.id===action.roomId&&[UPPER_PRESET,MINING_PRESET,'numbered-room-6'].includes(r.presetId));
   if(!room)throw Error('Unknown encounter.');
   f.encounters??={};
   if(f.encounters[room.id])return {already:true};
@@ -343,6 +378,12 @@ export function applyInstanceAction(world,action,actor,now=Date.now()){
 
 export function dungeonKeyId(entranceId,generation,floor,gateId){
  return [entranceId,generation,floor,gateId].join(':');
+}
+export function arenaEntered(room,x,z){
+ return Math.abs(x-room.x)<7.2&&Math.abs(z-room.z)<7.2;
+}
+export function arenaLocked(roomId,layout,f){
+ return !!f.encounters?.[roomId]&&layout.enemies.some(e=>e.encounter===roomId&&enemyHP(f,e)>0);
 }
 export function gateOpen(gate,layout,f){
  if(gate.lock)return !!f.gates?.[gate.id]?.open;
