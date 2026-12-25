@@ -248,7 +248,11 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   }
   for(const g of layout.gates||[]){
    const angle=g.axis==='x'?Math.PI/2:0,sideWidth=(TILE*3-3.5)/2;
-   const mesh=add('wall_gateDoor',g.x,0,g.z,3.5,3.1,.45,angle);
+   let mesh;
+   if(g.treasureDoor){
+    add('wall_door',g.x,0,g.z,3.5,3.1,.45,angle);
+    mesh=add('door',g.x,.03,g.z,1.8,2.75,.28,angle);
+   }else mesh=add('wall_gateDoor',g.x,0,g.z,3.5,3.1,.45,angle);
    for(const side of [-1,1]){
     const offset=side*(1.75+sideWidth/2);
     add('wallScaffold',g.x+Math.cos(angle)*offset,0,g.z-Math.sin(angle)*offset,
