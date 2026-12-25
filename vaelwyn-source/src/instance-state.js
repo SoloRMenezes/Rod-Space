@@ -1,7 +1,8 @@
 import {weaponIds} from './dungeon-weapons.js';
 import { entranceById } from './world-entrances.js';
 import roomLibrary from './dungeon-room-presets.json' with {type:'json'};
-import {applyRoomSizes} from './dungeon-room-layout.js';
+import {applyRoomSizes,selectRoomPreset} from './dungeon-room-layout.js';
+import {addDungeonCaches} from './dungeon-caches.js';
 import {chooseJailRoom,jailEnemies,jailWorldPose} from './dungeon-jail.js';
 import {chooseTreasureRoom,treasureEntrance,treasureGalleryHeight} from './dungeon-treasure-room.js';
 
@@ -165,7 +166,9 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   gates.push({id:'entry-'+other.id,x:dx*6*TILE,z:dz*6*TILE,axis:dx?'x':'z',
    room:'room-0',lock:'gold',keyGroup:'entry'});
  }
- return {floor,raisedEntrance:modern,tiles:[...tiles],rooms,edges,gates,traps,bossRoom,enemies,chests,entryKey,pickupKeys,spawn:{x:0,z:0},exit:{x:0,z:2.45},descent:{x:bossRoom.x+2.4,z:bossRoom.z+2.25},final};
+ const decorations=version>=10?addDungeonCaches({rooms,chests,enemies,gates,traps,pickupKeys,entryKey},
+  roomLibrary,selectRoomPreset,id=>rng(hash(seed+':'+floor+':'+id+':supplies'))):[];
+ return {floor,raisedEntrance:modern,tiles:[...tiles],rooms,edges,gates,traps,bossRoom,enemies,chests,decorations,entryKey,pickupKeys,spawn:{x:0,z:0},exit:{x:0,z:2.45},descent:{x:bossRoom.x+2.4,z:bossRoom.z+2.25},final};
 }
 export function dungeonLayout(e,d,floor){return generateFloor(d.seed,floor,e.floors,e.difficulty,d.layoutVersion||1);}
 export function floorState(d,floor){return d.floors[String(floor)]||{hp:{},chests:{}};}

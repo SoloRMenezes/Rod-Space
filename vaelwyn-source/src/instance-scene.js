@@ -139,6 +139,10 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
    }
   }
  }
+ for(const p of layout?.decorations||[]){
+  const size=p.model==='coinsMedium'?[.9,.35,.75]:p.model==='potA_decorated'?[.65,.85,.65]:[.7,.65,.7];
+  batch(p.model,p.x,0,p.z,...size);
+ }
  for(const {a,w,h,d,chunk,entries} of batches.values()){
   a.scene.updateMatrixWorld(true);
   a.scene.traverse(mesh=>{
