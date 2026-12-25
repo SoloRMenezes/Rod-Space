@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-6ssnYbAq.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/appearance-B6pjqmZs.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-DBS6lasO.css">
+  <script type="module" crossorigin src="./assets/game-DKJQt5z8.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/appearance-Brd4Pfmc.js">
+  <link rel="stylesheet" crossorigin href="./assets/game-DY9NQDAv.css">
 </head>
 <body>
   <section id="asset-loading" aria-label="Game loading">
@@ -24,6 +24,7 @@
   <main id="game">
     <div id="viewport"></div>
     <div id="hud" hidden>
+      <div id="cell-prompt" hidden></div>
       <div id="cell-status" hidden style="position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#20372cdd;color:#f4dfb2;padding:8px 14px;border:1px solid #bba06a;border-radius:6px;pointer-events:none"></div>
       <div id="fps-counter" aria-label="Frames per second">FPS —</div>
       <button id="open-world-map" class="map-wrap" aria-label="Open world map (M)" title="World map · M"><canvas id="map" width="180" height="180" aria-hidden="true"></canvas></button>
@@ -94,6 +95,7 @@
     </div>
     <dialog id="villager-dialog" aria-labelledby="villager-name">
       <div class="villager-nameplate"><h2 id="villager-name"></h2><small id="villager-role"></small></div>
+      <button id="villager-trade" type="button" hidden>Trade 4 stone + 3 timber for a lockpick</button>
       <button id="villager-close" type="button" aria-label="Continue dialogue"><span id="villager-line"></span><span class="villager-next" aria-hidden="true">▾</span></button>
     </dialog>
     <section id="inventory" hidden aria-label="Inventory" data-i18n-aria="Inventory" role="dialog" aria-modal="true">
