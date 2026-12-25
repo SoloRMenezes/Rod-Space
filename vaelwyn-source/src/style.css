@@ -1175,7 +1175,7 @@ button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:b
 #villager-trade{margin:0 0 8px;padding:10px 16px;background:#304b3e;color:#f5efdc;border:1px solid #c8ae77;border-radius:6px;cursor:pointer}
 #villager-trade[hidden]{display:none}
 
-#cell-prompt{position:absolute;left:50%;bottom:23%;transform:translateX(-50%);padding:8px 14px;background:#20372de6;border:1px solid #d7b26e88;border-radius:5px;color:#f5efdc;font-size:14px;white-space:nowrap}
+#cell-prompt{position:absolute;left:50%;bottom:23%;transform:translateX(-50%);padding:8px 14px;background:#20372de6;border:1px solid #d7b26e88;border-radius:5px;color:#f5efdc;font-size:14px;white-space:nowrap;pointer-events:auto;cursor:pointer}
 #cell-prompt[hidden]{display:none}
 
 #inventory .item-slot img.weapon-preview,#hotbar .item-slot img.weapon-preview{width:96%;height:96%;object-fit:contain;image-rendering:auto}

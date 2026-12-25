@@ -22,6 +22,7 @@
   <main id="game">
     <div id="viewport"></div>
     <div id="hud" hidden>
+      <button id="cell-prompt" type="button" hidden></button>
       <div id="cell-status" hidden style="position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#20372cdd;color:#f4dfb2;padding:8px 14px;border:1px solid #bba06a;border-radius:6px;pointer-events:none"></div>
       <div id="fps-counter" aria-label="Frames per second">FPS —</div>
       <button id="open-world-map" class="map-wrap" aria-label="Open world map (M)" title="World map · M"><canvas id="map" width="180" height="180" aria-hidden="true"></canvas></button>
@@ -92,6 +93,7 @@
     </div>
     <dialog id="villager-dialog" aria-labelledby="villager-name">
       <div class="villager-nameplate"><h2 id="villager-name"></h2><small id="villager-role"></small></div>
+      <button id="villager-trade" type="button" hidden>Trade 4 stone + 3 timber for a lockpick</button>
       <button id="villager-close" type="button" aria-label="Continue dialogue"><span id="villager-line"></span><span class="villager-next" aria-hidden="true">▾</span></button>
     </dialog>
     <section id="inventory" hidden aria-label="Inventory" data-i18n-aria="Inventory" role="dialog" aria-modal="true">
@@ -106,9 +108,6 @@
               </div>
               <div class="gear-column">
                 <div id="offhand-slot"></div>
-                <button id="choose-held" class="item-slot" type="button" aria-label="Choose held weapon" title="Choose held weapon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 5-5m-4-3 7 7m-3-7L19 3l2 2-8 9z"/></svg>
-                </button>
               </div>
             </div>
           </div>
@@ -126,13 +125,7 @@
         </div>
       </div>
     </section>
-    <dialog id="held-picker" aria-labelledby="held-picker-title">
-      <form method="dialog">
-        <h2 id="held-picker-title">Held weapon</h2>
-        <select id="held-model" aria-label="Held weapon"><option value="">None</option></select>
-        <button type="submit">Done</button>
-      </form>
-    </dialog>
+
     <section id="pause-screen" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pause-title">
       <div id="pause-main" class="pause-wrap">
         <h2 id="pause-title" data-i18n="Game paused">Game paused</h2>
@@ -142,10 +135,19 @@
           <button id="open-settings" class="pause-button" data-i18n="Settings">Settings</button>
           <button id="admin-pause" class="pause-button" type="button">Admin commands</button>
           <button id="shard-menu" class="pause-button">Multiplayer Shard</button>
-          <button id="switch-character" class="pause-button">Switch Character</button>
           <button id="quit-menu" class="pause-button" data-i18n="Quit to Menu">Quit to Menu</button>
         </nav>
       </div>
+      <aside id="pause-character" aria-label="Character switcher">
+        <div class="pause-character-stage">
+          <button id="pause-character-prev" type="button" aria-label="Previous character">‹</button>
+          <img id="pause-character-image" alt="" hidden>
+          <button id="pause-character-next" type="button" aria-label="Next character">›</button>
+        </div>
+        <strong id="pause-character-name"></strong>
+        <span id="pause-character-class"></span>
+        <small id="pause-character-status" role="status"></small>
+      </aside>
       <div id="settings-panel" class="pause-wrap" hidden>
         <h2 id="settings-title" data-i18n="Settings">Settings</h2>
         <nav class="settings-categories" aria-label="Settings categories">

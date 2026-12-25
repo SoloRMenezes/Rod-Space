@@ -341,9 +341,9 @@ function updateCellStatus(){
     const g=a.layout.gates.find(g=>g.id===t.id),keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,g.keyGroup||g.id);
     const hasKey=inventory.findItem(g.lock+'Key',keyId);
     const hint=hasKey?'Use key':g.keyGroup?(g.treasureDoor?'Find treasure room key':'Find the entrance key'):inventory.findItem('lockpick')?(g.lock==='gold'?'Pick breaks':'Use lockpick'):'Key or lockpick needed';
-    prompt.textContent=t.label+' · '+hint;prompt.hidden=false;
+    prompt.textContent=(touchControls.enabled?'Tap':'Right click')+' · '+t.label+' · '+hint;prompt.hidden=false;
    }
-   if(t?.type==='takeKey'){prompt.textContent='E · Pick up '+(t.keyGroup?'treasure room key':'entrance key');prompt.hidden=false;}
+   if(t?.type==='takeKey'){prompt.textContent=(touchControls.enabled?'Tap':'Right click')+' · Pick up '+(t.keyGroup?'treasure room key':'entrance key');prompt.hidden=false;}
   }
  }
 }
@@ -1654,6 +1654,7 @@ function interactWorld() {
   if(!canWorldAction())return;
   if(!interactCell()&&!talkToVillager())searchCampCache();
 }
+$('cell-prompt').addEventListener('click',()=>interactWorld());
 function attackTarget() {
   if(!playing || paused || entry || deathTime!==null || inventory.open || grimoire.open || admin.open || talkingNpc || attackCooldown>0)return;
   if(inventory.state.selected!==-1)return;

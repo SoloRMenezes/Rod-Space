@@ -16650,6 +16650,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "9032f15ac851a976769646cfc821499293925b1788f1f1e64430a7e2af2ebcb6"
       },
       {
+        "path": "vaelwyn-mini/assets/game-Cw48xxH3.css",
+        "bytes": 76540,
+        "sha256": "7f60f846ac442c30d8c6ce5c156fb82b96dc70f883bca7c5eaa9ea2ddc82b46d"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-D3QM6LQv.js",
         "bytes": 494885,
         "sha256": "a804d67f6e482ab3a40f2bbe8d84e8e16d28de5bee1f1784e9539dd0c8670ca0"
@@ -16753,6 +16758,11 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/game-pK7_Sy8s.js",
         "bytes": 282320,
         "sha256": "5307c34dc7bdd4c5042553036a0338fd87df5e4ea1c7c5dca314da4700bac3f5"
+      },
+      {
+        "path": "vaelwyn-mini/assets/game-qYQz25Fo.js",
+        "bytes": 501155,
+        "sha256": "7c0bddd87d8dcc4ee814de3c74d98bb7f459f380550f51870dbffed777e67464"
       },
       {
         "path": "vaelwyn-mini/assets/kaykit-gear/LICENSE.txt",
@@ -17586,8 +17596,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 21970,
-        "sha256": "ac3259489714cc7908f72bc6bfc740ff7f2f903c606a6366377a3fe6ac87468f"
+        "bytes": 21990,
+        "sha256": "3ccdd0f67b215baef4167fd7b8f9edd29256d528d9405c0844db45278ac5c7a0"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/README.md",
@@ -24580,7 +24590,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 158890181,
-    "version": "ce4f0f234b8a49da"
+    "bytes": 159467896,
+    "version": "1f0b2e5d3c1a573e"
   }
 };
