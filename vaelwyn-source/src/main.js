@@ -1,3 +1,4 @@
+import {UPPER_PRESET,upperChamberEntered} from './dungeon-upper-chamber.js';
 import {DUNGEON_WALL_HEIGHT,DUNGEON_FOG_COLOR,DUNGEON_FOG_DENSITY} from './dungeon-atmosphere.js';
 import {jailPursuitTarget} from './dungeon-jail.js';
 import {findBlinkLanding} from './blink-landing.js';
@@ -207,11 +208,11 @@ function setOverworldVisible(visible){world.group.visible=visible;sky.visible=vi
 function sceneInstanceEnemies(){
  if(!activeInstance?.layout)return;
  const a=activeInstance,d=localWorld.dungeons[a.entrance.id],f=floorState(d,a.floor);
- const desired=[...a.layout.enemies,...a.layout.chests.filter(c=>chestState(f,c.id).status==='mimic').map(mimicEnemy)];
+ const desired=[...a.layout.enemies.filter(e=>!e.encounter||f.encounters?.[e.encounter]),...a.layout.chests.filter(c=>chestState(f,c.id).status==='mimic').map(mimicEnemy)];
  for(const h of [...hostiles])if(h.instanceEnemy&&!desired.some(e=>e.id===h.instanceEnemy&&enemyHP(f,e)>0)){dissolve(h,0x9fffe8);hostiles.splice(hostiles.indexOf(h),1);}
  for(const e of desired){const hp=enemyHP(f,e);if(hp<=0)continue;let h=hostiles.find(h=>h.instanceEnemy===e.id);if(!h){
   const stats={...e,id:e.boss?e.id:undefined,asset:encounterAssets[e.model],actor:e.model==='mimic'&&mimicTemplate?{root:mimicTemplate.clone(true),animation:{stopAllAction(){},update(){}},clips:{}}:null};
-  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
+  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
    if(e.keyGates?.length){
     h.keyBearer=true;
     const gate=a.layout.gates.find(g=>g.id===e.keyGates[0]);
@@ -223,6 +224,7 @@ function sceneInstanceEnemies(){
 }
 function instanceMutation(type,args={}){const a=activeInstance,action={type,entranceId:a.entrance.id,floor:a.floor,generation:a.generation,...args};if(shard)return shard.act(action,instanceActor().name);const result=applyInstanceAction(localWorld,action,instanceActor());persistWorld();return result;}
 function collectDungeonKeys(result,h){
+ if(result?.encounterCleared)toast('Upper chamber cleared.');
  for(const key of result?.keys||[]){
   if(!inventory.add(key))dropItem(key,h.root.position.x,h.root.position.z,true);
   toast('Found '+itemInfo(key.id).name+' from the key bearer.');
@@ -270,12 +272,33 @@ function updateStairTraversal(){
    .catch(err=>toast(err.message)).finally(()=>cellBusy=false);
  }
 }
+async function openUpperEncounter(roomId){
+ const a=activeInstance;if(!a||a.openingUpper)return;
+ a.openingUpper=true;
+ try{
+  const result=await instanceMutation('openEncounter',{roomId});
+  if(activeInstance!==a)return;
+  sceneInstanceEnemies();
+  a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
+  if(!result.already)toast('Skeletons! Clear the upper chamber.');
+  save(true);
+ }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
+ finally{a.openingUpper=false;}
+}
+function updateUpperEncounter(){
+ const a=activeInstance;if(!a?.layout||a.openingUpper||performance.now()<(a.upperRetry||0))return;
+ const f=floorState(localWorld.dungeons[a.entrance.id],a.floor);
+ const room=a.layout.rooms.find(r=>r.presetId===UPPER_PRESET&&!f.encounters?.[r.id]&&
+  upperChamberEntered(r,position.x,position.z,position.y));
+ if(room)void openUpperEncounter(room.id);
+}
 function nearbyCellTarget(){if(!activeInstance)return WORLD_ENTRANCES.filter(e=>canUseEntrance(e,position)).sort((a,b)=>Math.hypot(position.x-a.entry.x,position.z-a.entry.z)-Math.hypot(position.x-b.entry.x,position.z-b.entry.z))[0];
- return activeInstance.view.targets.filter(t=>t.enabled!==false&&Math.hypot(t.x-position.x,t.z-position.z)<2.6).sort((a,b)=>Math.hypot(a.x-position.x,a.z-position.z)-Math.hypot(b.x-position.x,b.z-position.z))[0];}
+ return activeInstance.view.targets.filter(t=>t.enabled!==false&&(t.type!=='openEncounter'||Math.abs(position.y-t.y)<2)&&Math.hypot(t.x-position.x,t.z-position.z)<2.6).sort((a,b)=>Math.hypot(a.x-position.x,a.z-position.z)-Math.hypot(b.x-position.x,b.z-position.z))[0];}
 function interactCell(){if(cellBusy||!playing||paused||entry||inventory.open||grimoire.open||admin.open||talkingNpc||deathTime!==null)return false;const t=nearbyCellTarget();if(!t)return false;if(!activeInstance){enterEntrance(t);return true;}
  cellBusy=true;(async()=>{try {if(t.type==='exit'||t.type==='finish'){cellTransition(async()=>leaveCell());}
  else if(t.type==='claim'){const h=localWorld.interiors[activeInstance.entrance.interiorId];if(h?.ownerId===instanceActor().id){toast('You own this house.');}else{await instanceMutation('claim');toast('House claimed!');}}
  else if(t.type==='descend'){await instanceMutation('descend');const a=activeInstance;cellTransition(()=>loadCell(a.entrance,a.floor+1));}
+ else if(t.type==='openEncounter'){await openUpperEncounter(t.id);}
  else if(t.type==='lock'){
   const a=activeInstance,g=a.layout.gates.find(g=>g.id===t.id);
   const keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,g.keyGroup||g.id);
@@ -597,7 +620,10 @@ function updateHostiles(dt) {
     const h=hostiles[i], p=h.root.position;
     h.slowTime=Math.max(0,(h.slowTime||0)-dt);
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
-    if(!playerSafe && distance<(h.jailExit?12:29))h.alert=9;
+    const sameLevel=!h.encounter||Math.abs(position.y-p.y)<2;
+    const canStep=(x,z)=>canPatrol(x,z)&&(!h.encounter||groundY(x,z)>=3.1);
+    if(!sameLevel)h.alert=0;
+    if(sameLevel && !playerSafe && distance<(h.jailExit?12:29))h.alert=9;
     if(!playerSafe) {
       h.wardWait=0;
       h.alert=Math.max(0,h.alert-dt);
@@ -640,8 +666,8 @@ function updateHostiles(dt) {
       const step=Math.min(targetDistance,dt*speed);
       const nx=p.x+dx*step,nz=p.z+dz*step;
       const oldX=p.x,oldZ=p.z;
-      if(canPatrol(nx,p.z))p.x=nx;
-      if(canPatrol(p.x,nz))p.z=nz;
+      if(canStep(nx,p.z))p.x=nx;
+      if(canStep(p.x,nz))p.z=nz;
       moving=p.x!==oldX || p.z!==oldZ;
       h.root.rotation.y=Math.atan2(dx,dz);
     } else if(h.jailExit) {
@@ -654,8 +680,8 @@ function updateHostiles(dt) {
         const step=Math.min(d,dt*1.6);
         const nx=p.x+(x-p.x)/d*step,nz=p.z+(z-p.z)/d*step;
         const oldX=p.x,oldZ=p.z;
-        if(canPatrol(nx,p.z))p.x=nx;
-        if(canPatrol(p.x,nz))p.z=nz;
+        if(canStep(nx,p.z))p.x=nx;
+        if(canStep(p.x,nz))p.z=nz;
         moving=p.x!==oldX || p.z!==oldZ;
         if(moving)h.root.rotation.y=Math.atan2(p.x-oldX,p.z-oldZ);
       }
@@ -667,8 +693,8 @@ function updateHostiles(dt) {
       if(d>=spacing)continue;
       const ux=d>.001?dx/d:Math.cos(h.phase),uz=d>.001?dz/d:Math.sin(h.phase);
       const step=Math.min((spacing-d)*.5,dt*2);
-      if(canPatrol(p.x+ux*step,p.z))p.x+=ux*step;
-      if(canPatrol(p.x,p.z+uz*step))p.z+=uz*step;
+      if(canStep(p.x+ux*step,p.z))p.x+=ux*step;
+      if(canStep(p.x,p.z+uz*step))p.z+=uz*step;
     }
     if(gameSafe(p.x,p.z)) {
       dissolve(h);removeHostile(h);hostiles.splice(i,1);
@@ -687,7 +713,7 @@ function updateHostiles(dt) {
     const fraction=h.health/h.maxHealth,half=h.elite?.94:.47;
     h.fill.scale.x=half*2*fraction;
     h.fill.position.x=-half+half*fraction;
-    if(!gameSafe(position.x,position.z) && distance<1.6 && !(h.stun>0) && damageCooldown<=0) {
+    if(!gameSafe(position.x,position.z) && sameLevel && distance<1.6 && !(h.stun>0) && damageCooldown<=0) {
       if(barrierTime>0) {
         barrierTime=0;spellBurst(position,0x93d9ff);toast('Barrier absorbed the hit.');
       } else health=Math.max(0,health-Math.max(1,(h.damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));
@@ -1866,7 +1892,7 @@ function frame() {
       deathTime+=dt;
       if(deathTime>=duration+1.25){if(activeInstance)leaveCell();resetJourney();toast('Returned to Hollowmere.');}
     } else {
-      updatePlayer(dt);updateStairTraversal();updateHarvest(dt);updateDungeonTraps(dt);updateHostiles(dt);updatePulse(dt);updateDrops();if(!activeInstance)updateVillageNpcs(dt);
+      updatePlayer(dt);updateUpperEncounter();updateStairTraversal();updateHarvest(dt);updateDungeonTraps(dt);updateHostiles(dt);updatePulse(dt);updateDrops();if(!activeInstance)updateVillageNpcs(dt);
       const bossFight=activeInstance?.layout&&hostiles.some(h=>h.instanceEnemy==='guardian'&&h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<20);
       mana=Math.min(100,mana+dt*(bossFight?3:9+inventory.stats().regen));
       if(gameSafe(position.x,position.z))health=Math.min(maxPlayerHealth(),health+dt*8);

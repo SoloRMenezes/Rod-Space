@@ -1,3 +1,4 @@
+import {UPPER_PRESET,upperLocal} from './dungeon-upper-chamber.js';
 import roomLibrary from './dungeon-room-presets.json';
 import {selectRoomPreset} from './dungeon-room-layout.js';
 import {JAIL_PRESET,jailWorldPose} from './dungeon-jail.js';
@@ -12,12 +13,12 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {dungeonPropPath} from './kaykit-packs.js';
-import {TILE, ENTRY_HEIGHT, chestState, gateOpen, dungeonStairs, dungeonEntryFlights, dungeonEntryTiles} from './instance-state.js';
+import {TILE, ENTRY_HEIGHT, chestState, gateOpen, dungeonStairs, dungeonGroundHeight, dungeonEntryFlights, dungeonEntryTiles} from './instance-state.js';
 const loader=new GLTFLoader(),cache=new Map();
 const key=(x,z)=>x+','+z;
 const directions=[[0,-1],[1,0],[0,1],[-1,0]];
 const models=['wall','wall_door','wall_window','tileBrickA_large','floorDecoration_wood','door','stairs','stairs_wide','tableMedium','chair','bench','bookcaseFilled','barrel','crate','potA_decorated','torch','torchWall','chest_common','chest_common_empty','chest_rare_mimic','banner','bookA','mug','plate','lootSackA','wall_gateDoor','bookcaseWideFilled','tableSmall','potionMedium_green','bookOpenA','potB_decorated','lootSackB','coinsMedium','stairs_walled','stairs_wall_left','stairs_wall_right','barrier'];
-const dungeonModels=['wallScaffold','wallShelves','wallCracked','wallPillar','wallWindowScaffold','wallDoorScaffold','floorRocks','floorWood','bannerRed','bannerBlue'];
+const dungeonModels=['reference_door_open','wallScaffold','wallShelves','wallCracked','wallPillar','wallWindowScaffold','wallDoorScaffold','floorRocks','floorWood','bannerRed','bannerBlue'];
 export function loadInstanceModel(name,remastered=false){
  const file=remastered?(remasteredFile(name)||roomLibrary.catalog[name]?.file):null,key=(file?'remastered:':'legacy:')+name;
  const path=file?import.meta.env.BASE_URL+'packs/kaykit-dungeon-remastered/Models/gltf/'+file:dungeonPropPath(name);
@@ -60,7 +61,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
  group.add(floor,props,lights);const obstacles=[],targets=[],chestMeshes=new Map(),placed=[],gates=[];
  const stairs=layout?dungeonStairs(layout):[],flights=layout?dungeonEntryFlights(layout):[];
  let entryKeyMesh=null,entryKeyTarget=null;
- const pickupKeyMeshes=[];
+ const pickupKeyMeshes=[],upperDoors=[];
  const house=entrance.kind==='house',wide=['tavern','church','market'].includes(entrance.style);
  const radius=wide?2:1,tiles=layout?dungeonEntryTiles(layout):new Set(Array.from({length:(radius*2+1)*3},(_,i)=>key(i%(radius*2+1)-radius,Math.floor(i/(radius*2+1))-1)));
  function add(name,x,y,z,w,h,d,angle=0,parent=props,collide=false){
@@ -100,13 +101,15 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   const variation=Math.abs(ix*31+iz*17)%19;
   const preset=room?selectRoomPreset(roomLibrary,room,layout.rooms.indexOf(room)):null;
   const floorModel=house?'floorDecoration_wood':preset?.floor==='wood'||(!preset&&room?.kind==='treasure')?'floorWood':!room&&variation===0?'floorRocks':'tileBrickA_large';
-  if(floorModel==='floorRocks'){
+  if(room?.presetId===UPPER_PRESET){
+   // The authored chamber supplies its own floor tiles.
+  }else if(floorModel==='floorRocks'){
    const placement=rockFloorPlacement(base,TILE,assets.get('floorRocks'),assets.get('tileBrickA_large'));
    batch(floorModel,x,placement.y,z,TILE,placement.height,TILE);
   }else batch(floorModel,x,base-.20,z,TILE,.20,TILE);
   for(const [dx,dz] of directions){
    if(tiles.has(key(ix+dx,iz+dz)))continue;
-   if(room?.presetId===JAIL_PRESET||room?.presetId===TREASURE_PRESET)continue;
+   if(room?.presetId===JAIL_PRESET||room?.presetId===TREASURE_PRESET||room?.presetId===UPPER_PRESET)continue;
    const door=house&&ix===0&&iz===1&&dz===1;
    const wx=x+dx*TILE/2,wz=z+dz*TILE/2,angle=dx?Math.PI/2:0;
    // Continue masonry beneath the stairwell side walls down to the entrance floor.
@@ -224,12 +227,28 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     if(!model)continue;
     const jail=r.presetId===JAIL_PRESET;
     const treasure=r.presetId===TREASURE_PRESET;
+    const upper=r.presetId===UPPER_PRESET;
     if((jail||treasure)&&p.model==='layout_stone'&&!(treasure&&p.y>0))continue;
     if(treasure&&((!p.y&&p.z===6.5&&Math.abs(p.x)<3.9)||(p.room8Treasure&&p.model==='reference_chest_open')))continue;
-    const pose=jail||treasure?jailWorldPose(r,p):{x:r.x+p.x,z:r.z+p.z,angle:p.angle||0};
+    const pose=jail||treasure||upper?jailWorldPose(r,p):{x:r.x+p.x,z:r.z+p.z,angle:p.angle||0};
     const treasureWall=treasure&&!p.y&&['layout_wall','layout_shelves','layout_window','layout_pillar','layout_door'].includes(p.model);
-    const collide=!p.y&&!p.openPassage&&(p.blocking||treasureWall||(jail&&p.exterior&&!p.wallCorner)||model.collide);
+    const collide=!upper&&!p.y&&!p.openPassage&&(p.blocking||treasureWall||(jail&&p.exterior&&!p.wallCorner)||model.collide);
     const obj=add(p.model,pose.x,p.y||0,pose.z,model.w,model.h,model.d,pose.angle,props,collide);
+    if(upper){
+     const isTrigger=p.model==='layout_door'&&p.y>3&&Math.abs(p.x-1.3)<.01&&Math.abs(p.z+3.9)<.01;
+     if(isTrigger){
+      const leaf=obj;
+      const opened=add('reference_door_open',pose.x,p.y,pose.z,model.w,model.h,.8,pose.angle);
+      opened.visible=false;
+      const target={id:r.id,type:'openEncounter',x:pose.x,z:pose.z,y:4.5,label:'Open upper chamber',enabled:true};
+      targets.push(target);upperDoors.push({room:r.id,leaf,opened,target,angle:pose.angle});
+     }else if(!['layout_stone','layout_stairs','layout_door','layout_frame'].includes(p.model)&&
+      (p.model.startsWith('layout_')||model.collide)){
+      const c=Math.abs(Math.cos(pose.angle)),sn=Math.abs(Math.sin(pose.angle));
+      obstacles.push({x:pose.x,z:pose.z,rx:(c*model.w+sn*model.d)/2,
+       rz:(sn*model.w+c*model.d)/2,upperLayer:(p.y||0)>=3});
+     }
+    }
     if(p.pitch||p.roll){
      obj.rotation.set(p.pitch||0,pose.angle,p.roll||0);
      if(collide){
@@ -288,6 +307,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   }
  }
  function updateChests(f){
+  for(const d of upperDoors){d.leaf.visible=!f.encounters?.[d.room];d.opened.visible=!d.leaf.visible;d.target.enabled=d.leaf.visible;}
   for(const {mesh,target} of pickupKeyMeshes){mesh.visible=!f.keyOwners?.[target.keyGroup];target.enabled=mesh.visible;}
   if(entryKeyMesh){entryKeyMesh.visible=!f.keyOwners?.entry;entryKeyTarget.enabled=entryKeyMesh.visible;}
   for(const {gate,mesh,lock,target} of gates){
@@ -298,8 +318,11 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   for(const [id,m] of chestMeshes){const status=chestState(f,id).status;m.closed.visible=status==='sealed'||status==='ready';m.open.visible=status==='looted';}
  }
  if(floorData)updateChests(floorData);
- function walkable(x,z,r=.31){return tileWalkable(tiles,x,z,r+.21)&&
-  !gates.some(({gate:g,mesh})=>mesh.visible&&Math.abs(x-g.x)<(g.axis==='x'?.23:TILE*1.5)+r&&Math.abs(z-g.z)<(g.axis==='z'?.23:TILE*1.5)+r)&&!obstacles.some(o=>Math.abs(x-o.x)<o.rx+r&&Math.abs(z-o.z)<o.rz+r);}
+ function walkable(x,z,r=.31){
+  const upperLayer=layout&&dungeonGroundHeight(layout,stairs,x,z)>=2.8;
+  return tileWalkable(tiles,x,z,r+.21)&&
+  !gates.some(({gate:g,mesh})=>mesh.visible&&Math.abs(x-g.x)<(g.axis==='x'?.23:TILE*1.5)+r&&Math.abs(z-g.z)<(g.axis==='z'?.23:TILE*1.5)+r)&&!upperDoors.some(d=>d.leaf.visible&&upperLayer&&Math.abs((x-d.target.x)*Math.cos(d.angle)-(z-d.target.z)*Math.sin(d.angle))<.9+r&&Math.abs((x-d.target.x)*Math.sin(d.angle)+(z-d.target.z)*Math.cos(d.angle))<.22+r)&&
+  !obstacles.some(o=>(o.upperLayer===undefined||o.upperLayer===upperLayer)&&Math.abs(x-o.x)<o.rx+r&&Math.abs(z-o.z)<o.rz+r);}
  function cameraClear(x,z){return tileWalkable(tiles,x,z,.13);}
  if(layout&&floorData)updateChests(floorData);
  if(layout)for(const obj of [...props.children]){

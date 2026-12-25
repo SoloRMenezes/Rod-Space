@@ -1,3 +1,4 @@
+import {UPPER_PRESET,chooseUpperChamber,upperChamberHeight,upperChamberEnemies} from './dungeon-upper-chamber.js';
 import {weaponIds} from './dungeon-weapons.js';
 import { entranceById } from './world-entrances.js';
 import roomLibrary from './dungeon-room-presets.json' with {type:'json'};
@@ -32,11 +33,13 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   const isolated=version>=5?frontier.filter(([parent,gx,gz])=>
    dirs.filter(([dx,dz])=>used.has(tileKey(gx+dx,gz+dz))).length===1):frontier;
   const candidates=version>=4&&random()<.58?isolated.filter(([r])=>r===rooms.at(-1)):isolated;
-  const canExtend=([parent])=>parent.id!=='room-2'&&(version<10||parent.id!=='room-4');
+  const canExtend=([parent])=>parent.id!=='room-2'&&(version<10||parent.id!=='room-4')&&(version<11||parent.id!=='room-5');
   const allowed=version>=9?isolated.filter(canExtend):isolated;
   // Reserve a side branch for the treasure chamber, with an accessible parent.
   const side=hash(seed+':'+floor+':treasure-branch')%2?1:-1;
-  const pool=version>=10&&rooms.length===4
+  const pool=version>=11&&rooms.length===5
+   ? [[rooms[1],spineX+side*spineZ,spineZ-side*spineX]]
+   : version>=10&&rooms.length===4
    ? [[rooms[1],spineX-side*spineZ,spineZ+side*spineX]]
    : version>=9&&rooms.length<4
    ? [[rooms.at(-1),rooms.length*spineX,rooms.length*spineZ]]
@@ -79,9 +82,15 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  }
  const treasure=version>=10?chooseTreasureRoom(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':treasure:'+id)):null;
  if(treasure)for(let i=gates.length-1;i>=0;i--)if(gates[i].id===treasure.edge.join('-'))gates.splice(i,1);
+ const upper=version>=11?chooseUpperChamber(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':upper:'+id)):null;
  if(version>=7)applyRoomSizes(rooms,tiles,roomLibrary,TILE);
  const hpScale=(difficulty==='easy'?1:difficulty==='normal'?1.25:1.6)+(floor-1)*.12;
  for(const r of rooms.slice(1)){
+  if(r===upper){
+   const preset=roomLibrary.presets.find(p=>p.id===UPPER_PRESET);
+   enemies.push(...upperChamberEnemies(r,preset,hpScale));
+   continue;
+  }
   if(r===treasure?.room){
    const chest=jailWorldPose(r,{x:-1.7,z:-1.15});
    chests.push({id:r.id+'-treasure',...chest,mimic:false,loot:{id:'stone',count:12}});
@@ -139,7 +148,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  }
  // Separate seeded rolls keep trap placement independent of room and loot generation.
  if(wide)for(const r of rooms.slice(1)){
-  if(r===jail||r===treasure?.room)continue;
+  if(r===jail||r===treasure?.room||r===upper)continue;
   const roll=rng(hash(seed+':'+floor+':'+r.id+':hidden-traps'));
   const count=Math.floor(roll()*4),placed=[];
   for(let i=0;i<80&&placed.length<count;i++){
@@ -176,9 +185,11 @@ export function enemyHP(f,e){return f.hp[e.id]??e.hp;}
 export function chestState(f,id){return f.chests[id]||{status:'sealed'};}
 export function mimicEnemy(chest){return {id:'mimic-'+chest.id,model:'mimic',x:chest.x,z:chest.z,hp:125,damage:13,height:1.4,speed:2.9,label:'Mimic'};}
 export function allFloorLoot(layout,f){return layout.chests.every(c=>chestState(f,c.id).status==='looted');}
-export function floorComplete(layout,f){return layout.enemies.filter(e=>e.boss).every(e=>enemyHP(f,e)<=0);}
+export function floorComplete(layout,f){
+ return layout.enemies.filter(e=>e.boss||e.encounter&&f.encounters?.[e.encounter]).every(e=>enemyHP(f,e)<=0);
+}
 export function remainingTime(d,now=Date.now()){return Math.max(0,(d?.cooldownUntil||0)-now);}
-function newDungeon(world,e,generation){return {generation,layoutVersion:10,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
+function newDungeon(world,e,generation){return {generation,layoutVersion:11,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
 export function applyInstanceAction(world,action,actor,now=Date.now()){
  const e=entranceById(action.entranceId);if(!e)throw Error('Unknown entrance.');
  if(e.kind==='house'){
@@ -205,11 +216,22 @@ export function applyInstanceAction(world,action,actor,now=Date.now()){
  const floor=Number(action.floor);
  if(!Number.isInteger(floor)||floor<1||floor>d.unlocked||floor>e.floors)throw Error('Floor not unlocked.');
  const layout=dungeonLayout(e,d,floor),f=d.floors[String(floor)]??(d.floors[String(floor)]={hp:{},chests:{}});
+ let encounterCleared=false;
+ if(action.type==='openEncounter'){
+  const room=layout.rooms.find(r=>r.id===action.roomId&&r.presetId===UPPER_PRESET);
+  if(!room)throw Error('Unknown encounter.');
+  f.encounters??={};
+  if(f.encounters[room.id])return {already:true};
+  f.encounters[room.id]=true;
+  return {opened:true};
+ }
  if(action.type==='damage'){
   const target=layout.enemies.find(v=>v.id===action.enemyId)||layout.chests.filter(c=>c.mimic&&chestState(f,c.id).status==='mimic').map(mimicEnemy).find(v=>v.id===action.enemyId);
-  if(!target||!Number.isFinite(action.amount)||action.amount<=0||action.amount>500)throw Error('Invalid damage.');
+  if(!target||target.encounter&&!f.encounters?.[target.encounter]||!Number.isFinite(action.amount)||action.amount<=0||action.amount>500)throw Error('Invalid damage.');
   const previous=enemyHP(f,target);
   f.hp[target.id]=Math.max(0,previous-action.amount);
+  if(previous>0&&!f.hp[target.id]&&target.encounter)
+   encounterCleared=layout.enemies.filter(v=>v.encounter===target.encounter).every(v=>enemyHP(f,v)<=0);
   if(previous>0&&!f.hp[target.id]&&target.keyGates?.length){
    f.keyOwners??={};
    const keys=[];
@@ -258,13 +280,14 @@ export function applyInstanceAction(world,action,actor,now=Date.now()){
   f.chests[c.id]={status:'looted',claimer:actor.id};
  }else if(action.type==='descend'){
   if(layout.final)throw Error('This is the final floor.');
-  if(!floorComplete(layout,f))throw Error('Defeat the floor guardian first.');
+  if(!floorComplete(layout,f))throw Error(layout.enemies.some(e=>e.encounter&&f.encounters?.[e.encounter]&&enemyHP(f,e)>0)
+   ?'Clear the upper chamber and defeat the floor guardian first.':'Defeat the floor guardian first.');
   d.unlocked=Math.max(d.unlocked,floor+1);
  }else throw Error('Invalid dungeon action.');
  if(floor===e.floors&&floorComplete(layout,f)&&Array.from({length:e.floors},(_,i)=>i+1).every(i=>floorComplete(dungeonLayout(e,d,i),floorState(d,i)))){
   d.clearedAt=now;d.cooldownUntil=now+e.cooldownMinutes*60000;
  }
- return {cleared:!!d.clearedAt,...(d.clearedAt?{reward:{id:'vaultBlade',count:1}}:{})};
+ return {encounterCleared,cleared:!!d.clearedAt,...(d.clearedAt?{reward:{id:'vaultBlade',count:1}}:{})};
 }
 
 export function dungeonKeyId(entranceId,generation,floor,gateId){
@@ -301,6 +324,10 @@ export function dungeonGroundHeight(layout,stairs,x,z){
   const along=rx*f.dx+rz*f.dz,across=rx*f.dz-rz*f.dx;
   if(along>=f.high&&along<=f.low&&Math.abs(across)<1.12)
    height=-ENTRY_HEIGHT*(f.low-along)/(f.low-f.high);
+ }
+ for(const room of layout.rooms)if(room.presetId===UPPER_PRESET){
+  const upper=upperChamberHeight(room,x,z);
+  if(upper!==null)height=Math.max(height,upper);
  }
  for(const room of layout.rooms)if(room.presetId==='numbered-room-8'){
   const gallery=treasureGalleryHeight(room,x,z);
