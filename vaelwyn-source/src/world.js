@@ -1,3 +1,6 @@
+import {WORLD_ENTRANCES} from './world-entrances.js';
+import {joinTerrainPaths} from './terrain-join.js';
+import hollowmereData from './hollowmere-world-data.js';
 import {simplifyTreeGeometry,treeDetailLevel} from './tree-lod.js';
 import {trunkFootprint,treeCollisionAt} from './tree-collision.js';
 import {buildingCollider,buildingBlocks,buildingBodyBlocks,buildingSurfaceAt} from './building-collision.js';
@@ -8,6 +11,8 @@ import { dungeonPropPath } from './kaykit-packs.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createCameraOcclusion } from './camera-occlusion.js';
+import {memorial,nearMemorialPath,memorialPathCells} from './hollowmere-memorial.js';
+import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {hollowmereHomes} from './hollowmere-village.js';
 import {addHollowmereTerrain,addOuterTerrain,hollowmerePathCell,hollowmereHeight,hollowmereLake,inHollowmere} from './hollowmere-terrain.js';
 
@@ -54,10 +59,10 @@ function nearRoad(x,z,range) {
   }
   return false;
 }
-const outerRoadCells=makeRoadCells(roadSamples,(x,z)=>1.65+4.95*smooth((basinRadius(x,z)-115)/110));
+const outerRoadCells=joinTerrainPaths(hollowmereData.heights.length,[...hollowmereData.paths,...memorialPathCells(hollowmereData.heights.length,CELL)],
+  makeRoadCells(roadSamples,(x,z)=>1.65+4.95*smooth((basinRadius(x,z)-115)/110)));
 function pathCell(x,z) {
-  const wx=(x+.5)*3/2.1,wz=(z+.5)*3/2.1;
-  return inHollowmere(wx,wz)?hollowmerePathCell(x,z):outerRoadCells.has(x+','+z);
+  return outerRoadCells.has(x+','+z);
 }
 function nearPath(x,z,radius=0) {return touchesPathCell(x,z,radius,pathCell);}
 // Most grass is far from a road. Cache a conservative cell-level check
@@ -88,7 +93,7 @@ export async function makeWorld(scene) {
   const rand = randomGenerator(14281);
   const group = new THREE.Group(); scene.add(group);
   const floor=new THREE.Group();group.add(floor);
-  await addHollowmereTerrain(floor);
+  await addHollowmereTerrain(floor,outerRoadCells);
   await addOuterTerrain(floor,outerRoadCells);
   const water=mesh(new THREE.CircleGeometry(1,64),standard(0x4297ac,{roughness:.27,metalness:.08}),group);
   water.rotation.x=-Math.PI/2; water.scale.set(hollowmereLake.rx*1.35,hollowmereLake.rz*1.25,1);
@@ -128,7 +133,7 @@ export async function makeWorld(scene) {
     normalized.updateMatrixWorld(true);
     models[key]=normalized;
   }));
-  const collisions=[],batches=new Map(),parts={},modelSizes={};
+  const collisions=[],batches=new Map(),parts={},modelSizes={},resources=[];
   for(const [key,model] of Object.entries(models)) {
     model.updateMatrixWorld(true);parts[key]=[];modelSizes[key]=model.userData.size;
     model.traverse(o=>{if(o.isMesh)parts[key].push({geometry:o.geometry,material:o.material,matrix:o.matrixWorld.clone()});});
@@ -156,11 +161,24 @@ export async function makeWorld(scene) {
     batches.get(id).matrices.push(matrix);
   }
   const up=new THREE.Vector3(0,1,0),rotation=new THREE.Quaternion(),placement=new THREE.Matrix4();
-  function place(key,x,z,h,angle=0,collide=0) {
+  const dungeonSites=WORLD_ENTRANCES.filter(e=>e.kind==='dungeon'&&e.public);
+  function place(key,x,z,h,angle=0,collide=0,resourceId=null) {
+    if((trunks[key]||key.startsWith('bush')||key.startsWith('rock'))&&
+      dungeonSites.some(e=>Math.hypot(x-e.entry.x,z-e.entry.z)<7))return;
+    if((trunks[key]||key.startsWith('bush')||key.startsWith('rock')) && nearMemorialPath(x,z,2.4))return;
     if((trunks[key] || key.startsWith('bush')) &&
       nearPath(x,z,trunks[key]?h*.16:h*.75))return;
     rotation.setFromAxisAngle(up,angle);
     placement.compose(new THREE.Vector3(x,surfaceHeight(x,z),z),rotation,new THREE.Vector3(h,h,h));
+    if(resourceId){
+      const root=new THREE.Group();group.add(root);
+      for(const part of parts[key]){
+        const obj=new THREE.Mesh(part.geometry,part.material);
+        obj.matrixAutoUpdate=false;obj.matrix.multiplyMatrices(placement,part.matrix);
+        obj.castShadow=true;obj.receiveShadow=true;root.add(obj);
+      }
+      resources.push({id:resourceId,x,z,y:surfaceHeight(x,z)+h*.45,radius:Math.max(.35,h*.45),root,item:'stone',count:2});return;
+    }
     for(const part of parts[key])
       emit(part.geometry,part.material,new THREE.Matrix4().multiplyMatrices(placement,part.matrix));
     if(trunks[key]){collisions.push(treeCollisionAt(trunks[key],x,z,h,angle));treeSites.push({x,z});}
@@ -171,6 +189,34 @@ export async function makeWorld(scene) {
   }
   const campClear=(x,z)=>Math.hypot(x-goblinCamp.x,z-goblinCamp.z)<goblinCamp.radius;
   hollowmereHomes.forEach(h=>place(h.key,h.x,h.z,h.height,h.rotation));
+  // The existing KayKit knight becomes the village's stone memorial.
+  const knight=await loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Knight.glb');
+  const monument=new THREE.Group(),stone=standard(0x89928d),baseY=surfaceHeight(memorial.x,memorial.z);
+  monument.position.set(memorial.x,baseY,memorial.z);group.add(monument);
+  for(const [width,height,y] of [[3,.22,.11],[2.5,.25,.345],[1.85,.85,.895],[2.15,.18,1.41]]){
+    const block=mesh(new THREE.BoxGeometry(width,height,width),stone,monument);block.position.y=y;block.castShadow=true;block.receiveShadow=true;
+  }
+  const figure=cloneSkeleton(knight.scene);
+  figure.traverse(o=>{if(o.isMesh){o.material=stone;o.castShadow=true;o.receiveShadow=true;}});
+  const left=figure.getObjectByName('upperarm.l'),right=figure.getObjectByName('upperarm.r');
+  if(left)left.rotation.z-=1.1;if(right)right.rotation.z+=1.1;
+  figure.updateMatrixWorld(true);
+  const bounds=new THREE.Box3().setFromObject(figure,true),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+  const scale=3.1/size.y,holder=new THREE.Group();holder.add(figure);holder.scale.setScalar(scale);
+  holder.position.set(-center.x*scale,1.5-bounds.min.y*scale,-center.z*scale);monument.add(holder);
+  function setMemorialFigure(root){
+    root.traverse(o=>{if(o.isMesh){o.material=stone;o.castShadow=true;o.receiveShadow=true;}});
+    const display=new THREE.Group();
+    display.position.y=1.5;display.rotation.y=Math.atan2(-memorial.x,-memorial.z);
+    display.scale.setScalar(3.1/1.8);display.add(root);
+    monument.remove(holder);
+    if(memorialDisplay)monument.remove(memorialDisplay);
+    memorialDisplay=display;monument.add(display);
+  }
+  let memorialDisplay=null;
+
+  collisions.push({x:memorial.x,z:memorial.z,r:1.55});
+
   // Furnish the village with the same supplied KayKit props.
   for(const [key,x,z,h,r] of [
     ['crate',-9,11,.9,.3],['barrel',-9,12.4,1.1,.2],
@@ -225,7 +271,7 @@ export async function makeWorld(scene) {
   }
   for(let i=0;i<45;i++) {
     const x=(rand()-.5)*155,z=35-rand()*145;
-    if(clear(x,z,1)) place(rand()>.5?'rock':'rockC',x,z,.5+rand()*1.8,rand()*6.28);
+    if(clear(x,z,1)) place(rand()>.5?'rock':'rockC',x,z,.5+rand()*1.8,rand()*6.28,0,'rock-'+i);
   }
   // Understory in clustered patches, with open roads and village approaches.
   const undergrowth=['bushA','bushB','bushC'];
@@ -330,5 +376,5 @@ export async function makeWorld(scene) {
       item.level=level;item.levels.forEach((mesh,i)=>{mesh.visible=i===level;});
     }
   }
-  return {collisions,group,floor,forestSites,isClearAt,isClearAtHeight,objectSurfaceAt,updateLods,updateGrass:grass.update,updateOcclusion:occlusion.update};
+  return {collisions,group,floor,forestSites,resources,setMemorialFigure,isClearAt,isClearAtHeight,objectSurfaceAt,updateLods,updateGrass:grass.update,updateOcclusion:occlusion.update};
 }

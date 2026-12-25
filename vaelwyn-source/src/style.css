@@ -1145,3 +1145,48 @@ button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:b
 #settings-panel .setting-list{margin:22px 0 16px}
 #settings-reset{width:100%;margin-bottom:8px;min-height:38px;font-size:12px;color:#d9bd82}
 @media(max-width:420px){.settings-categories{gap:7px}.settings-categories .pause-button{font-size:13px}}
+
+#pause-screen:not([hidden]):has(#pause-main:not([hidden])){
+  grid-template-columns:minmax(0,1fr) clamp(150px,22vw,340px);
+}
+#pause-screen #pause-character{
+  justify-self:end;align-self:center;box-sizing:border-box;width:100%;
+  text-align:center;color:#f1e8d2;padding:0;
+  background:none;border:0;border-radius:0;
+}
+.pause-character-stage{display:grid;grid-template-columns:clamp(28px,3vw,44px) minmax(0,1fr) clamp(28px,3vw,44px);
+  align-items:center;gap:4px}
+#pause-character-image{width:100%;height:clamp(110px,35vh,360px);object-fit:contain}
+#pause-character strong,#pause-character span{display:block;overflow-wrap:anywhere}
+#pause-character strong{font:600 clamp(17px,2vw,26px) Georgia,serif}
+#pause-character span{color:#e3c88a;margin:4px 0 0}
+.pause-character-stage button{width:100%;min-height:44px;padding:0;color:#e3c88a;background:none;border:0;
+  border-radius:4px;font:38px/1 Georgia,serif;cursor:pointer;text-shadow:0 2px 6px #101a16}
+.pause-character-stage button:hover:not(:disabled),.pause-character-stage button:focus-visible{color:#fff0c8;outline:1px solid #d4b77a88}
+.pause-character-stage button:disabled{opacity:.4;cursor:default}
+#pause-character-status{display:block}
+#pause-character[hidden]{display:none}
+@media(max-width:600px){
+  #pause-screen{padding:10px;gap:8px}
+  #pause-screen .pause-wrap{width:100%}
+  #pause-screen .pause-button{font-size:13px;padding:8px 5px}
+}
+
+#villager-trade{margin:0 0 8px;padding:10px 16px;background:#304b3e;color:#f5efdc;border:1px solid #c8ae77;border-radius:6px;cursor:pointer}
+#villager-trade[hidden]{display:none}
+
+#cell-prompt{position:absolute;left:50%;bottom:23%;transform:translateX(-50%);padding:8px 14px;background:#20372de6;border:1px solid #d7b26e88;border-radius:5px;color:#f5efdc;font-size:14px;white-space:nowrap}
+#cell-prompt[hidden]{display:none}
+
+#inventory .item-slot img.weapon-preview,#hotbar .item-slot img.weapon-preview{width:96%;height:96%;object-fit:contain;image-rendering:auto}
+
+/* Give the inventory more room on desktop while keeping touch layouts compact. */
+@media (min-width:900px) and (min-height:500px){
+  #inventory .inventory-panel{
+    width:min(1120px,88vw);padding:16px;
+    --inv-slot:clamp(32px,min(calc((100dvh - 100px)/5.5),calc((min(1120px,88vw)*.63 - 48px)/9)),72px);
+  }
+  #inventory .inventory-body{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:16px}
+  #inventory .slot-grid{gap:6px}
+  #inventory .item-slot img{width:80%;height:80%}
+}

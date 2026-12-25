@@ -1,6 +1,6 @@
 export const spells=[
   ['pulse','Pulse','Damages and pushes nearby enemies.','Force',25,2,'Z'],
-  ['heal','Heal','Restores 30 health.','Restoration',30,5,'X'],
+  ['heal','Heal','Restores 30 health, or 15 during dungeon combat.','Restoration',30,5,'X'],
   ['blink','Blink','Teleports up to 15 metres towards your aim.','Movement',20,4,'C'],
   ['barrier','Barrier','Absorbs one hit for up to 8 seconds.','Protection',30,8,'V'],
   ['lantern','Lantern','Lights the area for 25 seconds.','Light',10,3,'B'],

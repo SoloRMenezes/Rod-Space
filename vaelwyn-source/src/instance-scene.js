@@ -1,24 +1,41 @@
+import roomLibrary from './dungeon-room-presets.json';
+import {selectRoomPreset} from './dungeon-room-layout.js';
+import {JAIL_PRESET,jailWorldPose} from './dungeon-jail.js';
+import {rockFloorPlacement} from './dungeon-floor.js';
+import {createTorchLighting} from './dungeon-lighting.js';
+import {createDungeonVisibility,dungeonChunkKey} from './dungeon-visibility.js';
+import {remasteredFile} from './dungeon-kit.js';
+import {DUNGEON_WALL_LAYER} from './dungeon-atmosphere.js';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {dungeonPropPath} from './kaykit-packs.js';
-import {TILE, chestState} from './instance-state.js';
+import {TILE, ENTRY_HEIGHT, chestState, gateOpen, dungeonStairs, dungeonEntryFlights, dungeonEntryTiles} from './instance-state.js';
 const loader=new GLTFLoader(),cache=new Map();
 const key=(x,z)=>x+','+z;
 const directions=[[0,-1],[1,0],[0,1],[-1,0]];
-const models=['wall','wall_door','wall_window','tileBrickA_large','floorDecoration_wood','door','stairs','stairs_wide','tableMedium','chair','bench','bookcaseFilled','barrel','crate','potA_decorated','torch','torchWall','chest_common','chest_common_empty','chest_rare_mimic','banner','bookA','mug','plate','lootSackA','wall_gateDoor'];
-export function loadInstanceModel(name){
- if(!cache.has(name))cache.set(name,loader.loadAsync(dungeonPropPath(name)).then(g=>{
+const models=['wall','wall_door','wall_window','tileBrickA_large','floorDecoration_wood','door','stairs','stairs_wide','tableMedium','chair','bench','bookcaseFilled','barrel','crate','potA_decorated','torch','torchWall','chest_common','chest_common_empty','chest_rare_mimic','banner','bookA','mug','plate','lootSackA','wall_gateDoor','bookcaseWideFilled','tableSmall','potionMedium_green','bookOpenA','potB_decorated','lootSackB','coinsMedium','stairs_walled','stairs_wall_left','stairs_wall_right','barrier'];
+const dungeonModels=['wallScaffold','wallShelves','wallCracked','wallPillar','wallWindowScaffold','wallDoorScaffold','floorRocks','floorWood','bannerRed','bannerBlue'];
+export function loadInstanceModel(name,remastered=false){
+ const file=remastered?(remasteredFile(name)||roomLibrary.catalog[name]?.file):null,key=(file?'remastered:':'legacy:')+name;
+ const path=file?import.meta.env.BASE_URL+'packs/kaykit-dungeon-remastered/Models/gltf/'+file:dungeonPropPath(name);
+ if(!cache.has(key))cache.set(key,loader.loadAsync(path).then(g=>{
   const box=new THREE.Box3().setFromObject(g.scene),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-  return {scene:g.scene,size,center,minY:box.min.y};
- }).catch(error=>{cache.delete(name);throw error;}));
- return cache.get(name);
+  return {scene:g.scene,size,center,minY:box.min.y,openDoor:file==='reference_door_open.glb'};
+ }).catch(error=>{cache.delete(key);throw error;}));
+ return cache.get(key);
 }
-export function preloadInstanceModels(){return Promise.all(models.map(loadInstanceModel));}
+export function preloadInstanceModels(){return Promise.all(models.map(n=>loadInstanceModel(n)));}
 function fit(asset,x,y,z,w,h,d,angle=0){
  const root=new THREE.Group(),obj=clone(asset.scene),s=asset.size;
- obj.position.set(-asset.center.x,-asset.minY,-asset.center.z);
- root.add(obj);root.scale.set(w/Math.max(.001,s.x),h/Math.max(.001,s.y),d/Math.max(.001,s.z));
+ if(asset.openDoor){
+  obj.position.set(0,0,0);
+  root.scale.set(w/4,h/4,d);
+ }else{
+  obj.position.set(-asset.center.x,-asset.minY,-asset.center.z);
+  root.scale.set(w/Math.max(.001,s.x),h/Math.max(.001,s.y),d/Math.max(.001,s.z));
+ }
+ root.add(obj);
  // Rotate the scaled axes using a parent rather than rotating the geometry.
  const placed=new THREE.Group();placed.add(root);placed.position.set(x,y,z);placed.rotation.y=angle;
  placed.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;}});
@@ -35,45 +52,102 @@ export function tileWalkable(tiles,x,z,r=.29){
  return [[0,0],[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]].every(([dx,dz])=>at(x+dx,z+dz));
 }
 export async function createInteriorScene(entrance,layout=null,floorData=null){
- const assets=new Map(await Promise.all(models.map(async n=>[n,await loadInstanceModel(n)])));
+ const assets=new Map(await Promise.all([...new Set([...models,...(entrance.kind==='dungeon'?[...dungeonModels,...(layout?.entryKey?['kit_key']:[]),...(layout?.rooms||[]).flatMap((r,i)=>selectRoomPreset(roomLibrary,r,i)?.props.map(p=>p.model)||[])]:[])])].map(async n=>[n,await loadInstanceModel(n,entrance.kind==='dungeon')])));
  const group=new THREE.Group(),floor=new THREE.Group(),props=new THREE.Group(),lights=new THREE.Group();
- group.add(floor,props,lights);const obstacles=[],targets=[],chestMeshes=new Map(),placed=[];
+ group.add(floor,props,lights);const obstacles=[],targets=[],chestMeshes=new Map(),placed=[],gates=[];
+ const stairs=layout?dungeonStairs(layout):[],flights=layout?dungeonEntryFlights(layout):[];
+ let entryKeyMesh=null,entryKeyTarget=null;
  const house=entrance.kind==='house',wide=['tavern','church','market'].includes(entrance.style);
- const radius=wide?2:1,tiles=layout?new Set(layout.tiles):new Set(Array.from({length:(radius*2+1)*3},(_,i)=>key(i%(radius*2+1)-radius,Math.floor(i/(radius*2+1))-1)));
+ const radius=wide?2:1,tiles=layout?dungeonEntryTiles(layout):new Set(Array.from({length:(radius*2+1)*3},(_,i)=>key(i%(radius*2+1)-radius,Math.floor(i/(radius*2+1))-1)));
  function add(name,x,y,z,w,h,d,angle=0,parent=props,collide=false){
   const obj=fit(assets.get(name),x,y,z,w,h,d,angle);parent.add(obj);placed.push(obj);
   if(collide)obstacles.push({x,z,rx:Math.abs(Math.cos(angle))*w/2+Math.abs(Math.sin(angle))*d/2,rz:Math.abs(Math.sin(angle))*w/2+Math.abs(Math.cos(angle))*d/2});
   return obj;
  }
+ const torchLighting=!house&&layout?createTorchLighting(props,lights):null;
  const gap=.02;
+ // Separate batches by location so Three's mesh frustum tests can reject
+ // distant sections independently. Props share the same visibility chunks.
+ const chunks=new Map(),lowWallTiles=new Set();
+ function chunkAt(x,z){
+  const key=dungeonChunkKey(x,z,TILE);
+  if(!chunks.has(key)){
+   const f=new THREE.Group(),p=new THREE.Group();
+   p.userData.dungeonChunk=true;floor.add(f);props.add(p);chunks.set(key,[f,p]);
+  }
+  return chunks.get(key);
+ }
  // Instance repeated floors/walls by model + dimensions and share GPU buffers.
  const batches=new Map();
  function batch(name,x,y,z,w,h,d,angle=0){
-  const a=assets.get(name),k=name+':'+w+':'+h+':'+d;
-  if(!batches.has(k))batches.set(k,{a,w,h,d,entries:[]});batches.get(k).entries.push([x,y,z,angle]);
+  const a=assets.get(name),chunk=layout?dungeonChunkKey(x,z,TILE):'';
+  const k=name+':'+w+':'+h+':'+d+':'+chunk;
+  if(!batches.has(k))batches.set(k,{a,w,h,d,chunk,entries:[]});batches.get(k).entries.push([x,y,z,angle]);
  }
  for(const tile of tiles){
   const [ix,iz]=tile.split(',').map(Number),x=ix*TILE,z=iz*TILE;
-  batch(house?'floorDecoration_wood':'tileBrickA_large',x,-.20,z,TILE,.20,TILE);
+  const entry=!!layout?.raisedEntrance&&Math.abs(x-layout.rooms[0].x)<2.5*TILE&&Math.abs(z-layout.rooms[0].z)<2.5*TILE;
+  const base=entry?-ENTRY_HEIGHT:0;
+  if(entry)lowWallTiles.add(tile);
+  const room=layout?.rooms.find(r=>Math.abs(x-r.x)<(r.size||5)*TILE/2&&Math.abs(z-r.z)<(r.size||5)*TILE/2);
+  const variation=Math.abs(ix*31+iz*17)%19;
+  const preset=room?selectRoomPreset(roomLibrary,room,layout.rooms.indexOf(room)):null;
+  const floorModel=house?'floorDecoration_wood':preset?.floor==='wood'||room?.kind==='treasure'?'floorWood':!room&&variation===0?'floorRocks':'tileBrickA_large';
+  if(floorModel==='floorRocks'){
+   const placement=rockFloorPlacement(base,TILE,assets.get('floorRocks'),assets.get('tileBrickA_large'));
+   batch(floorModel,x,placement.y,z,TILE,placement.height,TILE);
+  }else batch(floorModel,x,base-.20,z,TILE,.20,TILE);
   for(const [dx,dz] of directions){
    if(tiles.has(key(ix+dx,iz+dz)))continue;
+   if(room?.presetId===JAIL_PRESET)continue;
    const door=house&&ix===0&&iz===1&&dz===1;
-   batch(door?'wall_door':house&&((ix+iz)%3===0)&&dz===-1?'wall_window':'wall',
-     x+dx*TILE/2,0,z+dz*TILE/2,TILE+gap,3.15,.42,dx?Math.PI/2:0);
+   const wx=x+dx*TILE/2,wz=z+dz*TILE/2,angle=dx?Math.PI/2:0;
+   // Continue masonry beneath the stairwell side walls down to the entrance floor.
+   const stairSide=flights.some(f=>{
+    const along=(x-f.x)*f.dx+(z-f.z)*f.dz;
+    return dx*f.dx+dz*f.dz===0&&along>=f.high&&along<=f.low+TILE/2;
+   });
+   if(stairSide)batch('wall',wx,-ENTRY_HEIGHT,wz,TILE+gap,ENTRY_HEIGHT,.42,angle);
+   if(torchLighting&&!room&&variation%5===0&&!stairSide){
+    const tx=wx-dx*.32,tz=wz-dz*.32;
+    const facing=dx?Math.PI/2*(dx>0?-1:1):dz>0?Math.PI:0;
+    add('torchWall',tx,base+1.65,tz,.35,.85,.35,facing);
+    torchLighting.flame(tx,base+2.48,tz,-dx,-dz);
+   }
+   const stairDoor=!house&&stairs.some(s=>Math.hypot(wx-s.doorX,wz-s.doorZ)<.01);
+   if(stairDoor){
+    const doorBase=stairs.find(s=>Math.hypot(wx-s.doorX,wz-s.doorZ)<.01)?.base||0;
+    batch('wall',wx,doorBase,wz,TILE+gap,3.8,.42,angle);
+    batch('wallDoorScaffold',wx,doorBase+3.8,wz,TILE+gap,3,.42,angle);
+    continue;
+   }
+   const corner=room&&Math.abs(x-room.x)>((room.size||5)-2)*TILE/2&&Math.abs(z-room.z)>((room.size||5)-2)*TILE/2;
+   const lower=house?(door?'wall_door':(ix+iz)%3===0&&dz===-1?'wall_window':'wall'):
+    corner?'wallScaffold':room&&variation%5===0?'wallShelves':variation%4===0?'wallCracked':'wall';
+   
+   batch(lower,wx,base,wz,TILE+gap,house?3.15:DUNGEON_WALL_LAYER,.42,angle);
+   if(!house)batch(corner?'wallScaffold':variation%4===1?'wallCracked':'wall',
+    wx,base+DUNGEON_WALL_LAYER,wz,TILE+gap,DUNGEON_WALL_LAYER,.42,angle);
+   if(!house&&room&&!corner&&variation%7===2){
+    batch(variation%2?'bannerRed':'bannerBlue',wx-dx*.29,base+.55,wz-dz*.29,
+     .85,1.9,.12,angle+(dx<0||dz<0?Math.PI:0));
+   }
   }
  }
- for(const {a,w,h,d,entries} of batches.values()){
+ for(const {a,w,h,d,chunk,entries} of batches.values()){
   a.scene.updateMatrixWorld(true);
   a.scene.traverse(mesh=>{
    if(!mesh.isMesh)return;
    const inst=new THREE.InstancedMesh(mesh.geometry,mesh.material,entries.length),transform=new THREE.Matrix4(),local=new THREE.Matrix4().makeScale(w/a.size.x,h/a.size.y,d/a.size.z).multiply(new THREE.Matrix4().makeTranslation(-a.center.x,-a.minY,-a.center.z)).multiply(mesh.matrixWorld);
    entries.forEach(([x,y,z,angle],i)=>{transform.makeRotationY(angle);transform.setPosition(x,y,z);inst.setMatrixAt(i,transform.multiply(local));});
-   inst.receiveShadow=true;inst.computeBoundingSphere();floor.add(inst);
+   // The sphere covers only this spatial batch, including all its instances.
+   inst.receiveShadow=true;inst.computeBoundingSphere();
+   (layout?chunkAt(entries[0][0],entries[0][2])[0]:floor).add(inst);
   });
  }
  // Interior lighting is independent of the overworld day/night cycle.
- lights.add(new THREE.HemisphereLight(house?0xffead0:0xc2d0e6,house?0xc6a17d:0x656779,house?2.0:1.45));
- const light=new THREE.DirectionalLight(house?0xffd7a2:0xb6c8ed,house?1.7:1.0);light.position.set(-3,6,2);lights.add(light,light.target);
+ lights.add(new THREE.HemisphereLight(house?0xffead0:0xc2d0e6,house?0xc6a17d:0x656779,house?2.0:.75));
+ const light=new THREE.DirectionalLight(house?0xffd7a2:0xb6c8ed,house?1.7:.48);light.position.set(-3,6,2);lights.add(light,light.target);
  function lamp(x,z){add('torch',x,0,z,.32,1.6,.32);const l=new THREE.PointLight(0xffa653,14,9,2);l.position.set(x,1.8,z);lights.add(l);}
  if(house){
   const extent=(radius+.5)*TILE;
@@ -92,30 +166,130 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
    add('banner',0,.55,-3.65,1.2,2.25,.22);}
   if(entrance.claimable)targets.push({id:'claim',type:'claim',x:extent-.85,z:.8,y:.8,label:'Claim house'});
  }else{
-  add('stairs',layout.exit.x,-.4,layout.exit.z,1.9,1.3,1.25,Math.PI);
-  targets.push({...layout.exit,y:1,type:'exit',label:'Return to overworld',id:'exit'});
-  add('stairs_wide',layout.descent.x,0,layout.descent.z,1.6,1.2,1.75,Math.PI);
-  targets.push({...layout.descent,y:1,type:layout.final?'finish':'descend',label:layout.final?'Return portal':'Descend to next floor',id:'descend'});
-  for(const r of layout.rooms){add('torch',r.x-2.85,0,r.z-2.85,.35,1.5,.35);
-   // Limit live lights to a small pool; torch props remain visible in every room.
-   if(r===layout.rooms[0]||r===layout.bossRoom){const l=new THREE.PointLight(0xff9a4f,17,10,2);l.position.set(r.x-2.8,1.85,r.z-2.8);lights.add(l);}
+  for(const f of flights){
+   // The side walls come from the narrowed corridor tiles.
+   add('stairs',f.x+f.dx*(f.high+f.low)/2,-ENTRY_HEIGHT,f.z+f.dz*(f.high+f.low)/2,2.15,4.85,f.low-f.high,f.angle+Math.PI);
   }
+  for(const stair of stairs){
+   // KayKit stairs rise toward local -Z.
+   const base=stair.base||0;
+   add(stair.model,stair.x,base,stair.z,stair.model==='stairs_walled'?3.05:2.8,4.85,6.4,stair.angle+Math.PI);
+   const landingLength=stair.landingEnd-3.2+.45,landingOffset=3.2+landingLength/2;
+   add('tileBrickA_large',stair.x+stair.dx*landingOffset,base+3.6,stair.z+stair.dz*landingOffset,
+    2.15,.2,landingLength,stair.angle);
+   if(stair.sideX||stair.sideZ){
+    const lx=stair.x+stair.dx*landingOffset-stair.sideX*1.08;
+    const lz=stair.z+stair.dz*landingOffset-stair.sideZ*1.08;
+    add('wall',lx,base,lz,landingLength,3.6,.3,stair.angle+Math.PI/2,props,true);
+    add('barrier',lx,base+3.8,lz,landingLength,.8,.25,stair.angle+Math.PI/2);
+   }
+   const dark=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.65),
+    new THREE.MeshBasicMaterial({color:0x151720,side:THREE.DoubleSide}));
+   dark.rotation.y=stair.angle;dark.position.set(stair.doorX+stair.dx*.25,base+5.12,stair.doorZ+stair.dz*.25);props.add(dark);
+  }
+  for(const [index,r] of layout.rooms.entries()){
+   const half=(r.size||5)*TILE/2,radius=((r.size||5)-1)/2;
+   const stair=stairs.find(s=>Math.hypot(s.x-r.x,s.z-r.z)<6);
+   for(const dx of [-1,1])for(const dz of [-1,1]){
+    if(r.presetId===JAIL_PRESET)continue;
+    const x=r.x+dx*(half-1.6),z=r.z+dz*(half-.35);
+    const wallX=Math.round(r.x/TILE)+dx*radius,wallZ=Math.round(r.z/TILE)+dz*(radius+1);
+    if(tiles.has(key(wallX,wallZ))||stair&&Math.hypot(x-stair.x,z-stair.z)<2.1)continue;
+    const base=layout.raisedEntrance&&index===0?-ENTRY_HEIGHT:0;
+    add('torchWall',x,base+1.65,z,.35,.85,.35,dz>0?Math.PI:0);
+    torchLighting.flame(x,base+2.48,z-dz*.08,0,-dz);
+   }
+   const wall=(dx,dz)=>!tiles.has(key(Math.round(r.x/TILE)+dx*(radius+1),Math.round(r.z/TILE)+dz*(radius+1)));
+   if(r===layout.bossRoom){
+    if(wall(-1,0)){add('banner',r.x-6.12,1,r.z,1.05,2,.18,Math.PI/2);
+     add('coinsMedium',r.x-4.7,0,r.z+2.8,1,.4,.85);}
+    if(wall(1,0))add('coinsMedium',r.x+4.7,0,r.z-2.8,1,.4,.85);
+    continue;
+   }
+   if(index===0||r.kind==='trap')continue;
+   const preset=selectRoomPreset(roomLibrary,r,index);
+   if(preset)for(const p of preset.props){
+    const model=roomLibrary.catalog[p.model];
+    if(!model)continue;
+    const jail=r.presetId===JAIL_PRESET;
+    if(jail&&p.model==='layout_stone')continue;
+    const pose=jail?jailWorldPose(r,p):{x:r.x+p.x,z:r.z+p.z,angle:p.angle||0};
+    const collide=!p.y&&(p.blocking||(jail&&p.exterior&&!p.wallCorner)||model.collide);
+    const obj=add(p.model,pose.x,p.y||0,pose.z,model.w,model.h,model.d,pose.angle,props,collide);
+    if(p.pitch||p.roll){
+     obj.rotation.set(p.pitch||0,pose.angle,p.roll||0);
+     if(collide){
+      obj.updateMatrix();
+      const bounds=new THREE.Box3(new THREE.Vector3(-model.w/2,0,-model.d/2),new THREE.Vector3(model.w/2,model.h,model.d/2)).applyMatrix4(obj.matrix);
+      const center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
+      Object.assign(obstacles[obstacles.length-1],{x:center.x,z:center.z,rx:size.x/2,rz:size.z/2});
+     }
+    }
+   }
+  }
+  if(layout.entryKey){
+   const k=layout.entryKey;
+   entryKeyMesh=add('kit_key',k.x,k.y,k.z,.62,.28,.12,Math.PI/5);
+   entryKeyTarget={id:k.id,type:'takeKey',x:k.x,z:k.z,y:k.y+.2,label:'Entrance key',enabled:true};
+   targets.push(entryKeyTarget);
+  }
+  for(const g of layout.gates||[]){
+   const angle=g.axis==='x'?Math.PI/2:0,sideWidth=(TILE*3-3.5)/2;
+   const mesh=add('wall_gateDoor',g.x,0,g.z,3.5,3.1,.45,angle);
+   for(const side of [-1,1]){
+    const offset=side*(1.75+sideWidth/2);
+    add('wallScaffold',g.x+Math.cos(angle)*offset,0,g.z-Math.sin(angle)*offset,
+     sideWidth,DUNGEON_WALL_LAYER*2,.45,angle,props,true);
+   }
+   add('wall',g.x,3.1,g.z,3.5,DUNGEON_WALL_LAYER*2-3.1,.45,angle);
+   let lock=null,target=null;
+   if(g.lock){
+    lock=new THREE.Group();
+    const material=new THREE.MeshStandardMaterial({color:{bronze:0xb97844,silver:0xb6c4d2,gold:0xe9b84c}[g.lock],metalness:.45,roughness:.48});
+    for(const face of [-1,1]){
+     const plate=new THREE.Mesh(new THREE.BoxGeometry(.4,.36,.15),material);
+     plate.position.set(0,1.35,face*.31);lock.add(plate);
+     const shackle=new THREE.Mesh(new THREE.TorusGeometry(.14,.035,8,16,Math.PI),material);
+     shackle.position.set(0,1.55,face*.31);lock.add(shackle);
+    }
+    lock.position.set(g.x,0,g.z);lock.rotation.y=angle;props.add(lock);
+    target={id:g.id,type:'lock',x:g.x,z:g.z,y:1.4,label:g.lock[0].toUpperCase()+g.lock.slice(1)+' lock',enabled:true};
+    targets.push(target);
+   }
+   gates.push({gate:g,mesh,lock,target});
+  }
+  // Traps remain invisible until a reveal spell is implemented.
   for(const c of layout.chests){
    const closed=add('chest_common',c.x,0,c.z,1.25,.78,.95),open=add('chest_common_empty',c.x,0,c.z,1.25,.87,.95);
    chestMeshes.set(c.id,{closed,open});targets.push({...c,type:'chest',y:.6,label:'Open chest'});
   }
  }
  function updateChests(f){
+  if(entryKeyMesh){entryKeyMesh.visible=!f.keyOwners?.entry;entryKeyTarget.enabled=entryKeyMesh.visible;}
+  for(const {gate,mesh,lock,target} of gates){
+   mesh.visible=!gateOpen(gate,layout,f);
+   if(lock)lock.visible=mesh.visible;
+   if(target)target.enabled=mesh.visible;
+  }
   for(const [id,m] of chestMeshes){const status=chestState(f,id).status;m.closed.visible=status==='sealed'||status==='ready';m.open.visible=status==='looted';}
  }
  if(floorData)updateChests(floorData);
- function walkable(x,z,r=.31){return tileWalkable(tiles,x,z,r+.21)&&!obstacles.some(o=>Math.abs(x-o.x)<o.rx+r&&Math.abs(z-o.z)<o.rz+r);}
+ function walkable(x,z,r=.31){return tileWalkable(tiles,x,z,r+.21)&&
+  !gates.some(({gate:g,mesh})=>mesh.visible&&Math.abs(x-g.x)<(g.axis==='x'?.23:TILE*1.5)+r&&Math.abs(z-g.z)<(g.axis==='z'?.23:TILE*1.5)+r)&&!obstacles.some(o=>Math.abs(x-o.x)<o.rx+r&&Math.abs(z-o.z)<o.rz+r);}
  function cameraClear(x,z){return tileWalkable(tiles,x,z,.13);}
- return {group,floor,tiles,targets,layout,walkable,cameraClear,updateChests,dispose(){group.removeFromParent();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}};
+ if(layout&&floorData)updateChests(floorData);
+ if(layout)for(const obj of [...props.children]){
+  if(obj.userData.dungeonChunk)continue;
+  // All static props are positioned in the same local space as the chunks.
+  chunkAt(obj.position.x,obj.position.z)[1].add(obj);
+ }
+ const visibility=layout?createDungeonVisibility(tiles,chunks,TILE,lowWallTiles.size?lowWallTiles:null):null;
+ return {group,floor,tiles,targets,layout,walkable,cameraClear,updateChests,
+  updateVisibility:visibility?.update,updateLighting:torchLighting?.update,dispose(){group.removeFromParent();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}};
 }
 
 export async function addDungeonEntrances(parent,entrances,ground){
- const a=await Promise.all(['stairs','wall_door','wall','torch'].map(loadInstanceModel)),group=new THREE.Group();parent.add(group);
+ const a=await Promise.all(['stairs','wall_door','wall','torch'].map(n=>loadInstanceModel(n))),group=new THREE.Group();parent.add(group);
  for(const e of entrances){
   const x=e.entry.x,z=e.entry.z,y=ground(x,z),angle=e.yaw;
   const arch=fit(a[1],x,y,z,3.7,3.6,.9,angle);group.add(arch);

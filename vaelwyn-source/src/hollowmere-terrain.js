@@ -1,4 +1,6 @@
+import {joinTerrainPaths,localPathIndexes} from './terrain-join.js';
 import * as THREE from 'three';
+import {memorialPathCells} from './hollowmere-memorial.js';
 import {bindBinbunMaterial} from './binbun-material.js';
 import {pathSplat,bindPathMaterial} from './path-material.js';
 import data from './hollowmere-world-data.js';
@@ -18,7 +20,8 @@ function cell(x,z) {
   return [Math.floor(x*HOLLOWMERE_SCALE/3+HOLLOWMERE_GRID/2),
     Math.floor(z*HOLLOWMERE_SCALE/3+HOLLOWMERE_GRID/2)];
 }
-const pathCells=new Set(data.paths);
+const combinedPaths=[...data.paths,...memorialPathCells(HOLLOWMERE_GRID,CELL)];
+const pathCells=new Set(combinedPaths);
 export function hollowmerePathCell(ix,iz) {
   const x=ix+HOLLOWMERE_GRID/2,z=iz+HOLLOWMERE_GRID/2;
   return x>=0&&z>=0&&x<HOLLOWMERE_GRID&&z<HOLLOWMERE_GRID&&pathCells.has(z*HOLLOWMERE_GRID+x);
@@ -28,22 +31,27 @@ export function hollowmereHeight(x,z) {
   const [ix,iz]=cell(x,z);
   return (data.heights[iz]?.[ix]??1)*HOLLOWMERE_GROUND;
 }
-export async function addHollowmereTerrain(parent) {
+export async function addHollowmereTerrain(parent,worldPaths) {
   const loader=new GLTFLoaderCache();
   const records=[],n=HOLLOWMERE_GRID,heights=data.heights;
   const has=(x,y,z)=>{
     const ix=Math.round(x/3+n/2-.5),iz=Math.round(z/3+n/2-.5),level=Math.round(y/2);
-    return ix>=0&&iz>=0&&ix<n&&iz<n&&level>=0&&heights[iz][ix]>level;
+    if(level<0)return false;
+    if(ix<0||iz<0||ix>=n||iz>=n)return outerLevel(x/2.1,z/2.1)>level;
+    return heights[iz][ix]>level;
   };
   for(let z=0;z<n;z++)for(let x=0;x<n;x++) {
     let neighbor=Infinity;
     for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)
-      if(dx||dz)neighbor=Math.min(neighbor,heights[z+dz]?.[x+dx]??0);
+      if(dx||dz)neighbor=Math.min(neighbor,heights[z+dz]?.[x+dx]??1);
     for(let level=Math.max(0,Math.min(heights[z][x]-1,neighbor));level<heights[z][x];level++)
       records.push({name:TERRAIN_CELL,x:(x+.5-n/2)*3,y:level*2,z:(z+.5-n/2)*3,rotation:0});
   }
-  const pixels=pathSplat(n,data.paths);
-  const mask=new THREE.DataTexture(pixels,n,n,THREE.RGBAFormat);
+  // Include one cell of the surrounding world so edge feathering sees both sides.
+  const maskSide=n+2;
+  const paths=worldPaths??joinTerrainPaths(n,combinedPaths,new Set());
+  const pixels=pathSplat(maskSide,localPathIndexes(maskSide,paths));
+  const mask=new THREE.DataTexture(pixels,maskSide,maskSide,THREE.RGBAFormat);
   mask.magFilter=mask.minFilter=THREE.NearestFilter;mask.needsUpdate=true;
   const materials=new Map();
   function paintSurface(source) {
@@ -58,7 +66,7 @@ export async function addHollowmereTerrain(parent) {
             hmPosition=instanceMatrix*hmPosition;
           #endif
           vHollowmerePosition=(modelMatrix*hmPosition).xyz;`);
-      bindPathMaterial(shader,mask,n,CELL,'vHollowmerePosition');
+      bindPathMaterial(shader,mask,maskSide,CELL,'vHollowmerePosition');
     };
     material.customProgramCacheKey=()=> 'hollowmere-path-dirt-v2';
     materials.set(source,material);return material;

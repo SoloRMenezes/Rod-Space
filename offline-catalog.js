@@ -16570,21 +16570,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "251f339540ff759438290d64d84c8a5718da545f3f39d6bc6c4cb43d07254861"
       },
       {
-        "path": "vaelwyn-mini/assets/game-eTY-wLuM.js",
-        "bytes": 372860,
-        "sha256": "c53bf6477d8a719a7a5677c9ed2bef46614568fe3697ed8ae2cc8b487e3ff0b7"
-      },
-      {
-        "path": "vaelwyn-mini/assets/game-E0huu29A.js",
-        "bytes": 372707,
-        "sha256": "0edcfc3402cb1e92ef772795c38713fb7da6e5177924ebaaa3f56fb3960f1a67"
-      },
-      {
-        "path": "vaelwyn-mini/assets/game-gpPO14lP.js",
-        "bytes": 362541,
-        "sha256": "36ba1b710c0f179daf7a772d458659f02febc73b6b55ea0353df445c2cce9c6b"
-      },
-      {
         "path": "vaelwyn-mini/assets/game-6zJeyRIM.js",
         "bytes": 362213,
         "sha256": "048318cb85fbf5d5232ed3048fd5d424923b08d71b8e8499b5c2b3c28e59ead8"
@@ -16650,6 +16635,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "2a9ac0c34babd57a27a632887e20cd522e6e70aee268e12276a115af5c746bca"
       },
       {
+        "path": "vaelwyn-mini/assets/game-Cw-Q3L9i.js",
+        "bytes": 492596,
+        "sha256": "9032f15ac851a976769646cfc821499293925b1788f1f1e64430a7e2af2ebcb6"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-DBS6lasO.css",
         "bytes": 75570,
         "sha256": "1468e2450834e8b0f449cb3944206c68cb395b4357aa28f53cbe9b69bbafcfb9"
@@ -16700,9 +16690,24 @@ self.OFFLINE_CATALOG = {
         "sha256": "626f2c3841eb5d8ab0959428e06a6e12a01fc15c6b0f3c137f27c0d1d54fab32"
       },
       {
+        "path": "vaelwyn-mini/assets/game-E0huu29A.js",
+        "bytes": 372707,
+        "sha256": "0edcfc3402cb1e92ef772795c38713fb7da6e5177924ebaaa3f56fb3960f1a67"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-Ku1xf18B.css",
         "bytes": 76129,
         "sha256": "0245d800c9efa09521302f5562fb4ab9df785d27a4fd713e8eee6173706e5dd2"
+      },
+      {
+        "path": "vaelwyn-mini/assets/game-eTY-wLuM.js",
+        "bytes": 372860,
+        "sha256": "c53bf6477d8a719a7a5677c9ed2bef46614568fe3697ed8ae2cc8b487e3ff0b7"
+      },
+      {
+        "path": "vaelwyn-mini/assets/game-gpPO14lP.js",
+        "bytes": 362541,
+        "sha256": "36ba1b710c0f179daf7a772d458659f02febc73b6b55ea0353df445c2cce9c6b"
       },
       {
         "path": "vaelwyn-mini/assets/game-jPWKMg-H.js",
@@ -17547,7 +17552,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 21970,
-        "sha256": "f8be5f927c32d69aca5f5065b2f99961361352962310ceff5df022b2e72b7c82"
+        "sha256": "50031daf757aa85c49dc234f973b1ba01e8fd25636f28318934a7ff7d2f7c7f2"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/README.md",
@@ -19595,6 +19600,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "8a1bf932d7e5c317c87ae6262c6cc8540f41dcdb163cfee525bc77669d72b1b1"
       },
       {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/floor_spikes_insert.glb",
+        "bytes": 80652,
+        "sha256": "9a1066291a817c3daab8e4d091f482fe4c872db64cb2b88251f3807234c0bfe5"
+      },
+      {
         "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/floor_tile_big_grate.gltf.glb",
         "bytes": 36296,
         "sha256": "6c393b10cb00ad69177f58d1b30af05f3c7f350bc331508529ef6323ff9efae3"
@@ -19603,11 +19613,6 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/floor_tile_big_grate_open.gltf.glb",
         "bytes": 35740,
         "sha256": "96d1e7a6b519ebe614e66342e0e43b3689017c339f586c5e783d9edf7631e7df"
-      },
-      {
-        "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/floor_spikes_insert.glb",
-        "bytes": 80652,
-        "sha256": "9a1066291a817c3daab8e4d091f482fe4c872db64cb2b88251f3807234c0bfe5"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/floor_tile_big_spikes.glb",
@@ -19758,6 +19763,21 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/plate_stack.gltf.glb",
         "bytes": 35728,
         "sha256": "bd872e234a18896f6e9634e9509efc5bf59fdd1b6cf6e36d74530e8239024387"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/reference_chest_open.glb",
+        "bytes": 140196,
+        "sha256": "2b2282c89b939b418f289e14b0c869fc9844fcbcd9244230dbfbf5c7315bba05"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/reference_door_open.glb",
+        "bytes": 109468,
+        "sha256": "7dd38cfc15ef9ce9908ed7ccea6ebbe7c5b02aac15a8db596e03b43e25a2eac4"
+      },
+      {
+        "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/reference_stairs_steps.glb",
+        "bytes": 43796,
+        "sha256": "9c0b31b972912021356274b726ea8e61b6204d893c735079fee307b37f8cc10d"
       },
       {
         "path": "vaelwyn-mini/packs/kaykit-dungeon-remastered/Models/gltf/rubble_half.gltf.glb",
@@ -24525,7 +24545,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 153435718,
-    "version": "4db1ff0bfb1cb704"
+    "bytes": 155410534,
+    "version": "1e50357a5ae083ad"
   }
 };

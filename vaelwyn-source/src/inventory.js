@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { t } from './locale.js';
+import { dungeonWeapons, weaponThumbnail } from './dungeon-weapons.js';
 import { gearCatalog } from './gear-catalog.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
@@ -9,16 +10,21 @@ const items={
   wraps:{name:'Travel Wraps',slot:'legs',armor:2},
   boots:{name:'Trail Boots',slot:'feet',armor:1},
   book:{name:'Focus Book',slot:'offhand',regen:2},
+  vitalRelic:{name:'Vital Relic',slot:'offhand',health:8},
   scoutBoots:{name:'Swift Boots',slot:'feet',armor:2,speed:.08},
   timber:{name:'Timber',stack:64},
   stone:{name:'Stone',stack:64},
-  herb:{name:'Healing Herb',stack:64}
+  herb:{name:'Healing Herb',stack:64},
+  lockpick:{name:'Lockpick',stack:32},
+  bronzeKey:{name:'Bronze Key'},silverKey:{name:'Silver Key'},goldKey:{name:'Gold Key'}
 };
+for(const [id,w] of Object.entries(dungeonWeapons))items[id]={...w,slot:'combat'};
 const gearSlots=['head','chest','legs','feet','offhand'];
 const labels={head:'Head',chest:'Chest',legs:'Legs',feet:'Feet',offhand:'Off hand'};
 const icons={};
 
 function icon(id) {
+  if(dungeonWeapons[id])return icons[id]||'';
   if(icons[id])return icons[id];
   const c=document.createElement('canvas');c.width=c.height=20;
   const g=c.getContext('2d');
@@ -42,6 +48,9 @@ function icon(id) {
     shape(dark,[[3,4],[12,4],[12,12],[17,13],[18,17],[3,17]]);
     shape(leather,[[5,6],[10,6],[10,13],[16,14],[16,16],[5,16]]);
     rect(gold,4,5,8,2);rect('#bc9267',5,9,5,2);
+  } else if(id==='vitalRelic') {
+    shape(dark,[[10,1],[18,8],[15,15],[10,19],[4,15],[2,8]]);
+    shape('#599877',[[10,3],[16,8],[10,16],[5,8]]);shape('#a8e8ad',[[10,3],[12,8],[7,8]]);
   } else if(id==='book') {
     shape(dark,[[3,4],[13,2],[17,5],[17,16],[6,19],[3,16]]);
     shape('#d5c6a2',[[6,14],[16,12],[16,15],[6,17]]);
@@ -57,6 +66,15 @@ function icon(id) {
     shape('#75858a',[[4,11],[7,6],[11,4],[15,7],[12,12],[7,15]]);
     shape('#a2afb0',[[7,6],[11,4],[14,7],[10,9]]);
     shape('#59676b',[[12,12],[15,8],[17,13],[13,16],[8,15]]);
+  } else if(['bronzeKey','silverKey','goldKey'].includes(id)) {
+    const metal={bronzeKey:'#b87646',silverKey:'#a8bdc9',goldKey:'#edbd4f'}[id];
+    shape(dark,[[2,6],[6,2],[11,3],[13,7],[12,10],[19,15],[17,19],[13,16],[11,18],[8,14],[9,11],[4,12],[1,9]]);
+    shape(metal,[[3,6],[6,4],[10,4],[11,7],[10,10],[16,14],[18,16],[16,17],[13,14],[11,15],[10,13],[11,10],[6,10],[3,9]]);
+    rect(dark,5,6,4,3);
+  } else if(id==='lockpick') {
+    shape('#82949d',[[6,13],[14,3],[18,3],[18,5],[15,5],[9,15]]);
+    shape('#a46a42',[[2,15],[6,11],[11,14],[7,19],[3,19]]);
+    rect('#e2b96a',6,12,4,2);
   } else if(id==='herb') {
     shape('#36543a',[[8,18],[10,8],[12,3],[13,4],[11,12],[10,18]]);
     shape('#578e50',[[9,13],[4,12],[2,7],[7,8],[10,11]]);
@@ -69,31 +87,20 @@ export const itemInfo=id=>items[id];
 export function itemIcon(id) { return icon(id); }
 function starter() {
   return {
-    heldModel:'',gear:{head:{id:'hood',count:1},chest:{id:'robe',count:1},legs:{id:'wraps',count:1},
+    heldModel:'',combat:null,gear:{head:{id:'hood',count:1},chest:{id:'robe',count:1},legs:{id:'wraps',count:1},
       feet:{id:'boots',count:1},offhand:{id:'book',count:1}},
-    hot:[{id:'timber',count:12},{id:'stone',count:8},{id:'herb',count:4},{id:'scoutBoots',count:1},...Array(5).fill(null)],
-    bag:Array(27).fill(null),selected:-1
+    hot:Array(9).fill(null),
+    bag:[...Array(18).fill(null),{id:'timber',count:12},{id:'stone',count:8},{id:'herb',count:4},...Array(6).fill(null)],selected:-1
   };
 }
 function validStack(s) {
-  return s && items[s.id] && Number.isInteger(s.count) && s.count>0 && s.count<=(items[s.id].stack||1);
+  return s && items[s.id] && (!s.id.endsWith('Key')||typeof s.keyId==='string'&&s.keyId.length>0&&s.keyId.length<300) && Number.isInteger(s.count) && s.count>0 && s.count<=(items[s.id].stack||1);
 }
 export class Inventory {
   constructor({onChange,onDrop}) {
     this.onChange=onChange;this.onDrop=onDrop;this.state=starter();
     this.open=false;this.cursor=null;this.preview=null;this.dragSlot=null;
     this.panel=document.getElementById('inventory');
-    this.heldSelect=document.getElementById('held-model');
-    this.heldPicker=document.getElementById('held-picker');
-    document.getElementById('choose-held').addEventListener('click',()=>this.heldPicker.showModal());
-    for(const entry of gearCatalog) {
-      const option=document.createElement('option');option.value=entry.id;option.textContent=entry.label;
-      this.heldSelect.append(option);
-    }
-    this.heldSelect.addEventListener('change',()=>{
-      this.state.heldModel=gearCatalog.some(e=>e.id===this.heldSelect.value)?this.heldSelect.value:'';
-      this.changed();
-    });
     this.panel.addEventListener('click',e=>{
       const el=e.target.closest('[data-slot]');
       if(el)this.clickSlot(el.dataset.slot,e.shiftKey);
@@ -115,17 +122,18 @@ export class Inventory {
   }
   get(key) {
     const [type,id]=key.split(':');
-    return type==='gear'?this.state.gear[id]:this.state[type]?.[Number(id)];
+    return type==='gear'?this.state.gear[id]:type==='combat'?this.state.combat:this.state[type]?.[Number(id)];
   }
   set(key,value) {
     const [type,id]=key.split(':');
     if(type==='gear')this.state.gear[id]=value;
+    else if(type==='combat')this.state.combat=value;
     else this.state[type][Number(id)]=value;
   }
   accepts(key,stack) {
     if(!stack)return true;
     const [type,id]=key.split(':');
-    return type!=='gear'||items[stack.id].slot===id;
+    return type==='combat'?!!dungeonWeapons[stack.id]:type!=='gear'||items[stack.id].slot===id;
   }
   move(from,to) {
     if(from===to)return false;
@@ -141,13 +149,14 @@ export class Inventory {
     if(quick) {
       const s=this.get(key);if(!s)return;
       const slot=items[s.id].slot;
-      if(!key.startsWith('gear:') && slot && !this.get('gear:'+slot))this.move(key,'gear:'+slot);
+      if(slot==='combat' && key!=='combat:0')this.move(key,'combat:0');
+      else if(!key.startsWith('gear:') && !key.startsWith('combat:') && slot)this.move(key,'gear:'+slot);
       else {
         const type=key.startsWith('hot:')?'bag':'hot';
         const free=this.state[type].findIndex(x=>!x);
         const fallback=this.state.bag.findIndex(x=>!x);
         if(free>=0)this.move(key,type+':'+free);
-        else if(key.startsWith('gear:') && fallback>=0)this.move(key,'bag:'+fallback);
+        else if((key.startsWith('gear:')||key.startsWith('combat:')) && fallback>=0)this.move(key,'bag:'+fallback);
       }
       this.cursor=null;this.changed();return;
     }
@@ -157,13 +166,13 @@ export class Inventory {
     } else if(this.get(key)) {this.cursor=key;this.render();}
   }
   select(index) {
-    if(index< -1||index>=9)return;
+    if(index< -1||index>=8)return;
     this.state.selected=index;this.changed();
   }
   drop() {
-    const key=this.open && this.cursor?this.cursor:'hot:'+this.state.selected;
+    const key=this.open && this.cursor?this.cursor:this.state.selected===-1?'combat:0':'hot:'+this.state.selected;
     const stack=this.get(key);if(!stack)return;
-    this.onDrop({id:stack.id,count:1});
+    this.onDrop({...stack,count:1});
     if(--stack.count===0)this.set(key,null);
     this.cursor=null;this.changed();
   }
@@ -187,29 +196,67 @@ export class Inventory {
       if(!remaining)break;
       if(!this.get(key)) {
         const n=Math.min(remaining,items[stack.id].stack||1);
-        this.set(key,{id:stack.id,count:n});remaining-=n;
+        this.set(key,{...stack,count:n});remaining-=n;
       }
     }
     if(remaining!==stack.count)this.changed();
     return remaining===0;
   }
-  stats() {
-    const total={armor:0,regen:0,speed:0};
-    for(const s of Object.values(this.state.gear))if(s) {
-      const d=items[s.id];total.armor+=d.armor||0;total.regen+=d.regen||0;total.speed+=d.speed||0;
+  findItem(id,keyId) {
+    for(const s of [...this.state.hot,...this.state.bag])
+      if(s?.id===id&&(keyId===undefined||s.keyId===keyId))return s;
+    return null;
+  }
+  remove(id,count=1,keyId) {
+    const slots=[...this.state.hot,...this.state.bag];
+    const matches=s=>s?.id===id&&(keyId===undefined||s.keyId===keyId);
+    if(slots.filter(matches).reduce((n,s)=>n+s.count,0)<count)return false;
+    for(const list of [this.state.hot,this.state.bag])for(let i=0;i<list.length&&count;i++){
+      const s=list[i];if(!matches(s))continue;
+      const n=Math.min(count,s.count);s.count-=n;count-=n;if(!s.count)list[i]=null;
     }
-    return total;
+    this.changed();return true;
+  }
+  tradeLockpick() {
+    if((this.state.hot.concat(this.state.bag).filter(s=>s?.id==='stone').reduce((n,s)=>n+s.count,0)<4)||
+       (this.state.hot.concat(this.state.bag).filter(s=>s?.id==='timber').reduce((n,s)=>n+s.count,0)<3))return false;
+    const simulated=this.state.hot.concat(this.state.bag).map(s=>s?{...s}:null);
+    for(const [id,count] of [['stone',4],['timber',3]]){
+      let left=count;
+      for(let i=0;i<simulated.length&&left;i++)if(simulated[i]?.id===id){
+        const n=Math.min(left,simulated[i].count);simulated[i].count-=n;left-=n;
+        if(!simulated[i].count)simulated[i]=null;
+      }
+    }
+    if(!simulated.some(s=>!s||s.id==='lockpick'&&s.count<32))return false;
+    this.remove('stone',4);this.remove('timber',3);
+    return this.add({id:'lockpick',count:1});
+  }
+  stats() {
+    const total={armor:0,regen:0,speed:0,health:0};
+    for(const s of Object.values(this.state.gear))if(s) {
+      const d=items[s.id];total.armor+=d.armor||0;total.regen+=d.regen||0;total.speed+=d.speed||0;total.health+=d.health||0;
+    }
+    return {armor:Math.min(8,total.armor),regen:Math.min(4,total.regen),speed:Math.min(.12,total.speed),health:Math.min(12,total.health)};
   }
   changed() {this.render();this.onChange?.();}
   restore(data) {
     if(!data || !Array.isArray(data.hot)||data.hot.length!==9||!Array.isArray(data.bag)||data.bag.length!==27)return;
     this.state.heldModel=gearCatalog.some(e=>e.id===data.heldModel)?data.heldModel:'';
-    const clean=s=>validStack(s)?{id:s.id,count:s.count}:null;
+    const clean=s=>validStack(s)?{...s}:null;
     this.state.hot=data.hot.map(clean);this.state.bag=data.bag.map(clean);
+    const oldWeapon=clean(data.gear?.mainhand);
+    const combat=clean(data.combat);
+    this.state.combat=combat&&dungeonWeapons[combat.id]?combat:oldWeapon&&dungeonWeapons[oldWeapon.id]?oldWeapon:null;
+    // The old ninth storage slot had no key binding. Preserve it in the backpack.
+    if(this.state.hot[8]){
+      const free=this.state.bag.findIndex(s=>!s);
+      if(free>=0){this.state.bag[free]=this.state.hot[8];this.state.hot[8]=null;}
+    }
     for(const slot of gearSlots) {
       const s=clean(data.gear?.[slot]);this.state.gear[slot]=s && items[s.id].slot===slot?s:null;
     }
-    this.state.selected=Number.isInteger(data.selected)&&data.selected>=-1&&data.selected<9?data.selected:-1;
+    this.state.selected=Number.isInteger(data.selected)&&data.selected>=-1&&data.selected<8?data.selected:-1;
     this.render();
   }
   reset() {this.state=starter();this.cursor=null;this.changed();}
@@ -218,12 +265,21 @@ export class Inventory {
     button.type='button';button.className='item-slot';
     if(!hud)button.dataset.slot=key;
     if(this.cursor===key)button.classList.add('picked');
-    if(key==='hot:'+this.state.selected)button.classList.add('selected');
+    if(key==='hot:'+this.state.selected||key==='combat:0'&&this.state.selected===-1)button.classList.add('selected');
     if(s) {
-      const img=document.createElement('img');img.src=icon(s.id);img.alt='';img.draggable=false;button.append(img);
-      const d=items[s.id];button.title=t(d.name)+(d.armor?' · '+t('Armor')+' '+d.armor:'')+(d.regen?' · '+t('Energy')+' +'+d.regen+'/s':'')+(d.speed?' · '+t('Speed')+' +'+Math.round(d.speed*100)+'%':'');
+      const img=document.createElement('img');
+      if(dungeonWeapons[s.id]){
+        img.className='weapon-preview';
+        if(icons[s.id])img.src=icons[s.id];
+        else {img.hidden=true;weaponThumbnail(s.id).then(url=>{icons[s.id]=url;img.src=url;img.hidden=false;}).catch(e=>console.warn('Weapon preview failed',e));}
+      }else img.src=icon(s.id);
+      img.alt='';img.draggable=false;button.append(img);
+      const d=items[s.id];button.title=t(d.name)+(d.damage?' · '+t('Damage')+' '+d.damage:'')+(d.armor?' · '+t('Armor')+' '+d.armor:'')+(d.regen?' · '+t('Energy')+' +'+d.regen+'/s':'')+(d.speed?' · '+t('Speed')+' +'+Math.round(d.speed*100)+'%':'');
       if(s.count>1){const count=document.createElement('small');count.textContent=s.count;button.append(count);}
       if(!hud)button.draggable=true;
+    } else if(key==='combat:0'){
+      button.title=t('Unarmed combat');
+      button.innerHTML='<svg class="slot-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 5-5m-4-3 7 7m-3-7L19 3l2 2-8 9"/></svg>';
     } else button.title=t(gear?labels[key.split(':')[1]]:'Empty slot');
     if(gear) {
       const slot=key.split(':')[1];
@@ -239,13 +295,13 @@ export class Inventory {
         button.innerHTML='<svg class="slot-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[slot]+'"/></svg>';
       }
     }
+    if(key==='combat:0'){const n=document.createElement('span');n.className='slot-number';n.textContent='1';button.append(n);}
     if(key.startsWith('hot:')) {
       const n=document.createElement('span');n.className='slot-number';const index=Number(key.split(':')[1]);n.textContent=index<8?index+2:'';button.append(n);
     }
     return button;
   }
   render() {
-    this.heldSelect.value=this.state.heldModel||'';
     const fill=(id,keys,gear=false,hud=false)=>{
       const parent=document.getElementById(id);
       parent.replaceChildren(...keys.map(k=>this.slotElement(k,gear,hud)));
@@ -253,13 +309,13 @@ export class Inventory {
     fill('armor-slots',gearSlots.slice(0,4).map(s=>'gear:'+s),true);
     fill('offhand-slot',['gear:offhand'],true);
     fill('backpack',this.state.bag.map((_,i)=>'bag:'+i));
-    fill('inventory-hotbar',this.state.hot.map((_,i)=>'hot:'+i));
+    fill('inventory-hotbar',['combat:0',...this.state.hot.slice(0,8).map((_,i)=>'hot:'+i)]);
+    if(this.state.hot[8]){
+      const extra=this.slotElement('hot:8');extra.title=t('Extra storage');
+      document.getElementById('backpack').append(extra);
+    }
     fill('hotbar',this.state.hot.slice(0,8).map((_,i)=>'hot:'+i),false,true);
-    const combat=document.createElement('button');
-    combat.type='button';combat.className='item-slot combat-slot'+(this.state.selected===-1?' selected':'');
-    combat.title=t('Combat');combat.setAttribute('aria-label',t('Combat'));
-    combat.innerHTML='<svg class="slot-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12V8a2 2 0 0 1 4 0v3-6a2 2 0 0 1 4 0v6-5a2 2 0 0 1 4 0v6-3a2 2 0 0 1 4 0v5c0 5-3 8-8 8h-2c-3 0-5-2-7-5l-2-4c-1-3 2-4 4-2l3 3"/></svg><span class="slot-number">1</span>';
-    document.getElementById('hotbar').prepend(combat);
+    document.getElementById('hotbar').prepend(this.slotElement('combat:0',false,true));
     const s=this.stats();
     const stats=document.getElementById('gear-stats');
     const entries=[
@@ -304,7 +360,7 @@ export class Inventory {
     if(asset.clips.Idle)mixer.clipAction(asset.clips.Idle).play();
     scene.add(next);this.preview.model=next;this.preview.animation=mixer;
   }
-  hide() {if(this.heldPicker.open)this.heldPicker.close();this.open=false;this.cursor=null;this.panel.hidden=true;}
+  hide() {this.open=false;this.cursor=null;this.panel.hidden=true;}
   renderPreview(dt) {
     if(!this.open||!this.preview)return;
     const {renderer,camera,scene,model,animation}=this.preview;

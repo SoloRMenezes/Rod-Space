@@ -1,13 +1,18 @@
+import {DUNGEON_WALL_HEIGHT,DUNGEON_FOG_COLOR,DUNGEON_FOG_DENSITY} from './dungeon-atmosphere.js';
+import {jailPursuitTarget} from './dungeon-jail.js';
+import {findBlinkLanding} from './blink-landing.js';
+import {hostileRadius} from './hostile-collision.js';
 import {connectShard} from './shard.js';
-import {WORLD_ENTRANCES,entranceById} from './world-entrances.js';
-import {newWorldState,readWorldState,applyInstanceAction,dungeonLayout,floorState,enemyHP,chestState,mimicEnemy,remainingTime,floorComplete} from './instance-state.js';
+import {peerAppearance} from './peer-appearance.js';
+import {canUseEntrance,WORLD_ENTRANCES,entranceById,isPublicEntrance} from './world-entrances.js';
+import {newWorldState,readWorldState,applyInstanceAction,dungeonLayout,floorState,enemyHP,chestState,mimicEnemy,remainingTime,floorComplete,dungeonStairs,dungeonGroundHeight,dungeonKeyId,stairActivated} from './instance-state.js';
 import {createInteriorScene,makeMimic,addDungeonEntrances} from './instance-scene.js';
 import {createLoadingScreen} from './loading-screen.js';
 import {createFpsCounter} from './fps-counter.js';
 import {moveAcrossSurfaces,updateVertical} from './terrain-motion.js';
 import { createTouchControls } from './touch-controls.js';
 import {pinchZoomDistance,approachZoom,preventSafariPinch,minTouchZoom} from './pinch-zoom.js';
-import { readSlots,writeSlots,makeSlot,defaultAppearance } from './save-slots.js';
+import { readSlots,writeSlots,makeSlot,defaultAppearance,adjacentSlot } from './save-slots.js';
 import { createSaveSelector } from './save-selector.js';
 import {createVillageNpcs, targetVillager, routePosition, nextVillagerLine } from './village-npcs.js';
 import { loadModel } from './character-library.js';
@@ -32,6 +37,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe as worldSafe, ridgeRadius, roadRoutes } from './world.js';
 import { Inventory, itemIcon, itemInfo } from './inventory.js';
+import { dungeonWeapons, loadWeapon, weaponObject } from './dungeon-weapons.js';
 import { setHeldModel } from './held-model.js';
 import { settings, bindSettings, showSettingsPage, settingsBack, brightnessExposure } from './settings.js';
 import { bindTouchPress } from './touch-press.js';
@@ -114,7 +120,34 @@ function updateSky(focus) {
 
 const loader=new GLTFLoader();
 const clock=new THREE.Clock();
-let world, player, skeletonAsset, campEffects;
+let world, player, campEffects;
+let harvested=new Set(),resourceHold=null;
+const resourcePoint=new THREE.Vector3();
+function nearbyResource(){
+ if(!world||activeInstance)return null;
+ aimRay.setFromCamera(mouseLocked||touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
+ let nearest=null,best=Infinity;
+ for(const r of world.resources||[]){
+  const d=Math.hypot(r.x-position.x,r.z-position.z);
+  if(harvested.has(r.id)||d>=2.6||d>=best)continue;
+  resourcePoint.set(r.x,r.y,r.z);
+  if(aimRay.ray.distanceToPoint(resourcePoint)>r.radius+.25)continue;
+  nearest=r;best=d;
+ }
+ return nearest;
+}
+function showResources(){for(const r of world?.resources||[])r.root.visible=!harvested.has(r.id);}
+function updateHarvest(dt){
+ if(!resourceHold)return;
+ const r=nearbyResource();
+ if(!r||r.id!==resourceHold.id||paused||!playing||inventory.open||grimoire.open){resourceHold=null;return;}
+ resourceHold.elapsed+=dt;
+ if(resourceHold.elapsed<1.2)return;
+ resourceHold=null;
+ if(!inventory.canAdd({id:r.item,count:r.count})){toast('Inventory full.');return;}
+ inventory.add({id:r.item,count:r.count});harvested.add(r.id);showResources();save(true);
+ toast('Harvested stone.');
+}
 const encounterAssets={},eliteCooldowns=new Map();
 let encounterTime=0,lastRegion=null,eliteTimer=2;
 let playing=false, paused=false, ready=false, firstPerson=false;
@@ -152,13 +185,14 @@ let dashTime=0,shiftTime=0,dashX=0,dashZ=-1,dashCooldown=0,dashClip='Dodge_Forwa
 const dashEffects=createDashEffects(scene,groundY);
 let yaw=-.22,pitch=.1,vertical=0,jumpY=0,grounded=true;
 let facingTarget=yaw+Math.PI;
+function maxPlayerHealth(){return 100+inventory.stats().health;}
 let health=100,mana=100,castTime=0,damageCooldown=0;
 let barrierTime=0,lanternTime=0,selectedSpell=null,attackCooldown=0,attackTime=0;
 const position=new THREE.Vector3(-1,0,23);
 const positionRecovery=createPositionRecovery(canMove,groundY);
 const keys=new Set();
 const hostiles=[], effects=[],campRespawns=new Map();
-let activeInstance=null,storedOverworld=[],wardObject=null,mimicTemplate=null,exitGrace=0;
+let activeInstance=null,storedOverworld=[],mimicTemplate=null,exitGrace=0;
 let localWorld,checkpoint=null,cellDrops={},shard=null,soloSnapshot=null,shardPeers=[],peerActors=new Map(),presenceAt=0,lastCombat=-Infinity,cellBusy=false;
 try {const saved=JSON.parse(localStorage.getItem('rov-mini-world-v1')||'null');localWorld=readWorldState(saved?.world);checkpoint=saved?.checkpoint||null;cellDrops=saved?.drops||{};}catch{localWorld=newWorldState();}
 let ownerId=localStorage.getItem('rov-mini-owner');if(!ownerId){ownerId=crypto.randomUUID?.()||String(Date.now());localStorage.setItem('rov-mini-owner',ownerId);}
@@ -169,7 +203,7 @@ function persistWorld(){if(shard)return;try{localStorage.setItem('rov-mini-world
 function stashCellDrops(){cellDrops[instanceKey()]=droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}));}
 function swapDrops(){for(const d of droppedItems)scene.remove(d.sprite);droppedItems.length=0;for(const d of cellDrops[instanceKey()]||[])dropItem(d.stack,d.x,d.z,true);}
 function resetCellMotion(){vertical=jumpY=0;grounded=true;admin.flight=false;dashTime=0;dashEffects.clear();spellEffects.clear();for(const p of pulses){scene.remove(p.ring);p.ring.geometry.dispose();p.ring.material.dispose();}pulses.length=0;for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}effects.length=0;positionRecovery.reset(position);player.position.copy(position);}
-function setOverworldVisible(visible){world.group.visible=visible;sky.visible=visible;ambient.visible=visible;sun.visible=visible;if(wardObject)wardObject.visible=visible;for(const n of villageNpcs)n.root.visible=visible;}
+function setOverworldVisible(visible){world.group.visible=visible;sky.visible=visible;ambient.visible=visible;sun.visible=visible;for(const n of villageNpcs)n.root.visible=visible;}
 function sceneInstanceEnemies(){
  if(!activeInstance?.layout)return;
  const a=activeInstance,d=localWorld.dungeons[a.entrance.id],f=floorState(d,a.floor);
@@ -177,12 +211,25 @@ function sceneInstanceEnemies(){
  for(const h of [...hostiles])if(h.instanceEnemy&&!desired.some(e=>e.id===h.instanceEnemy&&enemyHP(f,e)>0)){dissolve(h,0x9fffe8);hostiles.splice(hostiles.indexOf(h),1);}
  for(const e of desired){const hp=enemyHP(f,e);if(hp<=0)continue;let h=hostiles.find(h=>h.instanceEnemy===e.id);if(!h){
   const stats={...e,id:e.boss?e.id:undefined,asset:encounterAssets[e.model],actor:e.model==='mimic'&&mimicTemplate?{root:mimicTemplate.clone(true),animation:{stopAllAction(){},update(){}},clips:{}}:null};
-  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.adminSpawn=false;h.alert=0;h.label=e.label;}
+  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
+   if(e.keyGates?.length){
+    h.keyBearer=true;
+    const gate=a.layout.gates.find(g=>g.id===e.keyGates[0]);
+    const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.15),new THREE.MeshBasicMaterial({color:{bronze:0xb97844,silver:0xc2d0da,gold:0xf0c24e}[gate.lock]}));
+    marker.position.y=e.height+.35;h.root.add(marker);
+   }}
  }if(h)h.health=hp;}
  a.view.updateChests(f);
 }
 function instanceMutation(type,args={}){const a=activeInstance,action={type,entranceId:a.entrance.id,floor:a.floor,generation:a.generation,...args};if(shard)return shard.act(action,instanceActor().name);const result=applyInstanceAction(localWorld,action,instanceActor());persistWorld();return result;}
-function hitHostile(h,amount){lastCombat=performance.now();if(h.instanceEnemy&&activeInstance){if(shard){if(h.pendingHit)return true;h.pendingHit=true;Promise.resolve(instanceMutation('damage',{enemyId:h.instanceEnemy,amount})).then(r=>{if(r.cleared)finishDungeon();}).catch(e=>toast(e.message)).finally(()=>h.pendingHit=false);return true;}const r=instanceMutation('damage',{enemyId:h.instanceEnemy,amount});sceneInstanceEnemies();if(r.cleared)finishDungeon();return hostiles.includes(h);}
+function collectDungeonKeys(result,h){
+ for(const key of result?.keys||[]){
+  if(!inventory.add(key))dropItem(key,h.root.position.x,h.root.position.z,true);
+  toast('Found '+itemInfo(key.id).name+' from the key bearer.');
+ }
+ if(result?.keys?.length)save(true);
+}
+function hitHostile(h,amount){lastCombat=performance.now();if(h.instanceEnemy&&activeInstance){if(shard){if(h.pendingHit)return true;h.pendingHit=true;Promise.resolve(instanceMutation('damage',{enemyId:h.instanceEnemy,amount})).then(r=>{collectDungeonKeys(r,h);if(r.cleared)finishDungeon(r.reward);}).catch(e=>toast(e.message)).finally(()=>h.pendingHit=false);return true;}const r=instanceMutation('damage',{enemyId:h.instanceEnemy,amount});collectDungeonKeys(r,h);sceneInstanceEnemies();if(r.cleared)finishDungeon(r.reward);return hostiles.includes(h);}
  h.health=Math.max(0,h.health-amount);if(!h.health){dissolve(h,0x9fffe8);removeHostile(h,true);hostiles.splice(hostiles.indexOf(h),1);return false;}return true;}
 async function loadCell(entrance,floor=1,restorePosition=null){
  const d=entrance.kind==='dungeon'?localWorld.dungeons[entrance.id]:null;
@@ -192,10 +239,11 @@ async function loadCell(entrance,floor=1,restorePosition=null){
  if(!restorePosition)stashCellDrops();
  if(!activeInstance){storedOverworld=hostiles.splice(0);for(const h of storedOverworld){h.root.visible=false;h.bar.visible=false;}}
  else{for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;activeInstance.view.dispose();}
- activeInstance={entrance,floor,generation:d?.generation||0,layout,view};scene.add(view.group);setOverworldVisible(false);
- position.set(entrance.interiorSpawn.x,0,entrance.interiorSpawn.z);yaw=entrance.interiorSpawn.yaw;
- if(restorePosition&&view.walkable(restorePosition.x,restorePosition.z)){position.set(restorePosition.x,0,restorePosition.z);yaw=restorePosition.yaw??yaw;}
- scene.background.set(0x171821);scene.fog.color.set(0x171821);resetCellMotion();swapDrops();sceneInstanceEnemies();save(true);drawMap();
+ activeInstance={entrance,floor,generation:d?.generation||0,layout,view,stairs:layout?dungeonStairs(layout):[]};scene.add(view.group);setOverworldVisible(false);
+ const spawn=layout?dungeonStairs(layout)[0].spawn:entrance.interiorSpawn;
+ position.set(spawn.x,groundY(spawn.x,spawn.z),spawn.z);yaw=spawn.yaw;
+ if(restorePosition&&view.walkable(restorePosition.x,restorePosition.z)){position.set(restorePosition.x,groundY(restorePosition.x,restorePosition.z),restorePosition.z);yaw=restorePosition.yaw??yaw;}
+ scene.background.set(entrance.kind==='dungeon'?DUNGEON_FOG_COLOR:0x171821);scene.fog.color.copy(scene.background);resetCellMotion();swapDrops();sceneInstanceEnemies();save(true);drawMap();
 }
 function leaveCell(){const a=activeInstance;if(!a)return;stashCellDrops();for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;a.view.dispose();activeInstance=null;setOverworldVisible(true);
  hostiles.push(...storedOverworld);storedOverworld=[];for(const h of hostiles)h.root.visible=true;
@@ -205,13 +253,51 @@ function leaveCell(){const a=activeInstance;if(!a)return;stashCellDrops();for(co
 function cellTransition(task){if(entry)return;keys.clear();releaseMouse();touchControls.reset();$('hud').hidden=true;$('transition-fog').hidden=false;$('transition-fog').style.opacity=0;
  entry={kind:'cell',start:performance.now(),cover:.65,reveal:.85,task,loading:false,revealStart:null};}
 function enterEntrance(e){if(entry||cellBusy)return;cellBusy=true;const action={type:'enter',entranceId:e.id};Promise.resolve().then(()=>shard?shard.act(action,instanceActor().name):applyInstanceAction(localWorld,action,instanceActor())).then(()=>{persistWorld();cellTransition(()=>loadCell(e));}).catch(err=>toast(err.message)).finally(()=>cellBusy=false);}
-function finishDungeon(){if(entry)return;toast('Dungeon cleared! Entrance sealed.');cellTransition(async()=>leaveCell());}
-function nearbyCellTarget(){if(!activeInstance)return WORLD_ENTRANCES.filter(e=>Math.hypot(position.x-e.entry.x,position.z-e.entry.z)<e.reach&&Math.abs(position.y-e.entry.y)<3).sort((a,b)=>Math.hypot(position.x-a.entry.x,position.z-a.entry.z)-Math.hypot(position.x-b.entry.x,position.z-b.entry.z))[0];
- return activeInstance.view.targets.filter(t=>Math.hypot(t.x-position.x,t.z-position.z)<2.6).sort((a,b)=>Math.hypot(a.x-position.x,a.z-position.z)-Math.hypot(b.x-position.x,b.z-position.z))[0];}
+function finishDungeon(reward){if(entry)return;if(reward){if(!inventory.add(reward))dropItem(reward);save(true);}toast('Dungeon cleared! Entrance sealed.');cellTransition(async()=>leaveCell());}
+let stairLatch=null;
+function updateStairTraversal(){
+ const a=activeInstance;
+ if(!a?.layout||entry||cellBusy||paused||!playing||inventory.open||grimoire.open||admin.open||talkingNpc||deathTime!==null)return;
+ const stair=a.stairs.find(s=>stairActivated(s,position.x,position.z));
+ if(!stair){stairLatch=null;return;}
+ if(stairLatch===stair)return;
+ stairLatch=stair;
+ if(stair.id==='exit'){
+  cellTransition(()=>a.floor===1?leaveCell():loadCell(a.entrance,a.floor-1));
+ }else{
+  cellBusy=true;
+  Promise.resolve().then(()=>instanceMutation('descend')).then(()=>cellTransition(()=>loadCell(a.entrance,a.floor+1)))
+   .catch(err=>toast(err.message)).finally(()=>cellBusy=false);
+ }
+}
+function nearbyCellTarget(){if(!activeInstance)return WORLD_ENTRANCES.filter(e=>canUseEntrance(e,position)).sort((a,b)=>Math.hypot(position.x-a.entry.x,position.z-a.entry.z)-Math.hypot(position.x-b.entry.x,position.z-b.entry.z))[0];
+ return activeInstance.view.targets.filter(t=>t.enabled!==false&&Math.hypot(t.x-position.x,t.z-position.z)<2.6).sort((a,b)=>Math.hypot(a.x-position.x,a.z-position.z)-Math.hypot(b.x-position.x,b.z-position.z))[0];}
 function interactCell(){if(cellBusy||!playing||paused||entry||inventory.open||grimoire.open||admin.open||talkingNpc||deathTime!==null)return false;const t=nearbyCellTarget();if(!t)return false;if(!activeInstance){enterEntrance(t);return true;}
  cellBusy=true;(async()=>{try {if(t.type==='exit'||t.type==='finish'){cellTransition(async()=>leaveCell());}
  else if(t.type==='claim'){const h=localWorld.interiors[activeInstance.entrance.interiorId];if(h?.ownerId===instanceActor().id){toast('You own this house.');}else{await instanceMutation('claim');toast('House claimed!');}}
  else if(t.type==='descend'){await instanceMutation('descend');const a=activeInstance;cellTransition(()=>loadCell(a.entrance,a.floor+1));}
+ else if(t.type==='lock'){
+  const a=activeInstance,g=a.layout.gates.find(g=>g.id===t.id);
+  const keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,g.keyGroup||g.id);
+  const key=inventory.findItem(g.lock+'Key',keyId);
+  if(!key&&(g.keyGroup||!inventory.findItem('lockpick'))){toast(g.keyGroup?'Find the key in the entrance chamber.':'Find the matching key in the previous room or bring a lockpick.');return true;}
+  const result=await instanceMutation('unlock',{gateId:g.id,method:key?'key':'lockpick',keyId:key?keyId:undefined});
+  if(!result.already){
+   if(key)inventory.remove(key.id,1,keyId);
+   else if(result.pickBroken)inventory.remove('lockpick',1);
+   toast(result.opened?'Lock opened.':g.lock==='gold'?'The pick broke. This gold lock needs its key.':'The pick broke. The lock stayed shut.');
+  }
+  const d=localWorld.dungeons[a.entrance.id];a.view.updateChests(floorState(d,a.floor));save(true);
+ }
+ else if(t.type==='takeKey'){
+  const a=activeInstance,keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,'entry');
+  const key={id:'goldKey',count:1,keyId};
+  if(!inventory.canAdd(key)){toast('Inventory full.');return true;}
+  const result=await instanceMutation('takeKey',{keyId:t.id});
+  for(const item of result.keys||[])inventory.add(item);
+  const d=localWorld.dungeons[a.entrance.id];a.view.updateChests(floorState(d,a.floor));
+  toast('Entrance key collected.');save(true);
+ }
  else if(t.type==='chest'){const d=localWorld.dungeons[activeInstance.entrance.id],f=floorState(d,activeInstance.floor),status=chestState(f,t.id).status;if(status==='looted'){toast('Chest already looted.');return true;}
  if(status!=='mimic'&&!(status==='sealed'&&t.mimic)&&!inventory.canAdd(t.loot)){toast('Inventory full.');return true;}
  const result=await instanceMutation('chest',{chestId:t.id});if(result.mimic){toast('A mimic!');}else if(!result.already){inventory.add(t.loot);toast('Loot collected.');}sceneInstanceEnemies();save(true);if(result.cleared)finishDungeon();}
@@ -221,11 +307,46 @@ function inCombat(){return performance.now()-lastCombat<10000||hostiles.some(h=>
 function switchLocked(){return !!shard&&peersHere().some(p=>p.combat||inCombat());}
 function updatePeers(dt){if(!shard)return;const now=performance.now(),a=activeInstance;if(now-presenceAt>1500){presenceAt=now;shard.presence({name:instanceActor().name.slice(0,80),x:position.x,y:position.y,z:position.z,yaw:player.rotation.y,cell:a?.entrance.id||'',floor:a?.floor||0,generation:a?.generation||0,combat:inCombat()}).catch(()=>{});}
  const peers=peersHere();for(const [uid,v] of peerActors)if(!peers.some(p=>p.uid===uid)){scene.remove(v.root);peerActors.delete(uid);}
- for(const p of peers){let v=peerActors.get(p.uid);if(!v){v=character(playerAssets.Mage,1.8);scene.add(v.root);v.root.position.set(p.x,p.y,p.z);peerActors.set(p.uid,v);}const t=new THREE.Vector3(p.x,p.y,p.z),moving=v.root.position.distanceTo(t)>.2;v.root.position.lerp(t,1-Math.exp(-dt*7));v.root.rotation.y=p.yaw;animateActor(v,moving?'Walking_A':'Idle',dt);}}
+ for(const p of peers){
+  let v=peerActors.get(p.uid);
+  if(!v){v=character(playerAssets.Mage,1.8);scene.add(v.root);v.root.position.set(p.x,p.y,p.z);peerActors.set(p.uid,v);}
+  const appearance=peerAppearance(p.appearance),key=JSON.stringify(appearance);
+  if(appearance&&v.appearanceKey!==key&&v.loadingKey!==key){
+   v.loadingKey=key;
+   const previous=v;
+   ensureCharacterSkin(playerAssets,appearance).then(()=>{
+    if(peerActors.get(p.uid)!==previous||previous.loadingKey!==key)return;
+    const next=character(composeAppearance(playerAssets,appearance),1.8);
+    next.animationChoices=appearance.animations;
+    next.root.position.copy(previous.root.position);next.root.rotation.copy(previous.root.rotation);
+    next.appearanceKey=key;scene.remove(previous.root);scene.add(next.root);peerActors.set(p.uid,next);
+   }).catch(()=>{if(previous.loadingKey===key)previous.loadingKey=null;});
+  }
+  const t=new THREE.Vector3(p.x,p.y,p.z),moving=v.root.position.distanceTo(t)>.2;
+  v.root.position.lerp(t,1-Math.exp(-dt*7));v.root.rotation.y=p.yaw;
+  animateActor(v,moving?'Walking_A':'Idle',dt);
+ }}
+
 function onShardWorld(next){if(!shard)return;localWorld=next;if(activeInstance?.layout){const d=next.dungeons[activeInstance.entrance.id];if(!d||d.clearedAt||d.generation!==activeInstance.generation){if(!entry&&!cellBusy)finishDungeon();}else sceneInstanceEnemies();}}
 async function setShard(create){if(activeInstance)throw Error('Return outdoors before joining a shard.');if(shard)throw Error('Leave your current shard first.');save(true);const c=await connectShard($('shard-code').value,create,onShardWorld,p=>shardPeers=p,e=>toast(e.message));soloSnapshot={world:localWorld,checkpoint,cellDrops};shard=c;localWorld=c.world;cellDrops={};checkpoint=null;for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;swapDrops();position.set(-1,groundY(-1,23),23);resetCellMotion();$('shard-code').value=c.code;$('shard-info').textContent='Connected. Share the invite code with up to 3 friends.';presenceAt=0;}
 async function leaveShard(){if(!shard)return;if(activeInstance)leaveCell();const c=shard;await c.close();shard=null;shardPeers=[];for(const v of peerActors.values())scene.remove(v.root);peerActors.clear();for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;localWorld=soloSnapshot.world;checkpoint=soloSnapshot.checkpoint;cellDrops=soloSnapshot.cellDrops;soloSnapshot=null;position.set(checkpoint?.x??-1,groundY(checkpoint?.x??-1,checkpoint?.z??23),checkpoint?.z??23);resetCellMotion();swapDrops();save(true);$('shard-info').textContent='Solo world';}
-function updateCellStatus(){const info=$('cell-status');info.hidden=!activeInstance; if(activeInstance){const a=activeInstance;const h=localWorld.interiors[a.entrance.interiorId];info.textContent=a.entrance.name+(a.layout?' • Floor '+a.floor+'/'+a.entrance.floors:h?.ownerName?' • '+h.ownerName:'');}}
+function updateCellStatus(){
+ const info=$('cell-status'),prompt=$('cell-prompt');info.hidden=!activeInstance;prompt.hidden=true;
+ if(activeInstance){
+  const a=activeInstance,h=localWorld.interiors[a.entrance.interiorId];
+  info.textContent=a.entrance.name+(a.layout?' • Floor '+a.floor+'/'+a.entrance.floors:h?.ownerName?' • '+h.ownerName:'');
+  if(a.layout&&!paused&&!inventory.open&&!grimoire.open){
+   const t=nearbyCellTarget();
+   if(t?.type==='lock'){
+    const g=a.layout.gates.find(g=>g.id===t.id),keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,g.keyGroup||g.id);
+    const hasKey=inventory.findItem(g.lock+'Key',keyId);
+    const hint=hasKey?'Use key':g.keyGroup?'Find the entrance key':inventory.findItem('lockpick')?(g.lock==='gold'?'Pick breaks':'Use lockpick'):'Key or lockpick needed';
+    prompt.textContent=t.label+' · '+hint;prompt.hidden=false;
+   }
+   if(t?.type==='takeKey'){prompt.textContent='E · Pick up entrance key';prompt.hidden=false;}
+  }
+ }
+}
 
 const droppedItems=[],dropMaterials=new Map(),lootedCaches=new Set();
 const healthBarGeometry=new THREE.PlaneGeometry(1,1);
@@ -265,14 +386,14 @@ function animateActor(actor,name,dt) {
     const next=actor.animation.clipAction(actor.clips[clipName]);
     next.reset();
     const playback=actor.animationChoices?animationPlayback(name):'loop';
-    if(playback==='once'||playback==='hold' || actor.animationChoices && name==='Jump_Idle' && clipName!=='Jump_Idle') {
+    if(name==='Melee_2H_Attack_Spin'||playback==='once'||playback==='hold' || actor.animationChoices && name==='Jump_Idle' && clipName!=='Jump_Idle') {
       next.setLoop(THREE.LoopOnce,1);next.clampWhenFinished=true;
     } else {
       next.setLoop(THREE.LoopRepeat,Infinity);next.clampWhenFinished=false;
     }
     const dodge=name.startsWith('Dodge_');
     const fade=(dodge || actor.name?.startsWith('Dodge_')) ? .055 : .18;
-    next.setEffectiveTimeScale(dodge?actor.clips[clipName].duration/.19:actor.animationChoices && name==='Running_A'?runAnimationRate:1);
+    next.setEffectiveTimeScale(name==='Melee_2H_Attack_Spin'?actor.clips[clipName].duration/1.05:dodge?actor.clips[clipName].duration/.19:actor.animationChoices && name==='Running_A'?runAnimationRate:1);
     next.fadeIn(fade).play();
     if(actor.action) actor.action.fadeOut(fade);
     actor.action=next; actor.name=name;actor.clipName=clipName;
@@ -308,6 +429,8 @@ function talkToVillager() {
   talkingNpc=npc;keys.clear();touchControls.reset();releaseMouse();
   $('villager-name').textContent=npc.def.name;
   $('villager-role').textContent=npc.def.role;
+  $('villager-trade').hidden=!['merchant','trader'].includes(npc.def.id);
+  $('villager-trade').textContent='Trade 4 stone + 3 timber for a lockpick';
   villagerText=nextVillagerLine(npc);
   villagerShown=0;$('villager-line').textContent='';
   $('villager-close').classList.remove('ready');
@@ -333,8 +456,16 @@ function advanceVillager(){
   if(villagerShown<villagerText.length)finishVillagerText();
   else $('villager-dialog').close();
 }
+$('villager-trade').onclick=()=>{
+ if(!talkingNpc||!['merchant','trader'].includes(talkingNpc.def.id))return;
+ const traded=inventory.tradeLockpick();
+ $('villager-trade').textContent=traded?'Lockpick received. Trade again':'Need 4 stone, 3 timber and inventory space.';
+ toast(traded?'Traded for a lockpick.':'Need 4 stone, 3 timber and inventory space.');
+ save(true);
+};
 $('villager-close').onclick=advanceVillager;
 $('villager-dialog').addEventListener('keydown',e=>{
+  if(e.target===$('villager-trade')&&e.code!=='KeyE')return;
   if(['Space','Enter','KeyE'].includes(e.code)){
     e.preventDefault();e.stopPropagation();if(!e.repeat)advanceVillager();
   }
@@ -353,25 +484,8 @@ function preparePlayerPose() {
   player.position.copy(position);
   player.updateMatrixWorld(true);
 }
-function wardLine() {
-  const vertices=[], indices=[];
-  for(let i=0;i<=480;i++){
-    const a=i/480*Math.PI*2;
-    const ux=Math.cos(a), uz=Math.sin(a);
-    const r=77+3*Math.sin(a*5)+2*Math.cos(a*9)+13;
-    for(const d of [-.08,.08]) {
-      const x=ux*(r+d)*1.05,z=-5+uz*(r+d);
-      vertices.push(x,height(x,z)+.32,z);
-    }
-    if(i<480){const k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2);}
-  }
-  const g=new THREE.BufferGeometry();g.setIndex(indices);
-  g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
-  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x9ee5d8,transparent:true,opacity:.38,side:THREE.DoubleSide,depthWrite:false}));
-  scene.add(m);wardObject=m;
-}
 function spawnHostile(x,z,model,elite=null,region=regionAt(x,z),adminSpawn=false) {
-  if(!region || !canMove(x,z) || (!adminSpawn && (gameSafe(x,z) || regionAt(x,z)!==region ||
+  if(!region || !canMove(x,z) || (!activeInstance && gameSafe(x,z)) || (!adminSpawn && (gameSafe(x,z) || regionAt(x,z)!==region ||
     Math.hypot(x-position.x,z-position.z)<20)) ||
     (!activeInstance&&hostiles.some(h=>Math.hypot(h.root.position.x-x,h.root.position.z-z)<2.4)))return false;
   const stats=elite||commonModels[model],asset=elite?.asset||encounterAssets[model];
@@ -392,7 +506,7 @@ function spawnHostile(x,z,model,elite=null,region=regionAt(x,z),adminSpawn=false
   const fill=new THREE.Mesh(healthBarGeometry,healthBarFill);fill.scale.set(elite?1.88:.94,elite?.1:.065,1);fill.position.z=.01;
   bar.add(back,fill);bar.visible=false;scene.add(bar);
   hostiles.push({actor,root,bar,fill,health:stats.hp,maxHealth:stats.hp,damage:stats.damage,
-    speed:stats.speed,elite:elite?.id,region,announced:false,origin:new THREE.Vector2(x,z),
+    speed:stats.speed,hitRadius:hostileRadius(stats.height),hitHeight:stats.height,elite:elite?.id,region,announced:false,origin:new THREE.Vector2(x,z),
     adminSpawn,alert:adminSpawn?9:0,wardWait:0,phase:rand()*6.28});
   return true;
 }
@@ -469,29 +583,69 @@ let respawnTimer=0;
 function canPatrol(x,z) {
   return canMove(x,z) && !gameSafe(x,z);
 }
+let trapCooldown=0;
+function updateDungeonTraps(dt){
+ trapCooldown=Math.max(0,trapCooldown-dt);
+ if(trapCooldown||position.y>.35||!activeInstance?.layout?.traps)return;
+ if(activeInstance.layout.traps.some(t=>Math.hypot(position.x-t.x,position.z-t.z)<t.radius)){
+  health=Math.max(0,health-8);trapCooldown=1.5;spellBurst(position,0xe36c42);
+ }
+}
 function updateHostiles(dt) {
   const playerSafe=gameSafe(position.x,position.z);
   for(let i=hostiles.length-1;i>=0;i--){
     const h=hostiles[i], p=h.root.position;
     h.slowTime=Math.max(0,(h.slowTime||0)-dt);
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
-    if(!playerSafe && distance<29)h.alert=9;
+    if(!playerSafe && distance<(h.jailExit?12:29))h.alert=9;
     if(!playerSafe) {
       h.wardWait=0;
       h.alert=Math.max(0,h.alert-dt);
     }
     let moving=false;
-    if(h.stun>0) {
+    if(h.instanceEnemy==='guardian'){
+      h.stun=0;
+      h.bossTimer=(h.bossTimer||0)+dt;
+      if(distance<5.2&&!h.bossWindup&&h.bossTimer>=3.2){
+       h.bossWindup=1.05;h.bossTimer=0;
+       if(!h.bossRing){
+        const ring=new THREE.Mesh(new THREE.RingGeometry(4.5,4.7,48),
+         new THREE.MeshBasicMaterial({color:0xff7048,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}));
+        ring.rotation.x=-Math.PI/2;ring.position.y=.045;h.root.add(ring);h.bossRing=ring;
+       }
+      }
+      if(h.bossRing)h.bossRing.visible=!!h.bossWindup;
+      if(h.bossWindup){
+       h.bossWindup-=dt;
+       if(h.bossWindup<=0){
+        h.bossWindup=0;h.stun=0;
+        if(distance<4.7&&damageCooldown<=0){
+         if(barrierTime>0){barrierTime=0;spellBurst(position,0x93d9ff);}
+         else health=Math.max(0,health-Math.max(1,(h.damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));
+         damageCooldown=.85;lastCombat=performance.now();
+        }
+        spellBurst(h.root.position,0xff7048);
+       }
+      }
+    }
+    if(h.bossWindup) {
+      // Hold position while the ground attack is telegraphed.
+    } else if(h.stun>0 && h.instanceEnemy!=='guardian') {
       h.stun=Math.max(0,h.stun-dt);
-    } else if(h.alert>0 && distance>(playerSafe ? .05 : 1.5)) {
-      const dx=(position.x-p.x)/distance,dz=(position.z-p.z)/distance;
+    } else if(h.alert>0 && distance>(playerSafe ? .05 : h.instanceEnemy==='guardian'?1.5+(h.hitRadius||.7)*.4:1.5)) {
+      const target=jailPursuitTarget(h.jailExit,p,position);
+      const targetDistance=Math.hypot(target.x-p.x,target.z-p.z);
+      const dx=targetDistance?(target.x-p.x)/targetDistance:0,dz=targetDistance?(target.z-p.z)/targetDistance:0;
       const speed=h.speed*(h.slowTime>0?.5:1);
-      const nx=p.x+dx*dt*speed,nz=p.z+dz*dt*speed;
+      const step=Math.min(targetDistance,dt*speed);
+      const nx=p.x+dx*step,nz=p.z+dz*step;
       const oldX=p.x,oldZ=p.z;
-      if(canMove(nx,p.z))p.x=nx;
-      if(canMove(p.x,nz))p.z=nz;
+      if(canPatrol(nx,p.z))p.x=nx;
+      if(canPatrol(p.x,nz))p.z=nz;
       moving=p.x!==oldX || p.z!==oldZ;
       h.root.rotation.y=Math.atan2(dx,dz);
+    } else if(h.jailExit) {
+      // Prisoners wait in their cells until someone approaches.
     } else {
       const t=performance.now()*.00035+h.phase;
       const x=h.origin.x+Math.sin(t)*2,z=h.origin.y+Math.cos(t)*2;
@@ -500,8 +654,8 @@ function updateHostiles(dt) {
         const step=Math.min(d,dt*1.6);
         const nx=p.x+(x-p.x)/d*step,nz=p.z+(z-p.z)/d*step;
         const oldX=p.x,oldZ=p.z;
-        if(h.adminSpawn?canMove(nx,p.z):canPatrol(nx,p.z))p.x=nx;
-        if(h.adminSpawn?canMove(p.x,nz):canPatrol(p.x,nz))p.z=nz;
+        if(canPatrol(nx,p.z))p.x=nx;
+        if(canPatrol(p.x,nz))p.z=nz;
         moving=p.x!==oldX || p.z!==oldZ;
         if(moving)h.root.rotation.y=Math.atan2(p.x-oldX,p.z-oldZ);
       }
@@ -509,12 +663,12 @@ function updateHostiles(dt) {
     for(const other of hostiles) {
       if(other===h)continue;
       const dx=p.x-other.root.position.x,dz=p.z-other.root.position.z;
-      const d=Math.hypot(dx,dz),spacing=h.elite||other.elite?1.9:1.35;
+      const d=Math.hypot(dx,dz),spacing=(h.hitRadius||.7)+(other.hitRadius||.7)+.12;
       if(d>=spacing)continue;
       const ux=d>.001?dx/d:Math.cos(h.phase),uz=d>.001?dz/d:Math.sin(h.phase);
       const step=Math.min((spacing-d)*.5,dt*2);
-      if(canMove(p.x+ux*step,p.z))p.x+=ux*step;
-      if(canMove(p.x,p.z+uz*step))p.z+=uz*step;
+      if(canPatrol(p.x+ux*step,p.z))p.x+=ux*step;
+      if(canPatrol(p.x,p.z+uz*step))p.z+=uz*step;
     }
     if(gameSafe(p.x,p.z)) {
       dissolve(h);removeHostile(h);hostiles.splice(i,1);
@@ -522,13 +676,14 @@ function updateHostiles(dt) {
       continue;
     }
     p.y=groundY(p.x,p.z);
+    if(h.keyBearer&&distance<14&&!h.announced){h.announced=true;toast('Key bearer nearby.');}
     h.bar.visible=(h.health<h.maxHealth || !!h.elite) && distance<40;
     if(h.elite && distance<18 && !h.announced) {
       h.announced=true;
       const elite=regions[h.region].elites.find(e=>e.id===h.elite);
       if(elite||h.label)toast(h.label||elite.label);
     }
-    h.bar.position.set(p.x,p.y+(h.elite?3.9:2.15),p.z);h.bar.quaternion.copy(camera.quaternion);
+    h.bar.position.set(p.x,p.y+(h.instanceEnemy==='guardian'?h.hitHeight+.35:h.elite?3.9:2.15),p.z);h.bar.quaternion.copy(camera.quaternion);
     const fraction=h.health/h.maxHealth,half=h.elite?.94:.47;
     h.fill.scale.x=half*2*fraction;
     h.fill.position.x=-half+half*fraction;
@@ -538,7 +693,7 @@ function updateHostiles(dt) {
       } else health=Math.max(0,health-Math.max(1,(h.damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));
       lastCombat=performance.now();damageCooldown=.85;
     }
-    if(!h.instanceEnemy?.startsWith('mimic-'))animateActor(h.actor,moving?'Walking_A':'Idle',dt);
+    if(!h.instanceEnemy?.startsWith('mimic-'))animateActor(h.actor,h.bossWindup?'Melee_2H_Attack_Spin':moving?'Walking_A':'Idle',dt);
   }
   for(let i=effects.length-1;i>=0;i--){
     const e=effects[i];e.life-=dt*1.3;
@@ -569,11 +724,11 @@ function updateHostiles(dt) {
   }
   eliteTimer+=dt;
   if(eliteTimer>=2){eliteTimer=0;spawnElites();}
-  if(isNight() && !wasNight && region==='skeletons')spawnPack(region);
+  
   wasNight=isNight();
 }
 function groundY(x,z) {
-  if(activeInstance)return 0;
+  if(activeInstance)return dungeonGroundHeight(activeInstance.layout,activeInstance.stairs,x,z);
   const y=surfaceHeight(x,z);
   return lakeRadius(x,z)<1.08?Math.max(y,1.4/2.1):y;
 }
@@ -583,30 +738,54 @@ function canMove(x,z) {
 }
 function dropItem(stack,x=position.x-Math.sin(yaw)*1.5,z=position.z-Math.cos(yaw)*1.5,armed=false) {
   if(!itemInfo(stack.id) || !Number.isFinite(x) || !Number.isFinite(z))return;
+  if(dungeonWeapons[stack.id]){
+    const holder=new THREE.Group();holder.position.set(x,groundY(x,z)+.85,z);scene.add(holder);
+    const drop={stack:{...stack},x,z,sprite:holder,armed,phase:rand()*Math.PI*2};
+    droppedItems.push(drop);
+    loadWeapon(stack.id).then(model=>{
+      if(!holder.parent)return;
+      const pivot=new THREE.Group(),obj=weaponObject(model,1.5);
+      pivot.add(obj);pivot.rotation.z=-.55;holder.add(pivot);
+    }).catch(e=>console.warn('Weapon drop failed',e));
+    return;
+  }
   if(!dropMaterials.has(stack.id)) {
     const texture=new THREE.TextureLoader().load(itemIcon(stack.id));
     texture.magFilter=THREE.NearestFilter;texture.colorSpace=THREE.SRGBColorSpace;
     dropMaterials.set(stack.id,new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
   }
   const sprite=new THREE.Sprite(dropMaterials.get(stack.id));
-  sprite.scale.set(.72,.72,1);sprite.position.set(x,groundY(x,z)+.6,z);scene.add(sprite);
+  sprite.scale.set(.9,.9,1);sprite.position.set(x,groundY(x,z)+.6,z);scene.add(sprite);
   droppedItems.push({stack:{...stack},x,z,sprite,armed,phase:rand()*Math.PI*2});
 }
 function applyEquipment(root) {
   if(!root)return;
-  setHeldModel(root,inventory.state.heldModel||'');
+  setHeldModel(root,inventory.state.selected===-1?dungeonWeapons[inventory.state.combat?.id]?.model||'':'');
   root.traverse(o=>{
     if(o.userData.cosmeticHidden){o.visible=false;return;}
     if(o.name==='Mage_Hat')o.visible=!!inventory.state.gear.head;
     if(o.name==='Mage_Cape')o.visible=!!inventory.state.gear.chest;
-    if(o.name==='Spellbook')o.visible=!!inventory.state.gear.offhand;
+    if(o.name==='Spellbook')o.visible=inventory.state.gear.offhand?.id==='book';
     if(['Spellbook_open','1H_Wand','2H_Staff'].includes(o.name))o.visible=false;
   });
 }
 const inventory=new Inventory({onChange:()=>{
-  applyEquipment(playerActor?.root);applyEquipment(inventory.preview?.model);save();
+  health=Math.min(health,maxPlayerHealth());applyEquipment(playerActor?.root);applyEquipment(inventory.preview?.model);save();
 },onDrop:stack=>dropItem(stack)});
 let playerAssets;
+let memorialRevision=0;
+async function updateMemorial(appearance){
+  if(!world||!playerAssets||!appearance)return;
+  const revision=++memorialRevision;
+  try {
+    await ensureCharacterSkin(playerAssets,appearance);
+    if(revision!==memorialRevision)return;
+    const actor=character(composeAppearance(playerAssets,appearance),1.8);
+    actor.animationChoices=appearance.animations;
+    animateActor(actor,'Idle',.8);
+    world.setMemorialFigure(actor.root);
+  } catch(error){console.warn('Could not update memorial appearance.',error);}
+}
 function makePlayerActor(appearance) {
   const actor=character(composeAppearance(playerAssets,appearance),1.8);
   actor.animationChoices=appearance.animations;
@@ -628,7 +807,8 @@ const customizer=createCustomizer({
 function updateDrops() {
   for(let i=droppedItems.length-1;i>=0;i--) {
     const d=droppedItems[i],distance=Math.hypot(position.x-d.x,position.z-d.z);
-    d.sprite.position.set(d.x,groundY(d.x,d.z)+.6+Math.sin(performance.now()*.003+d.phase)*.1,d.z);
+    d.sprite.position.set(d.x,groundY(d.x,d.z)+(dungeonWeapons[d.stack.id]?.85:.6)+Math.sin(performance.now()*.003+d.phase)*.1,d.z);
+    if(dungeonWeapons[d.stack.id])d.sprite.rotation.y=performance.now()*.0006+d.phase;
     if(distance>2.7)d.armed=true;
     if(d.armed && distance<1 && inventory.canAdd(d.stack) && inventory.add(d.stack)) {
       scene.remove(d.sprite);droppedItems.splice(i,1);save();
@@ -690,7 +870,7 @@ function updatePlayer(dt) {
   animateActor(playerActor,dashing?dashClip:attackTime>0?'Melee_Attack':casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
   dashEffects.update(dt,position,dashX,dashZ,dashing);
   player.visible=!firstPerson;
-  if(!activeInstance&&!admin.flight&&grounded&&!entry&&performance.now()>exitGrace){const e=WORLD_ENTRANCES.find(e=>e.kind==='dungeon'&&Math.hypot(e.entry.x-position.x,e.entry.z-position.z)<e.triggerRadius&&!remainingTime(localWorld.dungeons[e.id]));if(e)enterEntrance(e);}
+
   if(activeInstance)return;
   const safe=gameSafe(position.x,position.z);
   if(safe!==updatePlayer.lastSafe){
@@ -721,6 +901,7 @@ function updateCamera(dt) {
       tmp.x+=rightX;tmp.z+=rightZ;
       target.x+=rightX;target.z+=rightZ;
     }
+    if(activeInstance?.entrance.kind==='dungeon')tmp.y=Math.min(tmp.y,DUNGEON_WALL_HEIGHT-.8);
     if(activeInstance){const end=tmp.clone(),start=position.clone();start.y+=1.6;for(let i=1;i<=20;i++){const v=start.clone().lerp(end,i/20);if(!activeInstance.view.cameraClear(v.x,v.z)){tmp.copy(start).lerp(end,Math.max(0,(i-1)/20));break;}}}
     tmp.y=Math.max(tmp.y,groundY(tmp.x,tmp.z)+.6);
     if(entry || locked)camera.position.copy(tmp);
@@ -768,7 +949,7 @@ const spellEffects=createSpellEffects(scene,{groundY,canMove,getHostiles:()=>hos
     const i=hostiles.indexOf(h);if(i<0)return;
     hitHostile(h,damage);
   },
-  heal(amount){health=Math.min(100,health+amount);}
+  heal(amount){health=Math.min(maxPlayerHealth(),health+amount*(activeInstance?.layout&&inCombat()?.5:1));}
 });
 spellEffects.setPlayerGetter(()=>position);
 const barrierMesh=new THREE.Mesh(
@@ -797,6 +978,7 @@ function pulse() {
     const dx=h.root.position.x-position.x,dz=h.root.position.z-position.z,d=Math.hypot(dx,dz);
     if(d<9) {
       if(!hitHostile(h,25))continue;
+      if(h.instanceEnemy==='guardian')continue;
       h.stun=.38;h.alert=0;
       const ux=d>.01?dx/d:-Math.sin(yaw),uz=d>.01?dz/d:-Math.cos(yaw);
       const p=h.root.position;
@@ -834,9 +1016,16 @@ function getBlinkAim() {
   }
   return {direction:aimDirection.copy(aimRay.ray.direction),distance:blinkDistance};
 }
+// Use the camera ray directly so aiming at the sky can move Blink upward.
+function getBlinkTravelDirection(){
+  if(firstPerson)return aimDirection.set(-Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
+  camera.updateMatrixWorld();
+  aimRay.setFromCamera(mouseLocked || touchControls.aimLocked ? new THREE.Vector2(0,0) : cursorAim,camera);
+  return aimDirection.copy(aimRay.ray.direction);
+}
 function castSpell(name) {
   if(!playing || paused || deathTime!==null || castTime>0 || cooldowns[name]>0 || !Object.hasOwn(spellCosts,name))return;
-  if(name==='heal' && health>=100){toast('Health is already full.');return;}
+  if(name==='heal' && health>=maxPlayerHealth()){toast('Health is already full.');return;}
   if(mana<spellCosts[name]){toast('Not enough mana.');return;}
   mana-=spellCosts[name];castTime=name==='blink' ? .3 : .65;
   cooldowns[name]=spellCooldowns[name];
@@ -851,25 +1040,25 @@ function castSpell(name) {
   if(name==='grove'||name==='ward')spellEffects.zone(name,position);
   if(name==='pulse')pulse();
   if(name==='heal') {
-    health=Math.min(100,health+30);spellBurst(position,0x8fffa8);
+    health=Math.min(maxPlayerHealth(),health+(activeInstance?.layout&&inCombat()?15:30));spellBurst(position,0x8fffa8);
   }
   if(name==='blink') {
     spellBurst(position,0xa9a5ff);
-    const aim=getBlinkAim();
-    if(aim) {
-      const distance=Math.min(blinkDistance,aim.distance);
-      const steps=Math.max(1,Math.ceil(distance/.25)),step=distance/steps;
-      let altitude=position.y;
-      for(let i=0;i<steps;i++) {
-        const x=position.x+aim.direction.x*step,z=position.z+aim.direction.z*step;
-        const y=altitude+aim.direction.y*step;
-        if(!canMove(x,z) || y<groundY(x,z)-.1)break;
-        position.x=x;position.z=z;altitude=y;
+    const direction=getBlinkTravelDirection();
+    {
+      const landing=findBlinkLanding(position,direction,blinkDistance,{
+        groundAt:(x,z)=>basinRadius(x,z)<worldLimit||activeInstance?groundY(x,z):NaN,
+        surfaceAt:(x,z,ceiling)=>activeInstance?-Infinity:world.objectSurfaceAt(x,z,ceiling),
+        clearAt:(x,z,y)=>activeInstance?y>=0&&y+1.8<=(activeInstance.entrance.kind==='dungeon'?DUNGEON_WALL_HEIGHT:3.15)&&activeInstance.view.walkable(x,z):world.isClearAtHeight(x,z,y)
+      });
+      if(landing){
+        position.set(landing.x,landing.y,landing.z);
+        const floor=Math.max(groundY(position.x,position.z),activeInstance?-Infinity:
+          world.objectSurfaceAt(position.x,position.z,position.y+.025));
+        jumpY=Math.max(0,position.y-groundY(position.x,position.z));
+        grounded=position.y<=floor+.025;vertical=0;
+        player.position.copy(position);spellBurst(position,0xa9a5ff);
       }
-      position.y=Math.max(groundY(position.x,position.z),altitude);
-      jumpY=position.y-groundY(position.x,position.z);
-      grounded=jumpY<.01;vertical=0;
-      player.position.copy(position);spellBurst(position,0xa9a5ff);
     }
   }
   if(name==='barrier') {barrierTime=8;spellBurst(position,0x83ceff);}
@@ -917,7 +1106,7 @@ function save(force=false) {
   const slot=slots.find(s=>s.id===activeSlot);if(!slot)return;
   slot.appearance=customizer.appearance;
   checkpoint={x:position.x,z:position.z,y:grounded&&!admin.flight?position.y:undefined,lastSafe:positionRecovery.snapshot(),yaw,facing:player?.rotation.y,facingTarget,dayPhase,lootedCaches:[...lootedCaches],instance:activeInstance?{entranceId:activeInstance.entrance.id,floor:activeInstance.floor,generation:activeInstance.generation}:null};stashCellDrops();persistWorld();
-  slot.journey={health,mana,equippedSpells:[...equippedSpells],inventory:inventory.state};
+  slot.journey={health,mana,equippedSpells:[...equippedSpells],inventory:inventory.state,harvested:[...harvested]};
   slot.updatedAt=Date.now();
   if(!writeSlots(localStorage,slots))toast('Could not save your journey.');
 }
@@ -940,6 +1129,7 @@ function restore(s) {
     mana=Number.isFinite(s.mana)?Math.max(0,Math.min(100,s.mana)):100;
     equippedSpells=normalizeSpellLoadout(s.equippedSpells);renderSpellLoadout();
     inventory.restore(s.inventory);
+    health=Number.isFinite(s.health)?Math.max(1,Math.min(maxPlayerHealth(),s.health)):100;
     if(Array.isArray(s.lootedCaches))for(const id of s.lootedCaches)
       if(campCaches.some(c=>c.id===id))lootedCaches.add(id);
     if(Array.isArray(s.drops))for(const d of s.drops) {
@@ -960,8 +1150,31 @@ function resetJourney() {
   barrierTime=lanternTime=castTime=0;deathTime=null;castHeldKey=null;
   jumpY=vertical=0;grounded=true;dashTime=0;dashEffects.clear();player.position.copy(position);save();
 }
+let pauseCharacterRevision=0,pauseCharacterBusy=false;
+function refreshPauseCharacter(){
+  const slot=slots.find(s=>s.id===activeSlot),revision=++pauseCharacterRevision;
+  $('pause-character-name').textContent=slot?.name||'';
+  $('pause-character-class').textContent=slot?.appearance.classId||'';
+  const img=$('pause-character-image');img.hidden=true;
+  const disabled=pauseCharacterBusy||switchLocked()||slots.length<2;
+  $('pause-character-prev').disabled=disabled;$('pause-character-next').disabled=disabled;
+  if(slot)customizer.thumbnail(slot.appearance).then(url=>{
+    if(revision===pauseCharacterRevision&&url){img.src=url;img.hidden=false;}
+  }).catch(()=>{});
+}
+async function browsePauseCharacter(delta){
+  if(pauseCharacterBusy||switchLocked()||slots.length<2)return;
+  const next=adjacentSlot(slots,activeSlot,delta);
+  pauseCharacterBusy=true;refreshPauseCharacter();
+  $('pause-character-status').textContent='Loading…';
+  try{await activateSlot(next.id,{stayPaused:true});$('pause-character-status').textContent='';}
+  catch(error){$('pause-character-status').textContent=error.message;}
+  finally{pauseCharacterBusy=false;refreshPauseCharacter();}
+}
+$('pause-character-prev').onclick=()=>browsePauseCharacter(-1);
+$('pause-character-next').onclick=()=>browsePauseCharacter(1);
 function showPauseMain() {
-  $('pause-main').hidden=false;$('settings-panel').hidden=true;
+  $('pause-main').hidden=false;$('settings-panel').hidden=true;$('pause-character').hidden=false;refreshPauseCharacter();
   $('pause-screen').setAttribute('aria-labelledby','pause-title');$('pause-screen').focus();
 }
 function pause() {
@@ -976,16 +1189,17 @@ function pause() {
   $('pause-screen').hidden=false;showPauseMain();
 }
 function resume() {
-  if(!paused)return;
+  if(!paused||pauseCharacterBusy)return;
   paused=false;$('pause-screen').hidden=true;$('hud').hidden=false;
   if(firstPerson)requestMouse();
 }
 function isSupportedPosition(x,z,y) {
-  if(activeInstance)return canMove(x,z)&&Math.abs(y)<.04;
+  if(activeInstance)return canMove(x,z)&&Math.abs(y-groundY(x,z))<.04;
   const support=Math.max(groundY(x,z),world.objectSurfaceAt(x,z,y+.025));
   return Math.abs(y-support)<.04&&world.isClearAtHeight(x,z,y);
 }
 function quitToMenu() {
+  if(pauseCharacterBusy)return;
   if(!canMove(position.x,position.z)&&!isSupportedPosition(position.x,position.z,position.y))recoverStuckPosition(false);
   save();paused=false;playing=false;keys.clear();admin.flight=false;admin.frozen=false;admin.fog=true;
   jumpY=vertical=0;grounded=true;position.y=groundY(position.x,position.z);
@@ -1048,7 +1262,7 @@ let titleSettingsOpen=false;
 function openSettings(fromTitle=false) {
   titleSettingsOpen=fromTitle;
   if(fromTitle)$('menu').inert=true;
-  $('pause-main').hidden=true;$('settings-panel').hidden=false;
+  $('pause-main').hidden=true;$('settings-panel').hidden=false;$('pause-character').hidden=true;
   $('pause-screen').hidden=false;
   $('pause-screen').setAttribute('aria-labelledby','settings-title');
   showSettingsPage();
@@ -1094,7 +1308,7 @@ function closeInventory() {
   if(playing && !paused)$('hud').hidden=false;
   if(firstPerson)requestMouse();
 }
-async function activateSlot(id) {
+async function activateSlot(id,{stayPaused=false}={}) {
   const slot=slots.find(s=>s.id===id);if(!slot)throw Error('Save not found');
   const switching=!!activeSlot||playing;await ensureCharacterSkin(playerAssets,slot.appearance);
   if(switchLocked())throw Error('Cannot switch characters while in combat with another player.');
@@ -1109,11 +1323,15 @@ async function activateSlot(id) {
       }
       if(checkpoint&&!activeInstance)swapDrops();else if(initial.drops&&!activeInstance)stashCellDrops();
     }
+    harvested=new Set(Array.isArray(personal.harvested)?personal.harvested.filter(id=>typeof id==='string'):[]);showResources();resourceHold=null;
     health=Number.isFinite(personal.health)?Math.max(1,personal.health):100;mana=Number.isFinite(personal.mana)?Math.max(0,personal.mana):100;
     equippedSpells=normalizeSpellLoadout(personal.equippedSpells);renderSpellLoadout();inventory.reset();if(personal.inventory)inventory.restore(personal.inventory);
+    health=Math.min(maxPlayerHealth(),health);
+    updateMemorial(slot.appearance);
+    try{localStorage.setItem('vaelwyn-memorial-appearance',JSON.stringify(slot.appearance));}catch{}
     customizer.setAppearance(slot.appearance);player.remove(playerActor.root);playerActor=makePlayerActor(slot.appearance);player.add(playerActor.root);applyEquipment(playerActor.root);preparePlayerPose();inventory.replacePreview(playerActor);player.position.copy(position);
   } finally {switchingSave=false;}
-  save(true);if(playing)resume();else beginEntry();
+  save(true);if(stayPaused)return;if(playing)resume();else beginEntry();
 }
 function editSlot(id) {
   if(switchLocked()){toast('Cannot switch characters during combat.');return;}
@@ -1150,7 +1368,7 @@ const saveSelector=createSaveSelector({
   }
 });
 $('play').addEventListener('click',()=>saveSelector.show());
-$('switch-character').addEventListener('click',()=>{if(switchLocked()){toast('Cannot switch characters while in combat with another player.');return;}save(true);saveSelector.show();});
+
 $('shard-menu').addEventListener('click',()=>$('shard-dialog').showModal());
 $('shard-close').addEventListener('click',()=>$('shard-dialog').close());
 for(const [id,fn] of [['shard-create',()=>setShard(true)],['shard-join',()=>setShard(false)],['shard-leave',leaveShard]])$(id).addEventListener('click',async()=>{const buttons=$('shard-dialog').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);try{await fn();}catch(e){$('shard-info').textContent=e.message;}finally{buttons.forEach(b=>b.disabled=false);}});
@@ -1281,6 +1499,7 @@ $('admin-time').oninput=e=>runAdmin('time '+e.target.value);
 $('admin-spawn').onclick=()=>runAdmin('spawn '+$('admin-entity').value+' '+$('admin-count').value);
 $('admin-command-form').onsubmit=e=>{e.preventDefault();runAdmin($('admin-command').value);$('admin-command').select();};
 document.addEventListener('keydown',e=>{
+  if(saveSelector.open)return;
   if(titleSettingsOpen) {
     if(e.code==='Escape' && !e.repeat){e.preventDefault();closeSettings();}
     return;
@@ -1320,7 +1539,6 @@ document.addEventListener('keydown',e=>{
   if(e.code==='KeyG' && !inventory.open) {
     e.preventDefault();if(!e.repeat)grimoire.show();return;
   }
-  if($('held-picker').open)return;
   if(inventory.open) {
     if(['KeyE','Escape','KeyQ'].includes(e.code)) {
       e.preventDefault();if(e.repeat)return;
@@ -1442,14 +1660,20 @@ function attackTarget() {
   camera.updateMatrixWorld();
   aimRay.setFromCamera(mouseLocked || touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
   const forward=aimRay.ray.direction;
+  const weapon=dungeonWeapons[inventory.state.combat?.id];
+  if(weapon?.attack==='bow'||weapon?.attack==='staff'){
+    attackCooldown=weapon.attack==='bow'?.65:.85;attackTime=.38;
+    spellEffects.weaponShot(weapon.attack,position,forward,weapon.damage);
+    return;
+  }
   const horizontal=Math.hypot(forward.x,forward.z)||1;
   const centred=mouseLocked || touchControls.aimLocked || cursorAim.lengthSq()<.12;
   let nearest=null,best=Infinity;
   for(const h of hostiles) {
     const p=h.root.position,dx=p.x-position.x,dz=p.z-position.z,distance=Math.hypot(dx,dz);
-    if(distance>3.2 || Math.abs(p.y-position.y)>2.4)continue;
-    tmp.copy(p);tmp.y+=h.elite?1.5:.85;
-    const aimed=aimRay.ray.distanceToPoint(tmp)<(h.elite?1.7:1.2) &&
+    if(distance>2.2+(h.hitRadius||.7) || Math.abs(p.y-position.y)>2.4)continue;
+    tmp.copy(p);tmp.y+=(h.hitHeight||1.7)*.5;
+    const aimed=aimRay.ray.distanceToPoint(tmp)<(h.hitRadius||.7)+.2 &&
       tmp.clone().sub(aimRay.ray.origin).dot(forward)>0;
     const facing=distance<.1?1:(dx*forward.x+dz*forward.z)/(distance*horizontal);
     if(!aimed && !(centred && facing>.35))continue;
@@ -1459,14 +1683,18 @@ function attackTarget() {
   attackCooldown=.45;attackTime=.38;
   if(!nearest)return;
   nearest.stun=.25;
-  if(!hitHostile(nearest,20)) {
+  if(!hitHostile(nearest,weapon?.damage||20)) {
     toast('Hostile defeated.');
   } else spellBurst(nearest.root.position,0xf5c181);
 }
+window.addEventListener('mouseup',e=>{if(e.button===2)resourceHold=null;});
+window.addEventListener('blur',()=>resourceHold=null);
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 renderer.domElement.addEventListener('mousedown',e=>{
   if(e.button===2 && !touchControls.enabled) {
     e.preventDefault();if(!mouseLocked)updateCursorAim(e);
+    const r=canWorldAction()&&nearbyResource();
+    if(r){resourceHold={id:r.id,elapsed:0};return;}
     interactWorld();
   } else if(e.button===0 && mouseLocked && !touchControls.enabled)attackWorld();
 });
@@ -1485,6 +1713,9 @@ renderer.domElement.addEventListener('pointerdown',e=>{
   if(!playing || paused || inventory.open || grimoire.open || admin.open || mouseLocked || firstPerson && !touchControls.enabled)return;
   if(e.pointerType==='touch') {
     e.preventDefault();
+    updateCursorAim(e);
+    const resource=canWorldAction()&&nearbyResource();
+    if(resource)resourceHold={id:resource.id,elapsed:0,pointerId:e.pointerId};
     const touch={startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false,held:false,holdTimer:null};
     touchLooks.set(e.pointerId,touch);
     if(touchLooks.size>1){
@@ -1494,6 +1725,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{
       touch.holdTimer=setTimeout(()=>{
         if(touchLooks.get(e.pointerId)!==touch || touch.moved || touchLooks.size!==1)return;
         touch.held=true;
+        if(resource)return;
         updateCursorAim({clientX:touch.x,clientY:touch.y});
         interactWorld();
       },400);
@@ -1525,7 +1757,7 @@ renderer.domElement.addEventListener('pointermove',e=>{
       }
       return;
     }
-    if(Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)>9){touch.moved=true;cancelTouchHold(touch);}
+    if(Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)>9){touch.moved=true;cancelTouchHold(touch);if(resourceHold?.pointerId===e.pointerId)resourceHold=null;}
     if(touch.moved)look((e.clientX-touch.x)*1.7,(e.clientY-touch.y)*1.7);
     touch.x=e.clientX;touch.y=e.clientY;return;
   }
@@ -1542,6 +1774,7 @@ document.addEventListener('mousemove',e=>{
 for(const event of ['pointerup','pointercancel','lostpointercapture']) {
   renderer.domElement.addEventListener(event,e=>{
     const touch=touchLooks.get(e.pointerId);
+    if(resourceHold?.pointerId===e.pointerId)resourceHold=null;
     if(touch) {
       cancelTouchHold(touch);touchLooks.delete(e.pointerId);
       // A remaining finger can look immediately, but cannot cast on release.
@@ -1606,7 +1839,8 @@ document.addEventListener('visibilitychange',()=>fpsCounter.reset());
 function frame() {
   fpsCounter.tick(performance.now());
   syncMouseMode();
-  updateCellStatus();if(paused)$('switch-character').disabled=switchLocked();
+  updateCellStatus();
+  if(paused&&!pauseCharacterBusy){const disabled=switchLocked()||slots.length<2;$('pause-character-prev').disabled=disabled;$('pause-character-next').disabled=disabled;}
   requestAnimationFrame(frame);
   if(!ready)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
@@ -1631,18 +1865,19 @@ function frame() {
       deathTime+=dt;
       if(deathTime>=duration+1.25){if(activeInstance)leaveCell();resetJourney();toast('Returned to Hollowmere.');}
     } else {
-      updatePlayer(dt);updateHostiles(dt);updatePulse(dt);updateDrops();if(!activeInstance)updateVillageNpcs(dt);
-      mana=Math.min(100,mana+dt*(9+inventory.stats().regen));
-      if(gameSafe(position.x,position.z))health=Math.min(100,health+dt*8);
+      updatePlayer(dt);updateStairTraversal();updateHarvest(dt);updateDungeonTraps(dt);updateHostiles(dt);updatePulse(dt);updateDrops();if(!activeInstance)updateVillageNpcs(dt);
+      const bossFight=activeInstance?.layout&&hostiles.some(h=>h.instanceEnemy==='guardian'&&h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<20);
+      mana=Math.min(100,mana+dt*(bossFight?3:9+inventory.stats().regen));
+      if(gameSafe(position.x,position.z))health=Math.min(maxPlayerHealth(),health+dt*8);
       if(health<=0){deathTime=0;castHeldKey=null;keys.clear();dashEffects.clear();}
     }
-    $('health-value').textContent=Math.ceil(health);$('health-fill').style.width=health+'%';
+    $('health-value').textContent=Math.ceil(health);$('health-fill').style.width=health/maxPlayerHealth()*100+'%';
     $('mana-value').textContent=Math.floor(mana);$('mana-fill').style.width=mana+'%';
     for(const button of spellButtons) {
       const name=button.dataset.spell;
       button.classList.toggle('on-cooldown',cooldowns[name]>0);
       button.style.setProperty('--cooldown',Math.max(0,cooldowns[name]||0)/(spellCooldowns[name]||1)*100+'%');
-      button.disabled=mana<spellCosts[name] || (name==='heal' && health>=100);
+      button.disabled=mana<spellCosts[name] || (name==='heal' && health>=maxPlayerHealth());
       button.classList.toggle('active',(name==='barrier' && barrierTime>0)||(name==='lantern' && lanternTime>0));
     }
     saveTimer+=dt;
@@ -1663,8 +1898,12 @@ function frame() {
   // Keep the ground-level far plane tight while allowing aerial views across the world.
   const far=activeInstance?125:admin.fog?THREE.MathUtils.lerp(720,2200,THREE.MathUtils.smoothstep(camera.position.y,65,250)):2200;
   if(Math.abs(camera.far-far)>20){camera.far=far;camera.updateProjectionMatrix();}
-  scene.fog.density=activeInstance?.009:admin.fog?THREE.MathUtils.lerp(.0026,.00055,THREE.MathUtils.smoothstep(camera.position.y,65,250)):0;
+  scene.fog.density=activeInstance?(activeInstance.entrance.kind==='dungeon'?DUNGEON_FOG_DENSITY:.009):admin.fog?THREE.MathUtils.lerp(.0026,.00055,THREE.MathUtils.smoothstep(camera.position.y,65,250)):0;
   if(!activeInstance){updateSky(focus);world?.updateGrass(clock.elapsedTime,camera.position);}
+  activeInstance?.view.updateLighting?.(position,clock.elapsedTime);
+  // Three.js frustum-culls each spatial batch. Portal visibility additionally
+  // skips dungeon sections hidden behind solid walls.
+  activeInstance?.view.updateVisibility?.(camera);
   renderer.render(scene,camera);
 }
 async function init() {
@@ -1679,16 +1918,18 @@ async function init() {
         Promise.all(headFiles.map(name=>loader.loadAsync(headPath(name)))),
         loader.loadAsync(assetRoot+'characters/legacy-spooktober/Jack.glb'),
         loader.loadAsync(assetRoot+'characters/legacy-spooktober/Witch.glb'),
-        loadGoblinAssets([])
+        loadGoblinAssets([]),
+        loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Skeleton_Golem.glb'),
+        loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Skeleton_Warrior.glb'),
+        Promise.all(['Minion','Rogue','Mage'].map(name=>loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Skeleton_'+name+'.glb')))
       ]),
       Promise.all([
-        loader.loadAsync(import.meta.env.BASE_URL+'assets/characters/Skeleton_Minion.glb'),
         ...outfits.map(({id})=>loader.loadAsync(outfitPath(id))),
         makeWorld(scene)
       ])
     ]);
-    const [animationAssets,headAssets,legacyJack,legacyWitch,goblins]=extras;
-    world=result[result.length-1];skeletonAsset=result[0];
+    const [animationAssets,headAssets,legacyJack,legacyWitch,goblins,skeletonGolem,skeletonWarrior,skeletonVariants]=extras;
+    world=result[result.length-1];
     const clips=[],seen=new Set();
     for(const set of animationAssets)for(const clip of set.animations) {
       if(clip.name==='T-Pose'||seen.has(clip.name))continue;
@@ -1707,17 +1948,23 @@ async function init() {
     playerAssets={legacyHeads:Object.fromEntries(headFiles.map((name,i)=>[name,headAssets[i]])),
       LegacyJack:legacyJack,LegacyWitch:legacyWitch};
     outfits.forEach(({id},i)=>{
-      const asset=result[i+1];
+      const asset=result[i];
       asset.animations=clips;
       playerAssets[id]=asset;
     });
     Object.assign(encounterAssets,{
-      goblin:{...goblins.goblin,animations:clips},goblinChief:{...goblins.goblinChief,animations:clips},skeleton:skeletonAsset,boneRogue:playerAssets.Bone_Rogue,boneMage:playerAssets.Bone_Mage,
+      skeletonGolem:{...skeletonGolem,animations:clips},skeletonWarrior:{...skeletonWarrior,animations:clips},
+      goblin:{...goblins.goblin,animations:clips},goblinChief:{...goblins.goblinChief,animations:clips},skeleton:{...skeletonVariants[0],animations:clips},boneRogue:{...skeletonVariants[1],animations:clips},boneMage:{...skeletonVariants[2],animations:clips},
       boneWarrior:playerAssets.Bone_Warrior,rogue:playerAssets.Rogue,knight:playerAssets.Knight,mage:playerAssets.Mage
     });
     campEffects=createCampEffects(world.group,groundY);
-    addDungeonEntrances(world.group,WORLD_ENTRANCES.filter(e=>e.kind==='dungeon'),groundY).catch(console.error);
-    villageNpcs=await createVillageNpcs({scene,loadModel,makeCharacter:(asset,h)=>character({...asset,animations:clips},h),ground:groundY});
+    // Only the wilderness entrances are visible. Hollowmere keeps its house doors.
+    await addDungeonEntrances(world.group,WORLD_ENTRANCES.filter(e=>e.kind==='dungeon'&&isPublicEntrance(e)),groundY);
+    villageNpcs=await createVillageNpcs({scene,loadModel,makeCharacter:(asset,h)=>character({...asset,animations:clips},h),
+      makeCustomCharacter:async appearance=>{
+        await ensureCharacterSkin(playerAssets,appearance);
+        const actor=character(composeAppearance(playerAssets,appearance),1.8);actor.animationChoices=appearance.animations;return actor;
+      },ground:groundY});
     const appearance=customizer.appearance;
     await ensureCharacterSkin(playerAssets,appearance);
     playerActor=makePlayerActor(appearance);player=new THREE.Group();
@@ -1726,10 +1973,13 @@ async function init() {
     player.rotation.y=facingTarget;
     applyEquipment(playerActor.root);
     preparePlayerPose();
-    wardLine();drawMapBase();drawMap();
+    drawMapBase();drawMap();
     // Shader compilation must not hold the loading screen indefinitely on WebKit.
     player.visible=false;
     customizer.init(playerAssets);
+    let memorialAppearance=slots[0]?.appearance;
+    try{memorialAppearance=JSON.parse(localStorage.getItem('vaelwyn-memorial-appearance'))||memorialAppearance;}catch{}
+    if(memorialAppearance)await updateMemorial(memorialAppearance);
     ready=true;$('play').disabled=false;setLabel($('play'),'Play');
     loadingScreen.complete();
   } catch(error) {

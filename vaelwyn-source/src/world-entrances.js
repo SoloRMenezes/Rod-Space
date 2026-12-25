@@ -20,12 +20,12 @@ function houseEntrance(h,i){
  const outside=coord(...d.exit),exit={...outside,y:hollowmereHeight(outside.x,outside.z),yaw:h.rotation+Math.PI};
  return {id:'hollowmere-door-'+String(i+1).padStart(2,'0'),interiorId:'hollowmere-'+h.key+'-'+String(i+1).padStart(2,'0'),
   kind:'house',name:names[h.key]||'Hollowmere House '+String(i+1).padStart(2,'0'),
-  entry,exit,reach:h.key==='market'?4.1:3.3,claimable:h.key.startsWith('home'),style:h.key,
+  entry,exit,doorYaw:h.rotation,reach:h.key==='market'?2.4:2,claimable:h.key.startsWith('home'),style:h.key,
   interiorSpawn:{x:0,y:0,z:2.5,yaw:0}};
 }
 function dungeon(id,name,type,x,z,yaw,difficulty,floors,cooldownMinutes){
  const y=hollowmereHeight(x,z);
- return {id,interiorId:id,kind:'dungeon',name,type,difficulty,floors,cooldownMinutes,reach:3.4,triggerRadius:1.25,
+ return {id,interiorId:id,kind:'dungeon',public:true,name,type,difficulty,floors,cooldownMinutes,reach:3.4,triggerRadius:1.25,
   entry:{x,y:y+1,z},exit:{x:x+Math.sin(yaw)*3,y,z:z+Math.cos(yaw)*3,yaw:yaw+Math.PI},
   yaw,interiorSpawn:{x:0,y:0,z:0,yaw:Math.PI}};
 }
@@ -34,8 +34,23 @@ function dungeon(id,name,type,x,z,yaw,difficulty,floors,cooldownMinutes){
 // safe outdoor return point; interiorSpawn is in the isolated cell's coordinates.
 export const WORLD_ENTRANCES=[
  ...hollowmereHomes.flatMap((h,i)=>doors[h.key]?[houseEntrance(h,i)]:[]),
- dungeon('crypt-of-embers','Crypt of Embers','stairs',-6,-37,0,'easy',2,30),
- dungeon('mossdeep-cavern','Mossdeep Cavern','cave',-32,32,Math.PI/2,'normal',3,90),
- dungeon('veilgate-vault','Veilgate Vault','portal',39,32,Math.PI,'hard',4,240)
+ dungeon('crypt-of-embers','Crypt of Embers','stairs',110,-560,Math.PI,'easy',2,30),
+ dungeon('mossdeep-cavern','Mossdeep Cavern','cave',-560,-100,0,'normal',3,90),
+ dungeon('veilgate-vault','Veilgate Vault','portal',560,100,0,'hard',4,240),
+ dungeon('wraithroot-hollow','Wraithroot Hollow','stairs',-100,560,0,'normal',3,90)
 ];
 export const entranceById=id=>WORLD_ENTRANCES.find(e=>e.id===id||e.interiorId===id);
+
+// House doors can only be used from the exterior side of the door plane.
+export function canUseEntrance(e,p) {
+ const dx=p.x-e.entry.x,dz=p.z-e.entry.z;
+ if(!isPublicEntrance(e))return false;
+ if(Math.hypot(dx,dz)>e.reach||Math.abs(p.y-e.entry.y)>=3)return false;
+ if(e.kind!=='house')return true;
+ const forward=dx*Math.sin(e.doorYaw)+dz*Math.cos(e.doorYaw);
+ const lateral=dx*Math.cos(e.doorYaw)-dz*Math.sin(e.doorYaw);
+ return forward>=-.12&&Math.abs(lateral)<=.85;
+}
+
+// Dungeon IDs remain stable when their entrances move outside Hollowmere.
+export const isPublicEntrance=e=>e.kind!=='dungeon'||e.public===true;

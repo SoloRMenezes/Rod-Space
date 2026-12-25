@@ -1,3 +1,4 @@
+import {projectileHitsHostile} from './hostile-collision.js';
 import * as THREE from 'three';
 import { createBinbunSpells } from './binbun-spells.js';
 
@@ -52,8 +53,22 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
     } else m.scale.setScalar(.8);
     effects.push({type:id,m,dir,life:id==='fireball'?1.1:1.3,age:0});return true;
   }
+  function weaponShot(kind,p,direction,damage){
+    const dir=direction.clone().normalize(),m=new THREE.Group();
+    if(kind==='bow'){
+      const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.75,6),new THREE.MeshStandardMaterial({color:0xb28051}));
+      const tip=new THREE.Mesh(new THREE.ConeGeometry(.075,.2,5),new THREE.MeshStandardMaterial({color:0xbacbd4}));
+      tip.position.y=.43;m.add(shaft,tip);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
+    }else{
+      const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.15,1),new THREE.MeshBasicMaterial({color:0x9fe5ff}));
+      m.add(core);
+    }
+    m.position.copy(p);m.position.y+=1.15;m.position.addScaledVector(dir,.65);scene.add(m);
+    effects.push({type:'weapon',kind,m,dir,damage,life:1.05,age:0});
+  }
   function binImpact(p,fire){
-    const m=binbun.impact(fire);m.userData.binbun=true;add(m);m.position.copy(p);
+    const m=binbun.impact(fire);m.userData.binbun=true;m.name=fire?'fireball-blast':'frost-shatter';add(m);m.position.copy(p);
     effects.push({type:'binimpact',m,life:fire?.48:.42,max:fire?.48:.42});
   }
   function wind(p,direction){
@@ -99,6 +114,16 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
         const t=1-Math.max(0,e.life)/e.max;
         animateSprite(e.m,t);e.m.material.opacity=1-t*.6;
         e.m.scale.setScalar(e.size*(.75+t*.5));
+      } else if(e.type==='weapon'){
+        const travel=Math.min(dt,Math.max(0,e.life+dt))*(e.kind==='bow'?30:22);
+        const steps=Math.max(1,Math.ceil(travel/.25));
+        for(let i=0;i<steps;i++){
+          e.m.position.addScaledVector(e.dir,travel/steps);
+          const p=e.m.position;
+          if(!canMove(p.x,p.z)||p.y<=groundY(p.x,p.z)+.1){e.life=0;break;}
+          const target=getHostiles().find(h=>projectileHitsHostile(p,h));
+          if(target){hit(target,e.damage);if(e.kind==='staff')burst(p,0x9fe5ff,1.2);e.life=0;break;}
+        }
       } else {
         const speed=e.type==='fireball'?22:30;
         const travel=Math.min(dt,Math.max(0,e.life+dt))*speed;
@@ -110,8 +135,7 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
           blocked=!canMove(p.x,p.z)||p.y<=groundY(p.x,p.z)+.1;
           if(blocked)break;
           target=getHostiles().find(h=>{
-            const q=h.root.position;
-            return Math.hypot(q.x-p.x,q.z-p.z)<1.05&&p.y>q.y-.1&&p.y<q.y+2.3;
+            return projectileHitsHostile(p,h);
           });
           if(target)break;
         }
@@ -131,7 +155,7 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
           e.life=0;
         } else if(e.life<=0){
           // A spent projectile extinguishes without dealing splash damage.
-          if(e.type==='fireball')binImpact(e.m.position.clone(),true);
+          if(e.type==='fireball') {const puff=e.m.position.clone();visual('smoke-bomb-puff',puff,1.3,.55);}
         }
       }
       if(e.life<=0){dispose(e.m);effects.splice(i,1);}
@@ -151,6 +175,6 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
     const q=p.clone();q.y+=1;
     visual(art,q,id==='pulse'||id==='grove'||id==='ward'?3.2:1.8,.65);
   }
-  return {projectile,wind,zone,inside,update,castVisual,setPlayerGetter(fn){getPlayer=fn;},
+  return {projectile,weaponShot,wind,zone,inside,update,castVisual,setPlayerGetter(fn){getPlayer=fn;},
     clear(){for(const e of effects)dispose(e.m);effects.length=0;for(const z of zones){dispose(z.m);dispose(z.ticks);}zones.length=0;},dispose(){for(const t of textures.values())t.dispose();binbun.dispose();}};
 }

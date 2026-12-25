@@ -1,0 +1,26 @@
+import {JAIL_PRESET} from './dungeon-jail.js';
+
+export function selectRoomPreset(library,room,index){
+ if(!room||index===0||room.kind==='trap'||room.kind==='boss')return null;
+ if(room.presetId===JAIL_PRESET)return library.presets.find(p=>p.id===JAIL_PRESET)||null;
+ const choices=library.presets.filter(p=>p.enabled&&p.kinds.includes(room.kind)&&(room.size!==undefined||(p.size||5)===5));
+ if(!choices.length)return null;
+ return choices[Math.abs(index+Math.round(room.x*3+room.z*7))%choices.length];
+}
+
+export function applyRoomSizes(rooms,tiles,library,tile){
+ for(const [index,room] of rooms.entries()){
+  room.size=5;
+  const preset=selectRoomPreset(library,room,index);
+  if(preset?.id===JAIL_PRESET){
+   room.size=9;
+   const x=Math.round(room.x/tile),z=Math.round(room.z/tile);
+   for(let dx=-4;dx<=4;dx++)for(let dz=-4;dz<=4;dz++)tiles.add((x+dx)+','+(z+dz));
+   continue;
+  }
+  if(preset?.size!==7)continue;
+  room.size=7;
+  const x=Math.round(room.x/tile),z=Math.round(room.z/tile);
+  for(let dx=-3;dx<=3;dx++)for(let dz=-3;dz<=3;dz++)tiles.add((x+dx)+','+(z+dz));
+ }
+}

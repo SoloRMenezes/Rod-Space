@@ -37,7 +37,7 @@ export const villagers=[
     lines:['The morning loaves are fresh from the oven.','I start kneading long before sunrise.','Nothing beats warm bread after a long walk.']},
   {id:'weaver',model:'Cleric',name:'Elin',role:'Weaver',at:[-8,-19],to:[-6,-20],facing:0,
     lines:['I am weaving a new cloak for the winter.','The blue thread comes out of the dye pot so bright.','I can mend a sleeve in no time, given the right thread.']},
-  {id:'carpenter',model:'Engineer',name:'Hugh',role:'Carpenter',at:[-19,13],to:[-18,16],facing:1,
+  {id:'carpenter',model:'Engineer',name:'Hugh',role:'Carpenter',at:[-21,18],to:[-20,20],facing:1,
     lines:['These roof beams will last a good long while.','I am cutting timber for a new doorway.','Measure twice. Timber is too precious to waste.']},
   {id:'fisher',model:'Ranger',name:'Nessa',role:'Fisher',at:[9,17],to:[10,19],facing:0,
     lines:['The lake is quiet this morning.','I keep my nets mended for the next catch.','The fish bite best just before dawn.']},
@@ -110,15 +110,15 @@ export function fitVillageRoutes(definitions=villagers,homes=hollowmereHomes) {
     return def;
   });
 }
-export async function createVillageNpcs({scene,loadModel,makeCharacter,ground}) {
+export async function createVillageNpcs({scene,loadModel,makeCharacter,makeCustomCharacter,ground}) {
   const models=[...new Set(villagers.map(v=>v.model))];
   const loaded=await Promise.all(models.map(async model=>[model,await loadModel(model)]));
   const assets=Object.fromEntries(loaded);
-  return fitVillageRoutes(villagers).map(def=>{
-    const actor=makeCharacter(assets[def.model],1.8);
+  return Promise.all(fitVillageRoutes(villagers).map(async def=>{
+    const actor=def.appearance&&makeCustomCharacter?await makeCustomCharacter(def.appearance):makeCharacter(assets[def.model],1.8);
     const root=actor.root;
     root.position.set(def.at[0],ground(...def.at),def.at[1]);root.rotation.y=def.facing;
     scene.add(root);
     return {def,root,actor};
-  });
+  }));
 }

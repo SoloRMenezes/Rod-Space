@@ -24,3 +24,11 @@ test('separate saves retain independent appearances and journeys',()=>{
 test('storage failures are reported',()=>{
   assert.equal(writeSlots({setItem(){throw Error('quota');}},[]),false);
 });
+test('pause character arrows wrap in both directions',async()=>{
+ const {adjacentSlot}=await import('../src/save-slots.js');
+ const slots=[{id:'a'},{id:'b'},{id:'c'}];
+ assert.equal(adjacentSlot(slots,'a',-1).id,'c');
+ assert.equal(adjacentSlot(slots,'c',1).id,'a');
+ assert.equal(adjacentSlot(slots,'b',1).id,'c');
+ assert.equal(adjacentSlot([],'a',1),null);
+});

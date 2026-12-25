@@ -28,3 +28,10 @@ export function writeSlots(storage,slots) {
 export function makeSlot(name,appearance,id) {
   return {id,name:name.trim().slice(0,40)||appearance.classId,appearance:withAppearanceDefaults(appearance),journey:null,updatedAt:Date.now()};
 }
+
+export function adjacentSlot(slots,id,delta) {
+ if(!slots.length)return null;
+ const index=slots.findIndex(s=>s.id===id);
+ if(index<0)return slots[0];
+ return slots[(index+delta+slots.length)%slots.length];
+}
