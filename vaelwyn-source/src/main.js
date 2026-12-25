@@ -319,7 +319,7 @@ function interactCell(){if(cellBusy||!playing||paused||entry||inventory.open||gr
   const a=activeInstance,g=a.layout.gates.find(g=>g.id===t.id);
   const keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,g.keyGroup||g.id);
   const key=inventory.findItem(g.lock+'Key',keyId);
-  if(!key&&(g.keyGroup||!inventory.findItem('lockpick'))){toast(g.keyGroup?(g.treasureDoor?'Find the treasure room key.':'Find the key in the entrance chamber.'):'Find the matching key in the previous room or bring a lockpick.');return true;}
+  if(!key&&(g.keyGroup||!inventory.findItem('lockpick'))){toast(g.keyGroup?(g.treasureDoor?'Find the treasure room key.':g.jailDoor?'Find the key in a cell.':'Find the key in the entrance chamber.'):'Find the matching key in the previous room or bring a lockpick.');return true;}
   const result=await instanceMutation('unlock',{gateId:g.id,method:key?'key':'lockpick',keyId:key?keyId:undefined});
   if(result.encounterOpened){sceneInstanceEnemies();toast('Skeletons! Clear the chamber.');}
   if(!result.already){
@@ -336,7 +336,7 @@ function interactCell(){if(cellBusy||!playing||paused||entry||inventory.open||gr
   const result=await instanceMutation('takeKey',{keyId:t.id});
   for(const item of result.keys||[])inventory.add(item);
   const d=localWorld.dungeons[a.entrance.id];a.view.updateChests(floorState(d,a.floor));
-  toast(t.keyGroup?'Treasure room key collected.':'Entrance key collected.');save(true);
+  toast(t.label+' collected.');save(true);
  }
  else if(t.type==='chest'){const d=localWorld.dungeons[activeInstance.entrance.id],f=floorState(d,activeInstance.floor),status=chestState(f,t.id).status;if(status==='looted'){toast('Chest already looted.');return true;}
  if(status!=='mimic'&&!(status==='sealed'&&t.mimic)&&!inventory.canAdd(t.loot)){toast('Inventory full.');return true;}
@@ -380,10 +380,10 @@ function updateCellStatus(){
    if(t?.type==='lock'){
     const g=a.layout.gates.find(g=>g.id===t.id),keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,g.keyGroup||g.id);
     const hasKey=inventory.findItem(g.lock+'Key',keyId);
-    const hint=hasKey?'Use key':g.keyGroup?(g.treasureDoor?'Find treasure room key':'Find the entrance key'):inventory.findItem('lockpick')?(g.lock==='gold'?'Pick breaks':'Use lockpick'):'Key or lockpick needed';
+    const hint=hasKey?'Use key':g.keyGroup?(g.treasureDoor?'Find treasure room key':g.jailDoor?'Find the cell key':'Find the entrance key'):inventory.findItem('lockpick')?(g.lock==='gold'?'Pick breaks':'Use lockpick'):'Key or lockpick needed';
     prompt.textContent=(touchControls.enabled?'Tap':'Right click')+' · '+t.label+' · '+hint;prompt.hidden=false;
    }
-   if(t?.type==='takeKey'){prompt.textContent=(touchControls.enabled?'Tap':'Right click')+' · Pick up '+(t.keyGroup?'treasure room key':'entrance key');prompt.hidden=false;}
+   if(t?.type==='takeKey'){prompt.textContent=(touchControls.enabled?'Tap':'Right click')+' · Pick up '+(t.label||'key');prompt.hidden=false;}
   }
  }
 }

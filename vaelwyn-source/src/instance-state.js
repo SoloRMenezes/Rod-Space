@@ -5,7 +5,7 @@ import { entranceById } from './world-entrances.js';
 import roomLibrary from './dungeon-room-presets.json' with {type:'json'};
 import {applyRoomSizes,selectRoomPreset} from './dungeon-room-layout.js';
 import {addDungeonCaches} from './dungeon-caches.js';
-import {chooseJailRoom,jailEnemies,jailWorldPose} from './dungeon-jail.js';
+import {chooseJailRoom,jailEnemies,jailWorldPose,jailKeyPosition} from './dungeon-jail.js';
 import {chooseTreasureRoom,treasureEntrance,treasureGalleryHeight} from './dungeon-treasure-room.js';
 
 export const INSTANCE_VERSION=1, TILE=2.6;
@@ -162,7 +162,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   }
   if(r===jail){
    const preset=roomLibrary.presets.find(p=>p.id===r.presetId);
-   enemies.push(...jailEnemies(r,preset.skeletonCells,hpScale));
+   enemies.push(...jailEnemies(r,preset.skeletonCells,hpScale,version>=16));
    continue;
   }
   if(r!==bossRoom&&(!wide||r.kind==='combat')){
@@ -183,8 +183,23 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   }
  }
 
+ // The jail's far door needs the key hidden in a cell. The entrance stays open.
+ const jailPickup=[];
+ if(version>=16&&jail){
+  const onward=edges.find(e=>e[0]===jail.id);
+  if(onward){
+   const next=rooms.find(r=>r.id===onward[1]),dx=Math.sign(next.gx-jail.gx),dz=Math.sign(next.gz-jail.gz);
+   const id='jail-key-'+jail.id;
+   gates.push({id:onward.join('-'),x:(jail.x+next.x)/2,z:(jail.z+next.z)/2,
+    axis:dx?'x':'z',room:jail.id,lock:'gold',keyGroup:id,jailDoor:true});
+   const preset=roomLibrary.presets.find(p=>p.id==='numbered-room-7');
+   jailPickup.push({id,...jailKeyPosition(jail,preset.skeletonCells,
+    cell=>hash(seed+':'+floor+':jail-key:'+cell)),y:.08,label:'Cell key'});
+  }
+ }
  // Locked doors have a key bearer on the accessible side of the door.
  if(version>=6)for(const g of gates){
+  if(g.keyGroup)continue;
   const roll=hash(seed+':'+floor+':'+g.id+':lock');
   if(roll%100>=60)continue;
   g.lock=roll%10<5?'bronze':roll%10<8?'silver':'gold';
@@ -244,6 +259,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
    room:parent.id,lock:'gold',keyGroup:id,treasureDoor:true,...(version>=12?{encounterRoom:room.id}:{})});
   pickupKeys.push({id,x:parent.x+1.6,z:parent.z-1.6,y:.08,label:'Treasure room key'});
  }
+ pickupKeys.push(...jailPickup);
  // The entrance key opens every passage out of the first chamber.
  const entryKey=version>=8?{id:'entry',x:-3.8,z:-3.8,y:-ENTRY_HEIGHT+.12}:null;
  if(entryKey)for(const e of edges.filter(e=>e.includes('room-0'))){
@@ -266,7 +282,7 @@ export function floorComplete(layout,f){
  return layout.enemies.filter(e=>e.boss||e.encounter&&f.encounters?.[e.encounter]).every(e=>enemyHP(f,e)<=0);
 }
 export function remainingTime(d,now=Date.now()){return Math.max(0,(d?.cooldownUntil||0)-now);}
-function newDungeon(world,e,generation){return {generation,layoutVersion:15,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
+function newDungeon(world,e,generation){return {generation,layoutVersion:16,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
 export function applyInstanceAction(world,action,actor,now=Date.now()){
  const e=entranceById(action.entranceId);if(!e)throw Error('Unknown entrance.');
  if(e.kind==='house'){

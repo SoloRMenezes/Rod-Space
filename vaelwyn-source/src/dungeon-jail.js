@@ -25,8 +25,8 @@ export function jailWorldPose(room, point) {
   angle:(point.angle||0)+a};
 }
 
-export function jailEnemies(room, cells, hpScale) {
- return cells.flatMap(cell => (cell.spawns||[]).map((spawn,i) => {
+export function jailEnemies(room, cells, hpScale, onePerCell=false) {
+ return cells.flatMap(cell => (onePerCell?(cell.spawns||[]).slice(0,1):(cell.spawns||[])).map((spawn,i) => {
   const pos=jailWorldPose(room,spawn);
   const inside=jailWorldPose(room,{x:cell.side*5.2,z:cell.z});
   const outside=jailWorldPose(room,{x:cell.side*2.6,z:cell.z});
@@ -45,4 +45,10 @@ export function jailPursuitTarget(exit, position, player) {
  if (along(position,outside)<=.5 || along(player,outside)>1.3) return player;
  const lateral=Math.abs((position.x-inside.x)*side.z-(position.z-inside.z)*side.x);
  return lateral>.55 && along(position,inside)>.25 ? inside : outside;
+}
+
+// A physical key rests inside one cell, away from its bed and prisoner.
+export function jailKeyPosition(room,cells,rank) {
+ const cell=cells.reduce((a,b)=>rank(a.id)<rank(b.id)?a:b);
+ return jailWorldPose(room,{x:cell.side*6.6,z:cell.z+.95});
 }
