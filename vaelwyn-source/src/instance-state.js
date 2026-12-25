@@ -87,6 +87,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  const treasure=version>=10?chooseTreasureRoom(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':treasure:'+id)):null;
  if(treasure)for(let i=gates.length-1;i>=0;i--)if(gates[i].id===treasure.edge.join('-'))gates.splice(i,1);
  const upper=version>=11?chooseUpperChamber(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':upper:'+id)):null;
+ if(version>=13)bossRoom.presetId='numbered-room-2';
  if(version>=7)applyRoomSizes(rooms,tiles,roomLibrary,TILE);
  const hpScale=(difficulty==='easy'?1:difficulty==='normal'?1.25:1.6)+(floor-1)*.12;
  for(const r of rooms.slice(1)){
@@ -125,7 +126,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
     enemies.push({id:r.id+'-mob-'+i,model:scout?'goblin':model,x:r.x+(i-1)*(wide?2.5:1.7),z:r.z-(version>=4?0:1.6),hp:Math.round(75*hpScale),damage:Math.round(9*hpScale),height:1.65,speed:2.8});
    }
   }
-  if((r===bossRoom&&(!modern||!final))||r.kind==='treasure'||(r!==bossRoom&&random()<(wide?.35:.64))){
+  if((r===bossRoom&&version<13&&(!modern||!final))||r.kind==='treasure'||(r!==bossRoom&&random()<(wide?.35:.64))){
    const mimic=r!==bossRoom&&random()<.23;
    chests.push({id:r.id+'-chest',x:r.x-2.1,z:r.z+2.0,mimic,loot:{id:r===bossRoom?'runicBlade':modern&&r.kind==='treasure'?weaponIds[Math.floor(random()*(weaponIds.length-1))]:random()<.5?'herb':'stone',count:r===bossRoom||modern&&r.kind==='treasure'?1:4+Math.floor(random()*7)}});
   }
@@ -150,10 +151,27 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   g.keyEnemyId=bearer.id;
   (bearer.keyGates??=[]).push(g.id);
  }
- enemies.push({id:'guardian',model:version>=4?(final?'skeletonGolem':'skeletonWarrior'):(final?'goblinChief':'boneWarrior'),
-  x:bossRoom.x,z:bossRoom.z-1.1,hp:Math.round((version>=4?(final?1100:650):(final?420:250))*hpScale),
+ if(version>=13){
+  const preset=roomLibrary.presets.find(p=>p.id===bossRoom.presetId);
+  const stair=dungeonStairs({tiles:[...tiles],rooms,bossRoom,final:false,raisedEntrance:false}).find(s=>s.id==='descend');
+  const occupied=[];
+  const alternatives=[[-3.4,-3.4],[3.4,-3.4],[-3.4,3.4],[3.4,3.4],[-3.5,0],[3.5,-1.7],[0,3.7],[-2.8,-1.8]];
+  for(const [i,p] of preset.props.filter(p=>p.room2Loot).entries()){
+   const fits=([x,z])=>Math.hypot(x,z+.6)>2.7&&
+    !occupied.some(v=>Math.hypot(x-v[0],z-v[1])<1.6)&&
+    room2StairClear(stair,bossRoom.x+x,bossRoom.z+z,1);
+   const pos=[[p.x,p.z],...alternatives].find(fits)||[p.x,p.z];
+   occupied.push(pos);
+   const loot=[{id:'stone',count:10},{id:'herb',count:6},{id:'stone',count:12},
+    {id:'lockpick',count:1},{id:'runicBlade',count:1},{id:'herb',count:8}][i];
+   chests.push({id:bossRoom.id+'-vault-'+i,x:bossRoom.x+pos[0],z:bossRoom.z+pos[1],
+    angle:p.angle,gold:p.model==='kit_chest_gold',mimic:false,loot});
+  }
+ }
+ enemies.push({id:'guardian',model:version>=13?'skeletonGolem':version>=4?(final?'skeletonGolem':'skeletonWarrior'):(final?'goblinChief':'boneWarrior'),
+  x:bossRoom.x,z:bossRoom.z-(version>=13?.6:1.1),hp:Math.round((version>=13?(final?1100:850):version>=4?(final?1100:650):(final?420:250))*hpScale),
   damage:Math.round((version>=4?(final?30:23):(final?20:15))*hpScale),
-  height:version>=4?(final?5.1:3.8):(final?2.1:3.2),speed:2.35,boss:true,label:final?'Vault Keeper':'Skeleton Golem'});
+  height:version>=13?5.1:version>=4?(final?5.1:3.8):(final?2.1:3.2),speed:2.35,boss:true,label:final?'Vault Keeper':'Skeleton Golem'});
  if(version>=6){
   const eligible=chests.filter(c=>!c.mimic&&['stone','herb'].includes(c.loot.id));
   for(const c of eligible)if(hash(seed+':'+floor+':'+c.id+':pick')%100<30)c.loot={id:'lockpick',count:1};
@@ -201,7 +219,7 @@ export function floorComplete(layout,f){
  return layout.enemies.filter(e=>e.boss||e.encounter&&f.encounters?.[e.encounter]).every(e=>enemyHP(f,e)<=0);
 }
 export function remainingTime(d,now=Date.now()){return Math.max(0,(d?.cooldownUntil||0)-now);}
-function newDungeon(world,e,generation){return {generation,layoutVersion:12,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
+function newDungeon(world,e,generation){return {generation,layoutVersion:13,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
 export function applyInstanceAction(world,action,actor,now=Date.now()){
  const e=entranceById(action.entranceId);if(!e)throw Error('Unknown entrance.');
  if(e.kind==='house'){
@@ -356,6 +374,12 @@ export function dungeonGroundHeight(layout,stairs,x,z){
    height=Math.max(height,(stair.base||0)+3.8*Math.min(1,(along+3.2)/6.4));
  }
  return height;
+}
+export function room2StairClear(stair,x,z,padding=0){
+ if(!stair)return true;
+ const dx=x-stair.x,dz=z-stair.z;
+ const along=dx*stair.dx+dz*stair.dz,across=dx*stair.dz-dz*stair.dx;
+ return along < -3.2-padding || along > stair.landingEnd+padding || Math.abs(across)>1.55+padding;
 }
 // Place exit flights along solid room walls, with a landing at the doorway.
 export function dungeonStairs(layout) {

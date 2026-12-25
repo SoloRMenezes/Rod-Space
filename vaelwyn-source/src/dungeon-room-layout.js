@@ -4,7 +4,8 @@ import {jailWorldPose,JAIL_PRESET} from './dungeon-jail.js';
 import {TREASURE_PRESET,treasureRoomBounds} from './dungeon-treasure-room.js';
 
 export function selectRoomPreset(library,room,index){
- if(!room||index===0||room.kind==='trap'||room.kind==='boss')return null;
+ if(!room||index===0||room.kind==='trap')return null;
+ if(room.kind==='boss')return room.presetId==='numbered-room-2'?library.presets.find(p=>p.id===room.presetId)||null:null;
  if(room.presetId===MINING_PRESET)return library.presets.find(p=>p.id===MINING_PRESET)||null;
  if(room.presetId===UPPER_PRESET)return library.presets.find(p=>p.id===UPPER_PRESET)||null;
  if(room.presetId===JAIL_PRESET)return library.presets.find(p=>p.id===JAIL_PRESET)||null;

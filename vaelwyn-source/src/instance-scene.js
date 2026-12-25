@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {dungeonPropPath} from './kaykit-packs.js';
-import {TILE, ENTRY_HEIGHT, chestState, gateOpen, dungeonStairs, dungeonGroundHeight, dungeonEntryFlights, dungeonEntryTiles} from './instance-state.js';
+import {TILE, ENTRY_HEIGHT, room2StairClear, chestState, gateOpen, dungeonStairs, dungeonGroundHeight, dungeonEntryFlights, dungeonEntryTiles} from './instance-state.js';
 const loader=new GLTFLoader(),cache=new Map();
 const key=(x,z)=>x+','+z;
 const directions=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -57,7 +57,7 @@ export function tileWalkable(tiles,x,z,r=.29){
  return [[0,0],[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]].every(([dx,dz])=>at(x+dx,z+dz));
 }
 export async function createInteriorScene(entrance,layout=null,floorData=null){
- const assets=new Map(await Promise.all([...new Set([...models,...(entrance.kind==='dungeon'?[...dungeonModels,...(layout?.entryKey||layout?.pickupKeys?.length?['kit_key']:[]),...(layout?.rooms||[]).flatMap((r,i)=>selectRoomPreset(roomLibrary,r,i)?.props.map(p=>p.model)||[])]:[])])].map(async n=>[n,await loadInstanceModel(n,entrance.kind==='dungeon')])));
+ const assets=new Map(await Promise.all([...new Set([...models,...(entrance.kind==='dungeon'?[...dungeonModels,...(layout?.entryKey||layout?.pickupKeys?.length?['kit_key']:[]),...(layout?.chests?.some(c=>c.gold)?['kit_chest_gold']:[]),...(layout?.rooms||[]).flatMap((r,i)=>selectRoomPreset(roomLibrary,r,i)?.props.map(p=>p.model)||[])]:[])])].map(async n=>[n,await loadInstanceModel(n,entrance.kind==='dungeon')])));
  const group=new THREE.Group(),floor=new THREE.Group(),props=new THREE.Group(),lights=new THREE.Group();
  group.add(floor,props,lights);const obstacles=[],targets=[],chestMeshes=new Map(),placed=[],gates=[];
  const stairs=layout?dungeonStairs(layout):[],flights=layout?dungeonEntryFlights(layout):[];
@@ -216,6 +216,19 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     torchLighting.flame(x,base+2.48,z-dz*.08,0,-dz);
    }
    const wall=(dx,dz)=>!tiles.has(key(Math.round(r.x/TILE)+dx*(radius+1),Math.round(r.z/TILE)+dz*(radius+1)));
+   if(r===layout.bossRoom&&r.presetId==='numbered-room-2'){
+    const preset=selectRoomPreset(roomLibrary,r,index);
+    for(const p of preset.props){
+     if(p.room2Loot||p.model.startsWith('layout_')||p.model.startsWith('piece_wall_'))continue;
+     const m=roomLibrary.catalog[p.model];if(!m)continue;
+     const x=r.x+p.x,z=r.z+p.z;
+     const descent=stairs.find(s=>s.id==='descend');
+     if(!room2StairClear(descent,x,z,Math.max(m.w,m.d)/2)||
+      layout.chests.some(c=>c.id.startsWith(r.id+'-vault-')&&Math.hypot(c.x-x,c.z-z)<1.3))continue;
+     add(p.model,r.x+p.x,p.y||0,r.z+p.z,m.w,m.h,m.d,p.angle||0,props,!!m.collide);
+    }
+    continue;
+   }
    if(r===layout.bossRoom){
     if(wall(-1,0)){add('banner',r.x-6.12,1,r.z,1.05,2,.18,Math.PI/2);
      add('coinsMedium',r.x-4.7,0,r.z+2.8,1,.4,.85);}
@@ -306,7 +319,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   }
   // Traps remain invisible until a reveal spell is implemented.
   for(const c of layout.chests){
-   const closed=add('chest_common',c.x,0,c.z,1.25,.78,.95),open=add('chest_common_empty',c.x,0,c.z,1.25,.87,.95);
+   const closed=add(c.gold?'kit_chest_gold':'chest_common',c.x,0,c.z,1.25,.78,.95,c.angle||0),open=add('chest_common_empty',c.x,0,c.z,1.25,.87,.95,c.angle||0);
    chestMeshes.set(c.id,{closed,open});targets.push({...c,type:'chest',y:.6,label:'Open chest'});
   }
  }
