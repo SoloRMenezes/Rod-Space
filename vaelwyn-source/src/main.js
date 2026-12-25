@@ -280,7 +280,7 @@ function interactCell(){if(cellBusy||!playing||paused||entry||inventory.open||gr
   const a=activeInstance,g=a.layout.gates.find(g=>g.id===t.id);
   const keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,g.keyGroup||g.id);
   const key=inventory.findItem(g.lock+'Key',keyId);
-  if(!key&&(g.keyGroup||!inventory.findItem('lockpick'))){toast(g.keyGroup?'Find the key in the entrance chamber.':'Find the matching key in the previous room or bring a lockpick.');return true;}
+  if(!key&&(g.keyGroup||!inventory.findItem('lockpick'))){toast(g.keyGroup?(g.treasureDoor?'Find the treasure room key.':'Find the key in the entrance chamber.'):'Find the matching key in the previous room or bring a lockpick.');return true;}
   const result=await instanceMutation('unlock',{gateId:g.id,method:key?'key':'lockpick',keyId:key?keyId:undefined});
   if(!result.already){
    if(key)inventory.remove(key.id,1,keyId);
@@ -290,13 +290,13 @@ function interactCell(){if(cellBusy||!playing||paused||entry||inventory.open||gr
   const d=localWorld.dungeons[a.entrance.id];a.view.updateChests(floorState(d,a.floor));save(true);
  }
  else if(t.type==='takeKey'){
-  const a=activeInstance,keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,'entry');
+  const a=activeInstance,keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,t.keyGroup||'entry');
   const key={id:'goldKey',count:1,keyId};
   if(!inventory.canAdd(key)){toast('Inventory full.');return true;}
   const result=await instanceMutation('takeKey',{keyId:t.id});
   for(const item of result.keys||[])inventory.add(item);
   const d=localWorld.dungeons[a.entrance.id];a.view.updateChests(floorState(d,a.floor));
-  toast('Entrance key collected.');save(true);
+  toast(t.keyGroup?'Treasure room key collected.':'Entrance key collected.');save(true);
  }
  else if(t.type==='chest'){const d=localWorld.dungeons[activeInstance.entrance.id],f=floorState(d,activeInstance.floor),status=chestState(f,t.id).status;if(status==='looted'){toast('Chest already looted.');return true;}
  if(status!=='mimic'&&!(status==='sealed'&&t.mimic)&&!inventory.canAdd(t.loot)){toast('Inventory full.');return true;}
@@ -340,10 +340,10 @@ function updateCellStatus(){
    if(t?.type==='lock'){
     const g=a.layout.gates.find(g=>g.id===t.id),keyId=dungeonKeyId(a.entrance.id,a.generation,a.floor,g.keyGroup||g.id);
     const hasKey=inventory.findItem(g.lock+'Key',keyId);
-    const hint=hasKey?'Use key':g.keyGroup?'Find the entrance key':inventory.findItem('lockpick')?(g.lock==='gold'?'Pick breaks':'Use lockpick'):'Key or lockpick needed';
+    const hint=hasKey?'Use key':g.keyGroup?(g.treasureDoor?'Find treasure room key':'Find the entrance key'):inventory.findItem('lockpick')?(g.lock==='gold'?'Pick breaks':'Use lockpick'):'Key or lockpick needed';
     prompt.textContent=t.label+' · '+hint;prompt.hidden=false;
    }
-   if(t?.type==='takeKey'){prompt.textContent='E · Pick up entrance key';prompt.hidden=false;}
+   if(t?.type==='takeKey'){prompt.textContent='E · Pick up '+(t.keyGroup?'treasure room key':'entrance key');prompt.hidden=false;}
   }
  }
 }

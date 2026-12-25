@@ -20,9 +20,9 @@ test('locked doors have a reachable key bearer in the preceding room',()=>{
  assert.deepEqual([...tiers].sort(),['bronze','gold','silver']);assert.ok(picks>0);
 });
 test('keys drop once and only matching keys open their locks',()=>{
- const w=newWorldState('keys'),e=WORLD_ENTRANCES.find(e=>e.kind==='dungeon'),actor={id:'player'};
+ const w=newWorldState('keys0'),e=WORLD_ENTRANCES.find(e=>e.kind==='dungeon'),actor={id:'player'};
  const d=applyInstanceAction(w,{type:'enter',entranceId:e.id},actor),l=dungeonLayout(e,d,1);
- const g=l.gates.find(g=>g.lock);assert.ok(g);
+ const g=l.gates.find(g=>g.lock&&g.keyEnemyId);assert.ok(g);
  const action={entranceId:e.id,generation:d.generation,floor:1};
  const enemy=l.enemies.find(v=>v.id===g.keyEnemyId);
  const r=applyInstanceAction(w,{...action,type:'damage',enemyId:enemy.id,amount:500},actor);

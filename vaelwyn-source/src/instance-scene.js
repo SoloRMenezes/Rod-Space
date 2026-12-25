@@ -1,6 +1,7 @@
 import roomLibrary from './dungeon-room-presets.json';
 import {selectRoomPreset} from './dungeon-room-layout.js';
 import {JAIL_PRESET,jailWorldPose} from './dungeon-jail.js';
+import {TREASURE_PRESET,treasureRoomBounds} from './dungeon-treasure-room.js';
 import {rockFloorPlacement} from './dungeon-floor.js';
 import {createTorchLighting} from './dungeon-lighting.js';
 import {createDungeonVisibility,dungeonChunkKey} from './dungeon-visibility.js';
@@ -52,11 +53,12 @@ export function tileWalkable(tiles,x,z,r=.29){
  return [[0,0],[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]].every(([dx,dz])=>at(x+dx,z+dz));
 }
 export async function createInteriorScene(entrance,layout=null,floorData=null){
- const assets=new Map(await Promise.all([...new Set([...models,...(entrance.kind==='dungeon'?[...dungeonModels,...(layout?.entryKey?['kit_key']:[]),...(layout?.rooms||[]).flatMap((r,i)=>selectRoomPreset(roomLibrary,r,i)?.props.map(p=>p.model)||[])]:[])])].map(async n=>[n,await loadInstanceModel(n,entrance.kind==='dungeon')])));
+ const assets=new Map(await Promise.all([...new Set([...models,...(entrance.kind==='dungeon'?[...dungeonModels,...(layout?.entryKey||layout?.pickupKeys?.length?['kit_key']:[]),...(layout?.rooms||[]).flatMap((r,i)=>selectRoomPreset(roomLibrary,r,i)?.props.map(p=>p.model)||[])]:[])])].map(async n=>[n,await loadInstanceModel(n,entrance.kind==='dungeon')])));
  const group=new THREE.Group(),floor=new THREE.Group(),props=new THREE.Group(),lights=new THREE.Group();
  group.add(floor,props,lights);const obstacles=[],targets=[],chestMeshes=new Map(),placed=[],gates=[];
  const stairs=layout?dungeonStairs(layout):[],flights=layout?dungeonEntryFlights(layout):[];
  let entryKeyMesh=null,entryKeyTarget=null;
+ const pickupKeyMeshes=[];
  const house=entrance.kind==='house',wide=['tavern','church','market'].includes(entrance.style);
  const radius=wide?2:1,tiles=layout?dungeonEntryTiles(layout):new Set(Array.from({length:(radius*2+1)*3},(_,i)=>key(i%(radius*2+1)-radius,Math.floor(i/(radius*2+1))-1)));
  function add(name,x,y,z,w,h,d,angle=0,parent=props,collide=false){
@@ -89,17 +91,20 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   const entry=!!layout?.raisedEntrance&&Math.abs(x-layout.rooms[0].x)<2.5*TILE&&Math.abs(z-layout.rooms[0].z)<2.5*TILE;
   const base=entry?-ENTRY_HEIGHT:0;
   if(entry)lowWallTiles.add(tile);
-  const room=layout?.rooms.find(r=>Math.abs(x-r.x)<(r.size||5)*TILE/2&&Math.abs(z-r.z)<(r.size||5)*TILE/2);
+  const room=layout?.rooms.find(r=>{
+   const bounds=treasureRoomBounds(r,TILE);
+   return Math.abs(x-r.x)<bounds.x&&Math.abs(z-r.z)<bounds.z;
+  });
   const variation=Math.abs(ix*31+iz*17)%19;
   const preset=room?selectRoomPreset(roomLibrary,room,layout.rooms.indexOf(room)):null;
-  const floorModel=house?'floorDecoration_wood':preset?.floor==='wood'||room?.kind==='treasure'?'floorWood':!room&&variation===0?'floorRocks':'tileBrickA_large';
+  const floorModel=house?'floorDecoration_wood':preset?.floor==='wood'||(!preset&&room?.kind==='treasure')?'floorWood':!room&&variation===0?'floorRocks':'tileBrickA_large';
   if(floorModel==='floorRocks'){
    const placement=rockFloorPlacement(base,TILE,assets.get('floorRocks'),assets.get('tileBrickA_large'));
    batch(floorModel,x,placement.y,z,TILE,placement.height,TILE);
   }else batch(floorModel,x,base-.20,z,TILE,.20,TILE);
   for(const [dx,dz] of directions){
    if(tiles.has(key(ix+dx,iz+dz)))continue;
-   if(room?.presetId===JAIL_PRESET)continue;
+   if(room?.presetId===JAIL_PRESET||room?.presetId===TREASURE_PRESET)continue;
    const door=house&&ix===0&&iz===1&&dz===1;
    const wx=x+dx*TILE/2,wz=z+dz*TILE/2,angle=dx?Math.PI/2:0;
    // Continue masonry beneath the stairwell side walls down to the entrance floor.
@@ -191,7 +196,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
    const half=(r.size||5)*TILE/2,radius=((r.size||5)-1)/2;
    const stair=stairs.find(s=>Math.hypot(s.x-r.x,s.z-r.z)<6);
    for(const dx of [-1,1])for(const dz of [-1,1]){
-    if(r.presetId===JAIL_PRESET)continue;
+    if(r.presetId===JAIL_PRESET||r.presetId===TREASURE_PRESET)continue;
     const x=r.x+dx*(half-1.6),z=r.z+dz*(half-.35);
     const wallX=Math.round(r.x/TILE)+dx*radius,wallZ=Math.round(r.z/TILE)+dz*(radius+1);
     if(tiles.has(key(wallX,wallZ))||stair&&Math.hypot(x-stair.x,z-stair.z)<2.1)continue;
@@ -212,9 +217,12 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     const model=roomLibrary.catalog[p.model];
     if(!model)continue;
     const jail=r.presetId===JAIL_PRESET;
-    if(jail&&p.model==='layout_stone')continue;
-    const pose=jail?jailWorldPose(r,p):{x:r.x+p.x,z:r.z+p.z,angle:p.angle||0};
-    const collide=!p.y&&!p.openPassage&&(p.blocking||(jail&&p.exterior&&!p.wallCorner)||model.collide);
+    const treasure=r.presetId===TREASURE_PRESET;
+    if((jail||treasure)&&p.model==='layout_stone'&&!(treasure&&p.y>0))continue;
+    if(treasure&&((!p.y&&p.z===6.5&&Math.abs(p.x)<3.9)||(p.room8Treasure&&p.model==='reference_chest_open')))continue;
+    const pose=jail||treasure?jailWorldPose(r,p):{x:r.x+p.x,z:r.z+p.z,angle:p.angle||0};
+    const treasureWall=treasure&&!p.y&&['layout_wall','layout_shelves','layout_window','layout_pillar','layout_door'].includes(p.model);
+    const collide=!p.y&&!p.openPassage&&(p.blocking||treasureWall||(jail&&p.exterior&&!p.wallCorner)||model.collide);
     const obj=add(p.model,pose.x,p.y||0,pose.z,model.w,model.h,model.d,pose.angle,props,collide);
     if(p.pitch||p.roll){
      obj.rotation.set(p.pitch||0,pose.angle,p.roll||0);
@@ -226,6 +234,11 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
      }
     }
    }
+  }
+  for(const k of layout.pickupKeys||[]){
+   const mesh=add('kit_key',k.x,k.y,k.z,.62,.28,.12,Math.PI/5);
+   const target={id:k.id,type:'takeKey',x:k.x,z:k.z,y:k.y+.2,label:k.label,keyGroup:k.id,enabled:true};
+   targets.push(target);pickupKeyMeshes.push({mesh,target});
   }
   if(layout.entryKey){
    const k=layout.entryKey;
@@ -265,6 +278,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   }
  }
  function updateChests(f){
+  for(const {mesh,target} of pickupKeyMeshes){mesh.visible=!f.keyOwners?.[target.keyGroup];target.enabled=mesh.visible;}
   if(entryKeyMesh){entryKeyMesh.visible=!f.keyOwners?.entry;entryKeyTarget.enabled=entryKeyMesh.visible;}
   for(const {gate,mesh,lock,target} of gates){
    mesh.visible=!gateOpen(gate,layout,f);

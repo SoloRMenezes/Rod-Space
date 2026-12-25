@@ -10218,7 +10218,7 @@
         "empty"
       ],
       "floor": "stone",
-      "description": "Editable reconstruction of your room 8 reference. Walls and furnishings can be selected individually.",
+      "description": "Editable reconstruction of your room 8 reference. Walls and furnishings can be selected individually. Entrance on the south wall. Its key is placed in the adjoining room during dungeon generation.",
       "enabled": false,
       "props": [
         {
@@ -10885,13 +10885,14 @@
           "angle": 0
         },
         {
-          "model": "layout_wall",
+          "model": "layout_door",
           "x": 0,
           "z": 6.5,
           "angle": 3.141593,
           "wallSide": "south",
           "y": 0,
-          "exterior": true
+          "exterior": true,
+          "room8MainDoor": true
         },
         {
           "model": "layout_wall",

@@ -30,7 +30,7 @@ test('new dungeons have deterministic gates and varied rooms, old runs retain th
  const w=newWorldState('gates'),e=WORLD_ENTRANCES.find(e=>e.kind==='dungeon');
  const d=applyInstanceAction(w,{type:'enter',entranceId:e.id},player);
  const l=dungeonLayout(e,d,1);
- assert.equal(d.layoutVersion,9);assert.ok(l.gates.length>0);
+ assert.equal(d.layoutVersion,10);assert.ok(l.gates.length>0);
  assert.ok(l.rooms.some(r=>r.kind==='combat'));
  assert.deepEqual(l,dungeonLayout(e,d,1));
  const old={seed:d.seed,generation:1};
