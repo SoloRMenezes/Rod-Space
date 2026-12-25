@@ -16285,6 +16285,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "251589bc6a5aa31f7b22e1942e0b888f5ea27d71ac2b32e1c8705402dc68ada6"
       },
       {
+        "path": "vaelwyn-mini/assets/appearance-CfkqAd6d.js",
+        "bytes": 632204,
+        "sha256": "46b40fd200fecf2b70da097154e1a514e4f66af66d94a8de4ea3351d50abce77"
+      },
+      {
         "path": "vaelwyn-mini/assets/appearance-D5C5MFSE.js",
         "bytes": 630236,
         "sha256": "c63b30da93fc3eecc07a03c95d094c74a0a05ffc31f9da32c68a60eb9489187b"
@@ -16543,6 +16548,11 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/game-0zNoxa4-.js",
         "bytes": 300390,
         "sha256": "d722bae5c4e382f05846c13f29c533189edbd4ff8dc3929294d602e8ec1ddf39"
+      },
+      {
+        "path": "vaelwyn-mini/assets/game-2IKrBGcI.js",
+        "bytes": 314514,
+        "sha256": "235832ae0d10767d08d2db086cd7f40affd1e28de757a38cc9412191697e01f8"
       },
       {
         "path": "vaelwyn-mini/assets/game-2MxMOS5P.js",
@@ -17190,6 +17200,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "c026f8f9461c4c9311ffecc3e376d7aa2d5f1025e3efe72744abaa283726c47c"
       },
       {
+        "path": "vaelwyn-mini/assets/studio-Dg7JY076.js",
+        "bytes": 5721,
+        "sha256": "a9eaf2038ad6170615954207eb6167e6844205f9f1dc680fa1e9dbb2ed5f385e"
+      },
+      {
         "path": "vaelwyn-mini/assets/studio-Dx5esm7k.js",
         "bytes": 5726,
         "sha256": "d5c67d19d89debc7fcfdd13dfb2da8818d8cda103901b717a5a42423f94b7342"
@@ -17492,7 +17507,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 21970,
-        "sha256": "a31034472a5ae85c0bd800ce147662b07e9f2719721acb7560e2e6db037f51df"
+        "sha256": "91d0dfae0b511fc8a3f53aa56515cb6b89da998dd3d7d4dfafecfc50511e5f77"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/README.md",
@@ -24465,7 +24480,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 151100306,
-    "version": "9387e9a778516599"
+    "bytes": 152052745,
+    "version": "ac9bf17ff6aa6604"
   }
 };

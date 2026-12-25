@@ -1,5 +1,5 @@
-importScripts('./offline-catalog.js?v=9387e9a778516599');
-const SHELL = 'rod-shell-9dca1b84f964db1a';
+importScripts('./offline-catalog.js?v=ac9bf17ff6aa6604');
+const SHELL = 'rod-shell-556e79a3ff0eb82b';
 const PREFIX = 'rod-game-';
 const BASE = new URL('./', self.location.href);
 const absolute = p => new URL(p, BASE).href;
