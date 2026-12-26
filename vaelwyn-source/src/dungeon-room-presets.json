@@ -19182,7 +19182,7 @@
         "empty"
       ],
       "floor": "wood",
-      "description": "Supply stores with stacked crates, casks, sacks and a central loading aisle.",
+      "description": "A stocked supply room guarded by a Supply Keeper. The gold chest grants each party member one class weapon.",
       "enabled": false,
       "props": [
         {
@@ -20150,6 +20150,14 @@
           "z": 5.8,
           "y": 1.7,
           "angle": 3.14159
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": 0,
+          "y": 0,
+          "z": -4.9,
+          "angle": 0,
+          "supplyRewardChest": true
         }
       ],
       "finished": true,
@@ -20157,7 +20165,16 @@
         "width": 7,
         "depth": 5
       },
-      "wallMode": "authored"
+      "wallMode": "authored",
+      "bossSpawn": {
+        "model": "boneWarrior",
+        "role": "boss",
+        "x": 0,
+        "y": 0,
+        "z": -1.6,
+        "angle": 0,
+        "height": 2.6
+      }
     },
     {
       "id": "shrine",

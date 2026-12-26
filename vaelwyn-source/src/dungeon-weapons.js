@@ -13,6 +13,11 @@ export const dungeonWeapons={
   vaultBlade:{name:'Vault Greatblade',model:'sword_E',damage:46}
 };
 export const weaponIds=Object.keys(dungeonWeapons);
+Object.assign(dungeonWeapons,{
+ supplyMace:{name:'Sanctified Mace',model:'hammer_A',damage:33},
+ supplyDagger:{name:'Shadow Dagger',model:'dagger_B',damage:27},
+ supplyWand:{name:'Wildwood Wand',model:'wand_A',damage:32,attack:'staff'}
+});
 const loader=new GLTFLoader(),models=new Map(),thumbs=new Map();
 export function loadWeapon(id){
   const w=dungeonWeapons[id];if(!w)return Promise.reject(Error('Unknown weapon'));

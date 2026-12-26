@@ -49,6 +49,7 @@ import { createWorldMap } from './world-map.js';
 import { createSpellEffects } from './spell-effects.js';
 import {retinueAppearance} from './retinue-appearance.js';
 import {createHostileShots} from './hostile-shots.js';
+import {SUPPLY_PRESET,supplyEntered,supplyReward} from './dungeon-supply.js';
 import {ARCHIVE_PRESET,archiveEntered} from './dungeon-archive.js';
 import {BARRACKS_PRESET,barracksEntered} from './dungeon-barracks.js';
 import {RETINUE_PRESET,retinueEntered,rangedSteering} from './dungeon-retinue.js';
@@ -205,7 +206,7 @@ let localWorld,checkpoint=null,cellDrops={},shard=null,soloSnapshot=null,shardPe
 try {const saved=JSON.parse(localStorage.getItem('rov-mini-world-v1')||'null');localWorld=readWorldState(saved?.world);checkpoint=saved?.checkpoint||null;cellDrops=saved?.drops||{};}catch{localWorld=newWorldState();}
 let ownerId=localStorage.getItem('rov-mini-owner');if(!ownerId){ownerId=crypto.randomUUID?.()||String(Date.now());localStorage.setItem('rov-mini-owner',ownerId);}
 function gameSafe(x,z){return activeInstance?activeInstance.entrance.kind==='house':worldSafe(x,z);}
-function instanceActor(){return {id:shard?.uid||ownerId,name:slots.find(s=>s.id===activeSlot)?.name||'Player'};}
+function instanceActor(){return {id:shard?.uid||ownerId,name:slots.find(s=>s.id===activeSlot)?.name||'Player',classId:slots.find(s=>s.id===activeSlot)?.appearance?.classId};}
 function instanceKey(){return activeInstance?activeInstance.entrance.id+':'+activeInstance.generation+':'+activeInstance.floor:'overworld';}
 function persistWorld(){if(shard)return;try{localStorage.setItem('rov-mini-world-v1',JSON.stringify({world:localWorld,checkpoint,drops:cellDrops}));}catch{}}
 function stashCellDrops(){cellDrops[instanceKey()]=droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}));}
@@ -238,7 +239,7 @@ function sceneInstanceEnemies(){
  }if(h)h.health=hp;}
  a.view.updateChests(f);
 }
-function instanceMutation(type,args={}){const a=activeInstance,action={type,entranceId:a.entrance.id,floor:a.floor,generation:a.generation,...args};if(shard)return shard.act(action,instanceActor().name);const result=applyInstanceAction(localWorld,action,instanceActor());persistWorld();return result;}
+function instanceMutation(type,args={}){const a=activeInstance,action={type,entranceId:a.entrance.id,floor:a.floor,generation:a.generation,classId:instanceActor().classId,...args};if(shard)return shard.act(action,instanceActor().name);const result=applyInstanceAction(localWorld,action,instanceActor());persistWorld();return result;}
 function collectDungeonKeys(result,h){
  if(result?.encounterCleared)toast('Chamber cleared.');
  for(const key of result?.keys||[]){
@@ -309,7 +310,7 @@ async function openUpperEncounter(roomId){
   sceneInstanceEnemies();
   a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
   if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId===RETINUE_PRESET?'The Bone Warden rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
-   ?'The Bone King rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===BARRACKS_PRESET?'The barracks stir.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===ARCHIVE_PRESET?'The archive mages awaken.':'Skeletons! Clear the chamber.');
+   ?'The Bone King rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===SUPPLY_PRESET?'The Supply Keeper awakens.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===BARRACKS_PRESET?'The barracks stir.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===ARCHIVE_PRESET?'The archive mages awaken.':'Skeletons! Clear the chamber.');
   save(true);
  }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
  finally{a.openingUpper=false;}
@@ -320,6 +321,7 @@ function updateUpperEncounter(){
  const room=a.layout.rooms.find(r=>!f.encounters?.[r.id]&&(
   r.presetId===UPPER_PRESET&&upperChamberEntered(r,position.x,position.z,position.y)||
   r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)||
+  r.presetId===SUPPLY_PRESET&&supplyEntered(r,position.x,position.z)||
   r.presetId===ARCHIVE_PRESET&&archiveEntered(r,position.x,position.z)||
   r.presetId===BARRACKS_PRESET&&barracksEntered(r,position.x,position.z)||
   r.presetId===RETINUE_PRESET&&retinueEntered(r,position.x,position.z)||
@@ -357,9 +359,27 @@ function interactCell(){if(cellBusy||!playing||paused||entry||inventory.open||gr
   toast(t.label+' collected.');save(true);
  }
  else if(t.type==='chest'){const d=localWorld.dungeons[activeInstance.entrance.id],f=floorState(d,activeInstance.floor),status=chestState(f,t.id).status;if(status==='looted'){toast('Chest already looted.');return true;}
- if(status!=='mimic'&&!(status==='sealed'&&t.mimic)&&!inventory.canAdd(t.loot)){toast('Inventory full.');return true;}
- const result=await instanceMutation('chest',{chestId:t.id});if(result.mimic){toast('A mimic!');}else if(!result.already){inventory.add(t.loot);toast('Loot collected.');}sceneInstanceEnemies();save(true);if(result.cleared)finishDungeon();}
+ if(t.classChest&&f.chests[t.id]?.claimers?.[instanceActor().id]){toast('You already claimed your weapon.');return true;}
+ const loot=t.classChest?supplyReward(instanceActor().classId):t.loot;
+ if(status!=='mimic'&&!(status==='sealed'&&t.mimic)&&!inventory.canAdd(loot)){toast('Inventory full.');return true;}
+ const result=await instanceMutation('chest',{chestId:t.id});if(result.mimic){toast('A mimic!');}else if(!result.already){inventory.add(result.loot||loot);toast(t.classChest?'Class weapon collected.':'Loot collected.');}sceneInstanceEnemies();save(true);if(result.cleared)finishDungeon();}
  }catch(err){toast(err.message);}finally{cellBusy=false;}})();return true;}
+let supplyClaimAt=0,supplyFullNotice=false;
+function collectPartySupply(){
+ const a=activeInstance,now=performance.now();
+ if(!a?.layout||cellBusy||paused||entry||inventory.open||deathTime!==null||now<supplyClaimAt)return;
+ supplyClaimAt=now+2000;
+ const f=floorState(localWorld.dungeons[a.entrance.id],a.floor),id=instanceActor().id;
+ const chest=a.layout.chests.find(c=>c.classChest&&f.chests[c.id]?.status==='personal'&&
+  !f.chests[c.id].claimers?.[id]&&a.layout.rooms.some(r=>r.presetId===SUPPLY_PRESET&&supplyEntered(r,position.x,position.z)));
+ if(!chest){supplyFullNotice=false;return;}
+ const loot=supplyReward(instanceActor().classId);
+ if(!inventory.canAdd(loot)){if(!supplyFullNotice)toast('Make room for your class weapon.');supplyFullNotice=true;return;}
+ cellBusy=true;
+ Promise.resolve().then(()=>instanceMutation('chest',{chestId:chest.id})).then(result=>{
+  if(!result.already&&result.loot){inventory.add(result.loot);toast('Class weapon collected.');save(true);}
+ }).catch(err=>toast(err.message)).finally(()=>cellBusy=false);
+}
 function peersHere(){const a=activeInstance;return shardPeers.filter(p=>Date.now()-(p.seenAt?.toMillis?.()||0)<12000&&p.cell===(a?.entrance.id||'')&&p.floor===(a?.floor||0)&&p.generation===(a?.generation||0));}
 function inCombat(){return performance.now()-lastCombat<10000||hostiles.some(h=>h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<12);}
 function switchLocked(){return !!shard&&peersHere().some(p=>p.combat||inCombat());}
@@ -657,7 +677,7 @@ function updateHostiles(dt) {
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
     const sameLevel=!h.encounter||Math.abs(position.y-p.y)<2;
     const canStep=(x,z)=>canPatrol(x,z)&&(!h.combatRoom||(()=>{
-      const q=upperLocal(h.combatRoom,x,z);return [BARRACKS_PRESET,ARCHIVE_PRESET].includes(h.combatRoom.presetId)?Math.abs(q.x)<8.7&&Math.abs(q.z)<8.7:Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
+      const q=upperLocal(h.combatRoom,x,z);return h.combatRoom.presetId===SUPPLY_PRESET?Math.abs(q.x)<10.8&&Math.abs(q.z)<5.9:[BARRACKS_PRESET,ARCHIVE_PRESET].includes(h.combatRoom.presetId)?Math.abs(q.x)<8.7&&Math.abs(q.z)<8.7:Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
     })())&&(!h.encounter||(h.encounterLevel?groundY(x,z)>=3.1:groundY(x,z)<.3));
     if(!sameLevel)h.alert=0;
     if(sameLevel && !playerSafe && distance<(h.jailExit?12:29))h.alert=9;
@@ -1965,7 +1985,7 @@ function frame() {
       deathTime+=dt;
       if(deathTime>=duration+1.25){if(activeInstance)leaveCell();resetJourney();toast('Returned to Hollowmere.');}
     } else {
-      updatePlayer(dt);updateUpperEncounter();updateStairTraversal();updateHarvest(dt);updateDungeonTraps(dt);updateHostiles(dt);updatePulse(dt);updateDrops();if(!activeInstance)updateVillageNpcs(dt);
+      updatePlayer(dt);updateUpperEncounter();collectPartySupply();updateStairTraversal();updateHarvest(dt);updateDungeonTraps(dt);updateHostiles(dt);updatePulse(dt);updateDrops();if(!activeInstance)updateVillageNpcs(dt);
       const bossFight=activeInstance?.layout&&hostiles.some(h=>(h.instanceEnemy==='guardian'||h.instanceBoss)&&h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<20);
       mana=Math.min(100,mana+dt*(bossFight?3:9+inventory.stats().regen));
       if(gameSafe(position.x,position.z))health=Math.min(maxPlayerHealth(),health+dt*8);

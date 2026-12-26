@@ -1,3 +1,4 @@
+import {SUPPLY_PRESET} from './dungeon-supply.js';
 import {ARCHIVE_PRESET} from './dungeon-archive.js';
 import {BARRACKS_PRESET} from './dungeon-barracks.js';
 import {RETINUE_PRESET} from './dungeon-retinue.js';
@@ -156,7 +157,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   const base=entry?-ENTRY_HEIGHT:0;
   if(entry)lowWallTiles.add(tile);
   const room=layout?.rooms.find(r=>{
-   if(r.presetId===RETINUE_PRESET){
+   if([RETINUE_PRESET,SUPPLY_PRESET].includes(r.presetId)){
     const c=Math.abs(Math.cos(r.presetAngle)),s=Math.abs(Math.sin(r.presetAngle));
     return Math.abs(x-r.x)<(c*9+s*5)*TILE/2&&Math.abs(z-r.z)<(s*9+c*5)*TILE/2;
    }
@@ -280,10 +281,10 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     torchLighting.flame(x,base+2.48,z-dz*.08,0,-dz);
    }
    const wall=(dx,dz)=>!tiles.has(key(Math.round(r.x/TILE)+dx*(radius+1),Math.round(r.z/TILE)+dz*(radius+1)));
-   if([RETINUE_PRESET,BARRACKS_PRESET,ARCHIVE_PRESET].includes(r.presetId)){
+   if([RETINUE_PRESET,BARRACKS_PRESET,ARCHIVE_PRESET,SUPPLY_PRESET].includes(r.presetId)){
     const preset=selectRoomPreset(roomLibrary,r,index);
     for(const p of preset.props){
-     if(p.exterior||p.model.startsWith('layout_'))continue;
+     if(p.exterior||p.supplyRewardChest||p.model.startsWith('layout_'))continue;
      const m=roomLibrary.catalog[p.model];if(!m)continue;
      const pose=jailWorldPose(r,p);
      add(p.model,pose.x,p.y||0,pose.z,m.w,m.h,m.d,pose.angle,props,!!m.collide&&!p.y);
@@ -441,7 +442,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
    if(lock)lock.visible=mesh.visible;
    if(target)target.enabled=mesh.visible;
   }
-  for(const [id,m] of chestMeshes){const status=chestState(f,id).status;m.closed.visible=status==='sealed'||status==='ready';m.open.visible=status==='looted';}
+  for(const [id,m] of chestMeshes){const status=chestState(f,id).status;m.closed.visible=status==='sealed'||status==='ready'||status==='personal';m.open.visible=status==='looted';}
  }
  if(floorData)updateChests(floorData);
  function walkable(x,z,r=.31){
