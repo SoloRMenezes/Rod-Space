@@ -1,3 +1,4 @@
+import {SKELETON_GOLEM_HEIGHT} from './skeleton-golem.js';
 import {MINING_PRESET,chooseMiningChamber,miningChamberHeight,chamberSkeletons} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,chooseUpperChamber,upperChamberHeight,upperChamberEnemies} from './dungeon-upper-chamber.js';
 import {TREASURY_PRESET,chooseTreasuryRoom,treasuryChests} from './dungeon-treasury.js';
@@ -333,6 +334,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  }
  const decorations=version>=10?addDungeonCaches({rooms,chests,enemies,gates,traps,pickupKeys,entryKey},
   roomLibrary,selectRoomPreset,id=>rng(hash(seed+':'+floor+':'+id+':supplies'))):[];
+ for(const enemy of enemies)if(enemy.model==='skeletonGolem')enemy.height=SKELETON_GOLEM_HEIGHT;
  return {floor,raisedEntrance:modern,tiles:[...tiles],rooms,edges,gates,arenaDoors,traps,bossRoom,enemies,chests,decorations,entryKey,pickupKeys,spawn:{x:0,z:0},exit:{x:0,z:2.45},descent:{x:bossRoom.x+2.4,z:bossRoom.z+2.25},final};
 }
 export function dungeonLayout(e,d,floor){return generateFloor(d.seed,floor,e.floors,e.difficulty,d.layoutVersion||1);}

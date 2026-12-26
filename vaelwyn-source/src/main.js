@@ -1,3 +1,4 @@
+import {redGolemAppearance} from './skeleton-golem.js';
 import {makeSummoningCircle} from './summoning-circle.js';
 import {MINING_PRESET,miningEntered} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,upperChamberEntered} from './dungeon-upper-chamber.js';
@@ -226,10 +227,11 @@ function sceneInstanceEnemies(){
  for(const e of desired){const hp=enemyHP(f,e);if(hp<=0)continue;let h=hostiles.find(h=>h.instanceEnemy===e.id);if(!h){
   const stats={...e,id:e.boss?e.id:undefined,asset:encounterAssets[e.model],actor:e.model==='mimic'&&mimicTemplate?{root:mimicTemplate.clone(true),animation:{stopAllAction(){},update(){}},clips:{}}:null};
   if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.instanceBoss=!!e.miniBoss;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;h.encounterLevel=e.level??0;h.role=e.role;
+   if(e.model==='skeletonGolem')redGolemAppearance(h.actor.root);
    if(e.role){
     h.combatRoom=a.layout.rooms.find(r=>r.id===e.encounter);
     if(e.role==='mage'||e.role==='archer')h.shotCooldown=.4+h.phase/Math.PI*.8;
-    if(e.model!=='boneMinionRed')retinueAppearance(h.actor.root,e.role);
+    if(e.model!=='boneMinionRed'&&e.model!=='skeletonGolem')retinueAppearance(h.actor.root,e.role);
     const gear={boss:'hammer_B',front:'sword_A',knife:'dagger_A',archer:'bow_A_withString',mage:'staff_B'}[e.role];
     if(e.gear||gear)setHeldModel(h.actor.root,e.gear||gear);
     h.coverExit=e.coverExit;h.retreatPoint=e.retreatPoint;

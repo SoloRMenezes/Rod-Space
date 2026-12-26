@@ -3599,7 +3599,7 @@
         "y": 0,
         "z": -0.6,
         "angle": 0,
-        "height": 5.1
+        "height": 5.8
       }
     },
     {
@@ -4583,7 +4583,7 @@
         "y": 0,
         "z": -7.5,
         "angle": 0,
-        "height": 4.2
+        "height": 5.8
       }
     },
     {
@@ -16628,7 +16628,7 @@
         "role": "boss",
         "x": -1,
         "z": -3.7,
-        "height": 3.3
+        "height": 5.8
       },
       "encounterSpawns": [
         {
@@ -23545,7 +23545,7 @@
         "role": "boss",
         "x": 0,
         "z": 0,
-        "height": 3.8,
+        "height": 5.8,
         "angle": 0,
         "gear": "axe_A"
       },
