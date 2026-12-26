@@ -39,6 +39,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { makeWorld, height, surfaceHeight, basinRadius, lakeRadius, isSafe as worldSafe, ridgeRadius, roadRoutes } from './world.js';
 import { Inventory, itemIcon, itemInfo } from './inventory.js';
+import {treasuryGear} from './treasury-gear.js';
 import { dungeonWeapons, loadWeapon, weaponObject } from './dungeon-weapons.js';
 import { setHeldModel } from './held-model.js';
 import { settings, bindSettings, showSettingsPage, settingsBack, brightnessExposure } from './settings.js';
@@ -858,7 +859,7 @@ function canMove(x,z) {
 }
 function dropItem(stack,x=position.x-Math.sin(yaw)*1.5,z=position.z-Math.cos(yaw)*1.5,armed=false) {
   if(!itemInfo(stack.id) || !Number.isFinite(x) || !Number.isFinite(z))return;
-  if(dungeonWeapons[stack.id]){
+  if(dungeonWeapons[stack.id]||treasuryGear[stack.id]){
     const holder=new THREE.Group();holder.position.set(x,groundY(x,z)+.85,z);scene.add(holder);
     const drop={stack:{...stack},x,z,sprite:holder,armed,phase:rand()*Math.PI*2};
     droppedItems.push(drop);
@@ -927,8 +928,8 @@ const customizer=createCustomizer({
 function updateDrops() {
   for(let i=droppedItems.length-1;i>=0;i--) {
     const d=droppedItems[i],distance=Math.hypot(position.x-d.x,position.z-d.z);
-    d.sprite.position.set(d.x,groundY(d.x,d.z)+(dungeonWeapons[d.stack.id]?.85:.6)+Math.sin(performance.now()*.003+d.phase)*.1,d.z);
-    if(dungeonWeapons[d.stack.id])d.sprite.rotation.y=performance.now()*.0006+d.phase;
+    d.sprite.position.set(d.x,groundY(d.x,d.z)+(dungeonWeapons[d.stack.id]||treasuryGear[d.stack.id]?.85:.6)+Math.sin(performance.now()*.003+d.phase)*.1,d.z);
+    if(dungeonWeapons[d.stack.id]||treasuryGear[d.stack.id])d.sprite.rotation.y=performance.now()*.0006+d.phase;
     if(distance>2.7)d.armed=true;
     if(d.armed && distance<1 && inventory.canAdd(d.stack) && inventory.add(d.stack)) {
       scene.remove(d.sprite);droppedItems.splice(i,1);save();

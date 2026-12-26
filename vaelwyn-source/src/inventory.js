@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { t } from './locale.js';
+import {treasuryGear} from './treasury-gear.js';
 import { dungeonWeapons, weaponThumbnail } from './dungeon-weapons.js';
 import { gearCatalog } from './gear-catalog.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
@@ -12,6 +13,7 @@ const items={
   book:{name:'Focus Book',slot:'offhand',regen:2},
   vitalRelic:{name:'Vital Relic',slot:'offhand',health:8},
   scoutBoots:{name:'Swift Boots',slot:'feet',armor:2,speed:.08},
+  goldCoin:{name:'Gold Coins',stack:64},
   timber:{name:'Timber',stack:64},
   stone:{name:'Stone',stack:64},
   herb:{name:'Healing Herb',stack:64},
@@ -19,11 +21,13 @@ const items={
   bronzeKey:{name:'Bronze Key'},silverKey:{name:'Silver Key'},goldKey:{name:'Gold Key'}
 };
 for(const [id,w] of Object.entries(dungeonWeapons))items[id]={...w,slot:'combat'};
+for(const [id,item] of Object.entries(treasuryGear))if(!item.damage)items[id]=item;
 const gearSlots=['head','chest','legs','feet','offhand'];
 const labels={head:'Head',chest:'Chest',legs:'Legs',feet:'Feet',offhand:'Off hand'};
 const icons={};
 
 function icon(id) {
+  if(treasuryGear[id])return icons[id]||'';
   if(dungeonWeapons[id])return icons[id]||'';
   if(icons[id])return icons[id];
   const c=document.createElement('canvas');c.width=c.height=20;
@@ -66,6 +70,9 @@ function icon(id) {
     shape('#75858a',[[4,11],[7,6],[11,4],[15,7],[12,12],[7,15]]);
     shape('#a2afb0',[[7,6],[11,4],[14,7],[10,9]]);
     shape('#59676b',[[12,12],[15,8],[17,13],[13,16],[8,15]]);
+  } else if(id==='goldCoin'){
+    shape('#80551e',[[4,6],[9,3],[15,5],[18,10],[16,16],[10,19],[4,16],[2,11]]);
+    shape('#e6ad3e',[[5,6],[10,4],[15,7],[16,12],[12,16],[6,15],[4,10]]);rect('#ffe18a',8,6,3,8);
   } else if(['bronzeKey','silverKey','goldKey'].includes(id)) {
     const metal={bronzeKey:'#b87646',silverKey:'#a8bdc9',goldKey:'#edbd4f'}[id];
     shape(dark,[[2,6],[6,2],[11,3],[13,7],[12,10],[19,15],[17,19],[13,16],[11,18],[8,14],[9,11],[4,12],[1,9]]);
@@ -268,7 +275,7 @@ export class Inventory {
     if(key==='hot:'+this.state.selected||key==='combat:0'&&this.state.selected===-1)button.classList.add('selected');
     if(s) {
       const img=document.createElement('img');
-      if(dungeonWeapons[s.id]){
+      if(dungeonWeapons[s.id]||treasuryGear[s.id]){
         img.className='weapon-preview';
         if(icons[s.id])img.src=icons[s.id];
         else {img.hidden=true;weaponThumbnail(s.id).then(url=>{icons[s.id]=url;img.src=url;img.hidden=false;}).catch(e=>console.warn('Weapon preview failed',e));}

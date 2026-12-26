@@ -21205,7 +21205,7 @@
         "treasure"
       ],
       "floor": "stone",
-      "description": "A treasury packed with chests, gold piles and guarded weapon displays.",
+      "description": "A treasury lined with chests, scattered gold and weapons. Chests contain gold or a random KayKit item.",
       "enabled": false,
       "props": [
         {
@@ -22162,325 +22162,331 @@
         },
         {
           "model": "kit_chest_gold",
-          "x": -6.8,
-          "z": -5.8,
+          "x": -7.65,
+          "z": -6,
           "y": 0,
-          "angle": 0
+          "angle": 1.5708,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": -6.8,
-          "z": -3.2,
+          "x": -7.65,
+          "z": -3,
           "y": 0,
-          "angle": 0
+          "angle": 1.5708,
+          "treasuryChest": true
+        },
+        {
+          "model": "kit_chest",
+          "x": -7.65,
+          "z": 0,
+          "y": 0,
+          "angle": 1.5708,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest_gold",
-          "x": -6.8,
-          "z": -0.6,
+          "x": -7.65,
+          "z": 3,
           "y": 0,
-          "angle": 0
+          "angle": 1.5708,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": -6.8,
-          "z": 2,
+          "x": -7.65,
+          "z": 6,
           "y": 0,
-          "angle": 0
+          "angle": 1.5708,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest_gold",
-          "x": -6.8,
-          "z": 4.6,
+          "x": 7.65,
+          "z": -6,
           "y": 0,
-          "angle": 0
+          "angle": -1.5708,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": -4.5,
-          "z": -5.8,
+          "x": 7.65,
+          "z": -3,
           "y": 0,
-          "angle": 0
+          "angle": -1.5708,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": -4.5,
-          "z": -3.2,
+          "x": 7.65,
+          "z": 0,
           "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest",
-          "x": -4.5,
-          "z": -0.6,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest",
-          "x": -4.5,
-          "z": 2,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest",
-          "x": -4.5,
-          "z": 4.6,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest",
-          "x": -2.2,
-          "z": -5.8,
-          "y": 0,
-          "angle": 0
+          "angle": -1.5708,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest_gold",
-          "x": -2.2,
-          "z": -3.2,
+          "x": 7.65,
+          "z": 3,
           "y": 0,
-          "angle": 0
+          "angle": -1.5708,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": -2.2,
-          "z": -0.6,
+          "x": 7.65,
+          "z": 6,
           "y": 0,
-          "angle": 0
+          "angle": -1.5708,
+          "treasuryChest": true
+        },
+        {
+          "model": "kit_chest",
+          "x": -5,
+          "z": -7.65,
+          "y": 0,
+          "angle": 0,
+          "treasuryChest": true
+        },
+        {
+          "model": "kit_chest",
+          "x": -2.5,
+          "z": -7.65,
+          "y": 0,
+          "angle": 0,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest_gold",
-          "x": -2.2,
-          "z": 2,
+          "x": 0,
+          "z": -7.65,
           "y": 0,
-          "angle": 0
+          "angle": 0,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": -2.2,
-          "z": 4.6,
+          "x": 2.5,
+          "z": -7.65,
           "y": 0,
-          "angle": 0
+          "angle": 0,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": 2.2,
-          "z": -5.8,
+          "x": 5,
+          "z": -7.65,
           "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest_gold",
-          "x": 2.2,
-          "z": -3.2,
-          "y": 0,
-          "angle": 0
+          "angle": 0,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": 2.2,
-          "z": -0.6,
+          "x": -5,
+          "z": 7.65,
           "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest_gold",
-          "x": 2.2,
-          "z": 2,
-          "y": 0,
-          "angle": 0
+          "angle": 3.14159,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": 2.2,
-          "z": 4.6,
+          "x": -2.5,
+          "z": 7.65,
           "y": 0,
-          "angle": 0
+          "angle": 3.14159,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": 4.5,
-          "z": -5.8,
+          "x": 2.5,
+          "z": 7.65,
           "y": 0,
-          "angle": 0
+          "angle": 3.14159,
+          "treasuryChest": true
         },
         {
           "model": "kit_chest",
-          "x": 4.5,
-          "z": -3.2,
+          "x": 5,
+          "z": 7.65,
           "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest",
-          "x": 4.5,
-          "z": -0.6,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest",
-          "x": 4.5,
-          "z": 2,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest",
-          "x": 4.5,
-          "z": 4.6,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest_gold",
-          "x": 6.8,
-          "z": -5.8,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest",
-          "x": 6.8,
-          "z": -3.2,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest_gold",
-          "x": 6.8,
-          "z": -0.6,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest",
-          "x": 6.8,
-          "z": 2,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest_gold",
-          "x": 6.8,
-          "z": 4.6,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest_gold",
-          "x": -4.5,
-          "z": -5.8,
-          "y": 0.845,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest_gold",
-          "x": -4.5,
-          "z": -0.6,
-          "y": 0.845,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest_gold",
-          "x": 4.5,
-          "z": -5.8,
-          "y": 0.845,
-          "angle": 0
-        },
-        {
-          "model": "kit_chest_gold",
-          "x": 4.5,
-          "z": -0.6,
-          "y": 0.845,
-          "angle": 0
+          "angle": 3.14159,
+          "treasuryChest": true
         },
         {
           "model": "kit_coin_stack_small",
-          "x": -5.65,
-          "z": -4.5,
+          "x": -5.8,
+          "z": -5,
           "y": 0,
           "angle": 0
         },
         {
           "model": "kit_coin_stack_small",
-          "x": -5.65,
-          "z": 0.7,
+          "x": -5.8,
+          "z": -2,
           "y": 0,
           "angle": 0
         },
         {
           "model": "kit_coin_stack_small",
-          "x": -5.65,
-          "z": 5.9,
+          "x": -5.8,
+          "z": 1,
           "y": 0,
           "angle": 0
         },
         {
           "model": "kit_coin_stack_small",
-          "x": -3.35,
-          "z": -4.5,
+          "x": -5.8,
+          "z": 4,
           "y": 0,
           "angle": 0
         },
         {
           "model": "kit_coin_stack_small",
-          "x": -3.35,
-          "z": 0.7,
+          "x": -5.8,
+          "z": 6.6,
           "y": 0,
           "angle": 0
         },
         {
           "model": "kit_coin_stack_small",
-          "x": -3.35,
-          "z": 5.9,
+          "x": 5.8,
+          "z": -5,
           "y": 0,
           "angle": 0
         },
         {
           "model": "kit_coin_stack_small",
-          "x": 3.35,
-          "z": -4.5,
+          "x": 5.8,
+          "z": -2,
           "y": 0,
           "angle": 0
         },
         {
           "model": "kit_coin_stack_small",
-          "x": 3.35,
-          "z": 0.7,
+          "x": 5.8,
+          "z": 1,
           "y": 0,
           "angle": 0
         },
         {
           "model": "kit_coin_stack_small",
-          "x": 3.35,
-          "z": 5.9,
+          "x": 5.8,
+          "z": 4,
           "y": 0,
           "angle": 0
         },
         {
           "model": "kit_coin_stack_small",
-          "x": 5.65,
-          "z": -4.5,
+          "x": 5.8,
+          "z": 6.6,
           "y": 0,
           "angle": 0
         },
         {
-          "model": "kit_coin_stack_small",
-          "x": 5.65,
-          "z": 0.7,
+          "model": "kit_coin_stack_large",
+          "x": -2,
+          "z": -5,
           "y": 0,
           "angle": 0
         },
         {
-          "model": "kit_coin_stack_small",
-          "x": 5.65,
-          "z": 5.9,
+          "model": "kit_coin_stack_large",
+          "x": 2,
+          "z": -3,
           "y": 0,
           "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_large",
+          "x": -2,
+          "z": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_large",
+          "x": 2,
+          "z": 3,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_large",
+          "x": -2,
+          "z": 5,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_large",
+          "x": 0,
+          "z": -5,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "axe_B",
+          "x": -3.7,
+          "z": -5,
+          "y": 0,
+          "angle": 0.0
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "sword_D",
+          "x": 3.7,
+          "z": -5,
+          "y": 0,
+          "angle": 0.7
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "staff_A",
+          "x": -3.7,
+          "z": -1,
+          "y": 0,
+          "angle": 1.4
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "bow_B_withString",
+          "x": 3.7,
+          "z": -1,
+          "y": 0,
+          "angle": 2.0999999999999996
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "hammer_C",
+          "x": -3.7,
+          "z": 3,
+          "y": 0,
+          "angle": 2.8
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "spear_A",
+          "x": 3.7,
+          "z": 3,
+          "y": 0,
+          "angle": 3.5
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "dagger_B",
+          "x": -0.8,
+          "z": 1,
+          "y": 0,
+          "angle": 4.199999999999999
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "shield_B",
+          "x": 0.8,
+          "z": 5,
+          "y": 0,
+          "angle": 4.8999999999999995
         },
         {
           "model": "kit_sword_shield_gold",
@@ -22532,18 +22538,36 @@
           "angle": 0
         },
         {
-          "model": "kit_coin_stack_large",
-          "x": -1.25,
-          "z": -7.2,
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "tool_pickaxe",
+          "x": -2.8,
+          "z": -3,
           "y": 0,
-          "angle": 0
+          "angle": 0.8
         },
         {
-          "model": "kit_coin_stack_large",
-          "x": 1.25,
-          "z": -7.2,
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "tool_hammer",
+          "x": 2.8,
+          "z": 1,
           "y": 0,
-          "angle": 0
+          "angle": 0.8
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "tool_axe",
+          "x": -2.8,
+          "z": 4,
+          "y": 0,
+          "angle": 0.8
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "gearDisplay": "tool_lantern",
+          "x": 2.8,
+          "z": -5.7,
+          "y": 0,
+          "angle": 0.8
         }
       ],
       "finished": true,

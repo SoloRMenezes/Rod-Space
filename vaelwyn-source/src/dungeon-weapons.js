@@ -1,3 +1,4 @@
+import {treasuryGear} from './treasury-gear.js';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
@@ -18,11 +19,14 @@ Object.assign(dungeonWeapons,{
  supplyDagger:{name:'Shadow Dagger',model:'dagger_B',damage:27},
  supplyWand:{name:'Wildwood Wand',model:'wand_A',damage:32,attack:'staff'}
 });
+for(const [id,item] of Object.entries(treasuryGear)){
+ if(item.damage)dungeonWeapons[id]=item;
+}
 const loader=new GLTFLoader(),models=new Map(),thumbs=new Map();
 export function loadWeapon(id){
-  const w=dungeonWeapons[id];if(!w)return Promise.reject(Error('Unknown weapon'));
+  const w=dungeonWeapons[id]||treasuryGear[id];if(!w)return Promise.reject(Error('Unknown weapon'));
   if(!models.has(w.model)){
-    const url=import.meta.env.BASE_URL+'assets/kaykit-gear/'+w.model+'.gltf';
+    const url=import.meta.env.BASE_URL+(w.tool?'assets/kaykit-rpg-tools/'+w.model+'.glb':'assets/kaykit-gear/'+w.model+'.gltf');
     models.set(w.model,loader.loadAsync(url).then(g=>g.scene).catch(e=>{models.delete(w.model);throw e;}));
   }
   return models.get(w.model);

@@ -16665,6 +16665,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "9032f15ac851a976769646cfc821499293925b1788f1f1e64430a7e2af2ebcb6"
       },
       {
+        "path": "vaelwyn-mini/assets/game-CzYi7euJ.js",
+        "bytes": 612409,
+        "sha256": "d28e44e3ff0fc9e66907c140f0be5fd948e5cf30655a59b64536b8b5fa42baf4"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-D3QM6LQv.js",
         "bytes": 494885,
         "sha256": "a804d67f6e482ab3a40f2bbe8d84e8e16d28de5bee1f1784e9539dd0c8670ca0"
@@ -16738,11 +16743,6 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/game-E0huu29A.js",
         "bytes": 372707,
         "sha256": "0edcfc3402cb1e92ef772795c38713fb7da6e5177924ebaaa3f56fb3960f1a67"
-      },
-      {
-        "path": "vaelwyn-mini/assets/game-JxBP3Er3.js",
-        "bytes": 608014,
-        "sha256": "31cba88e0394de39db3099e764595f98e05b38ca4bf9a1088c2f4ff5c6e12035"
       },
       {
         "path": "vaelwyn-mini/assets/game-Ku1xf18B.css",
@@ -17103,6 +17103,261 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/kaykit-gear/weapons_bits_texture.png",
         "bytes": 17508,
         "sha256": "c153429a49928594b00b53c07c4ab3d6352087b7f5df6c272d4aedfdb99a40be"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/License.txt",
+        "bytes": 1542,
+        "sha256": "a0d34adb9fddc83036bd28cef791b05edf2108ebcce7f75539d16ad1f01d76ee"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/README.txt",
+        "bytes": 233,
+        "sha256": "fc364bb2196ec366dfdbf16140246c815c7c09c55c00ac73fbaa2bc8df9cd263"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/anvil.glb",
+        "bytes": 44260,
+        "sha256": "c01d35fe97170854527ea954cb6311dbe9977caf265c3f5e1f905c1e0aa0f621"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/axe.glb",
+        "bytes": 51668,
+        "sha256": "045f497dd40d6095f5be11704f51049f1a6ff591876d1ec62c1b740376f9633b"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/blueprint.glb",
+        "bytes": 38632,
+        "sha256": "350dc703dbe9fc8e2e67a115efdcefd6ba742d2fd0eab065c76cbdb8f26fdaa3"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/blueprint_stacked.glb",
+        "bytes": 57312,
+        "sha256": "dbb14007fe386a30d09c06814ebba57d49f5cd31fd27d9196ae3096dcb9aeec7"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/bucket_metal.glb",
+        "bytes": 49148,
+        "sha256": "ec65b5d15be1c1a6b580dc832f0e84344edb0c1dc6d6159f3f5325ffd197dfaf"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/chisel.glb",
+        "bytes": 39892,
+        "sha256": "6d8ae86a6fe04764c96b28732034e0f60e88cd6eb280749635501c65c26b2c60"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/compass_base.glb",
+        "bytes": 88404,
+        "sha256": "27c3a1062ae958de70764216b0e2b4ffe312908833ba53ddc1f144d53c6a87ed"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/drafting_compass.glb",
+        "bytes": 92472,
+        "sha256": "7b8fc469822b3bfd55fc2f236c0edeed4e7a57e28e85ac1bf7e824d26b560c22"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/file.glb",
+        "bytes": 41484,
+        "sha256": "c9c84d930668cd754054e5f5486dfae26b4c6c0ce03082d975b81113859e830d"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/grindstone.glb",
+        "bytes": 83264,
+        "sha256": "20b1987c6a607a259d56d72195ca0cd0f60c18dffb746c15abc06e0d0f6f324c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/hammer.glb",
+        "bytes": 44216,
+        "sha256": "744533e3477a0135ccd58f2b9ba44d91f14f35f858f7289d5f2fb3340cb2d9ba"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/handdrill.glb",
+        "bytes": 61380,
+        "sha256": "e4cddc6537d20d5801add25ae3015bde1107c26cce250f7170e0e167061c5755"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/handplane.glb",
+        "bytes": 54548,
+        "sha256": "7c6134d6939262f49e2475a65a130b02b78b1d49e3ff69d07dbb3afec0baf451"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/journal_closed.glb",
+        "bytes": 62380,
+        "sha256": "0f7bbff9c55ab7a7191debc78535621a5c0870659e9e878f2a141d3bef6ef87f"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/journal_open.glb",
+        "bytes": 54692,
+        "sha256": "df4c3d107e0b84461f1a503e42ee049ca09c1f626f4b8208388158d096d4f0e4"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/knife.glb",
+        "bytes": 40836,
+        "sha256": "ac9d37c18e2d8432be4863beae5830fdefb3488311de0702da87f0b22a3feafe"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/lantern.glb",
+        "bytes": 64340,
+        "sha256": "d05592c34b58e287c5ca20919e9971c09f453fb1dfa6e5f4752de4a672ecd146"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/magnifying_glass.glb",
+        "bytes": 52964,
+        "sha256": "12077518af369dd168730fd105138edae8943666513dd26b415aa17d2983eeb8"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/mallet.glb",
+        "bytes": 45536,
+        "sha256": "6f827c1199fecc0824cd01e05f6ac2bca671aaf9982cc810582a915bb8a16180"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/map.glb",
+        "bytes": 53064,
+        "sha256": "61e8021084159a95283f3d7b9ec0f1ba43a0f40b1e3ff389c5e01ccb4055a81c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/map_empty.glb",
+        "bytes": 53084,
+        "sha256": "af6e86c3bd39a8114ae85ef8b817c0693bcf15715ecfa0dd7a0f3a45b68156c0"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/map_rolled.glb",
+        "bytes": 40736,
+        "sha256": "130ce8de6d75b1c29b67467d70579cba77d636a6637e6b276abcfe4343e85826"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/nail.glb",
+        "bytes": 32500,
+        "sha256": "e71981c129caf73efa78b7f523ae6efbc71ff427668b761d5ae367a08664238d"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/pencil_A_long.glb",
+        "bytes": 32632,
+        "sha256": "3b27a684924115b0e7808e7c933f4d73754f9f347c8fb5edea11d0dc859d6285"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/pencil_A_short.glb",
+        "bytes": 32636,
+        "sha256": "119a97cd6da836b33e8b3bf458d8b29417a545bed62ca9d901bb99f2af15d560"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/pencil_B_long.glb",
+        "bytes": 42792,
+        "sha256": "ee4d7fa87f5168d3a62f72882359a9b74ffa2a46e2775dd29bfc298006b9ab21"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/pencil_B_short.glb",
+        "bytes": 42792,
+        "sha256": "69d61e40c2ea302cbb8a0feee7e06ee51bcab675509a80c419ffe9b29c4737a2"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/pickaxe.glb",
+        "bytes": 50588,
+        "sha256": "a10c8e0e46d22adceeb868f20947196f8022c199206d0ab4304ca1668ff774b6"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/rope_bundle_A.glb",
+        "bytes": 60416,
+        "sha256": "93641cf015d0c05865cb36933dfa49101aafb1d836f936d49779ea9917347e16"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/rope_bundle_B.glb",
+        "bytes": 51576,
+        "sha256": "a7b423d6c9675559c50e35cfe2a77fc5a4ffcc703eaf1099927c1a865518d6e3"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/saw.glb",
+        "bytes": 55180,
+        "sha256": "8b2c252f7cc01e5d17212c1c05af59846f5a5533b2b4192942efe687f9ec2029"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/scissors.glb",
+        "bytes": 58720,
+        "sha256": "53590c7b290ed00eedd3b449c9e51120c15f4d430a2f73545ca84b23d83fa207"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screw_A.glb",
+        "bytes": 40276,
+        "sha256": "0b9886a516fc55e21fe8e3afe50c9df94b7ae341a35edf62e68ab0888e764300"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screw_B.glb",
+        "bytes": 41636,
+        "sha256": "895ea8570d3122c5ea913d7c158e815dbc32e20f9c5a26d021cdb8db3cd558f4"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screwdriver_A_long.glb",
+        "bytes": 38972,
+        "sha256": "19c071065f94e811753b700792680a8fa8577f62d7f793944163eacae1b2fecf"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screwdriver_A_long_color.glb",
+        "bytes": 38984,
+        "sha256": "7942d07b5a958c780d2d0c31b6a45d6f1ca4bcff72f0048427c4b6fbf579d9d5"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screwdriver_A_short.glb",
+        "bytes": 38972,
+        "sha256": "2a52742b1748e28a743d7ac5b7f36dcd02e37ddd960c786fcfec84da32cf4de2"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screwdriver_A_short_color.glb",
+        "bytes": 38984,
+        "sha256": "119cbeb9c55db424394fb8617ed00984fe393d32bbcdb78df573feda0beca306"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screwdriver_B_long.glb",
+        "bytes": 40280,
+        "sha256": "b5c559afae37c754ebadb42875f0d1ad260c55f8050e908110a076e6fdd8ae44"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screwdriver_B_long_color.glb",
+        "bytes": 40292,
+        "sha256": "067a3f10494013a81b49eb4b3b4f0963f12ee9b6dbfd1eb2a777aa7cc90fe190"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screwdriver_B_short.glb",
+        "bytes": 40028,
+        "sha256": "3170cfd82e494e530ee291f42465dc04acecaeb5db10512efe08147eeec0d4a6"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/screwdriver_B_short_color.glb",
+        "bytes": 40040,
+        "sha256": "211527e67141f9dfcafeb5b4b97a90741ff17d5c4aa03e9d6466dcdfb7db569f"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/shovel.glb",
+        "bytes": 58476,
+        "sha256": "f32aedb4beb8950b605b8dbe3280ea781e898be0e9516d19232da6b2b36fada4"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/tongs.glb",
+        "bytes": 45620,
+        "sha256": "8fb7f7d0a0c158b0f6a7e0ecdb3fb1d2ced7b4a547c7d64b3ccbf37fe95fb757"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/torch.glb",
+        "bytes": 47244,
+        "sha256": "e4e70a8891c063014c338b2f4c693452fe58056f622a50a1f5625f2418adaf20"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/torch_burnt.glb",
+        "bytes": 47256,
+        "sha256": "5d357b1bfeaebd2206d48b0667a2c784ad7fc4fdf268c57413e79fd23354ac3e"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/trowel.glb",
+        "bytes": 40568,
+        "sha256": "3bae908d0a68024a44b2c69bfcf326ad313d0d1fb15d865b8ac22921b29e127d"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/wrench_A.glb",
+        "bytes": 46252,
+        "sha256": "e723b1b9e9d9330ffd291bb5a5d815c7774681d10c3b8de6c4279f6dbec941db"
+      },
+      {
+        "path": "vaelwyn-mini/assets/kaykit-rpg-tools/wrench_B.glb",
+        "bytes": 40268,
+        "sha256": "b2bb33601af38b66cf00bd55bda33501f9a2f614bfff95a8eb8e0e6925bce858"
       },
       {
         "path": "vaelwyn-mini/assets/medieval/LICENSE.txt",
@@ -17617,7 +17872,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 21990,
-        "sha256": "e6359ef2d53e8153c3d114438e2932d838587b759c4e8a74b1f9aadfd4ca4fe8"
+        "sha256": "01ef80c516759da6691ad59609ff7c9b030fdc68fbcee2a7b8b9288e7bcb3513"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/README.md",
@@ -24610,7 +24865,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 161714363,
-    "version": "f119c2906c59b2e6"
+    "bytes": 164118825,
+    "version": "4a81662b822e1413"
   }
 };

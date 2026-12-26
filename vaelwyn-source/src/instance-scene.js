@@ -1,3 +1,6 @@
+import {TREASURY_PRESET} from './dungeon-treasury.js';
+import {flatTreasure} from './treasury-display.js';
+import {loadWeapon} from './dungeon-weapons.js';
 import {SHRINE_PRESET} from './dungeon-shrine.js';
 import {SUPPLY_PRESET} from './dungeon-supply.js';
 import {ARCHIVE_PRESET} from './dungeon-archive.js';
@@ -120,6 +123,12 @@ async function createTavernScene(){
 export async function createInteriorScene(entrance,layout=null,floorData=null){
  if(entrance.kind==='house'&&entrance.style==='tavern')return createTavernScene();
  const assets=new Map(await Promise.all([...new Set([...models,...(entrance.kind==='dungeon'?[...dungeonModels,...(layout?.entryKey||layout?.pickupKeys?.length?['kit_key']:[]),...(layout?.chests?.some(c=>c.gold)?['kit_chest_gold']:[]),...(layout?.rooms||[]).flatMap((r,i)=>selectRoomPreset(roomLibrary,r,i)?.props.map(p=>p.model)||[])]:[])])].map(async n=>[n,await loadInstanceModel(n,entrance.kind==='dungeon')])));
+ const displayModels=new Map();
+ if(layout?.rooms.some(r=>r.presetId===TREASURY_PRESET)){
+  const preset=roomLibrary.presets.find(p=>p.id===TREASURY_PRESET);
+  await Promise.all([...new Set(preset.props.map(p=>p.gearDisplay).filter(Boolean))]
+   .map(async id=>displayModels.set(id,await loadWeapon('treasure_'+id))));
+ }
  const group=new THREE.Group(),floor=new THREE.Group(),props=new THREE.Group(),lights=new THREE.Group();
  group.add(floor,props,lights);const obstacles=[],targets=[],chestMeshes=new Map(),placed=[],gates=[];
  const stairs=layout?dungeonStairs(layout):[],flights=layout?dungeonEntryFlights(layout):[];
@@ -286,10 +295,16 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     torchLighting.flame(x,base+2.48,z-dz*.08,0,-dz);
    }
    const wall=(dx,dz)=>!tiles.has(key(Math.round(r.x/TILE)+dx*(radius+1),Math.round(r.z/TILE)+dz*(radius+1)));
-   if([RETINUE_PRESET,BARRACKS_PRESET,ARCHIVE_PRESET,SUPPLY_PRESET,SHRINE_PRESET].includes(r.presetId)){
+   if([RETINUE_PRESET,BARRACKS_PRESET,ARCHIVE_PRESET,SUPPLY_PRESET,SHRINE_PRESET,TREASURY_PRESET].includes(r.presetId)){
     const preset=selectRoomPreset(roomLibrary,r,index);
     for(const p of preset.props){
-     if(p.exterior||p.supplyRewardChest||p.model.startsWith('layout_'))continue;
+     if(p.exterior||p.supplyRewardChest||p.treasuryChest||p.model.startsWith('layout_'))continue;
+     if(p.gearDisplay){
+      const pose=jailWorldPose(r,p),obj=new THREE.Group();
+      obj.add(flatTreasure(displayModels.get(p.gearDisplay)));
+      obj.position.set(pose.x,.17,pose.z);obj.rotation.y=pose.angle;props.add(obj);
+      continue;
+     }
      const m=roomLibrary.catalog[p.model];if(!m)continue;
      const pose=jailWorldPose(r,p);
      add(p.model,pose.x,p.y||0,pose.z,m.w,m.h,m.d,pose.angle,props,!!m.collide&&!p.y);
