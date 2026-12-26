@@ -12,24 +12,24 @@ export const regions={
     label:'Frostwood Outlaws',nightOnly:false,
     common:['rogue','knight'],
     elites:[
-      {id:'golem',label:'Frostwood Captain',model:'knight',height:2.5,hp:260,damage:16,speed:2.1,distance:126},
-      {id:'ice',label:'Frostwood Sage',model:'mage',height:2.1,hp:340,damage:18,speed:2.5,distance:166,tint:0x84d8ff}
+      {id:'golem',label:'Golem',model:'golem',height:4.8,hp:260,damage:16,speed:2.1,distance:126},
+      {id:'ice',label:'Frost Golem',model:'ice',height:3.6,hp:340,damage:18,speed:2.5,distance:166}
     ]
   },
   humanoids:{
     label:'Crimson Wood',common:['rogue','knight','mage'],
     elites:[
-      {id:'demon',label:'Demon King',model:'knight',height:3,hp:260,damage:16,speed:2.6,distance:128},
+      {id:'demon',label:'Demon King',model:'demon',height:2.8,hp:260,damage:16,speed:2.6,distance:128},
       {id:'dracula',label:'Dracula',model:'dracula',height:1.95,hp:360,damage:19,speed:3.3,distance:166}
     ]
   },
   goblins:{
     label:'Skirmisher Thicket',common:['goblin'],
-    elites:[{id:'gulk',label:'Gulk',model:'goblin',height:2.4,hp:250,damage:17,speed:2.7,distance:145}]
+    elites:[{id:'gulk',label:'Gulk',model:'goblinChief',height:2.4,hp:250,damage:17,speed:2.7,distance:145}]
   },
   wildlife:{
     label:'Wraithwood',common:['rogue','mage'],
-    elites:[{id:'alpha',label:'Timber Wraith',model:'knight',height:1.9,hp:190,damage:14,speed:4,distance:150}]
+    elites:[{id:'alpha',label:'Alpha',model:'alpha',height:2.35,hp:190,damage:14,speed:4,distance:150}]
   }
 };
 export const commonModels={

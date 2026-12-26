@@ -640,7 +640,7 @@ function spawnElites() {
       if(hostiles.some(h=>h.elite===elite.id) || (eliteCooldowns.get(elite.id)||0)>encounterTime)continue;
       if(elite.id==='gulk') {
         if(Math.hypot(position.x-goblinCamp.x,position.z-goblinCamp.z)<65)
-          spawnHostile(goblinCamp.x+5,goblinCamp.z+2,'goblin',{...elite,asset:encounterAssets.goblinChief},region);
+          spawnHostile(goblinCamp.x+5,goblinCamp.z+2,elite.model,elite,region);
         continue;
       }
       // Fixed lairs along each region's centre line.
@@ -650,7 +650,7 @@ function spawnElites() {
       const site=world.forestSites.filter(p=>regionAt(p.x,p.z)===region && canMove(p.x,p.z))
         .sort((a,b)=>Math.hypot(a.x-tx,a.z-tz)-Math.hypot(b.x-tx,b.z-tz))[0];
       if(!site || Math.hypot(site.x-tx,site.z-tz)>16)continue;
-      spawnHostile(site.x,site.z,elite.model,{...elite,asset:encounterAssets['elite:'+elite.id]},region);
+      spawnHostile(site.x,site.z,elite.model,elite,region);
     }
   }
 }
@@ -813,7 +813,7 @@ function updateHostiles(dt) {
       const elite=regions[h.region].elites.find(e=>e.id===h.elite);
       if(elite||h.label)toast(h.label||elite.label);
     }
-    h.bar.position.set(p.x,p.y+((h.instanceEnemy==='guardian'||h.instanceBoss)?h.hitHeight+.35:h.elite?3.9:2.15),p.z);h.bar.quaternion.copy(camera.quaternion);
+    h.bar.position.set(p.x,p.y+((h.instanceEnemy==='guardian'||h.instanceBoss||h.elite)?h.hitHeight+.35:2.15),p.z);h.bar.quaternion.copy(camera.quaternion);
     const fraction=h.health/h.maxHealth,half=h.elite?.94:.47;
     h.fill.scale.x=half*2*fraction;
     h.fill.position.x=-half+half*fraction;
@@ -1620,7 +1620,7 @@ function runAdmin(command) {
       const eliteEntry=Object.entries(regions).flatMap(([region,data])=>data.elites.map(elite=>({region,elite})))
         .find(({elite})=>elite.id===c.entity);
       const elite=eliteEntry?.elite;
-      const stats=elite?{...elite,asset:encounterAssets[elite.id==='gulk'?'goblinChief':elite.model]}:null;
+      const stats=elite||null;
       let count=0;
       for(let i=0;i<100 && count<c.count;i++) {
         const angle=i*2.39996-yaw,dist=4+Math.sqrt(i)*1.2;
@@ -2062,6 +2062,25 @@ function frame() {
   activeInstance?.view.updateVisibility?.(camera);
   renderer.render(scene,camera);
 }
+function collectAnimationClips(animationAssets) {
+  const clips=[],seen=new Set();
+  for(const set of animationAssets)for(const clip of set.animations) {
+    if(clip.name==='T-Pose'||seen.has(clip.name))continue;
+    // Movement is controlled by the game. Remove only the dodge root translation.
+    if(clip.name.startsWith('Dodge_')) {
+      const inPlace=clip.clone();
+      inPlace.tracks=inPlace.tracks.filter(track=>track.name!=='root.position');
+      seen.add(clip.name);clips.push(inPlace);continue;
+    }
+    seen.add(clip.name);clips.push(clip);
+  }
+  for(const [alias,name] of Object.entries({Idle:'Idle_A',Spellcast_Raise:'Ranged_Magic_Raise'})) {
+    const original=clips.find(clip=>clip.name===name);
+    if(original){const copy=original.clone();copy.name=alias;clips.push(copy);}
+  }
+  return clips;
+}
+
 async function init() {
   try {
     const animationSets=['General','MovementBasic','MovementAdvanced','CombatMelee','CombatRanged','Simulation','Special','Tools'];
@@ -2077,30 +2096,18 @@ async function init() {
         loadGoblinAssets([]),
         loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Skeleton_Golem.glb'),
         loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Skeleton_Warrior.glb'),
-        Promise.all(['Minion','Rogue','Mage'].map(name=>loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Skeleton_'+name+'.glb')))
+        Promise.all(['Minion','Rogue','Mage'].map(name=>loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Skeleton_'+name+'.glb'))),
+        Promise.all(['General','MovementBasic','MovementAdvanced','CombatMelee','Simulation','Special'].map(name=>
+          loader.loadAsync(assetRoot+'animations/kaykit/Rig_Large_'+name+'.glb')))
       ]),
       Promise.all([
         ...outfits.map(({id})=>loader.loadAsync(outfitPath(id))),
         makeWorld(scene)
       ])
     ]);
-    const [animationAssets,headAssets,legacyJack,legacyWitch,goblins,skeletonGolem,skeletonWarrior,skeletonVariants]=extras;
+    const [animationAssets,headAssets,legacyJack,legacyWitch,goblins,skeletonGolem,skeletonWarrior,skeletonVariants,largeAnimationAssets]=extras;
     world=result[result.length-1];
-    const clips=[],seen=new Set();
-    for(const set of animationAssets)for(const clip of set.animations) {
-      if(clip.name==='T-Pose'||seen.has(clip.name))continue;
-      // Movement is controlled by the game. Remove only the dodge root translation.
-      if(clip.name.startsWith('Dodge_')) {
-        const inPlace=clip.clone();
-        inPlace.tracks=inPlace.tracks.filter(track=>track.name!=='root.position');
-        seen.add(clip.name);clips.push(inPlace);continue;
-      }
-      seen.add(clip.name);clips.push(clip);
-    }
-    for(const [alias,name] of Object.entries({Idle:'Idle_A',Spellcast_Raise:'Ranged_Magic_Raise'})) {
-      const original=clips.find(clip=>clip.name===name);
-      if(original){const copy=original.clone();copy.name=alias;clips.push(copy);}
-    }
+    const clips=collectAnimationClips(animationAssets),largeClips=collectAnimationClips(largeAnimationAssets);
     playerAssets={legacyHeads:Object.fromEntries(headFiles.map((name,i)=>[name,headAssets[i]])),
       LegacyJack:legacyJack,LegacyWitch:legacyWitch};
     outfits.forEach(({id},i)=>{
@@ -2108,11 +2115,14 @@ async function init() {
       asset.animations=clips;
       playerAssets[id]=asset;
     });
-    const vampire=await loadModel('Vampire');
+    const [vampire,frostGolem,demon,werewolf]=await Promise.all(
+      ['Vampire','FrostGolem','Tiefling','Werewolf_Wolf'].map(loadModel));
     Object.assign(encounterAssets,{
       dracula:{...vampire,animations:clips},
-      skeletonGolem:{...skeletonGolem,animations:clips},skeletonWarrior:{...skeletonWarrior,animations:clips},
-      goblin:{...goblins.goblin,animations:clips},goblinChief:{...goblins.goblinChief,animations:clips},skeleton:{...skeletonVariants[0],animations:clips},boneRogue:{...skeletonVariants[1],animations:clips},boneMage:{...skeletonVariants[2],animations:clips},
+      golem:{...skeletonGolem,animations:largeClips},ice:{...frostGolem,animations:largeClips},
+      demon:{...demon,animations:clips},alpha:{...werewolf,animations:clips},
+      skeletonGolem:{...skeletonGolem,animations:largeClips},skeletonWarrior:{...skeletonWarrior,animations:clips},
+      goblin:{...goblins.goblin,animations:clips},goblinChief:{...goblins.goblinChief,animations:largeClips},skeleton:{...skeletonVariants[0],animations:clips},boneRogue:{...skeletonVariants[1],animations:clips},boneMage:{...skeletonVariants[2],animations:clips},
       boneMinionRed:playerAssets.Bone_Minion,boneRogueRed:playerAssets.Bone_Rogue,boneMageRed:playerAssets.Bone_Mage,
       boneWarrior:playerAssets.Bone_Warrior,rogue:playerAssets.Rogue,knight:playerAssets.Knight,mage:playerAssets.Mage
     });
