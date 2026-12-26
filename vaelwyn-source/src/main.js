@@ -49,6 +49,7 @@ import { createWorldMap } from './world-map.js';
 import { createSpellEffects } from './spell-effects.js';
 import {retinueAppearance} from './retinue-appearance.js';
 import {createHostileShots} from './hostile-shots.js';
+import {ARCHIVE_PRESET,archiveEntered} from './dungeon-archive.js';
 import {BARRACKS_PRESET,barracksEntered} from './dungeon-barracks.js';
 import {RETINUE_PRESET,retinueEntered,rangedSteering} from './dungeon-retinue.js';
 import {upperLocal} from './dungeon-upper-chamber.js';
@@ -221,6 +222,7 @@ function sceneInstanceEnemies(){
   if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.instanceBoss=!!e.miniBoss;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;h.encounterLevel=e.level??0;h.role=e.role;
    if(e.role){
     h.combatRoom=a.layout.rooms.find(r=>r.id===e.encounter);
+    if(e.role==='mage'||e.role==='archer')h.shotCooldown=.4+h.phase/Math.PI*.8;
     if(e.model!=='boneMinionRed')retinueAppearance(h.actor.root,e.role);
     const gear={boss:'hammer_B',front:'sword_A',knife:'dagger_A',archer:'bow_A_withString',mage:'staff_B'}[e.role];
     if(gear)setHeldModel(h.actor.root,gear);
@@ -307,7 +309,7 @@ async function openUpperEncounter(roomId){
   sceneInstanceEnemies();
   a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
   if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId===RETINUE_PRESET?'The Bone Warden rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
-   ?'The Bone King rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===BARRACKS_PRESET?'The barracks stir.':'Skeletons! Clear the chamber.');
+   ?'The Bone King rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===BARRACKS_PRESET?'The barracks stir.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===ARCHIVE_PRESET?'The archive mages awaken.':'Skeletons! Clear the chamber.');
   save(true);
  }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
  finally{a.openingUpper=false;}
@@ -318,6 +320,7 @@ function updateUpperEncounter(){
  const room=a.layout.rooms.find(r=>!f.encounters?.[r.id]&&(
   r.presetId===UPPER_PRESET&&upperChamberEntered(r,position.x,position.z,position.y)||
   r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)||
+  r.presetId===ARCHIVE_PRESET&&archiveEntered(r,position.x,position.z)||
   r.presetId===BARRACKS_PRESET&&barracksEntered(r,position.x,position.z)||
   r.presetId===RETINUE_PRESET&&retinueEntered(r,position.x,position.z)||
   r.presetId==='numbered-room-6'&&Math.abs(position.x-r.x)<7.2&&Math.abs(position.z-r.z)<7.2));
@@ -654,7 +657,7 @@ function updateHostiles(dt) {
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
     const sameLevel=!h.encounter||Math.abs(position.y-p.y)<2;
     const canStep=(x,z)=>canPatrol(x,z)&&(!h.combatRoom||(()=>{
-      const q=upperLocal(h.combatRoom,x,z);return h.combatRoom.presetId===BARRACKS_PRESET?Math.abs(q.x)<8.7&&Math.abs(q.z)<8.7:Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
+      const q=upperLocal(h.combatRoom,x,z);return [BARRACKS_PRESET,ARCHIVE_PRESET].includes(h.combatRoom.presetId)?Math.abs(q.x)<8.7&&Math.abs(q.z)<8.7:Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
     })())&&(!h.encounter||(h.encounterLevel?groundY(x,z)>=3.1:groundY(x,z)<.3));
     if(!sameLevel)h.alert=0;
     if(sameLevel && !playerSafe && distance<(h.jailExit?12:29))h.alert=9;
