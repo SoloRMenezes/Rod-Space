@@ -1,3 +1,4 @@
+import {RETINUE_PRESET} from './dungeon-retinue.js';
 import {MINING_PRESET,miningContains} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,upperLocal} from './dungeon-upper-chamber.js';
 import roomLibrary from './dungeon-room-presets.json';
@@ -153,6 +154,10 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   const base=entry?-ENTRY_HEIGHT:0;
   if(entry)lowWallTiles.add(tile);
   const room=layout?.rooms.find(r=>{
+   if(r.presetId===RETINUE_PRESET){
+    const c=Math.abs(Math.cos(r.presetAngle)),s=Math.abs(Math.sin(r.presetAngle));
+    return Math.abs(x-r.x)<(c*9+s*5)*TILE/2&&Math.abs(z-r.z)<(s*9+c*5)*TILE/2;
+   }
    if(r.presetId===MINING_PRESET)return miningContains(r,x,z);
    const bounds=treasureRoomBounds(r,TILE);
    return Math.abs(x-r.x)<bounds.x&&Math.abs(z-r.z)<bounds.z;
@@ -273,6 +278,16 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     torchLighting.flame(x,base+2.48,z-dz*.08,0,-dz);
    }
    const wall=(dx,dz)=>!tiles.has(key(Math.round(r.x/TILE)+dx*(radius+1),Math.round(r.z/TILE)+dz*(radius+1)));
+   if(r.presetId===RETINUE_PRESET){
+    const preset=selectRoomPreset(roomLibrary,r,index);
+    for(const p of preset.props){
+     if(p.exterior||p.model.startsWith('layout_'))continue;
+     const m=roomLibrary.catalog[p.model];if(!m)continue;
+     const pose=jailWorldPose(r,p);
+     add(p.model,pose.x,p.y||0,pose.z,m.w,m.h,m.d,pose.angle,props,!!m.collide&&!p.y);
+    }
+    continue;
+   }
    if(r.presetId==='numbered-room-6'){
     const preset=selectRoomPreset(roomLibrary,r,index);
     for(const p of preset.props){

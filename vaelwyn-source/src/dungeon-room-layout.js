@@ -1,3 +1,4 @@
+import {RETINUE_PRESET} from './dungeon-retinue.js';
 import {MINING_PRESET} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET} from './dungeon-upper-chamber.js';
 import {jailWorldPose,JAIL_PRESET} from './dungeon-jail.js';
@@ -6,7 +7,7 @@ import {TREASURE_PRESET,treasureRoomBounds} from './dungeon-treasure-room.js';
 export function selectRoomPreset(library,room,index){
  if(!room||index===0||room.kind==='trap')return null;
  if(room.kind==='boss')return room.presetId==='numbered-room-2'?library.presets.find(p=>p.id===room.presetId)||null:null;
- if(['numbered-room-3','numbered-room-6'].includes(room.presetId))return library.presets.find(p=>p.id===room.presetId)||null;
+ if(['numbered-room-3','numbered-room-6',RETINUE_PRESET].includes(room.presetId))return library.presets.find(p=>p.id===room.presetId)||null;
  if(room.presetId===MINING_PRESET)return library.presets.find(p=>p.id===MINING_PRESET)||null;
  if(room.presetId===UPPER_PRESET)return library.presets.find(p=>p.id===UPPER_PRESET)||null;
  if(room.presetId===JAIL_PRESET)return library.presets.find(p=>p.id===JAIL_PRESET)||null;
@@ -21,6 +22,13 @@ export function applyRoomSizes(rooms,tiles,library,tile){
  for(const [index,room] of rooms.entries()){
   room.size=5;
   const preset=selectRoomPreset(library,room,index);
+  if(preset?.id===RETINUE_PRESET){
+   for(let dx=-4;dx<=4;dx++)for(let dz=-2;dz<=2;dz++){
+    const p=jailWorldPose(room,{x:dx*tile,z:dz*tile});
+    tiles.add(Math.round(p.x/tile)+','+Math.round(p.z/tile));
+   }
+   continue;
+  }
   if(preset?.id==='numbered-room-6'){
    room.size=7;
    const x=Math.round(room.x/tile),z=Math.round(room.z/tile);

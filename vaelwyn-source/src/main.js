@@ -47,6 +47,10 @@ import { t, preventOrphan } from './locale.js';
 import { createGrimoire } from './grimoire.js';
 import { createWorldMap } from './world-map.js';
 import { createSpellEffects } from './spell-effects.js';
+import {retinueAppearance} from './retinue-appearance.js';
+import {createHostileShots} from './hostile-shots.js';
+import {RETINUE_PRESET,retinueEntered,rangedSteering} from './dungeon-retinue.js';
+import {upperLocal} from './dungeon-upper-chamber.js';
 import { spellCosts,spells,spellCooldowns } from './spell-catalog.js';
 import {defaultSpellLoadout,normalizeSpellLoadout,equipSpell,equippedSpellKeys,spellSlotKeys} from './spell-loadout.js';
 import { createCustomizer } from './customizer.js';
@@ -204,7 +208,7 @@ function instanceKey(){return activeInstance?activeInstance.entrance.id+':'+acti
 function persistWorld(){if(shard)return;try{localStorage.setItem('rov-mini-world-v1',JSON.stringify({world:localWorld,checkpoint,drops:cellDrops}));}catch{}}
 function stashCellDrops(){cellDrops[instanceKey()]=droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}));}
 function swapDrops(){for(const d of droppedItems)scene.remove(d.sprite);droppedItems.length=0;for(const d of cellDrops[instanceKey()]||[])dropItem(d.stack,d.x,d.z,true);}
-function resetCellMotion(){vertical=jumpY=0;grounded=true;admin.flight=false;dashTime=0;dashEffects.clear();spellEffects.clear();for(const p of pulses){scene.remove(p.ring);p.ring.geometry.dispose();p.ring.material.dispose();}pulses.length=0;for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}effects.length=0;positionRecovery.reset(position);player.position.copy(position);}
+function resetCellMotion(){hostileShots.clear();vertical=jumpY=0;grounded=true;admin.flight=false;dashTime=0;dashEffects.clear();spellEffects.clear();for(const p of pulses){scene.remove(p.ring);p.ring.geometry.dispose();p.ring.material.dispose();}pulses.length=0;for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}effects.length=0;positionRecovery.reset(position);player.position.copy(position);}
 function setOverworldVisible(visible){world.group.visible=visible;sky.visible=visible;ambient.visible=visible;sun.visible=visible;for(const n of villageNpcs)n.root.visible=visible;}
 function sceneInstanceEnemies(){
  if(!activeInstance?.layout)return;
@@ -239,7 +243,7 @@ async function loadCell(entrance,floor=1,restorePosition=null){
  const layout=d?dungeonLayout(entrance,d,floor):null;
  if(layout&&!shard&&!restorePosition&&!activeInstance){
   const f=floorState(d,floor);
-  for(const r of layout.rooms)if(r.presetId==='numbered-room-6'&&f.encounters?.[r.id])
+  for(const r of layout.rooms)if(['numbered-room-6',RETINUE_PRESET].includes(r.presetId)&&f.encounters?.[r.id])
    applyInstanceAction(localWorld,{type:'resetArena',entranceId:entrance.id,floor,generation:d.generation,roomId:r.id},instanceActor());
  }
  const view=await createInteriorScene(entrance,layout,d?floorState(d,floor):null);
@@ -256,7 +260,7 @@ async function loadCell(entrance,floor=1,restorePosition=null){
 function leaveCell(){const a=activeInstance;if(!a)return;
  if(a.layout&&(!shard||deathTime!==null)){
   const f=floorState(localWorld.dungeons[a.entrance.id],a.floor);
-  for(const r of a.layout.rooms)if(r.presetId==='numbered-room-6'&&f.encounters?.[r.id]){
+  for(const r of a.layout.rooms)if(['numbered-room-6',RETINUE_PRESET].includes(r.presetId)&&f.encounters?.[r.id]){
    Promise.resolve(instanceMutation('resetArena',{roomId:r.id})).catch(()=>{});
   }
  }
@@ -293,7 +297,7 @@ async function openUpperEncounter(roomId){
   if(activeInstance!==a)return;
   sceneInstanceEnemies();
   a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
-  if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
+  if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId===RETINUE_PRESET?'The Bone Warden rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
    ?'The Bone King rises. Doors locked!':'Skeletons! Clear the chamber.');
   save(true);
  }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
@@ -305,6 +309,7 @@ function updateUpperEncounter(){
  const room=a.layout.rooms.find(r=>!f.encounters?.[r.id]&&(
   r.presetId===UPPER_PRESET&&upperChamberEntered(r,position.x,position.z,position.y)||
   r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)||
+  r.presetId===RETINUE_PRESET&&retinueEntered(r,position.x,position.z)||
   r.presetId==='numbered-room-6'&&Math.abs(position.x-r.x)<7.2&&Math.abs(position.z-r.z)<7.2));
  if(room)void openUpperEncounter(room.id);
 }
@@ -426,7 +431,7 @@ function animateActor(actor,name,dt) {
     const next=actor.animation.clipAction(actor.clips[clipName]);
     next.reset();
     const playback=actor.animationChoices?animationPlayback(name):'loop';
-    if(name==='Melee_2H_Attack_Spin'||playback==='once'||playback==='hold' || actor.animationChoices && name==='Jump_Idle' && clipName!=='Jump_Idle') {
+    if(name==='Melee_2H_Attack_Spin'||name==='Ranged_Magic_Shoot'||name==='Ranged_Bow_Release'||playback==='once'||playback==='hold' || actor.animationChoices && name==='Jump_Idle' && clipName!=='Jump_Idle') {
       next.setLoop(THREE.LoopOnce,1);next.clampWhenFinished=true;
     } else {
       next.setLoop(THREE.LoopRepeat,Infinity);next.clampWhenFinished=false;
@@ -638,7 +643,9 @@ function updateHostiles(dt) {
     h.slowTime=Math.max(0,(h.slowTime||0)-dt);
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
     const sameLevel=!h.encounter||Math.abs(position.y-p.y)<2;
-    const canStep=(x,z)=>canPatrol(x,z)&&(!h.encounter||(h.encounterLevel?groundY(x,z)>=3.1:groundY(x,z)<.3));
+    const canStep=(x,z)=>canPatrol(x,z)&&(!h.combatRoom||(()=>{
+      const q=upperLocal(h.combatRoom,x,z);return Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
+    })())&&(!h.encounter||(h.encounterLevel?groundY(x,z)>=3.1:groundY(x,z)<.3));
     if(!sameLevel)h.alert=0;
     if(sameLevel && !playerSafe && distance<(h.jailExit?12:29))h.alert=9;
     if(!playerSafe) {
@@ -671,7 +678,34 @@ function updateHostiles(dt) {
        }
       }
     }
-    if(h.bossWindup) {
+    const ranged=h.role==='mage'||h.role==='archer';
+    if(ranged&&sameLevel&&!playerSafe&&h.alert>0&&!(h.stun>0)){
+      h.shotCooldown=Math.max(0,(h.shotCooldown||0)-dt);
+      if(h.shotWindup>0){
+       h.shotWindup-=dt;
+       if(h.shotWindup<=0){
+        hostileShots.fire(h.role,p,position,h.damage);
+        h.shotWindup=0;h.shotCooldown=h.role==='mage'?2.5:2;
+        h.shotRelease=.4;
+       }
+      }else if(distance<16&&h.shotCooldown<=0){
+       h.shotWindup=.7;h.root.rotation.y=Math.atan2(position.x-p.x,position.z-p.z);
+      }
+    }
+    h.shotRelease=Math.max(0,(h.shotRelease||0)-dt);
+    if(ranged&&h.alert>0&&sameLevel&&!playerSafe){
+      if(h.stun>0)h.stun=Math.max(0,h.stun-dt);
+      else{
+       const v=rangedSteering(p,position,h.reverseStrafe?(h.phase<Math.PI?Math.PI:0):h.phase),step=dt*h.speed*(h.slowTime>0?.5:1)*(h.shotWindup?.35:1);
+       const ox=p.x,oz=p.z;
+       if(canStep(p.x+v.x*step,p.z))p.x+=v.x*step;
+       if(canStep(p.x,p.z+v.z*step))p.z+=v.z*step;
+       moving=p.x!==ox||p.z!==oz;
+       h.blockedStrafe=moving?0:(h.blockedStrafe||0)+dt;
+       if(h.blockedStrafe>.3){h.reverseStrafe=!h.reverseStrafe;h.blockedStrafe=0;}
+       h.root.rotation.y=Math.atan2(position.x-p.x,position.z-p.z);
+      }
+    } else if(h.bossWindup) {
       // Hold position while the ground attack is telegraphed.
     } else if(h.stun>0 && h.instanceEnemy!=='guardian'&&!h.instanceBoss) {
       h.stun=Math.max(0,h.stun-dt);
@@ -730,13 +764,16 @@ function updateHostiles(dt) {
     const fraction=h.health/h.maxHealth,half=h.elite?.94:.47;
     h.fill.scale.x=half*2*fraction;
     h.fill.position.x=-half+half*fraction;
-    if(!gameSafe(position.x,position.z) && sameLevel && distance<1.6 && !(h.stun>0) && damageCooldown<=0) {
+    if(!ranged&&!gameSafe(position.x,position.z) && sameLevel && distance<1.6 && !(h.stun>0) && damageCooldown<=0) {
       if(barrierTime>0) {
         barrierTime=0;spellBurst(position,0x93d9ff);toast('Barrier absorbed the hit.');
       } else health=Math.max(0,health-Math.max(1,(h.damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));
       lastCombat=performance.now();damageCooldown=.85;
     }
-    if(!h.instanceEnemy?.startsWith('mimic-'))animateActor(h.actor,h.bossWindup?'Melee_2H_Attack_Spin':moving?'Walking_A':'Idle',dt);
+    if(!h.instanceEnemy?.startsWith('mimic-'))animateActor(h.actor,h.bossWindup?'Melee_2H_Attack_Spin':
+      ranged&&h.shotWindup>0?(h.role==='mage'?'Ranged_Magic_Raise':'Ranged_Bow_Draw'):
+      ranged&&h.shotRelease>0?(h.role==='mage'?'Ranged_Magic_Shoot':'Ranged_Bow_Release'):
+      moving?'Walking_A':'Idle',dt);
   }
   for(let i=effects.length-1;i>=0;i--){
     const e=effects[i];e.life-=dt*1.3;
@@ -995,6 +1032,12 @@ const spellEffects=createSpellEffects(scene,{groundY,canMove,getHostiles:()=>hos
   heal(amount){health=Math.min(maxPlayerHealth(),health+amount*(activeInstance?.layout&&inCombat()?.5:1));}
 });
 spellEffects.setPlayerGetter(()=>position);
+const hostileShots=createHostileShots(scene,{canMove,groundY,getPlayer:()=>position,onHit(damage,point){
+ if(gameSafe(position.x,position.z)||damageCooldown>0)return;
+ if(barrierTime>0){barrierTime=0;spellBurst(point,0x93d9ff);}
+ else{health=Math.max(0,health-Math.max(1,(damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));spellBurst(point,0xffa050);}
+ damageCooldown=.85;lastCombat=performance.now();
+}});
 const barrierMesh=new THREE.Mesh(
   new THREE.SphereGeometry(1.05,20,14),
   new THREE.MeshBasicMaterial({color:0x83ceff,wireframe:true,transparent:true,opacity:.27,depthWrite:false})
@@ -1110,7 +1153,7 @@ function castSpell(name) {
 }
 function updatePulse(dt) {
   for(const name of Object.keys(cooldowns))cooldowns[name]=Math.max(0,cooldowns[name]-dt);
-  spellEffects.update(dt);
+  spellEffects.update(dt);hostileShots.update(dt);
   attackCooldown=Math.max(0,attackCooldown-dt);
   castTime=Math.max(0,castTime-dt);
   barrierTime=Math.max(0,barrierTime-dt);
@@ -1999,6 +2042,7 @@ async function init() {
     Object.assign(encounterAssets,{
       skeletonGolem:{...skeletonGolem,animations:clips},skeletonWarrior:{...skeletonWarrior,animations:clips},
       goblin:{...goblins.goblin,animations:clips},goblinChief:{...goblins.goblinChief,animations:clips},skeleton:{...skeletonVariants[0],animations:clips},boneRogue:{...skeletonVariants[1],animations:clips},boneMage:{...skeletonVariants[2],animations:clips},
+      boneRogueRed:playerAssets.Bone_Rogue,boneMageRed:playerAssets.Bone_Mage,
       boneWarrior:playerAssets.Bone_Warrior,rogue:playerAssets.Rogue,knight:playerAssets.Knight,mage:playerAssets.Mage
     });
     campEffects=createCampEffects(world.group,groundY);
