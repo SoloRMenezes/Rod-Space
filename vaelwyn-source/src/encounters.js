@@ -20,7 +20,7 @@ export const regions={
     label:'Crimson Wood',common:['rogue','knight','mage'],
     elites:[
       {id:'demon',label:'Demon King',model:'knight',height:3,hp:260,damage:16,speed:2.6,distance:128},
-      {id:'dracula',label:'Dracula',model:'rogue',height:2.5,hp:360,damage:19,speed:3.3,distance:166,tint:0xa96b89}
+      {id:'dracula',label:'Dracula',model:'dracula',height:1.95,hp:360,damage:19,speed:3.3,distance:166}
     ]
   },
   goblins:{

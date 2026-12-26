@@ -2108,7 +2108,9 @@ async function init() {
       asset.animations=clips;
       playerAssets[id]=asset;
     });
+    const vampire=await loadModel('Vampire');
     Object.assign(encounterAssets,{
+      dracula:{...vampire,animations:clips},
       skeletonGolem:{...skeletonGolem,animations:clips},skeletonWarrior:{...skeletonWarrior,animations:clips},
       goblin:{...goblins.goblin,animations:clips},goblinChief:{...goblins.goblinChief,animations:clips},skeleton:{...skeletonVariants[0],animations:clips},boneRogue:{...skeletonVariants[1],animations:clips},boneMage:{...skeletonVariants[2],animations:clips},
       boneMinionRed:playerAssets.Bone_Minion,boneRogueRed:playerAssets.Bone_Rogue,boneMageRed:playerAssets.Bone_Mage,
