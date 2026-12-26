@@ -205,7 +205,8 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
    // Continue masonry beneath the stairwell side walls down to the entrance floor.
    const stairSide=flights.some(f=>{
     const along=(x-f.x)*f.dx+(z-f.z)*f.dz;
-    return dx*f.dx+dz*f.dz===0&&along>=f.high&&along<=f.low+TILE/2;
+    const across=(wx-f.x)*f.dz-(wz-f.z)*f.dx;
+    return dx*f.dx+dz*f.dz===0&&Math.abs(across)<=TILE/2+.02&&along>=f.high&&along<=f.low+TILE/2;
    });
    if(stairSide)batch('wall',wx,-ENTRY_HEIGHT,wz,TILE+gap,ENTRY_HEIGHT,.42,angle);
    if(torchLighting&&!room&&variation%5===0&&!stairSide){

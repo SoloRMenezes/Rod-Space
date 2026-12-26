@@ -583,7 +583,9 @@ export function dungeonStairs(layout) {
   }
   const [sx,sz]=side,dx=sz,dz=-sx,angle=Math.atan2(dx,dz);
   const rightX=Math.cos(angle),rightZ=-Math.sin(angle);
-  const model=sx*rightX+sz*rightZ>0?'stairs_wall_left':'stairs_wall_right';
+  // The rendered stair is rotated by PI to make its high end face the door.
+  // That rotation also swaps the asset's left and right walls.
+  const model=sx*rightX+sz*rightZ>0?'stairs_wall_right':'stairs_wall_left';
   const entry=id==='exit'&&layout.raisedEntrance,flight=entry?dungeonEntryFlights(layout)[0]:null;
   return {id,...(entry?{base:-ENTRY_HEIGHT}:{}),x:room.x+sx*5.05,z:room.z+sz*5.05,dx,dz,angle,model,sideX:sx,sideZ:sz,
    doorX:room.x+sx*2*TILE+dx*2.5*TILE,doorZ:room.z+sz*2*TILE+dz*2.5*TILE,landingEnd:6.1,

@@ -38,11 +38,25 @@ test('authored stairs rise toward their gallery in every room orientation',()=>{
 });
 
 test('generated stair ascent points toward its landing and door',()=>{
- for(let seed=0;seed<100;seed++)for(const s of dungeonStairs(generateFloor(String(seed),1,3,'normal',24))){
+ for(let seed=0;seed<100;seed++)for(const s of dungeonStairs(generateFloor(String(seed),1,3,'normal',24))) {
   assert.ok(Math.abs(Math.sin(s.angle)-s.dx)<1e-6);
   assert.ok(Math.abs(Math.cos(s.angle)-s.dz)<1e-6);
   assert.ok((s.doorX-s.x)*s.dx+(s.doorZ-s.z)*s.dz>3.2);
  }
+});
+
+test('single stair walls face the outside wall after the asset rotation',()=>{
+ let checked=0;
+ for(let seed=0;seed<100;seed++)for(const s of dungeonStairs(generateFloor(String(seed),1,3,'normal',24))) {
+  if(!['stairs_wall_left','stairs_wall_right'].includes(s.model))continue;
+  // In the KayKit assets, left has its wall at local +X and right at -X.
+  const localWallX=s.model==='stairs_wall_left'?1:-1;
+  const angle=s.angle+Math.PI;
+  const wallX=localWallX*Math.cos(angle),wallZ=-localWallX*Math.sin(angle);
+  assert.ok(wallX*s.sideX+wallZ*s.sideZ>.99,'wall faces room perimeter '+seed+' '+s.id);
+  checked++;
+ }
+ assert.ok(checked>0);
 });
 
 test('legacy compact rooms have reachable stair transitions',()=>{
