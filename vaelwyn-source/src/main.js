@@ -20,7 +20,7 @@ import { readSlots,writeSlots,makeSlot,defaultAppearance,adjacentSlot } from './
 import { createSaveSelector } from './save-selector.js';
 import {createVillageNpcs, targetVillager, routePosition, nextVillagerLine } from './village-npcs.js';
 import { loadModel } from './character-library.js';
-import {adminEntities,parseAdminCommand,isAdminShortcut} from './admin-commands.js';
+import {parseAdminCommand,isAdminShortcut} from './admin-commands.js';
 import {createPositionRecovery} from './position-recovery.js';
 import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
@@ -1335,7 +1335,7 @@ function showPauseMain() {
 function pause() {
   if(!playing || paused || entry?.kind==='cell')return;
   touchControls.reset();
-  if(admin.open){admin.open=false;adminDialog.close();keys.clear();}
+  if(admin.open){admin.open=false;adminDialog.hidden=true;$('admin-command-form').hidden=true;keys.clear();}
   if(entry)finishEntry(false);
   if(inventory.open)inventory.hide();
   grimoire.close();
@@ -1558,25 +1558,30 @@ function searchCampCache() {
   return true;
 }
 const adminDialog=$('admin-panel');
-function refreshAdmin() {
-  $('admin-fly').textContent='Flight: '+(admin.flight?'on':'off');
-  $('admin-fly').setAttribute('aria-pressed',String(admin.flight));
-  $('admin-freeze').textContent=admin.frozen?'Resume time':'Freeze time';
-  $('admin-freeze').setAttribute('aria-pressed',String(admin.frozen));
-  $('admin-fog').textContent='Fog: '+(admin.fog?'on':'off');
-  $('admin-fog').setAttribute('aria-pressed',String(admin.fog));
-  $('admin-speed').value=admin.speed;$('admin-speed-value').textContent=admin.speed;
-  const hour=(dayPhase*24+6)%24;
-  $('admin-time').value=hour;
-  $('admin-time-value').textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');
+const adminInput=$('admin-command'),adminForm=$('admin-command-form');
+const adminCommands=['fly','unstuck','speed','time','freeze','fog','spawn','clear','heal'];
+for(const name of adminCommands){
+  const button=document.createElement('button');button.type='button';button.textContent='/'+name;button.dataset.command=name;
+  button.onclick=()=>{
+    const hour=(dayPhase*24+6)%24;
+    const value=name==='speed'?admin.speed:name==='time'?Math.round(hour*10)/10:null;
+    adminInput.value='/'+name+(value!==null?' '+value:name==='spawn'?' ':'');
+    adminInput.focus();adminInput.setSelectionRange(adminInput.value.length,adminInput.value.length);
+  };
+  $('admin-list').append(button);
+}
+function refreshAdmin(){
+  for(const [name,active] of Object.entries({fly:admin.flight,freeze:admin.frozen,fog:admin.fog}))
+    $('admin-list').querySelector('[data-command="'+name+'"]').setAttribute('aria-pressed',String(active));
 }
 function toggleAdmin() {
   if(admin.open) {
-    admin.open=false;adminDialog.close();keys.clear();syncMouseMode();
+    admin.open=false;adminDialog.hidden=true;adminForm.hidden=true;keys.clear();syncMouseMode();
     if(firstPerson)requestMouse();
   } else if(playing && !paused && !entry && !inventory.open && !grimoire.open) {
     admin.open=true;keys.clear();releaseMouse();syncMouseMode();
-    refreshAdmin();adminDialog.showModal();$('admin-title').focus({preventScroll:true});
+    refreshAdmin();adminDialog.hidden=false;adminForm.hidden=false;adminInput.value='/';
+    adminInput.focus({preventScroll:true});adminInput.setSelectionRange(1,1);
   }
 }
 function recoverStuckPosition(flight=admin.flight) {
@@ -1600,12 +1605,12 @@ function runAdmin(command) {
         vertical=0;grounded=true;if(!supported)position.y=groundY(position.x,position.z);
         jumpY=Math.max(0,position.y-groundY(position.x,position.z));player.position.copy(position);
         positionRecovery.remember(position);
-        if(recovered){$('admin-status').textContent='Returned to last safe position.';refreshAdmin();save();return;}
+        if(recovered){$('admin-status').textContent='Returned to last safe position.';refreshAdmin();save();return true;}
       } else {positionRecovery.remember(position);vertical=0;grounded=false;dashTime=shiftTime=0;dashEffects.clear();}
     } else if(c.name==='unstuck') {
       const recovered=recoverStuckPosition();
       $('admin-status').textContent=recovered?'Returned to last safe position.':canMove(position.x,position.z)?'Already in a clear position.':'No safe position found.';
-      refreshAdmin();if(recovered)save();return;
+      refreshAdmin();if(recovered)save();return true;
     } else if(c.name==='speed')admin.speed=c.value;
     else if(c.name==='time')dayPhase=((c.value-6)/24%1+1)%1;
     else if(c.name==='freeze')admin.frozen=!admin.frozen;
@@ -1627,13 +1632,10 @@ function runAdmin(command) {
         const x=position.x+Math.sin(angle)*dist,z=position.z-Math.cos(angle)*dist;
         if(basinRadius(x,z)<worldLimit && spawnHostile(x,z,elite?.model||c.entity,stats,eliteEntry?.region||regionAt(x,z)||'goblins',true))count++;
       }
-      $('admin-status').textContent='Spawned '+count+' '+c.entity+'.';refreshAdmin();return;
+      $('admin-status').textContent='Spawned '+count+' '+c.entity+'.';refreshAdmin();return true;
     }
-    $('admin-status').textContent='Done · '+c.name;refreshAdmin();
-  } catch(error){$('admin-status').textContent=error.message;}
-}
-for(const entity of adminEntities) {
-  const option=document.createElement('option');option.value=entity;option.textContent=entity;$('admin-entity').append(option);
+    $('admin-status').textContent='Done · '+c.name;refreshAdmin();return true;
+  } catch(error){$('admin-status').textContent=error.message;return false;}
 }
 $('admin-hud').onclick=toggleAdmin;
 $('admin-pause').onclick=()=>{
@@ -1642,17 +1644,37 @@ $('admin-pause').onclick=()=>{
   toggleAdmin();
 };
 $('admin-close').onclick=toggleAdmin;
-adminDialog.addEventListener('cancel',e=>{e.preventDefault();toggleAdmin();});
-$('admin-fly').onclick=()=>runAdmin('fly');
-$('admin-unstuck').onclick=()=>runAdmin('unstuck');
-$('admin-freeze').onclick=()=>runAdmin('freeze');
-$('admin-fog').onclick=()=>runAdmin('fog');
-$('admin-clear').onclick=()=>runAdmin('clear');
-$('admin-heal').onclick=()=>runAdmin('heal');
-$('admin-speed').oninput=e=>runAdmin('speed '+e.target.value);
-$('admin-time').oninput=e=>runAdmin('time '+e.target.value);
-$('admin-spawn').onclick=()=>runAdmin('spawn '+$('admin-entity').value+' '+$('admin-count').value);
-$('admin-command-form').onsubmit=e=>{e.preventDefault();runAdmin($('admin-command').value);$('admin-command').select();};
+adminInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();adminForm.requestSubmit();}
+});
+adminForm.onsubmit=e=>{
+  e.preventDefault();
+  if(runAdmin(adminInput.value)){toggleAdmin();return;}
+  toast($('admin-status').textContent);adminInput.focus();
+};
+const dragHandle=$('admin-drag');
+let adminDrag=null;
+function clampAdminPanel(left,top){
+  const rect=adminDialog.getBoundingClientRect();
+  adminDialog.style.left=Math.max(0,Math.min(innerWidth-rect.width,left))+'px';
+  adminDialog.style.top=Math.max(0,Math.min(innerHeight-rect.height,top))+'px';
+  adminDialog.style.right='auto';
+}
+dragHandle.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')||e.button!==0)return;
+  const r=adminDialog.getBoundingClientRect();
+  adminDrag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};
+  dragHandle.setPointerCapture(e.pointerId);e.preventDefault();
+});
+dragHandle.addEventListener('pointermove',e=>{
+  if(adminDrag?.id===e.pointerId)clampAdminPanel(e.clientX-adminDrag.x,e.clientY-adminDrag.y);
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])
+  dragHandle.addEventListener(event,()=>{adminDrag=null;});
+window.addEventListener('resize',()=>{
+  if(!admin.open||!adminDialog.style.left)return;
+  const r=adminDialog.getBoundingClientRect();clampAdminPanel(r.left,r.top);
+});
 document.addEventListener('keydown',e=>{
   if(saveSelector.open)return;
   if(titleSettingsOpen) {
@@ -1666,7 +1688,8 @@ document.addEventListener('keydown',e=>{
   if(worldMap.open){
     if(['KeyM','Escape'].includes(e.code)){e.preventDefault();if(!e.repeat)worldMap.close();}return;
   }
-  if(admin.open || talkingNpc)return;
+  if(admin.open){if(e.code==='Escape'&&!e.repeat){e.preventDefault();toggleAdmin();}return;}
+  if(talkingNpc)return;
   if(!playing || entry)return;
   if((e.code==='ControlLeft' || e.code==='ControlRight') && !paused && !inventory.open) {
     if(nativeMouse)return; // macOS handles modifier changes in the host.
