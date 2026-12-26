@@ -24,7 +24,7 @@ import {createPositionRecovery} from './position-recovery.js';
 import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
 import {playerSpeed,runAnimationRate,flightVertical} from './movement-speed.js';
-import {clampCameraPitch,orbitOffset,shoulderOffset} from './camera-orbit.js';
+import {clampCameraPitch,orbitOffset,shoulderOffset,cameraShowsCharacter} from './camera-orbit.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
 import { loadGoblinAssets } from './goblin-model.js';
@@ -1035,11 +1035,12 @@ function updateCamera(dt) {
     if(activeInstance?.entrance.kind==='dungeon')tmp.y=Math.min(tmp.y,DUNGEON_WALL_HEIGHT-.8);
     if(activeInstance){const end=tmp.clone(),start=position.clone();start.y+=1.6;for(let i=1;i<=20;i++){const v=start.clone().lerp(end,i/20);if(!activeInstance.view.cameraClear(v.x,v.z)){tmp.copy(start).lerp(end,Math.max(0,(i-1)/20));break;}}}
     tmp.y=Math.max(tmp.y,groundY(tmp.x,tmp.z)+.6);
-    if(entry || locked)camera.position.copy(tmp);
+    if(entry || locked || activeInstance)camera.position.copy(tmp);
     else camera.position.lerp(tmp,1-Math.exp(-dt*14));
     camera.position.y=Math.max(camera.position.y,groundY(camera.position.x,camera.position.z)+.45);
     camera.lookAt(target);
   }
+  if(player)player.visible=cameraShowsCharacter(camera.position,position,firstPerson);
 }
 function setZoom(value,fromTouch=false) {
   if(!fromTouch)touchZoomTarget=null;
@@ -1241,7 +1242,7 @@ function updatePulse(dt) {
   }
 }
 const worldMap=createWorldMap();
-function drawMap(){if(activeInstance){const ctx=$('map').getContext('2d'),n=180,scale=5;ctx.fillStyle='#192d26';ctx.fillRect(0,0,n,n);ctx.save();ctx.translate(n/2,n/2);ctx.rotate(-yaw);ctx.translate(-position.x*scale,-position.z*scale);ctx.fillStyle='#bba982';for(const tile of activeInstance.view.tiles){const [x,z]=tile.split(',').map(Number);ctx.fillRect((x*2.6-1.3)*scale,(z*2.6-1.3)*scale,2.6*scale+.1,2.6*scale+.1);}ctx.fillStyle='#dd827b';for(const h of hostiles){ctx.beginPath();ctx.arc(h.root.position.x*scale,h.root.position.z*scale,2.5,0,Math.PI*2);ctx.fill();}ctx.restore();ctx.fillStyle='#f5e1a8';ctx.beginPath();ctx.moveTo(n/2,n/2-7);ctx.lineTo(n/2-5,n/2+5);ctx.lineTo(n/2+5,n/2+5);ctx.closePath();ctx.fill();return;}worldMap.draw({x:position.x,z:position.z,yaw},hostiles);}
+function drawMap(){if(activeInstance){const ctx=$('map').getContext('2d'),n=180,scale=5;ctx.fillStyle='#192d26';ctx.fillRect(0,0,n,n);ctx.save();ctx.translate(n/2,n/2);ctx.rotate(-yaw);ctx.translate(-position.x*scale,-position.z*scale);ctx.fillStyle='#bba982';if(activeInstance.view.mapFloors){for(const f of activeInstance.view.mapFloors)ctx.fillRect((f.x-f.w/2)*scale,(f.z-f.d/2)*scale,f.w*scale+.1,f.d*scale+.1);}else for(const tile of activeInstance.view.tiles||[]){const [x,z]=tile.split(',').map(Number);ctx.fillRect((x*2.6-1.3)*scale,(z*2.6-1.3)*scale,2.6*scale+.1,2.6*scale+.1);}ctx.fillStyle='#dd827b';for(const h of hostiles){ctx.beginPath();ctx.arc(h.root.position.x*scale,h.root.position.z*scale,2.5,0,Math.PI*2);ctx.fill();}ctx.restore();ctx.fillStyle='#f5e1a8';ctx.beginPath();ctx.moveTo(n/2,n/2-7);ctx.lineTo(n/2-5,n/2+5);ctx.lineTo(n/2+5,n/2+5);ctx.closePath();ctx.fill();return;}worldMap.draw({x:position.x,z:position.z,yaw},hostiles);}
 function drawMapBase(){drawMap();}
 let mapWasLocked=false;
 function openWorldMap(){

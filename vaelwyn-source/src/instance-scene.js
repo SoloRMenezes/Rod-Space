@@ -19,14 +19,13 @@ import {rockFloorPlacement} from './dungeon-floor.js';
 import {showFloorUndersides} from './floor-materials.js';
 import {createTorchLighting} from './dungeon-lighting.js';
 import {createDungeonVisibility,dungeonChunkKey} from './dungeon-visibility.js';
-import {remasteredFile} from './dungeon-kit.js';
+import {instanceModelSource} from './dungeon-kit.js';
 import {DUNGEON_WALL_LAYER} from './dungeon-atmosphere.js';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {tavernLayout,TAVERN_BOUNDS,TAVERN_EXIT} from './hollowmere-tavern.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {dungeonPropPath} from './kaykit-packs.js';
 import {TILE, ENTRY_HEIGHT, room2StairClear, arenaLocked, chestState, gateOpen, dungeonStairs, dungeonGroundHeight, dungeonEntryFlights, dungeonEntryTiles} from './instance-state.js';
 const loader=new GLTFLoader(),cache=new Map();
 const key=(x,z)=>x+','+z;
@@ -34,14 +33,13 @@ const directions=[[0,-1],[1,0],[0,1],[-1,0]];
 const models=['wall','wall_door','wall_window','tileBrickA_large','floorDecoration_wood','door','stairs','stairs_wide','tableMedium','chair','bench','bookcaseFilled','barrel','crate','potA_decorated','torch','torchWall','chest_common','chest_common_empty','chest_rare_mimic','banner','bookA','mug','plate','lootSackA','wall_gateDoor','bookcaseWideFilled','tableSmall','potionMedium_green','bookOpenA','potB_decorated','lootSackB','coinsMedium','stairs_walled','stairs_wall_left','stairs_wall_right','barrier'];
 const dungeonModels=['reference_door_open','wallScaffold','wallShelves','wallCracked','wallPillar','wallWindowScaffold','wallDoorScaffold','floorRocks','floorWood','bannerRed','bannerBlue'];
 export function loadInstanceModel(name,remastered=false){
- const file=remastered?(remasteredFile(name)||roomLibrary.catalog[name]?.file):null,key=(file?'remastered:':'legacy:')+name;
- const legacy=name.startsWith('legacy_');
- const path=legacy?import.meta.env.BASE_URL+'packs/kaykit-dungeon/Models/gltf/'+roomLibrary.catalog[name].file:
-  file?import.meta.env.BASE_URL+'packs/kaykit-dungeon-remastered/Models/gltf/'+file:dungeonPropPath(name);
+ const source=instanceModelSource(name,remastered,roomLibrary.catalog);
+ const key=source.pack+'/'+source.file;
+ const path=import.meta.env.BASE_URL+'packs/'+source.pack+'/Models/gltf/'+source.file;
  if(!cache.has(key))cache.set(key,loader.loadAsync(path).then(g=>{
   if(/^(layout_(stone|wood)|piece_floor_|floorRocks$|floorWood$|tileBrickA_large$|floorDecoration_wood$)/.test(name))showFloorUndersides(g.scene);
   const box=new THREE.Box3().setFromObject(g.scene),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-  return {scene:g.scene,size,center,minY:box.min.y,openDoor:file==='reference_door_open.glb'};
+  return {scene:g.scene,size,center,minY:box.min.y,openDoor:source.file==='reference_door_open.glb'};
  }).catch(error=>{cache.delete(key);throw error;}));
  return cache.get(key);
 }
@@ -120,12 +118,13 @@ async function createTavernScene(){
   return Math.abs(x)<TAVERN_BOUNDS.x-.33-r&&Math.abs(z)<TAVERN_BOUNDS.z-.33-r&&
    !obstacles.some(o=>Math.abs(x-o.x)<o.rx+r&&Math.abs(z-o.z)<o.rz+r);
  }
- return {group,floor,targets,walkable,cameraClear:walkable,updateChests(){},
+ return {group,floor,targets,mapFloors:plan.assets.filter(a=>a.name==='layout_wood').map(({x,z,w,d})=>({x,z,w,d})),walkable,cameraClear:walkable,updateChests(){},
   dispose(){group.removeFromParent();props.traverse(o=>{if(o.isInstancedMesh){o.geometry.dispose();o.material.dispose();}});}};
 }
 export async function createInteriorScene(entrance,layout=null,floorData=null){
  if(entrance.kind==='house'&&entrance.style==='tavern')return createTavernScene();
- const assets=new Map(await Promise.all([...new Set([...models,...(entrance.kind==='dungeon'?[...dungeonModels,...(layout?.entryKey||layout?.pickupKeys?.length?['kit_key']:[]),...(layout?.chests?.some(c=>c.gold)?['kit_chest_gold']:[]),...(layout?.rooms||[]).flatMap((r,i)=>selectRoomPreset(roomLibrary,r,i)?.props.map(p=>p.model)||[])]:[])])].map(async n=>[n,await loadInstanceModel(n,entrance.kind==='dungeon')])));
+ const houseModels=['wall','wall_door','wall_window','tileBrickA_large','floorDecoration_wood','door','tableMedium','chair','bench','bookcaseFilled','barrel','potA_decorated','torch','chest_common','banner','mug','plate'];
+ const assets=new Map(await Promise.all([...new Set([...(entrance.kind==='house'?houseModels:models),...(entrance.kind==='dungeon'?[...dungeonModels,...(layout?.entryKey||layout?.pickupKeys?.length?['kit_key']:[]),...(layout?.chests?.some(c=>c.gold)?['kit_chest_gold']:[]),...(layout?.rooms||[]).flatMap((r,i)=>selectRoomPreset(roomLibrary,r,i)?.props.map(p=>p.model)||[])]:[])])].map(async n=>[n,await loadInstanceModel(n,entrance.kind==='dungeon')])));
  const displayModels=new Map();
  if(layout?.rooms.some(r=>r.presetId===TREASURY_PRESET)){
   const preset=roomLibrary.presets.find(p=>p.id===TREASURY_PRESET);

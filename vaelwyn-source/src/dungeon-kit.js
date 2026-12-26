@@ -19,3 +19,15 @@ export function remasteredFile(name){
  const model=remasteredModels[name];
  return model?(model.endsWith('.glb')?model:model+'.gltf.glb'):null;
 }
+
+// Resolve the actual pack for each model before loading. Some props only exist
+// in the original pack and the stair variants only exist in the remaster.
+export function instanceModelSource(name,remastered,catalog){
+ const originalOnly=name.startsWith('legacy_');
+ const remasterOnly=['stairs_walled','stairs_wall_left','stairs_wall_right','barrier'].includes(name);
+ const file=remasteredFile(name);
+ if(originalOnly)return {pack:'kaykit-dungeon',file:catalog[name]?.file};
+ if((remastered||remasterOnly)&&file)return {pack:'kaykit-dungeon-remastered',file};
+ if(remastered&&catalog[name]?.file)return {pack:'kaykit-dungeon-remastered',file:catalog[name].file};
+ return {pack:'kaykit-dungeon',file:name+'.gltf.glb'};
+}

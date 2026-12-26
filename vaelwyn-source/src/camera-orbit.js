@@ -28,3 +28,11 @@ export function shoulderOffset(zoom,pitch,pull=1) {
     ahead:1.1*Math.cos(pitch)
   };
 }
+
+// A shortened indoor camera boom can put the lens inside the player's hat.
+export function cameraShowsCharacter(camera,feet,firstPerson=false){
+ if(firstPerson)return false;
+ const horizontal=Math.hypot(camera.x-feet.x,camera.z-feet.z);
+ const relativeY=camera.y-feet.y;
+ return !(horizontal<1.45&&relativeY>-.2&&relativeY<3.25);
+}
