@@ -554,6 +554,20 @@ export function dungeonStairs(layout) {
  const tiles=new Set(layout.tiles);
  function stair(room,id) {
   const dirs=[[0,1],[1,0],[0,-1],[-1,0]];
+  const compact=!tiles.has(tileKey(Math.round(room.x/TILE)+2,Math.round(room.z/TILE)+2));
+  if(compact){
+   const side=dirs.find(([x,z])=>!tiles.has(tileKey(Math.round(room.x/TILE)+x*2,Math.round(room.z/TILE)+z*2)));
+   if(side){
+    const [sx,sz]=side,dx=sz,dz=-sx,angle=Math.atan2(dx,dz);
+    const x=room.x+sx*TILE,z=room.z+sz*TILE;
+    return {id,x,z,dx,dz,angle,model:'stairs_walled',sideX:sx,sideZ:sz,
+     doorX:x+dx*1.5*TILE,doorZ:z+dz*1.5*TILE,landingEnd:1.5*TILE,
+     spawn:{x:room.x-dx*2,z:room.z-dz*2,yaw:Math.atan2(-dx*2-sx*TILE,-dz*2-sz*TILE)}};
+   }
+   return {id,x:room.x,z:room.z,dx:0,dz:1,angle:0,model:'stairs_walled',sideX:0,sideZ:0,
+    doorX:room.x,doorZ:room.z+1.5*TILE,landingEnd:1.5*TILE,
+    spawn:{x:room.x,z:room.z-2,yaw:Math.PI}};
+  }
   const side=dirs.find(([x,z])=>!tiles.has(tileKey(Math.round(room.x/TILE)+x*3,Math.round(room.z/TILE)+z*3)));
   if(!side){
    if(id==='exit'&&layout.raisedEntrance){

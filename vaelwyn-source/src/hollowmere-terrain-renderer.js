@@ -269,7 +269,7 @@ const tuckedTopPromises=new Map();
 export async function renderAutoTerrain(records,loadModel,{paintSurface,surfaceStyle,omitBuried=false,hasCell,allowCorner,nativeJoins=false}={}) {
   const plan=terrainPlan(records,hasCell), batches=new Map();
   function add(name,index,x,y,z,rotation,sx=1,sy=1,sz=1,style=null) {
-    const id=[name,style,Math.floor(x/96),Math.floor(z/96)].join('|');
+    const id=[name,style,Math.floor(x/128),Math.floor(z/128)].join('|');
     if(!batches.has(id))batches.set(id,{name,style,entries:[]});
     const matrix=new THREE.Matrix4().makeScale(sx,sy,sz)
       .multiply(new THREE.Matrix4().makeRotationY(rotation*Math.PI/2));

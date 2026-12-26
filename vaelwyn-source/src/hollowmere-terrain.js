@@ -1,3 +1,4 @@
+import {groupTerrain} from './terrain-culling.js';
 import {joinTerrainPaths,localPathIndexes} from './terrain-join.js';
 import * as THREE from 'three';
 import {memorialPathCells} from './hollowmere-memorial.js';
@@ -75,8 +76,8 @@ export async function addHollowmereTerrain(parent,worldPaths) {
     paintSurface,nativeJoins:true,omitBuried:true,hasCell:has
   });
   const group=new THREE.Group();group.scale.setScalar(1/HOLLOWMERE_SCALE);
-  group.add(...terrain);parent.add(group);
-  return group;
+  const chunks=groupTerrain(group,terrain);parent.add(group);
+  return chunks;
 }
 
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -165,6 +166,6 @@ export async function addOuterTerrain(parent,roadCells) {
     paintSurface:paint,nativeJoins:true,omitBuried:true,hasCell:has
   });
   const hillGroup=new THREE.Group();hillGroup.scale.setScalar(1/2.1);
-  hillGroup.add(...hills);group.add(hillGroup);
-  return group;
+  const chunks=groupTerrain(hillGroup,hills);group.add(hillGroup);
+  return chunks;
 }

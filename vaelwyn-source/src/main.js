@@ -2046,7 +2046,7 @@ function frame() {
   customizer.render(dt,!playing && !$("menu").hidden);
   if(player && !playing)player.visible=false;
   updateCamera(dt);
-  if(world&&!activeInstance)world.updateLods(camera.position,dt);
+  if(world&&!activeInstance)world.updateLods(camera,dt);
   if(world&&!activeInstance)world.updateOcclusion(occlusionPosition.set(position.x,groundY(position.x,position.z),position.z),playing && !firstPerson,camera.position);
   if(!activeInstance)campEffects?.(clock.elapsedTime,position);
   sky.position.copy(camera.position);

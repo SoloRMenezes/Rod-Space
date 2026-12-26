@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generateFloor,dungeonEntryFlights,dungeonEntryFloorParts,dungeonGroundHeight,dungeonStairs,TILE} from '../src/instance-state.js';
+import {generateFloor,dungeonEntryFlights,dungeonEntryFloorParts,dungeonEntryTiles,dungeonGroundHeight,dungeonStairs,stairActivated,TILE} from '../src/instance-state.js';
 import {jailWorldPose} from '../src/dungeon-jail.js';
 import library from '../src/dungeon-room-presets.json' with {type:'json'};
 
@@ -42,5 +42,24 @@ test('generated stair ascent points toward its landing and door',()=>{
   assert.ok(Math.abs(Math.sin(s.angle)-s.dx)<1e-6);
   assert.ok(Math.abs(Math.cos(s.angle)-s.dz)<1e-6);
   assert.ok((s.doorX-s.x)*s.dx+(s.doorZ-s.z)*s.dz>3.2);
+ }
+});
+
+test('legacy compact rooms have reachable stair transitions',()=>{
+ for(let seed=0;seed<100;seed++){
+  const layout=generateFloor(String(seed),1,3,'normal',1),tiles=dungeonEntryTiles(layout);
+  const walk=(x,z)=>[[0,0],[.52,0],[-.52,0],[0,.52],[0,-.52],
+   [.364,.364],[-.364,.364],[.364,-.364],[-.364,-.364]].every(([dx,dz])=>
+    tiles.has(Math.floor((x+dx)/TILE+.5)+','+Math.floor((z+dz)/TILE+.5)));
+  for(const s of dungeonStairs(layout)){
+   const facingX=-Math.sin(s.spawn.yaw),facingZ=-Math.cos(s.spawn.yaw);
+   assert.ok(facingX*(s.x-s.spawn.x)+facingZ*(s.z-s.spawn.z)>0,'spawn faces stairs');
+   let reachable=false;
+   for(let a=s.landingEnd-.85;a<=s.landingEnd;a+=.05){
+    const x=s.x+a*s.dx,z=s.z+a*s.dz;
+    if(walk(x,z)&&stairActivated(s,x,z))reachable=true;
+   }
+   assert.ok(reachable,'seed '+seed+' '+s.id);
+  }
  }
 });

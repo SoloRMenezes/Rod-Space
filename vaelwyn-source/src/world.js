@@ -15,6 +15,7 @@ import {memorial,nearMemorialPath,memorialPathCells} from './hollowmere-memorial
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {hollowmereHomes} from './hollowmere-village.js';
 import {addHollowmereTerrain,addOuterTerrain,hollowmerePathCell,hollowmereHeight,hollowmereLake,inHollowmere} from './hollowmere-terrain.js';
+import {updateTerrainCulling} from './terrain-culling.js';
 
 const clamp = x => Math.max(0, Math.min(1, x));
 const smooth = x => { x = clamp(x); return x*x*(3-2*x); };
@@ -93,8 +94,8 @@ export async function makeWorld(scene) {
   const rand = randomGenerator(14281);
   const group = new THREE.Group(); scene.add(group);
   const floor=new THREE.Group();group.add(floor);
-  await addHollowmereTerrain(floor,outerRoadCells);
-  await addOuterTerrain(floor,outerRoadCells);
+  const hollowmereChunks=await addHollowmereTerrain(floor,outerRoadCells);
+  const outerChunks=await addOuterTerrain(floor,outerRoadCells);
   const water=mesh(new THREE.CircleGeometry(1,64),standard(0x4297ac,{roughness:.27,metalness:.08}),group);
   water.rotation.x=-Math.PI/2; water.scale.set(hollowmereLake.rx*1.35,hollowmereLake.rz*1.25,1);
   water.position.set(hollowmereLake.x,1.4/2.1,hollowmereLake.z); water.receiveShadow=true;
@@ -368,9 +369,11 @@ export async function makeWorld(scene) {
   await grass.ready;
   let lodTimer=0;
   function updateLods(camera,dt) {
+    updateTerrainCulling(hollowmereChunks,camera);
+    updateTerrainCulling(outerChunks,camera);
     lodTimer-=dt;if(lodTimer>0)return;lodTimer=.25;
     for(const item of treeLods) {
-      const distance=Math.max(0,camera.distanceTo(item.centre)-Math.min(30,item.radius*.4));
+      const distance=Math.max(0,camera.position.distanceTo(item.centre)-Math.min(30,item.radius*.4));
       const level=treeDetailLevel(distance);
       if(level===item.level)continue;
       item.level=level;item.levels.forEach((mesh,i)=>{mesh.visible=i===level;});
