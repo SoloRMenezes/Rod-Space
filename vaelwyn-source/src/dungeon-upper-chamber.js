@@ -36,6 +36,6 @@ export function upperChamberEntered(room,x,z,y){
 export function upperChamberEnemies(room,preset,hpScale){
  return (preset.skeletonCells||[]).flatMap(cell=>(cell.spawns||[]).map((p,i)=>({
   id:room.id+'-upper-'+cell.id+'-'+i,model:'skeleton',...jailWorldPose(room,p),
-  encounter:room.id,hp:Math.round(75*hpScale),damage:Math.round(9*hpScale),height:1.75,speed:2.8
+  encounter:room.id,level:p.y>2?1:0,hp:Math.round(75*hpScale),damage:Math.round(9*hpScale),height:1.75,speed:2.8
  })));
 }

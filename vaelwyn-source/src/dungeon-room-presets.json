@@ -17875,7 +17875,93 @@
         "width": 7,
         "depth": 7
       },
-      "wallMode": "authored"
+      "wallMode": "authored",
+      "encounterSpawns": [
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": -2.8,
+          "z": -6.1,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": -1.5,
+          "z": -3.9,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": -2.8,
+          "z": -1.7,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": -1.5,
+          "z": 0.5,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": -2.8,
+          "z": 2.5,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": -2.2,
+          "z": 5.7,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": 2.8,
+          "z": -6.1,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": 1.5,
+          "z": -3.9,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": 2.8,
+          "z": -1.7,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": 1.5,
+          "z": 0.5,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": 2.8,
+          "z": 2.5,
+          "height": 1.75
+        },
+        {
+          "model": "boneMinionRed",
+          "role": "knife",
+          "x": 2.2,
+          "z": 5.7,
+          "height": 1.75
+        }
+      ]
     },
     {
       "id": "archive",

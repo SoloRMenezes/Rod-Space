@@ -49,6 +49,7 @@ import { createWorldMap } from './world-map.js';
 import { createSpellEffects } from './spell-effects.js';
 import {retinueAppearance} from './retinue-appearance.js';
 import {createHostileShots} from './hostile-shots.js';
+import {BARRACKS_PRESET,barracksEntered} from './dungeon-barracks.js';
 import {RETINUE_PRESET,retinueEntered,rangedSteering} from './dungeon-retinue.js';
 import {upperLocal} from './dungeon-upper-chamber.js';
 import { spellCosts,spells,spellCooldowns } from './spell-catalog.js';
@@ -217,7 +218,15 @@ function sceneInstanceEnemies(){
  for(const h of [...hostiles])if(h.instanceEnemy&&!desired.some(e=>e.id===h.instanceEnemy&&enemyHP(f,e)>0)){dissolve(h,0x9fffe8);hostiles.splice(hostiles.indexOf(h),1);}
  for(const e of desired){const hp=enemyHP(f,e);if(hp<=0)continue;let h=hostiles.find(h=>h.instanceEnemy===e.id);if(!h){
   const stats={...e,id:e.boss?e.id:undefined,asset:encounterAssets[e.model],actor:e.model==='mimic'&&mimicTemplate?{root:mimicTemplate.clone(true),animation:{stopAllAction(){},update(){}},clips:{}}:null};
-  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.instanceBoss=!!e.miniBoss;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;h.encounterLevel=e.level??1;if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
+  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.instanceBoss=!!e.miniBoss;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;h.encounterLevel=e.level??0;h.role=e.role;
+   if(e.role){
+    h.combatRoom=a.layout.rooms.find(r=>r.id===e.encounter);
+    if(e.model!=='boneMinionRed')retinueAppearance(h.actor.root,e.role);
+    const gear={boss:'hammer_B',front:'sword_A',knife:'dagger_A',archer:'bow_A_withString',mage:'staff_B'}[e.role];
+    if(gear)setHeldModel(h.actor.root,gear);
+    h.root.rotation.y=e.angle||0;
+   }
+   if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
    if(e.keyGates?.length){
     h.keyBearer=true;
     const gate=a.layout.gates.find(g=>g.id===e.keyGates[0]);
@@ -298,7 +307,7 @@ async function openUpperEncounter(roomId){
   sceneInstanceEnemies();
   a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
   if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId===RETINUE_PRESET?'The Bone Warden rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
-   ?'The Bone King rises. Doors locked!':'Skeletons! Clear the chamber.');
+   ?'The Bone King rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===BARRACKS_PRESET?'The barracks stir.':'Skeletons! Clear the chamber.');
   save(true);
  }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
  finally{a.openingUpper=false;}
@@ -309,6 +318,7 @@ function updateUpperEncounter(){
  const room=a.layout.rooms.find(r=>!f.encounters?.[r.id]&&(
   r.presetId===UPPER_PRESET&&upperChamberEntered(r,position.x,position.z,position.y)||
   r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)||
+  r.presetId===BARRACKS_PRESET&&barracksEntered(r,position.x,position.z)||
   r.presetId===RETINUE_PRESET&&retinueEntered(r,position.x,position.z)||
   r.presetId==='numbered-room-6'&&Math.abs(position.x-r.x)<7.2&&Math.abs(position.z-r.z)<7.2));
  if(room)void openUpperEncounter(room.id);
@@ -644,7 +654,7 @@ function updateHostiles(dt) {
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
     const sameLevel=!h.encounter||Math.abs(position.y-p.y)<2;
     const canStep=(x,z)=>canPatrol(x,z)&&(!h.combatRoom||(()=>{
-      const q=upperLocal(h.combatRoom,x,z);return Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
+      const q=upperLocal(h.combatRoom,x,z);return h.combatRoom.presetId===BARRACKS_PRESET?Math.abs(q.x)<8.7&&Math.abs(q.z)<8.7:Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
     })())&&(!h.encounter||(h.encounterLevel?groundY(x,z)>=3.1:groundY(x,z)<.3));
     if(!sameLevel)h.alert=0;
     if(sameLevel && !playerSafe && distance<(h.jailExit?12:29))h.alert=9;
@@ -2042,7 +2052,7 @@ async function init() {
     Object.assign(encounterAssets,{
       skeletonGolem:{...skeletonGolem,animations:clips},skeletonWarrior:{...skeletonWarrior,animations:clips},
       goblin:{...goblins.goblin,animations:clips},goblinChief:{...goblins.goblinChief,animations:clips},skeleton:{...skeletonVariants[0],animations:clips},boneRogue:{...skeletonVariants[1],animations:clips},boneMage:{...skeletonVariants[2],animations:clips},
-      boneRogueRed:playerAssets.Bone_Rogue,boneMageRed:playerAssets.Bone_Mage,
+      boneMinionRed:playerAssets.Bone_Minion,boneRogueRed:playerAssets.Bone_Rogue,boneMageRed:playerAssets.Bone_Mage,
       boneWarrior:playerAssets.Bone_Warrior,rogue:playerAssets.Rogue,knight:playerAssets.Knight,mage:playerAssets.Mage
     });
     campEffects=createCampEffects(world.group,groundY);

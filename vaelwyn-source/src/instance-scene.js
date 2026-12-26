@@ -1,3 +1,4 @@
+import {BARRACKS_PRESET} from './dungeon-barracks.js';
 import {RETINUE_PRESET} from './dungeon-retinue.js';
 import {MINING_PRESET,miningContains} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,upperLocal} from './dungeon-upper-chamber.js';
@@ -278,7 +279,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     torchLighting.flame(x,base+2.48,z-dz*.08,0,-dz);
    }
    const wall=(dx,dz)=>!tiles.has(key(Math.round(r.x/TILE)+dx*(radius+1),Math.round(r.z/TILE)+dz*(radius+1)));
-   if(r.presetId===RETINUE_PRESET){
+   if([RETINUE_PRESET,BARRACKS_PRESET].includes(r.presetId)){
     const preset=selectRoomPreset(roomLibrary,r,index);
     for(const p of preset.props){
      if(p.exterior||p.model.startsWith('layout_'))continue;
