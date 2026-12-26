@@ -11,6 +11,8 @@ import {createDungeonVisibility,dungeonChunkKey} from './dungeon-visibility.js';
 import {remasteredFile} from './dungeon-kit.js';
 import {DUNGEON_WALL_LAYER} from './dungeon-atmosphere.js';
 import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {tavernLayout,TAVERN_BOUNDS,TAVERN_EXIT} from './hollowmere-tavern.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {dungeonPropPath} from './kaykit-packs.js';
@@ -56,7 +58,60 @@ export function tileWalkable(tiles,x,z,r=.29){
  const at=(a,b)=>set.has(key(Math.floor(a/TILE+.5),Math.floor(b/TILE+.5)));
  return [[0,0],[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]].every(([dx,dz])=>at(x+dx,z+dz));
 }
+async function createTavernScene(){
+ const plan=tavernLayout(),group=new THREE.Group(),floor=new THREE.Group(),props=new THREE.Group(),lights=new THREE.Group();
+ group.add(floor,props,lights);
+ const names=[...new Set(plan.assets.map(a=>a.name))];
+ const loaded=new Map(await Promise.all(names.map(async name=>[name,await loadInstanceModel(name,name!=='door')])));
+ const obstacles=[];
+ for(const a of plan.assets){
+  const m=roomLibrary.catalog[a.name],w=a.w??m?.w,h=a.h??m?.h,d=a.d??m?.d;
+  const obj=fit(loaded.get(a.name),a.x,a.y,a.z,w,h,d,a.angle);
+  (a.name==='layout_wood'?floor:props).add(obj);
+  if(a.solid)obstacles.push({x:a.x,z:a.z,rx:(Math.abs(Math.cos(a.angle))*w+Math.abs(Math.sin(a.angle))*d)/2,
+   rz:(Math.abs(Math.sin(a.angle))*w+Math.abs(Math.cos(a.angle))*d)/2});
+ }
+ // The tavern is a closed interior during play. Use the same native planks
+ // overhead, with the original top surface facing into the room.
+ for(const a of plan.assets.filter(a=>a.name==='layout_wood')){
+  const ceiling=fit(loaded.get(a.name),a.x,3.6,a.z,a.w,a.h,a.d);
+  ceiling.rotation.x=Math.PI;
+  props.add(ceiling);
+ }
+ const colors={body:0x85513e,panel:0xa6664e,top:0xb47558,topLight:0xbf8060,trim:0x704838,metal:0x80766b};
+ const materials=Object.fromEntries(Object.entries(colors).map(([k,color])=>[k,new THREE.MeshStandardMaterial({color,roughness:k==='metal'?.5:.84,metalness:k==='metal'?.45:0})]));
+ const batches=new Map();
+ for(const b of plan.wood){
+  const id=[b.tone,b.w,b.h,b.d].join(':');
+  if(!batches.has(id))batches.set(id,[]);
+  batches.get(id).push(b);
+  if(b.solid)obstacles.push({x:b.x,z:b.z,rx:b.w/2,rz:b.d/2});
+ }
+ for(const list of batches.values()){
+  const b=list[0],geometry=new RoundedBoxGeometry(b.w,b.h,b.d,2,Math.min(.035,b.w/4,b.h/4,b.d/4));
+  const mesh=new THREE.InstancedMesh(geometry,materials[b.tone],list.length),matrix=new THREE.Matrix4();
+  list.forEach((v,i)=>mesh.setMatrixAt(i,matrix.makeTranslation(v.x,v.y,v.z)));
+  mesh.receiveShadow=true;props.add(mesh);
+ }
+ const ringGeometry=new THREE.TorusGeometry(.065,.016,8,16);
+ const rings=new THREE.InstancedMesh(ringGeometry,materials.metal,plan.handles.length);
+ plan.handles.forEach((v,i)=>rings.setMatrixAt(i,new THREE.Matrix4().makeTranslation(v.x,v.y,v.z)));
+ props.add(rings);
+ lights.add(new THREE.HemisphereLight(0xe4eaff,0xb8a395,1.65));
+ const fill=new THREE.DirectionalLight(0xffe6d5,.95);fill.position.set(-3,7,4);lights.add(fill);
+ for(const [x,y,z] of plan.lights){
+  const l=new THREE.PointLight(0xffc991,5,6,2);l.position.set(x,y,z);lights.add(l);
+ }
+ const targets=[{id:'exit',type:'exit',...TAVERN_EXIT,label:'Exit to Hollowmere'}];
+ function walkable(x,z,r=.31){
+  return Math.abs(x)<TAVERN_BOUNDS.x-.33-r&&Math.abs(z)<TAVERN_BOUNDS.z-.33-r&&
+   !obstacles.some(o=>Math.abs(x-o.x)<o.rx+r&&Math.abs(z-o.z)<o.rz+r);
+ }
+ return {group,floor,targets,walkable,cameraClear:walkable,updateChests(){},
+  dispose(){group.removeFromParent();props.traverse(o=>{if(o.isInstancedMesh){o.geometry.dispose();o.material.dispose();}});}};
+}
 export async function createInteriorScene(entrance,layout=null,floorData=null){
+ if(entrance.kind==='house'&&entrance.style==='tavern')return createTavernScene();
  const assets=new Map(await Promise.all([...new Set([...models,...(entrance.kind==='dungeon'?[...dungeonModels,...(layout?.entryKey||layout?.pickupKeys?.length?['kit_key']:[]),...(layout?.chests?.some(c=>c.gold)?['kit_chest_gold']:[]),...(layout?.rooms||[]).flatMap((r,i)=>selectRoomPreset(roomLibrary,r,i)?.props.map(p=>p.model)||[])]:[])])].map(async n=>[n,await loadInstanceModel(n,entrance.kind==='dungeon')])));
  const group=new THREE.Group(),floor=new THREE.Group(),props=new THREE.Group(),lights=new THREE.Group();
  group.add(floor,props,lights);const obstacles=[],targets=[],chestMeshes=new Map(),placed=[],gates=[];

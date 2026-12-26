@@ -1,3 +1,4 @@
+import {TAVERN_SPAWN} from './hollowmere-tavern.js';
 import {hollowmereHomes} from './hollowmere-village.js';
 import {hollowmereHeight} from './hollowmere-terrain.js';
 
@@ -21,7 +22,7 @@ function houseEntrance(h,i){
  return {id:'hollowmere-door-'+String(i+1).padStart(2,'0'),interiorId:'hollowmere-'+h.key+'-'+String(i+1).padStart(2,'0'),
   kind:'house',name:names[h.key]||'Hollowmere House '+String(i+1).padStart(2,'0'),
   entry,exit,doorYaw:h.rotation,reach:h.key==='market'?2.4:2,claimable:h.key.startsWith('home'),style:h.key,
-  interiorSpawn:{x:0,y:0,z:2.5,yaw:0}};
+  interiorSpawn:h.key==='tavern'?{...TAVERN_SPAWN}:{x:0,y:0,z:2.5,yaw:0}};
 }
 function dungeon(id,name,type,x,z,yaw,difficulty,floors,cooldownMinutes){
  const y=hollowmereHeight(x,z);

@@ -11,7 +11,8 @@ export function selectRoomPreset(library,room,index){
  if(room.presetId===UPPER_PRESET)return library.presets.find(p=>p.id===UPPER_PRESET)||null;
  if(room.presetId===JAIL_PRESET)return library.presets.find(p=>p.id===JAIL_PRESET)||null;
  if(room.presetId===TREASURE_PRESET)return library.presets.find(p=>p.id===TREASURE_PRESET)||null;
- const choices=library.presets.filter(p=>p.enabled&&p.kinds.includes(room.kind)&&(room.size!==undefined||(p.size||5)===5));
+ // The tavern belongs to Hollowmere and never appears in dungeon generation.
+ const choices=library.presets.filter(p=>p.id!=='numbered-room-11'&&p.enabled&&p.kinds.includes(room.kind)&&(room.size!==undefined||(p.size||5)===5));
  if(!choices.length)return null;
  return choices[Math.abs(index+Math.round(room.x*3+room.z*7))%choices.length];
 }
