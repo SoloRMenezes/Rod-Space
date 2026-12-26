@@ -1512,6 +1512,41 @@
       "h": 0.8,
       "d": 1.6,
       "collide": false
+    },
+    "legacy_bookcase_wide": {
+      "file": "bookcaseWideFilled.gltf.glb",
+      "w": 1.995,
+      "h": 2.002,
+      "d": 0.533,
+      "collide": true
+    },
+    "legacy_bookcase": {
+      "file": "bookcaseFilled.gltf.glb",
+      "w": 0.995,
+      "h": 2.002,
+      "d": 0.533,
+      "collide": true
+    },
+    "legacy_book": {
+      "file": "bookA.gltf.glb",
+      "w": 0.376,
+      "h": 0.416,
+      "d": 0.172,
+      "collide": false
+    },
+    "legacy_open_book": {
+      "file": "bookOpenA.gltf.glb",
+      "w": 0.703,
+      "h": 0.157,
+      "d": 0.417,
+      "collide": false
+    },
+    "legacy_spellbook": {
+      "file": "spellBook.gltf.glb",
+      "w": 0.78,
+      "h": 0.322,
+      "d": 0.489,
+      "collide": false
     }
   },
   "presets": [
@@ -15570,847 +15605,6 @@
       "description": "Editable reconstruction of your room 11 reference. Walls and furnishings can be selected individually."
     },
     {
-      "id": "extra-dining-layout",
-      "name": "Extra dining layout",
-      "kinds": [
-        "treasure"
-      ],
-      "floor": "stone",
-      "description": "Study chamber with an open dungeon entrance, a hidden key near the bed and a barred passage.",
-      "enabled": false,
-      "props": [
-        {
-          "model": "layout_stone",
-          "x": -5.2,
-          "z": -3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": -5.2,
-          "z": -1.3,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": -5.2,
-          "z": 1.3,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": -5.2,
-          "z": 3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": -2.6,
-          "z": -3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": -2.6,
-          "z": -1.3,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": -2.6,
-          "z": 1.3,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": -2.6,
-          "z": 3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 0,
-          "z": -3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 0,
-          "z": -1.3,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 0,
-          "z": 3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 2.6,
-          "z": -3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 2.6,
-          "z": -1.3,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 2.6,
-          "z": 1.3,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 2.6,
-          "z": 3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 5.2,
-          "z": -3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 5.2,
-          "z": -1.3,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 5.2,
-          "z": 1.3,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "layout_stone",
-          "x": 5.2,
-          "z": 3.9,
-          "y": -0.2,
-          "angle": 0
-        },
-        {
-          "model": "piece_wall_gated",
-          "x": -5.2,
-          "z": -5.2,
-          "y": 0,
-          "angle": 0,
-          "exterior": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_wall",
-          "x": -2.6,
-          "z": -5.2,
-          "y": 0,
-          "angle": 0,
-          "exterior": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_shelves",
-          "x": 0,
-          "z": -5.073,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0,
-          "exterior": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_wall",
-          "x": 2.6,
-          "z": -5.2,
-          "y": 0,
-          "angle": 0,
-          "exterior": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_wall",
-          "x": 5.2,
-          "z": -5.2,
-          "y": 0,
-          "angle": 0,
-          "exterior": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_wall",
-          "x": 6.5,
-          "z": -3.9,
-          "y": 0,
-          "angle": -1.570796,
-          "exterior": true,
-          "wallSide": "east"
-        },
-        {
-          "model": "layout_wall",
-          "x": 6.5,
-          "z": 1.3,
-          "y": 0,
-          "angle": -1.570796,
-          "exterior": true,
-          "wallSide": "east"
-        },
-        {
-          "model": "layout_wall",
-          "x": 6.5,
-          "z": 3.9,
-          "y": 0,
-          "angle": -1.570796,
-          "exterior": true,
-          "wallSide": "east"
-        },
-        {
-          "model": "kit_table_long_tablecloth_decorated_A",
-          "x": 4,
-          "z": 0.52,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "chair",
-          "x": 3.25,
-          "z": 0,
-          "y": 0,
-          "angle": 0.04195392067360045,
-          "pitch": -3.105022147010053,
-          "roll": 2.9999163797815522
-        },
-        {
-          "model": "chair",
-          "x": 4.75,
-          "z": 0,
-          "y": 0,
-          "angle": 0.000796326794896484,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "chair",
-          "x": 3.5,
-          "z": 1.25,
-          "y": 0,
-          "angle": 0.09900686693484634,
-          "pitch": -2.9752926663476162,
-          "roll": 2.89207397615747
-        },
-        {
-          "model": "chair",
-          "x": 4.75,
-          "z": 1.25,
-          "y": 0,
-          "angle": 0.000796326794896484,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_banner_shield_red",
-          "x": 6.169,
-          "z": 0.25,
-          "y": 1,
-          "angle": -1.57,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_banner_patternA_yellow",
-          "x": 6.132,
-          "z": -1.25,
-          "y": 1,
-          "angle": -1.5707963267948966,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "coinsMedium",
-          "x": 5.75,
-          "z": -4.5,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_coin_stack_large",
-          "x": 5.75,
-          "z": -3.75,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_torch_mounted",
-          "x": -2.6,
-          "z": -4.784,
-          "y": 1.6,
-          "angle": 0
-        },
-        {
-          "model": "layout_wall",
-          "x": 5.25,
-          "z": 5.25,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0,
-          "exterior": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_wall",
-          "x": 2.65,
-          "z": 5.25,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0,
-          "exterior": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_door",
-          "x": 0.04999999999999982,
-          "z": 5.25,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0,
-          "exterior": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_wall",
-          "x": -2.5500000000000007,
-          "z": 5.25,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0,
-          "exterior": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_wall",
-          "x": -5.15,
-          "z": 5.25,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0,
-          "exterior": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_wall",
-          "x": -6.5,
-          "z": 3.75,
-          "y": 0,
-          "angle": -1.570796,
-          "pitch": 0,
-          "roll": 0,
-          "exterior": true,
-          "wallSide": "west"
-        },
-        {
-          "model": "layout_wall",
-          "x": -6.5,
-          "z": -1.25,
-          "y": 0,
-          "angle": -1.570796,
-          "pitch": 0,
-          "roll": 0,
-          "exterior": true,
-          "wallSide": "west"
-        },
-        {
-          "model": "layout_wall",
-          "x": -6.5,
-          "z": -3.75,
-          "y": 0,
-          "angle": -1.570796,
-          "pitch": 0,
-          "roll": 0,
-          "exterior": true,
-          "wallSide": "west"
-        },
-        {
-          "model": "layout_wall",
-          "x": 6.5,
-          "z": -1.2999999999999998,
-          "y": 0,
-          "angle": -1.570796,
-          "exterior": true,
-          "wallSide": "east"
-        },
-        {
-          "model": "kit_banner_patternA_yellow",
-          "x": 6.132,
-          "z": 1.75,
-          "y": 1,
-          "angle": -1.5707963267948966,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_coin_stack_large",
-          "x": 5.25,
-          "z": -4.5,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_coin_stack_large",
-          "x": 5.25,
-          "z": -4.25,
-          "y": 0,
-          "angle": -0.2617993877991497,
-          "pitch": 3.141592653589793,
-          "roll": 3.141592653589793
-        },
-        {
-          "model": "lootSackB",
-          "x": 4.25,
-          "z": -4.5,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_trunk_large_A",
-          "x": 3.25,
-          "z": -4.5,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_trunk_large_A",
-          "x": 4.5,
-          "z": -3.5,
-          "y": 0,
-          "angle": 0.7853981633974485,
-          "pitch": -3.141592653589793,
-          "roll": -3.141592653589793
-        },
-        {
-          "model": "kit_box_stacked",
-          "x": 4.75,
-          "z": 3.75,
-          "y": 0.5,
-          "angle": -0.5235987755982993,
-          "pitch": 3.141592653589793,
-          "roll": 3.141592653589793
-        },
-        {
-          "model": "kit_torch_mounted",
-          "x": 2.75,
-          "z": -4.784,
-          "y": 1.6,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_torch_mounted",
-          "x": 2.5,
-          "z": 4.75,
-          "y": 1.6,
-          "angle": 0.261799387799149,
-          "pitch": -3.141592653589793,
-          "roll": -3.141592653589793
-        },
-        {
-          "model": "kit_torch_mounted",
-          "x": -2.75,
-          "z": 4.75,
-          "y": 1.6,
-          "angle": 0.261799387799149,
-          "pitch": -3.141592653589793,
-          "roll": -3.141592653589793
-        },
-        {
-          "model": "kit_key",
-          "x": 0.25,
-          "z": -3.85,
-          "y": 0.12,
-          "angle": 0.45,
-          "pitch": 1.8325957145940461,
-          "roll": 0
-        },
-        {
-          "model": "kit_bed_decorated",
-          "x": 0.25,
-          "z": -4,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "kit_table_small_decorated_B",
-          "x": 5.5,
-          "z": -3,
-          "y": 0,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "piece_floor_tile_big_grate_open",
-          "x": 0,
-          "z": 1.32,
-          "y": -0.75,
-          "angle": 0,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "piece_rubble_large",
-          "x": -6,
-          "z": 1,
-          "y": 0.25,
-          "angle": 1.5707963267948966,
-          "pitch": 0,
-          "roll": 0
-        },
-        {
-          "model": "layout_wall",
-          "x": 0,
-          "z": 5.2,
-          "angle": 3.141592653589793,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_wall",
-          "x": -2.6,
-          "z": 5.2,
-          "angle": 3.141592653589793,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_wall",
-          "x": 2.6,
-          "z": 5.2,
-          "angle": 3.141592653589793,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_wall",
-          "x": -5.2,
-          "z": 5.2,
-          "angle": 3.141592653589793,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_wall",
-          "x": 5.2,
-          "z": 5.2,
-          "angle": 3.141592653589793,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "south"
-        },
-        {
-          "model": "layout_wall",
-          "x": -6.5,
-          "z": 3.9000000000000004,
-          "angle": 1.5707963267948966,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "west"
-        },
-        {
-          "model": "layout_wall",
-          "x": 6.5,
-          "z": 3.9000000000000004,
-          "angle": -1.5707963267948966,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "east"
-        },
-        {
-          "model": "layout_wall",
-          "x": -6.5,
-          "z": 1.3,
-          "angle": 1.5707963267948966,
-          "y": 0,
-          "exterior": true,
-          "wallSide": "west"
-        },
-        {
-          "model": "layout_wall",
-          "x": -6.5,
-          "z": 1.3,
-          "angle": 1.5707963267948966,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "west"
-        },
-        {
-          "model": "layout_wall",
-          "x": 6.5,
-          "z": 1.3,
-          "angle": -1.5707963267948966,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "east"
-        },
-        {
-          "model": "layout_wall",
-          "x": -6.5,
-          "z": -1.3,
-          "angle": 1.5707963267948966,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "west"
-        },
-        {
-          "model": "layout_wall",
-          "x": 6.5,
-          "z": -1.3,
-          "angle": -1.5707963267948966,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "east"
-        },
-        {
-          "model": "layout_wall",
-          "x": -6.5,
-          "z": -3.9000000000000004,
-          "angle": 1.5707963267948966,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "west"
-        },
-        {
-          "model": "layout_wall",
-          "x": 6.5,
-          "z": -3.9000000000000004,
-          "angle": -1.5707963267948966,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "east"
-        },
-        {
-          "model": "layout_wall",
-          "x": 0,
-          "z": -5.2,
-          "angle": 0,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_wall",
-          "x": -2.6,
-          "z": -5.2,
-          "angle": 0,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_wall",
-          "x": 2.6,
-          "z": -5.2,
-          "angle": 0,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_wall",
-          "x": -5.2,
-          "z": -5.2,
-          "angle": 0,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_wall",
-          "x": 5.2,
-          "z": -5.2,
-          "angle": 0,
-          "y": 3.4,
-          "exterior": true,
-          "upper": true,
-          "wallSide": "north"
-        },
-        {
-          "model": "layout_pillar",
-          "x": -6.5,
-          "z": 5.2,
-          "y": 0,
-          "angle": 0,
-          "exterior": true,
-          "wallCorner": true,
-          "wallSides": [
-            "south",
-            "west"
-          ]
-        },
-        {
-          "model": "layout_pillar",
-          "x": -6.5,
-          "z": 5.2,
-          "y": 3.4,
-          "angle": 0,
-          "exterior": true,
-          "wallCorner": true,
-          "wallSides": [
-            "south",
-            "west"
-          ],
-          "upper": true
-        },
-        {
-          "model": "layout_pillar",
-          "x": 6.5,
-          "z": 5.2,
-          "y": 0,
-          "angle": 0,
-          "exterior": true,
-          "wallCorner": true,
-          "wallSides": [
-            "south",
-            "east"
-          ]
-        },
-        {
-          "model": "layout_pillar",
-          "x": 6.5,
-          "z": 5.2,
-          "y": 3.4,
-          "angle": 0,
-          "exterior": true,
-          "wallCorner": true,
-          "wallSides": [
-            "south",
-            "east"
-          ],
-          "upper": true
-        },
-        {
-          "model": "layout_pillar",
-          "x": -6.5,
-          "z": -5.2,
-          "y": 0,
-          "angle": 0,
-          "exterior": true,
-          "wallCorner": true,
-          "wallSides": [
-            "west",
-            "north"
-          ]
-        },
-        {
-          "model": "layout_pillar",
-          "x": -6.5,
-          "z": -5.2,
-          "y": 3.4,
-          "angle": 0,
-          "exterior": true,
-          "wallCorner": true,
-          "wallSides": [
-            "west",
-            "north"
-          ],
-          "upper": true
-        },
-        {
-          "model": "layout_pillar",
-          "x": 6.5,
-          "z": -5.2,
-          "y": 0,
-          "angle": 0,
-          "exterior": true,
-          "wallCorner": true,
-          "wallSides": [
-            "east",
-            "north"
-          ]
-        },
-        {
-          "model": "layout_pillar",
-          "x": 6.5,
-          "z": -5.2,
-          "y": 3.4,
-          "angle": 0,
-          "exterior": true,
-          "wallCorner": true,
-          "wallSides": [
-            "east",
-            "north"
-          ],
-          "upper": true
-        }
-      ],
-      "customLayout": {
-        "width": 5,
-        "depth": 4
-      },
-      "reference": "sample1.png"
-    },
-    {
       "id": "extra-sample-7",
       "name": "Extra storage layout",
       "kinds": [
@@ -17427,7 +16621,8 @@
         "width": 8,
         "depth": 5
       },
-      "reference": "sample7.png"
+      "reference": "sample7.png",
+      "finished": true
     },
     {
       "id": "barracks",
@@ -17436,10 +16631,1186 @@
         "combat",
         "empty"
       ],
-      "floor": "stone",
-      "description": "An old guard post with weapon storage and ruined furniture. Keep the entrances clear.",
+      "floor": "wood",
+      "description": "Four sleeping bays, weapon displays and a clear central drill floor.",
       "enabled": false,
-      "props": []
+      "props": [
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_window",
+          "x": -7.8,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 0,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 7.8,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_door",
+          "x": 0,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoor": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 0,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 0,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": -7,
+          "z": -5.8,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": -7,
+          "z": -4.65,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": -7,
+          "z": -1.7,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": -7,
+          "z": -0.55,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": -7,
+          "z": 2.4,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": -7,
+          "z": 3.55,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": -4.6,
+          "z": -5.8,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": -4.6,
+          "z": -4.65,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": -4.6,
+          "z": -1.7,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": -4.6,
+          "z": -0.55,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": -4.6,
+          "z": 2.4,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": -4.6,
+          "z": 3.55,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": 4.6,
+          "z": -5.8,
+          "y": 0,
+          "angle": -1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": 4.6,
+          "z": -4.65,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": 4.6,
+          "z": -1.7,
+          "y": 0,
+          "angle": -1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": 4.6,
+          "z": -0.55,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": 4.6,
+          "z": 2.4,
+          "y": 0,
+          "angle": -1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": 4.6,
+          "z": 3.55,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": 7,
+          "z": -5.8,
+          "y": 0,
+          "angle": -1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": 7,
+          "z": -4.65,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": 7,
+          "z": -1.7,
+          "y": 0,
+          "angle": -1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": 7,
+          "z": -0.55,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_bed_frame",
+          "x": 7,
+          "z": 2.4,
+          "y": 0,
+          "angle": -1.5708
+        },
+        {
+          "model": "kit_trunk_small_A",
+          "x": 7,
+          "z": 3.55,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_patternA_red",
+          "x": -6.4,
+          "z": -8.65,
+          "y": 1.05,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_patternA_red",
+          "x": 6.4,
+          "z": -8.65,
+          "y": 1.05,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield",
+          "x": -2.4,
+          "z": -8.65,
+          "y": 1.3,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield",
+          "x": 0,
+          "z": -8.65,
+          "y": 1.3,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield",
+          "x": 2.4,
+          "z": -8.65,
+          "y": 1.3,
+          "angle": 0
+        },
+        {
+          "model": "kit_torch_mounted",
+          "x": -2.5,
+          "z": 8.65,
+          "y": 1.75,
+          "angle": 3.14159
+        },
+        {
+          "model": "kit_torch_mounted",
+          "x": 2.5,
+          "z": 8.65,
+          "y": 1.75,
+          "angle": 3.14159
+        }
+      ],
+      "finished": true,
+      "customLayout": {
+        "width": 7,
+        "depth": 7
+      },
+      "wallMode": "authored"
     },
     {
       "id": "archive",
@@ -17449,9 +17820,1164 @@
         "empty"
       ],
       "floor": "stone",
-      "description": "A ruined study with shelves, desks and a few scattered relics.",
+      "description": "A forgotten archive with paired book stacks, reading desks and candlelight.",
       "enabled": false,
-      "props": []
+      "props": [
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_window",
+          "x": -7.8,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 0,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 7.8,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_door",
+          "x": 0,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoor": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 0,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 0,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": -6.5,
+          "z": -8.35,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": -4.1,
+          "z": -8.35,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": -1.7,
+          "z": -8.35,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": 1.7,
+          "z": -8.35,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": 4.1,
+          "z": -8.35,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": 6.5,
+          "z": -8.35,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": -5.2,
+          "z": -4.6,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": -4.85,
+          "z": -4.6,
+          "y": 2.5,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": -5.2,
+          "z": -1.4,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": -4.85,
+          "z": -1.4,
+          "y": 2.5,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": -5.2,
+          "z": 1.8,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": -4.85,
+          "z": 1.8,
+          "y": 2.5,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": 5.2,
+          "z": -4.6,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": 4.85,
+          "z": -4.6,
+          "y": 2.5,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": 5.2,
+          "z": -1.4,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": 4.85,
+          "z": -1.4,
+          "y": 2.5,
+          "angle": 0
+        },
+        {
+          "model": "legacy_bookcase_wide",
+          "x": 5.2,
+          "z": 1.8,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": 4.85,
+          "z": 1.8,
+          "y": 2.5,
+          "angle": 0
+        },
+        {
+          "model": "tableMedium",
+          "x": -1.6,
+          "z": 4.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "legacy_open_book",
+          "x": -1.6,
+          "z": 4.7,
+          "y": 0.85,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": -1,
+          "z": 4.7,
+          "y": 0.85,
+          "angle": 0
+        },
+        {
+          "model": "chair",
+          "x": -1.6,
+          "z": 5.75,
+          "y": 0,
+          "angle": 3.14159
+        },
+        {
+          "model": "tableMedium",
+          "x": 1.6,
+          "z": 4.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "legacy_open_book",
+          "x": 1.6,
+          "z": 4.7,
+          "y": 0.85,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": 2.2,
+          "z": 4.7,
+          "y": 0.85,
+          "angle": 0
+        },
+        {
+          "model": "chair",
+          "x": 1.6,
+          "z": 5.75,
+          "y": 0,
+          "angle": 3.14159
+        },
+        {
+          "model": "kit_banner_thin_blue",
+          "x": -7.8,
+          "z": -8.7,
+          "y": 1.1,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_thin_blue",
+          "x": 7.8,
+          "z": -8.7,
+          "y": 1.1,
+          "angle": 0
+        }
+      ],
+      "finished": true,
+      "customLayout": {
+        "width": 7,
+        "depth": 7
+      },
+      "wallMode": "authored"
     },
     {
       "id": "stores",
@@ -17460,10 +18986,956 @@
         "combat",
         "empty"
       ],
-      "floor": "stone",
-      "description": "A storeroom with stacked crates, barrels and supplies.",
+      "floor": "wood",
+      "description": "Supply stores with stacked crates, casks, sacks and a central loading aisle.",
       "enabled": false,
-      "props": []
+      "props": [
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": -2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 0,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_wood",
+          "x": 7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_window",
+          "x": -7.8,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 0,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 7.8,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_door",
+          "x": 0,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoor": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 0,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 0,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "kit_box_stacked",
+          "x": -7,
+          "z": -4.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_box_stacked",
+          "x": -7,
+          "z": -1.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_barrel_large",
+          "x": -7,
+          "z": 1,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_box_stacked",
+          "x": -5.3,
+          "z": -4.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_barrel_large",
+          "x": -5.3,
+          "z": -1.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_box_stacked",
+          "x": -5.3,
+          "z": 1,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_barrel_large",
+          "x": -3.6,
+          "z": -4.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_box_stacked",
+          "x": -3.6,
+          "z": -1.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_box_stacked",
+          "x": -3.6,
+          "z": 1,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_barrel_large",
+          "x": 3.6,
+          "z": -4.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_box_stacked",
+          "x": 3.6,
+          "z": -1.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_crates_stacked",
+          "x": 3.6,
+          "z": 1,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_box_stacked",
+          "x": 5.3,
+          "z": -4.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_crates_stacked",
+          "x": 5.3,
+          "z": -1.6,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_barrel_large",
+          "x": 5.3,
+          "z": 1,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_crates_stacked",
+          "x": 7,
+          "z": -4.2,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_barrel_large",
+          "x": 7,
+          "z": -1.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_box_stacked",
+          "x": 7,
+          "z": 1,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_barrel_small_stack",
+          "x": -5.8,
+          "z": 4.1,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_barrel_small_stack",
+          "x": 5.8,
+          "z": 4.1,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_table_long_decorated_A",
+          "x": 0,
+          "z": -4.2,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_torch_mounted",
+          "x": -7.5,
+          "z": 5.8,
+          "y": 1.7,
+          "angle": 3.14159
+        },
+        {
+          "model": "kit_torch_mounted",
+          "x": 7.5,
+          "z": 5.8,
+          "y": 1.7,
+          "angle": 3.14159
+        }
+      ],
+      "finished": true,
+      "customLayout": {
+        "width": 7,
+        "depth": 5
+      },
+      "wallMode": "authored"
     },
     {
       "id": "shrine",
@@ -17473,9 +19945,962 @@
         "empty"
       ],
       "floor": "stone",
-      "description": "A ritual chamber with a central focus and space to circle it.",
+      "description": "An ancestral shrine with a raised offering dais, paired banners and a candle procession.",
       "enabled": false,
-      "props": []
+      "props": [
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_window",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_door",
+          "x": 0,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoor": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 0,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 0,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 0,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 0,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_pillar",
+          "x": -6.5,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -6.5,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -6.5,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -6.5,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 6.5,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 6.5,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 6.5,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 6.5,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "piece_pillar_decorated",
+          "x": 0,
+          "z": -6.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_shield_red",
+          "x": -3.8,
+          "z": -8.65,
+          "y": 1.05,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_shield_red",
+          "x": 3.8,
+          "z": -8.65,
+          "y": 1.05,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "x": 0,
+          "z": -8.65,
+          "y": 1.45,
+          "angle": 0
+        },
+        {
+          "model": "piece_floor_tile_small",
+          "x": -1.3,
+          "z": -5.2,
+          "y": 0.02,
+          "angle": 0
+        },
+        {
+          "model": "piece_floor_tile_small",
+          "x": -1.3,
+          "z": -2.6,
+          "y": 0.02,
+          "angle": 0
+        },
+        {
+          "model": "piece_floor_tile_small",
+          "x": 1.3,
+          "z": -5.2,
+          "y": 0.02,
+          "angle": 0
+        },
+        {
+          "model": "piece_floor_tile_small",
+          "x": 1.3,
+          "z": -2.6,
+          "y": 0.02,
+          "angle": 0
+        },
+        {
+          "model": "kit_trunk_large_C",
+          "x": 0,
+          "z": -4.1,
+          "y": 0.15,
+          "angle": 0
+        },
+        {
+          "model": "legacy_spellbook",
+          "x": 0,
+          "z": -4.1,
+          "y": 0.99,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2.5,
+          "z": -5.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2.5,
+          "z": -2.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2.5,
+          "z": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2.5,
+          "z": 2.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2.5,
+          "z": 5.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2.5,
+          "z": -5.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2.5,
+          "z": -2.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2.5,
+          "z": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2.5,
+          "z": 2.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2.5,
+          "z": 5.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_pillar_decorated",
+          "x": -4.5,
+          "z": -5.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_pillar_decorated",
+          "x": -4.5,
+          "z": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_pillar_decorated",
+          "x": 4.5,
+          "z": -5.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_pillar_decorated",
+          "x": 4.5,
+          "z": 0,
+          "y": 0,
+          "angle": 0
+        }
+      ],
+      "finished": true,
+      "customLayout": {
+        "width": 5,
+        "depth": 7
+      },
+      "wallMode": "authored"
     },
     {
       "id": "treasury",
@@ -17484,9 +20909,1353 @@
         "treasure"
       ],
       "floor": "stone",
-      "description": "A guarded vault with valuables around the chest and clear access to it.",
+      "description": "A treasury packed with chests, gold piles and guarded weapon displays.",
       "enabled": false,
-      "props": []
+      "props": [
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_window",
+          "x": -7.8,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 0,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 7.8,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -7.8,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_door",
+          "x": 0,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoor": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 7.8,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 0,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 0,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": -6.8,
+          "z": -5.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -6.8,
+          "z": -3.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": -6.8,
+          "z": -0.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -6.8,
+          "z": 2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": -6.8,
+          "z": 4.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -4.5,
+          "z": -5.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -4.5,
+          "z": -3.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -4.5,
+          "z": -0.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -4.5,
+          "z": 2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -4.5,
+          "z": 4.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -2.2,
+          "z": -5.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": -2.2,
+          "z": -3.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -2.2,
+          "z": -0.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": -2.2,
+          "z": 2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": -2.2,
+          "z": 4.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 2.2,
+          "z": -5.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": 2.2,
+          "z": -3.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 2.2,
+          "z": -0.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": 2.2,
+          "z": 2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 2.2,
+          "z": 4.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 4.5,
+          "z": -5.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 4.5,
+          "z": -3.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 4.5,
+          "z": -0.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 4.5,
+          "z": 2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 4.5,
+          "z": 4.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": 6.8,
+          "z": -5.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 6.8,
+          "z": -3.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": 6.8,
+          "z": -0.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest",
+          "x": 6.8,
+          "z": 2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": 6.8,
+          "z": 4.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": -4.5,
+          "z": -5.8,
+          "y": 0.845,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": -4.5,
+          "z": -0.6,
+          "y": 0.845,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": 4.5,
+          "z": -5.8,
+          "y": 0.845,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": 4.5,
+          "z": -0.6,
+          "y": 0.845,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": -5.65,
+          "z": -4.5,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": -5.65,
+          "z": 0.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": -5.65,
+          "z": 5.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": -3.35,
+          "z": -4.5,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": -3.35,
+          "z": 0.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": -3.35,
+          "z": 5.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": 3.35,
+          "z": -4.5,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": 3.35,
+          "z": 0.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": 3.35,
+          "z": 5.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": 5.65,
+          "z": -4.5,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": 5.65,
+          "z": 0.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_small",
+          "x": 5.65,
+          "z": 5.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "x": -5.2,
+          "z": -8.65,
+          "y": 1.25,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "x": -2.6,
+          "z": -8.65,
+          "y": 1.25,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "x": 0,
+          "z": -8.65,
+          "y": 1.25,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "x": 2.6,
+          "z": -8.65,
+          "y": 1.25,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield_gold",
+          "x": 5.2,
+          "z": -8.65,
+          "y": 1.25,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_patternA_yellow",
+          "x": -7.8,
+          "z": -8.65,
+          "y": 1.1,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_patternA_yellow",
+          "x": 7.8,
+          "z": -8.65,
+          "y": 1.1,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_large",
+          "x": -1.25,
+          "z": -7.2,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_coin_stack_large",
+          "x": 1.25,
+          "z": -7.2,
+          "y": 0,
+          "angle": 0
+        }
+      ],
+      "finished": true,
+      "customLayout": {
+        "width": 7,
+        "depth": 7
+      },
+      "wallMode": "authored"
     },
     {
       "id": "reliquary",
@@ -17495,9 +22264,976 @@
         "treasure"
       ],
       "floor": "stone",
-      "description": "A small vault for rare relics, with display pieces and a clear route to the chest.",
+      "description": "A guarded relic chamber with a central coffer, votive candles and side alcoves.",
       "enabled": false,
-      "props": []
+      "props": [
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 7.8,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_window",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_window",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_door",
+          "x": 0,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoor": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 0,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 0,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 0,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 7.8,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -6.5,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 0,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 0,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 7.8,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 6.5,
+          "z": 7.8,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_pillar",
+          "x": -6.5,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -6.5,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -6.5,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -6.5,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 6.5,
+          "z": -9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 6.5,
+          "z": -9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 6.5,
+          "z": 9.1,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 6.5,
+          "z": 9.1,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true,
+          "upper": true
+        },
+        {
+          "model": "piece_pillar_decorated",
+          "x": 0,
+          "z": -5.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_chest_gold",
+          "x": 0,
+          "z": -5.8,
+          "y": 3.4,
+          "angle": 0
+        },
+        {
+          "model": "kit_trunk_medium_C",
+          "x": -4.8,
+          "z": -5.2,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": -4.8,
+          "z": -5.2,
+          "y": 0.75,
+          "angle": 0
+        },
+        {
+          "model": "kit_trunk_medium_C",
+          "x": -4.8,
+          "z": -1.3,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": -4.8,
+          "z": -1.3,
+          "y": 0.75,
+          "angle": 0
+        },
+        {
+          "model": "kit_trunk_medium_C",
+          "x": -4.8,
+          "z": 2.6,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": -4.8,
+          "z": 2.6,
+          "y": 0.75,
+          "angle": 0
+        },
+        {
+          "model": "kit_trunk_medium_C",
+          "x": 4.8,
+          "z": -5.2,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": 4.8,
+          "z": -5.2,
+          "y": 0.75,
+          "angle": 0
+        },
+        {
+          "model": "kit_trunk_medium_C",
+          "x": 4.8,
+          "z": -1.3,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": 4.8,
+          "z": -1.3,
+          "y": 0.75,
+          "angle": 0
+        },
+        {
+          "model": "kit_trunk_medium_C",
+          "x": 4.8,
+          "z": 2.6,
+          "y": 0,
+          "angle": 1.5708
+        },
+        {
+          "model": "kit_candle_lit",
+          "x": 4.8,
+          "z": 2.6,
+          "y": 0.75,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2,
+          "z": -3.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2,
+          "z": -1.3,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2,
+          "z": 1.3,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2,
+          "z": 3.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2,
+          "z": -3.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2,
+          "z": -1.3,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2,
+          "z": 1.3,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2,
+          "z": 3.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_patternB_blue",
+          "x": -3.6,
+          "z": -8.65,
+          "y": 1.05,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_patternB_blue",
+          "x": 3.6,
+          "z": -8.65,
+          "y": 1.05,
+          "angle": 0
+        }
+      ],
+      "finished": true,
+      "customLayout": {
+        "width": 5,
+        "depth": 7
+      },
+      "wallMode": "authored"
     },
     {
       "id": "rest",
@@ -17506,9 +23242,803 @@
         "empty"
       ],
       "floor": "stone",
-      "description": "A quiet resting place with weathered furniture and remnants of a camp.",
+      "description": "A ruined outpost held by a Bone Mage, with broken walls and a ritual command post.",
       "enabled": false,
-      "props": []
+      "props": [
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": -2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 0,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 2.6,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 5.2,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": -5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": -2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 0,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 2.6,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "layout_stone",
+          "x": 7.8,
+          "z": 5.2,
+          "y": -0.2,
+          "angle": 0
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -7.8,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -5.2,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -2.6,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 0,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 2.6,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "layout_openScaffold",
+          "x": 5.2,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 7.8,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -7.8,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -5.2,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -5.2,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": -2.6,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -2.6,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_door",
+          "x": 0,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south",
+          "mainDoor": true
+        },
+        {
+          "model": "layout_wall",
+          "x": 2.6,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 2.6,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "layout_wall",
+          "x": 5.2,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 5.2,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 7.8,
+          "z": 6.5,
+          "y": 0,
+          "angle": 3.14159,
+          "exterior": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 0,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "layout_wall",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": 1.5708,
+          "exterior": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_openScaffold",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 0,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 9.1,
+          "z": 0,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_wall",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 0,
+          "angle": -1.5708,
+          "exterior": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 9.1,
+          "z": 5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 6.5,
+          "y": 0,
+          "angle": 0,
+          "exterior": true,
+          "wallCorner": true
+        },
+        {
+          "model": "piece_rubble_large",
+          "x": -5.2,
+          "z": -3.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_patternA_red",
+          "x": -5.2,
+          "z": -6.1,
+          "y": 1.05,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield_broken",
+          "x": -5.2,
+          "z": -5.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_rubble_large",
+          "x": 5.2,
+          "z": -3.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_banner_patternA_red",
+          "x": 5.2,
+          "z": -6.1,
+          "y": 1.05,
+          "angle": 0
+        },
+        {
+          "model": "kit_sword_shield_broken",
+          "x": 5.2,
+          "z": -5.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_crates_stacked",
+          "x": -6.5,
+          "z": 1.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_barrel_large",
+          "x": -6.5,
+          "z": 3.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_rubble_half",
+          "x": -6.5,
+          "z": -0.4,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_crates_stacked",
+          "x": 6.5,
+          "z": 1.7,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_barrel_large",
+          "x": 6.5,
+          "z": 3.8,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_rubble_half",
+          "x": 6.5,
+          "z": -0.4,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_pillar_decorated",
+          "x": -2.6,
+          "z": -3.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_torch_lit",
+          "x": -2.6,
+          "z": -2.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_pillar_decorated",
+          "x": 2.6,
+          "z": -3.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_torch_lit",
+          "x": 2.6,
+          "z": -2.6,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "kit_table_medium_decorated_A",
+          "x": 0,
+          "z": -5.3,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "legacy_spellbook",
+          "x": -0.8,
+          "z": -5.3,
+          "y": 0.85,
+          "angle": 0
+        },
+        {
+          "model": "kit_bottle_C_green",
+          "x": -1,
+          "z": -3.9,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "model": "piece_floor_tile_small",
+          "x": -1.3,
+          "z": -3.9,
+          "y": 0.02,
+          "angle": 0
+        },
+        {
+          "model": "piece_floor_tile_small",
+          "x": -1.3,
+          "z": -1.3,
+          "y": 0.02,
+          "angle": 0
+        },
+        {
+          "model": "piece_floor_tile_small",
+          "x": 1.3,
+          "z": -3.9,
+          "y": 0.02,
+          "angle": 0
+        },
+        {
+          "model": "piece_floor_tile_small",
+          "x": 1.3,
+          "z": -1.3,
+          "y": 0.02,
+          "angle": 0
+        }
+      ],
+      "finished": true,
+      "customLayout": {
+        "width": 7,
+        "depth": 5
+      },
+      "wallMode": "authored",
+      "bossSpawn": {
+        "model": "boneMage",
+        "x": 0,
+        "y": 0,
+        "z": -2.6,
+        "angle": 0,
+        "height": 2.6
+      }
     }
   ]
 }

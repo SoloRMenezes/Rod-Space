@@ -24,7 +24,9 @@ const models=['wall','wall_door','wall_window','tileBrickA_large','floorDecorati
 const dungeonModels=['reference_door_open','wallScaffold','wallShelves','wallCracked','wallPillar','wallWindowScaffold','wallDoorScaffold','floorRocks','floorWood','bannerRed','bannerBlue'];
 export function loadInstanceModel(name,remastered=false){
  const file=remastered?(remasteredFile(name)||roomLibrary.catalog[name]?.file):null,key=(file?'remastered:':'legacy:')+name;
- const path=file?import.meta.env.BASE_URL+'packs/kaykit-dungeon-remastered/Models/gltf/'+file:dungeonPropPath(name);
+ const legacy=name.startsWith('legacy_');
+ const path=legacy?import.meta.env.BASE_URL+'packs/kaykit-dungeon/Models/gltf/'+roomLibrary.catalog[name].file:
+  file?import.meta.env.BASE_URL+'packs/kaykit-dungeon-remastered/Models/gltf/'+file:dungeonPropPath(name);
  if(!cache.has(key))cache.set(key,loader.loadAsync(path).then(g=>{
   if(/^(layout_(stone|wood)|piece_floor_|floorRocks$|floorWood$|tileBrickA_large$|floorDecoration_wood$)/.test(name))showFloorUndersides(g.scene);
   const box=new THREE.Box3().setFromObject(g.scene),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
