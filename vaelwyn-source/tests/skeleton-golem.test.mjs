@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {redGolemAppearance,SKELETON_GOLEM_HEIGHT} from '../src/skeleton-golem.js';
+import {redGolemAppearance,SKELETON_GOLEM_HEIGHT,MINIBOSS_HEIGHT} from '../src/skeleton-golem.js';
 import {generateFloor} from '../src/instance-state.js';
 
 test('golems tower over skeleton troops in every dungeon encounter',()=>{
@@ -30,4 +30,18 @@ test('red golem keeps source materials intact and uses warm eyes',()=>{
  root.children[0].material.onBeforeCompile(shader);
  assert.ok(shader.fragmentShader.includes('golemClothTint;\n'));
  assert.ok(shader.uniforms.golemClothTint);
+});
+
+test('legacy and current dungeon guardians use the full-sized red golem',()=>{
+ for(let version=1;version<=24;version++)for(const floor of [1,2]){
+  const layout=generateFloor('keeper-scale',floor,2,'normal',version);
+  const guardian=layout.enemies.find(e=>e.id==='guardian');
+  assert.equal(guardian.model,'skeletonGolem');
+  assert.equal(guardian.height,SKELETON_GOLEM_HEIGHT);
+  assert.ok(guardian.height>=7.2);
+  for(const enemy of layout.enemies){
+   if(enemy.miniBoss)assert.ok(enemy.height>=MINIBOSS_HEIGHT);
+  }
+ }
+ assert.ok(SKELETON_GOLEM_HEIGHT>MINIBOSS_HEIGHT&&MINIBOSS_HEIGHT>3.8);
 });

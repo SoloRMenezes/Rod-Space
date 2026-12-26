@@ -1,4 +1,4 @@
-import {SKELETON_GOLEM_HEIGHT} from './skeleton-golem.js';
+import {SKELETON_GOLEM_HEIGHT,MINIBOSS_HEIGHT} from './skeleton-golem.js';
 import {MINING_PRESET,chooseMiningChamber,miningChamberHeight,chamberSkeletons} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,chooseUpperChamber,upperChamberHeight,upperChamberEnemies} from './dungeon-upper-chamber.js';
 import {TREASURY_PRESET,chooseTreasuryRoom,treasuryChests} from './dungeon-treasury.js';
@@ -294,7 +294,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
     angle:p.angle,gold:p.model==='kit_chest_gold',mimic:false,loot});
   }
  }
- enemies.push({id:'guardian',model:version>=13?'skeletonGolem':version>=4?(final?'skeletonGolem':'skeletonWarrior'):(final?'goblinChief':'boneWarrior'),
+ enemies.push({id:'guardian',model:'skeletonGolem',
   x:bossRoom.x,z:bossRoom.z-(version>=13?.6:1.1),hp:Math.round((version>=13?(final?1100:850):version>=4?(final?1100:650):(final?420:250))*hpScale),
   damage:Math.round((version>=4?(final?30:23):(final?20:15))*hpScale),
   height:version>=13?5.1:version>=4?(final?5.1:3.8):(final?2.1:3.2),speed:2.35,boss:true,label:final?'Vault Keeper':'Skeleton Golem'});
@@ -334,7 +334,11 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  }
  const decorations=version>=10?addDungeonCaches({rooms,chests,enemies,gates,traps,pickupKeys,entryKey},
   roomLibrary,selectRoomPreset,id=>rng(hash(seed+':'+floor+':'+id+':supplies'))):[];
- for(const enemy of enemies)if(enemy.model==='skeletonGolem')enemy.height=SKELETON_GOLEM_HEIGHT;
+ // Apply the visual size to existing saves as well as newly generated rooms.
+ for(const enemy of enemies){
+  if(enemy.model==='skeletonGolem')enemy.height=SKELETON_GOLEM_HEIGHT;
+  else if(enemy.miniBoss)enemy.height=Math.max(enemy.height||0,MINIBOSS_HEIGHT);
+ }
  return {floor,raisedEntrance:modern,tiles:[...tiles],rooms,edges,gates,arenaDoors,traps,bossRoom,enemies,chests,decorations,entryKey,pickupKeys,spawn:{x:0,z:0},exit:{x:0,z:2.45},descent:{x:bossRoom.x+2.4,z:bossRoom.z+2.25},final};
 }
 export function dungeonLayout(e,d,floor){return generateFloor(d.seed,floor,e.floors,e.difficulty,d.layoutVersion||1);}

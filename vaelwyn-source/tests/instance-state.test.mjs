@@ -75,8 +75,8 @@ test('new layouts are trees with wall-facing stairs and dungeon-only skeleton gu
  for(let seed=0;seed<80;seed++){
   const l=generateFloor(String(seed),1,3,'hard');
   assert.equal(l.edges.length,l.rooms.length-1);
-  assert.equal(l.enemies.find(e=>e.boss).model,'skeletonWarrior');
-  assert.ok(l.enemies.every(e=>['skeleton','boneRogue','boneMage','skeletonWarrior','goblin'].includes(e.model)));
+  assert.equal(l.enemies.find(e=>e.boss).model,'skeletonGolem');
+  assert.ok(l.enemies.every(e=>['skeleton','boneRogue','boneMage','skeletonGolem','goblin'].includes(e.model)));
   for(const s of dungeonStairs(l)){
    assert.equal(stairActivated(s,s.spawn.x,s.spawn.z),false);
    assert.equal(stairHeight([s],s.spawn.x,s.spawn.z),0);
@@ -92,7 +92,7 @@ test('Room 2 vault has a golem and six usable chests in new layouts',()=>{
   const l=generateFloor(String(seed),1,3,'normal',13);
   assert.equal(l.bossRoom.presetId,'numbered-room-2');
   const boss=l.enemies.find(e=>e.boss);
-  assert.equal(boss.model,'skeletonGolem');assert.equal(boss.height,5.8);
+  assert.equal(boss.model,'skeletonGolem');assert.equal(boss.height,7.2);
   const chests=l.chests.filter(c=>c.id.startsWith(l.bossRoom.id+'-vault-'));
   assert.equal(chests.length,6);assert.equal(chests.filter(c=>c.gold).length,2);
   assert.ok(chests.every(c=>!c.mimic&&Math.hypot(c.x-boss.x,c.z-boss.z)>3));

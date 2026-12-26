@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 
-export const SKELETON_GOLEM_HEIGHT=5.8;
+export const SKELETON_GOLEM_HEIGHT=7.2;
+export const MINIBOSS_HEIGHT=4.4;
 
 const redMaterials=new WeakMap();
 
