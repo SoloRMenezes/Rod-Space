@@ -23591,7 +23591,7 @@
         "empty"
       ],
       "floor": "stone",
-      "description": "A ruined outpost held by a Bone Mage, with broken walls and a ritual command post.",
+      "description": "A walled outpost with a central bone mage and two archers concealed behind the supply crates.",
       "enabled": false,
       "props": [
         {
@@ -23915,7 +23915,7 @@
           "wallSide": "north"
         },
         {
-          "model": "layout_openScaffold",
+          "model": "piece_wall_cracked",
           "x": 5.2,
           "z": -6.5,
           "y": 0,
@@ -24121,7 +24121,7 @@
           "wallSide": "east"
         },
         {
-          "model": "layout_openScaffold",
+          "model": "piece_wall_cracked",
           "x": 9.1,
           "z": -2.6,
           "y": 0,
@@ -24372,6 +24372,166 @@
           "z": -1.3,
           "y": 0.02,
           "angle": 0
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -7.8,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 0,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 5.2,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 7.8,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "north"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -7.8,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 0,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 7.8,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 3.14159,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "south"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": -9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": 1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "west"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 9.1,
+          "z": -5.2,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 9.1,
+          "z": -2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "piece_wall_cracked",
+          "x": 9.1,
+          "z": 2.6,
+          "y": 3.4,
+          "angle": -1.5708,
+          "exterior": true,
+          "upper": true,
+          "wallSide": "east"
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": -9.1,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": -6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallCorner": true
+        },
+        {
+          "model": "layout_pillar",
+          "x": 9.1,
+          "z": 6.5,
+          "y": 3.4,
+          "angle": 0,
+          "exterior": true,
+          "upper": true,
+          "wallCorner": true
         }
       ],
       "finished": true,
@@ -24386,8 +24546,38 @@
         "y": 0,
         "z": -2.6,
         "angle": 0,
-        "height": 2.6
-      }
+        "height": 1.9,
+        "role": "mage",
+        "gear": "staff_B"
+      },
+      "encounterSpawns": [
+        {
+          "model": "boneMinionRed",
+          "role": "archer",
+          "gear": "bow_A_withString",
+          "x": -6.5,
+          "z": 0.35,
+          "angle": 0,
+          "height": 1.7,
+          "cover": {
+            "x": -4.5,
+            "z": 0.35
+          }
+        },
+        {
+          "model": "boneWarrior",
+          "role": "archer",
+          "gear": "bow_A_withString",
+          "x": 6.5,
+          "z": 0.35,
+          "angle": 0,
+          "height": 1.85,
+          "cover": {
+            "x": 4.5,
+            "z": 0.35
+          }
+        }
+      ]
     }
   ]
 }

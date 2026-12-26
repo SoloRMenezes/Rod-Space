@@ -51,6 +51,7 @@ import { createWorldMap } from './world-map.js';
 import { createSpellEffects } from './spell-effects.js';
 import {retinueAppearance} from './retinue-appearance.js';
 import {createHostileShots} from './hostile-shots.js';
+import {OUTPOST_PRESET,outpostEntered} from './dungeon-outpost.js';
 import {RELIQUARY_PRESET,reliquaryEntered} from './dungeon-reliquary.js';
 import {SHRINE_PRESET,shrineEntered,shrineRetreatSteering} from './dungeon-shrine.js';
 import {SUPPLY_PRESET,supplyEntered,supplyReward} from './dungeon-supply.js';
@@ -316,7 +317,8 @@ async function openUpperEncounter(roomId){
   a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
   if(!result.already&&a.layout.rooms.find(r=>r.id===roomId)?.presetId===RELIQUARY_PRESET){
    const r=a.layout.rooms.find(r=>r.id===roomId);summoningCircle(r.x,r.z);toast('The reliquary mages summon the Bone Colossus!');
-  }else if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId===RETINUE_PRESET?'The Bone Warden rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
+  }else if(!result.already&&a.layout.rooms.find(r=>r.id===roomId)?.presetId===OUTPOST_PRESET)toast('The outpost archers take aim!');
+  else if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId===RETINUE_PRESET?'The Bone Warden rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
    ?'The Bone King rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===SHRINE_PRESET?'The shrine guardians emerge!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===SUPPLY_PRESET?'The Supply Keeper awakens.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===BARRACKS_PRESET?'The barracks stir.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===ARCHIVE_PRESET?'The archive mages awaken.':'Skeletons! Clear the chamber.');
   save(true);
  }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
@@ -328,6 +330,7 @@ function updateUpperEncounter(){
  const room=a.layout.rooms.find(r=>!f.encounters?.[r.id]&&(
   r.presetId===UPPER_PRESET&&upperChamberEntered(r,position.x,position.z,position.y)||
   r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)||
+  r.presetId===OUTPOST_PRESET&&outpostEntered(r,position.x,position.z)||
   r.presetId===RELIQUARY_PRESET&&reliquaryEntered(r,position.x,position.z)||
   r.presetId===SHRINE_PRESET&&shrineEntered(r,position.x,position.z)||
   r.presetId===SUPPLY_PRESET&&supplyEntered(r,position.x,position.z)||
@@ -721,7 +724,7 @@ function updateHostiles(dt) {
       }
     }
     const ranged=h.role==='mage'||h.role==='archer';
-    if(ranged&&sameLevel&&!playerSafe&&h.alert>0&&!(h.stun>0)&&(!h.retreatPoint||distance<3)){
+    if(ranged&&sameLevel&&!playerSafe&&h.alert>0&&!h.coverExit&&!(h.stun>0)&&(!h.retreatPoint||distance<3)){
       h.shotCooldown=Math.max(0,(h.shotCooldown||0)-dt);
       if(h.shotWindup>0){
        h.shotWindup-=dt;
@@ -739,6 +742,7 @@ function updateHostiles(dt) {
       if(h.stun>0)h.stun=Math.max(0,h.stun-dt);
       else{
        let retreat=h.retreatPoint&&shrineRetreatSteering(p,h.retreatPoint);
+       if(h.coverExit){retreat=shrineRetreatSteering(p,h.coverExit);if(!retreat)h.coverExit=null;}
        if(h.retreatPoint&&!retreat)h.retreatPoint=null;
        const v=retreat||rangedSteering(p,position,h.reverseStrafe?(h.phase<Math.PI?Math.PI:0):h.phase),step=dt*h.speed*(h.slowTime>0?.5:1)*(h.shotWindup?.35:1);
        const ox=p.x,oz=p.z;
@@ -747,6 +751,7 @@ function updateHostiles(dt) {
        moving=p.x!==ox||p.z!==oz;
        h.blockedStrafe=moving?0:(h.blockedStrafe||0)+dt;
        if(h.blockedStrafe>.3){h.reverseStrafe=!h.reverseStrafe;h.blockedStrafe=0;}
+       if(h.coverExit){h.coverBlocked=moving?0:(h.coverBlocked||0)+dt;if(h.coverBlocked>1.2)h.coverExit=null;}
        if(h.retreatPoint){h.retreatBlocked=moving?0:(h.retreatBlocked||0)+dt;if(h.retreatBlocked>1.2)h.retreatPoint=null;}
        h.root.rotation.y=Math.atan2(position.x-p.x,position.z-p.z);
       }
