@@ -1,3 +1,4 @@
+import {SHRINE_PRESET} from './dungeon-shrine.js';
 import {SUPPLY_PRESET} from './dungeon-supply.js';
 import {ARCHIVE_PRESET} from './dungeon-archive.js';
 import {BARRACKS_PRESET} from './dungeon-barracks.js';
@@ -157,6 +158,10 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   const base=entry?-ENTRY_HEIGHT:0;
   if(entry)lowWallTiles.add(tile);
   const room=layout?.rooms.find(r=>{
+   if(r.presetId===SHRINE_PRESET){
+    const c=Math.abs(Math.cos(r.presetAngle)),s=Math.abs(Math.sin(r.presetAngle));
+    return Math.abs(x-r.x)<(c*5+s*7)*TILE/2&&Math.abs(z-r.z)<(s*5+c*7)*TILE/2;
+   }
    if([RETINUE_PRESET,SUPPLY_PRESET].includes(r.presetId)){
     const c=Math.abs(Math.cos(r.presetAngle)),s=Math.abs(Math.sin(r.presetAngle));
     return Math.abs(x-r.x)<(c*9+s*5)*TILE/2&&Math.abs(z-r.z)<(s*9+c*5)*TILE/2;
@@ -272,7 +277,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
    const half=(r.size||5)*TILE/2,radius=((r.size||5)-1)/2;
    const stair=stairs.find(s=>Math.hypot(s.x-r.x,s.z-r.z)<6);
    for(const dx of [-1,1])for(const dz of [-1,1]){
-    if(r.presetId===JAIL_PRESET||r.presetId===TREASURE_PRESET||r.presetId===UPPER_PRESET||r.presetId===MINING_PRESET)continue;
+    if(r.presetId===JAIL_PRESET||r.presetId===TREASURE_PRESET||r.presetId===UPPER_PRESET||r.presetId===MINING_PRESET||r.presetId===SHRINE_PRESET)continue;
     const x=r.x+dx*(half-1.6),z=r.z+dz*(half-.35);
     const wallX=Math.round(r.x/TILE)+dx*radius,wallZ=Math.round(r.z/TILE)+dz*(radius+1);
     if(tiles.has(key(wallX,wallZ))||stair&&Math.hypot(x-stair.x,z-stair.z)<2.1)continue;
@@ -281,7 +286,7 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     torchLighting.flame(x,base+2.48,z-dz*.08,0,-dz);
    }
    const wall=(dx,dz)=>!tiles.has(key(Math.round(r.x/TILE)+dx*(radius+1),Math.round(r.z/TILE)+dz*(radius+1)));
-   if([RETINUE_PRESET,BARRACKS_PRESET,ARCHIVE_PRESET,SUPPLY_PRESET].includes(r.presetId)){
+   if([RETINUE_PRESET,BARRACKS_PRESET,ARCHIVE_PRESET,SUPPLY_PRESET,SHRINE_PRESET].includes(r.presetId)){
     const preset=selectRoomPreset(roomLibrary,r,index);
     for(const p of preset.props){
      if(p.exterior||p.supplyRewardChest||p.model.startsWith('layout_'))continue;

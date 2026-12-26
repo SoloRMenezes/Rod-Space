@@ -49,6 +49,7 @@ import { createWorldMap } from './world-map.js';
 import { createSpellEffects } from './spell-effects.js';
 import {retinueAppearance} from './retinue-appearance.js';
 import {createHostileShots} from './hostile-shots.js';
+import {SHRINE_PRESET,shrineEntered,shrineRetreatSteering} from './dungeon-shrine.js';
 import {SUPPLY_PRESET,supplyEntered,supplyReward} from './dungeon-supply.js';
 import {ARCHIVE_PRESET,archiveEntered} from './dungeon-archive.js';
 import {BARRACKS_PRESET,barracksEntered} from './dungeon-barracks.js';
@@ -226,7 +227,8 @@ function sceneInstanceEnemies(){
     if(e.role==='mage'||e.role==='archer')h.shotCooldown=.4+h.phase/Math.PI*.8;
     if(e.model!=='boneMinionRed')retinueAppearance(h.actor.root,e.role);
     const gear={boss:'hammer_B',front:'sword_A',knife:'dagger_A',archer:'bow_A_withString',mage:'staff_B'}[e.role];
-    if(gear)setHeldModel(h.actor.root,gear);
+    if(e.gear||gear)setHeldModel(h.actor.root,e.gear||gear);
+    h.coverExit=e.coverExit;h.retreatPoint=e.retreatPoint;
     h.root.rotation.y=e.angle||0;
    }
    if(e.jailExit)h.root.rotation.y=e.angle;h.label=e.label||(e.keyGates?.length?'Key bearer':undefined);
@@ -310,7 +312,7 @@ async function openUpperEncounter(roomId){
   sceneInstanceEnemies();
   a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
   if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId===RETINUE_PRESET?'The Bone Warden rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
-   ?'The Bone King rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===SUPPLY_PRESET?'The Supply Keeper awakens.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===BARRACKS_PRESET?'The barracks stir.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===ARCHIVE_PRESET?'The archive mages awaken.':'Skeletons! Clear the chamber.');
+   ?'The Bone King rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===SHRINE_PRESET?'The shrine guardians emerge!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===SUPPLY_PRESET?'The Supply Keeper awakens.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===BARRACKS_PRESET?'The barracks stir.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===ARCHIVE_PRESET?'The archive mages awaken.':'Skeletons! Clear the chamber.');
   save(true);
  }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
  finally{a.openingUpper=false;}
@@ -321,6 +323,7 @@ function updateUpperEncounter(){
  const room=a.layout.rooms.find(r=>!f.encounters?.[r.id]&&(
   r.presetId===UPPER_PRESET&&upperChamberEntered(r,position.x,position.z,position.y)||
   r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)||
+  r.presetId===SHRINE_PRESET&&shrineEntered(r,position.x,position.z)||
   r.presetId===SUPPLY_PRESET&&supplyEntered(r,position.x,position.z)||
   r.presetId===ARCHIVE_PRESET&&archiveEntered(r,position.x,position.z)||
   r.presetId===BARRACKS_PRESET&&barracksEntered(r,position.x,position.z)||
@@ -677,7 +680,7 @@ function updateHostiles(dt) {
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
     const sameLevel=!h.encounter||Math.abs(position.y-p.y)<2;
     const canStep=(x,z)=>canPatrol(x,z)&&(!h.combatRoom||(()=>{
-      const q=upperLocal(h.combatRoom,x,z);return h.combatRoom.presetId===SUPPLY_PRESET?Math.abs(q.x)<10.8&&Math.abs(q.z)<5.9:[BARRACKS_PRESET,ARCHIVE_PRESET].includes(h.combatRoom.presetId)?Math.abs(q.x)<8.7&&Math.abs(q.z)<8.7:Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
+      const q=upperLocal(h.combatRoom,x,z);return h.combatRoom.presetId===SHRINE_PRESET?Math.abs(q.x)<5.9&&Math.abs(q.z)<8.7:h.combatRoom.presetId===SUPPLY_PRESET?Math.abs(q.x)<10.8&&Math.abs(q.z)<5.9:[BARRACKS_PRESET,ARCHIVE_PRESET].includes(h.combatRoom.presetId)?Math.abs(q.x)<8.7&&Math.abs(q.z)<8.7:Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
     })())&&(!h.encounter||(h.encounterLevel?groundY(x,z)>=3.1:groundY(x,z)<.3));
     if(!sameLevel)h.alert=0;
     if(sameLevel && !playerSafe && distance<(h.jailExit?12:29))h.alert=9;
@@ -712,7 +715,7 @@ function updateHostiles(dt) {
       }
     }
     const ranged=h.role==='mage'||h.role==='archer';
-    if(ranged&&sameLevel&&!playerSafe&&h.alert>0&&!(h.stun>0)){
+    if(ranged&&sameLevel&&!playerSafe&&h.alert>0&&!(h.stun>0)&&(!h.retreatPoint||distance<3)){
       h.shotCooldown=Math.max(0,(h.shotCooldown||0)-dt);
       if(h.shotWindup>0){
        h.shotWindup-=dt;
@@ -729,13 +732,16 @@ function updateHostiles(dt) {
     if(ranged&&h.alert>0&&sameLevel&&!playerSafe){
       if(h.stun>0)h.stun=Math.max(0,h.stun-dt);
       else{
-       const v=rangedSteering(p,position,h.reverseStrafe?(h.phase<Math.PI?Math.PI:0):h.phase),step=dt*h.speed*(h.slowTime>0?.5:1)*(h.shotWindup?.35:1);
+       let retreat=h.retreatPoint&&shrineRetreatSteering(p,h.retreatPoint);
+       if(h.retreatPoint&&!retreat)h.retreatPoint=null;
+       const v=retreat||rangedSteering(p,position,h.reverseStrafe?(h.phase<Math.PI?Math.PI:0):h.phase),step=dt*h.speed*(h.slowTime>0?.5:1)*(h.shotWindup?.35:1);
        const ox=p.x,oz=p.z;
        if(canStep(p.x+v.x*step,p.z))p.x+=v.x*step;
        if(canStep(p.x,p.z+v.z*step))p.z+=v.z*step;
        moving=p.x!==ox||p.z!==oz;
        h.blockedStrafe=moving?0:(h.blockedStrafe||0)+dt;
        if(h.blockedStrafe>.3){h.reverseStrafe=!h.reverseStrafe;h.blockedStrafe=0;}
+       if(h.retreatPoint){h.retreatBlocked=moving?0:(h.retreatBlocked||0)+dt;if(h.retreatBlocked>1.2)h.retreatPoint=null;}
        h.root.rotation.y=Math.atan2(position.x-p.x,position.z-p.z);
       }
     } else if(h.bossWindup) {
@@ -743,7 +749,8 @@ function updateHostiles(dt) {
     } else if(h.stun>0 && h.instanceEnemy!=='guardian'&&!h.instanceBoss) {
       h.stun=Math.max(0,h.stun-dt);
     } else if(h.alert>0 && distance>(playerSafe ? .05 : (h.instanceEnemy==='guardian'||h.instanceBoss)?1.5+(h.hitRadius||.7)*.4:1.5)) {
-      const target=jailPursuitTarget(h.jailExit,p,position);
+      if(h.coverExit&&Math.hypot(p.x-h.coverExit.x,p.z-h.coverExit.z)<.65)h.coverExit=null;
+      const target=h.coverExit||jailPursuitTarget(h.jailExit,p,position);
       const targetDistance=Math.hypot(target.x-p.x,target.z-p.z);
       const dx=targetDistance?(target.x-p.x)/targetDistance:0,dz=targetDistance?(target.z-p.z)/targetDistance:0;
       const speed=h.speed*(h.slowTime>0?.5:1);

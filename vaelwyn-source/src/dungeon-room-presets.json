@@ -20184,7 +20184,7 @@
         "empty"
       ],
       "floor": "stone",
-      "description": "An ancestral shrine with a raised offering dais, paired banners and a candle procession.",
+      "description": "A shrine ambush. Four armored skeletons wait behind the pillars while a central mage retreats and casts.",
       "enabled": false,
       "props": [
         {
@@ -21139,7 +21139,64 @@
         "width": 5,
         "depth": 7
       },
-      "wallMode": "authored"
+      "wallMode": "authored",
+      "encounterSpawns": [
+        {
+          "model": "skeletonWarrior",
+          "role": "front",
+          "gear": "hammer_B",
+          "x": -4.5,
+          "z": -6.75,
+          "height": 1.9,
+          "cover": {
+            "x": -2.6,
+            "z": -3.75
+          }
+        },
+        {
+          "model": "skeletonWarrior",
+          "role": "front",
+          "gear": "hammer_B",
+          "x": 4.5,
+          "z": -6.75,
+          "height": 1.9,
+          "cover": {
+            "x": 2.6,
+            "z": -3.75
+          }
+        },
+        {
+          "model": "skeletonWarrior",
+          "role": "front",
+          "gear": "hammer_B",
+          "x": -4.5,
+          "z": -1.55,
+          "height": 1.9,
+          "cover": {
+            "x": -2.6,
+            "z": 1.45
+          }
+        },
+        {
+          "model": "skeletonWarrior",
+          "role": "front",
+          "gear": "hammer_B",
+          "x": 4.5,
+          "z": -1.55,
+          "height": 1.9,
+          "cover": {
+            "x": 2.6,
+            "z": 1.45
+          }
+        },
+        {
+          "model": "boneMageRed",
+          "role": "mage",
+          "x": 0,
+          "z": -1.6,
+          "height": 1.85
+        }
+      ]
     },
     {
       "id": "treasury",
