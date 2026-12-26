@@ -1,6 +1,7 @@
 import {MINING_PRESET,chooseMiningChamber,miningChamberHeight,chamberSkeletons} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,chooseUpperChamber,upperChamberHeight,upperChamberEnemies} from './dungeon-upper-chamber.js';
 import {TREASURY_PRESET,chooseTreasuryRoom,treasuryChests} from './dungeon-treasury.js';
+import {RELIQUARY_PRESET,chooseReliquaryRoom,reliquaryEnemies} from './dungeon-reliquary.js';
 import {SHRINE_PRESET,chooseShrineRoom,shrineEnemies} from './dungeon-shrine.js';
 import {SUPPLY_PRESET,chooseSupplyRoom,supplyGuard,supplyReward} from './dungeon-supply.js';
 import {ARCHIVE_PRESET,chooseArchiveRoom,archiveEnemies} from './dungeon-archive.js';
@@ -28,7 +29,7 @@ export function readWorldState(value,fallback){
 export function generateFloor(seed,floor,total,difficulty,version=7){
  const modern=version>=3,wide=version>=2,spacing=wide?9:5,extent=wide?2:1,limit=wide?5:3;
  const random=rng(hash(seed+':'+floor)),rooms=[{id:'room-0',gx:0,gz:0,x:0,z:0}],used=new Set(['0,0']),edges=[];
- const dirs=[[1,0],[-1,0],[0,1],[0,-1]],count=(difficulty==='easy'?(wide?8:5):difficulty==='normal'?(wide?11:7):(wide?15:9)) + Math.min(floor-1,modern?5:2)+(version>=17?1:0)+(version>=18?1:0)+(version>=19?1:0)+(version>=20?1:0)+(version>=21?1:0)+(version>=22?1:0);
+ const dirs=[[1,0],[-1,0],[0,1],[0,-1]],count=(difficulty==='easy'?(wide?8:5):difficulty==='normal'?(wide?11:7):(wide?15:9)) + Math.min(floor-1,modern?5:2)+(version>=17?1:0)+(version>=18?1:0)+(version>=19?1:0)+(version>=20?1:0)+(version>=21?1:0)+(version>=22?1:0)+(version>=23?1:0);
  const [spineX,spineZ]=dirs[hash(seed+':spine')%dirs.length];
  while(rooms.length<count){
   const frontier=[];for(const r of rooms)for(const [dx,dz] of dirs){
@@ -142,6 +143,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  const supply=version>=20?chooseSupplyRoom(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':supply:'+id)):null;
  const shrine=version>=21?chooseShrineRoom(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':shrine:'+id)):null;
  const treasury=version>=22?chooseTreasuryRoom(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':treasury:'+id)):null;
+ const reliquary=version>=23?chooseReliquaryRoom(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':reliquary:'+id)):null;
  if(version>=13)bossRoom.presetId='numbered-room-2';
  if(version>=7)applyRoomSizes(rooms,tiles,roomLibrary,TILE);
  const hpScale=(difficulty==='easy'?1:difficulty==='normal'?1.25:1.6)+(floor-1)*.12;
@@ -149,6 +151,10 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   if(r===treasury){
    chests.push(...treasuryChests(r,roomLibrary.presets.find(p=>p.id===TREASURY_PRESET),
     id=>hash(seed+':'+floor+':'+r.id+':'+id)));
+   continue;
+  }
+  if(r===reliquary){
+   enemies.push(...reliquaryEnemies(r,roomLibrary.presets.find(p=>p.id===RELIQUARY_PRESET),hpScale));
    continue;
   }
   if(r===shrine){
@@ -291,7 +297,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  }
  // Separate seeded rolls keep trap placement independent of room and loot generation.
  if(wide)for(const r of rooms.slice(1)){
-  if(r===jail||r===treasure?.room||r===upper||r===mining||r===retinue||r===barracks||r===archive||r===supply||r===shrine||r===treasury)continue;
+  if(r===jail||r===treasure?.room||r===upper||r===mining||r===retinue||r===barracks||r===archive||r===supply||r===shrine||r===treasury||r===reliquary)continue;
   const roll=rng(hash(seed+':'+floor+':'+r.id+':hidden-traps'));
   const count=Math.floor(roll()*4),placed=[];
   for(let i=0;i<80&&placed.length<count;i++){
@@ -333,7 +339,7 @@ export function floorComplete(layout,f){
  return layout.enemies.filter(e=>e.boss||e.encounter&&f.encounters?.[e.encounter]).every(e=>enemyHP(f,e)<=0);
 }
 export function remainingTime(d,now=Date.now()){return Math.max(0,(d?.cooldownUntil||0)-now);}
-function newDungeon(world,e,generation){return {generation,layoutVersion:22,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
+function newDungeon(world,e,generation){return {generation,layoutVersion:23,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
 export function applyInstanceAction(world,action,actor,now=Date.now()){
  const e=entranceById(action.entranceId);if(!e)throw Error('Unknown entrance.');
  if(e.kind==='house'){
@@ -370,7 +376,7 @@ export function applyInstanceAction(world,action,actor,now=Date.now()){
   return {reset:true};
  }
  if(action.type==='openEncounter'){
-  const room=layout.rooms.find(r=>r.id===action.roomId&&[UPPER_PRESET,MINING_PRESET,'numbered-room-6',RETINUE_PRESET,BARRACKS_PRESET,ARCHIVE_PRESET,SUPPLY_PRESET,SHRINE_PRESET].includes(r.presetId));
+  const room=layout.rooms.find(r=>r.id===action.roomId&&[UPPER_PRESET,MINING_PRESET,'numbered-room-6',RETINUE_PRESET,BARRACKS_PRESET,ARCHIVE_PRESET,SUPPLY_PRESET,SHRINE_PRESET,RELIQUARY_PRESET].includes(r.presetId));
   if(!room)throw Error('Unknown encounter.');
   f.encounters??={};
   if(f.encounters[room.id])return {already:true};

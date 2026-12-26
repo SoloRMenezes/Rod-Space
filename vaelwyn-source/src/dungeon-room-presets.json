@@ -11618,7 +11618,7 @@
         "empty"
       ],
       "floor": "stone",
-      "description": "Your editable timber-supported mining outpost. The raised ore store overlooks a foreman’s quarters and supply bay.",
+      "description": "Your editable timber-supported mining outpost. The raised ore store overlooks a foreman\u2019s quarters and supply bay.",
       "enabled": false,
       "props": [
         {
@@ -22584,7 +22584,7 @@
         "treasure"
       ],
       "floor": "stone",
-      "description": "A guarded relic chamber with a central coffer, votive candles and side alcoves.",
+      "description": "Four reliquary mages surround a summoning circle and the Bone Colossus.",
       "enabled": false,
       "props": [
         {
@@ -23464,76 +23464,6 @@
           "angle": 0
         },
         {
-          "model": "kit_candle_triple",
-          "x": -2,
-          "z": -6.5,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_candle_triple",
-          "x": -2,
-          "z": -3.9,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_candle_triple",
-          "x": -2,
-          "z": -1.3,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_candle_triple",
-          "x": -2,
-          "z": 1.3,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_candle_triple",
-          "x": -2,
-          "z": 3.9,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_candle_triple",
-          "x": 2,
-          "z": -6.5,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_candle_triple",
-          "x": 2,
-          "z": -3.9,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_candle_triple",
-          "x": 2,
-          "z": -1.3,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_candle_triple",
-          "x": 2,
-          "z": 1.3,
-          "y": 0,
-          "angle": 0
-        },
-        {
-          "model": "kit_candle_triple",
-          "x": 2,
-          "z": 3.9,
-          "y": 0,
-          "angle": 0
-        },
-        {
           "model": "kit_banner_patternB_blue",
           "x": -3.6,
           "z": -8.65,
@@ -23546,6 +23476,62 @@
           "z": -8.65,
           "y": 1.05,
           "angle": 0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 2.15,
+          "z": 0.0,
+          "y": 0,
+          "angle": -0.0
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 1.52,
+          "z": 1.52,
+          "y": 0,
+          "angle": -0.7854
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 0.0,
+          "z": 2.15,
+          "y": 0,
+          "angle": -1.5708
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -1.52,
+          "z": 1.52,
+          "y": 0,
+          "angle": -2.3562
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -2.15,
+          "z": 0.0,
+          "y": 0,
+          "angle": -3.1416
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -1.52,
+          "z": -1.52,
+          "y": 0,
+          "angle": -3.927
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": -0.0,
+          "z": -2.15,
+          "y": 0,
+          "angle": -4.7124
+        },
+        {
+          "model": "kit_candle_triple",
+          "x": 1.52,
+          "z": -1.52,
+          "y": 0,
+          "angle": -5.4978
         }
       ],
       "finished": true,
@@ -23553,7 +23539,50 @@
         "width": 5,
         "depth": 7
       },
-      "wallMode": "authored"
+      "wallMode": "authored",
+      "bossSpawn": {
+        "model": "skeletonGolem",
+        "role": "boss",
+        "x": 0,
+        "z": 0,
+        "height": 3.8,
+        "angle": 0,
+        "gear": "axe_A"
+      },
+      "encounterSpawns": [
+        {
+          "model": "boneMageRed",
+          "role": "mage",
+          "x": -2.8,
+          "z": -4.1,
+          "height": 1.8,
+          "angle": 2.55
+        },
+        {
+          "model": "boneMageRed",
+          "role": "mage",
+          "x": 2.8,
+          "z": -4.1,
+          "height": 1.8,
+          "angle": -2.55
+        },
+        {
+          "model": "boneMageRed",
+          "role": "mage",
+          "x": -2.8,
+          "z": 4.1,
+          "height": 1.8,
+          "angle": 0.6
+        },
+        {
+          "model": "boneMageRed",
+          "role": "mage",
+          "x": 2.8,
+          "z": 4.1,
+          "height": 1.8,
+          "angle": -0.6
+        }
+      ]
     },
     {
       "id": "rest",

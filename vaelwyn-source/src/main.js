@@ -1,3 +1,4 @@
+import {makeSummoningCircle} from './summoning-circle.js';
 import {MINING_PRESET,miningEntered} from './dungeon-mining-chamber.js';
 import {UPPER_PRESET,upperChamberEntered} from './dungeon-upper-chamber.js';
 import {DUNGEON_WALL_HEIGHT,DUNGEON_FOG_COLOR,DUNGEON_FOG_DENSITY} from './dungeon-atmosphere.js';
@@ -50,6 +51,7 @@ import { createWorldMap } from './world-map.js';
 import { createSpellEffects } from './spell-effects.js';
 import {retinueAppearance} from './retinue-appearance.js';
 import {createHostileShots} from './hostile-shots.js';
+import {RELIQUARY_PRESET,reliquaryEntered} from './dungeon-reliquary.js';
 import {SHRINE_PRESET,shrineEntered,shrineRetreatSteering} from './dungeon-shrine.js';
 import {SUPPLY_PRESET,supplyEntered,supplyReward} from './dungeon-supply.js';
 import {ARCHIVE_PRESET,archiveEntered} from './dungeon-archive.js';
@@ -312,7 +314,9 @@ async function openUpperEncounter(roomId){
   if(activeInstance!==a)return;
   sceneInstanceEnemies();
   a.view.updateChests(floorState(localWorld.dungeons[a.entrance.id],a.floor));
-  if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId===RETINUE_PRESET?'The Bone Warden rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
+  if(!result.already&&a.layout.rooms.find(r=>r.id===roomId)?.presetId===RELIQUARY_PRESET){
+   const r=a.layout.rooms.find(r=>r.id===roomId);summoningCircle(r.x,r.z);toast('The reliquary mages summon the Bone Colossus!');
+  }else if(!result.already)toast(a.layout.rooms.find(r=>r.id===roomId)?.presetId===RETINUE_PRESET?'The Bone Warden rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId==='numbered-room-6'
    ?'The Bone King rises. Doors locked!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===SHRINE_PRESET?'The shrine guardians emerge!':a.layout.rooms.find(r=>r.id===roomId)?.presetId===SUPPLY_PRESET?'The Supply Keeper awakens.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===BARRACKS_PRESET?'The barracks stir.':a.layout.rooms.find(r=>r.id===roomId)?.presetId===ARCHIVE_PRESET?'The archive mages awaken.':'Skeletons! Clear the chamber.');
   save(true);
  }catch(err){toast(err.message);a.upperRetry=performance.now()+2000;}
@@ -324,6 +328,7 @@ function updateUpperEncounter(){
  const room=a.layout.rooms.find(r=>!f.encounters?.[r.id]&&(
   r.presetId===UPPER_PRESET&&upperChamberEntered(r,position.x,position.z,position.y)||
   r.presetId===MINING_PRESET&&miningEntered(r,position.x,position.z)||
+  r.presetId===RELIQUARY_PRESET&&reliquaryEntered(r,position.x,position.z)||
   r.presetId===SHRINE_PRESET&&shrineEntered(r,position.x,position.z)||
   r.presetId===SUPPLY_PRESET&&supplyEntered(r,position.x,position.z)||
   r.presetId===ARCHIVE_PRESET&&archiveEntered(r,position.x,position.z)||
@@ -681,7 +686,7 @@ function updateHostiles(dt) {
     const distance=Math.hypot(position.x-p.x,position.z-p.z);
     const sameLevel=!h.encounter||Math.abs(position.y-p.y)<2;
     const canStep=(x,z)=>canPatrol(x,z)&&(!h.combatRoom||(()=>{
-      const q=upperLocal(h.combatRoom,x,z);return h.combatRoom.presetId===SHRINE_PRESET?Math.abs(q.x)<5.9&&Math.abs(q.z)<8.7:h.combatRoom.presetId===SUPPLY_PRESET?Math.abs(q.x)<10.8&&Math.abs(q.z)<5.9:[BARRACKS_PRESET,ARCHIVE_PRESET].includes(h.combatRoom.presetId)?Math.abs(q.x)<8.7&&Math.abs(q.z)<8.7:Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
+      const q=upperLocal(h.combatRoom,x,z);return [SHRINE_PRESET,RELIQUARY_PRESET].includes(h.combatRoom.presetId)?Math.abs(q.x)<5.9&&Math.abs(q.z)<8.7:h.combatRoom.presetId===SUPPLY_PRESET?Math.abs(q.x)<10.8&&Math.abs(q.z)<5.9:[BARRACKS_PRESET,ARCHIVE_PRESET].includes(h.combatRoom.presetId)?Math.abs(q.x)<8.7&&Math.abs(q.z)<8.7:Math.abs(q.x)<11.1&&Math.abs(q.z)<5.9;
     })())&&(!h.encounter||(h.encounterLevel?groundY(x,z)>=3.1:groundY(x,z)<.3));
     if(!sameLevel)h.alert=0;
     if(sameLevel && !playerSafe && distance<(h.jailExit?12:29))h.alert=9;
@@ -1088,6 +1093,21 @@ const lanternOrb=new THREE.Mesh(new THREE.OctahedronGeometry(.18),
   new THREE.MeshBasicMaterial({color:0xffe6a3}));
 barrierMesh.visible=lanternOrb.visible=false;
 scene.add(barrierMesh,lanternLight,lanternOrb);
+function summoningCircle(x,z){
+ const point=new THREE.Vector3(x,groundY(x,z)+.04,z);
+ spellBurst(point,0x89dcff);
+ const circle=makeSummoningCircle();circle.position.copy(point);scene.add(circle);
+ const start=performance.now();
+ function animateSummon(){
+  const t=Math.min(1,(performance.now()-start)/1400);
+  circle.position.y=point.y+t*2.6;
+  circle.scale.setScalar(1+t*.35);
+  circle.children[0].material.opacity=.8*(1-t);
+  if(t<1)requestAnimationFrame(animateSummon);
+  else{scene.remove(circle);circle.traverse(o=>{if(o.isMesh)o.geometry.dispose();});circle.children[0].material.dispose();}
+ }
+ requestAnimationFrame(animateSummon);
+}
 function spellBurst(at,color) {
   const particles=new THREE.Group(), material=new THREE.MeshBasicMaterial({color,transparent:true});
   const geo=new THREE.OctahedronGeometry(.065), pieces=[];
