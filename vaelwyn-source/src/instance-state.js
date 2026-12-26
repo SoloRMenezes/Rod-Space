@@ -497,6 +497,24 @@ export function dungeonEntryTiles(layout) {
  }
  return tiles;
 }
+// Floor tiles remain in the navigation grid beneath entry flights. Split their
+// visible surfaces at the landing so they cannot cover the descending steps.
+export function dungeonEntryFloorParts(layout,x,z){
+ const half=TILE/2;
+ for(const f of dungeonEntryFlights(layout)){
+  const along=(x-f.x)*f.dx+(z-f.z)*f.dz;
+  const across=(x-f.x)*f.dz-(z-f.z)*f.dx;
+  if(Math.abs(across)>.01||along+half<=f.high||along-half>=f.low)continue;
+  const intervals=[[along-half,Math.min(along+half,f.high)],
+   [Math.max(along-half,f.low),along+half]].filter(([a,b])=>b-a>1e-6);
+  return intervals.map(([a,b])=>{
+   const offset=(a+b)/2-along;
+   return {x:x+f.dx*offset,z:z+f.dz*offset,
+    w:f.dx?b-a:TILE,d:f.dz?b-a:TILE};
+  });
+ }
+ return null;
+}
 export function dungeonGroundHeight(layout,stairs,x,z){
  if(!layout?.raisedEntrance)return stairHeight(stairs,x,z);
  const room=layout.rooms[0],rx=x-room.x,rz=z-room.z;

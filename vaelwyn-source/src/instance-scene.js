@@ -26,7 +26,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {tavernLayout,TAVERN_BOUNDS,TAVERN_EXIT} from './hollowmere-tavern.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {TILE, ENTRY_HEIGHT, room2StairClear, arenaLocked, chestState, gateOpen, dungeonStairs, dungeonGroundHeight, dungeonEntryFlights, dungeonEntryTiles} from './instance-state.js';
+import {TILE, ENTRY_HEIGHT, room2StairClear, arenaLocked, chestState, gateOpen, dungeonStairs, dungeonGroundHeight, dungeonEntryFlights, dungeonEntryTiles, dungeonEntryFloorParts} from './instance-state.js';
 const loader=new GLTFLoader(),cache=new Map();
 const key=(x,z)=>x+','+z;
 const directions=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -188,7 +188,10 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   const variation=Math.abs(ix*31+iz*17)%19;
   const preset=room?selectRoomPreset(roomLibrary,room,layout.rooms.indexOf(room)):null;
   const floorModel=house?'floorDecoration_wood':preset?.floor==='wood'||(!preset&&room?.kind==='treasure')?'floorWood':!room&&variation===0?'floorRocks':'tileBrickA_large';
-  if(room?.presetId===UPPER_PRESET||room?.presetId===MINING_PRESET){
+  const entryParts=layout&&!entry?dungeonEntryFloorParts(layout,x,z):null;
+  if(entryParts){
+   for(const part of entryParts)batch('tileBrickA_large',part.x,base-.20,part.z,part.w,.20,part.d);
+  }else if(room?.presetId===UPPER_PRESET||room?.presetId===MINING_PRESET){
    // The authored chamber supplies its own floor tiles.
   }else if(floorModel==='floorRocks'){
    const placement=rockFloorPlacement(base,TILE,assets.get('floorRocks'),assets.get('tileBrickA_large'));
@@ -274,7 +277,10 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
   for(const stair of stairs){
    // KayKit stairs rise toward local -Z.
    const base=stair.base||0;
-   add(stair.model,stair.x,base,stair.z,stair.model==='stairs_walled'?3.05:2.8,4.85,6.4,stair.angle+Math.PI);
+   // The double-walled model includes its full-height top landing;
+   // single-walled models have a taller rail above the top tread.
+   const meshHeight=stair.model==='stairs_walled'?3.8:4.85;
+   add(stair.model,stair.x,base,stair.z,stair.model==='stairs_walled'?3.05:2.8,meshHeight,6.4,stair.angle+Math.PI);
    const landingLength=stair.landingEnd-3.2+.45,landingOffset=3.2+landingLength/2;
    add('tileBrickA_large',stair.x+stair.dx*landingOffset,base+3.6,stair.z+stair.dz*landingOffset,
     2.15,.2,landingLength,stair.angle);
@@ -372,7 +378,10 @@ export async function createInteriorScene(entrance,layout=null,floorData=null){
     const pose=jail||treasure||upper?jailWorldPose(r,p):{x:r.x+p.x,z:r.z+p.z,angle:p.angle||0};
     const treasureWall=treasure&&!p.y&&['layout_wall','layout_shelves','layout_window','layout_pillar','layout_door'].includes(p.model);
     const collide=!upper&&!p.y&&!p.openPassage&&(p.blocking||treasureWall||(jail&&p.exterior&&!p.wallCorner)||model.collide);
-    const obj=add(p.model,pose.x,p.y||0,pose.z,model.w,model.h,model.d,pose.angle,props,collide);
+    // The stair mesh's highest tread is 78% of its bounding height.
+    // These chambers rise 3.2 units to the gallery.
+    const visualHeight=p.model==='layout_stairs'&&(upper||treasure)?3.2/.78:model.h;
+    const obj=add(p.model,pose.x,p.y||0,pose.z,model.w,visualHeight,model.d,pose.angle,props,collide);
     if(upper){
      const isTrigger=r.presetId===MINING_PRESET
       ?p.model==='layout_door'&&Math.abs(p.x+1.3)<.01&&Math.abs(p.z-6.5)<.01
