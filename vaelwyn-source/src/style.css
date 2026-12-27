@@ -152,12 +152,12 @@ button:focus-visible{outline:2px solid #fff0a7;outline-offset:4px}
 #transition-fog{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none;opacity:0;
   background:radial-gradient(ellipse at 30% 20%,#495d50,#293e34 58%,#1d3028)}
 #transition-fog i{position:absolute;inset:-18%;display:block;will-change:transform;pointer-events:none}
-#transition-fog i:nth-child(1){background:url('/effects/mist.svg') center/1000px 650px repeat;opacity:.72;
+#transition-fog i:nth-child(1){background:var(--mist-image,none) center/1000px 650px repeat;opacity:.72;
   animation:mist-drift 12s ease-in-out infinite alternate}
 #transition-fog i:nth-child(2){background:radial-gradient(ellipse at 25% 35%,#c2d0b934,transparent 37%),
   radial-gradient(ellipse at 75% 65%,#c8d6c53d,transparent 40%);filter:blur(24px);
   animation:mist-drift 8s ease-in-out infinite alternate-reverse}
-#transition-fog i:nth-child(3){background:url('/effects/mist.svg') center/1450px 900px repeat;opacity:.32;
+#transition-fog i:nth-child(3){background:var(--mist-image,none) center/1450px 900px repeat;opacity:.32;
   animation:mist-drift 17s ease-in-out infinite alternate-reverse}
 @keyframes mist-drift{from{transform:translate3d(-2%,0,0) scale(1.02)}to{transform:translate3d(3%,2%,0) scale(1.06)}}
 #menu.leaving{background:transparent;z-index:5;pointer-events:none}

@@ -1,4 +1,5 @@
 import {loadAnimationAsset} from './compressed-animation.js';
+document.documentElement.style.setProperty('--mist-image','url("'+new URL(import.meta.env.BASE_URL+'effects/mist.svg',document.baseURI).href+'")');
 import {createShadowSchedule} from './shadow-schedule.js';
 import {redGolemAppearance} from './skeleton-golem.js';
 import {makeSummoningCircle} from './summoning-circle.js';
