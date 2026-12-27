@@ -297,9 +297,13 @@ export async function renderAutoTerrain(records,loadModel,{paintSurface,surfaceS
     const back=missing.includes(0)?inset:0, front=missing.includes(2)?inset:0;
     const innerInset=nativeJoins&&walls.some(w=>w.type==='Inner') ? 1.25 : 0;
     const coreHeight=1.98;
-    // The kit's center cliff is 1.9 × 2 × 1.9, with its base at -0.3.
-    add('Hill_Cliff_E',index,x+(left-right)/2,y+.3*coreHeight/2,z+(back-front)/2,0,
-      (3-left-right-2*innerInset)/1.9,coreHeight/2,(3-back-front-2*innerInset)/1.9);
+    // A native center top spans the whole cell. Its four neighbours cover
+    // the sides, so the 64-triangle cliff core underneath is never visible.
+    // Keep cores at exposed edges and corners to close the cliff seams.
+    if(!(nativeJoins&&type==='Center'&&surface)) {
+      add('Hill_Cliff_E',index,x+(left-right)/2,y+.3*coreHeight/2,z+(back-front)/2,0,
+        (3-left-right-2*innerInset)/1.9,coreHeight/2,(3-back-front-2*innerInset)/1.9);
+    }
     if(surface) {
       const top=nativeJoins&&type==='Square' ? {name:'Hill_Top_E_Cap',rotation:0,cap:true} : surfacePiece(type,rotation,missing);
       const asset=top.overlap && nativeJoins ? 'Hill_Top_E_Center' : top.name;
