@@ -1,3 +1,6 @@
+import {weaponProfile,createWeaponAction,attackDuration,weaponHits,bowCharge} from './weapon-combat.js';
+import {fitSupportHand} from './weapon-grip.js';
+import {createWeaponVfx} from './weapon-vfx.js';
 import {bossKitFor,bossAttackAt,bossHits,makeBossWarning,clearBossWarning} from './boss-attacks.js';
 import {frontierCamps,nearFrontierVillage} from './frontier-world.js';
 import {campPatrolOffsets} from './goblin-camp.js';
@@ -81,6 +84,8 @@ document.addEventListener('click',e=>{if(e.isTrusted && e.target.closest('button
 document.addEventListener('pointerdown',gameMusic.unlock,{capture:true});
 document.addEventListener('keydown',gameMusic.unlock,{capture:true});
 const scene=new THREE.Scene();
+const weaponVfx=createWeaponVfx(scene),weaponAction=createWeaponAction();
+let bowHold=null,bowRelease=0,weaponPoseId=null;
 // The scene origin is fixed. Children retain their own transform updates.
 scene.updateMatrix();scene.matrixAutoUpdate=false;
 const dayHorizon=new THREE.Color(0xc3deea),nightHorizon=new THREE.Color(0x263957);
@@ -228,7 +233,7 @@ function instanceKey(){return activeInstance?activeInstance.entrance.id+':'+acti
 function persistWorld(){if(shard)return;try{localStorage.setItem('rov-mini-world-v1',JSON.stringify({world:localWorld,checkpoint,drops:cellDrops}));}catch{}}
 function stashCellDrops(){cellDrops[instanceKey()]=droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}));}
 function swapDrops(){for(const d of droppedItems)scene.remove(d.sprite);droppedItems.length=0;for(const d of cellDrops[instanceKey()]||[])dropItem(d.stack,d.x,d.z,true);}
-function resetCellMotion(){hostileShots.clear();vertical=jumpY=0;grounded=true;admin.flight=false;dashTime=0;dashEffects.clear();spellEffects.clear();for(const p of pulses){scene.remove(p.ring);p.ring.geometry.dispose();p.ring.material.dispose();}pulses.length=0;for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}effects.length=0;positionRecovery.reset(position);player.position.copy(position);}
+function resetCellMotion(){cancelWeaponAction();hostileShots.clear();vertical=jumpY=0;grounded=true;admin.flight=false;dashTime=0;dashEffects.clear();spellEffects.clear();for(const p of pulses){scene.remove(p.ring);p.ring.geometry.dispose();p.ring.material.dispose();}pulses.length=0;for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}effects.length=0;positionRecovery.reset(position);player.position.copy(position);}
 function setOverworldVisible(visible){world.group.visible=visible;sky.visible=visible;ambient.visible=visible;sun.visible=visible;for(const n of villageNpcs)n.root.visible=visible;}
 function sceneInstanceEnemies(){
  if(!activeInstance?.layout)return;
@@ -938,7 +943,12 @@ function dropItem(stack,x=position.x-Math.sin(yaw)*1.5,z=position.z-Math.cos(yaw
 }
 function applyEquipment(root) {
   if(!root)return;
-  setHeldModel(root,inventory.state.selected===-1?dungeonWeapons[inventory.state.combat?.id]?.model||'':'');
+  const model=inventory.state.selected===-1?dungeonWeapons[inventory.state.combat?.id]?.model||'':'';
+  if(root===playerActor?.root && weaponPoseId!==model){cancelWeaponAction();weaponPoseId=model;}
+  setHeldModel(root,model);
+  const shield=treasuryGear[inventory.state.gear.offhand?.id];
+  const twoHand=!!weaponProfile(dungeonWeapons[inventory.state.combat?.id]).twoHand;
+  setHeldModel(root,root===playerActor?.root&&!twoHand&&shield?.kind==='shield'?shield.model:'','offhand');
   root.traverse(o=>{
     if(o.userData.cosmeticHidden){o.visible=false;return;}
     if(o.name==='Mage_Hat')o.visible=!!inventory.state.gear.head;
@@ -1042,10 +1052,32 @@ function updatePlayer(dt) {
   const travelledX=position.x-oldX,travelledZ=position.z-oldZ;
   facingTarget=facingForMovement(facingTarget,yaw,(mouseLocked || touchControls.aimLocked) && !firstPerson,
     travelledX,travelledZ);
+  const swing=weaponAction.current;
+  if(swing)facingTarget=swing.yaw;
+  else if(bowHold)facingTarget=bowHold.yaw;
   player.rotation.y=turnTowards(player.rotation.y,facingTarget,dt,dashing?12:9);
   attackTime=Math.max(0,attackTime-dt);
   const casting=castHeldKey && keys.has(castHeldKey)?'Spellcast_Hold':castTime>0?'Spellcast':null;
-  animateActor(playerActor,dashing?dashClip:attackTime>0?'Melee_Attack':casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
+  const charge=bowHold?bowCharge((performance.now()-bowHold.start)/1000):0;
+  let pose=swing?.attack.clip||(bowHold?'Ranged_Bow_Draw':bowRelease>0?'Ranged_Bow_Release':attackTime>0?'Ranged_Magic_Shoot':null);
+  animateActor(playerActor,dashing?dashClip:pose||casting||(!grounded?'Jump_Idle':moving?(running?'Running_A':'Walking_A'):'Idle'),dt);
+  // Scrub the actual clip to the combat clock so the contact frame matches damage.
+  const clip=playerActor.clips[playerActor.clipName],action=playerActor.action;
+  if(clip&&action&&(swing||bowHold||bowRelease>0)&&!dashing){
+    action.paused=true;
+    if(swing){
+      const a=swing.attack,t=swing.time;
+      const u=t<a.wind?.53*t/a.wind:t<a.wind+a.active?.53+.22*(t-a.wind)/a.active:
+        .75+.25*Math.min(1,(t-a.wind-a.active)/a.recovery);
+      action.time=clip.duration*u;
+    }else if(bowHold)action.time=clip.duration*Math.max(.01,charge);
+    else action.time=clip.duration*(1-bowRelease/.38);
+    playerActor.animation.update(0);
+  }else if(action)action.paused=false;
+  fitSupportHand(playerActor.root,charge);
+  weaponVfx.charge(bowHold?playerActor.root.getObjectByName('equipped-kaykit-model'):null,charge);
+  bowRelease=Math.max(0,bowRelease-dt);
+
   dashEffects.update(dt,position,dashX,dashZ,dashing);
   player.visible=!firstPerson;
 
@@ -1127,6 +1159,7 @@ function equipFromGrimoire(id,slot){
 }
 const grimoire=createGrimoire(spellCosts,()=>equippedSpells,equipFromGrimoire,()=>{keys.clear();releaseMouse();});
 const spellEffects=createSpellEffects(scene,{groundY,canMove,getHostiles:()=>hostiles,
+  onWeaponImpact(p,kind){weaponVfx.impact(p,kind);},
   hit(h,damage){
     const i=hostiles.indexOf(h);if(i<0)return;
     hitHostile(h,damage);
@@ -1272,6 +1305,10 @@ function updatePulse(dt) {
   for(const name of Object.keys(cooldowns))cooldowns[name]=Math.max(0,cooldowns[name]-dt);
   spellEffects.update(dt);hostileShots.update(dt);
   attackCooldown=Math.max(0,attackCooldown-dt);
+  weaponAction.update(dt,performance.now()/1000,resolveWeaponImpact);
+  weaponVfx.update(dt,weaponAction.current,position);
+  if(bowHold&&!canWorldAction())bowHold=null;
+  updateBowHud();
   castTime=Math.max(0,castTime-dt);
   barrierTime=Math.max(0,barrierTime-dt);
   lanternTime=Math.max(0,lanternTime-dt);
@@ -1382,7 +1419,7 @@ function showPauseMain() {
 }
 function pause() {
   if(!playing || paused || entry?.kind==='cell')return;
-  touchControls.reset();
+  touchControls.reset();cancelWeaponAction();
   if(admin.open){admin.open=false;adminDialog.hidden=true;$('admin-command-form').hidden=true;keys.clear();}
   if(entry)finishEntry(false);
   if(inventory.open)inventory.hide();
@@ -1808,6 +1845,7 @@ function triggerDash() {
   dashX=-Math.sin(yaw)*f+Math.cos(yaw)*side;
   dashZ=-Math.cos(yaw)*f-Math.sin(yaw)*side;
   dashClip=dodgeDirection(player.rotation.y,dashX,dashZ);
+  cancelWeaponAction();
   dashTime=.19;dashCooldown=.55;
   dashEffects.trigger(position,dashX,dashZ);
 }
@@ -1882,41 +1920,88 @@ function interactWorld() {
   if(!interactCell()&&!talkToVillager())searchCampCache();
 }
 $('cell-prompt').addEventListener('click',()=>interactWorld());
-function attackTarget() {
-  if(!playing || paused || entry || deathTime!==null || inventory.open || grimoire.open || admin.open || talkingNpc || attackCooldown>0)return;
-  if(inventory.state.selected!==-1)return;
+function currentWeapon(){return dungeonWeapons[inventory.state.combat?.id];}
+function aimWeapon(center=false){
   camera.updateMatrixWorld();
-  aimRay.setFromCamera(mouseLocked || touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
-  const forward=aimRay.ray.direction;
-  const weapon=dungeonWeapons[inventory.state.combat?.id];
-  if(weapon?.attack==='bow'||weapon?.attack==='staff'){
-    attackCooldown=weapon.attack==='bow'?.65:.85;attackTime=.38;
-    spellEffects.weaponShot(weapon.attack,position,forward,weapon.damage);
+  aimRay.setFromCamera(center||mouseLocked||touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
+  const d=aimRay.ray.direction;
+  return {direction:d,yaw:Math.atan2(d.x,d.z)};
+}
+function cancelWeaponAction(){
+  bowHold=null;bowRelease=0;weaponAction.clear();weaponVfx.clear();
+}
+const bowHud=document.createElement('div');
+bowHud.id='bow-charge';bowHud.hidden=true;
+bowHud.innerHTML='<span>Bow draw</span><i></i>';document.getElementById('hud').append(bowHud);
+function updateBowHud(){
+  bowHud.hidden=!bowHold;
+  if(bowHold){
+    const c=bowCharge((performance.now()-bowHold.start)/1000);
+    bowHud.style.setProperty('--charge',c*100+'%');bowHud.classList.toggle('full',c>=1);
+  }
+}
+function beginBow(pointer){
+  if(!canWorldAction()||selectedSpell||inventory.state.selected!==-1||currentWeapon()?.attack!=='bow'||
+    attackCooldown>0||dashTime>0||bowHold||weaponAction.current)return false;
+  bowHold={pointer,start:performance.now(),yaw:aimWeapon().yaw};bowRelease=0;
+  if(playerActor)playerActor.name=null;
+  return true;
+}
+function releaseBow(pointer,cancel=false){
+  if(!bowHold||bowHold.pointer!==pointer)return false;
+  const charge=bowCharge((performance.now()-bowHold.start)/1000);
+  bowHold=null;updateBowHud();
+  if(cancel||!canWorldAction()||currentWeapon()?.attack!=='bow')return true;
+  const weapon=currentWeapon(),aim=aimWeapon(typeof pointer==='number'&&touchControls.enabled);
+  spellEffects.weaponShot('bow',position,aim.direction,weapon.damage,charge);
+  attackCooldown=.55;bowRelease=.38;
+  return true;
+}
+function resolveWeaponImpact(a){
+  const hits=[];
+  for(const h of hostiles){
+    const p=h.root.position,dx=p.x-position.x,dz=p.z-position.z;
+    if(Math.abs(p.y-position.y)>2.4||!weaponHits(a.attack,dx,dz,a.yaw,h.hitRadius))continue;
+    const d=Math.hypot(dx,dz),steps=Math.ceil(d/.4);let clear=true;
+    for(let i=1;i<steps;i++)if(!canMove(position.x+dx*i/steps,position.z+dz*i/steps)){clear=false;break;}
+    if(clear)hits.push({h,d,dx,dz});
+  }
+  hits.sort((a,b)=>a.d-b.d);
+  const limit=a.attack.arc>.8?3:1;
+  for(const {h,d,dx,dz} of hits.slice(0,limit)){
+    const p=h.root.position,impact=p.clone(),alive=hitHostile(h,currentWeapon()?.damage||20);
+    weaponVfx.impact(impact,a.profile.kind,a.attack.shake/.05);
+    if(!alive){toast('Hostile defeated.');continue;}
+    const resistant=h.elite||h.instanceBoss||h.instanceEnemy==='guardian';
+    h.stun=Math.max(h.stun||0,a.attack.stun*(resistant?.25:1));
+    const ux=d?dx/d:Math.sin(a.yaw),uz=d?dz/d:Math.cos(a.yaw);
+    const push=a.attack.push*(resistant?.25:1),steps=Math.ceil(push/.2);
+    for(let n=0;n<steps;n++){
+      const x=p.x+ux*push/steps,z=p.z+uz*push/steps;
+      if(!canMove(x,z)||Math.abs(groundY(x,z)-p.y)>1)break;
+      p.x=x;p.z=z;
+    }
+  }
+  return hits.length>0;
+}
+function attackTarget() {
+  if(!canWorldAction()||inventory.state.selected!==-1||attackCooldown>0||bowHold||dashTime>0)return;
+  const weapon=currentWeapon(),profile=weaponProfile(weapon),aim=aimWeapon();
+  if(weapon?.attack==='bow'){
+    // Keyboard and hotbar activation use a quick draw. Pointer input holds to charge.
+    if(beginBow('tap'))releaseBow('tap');
     return;
   }
-  const horizontal=Math.hypot(forward.x,forward.z)||1;
-  const centred=mouseLocked || touchControls.aimLocked || cursorAim.lengthSq()<.12;
-  let nearest=null,best=Infinity;
-  for(const h of hostiles) {
-    const p=h.root.position,dx=p.x-position.x,dz=p.z-position.z,distance=Math.hypot(dx,dz);
-    if(distance>2.2+(h.hitRadius||.7) || Math.abs(p.y-position.y)>2.4)continue;
-    tmp.copy(p);tmp.y+=(h.hitHeight||1.7)*.5;
-    const aimed=aimRay.ray.distanceToPoint(tmp)<(h.hitRadius||.7)+.2 &&
-      tmp.clone().sub(aimRay.ray.origin).dot(forward)>0;
-    const facing=distance<.1?1:(dx*forward.x+dz*forward.z)/(distance*horizontal);
-    if(!aimed && !(centred && facing>.35))continue;
-    const score=distance+(aimed?0:1);
-    if(score<best){nearest=h;best=score;}
+  if(weapon?.attack==='staff'){
+    attackCooldown=.85;attackTime=.38;
+    spellEffects.weaponShot('staff',position,aim.direction,weapon.damage);return;
   }
-  attackCooldown=.45;attackTime=.38;
-  if(!nearest)return;
-  nearest.stun=.25;
-  if(!hitHostile(nearest,weapon?.damage||20)) {
-    toast('Hostile defeated.');
-  } else spellBurst(nearest.root.position,0xf5c181);
+  const old=weaponAction.current;
+  weaponAction.start(profile,performance.now()/1000,aim.yaw);
+  if(!old&&weaponAction.current&&playerActor)playerActor.name=null;
 }
-window.addEventListener('mouseup',e=>{if(e.button===2)resourceHold=null;});
-window.addEventListener('blur',()=>resourceHold=null);
+window.addEventListener('mouseup',e=>{if(e.button===2)resourceHold=null;if(e.button===0)releaseBow('mouse');});
+window.addEventListener('blur',()=>{resourceHold=null;cancelWeaponAction();});
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 renderer.domElement.addEventListener('mousedown',e=>{
   if(e.button===2 && !touchControls.enabled) {
@@ -1924,7 +2009,7 @@ renderer.domElement.addEventListener('mousedown',e=>{
     const r=canWorldAction()&&nearbyResource();
     if(r){resourceHold={id:r.id,elapsed:0};return;}
     interactWorld();
-  } else if(e.button===0 && mouseLocked && !touchControls.enabled)attackWorld();
+  } else if(e.button===0 && mouseLocked && !touchControls.enabled){if(!beginBow('mouse'))attackWorld();}
 });
 let lookStartX=0,lookStartY=0,lookMoved=false;
 const touchLooks=new Map();
@@ -1944,16 +2029,19 @@ renderer.domElement.addEventListener('pointerdown',e=>{
     updateCursorAim(e);
     const resource=canWorldAction()&&nearbyResource();
     if(resource)resourceHold={id:resource.id,elapsed:0,pointerId:e.pointerId};
+    const interactable=canWorldAction()&&(nearbyCellTarget()||nearbyVillager()||nearbyCampCache());
+    const drawing=!resource&&!interactable&&beginBow(e.pointerId);
     const touch={startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false,held:false,holdTimer:null};
     touchLooks.set(e.pointerId,touch);
     if(touchLooks.size>1){
       // Neither finger may interact or attack during a pinch.
+      bowHold=null;
       for(const t of touchLooks.values()){t.moved=true;cancelTouchHold(t);}
     } else {
       touch.holdTimer=setTimeout(()=>{
         if(touchLooks.get(e.pointerId)!==touch || touch.moved || touchLooks.size!==1)return;
         touch.held=true;
-        if(resource)return;
+        if(resource||drawing)return;
         updateCursorAim({clientX:touch.x,clientY:touch.y});
         interactWorld();
       },400);
@@ -1962,6 +2050,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{
   }
   if(e.button!==0 || lookPointer!==null)return;
   updateCursorAim(e);
+  beginBow(e.pointerId);
   lookPointer=e.pointerId;lookStartX=lastLookX=e.clientX;lookStartY=lastLookY=e.clientY;lookMoved=false;
   renderer.domElement.setPointerCapture(e.pointerId);
 });
@@ -2001,6 +2090,7 @@ document.addEventListener('mousemove',e=>{
 });
 for(const event of ['pointerup','pointercancel','lostpointercapture']) {
   renderer.domElement.addEventListener(event,e=>{
+    const drew=releaseBow(e.pointerId,event!=='pointerup');
     const touch=touchLooks.get(e.pointerId);
     if(resourceHold?.pointerId===e.pointerId)resourceHold=null;
     if(touch) {
@@ -2011,13 +2101,13 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']) {
           remaining.moved=true;cancelTouchHold(remaining);remaining.startX=remaining.x;remaining.startY=remaining.y;
         }
       }
-      if(event==='pointerup' && !touch.moved && !touch.held && Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)<=9) {
+      if(!drew && event==='pointerup' && !touch.moved && !touch.held && Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)<=9) {
         updateCursorAim(e);attackWorld();
       }
       return;
     }
     if(e.pointerId!==lookPointer)return;
-    if(event==='pointerup' && !lookMoved && Math.hypot(e.clientX-lookStartX,e.clientY-lookStartY)<=9) {
+    if(!drew && event==='pointerup' && !lookMoved && Math.hypot(e.clientX-lookStartX,e.clientY-lookStartY)<=9) {
       updateCursorAim(e);attackWorld();
     }
     lookPointer=null;

@@ -16335,6 +16335,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "fc15e8b006add21c161c8697f7afa278c2224b8f2419ce58f7fd5e05e94402a3"
       },
       {
+        "path": "vaelwyn-mini/assets/appearance-RP7dWaJU.js",
+        "bytes": 632281,
+        "sha256": "79d76027f1a5dd10828efedcd994019bbc00a3ea1735d456c9b3b340008044da"
+      },
+      {
         "path": "vaelwyn-mini/assets/appearance-bMhuvT8L.js",
         "bytes": 630481,
         "sha256": "2903aad79a3871e69814ff61fff820f33d23e9f5e18cc1d1298fe36c4d20cffb"
@@ -16580,6 +16585,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "406c01e0ac1d3368fc7b26ff5fb0d3335ba5e48bd19a703540ed92ee3971ea39"
       },
       {
+        "path": "vaelwyn-mini/assets/game-0vETjkub.css",
+        "bytes": 75438,
+        "sha256": "2c054de1485aa49abee57849f64bf3ae2c0640da9c8b7c02d6e11a3abb3fff58"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-0zNoxa4-.js",
         "bytes": 300390,
         "sha256": "d722bae5c4e382f05846c13f29c533189edbd4ff8dc3929294d602e8ec1ddf39"
@@ -16698,6 +16708,11 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/game-CnLUIGZd.js",
         "bytes": 232435,
         "sha256": "9619b606e5d4ddf44710f520db39c30985ef9aaca6b26723a4e776a38efd0143"
+      },
+      {
+        "path": "vaelwyn-mini/assets/game-Cp1jeeUr.js",
+        "bytes": 647684,
+        "sha256": "6cde0fcdf08b44818f2a4f615ca7d18d0b416f0e4f05c468272eb6f644591952"
       },
       {
         "path": "vaelwyn-mini/assets/game-CuehhkNr.js",
@@ -18037,7 +18052,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 19962,
-        "sha256": "dbd90185e867341e37594890a09237b059c1f4a69e6839e847acf7fdfe2ddbef"
+        "sha256": "ad6715e6b813051afcc3c1ee4ae3894a45a9c69d1a2221719a7c3332a1fbd717"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/README.md",
@@ -25030,7 +25045,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 177710623,
-    "version": "127e658423ac874b"
+    "bytes": 179066026,
+    "version": "2966dbe24c60bb37"
   }
 };

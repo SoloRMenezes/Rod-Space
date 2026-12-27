@@ -1,8 +1,9 @@
+import {arrowStats} from './weapon-combat.js';
 import {projectileHitsHostile} from './hostile-collision.js';
 import * as THREE from 'three';
 import { createBinbunSpells } from './binbun-spells.js';
 
-export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,loadTexture=null}) {
+export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,onWeaponImpact=()=>{},loadTexture=null}) {
   const effects=[],zones=[],textures=new Map();
   const binbun=createBinbunSpells(loadTexture);
   const frames={'campfire-flame':12,'fireball-blast':12,'frost-shatter':12,'healing-aura':16,
@@ -53,19 +54,24 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
     } else m.scale.setScalar(.8);
     effects.push({type:id,m,dir,life:id==='fireball'?1.1:1.3,age:0});return true;
   }
-  function weaponShot(kind,p,direction,damage){
+  function weaponShot(kind,p,direction,damage,charge=1){
     const dir=direction.clone().normalize(),m=new THREE.Group();
     if(kind==='bow'){
       const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.75,6),new THREE.MeshStandardMaterial({color:0xb28051}));
       const tip=new THREE.Mesh(new THREE.ConeGeometry(.075,.2,5),new THREE.MeshStandardMaterial({color:0xbacbd4}));
       tip.position.y=.43;m.add(shaft,tip);
+      const wake=new THREE.Mesh(new THREE.ConeGeometry(.035,.55,5,1,true),
+        new THREE.MeshBasicMaterial({color:0xffdb91,transparent:true,opacity:.45,depthWrite:false}));
+      wake.rotation.x=Math.PI;wake.position.y=-.58;m.add(wake);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
     }else{
       const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.15,1),new THREE.MeshBasicMaterial({color:0x9fe5ff}));
       m.add(core);
     }
     m.position.copy(p);m.position.y+=1.15;m.position.addScaledVector(dir,.65);scene.add(m);
-    effects.push({type:'weapon',kind,m,dir,damage,life:1.05,age:0});
+    const stats=kind==='bow'?arrowStats(charge,damage):{speed:22,range:23,gravity:0,damage};
+    effects.push({type:'weapon',kind,m,dir,damage:stats.damage,speed:stats.speed,
+      gravity:stats.gravity,remaining:stats.range,life:3,age:0});
   }
   function binImpact(p,fire){
     const m=binbun.impact(fire);m.userData.binbun=true;m.name=fire?'fireball-blast':'frost-shatter';add(m);m.position.copy(p);
@@ -115,15 +121,20 @@ export function createSpellEffects(scene,{groundY,canMove,getHostiles,hit,heal,l
         animateSprite(e.m,t);e.m.material.opacity=1-t*.6;
         e.m.scale.setScalar(e.size*(.75+t*.5));
       } else if(e.type==='weapon'){
-        const travel=Math.min(dt,Math.max(0,e.life+dt))*(e.kind==='bow'?30:22);
-        const steps=Math.max(1,Math.ceil(travel/.25));
+        const travel=Math.min(dt*e.speed,e.remaining);
+        const steps=Math.max(1,Math.ceil(travel/.2)),step=travel/steps;
         for(let i=0;i<steps;i++){
-          e.m.position.addScaledVector(e.dir,travel/steps);
+          e.dir.y-=e.gravity*(step/e.speed)/e.speed;
+          e.m.position.addScaledVector(e.dir,step);e.remaining-=step;
           const p=e.m.position;
-          if(!canMove(p.x,p.z)||p.y<=groundY(p.x,p.z)+.1){e.life=0;break;}
+          if(!canMove(p.x,p.z)||p.y<=groundY(p.x,p.z)+.1){
+            onWeaponImpact(p,e.kind);e.life=0;break;
+          }
           const target=getHostiles().find(h=>projectileHitsHostile(p,h));
-          if(target){hit(target,e.damage);if(e.kind==='staff')burst(p,0x9fe5ff,1.2);e.life=0;break;}
+          if(target){hit(target,e.damage);onWeaponImpact(p,e.kind);e.life=0;break;}
         }
+        if(e.kind==='bow')e.m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),e.dir.clone().normalize());
+        if(e.remaining<=.001)e.life=0;
       } else {
         const speed=e.type==='fireball'?22:30;
         const travel=Math.min(dt,Math.max(0,e.life+dt))*speed;

@@ -1166,3 +1166,6 @@ button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:b
   #inventory .slot-grid{gap:6px}
   #inventory .item-slot img{width:80%;height:80%}
 }
+#bow-charge{position:absolute;left:50%;top:calc(50% + 24px);transform:translateX(-50%);width:112px;text-align:center;font-size:11px;color:#ffe4a5;letter-spacing:.08em}
+#bow-charge i{display:block;height:5px;margin-top:5px;border:1px solid #e6cc91;border-radius:4px;background:linear-gradient(to right,#e9bd67 var(--charge,0%),#24342b var(--charge,0%))}
+#bow-charge.full{color:#fff3c9;filter:drop-shadow(0 0 5px #f6b950)}
