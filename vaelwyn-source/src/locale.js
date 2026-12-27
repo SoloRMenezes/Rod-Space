@@ -145,6 +145,7 @@ const words={
   'Brightness':['Luminosidade','明るさ','あかるさ'],
   'Reset defaults':['Repor predefinições','初期設定に戻す','しょきせっていに もどす'],
   'Settings':['Definições','設定','せってい'],
+  'Quit to Rod Space':['Sair para o Rod Space','Rod Space に戻る','Rod Space に もどる'],
   'Quit to Menu':['Guardar e sair para o menu','保存してメニューへ','ほぞんして メニューへ'],
   'Music':['Música','音楽','おんがく'],
   'SFX':['Efeitos sonoros','効果音','こうかおん'],

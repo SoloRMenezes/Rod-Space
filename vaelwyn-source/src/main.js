@@ -1564,6 +1564,13 @@ function updateEntry(now) {
 }
 $('resume').addEventListener('click',resume);
 $('quit-menu').addEventListener('click',quitToMenu);
+document.querySelectorAll('[data-rod-space-quit]').forEach(control=>{
+  control.addEventListener('click',()=>{
+    if(playing)save(true);
+    releaseMouse();
+    if(control.tagName!=='A')location.assign(new URL('../index.html',location.href));
+  });
+});
 let titleSettingsOpen=false;
 function openSettings(fromTitle=false) {
   titleSettingsOpen=fromTitle;

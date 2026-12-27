@@ -678,8 +678,8 @@ body:has(#customizer[open]) #menu{visibility:hidden}
 .held-model-control{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#e2c88d;font-size:14px}
 .held-model-control select{min-width:0;max-width:65%;background:#293b31;color:#f3ead4;border:1px solid #77846c;border-radius:4px;padding:6px}
 
-#menu-settings{background:#24372cde;color:#f1e8d2;border:1px solid #a68e6088;border-radius:4px;padding:10px 15px}
-#menu-settings:hover,#menu-settings:focus-visible{border-color:#e1c47f;background:#354b39}
+#menu-settings,.menu-quit{background:#24372cde;color:#f1e8d2;border:1px solid #a68e6088;border-radius:4px;padding:10px 15px}
+#menu-settings:hover,#menu-settings:focus-visible,.menu-quit:hover,.menu-quit:focus-visible{border-color:#e1c47f;background:#354b39}
 
 #pause-screen{z-index:6}
 #customizer .appearance-field select{width:100%;margin-top:8px;background:#293b31;color:#f3ead4;border:1px solid #77846c;border-radius:4px;padding:8px}
@@ -1184,3 +1184,5 @@ button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:b
 #trade-status{font-size:12px}
 
 .relic-placeholder{color:#b6a87999;font-size:1.6em}
+
+.pause-list a.pause-button{display:grid;place-items:center;text-decoration:none}
