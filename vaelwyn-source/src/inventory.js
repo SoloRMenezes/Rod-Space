@@ -105,7 +105,7 @@ function validStack(s) {
 }
 export class Inventory {
   constructor({onChange,onDrop}) {
-    this.onChange=onChange;this.onDrop=onDrop;this.state=starter();
+    this.onChange=onChange;this.onDrop=onDrop;this.state=starter();this.cachedStats=null;
     this.open=false;this.cursor=null;this.preview=null;this.dragSlot=null;
     this.panel=document.getElementById('inventory');
     this.panel.addEventListener('click',e=>{
@@ -133,7 +133,7 @@ export class Inventory {
   }
   set(key,value) {
     const [type,id]=key.split(':');
-    if(type==='gear')this.state.gear[id]=value;
+    if(type==='gear'){this.state.gear[id]=value;this.cachedStats=null;}
     else if(type==='combat')this.state.combat=value;
     else this.state[type][Number(id)]=value;
   }
@@ -240,15 +240,17 @@ export class Inventory {
     return this.add({id:'lockpick',count:1});
   }
   stats() {
+    if(this.cachedStats)return this.cachedStats;
     const total={armor:0,regen:0,speed:0,health:0};
     for(const s of Object.values(this.state.gear))if(s) {
       const d=items[s.id];total.armor+=d.armor||0;total.regen+=d.regen||0;total.speed+=d.speed||0;total.health+=d.health||0;
     }
-    return {armor:Math.min(8,total.armor),regen:Math.min(4,total.regen),speed:Math.min(.12,total.speed),health:Math.min(12,total.health)};
+    return this.cachedStats=Object.freeze({armor:Math.min(8,total.armor),regen:Math.min(4,total.regen),speed:Math.min(.12,total.speed),health:Math.min(12,total.health)});
   }
   changed() {this.render();this.onChange?.();}
   restore(data) {
     if(!data || !Array.isArray(data.hot)||data.hot.length!==9||!Array.isArray(data.bag)||data.bag.length!==27)return;
+    this.cachedStats=null;
     this.state.heldModel=gearCatalog.some(e=>e.id===data.heldModel)?data.heldModel:'';
     const clean=s=>validStack(s)?{...s}:null;
     this.state.hot=data.hot.map(clean);this.state.bag=data.bag.map(clean);
@@ -266,7 +268,7 @@ export class Inventory {
     this.state.selected=Number.isInteger(data.selected)&&data.selected>=-1&&data.selected<8?data.selected:-1;
     this.render();
   }
-  reset() {this.state=starter();this.cursor=null;this.changed();}
+  reset() {this.state=starter();this.cachedStats=null;this.cursor=null;this.changed();}
   slotElement(key,gear=false,hud=false) {
     const s=this.get(key),button=document.createElement('button');
     button.type='button';button.className='item-slot';

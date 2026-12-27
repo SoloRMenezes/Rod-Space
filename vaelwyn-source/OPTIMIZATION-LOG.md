@@ -14,3 +14,4 @@ Chrome headless, Metal, fresh profile, local asset server. Frame times are RAF a
 
 Pass 6 reduced measured transfer from 41.12 MB to 34.18 MB. With Chrome set to 50 Mbps and 30ms latency, menu time changed from 7.82s to 7.24s. Local unthrottled boot was slower than pass 5 in this run.
 | 7 | Share identical outfit and character models | 2.71s / 17.49ms / 57 | Release containing this row | Remaining render calls |
+| 8 | Cache equipment stats until gear changes | 2.38s / 17.32ms / 58 | Release containing this row | Remaining boot parsing and draw calls |
