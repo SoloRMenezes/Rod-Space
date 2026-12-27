@@ -16820,6 +16820,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "00e525e22a8756a364abbc141bfd8bf20564fedcc114004f49e3eba6f861a0c4"
       },
       {
+        "path": "vaelwyn-mini/assets/game-jmQprbdk.js",
+        "bytes": 627217,
+        "sha256": "fa5c8bafc100690e0dc2528235f2aff5692b9ce61e13341057165d783d8671c4"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-pK7_Sy8s.js",
         "bytes": 282320,
         "sha256": "5307c34dc7bdd4c5042553036a0338fd87df5e4ea1c7c5dca314da4700bac3f5"
@@ -17645,6 +17650,76 @@ self.OFFLINE_CATALOG = {
         "sha256": "e809b50bd9fec6498db49a0835572c968007a16ae44fcd156bc29c9e7f3615a0"
       },
       {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Large_CombatMelee.glb.gz",
+        "bytes": 428477,
+        "sha256": "2c0148b43a34dc2991f149760aed537c127d395450253b763f82c24f5951b6af"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Large_General.glb.gz",
+        "bytes": 281084,
+        "sha256": "2a360f4e2aa78140bc10def10a755a8d13dd92634924cecbc7e789eeaec080ab"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Large_MovementAdvanced.glb.gz",
+        "bytes": 224961,
+        "sha256": "8c4dcf1b27eb6b2bfc34b04ca824d63cb8a85f9f4ec20fa41ffd4224ca9cdaee"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Large_MovementBasic.glb.gz",
+        "bytes": 229431,
+        "sha256": "85d67c652a506aeb661cb635f2b3c9ab7106a9f6a7cc176ff62bdb1b9905d52a"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Large_Simulation.glb.gz",
+        "bytes": 243535,
+        "sha256": "6cfe1833ee1b2bb6d39ddb6080da2435bf37c02a892c92b90bea6d2a04a694b2"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Large_Special.glb.gz",
+        "bytes": 220861,
+        "sha256": "c355a12a6c78392fc8be408e604ce3b36832da4796ade3f481e3107fbf3cdfcf"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Medium_CombatMelee.glb.gz",
+        "bytes": 398731,
+        "sha256": "c09b697a1dd2faf043b18cb98b962386c504fcf6a74ecb2b3b0674c8257802e5"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Medium_CombatRanged.glb.gz",
+        "bytes": 405414,
+        "sha256": "6323ba1a68f932b6152cd0d9632baea200d23f2f095874c98bb36e2f6f4ccaba"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Medium_General.glb.gz",
+        "bytes": 302050,
+        "sha256": "29a0600d33fa7d4f449a6dca6fa2d5cbd59baa75d0e429f61aa191e8335be521"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Medium_MovementAdvanced.glb.gz",
+        "bytes": 261494,
+        "sha256": "f6c5a4a65377c6e7239e9b87966b1d24828bb49ec80f4514aea2762c36ef9950"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Medium_MovementBasic.glb.gz",
+        "bytes": 247213,
+        "sha256": "8147ed0a0c9e4c4bed5cc2781b1fb25891f11ccba2b506d3210d0b923b7377e1"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Medium_Simulation.glb.gz",
+        "bytes": 377304,
+        "sha256": "7e5c86aa2bb8af1901b3ad7843d53aca5c244e52b9408e108cc4019214ece9c6"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Medium_Special.glb.gz",
+        "bytes": 394336,
+        "sha256": "ca210ee6b9e27be7fba483d474fdad0f764221829015723534414ffccc8bf536"
+      },
+      {
+        "path": "vaelwyn-mini/boot-compressed/Rig_Medium_Tools.glb.gz",
+        "bytes": 618330,
+        "sha256": "9c3da311f6dcb48a3925e180f4e1abf0bf96313153bfc07a7c2c24b1da14aa59"
+      },
+      {
         "path": "vaelwyn-mini/effects/mist.svg",
         "bytes": 440,
         "sha256": "403c67294a6b5aded15d60a8f68e5ee41d36fce1d1bc1f81f2f37df9a38e6945"
@@ -17922,7 +17997,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 19962,
-        "sha256": "14c20d2f177fcef27deabc25761c1f87bd3fdff6f4d51e85b825a528771e0783"
+        "sha256": "880f0cfe548b79bc339b17075abda184f85a492c7d30fdd774f287fcacf0f1e2"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/README.md",
@@ -24915,7 +24990,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 167964357,
-    "version": "23742ad56a59468e"
+    "bytes": 173224795,
+    "version": "3debc56934af07fe"
   }
 };

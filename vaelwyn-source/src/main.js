@@ -1,3 +1,4 @@
+import {loadAnimationAsset} from './compressed-animation.js';
 import {createShadowSchedule} from './shadow-schedule.js';
 import {redGolemAppearance} from './skeleton-golem.js';
 import {makeSummoningCircle} from './summoning-circle.js';
@@ -2122,6 +2123,7 @@ async function init() {
     const animationSets=['General','MovementBasic','MovementAdvanced','CombatMelee','CombatRanged','Simulation','Special','Tools'];
     const headFiles=['mageHeadA.glb','rogueHeadA.glb','knightHeadA.glb','barbarianHeadA.glb','skull.glb'];
     const assetRoot=import.meta.env.BASE_URL+'assets/';
+    const animationAsset=path=>loadAnimationAsset(loader,path,import.meta.env.BASE_URL+'boot-compressed/'+path.split('/').pop()+'.gz');
     // Load the assets used by spells, music, equipment and dungeon traversal
     // before enabling the menu. Limit parsing pressure on the main thread.
     const textureLoader=new THREE.TextureLoader();
@@ -2137,7 +2139,7 @@ async function init() {
     // Start independent downloads before the synchronous terrain construction.
     const [extras,result]=await Promise.all([
       Promise.all([
-        Promise.all(animationSets.map(name=>loader.loadAsync(animationPath(name)))),
+        Promise.all(animationSets.map(name=>animationAsset(animationPath(name)))),
         Promise.all(headFiles.map(name=>loader.loadAsync(headPath(name)))),
         loader.loadAsync(assetRoot+'characters/legacy-spooktober/Jack.glb'),
         loader.loadAsync(assetRoot+'characters/legacy-spooktober/Witch.glb'),
@@ -2146,7 +2148,7 @@ async function init() {
         loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Skeleton_Warrior.glb'),
         Promise.all(['Minion','Rogue','Mage'].map(name=>loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Skeleton_'+name+'.glb'))),
         Promise.all(['General','MovementBasic','MovementAdvanced','CombatMelee','Simulation','Special'].map(name=>
-          loader.loadAsync(assetRoot+'animations/kaykit/Rig_Large_'+name+'.glb')))
+          animationAsset(assetRoot+'animations/kaykit/Rig_Large_'+name+'.glb')))
       ]),
       Promise.all([
         ...outfits.map(({id})=>loader.loadAsync(outfitPath(id))),

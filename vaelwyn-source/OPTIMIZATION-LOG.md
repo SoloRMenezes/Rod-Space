@@ -1,0 +1,15 @@
+# Vaelwyn Mini optimization passes
+
+Chrome headless, Metal, fresh profile, local asset server. Frame times are RAF averages during a short Hollowmere play session. Results vary with machine load. The first baseline did not gate the same assets.
+
+| Pass | Change | Menu / frame / FPS | Published | Next bottleneck |
+| --- | --- | --- | --- | --- |
+| Baseline | Original build | 1.46s / 18.03ms / 55 | Existing | Incomplete loading gate |
+| 1 | Gate decoded assets and fix tool atlas loading | 2.51s / 18.80ms / 53 | 7624cfc | HUD redraws |
+| 2 | Limit HUD and minimap redraws | 2.74s / 18.61ms / 54 | 8ffac75 | Boot main-thread work |
+| 3 | Yield world generation and coalesce progress updates | 2.35s / 18.51ms / 54 | dab2074 | Static transforms |
+| 4 | Cache static world transforms | 2.34s / 17.07ms / 59 | d540208 | Shadow refresh work |
+| 5 | Refresh shadow maps at 30 Hz, invalidate on scene changes | 2.34s / 16.99ms / 59 | 8e899fb | Animation transfer size |
+| 6 | Serve lossless gzip animation copies with original fallback | 2.60s / 17.94ms / 56 | Release containing this log | Remaining asset duplication |
+
+Pass 6 reduced measured transfer from 41.12 MB to 34.18 MB. With Chrome set to 50 Mbps and 30ms latency, menu time changed from 7.82s to 7.24s. Local unthrottled boot was slower than pass 5 in this run.
