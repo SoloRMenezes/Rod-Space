@@ -1,4 +1,5 @@
 import {groupTerrain} from './terrain-culling.js';
+import {plateauQuad} from './terrain-plateau.js';
 import {joinTerrainPaths,localPathIndexes} from './terrain-join.js';
 import * as THREE from 'three';
 import {memorialPathCells} from './hollowmere-memorial.js';
@@ -123,6 +124,7 @@ export async function addOuterTerrain(parent,roadCells) {
     m.customProgramCacheKey=()=> 'outer-path-dirt-v2';materials.set(source,m);return m;
   }
   const top=await loader.load('Hill_Top_E_Center');
+  const topParts=top.parts.map(part=>({...part,geometry:plateauQuad(part.geometry)}));
   const group=new THREE.Group();parent.add(group);
   const matrix=new THREE.Matrix4(),partMatrix=new THREE.Matrix4();
   const edge=HOLLOWMERE_GRID/2;
@@ -151,7 +153,7 @@ export async function addOuterTerrain(parent,roadCells) {
           records.push({name:TERRAIN_CELL,x:(x+.5)*3,y:l*2,z:(z+.5)*3,rotation:0});
       } else coords.push([x,z,level]);
     }
-    for(const part of top.parts){
+    for(const part of topParts){
       const mesh=new THREE.InstancedMesh(part.geometry,paint(part.material),coords.length);
       coords.forEach(([x,z,level],i)=>{
         matrix.makeScale(1/2.1,1/2.1,1/2.1);
