@@ -29,6 +29,9 @@ export function moveAcrossSurfaces(state,dx,dz,canMove,ground,objects,out){
   const count=stationary?1:Math.max(1,Math.ceil(Math.hypot(dx,dz)/.10)),sx=dx/count,sz=dz/count;
   for(let i=0;i<count;i++){
     for(let axis=0;axis<2;axis++){
+      // A zero-length axis cannot move the actor. Checking it again can
+      // repeatedly rescan nearby building triangles during straight walks.
+      if(!stationary && (axis===0?sx:sz)===0)continue;
       const nx=axis===0?x+sx:x,nz=axis===0?z:z+sz;
       const oldY=y,oldSupport=supported,attempts=stationary?2:1;
       for(let attempt=0;attempt<attempts;attempt++){
@@ -51,4 +54,18 @@ export function moveAcrossSurfaces(state,dx,dz,canMove,ground,objects,out){
   }
   if(out){out.x=x;out.z=z;out.y=y;out.grounded=supported;return out;}
   return {x,z,y,grounded:supported};
+}
+
+// Smooth small changes in support height for the camera and character only.
+// Physics continues to use the exact surface height.
+export function createGroundSmoother() {
+  let height=null;
+  return {
+    reset(){height=null;},
+    update(y,grounded,dt){
+      if(height===null || !grounded || Math.abs(y-height)>.6)height=y;
+      else height+=(y-height)*(1-Math.exp(-dt*18));
+      return height;
+    }
+  };
 }

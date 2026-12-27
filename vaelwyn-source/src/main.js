@@ -26,7 +26,7 @@ import {createInteriorScene,makeMimic,addDungeonEntrances,preloadInstanceModels}
 import {loadInBatches,yieldToBrowser} from './boot-assets.js';
 import {createLoadingScreen} from './loading-screen.js';
 import {createFpsCounter} from './fps-counter.js';
-import {moveAcrossSurfaces,updateVertical} from './terrain-motion.js';
+import {moveAcrossSurfaces,updateVertical,createGroundSmoother} from './terrain-motion.js';
 import { createTouchControls } from './touch-controls.js';
 import {pinchZoomDistance,approachZoom,preventSafariPinch,minTouchZoom} from './pinch-zoom.js';
 import { readSlots,writeSlots,makeSlot,defaultAppearance,adjacentSlot } from './save-slots.js';
@@ -38,7 +38,7 @@ import {createPositionRecovery} from './position-recovery.js';
 import { mouseLockMode, canToggleMouseLock } from './mouse-lock-policy.js';
 import { targetedCampCache } from './camp-interaction.js';
 import {playerSpeed,runAnimationRate,flightVertical} from './movement-speed.js';
-import {clampCameraPitch,orbitOffset,shoulderOffset,cameraShowsCharacter} from './camera-orbit.js';
+import {clampCameraPitch,orbitOffset,shoulderOffset,cameraShowsCharacter,createCameraFollow} from './camera-orbit.js';
 import { ensureCharacterSkin } from './character-library.js';
 import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
 import { loadGoblinAssets } from './goblin-model.js';
@@ -238,7 +238,7 @@ function instanceKey(){return activeInstance?activeInstance.entrance.id+':'+acti
 function persistWorld(){if(shard)return;try{localStorage.setItem('rov-mini-world-v1',JSON.stringify({world:localWorld,checkpoint,drops:cellDrops}));}catch{}}
 function stashCellDrops(){cellDrops[instanceKey()]=droppedItems.map(d=>({stack:d.stack,x:d.x,z:d.z}));}
 function swapDrops(){for(const d of droppedItems)scene.remove(d.sprite);droppedItems.length=0;for(const d of cellDrops[instanceKey()]||[])dropItem(d.stack,d.x,d.z,true);}
-function resetCellMotion(){cancelWeaponAction();hostileShots.clear();vertical=jumpY=0;grounded=true;admin.flight=false;dashTime=0;dashEffects.clear();spellEffects.clear();for(const p of pulses){scene.remove(p.ring);p.ring.geometry.dispose();p.ring.material.dispose();}pulses.length=0;for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}effects.length=0;positionRecovery.reset(position);player.position.copy(position);}
+function resetCellMotion(){groundSmoother.reset();cancelWeaponAction();hostileShots.clear();vertical=jumpY=0;grounded=true;admin.flight=false;dashTime=0;dashEffects.clear();spellEffects.clear();for(const p of pulses){scene.remove(p.ring);p.ring.geometry.dispose();p.ring.material.dispose();}pulses.length=0;for(const e of effects){scene.remove(e.particles);e.material.dispose();e.geo.dispose();}effects.length=0;positionRecovery.reset(position);player.position.copy(position);}
 function setOverworldVisible(visible){world.group.visible=visible;sky.visible=visible;ambient.visible=visible;sun.visible=visible;for(const n of villageNpcs)n.root.visible=visible;}
 function sceneInstanceEnemies(){
  if(!activeInstance?.layout)return;
@@ -467,6 +467,7 @@ const healthBarBack=new THREE.MeshBasicMaterial({color:0x302b2b,side:THREE.Doubl
 const healthBarFill=new THREE.MeshBasicMaterial({color:0xd77963,side:THREE.DoubleSide});
 const tmp=new THREE.Vector3(), target=new THREE.Vector3(), dir=new THREE.Vector3();
 const occlusionPosition=new THREE.Vector3(),worldOrigin=new THREE.Vector3();
+const cameraFollow=createCameraFollow();
 const rand=(()=>{let s=14281;return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};})();
 let toastTimer;
 function setLabel(el,key) { el.dataset.i18n=key;el.textContent=t(key); }
@@ -596,6 +597,7 @@ $('villager-dialog').addEventListener('keydown',e=>{
 let playerActor,deathTime=null,castHeldKey=null;
 function preparePlayerPose() {
   if(!playerActor || !player)return;
+  groundSmoother.reset();
   const idle=playerActor.clips[gameplayClip('Idle',playerActor.animationChoices)]||playerActor.clips.Idle;
   if(idle) {
     playerActor.animation.stopAllAction();
@@ -1024,6 +1026,7 @@ function updateDrops() {
   }
 }
 const playerMotionState={x:0,z:0,y:0,grounded:false};
+const groundSmoother=createGroundSmoother();
 const noObjectSurface=()=>-Infinity;
 function clearPlayerAtHeight(x,z,y){
   return activeInstance?canMove(x,z):basinRadius(x,z)<worldLimit&&world.isClearAtHeight(x,z,y);
@@ -1073,6 +1076,7 @@ function updatePlayer(dt) {
     if(oldX!==position.x || oldZ!==position.z)positionRecovery.remember(position);
   }
   player.position.copy(position);
+  player.position.y=groundSmoother.update(position.y,grounded,dt);
   // Keep the last actual travel direction, including when a wall blocks movement.
   const travelledX=position.x-oldX,travelledZ=position.z-oldZ;
   facingTarget=facingForMovement(facingTarget,yaw,(mouseLocked || touchControls.aimLocked) && !firstPerson,
@@ -1119,20 +1123,27 @@ function updatePlayer(dt) {
 function updateCamera(dt) {
   if(paused)return;
   if(!playing) {
+    cameraFollow.reset();
     camera.position.set(-15,20,45);
     camera.lookAt(0,4,-14);
     return;
   }
+  const visualY=player?player.position.y-position.y:0;
+  // Carry the camera with the player before smoothing the orbit itself.
+  // World-space damping otherwise changes the follow lag with frame time.
+  cameraFollow.update(camera.position,position.x,position.y+visualY,position.z);
   if(firstPerson){
-    camera.position.copy(position);camera.position.y+=1.55;
+    camera.position.copy(position);camera.position.y+=1.55+visualY;
     dir.set(-Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
     camera.lookAt(tmp.copy(camera.position).add(dir));
   } else {
     target.copy(position);
+    target.y+=visualY;
     const locked=mouseLocked || touchControls.aimLocked;
     const orbit=locked?shoulderOffset(zoom,pitch,cameraPull):orbitOffset(zoom,pitch,cameraPull);
     target.x-=Math.sin(yaw)*orbit.ahead;target.z-=Math.cos(yaw)*orbit.ahead;target.y+=locked?1.65:1.7;
     tmp.set(Math.sin(yaw)*orbit.horizontal,orbit.height,Math.cos(yaw)*orbit.horizontal).add(position);
+    tmp.y+=visualY;
     if(locked) {
       const shoulder=settings.leftShoulder?-.55:.55;
       const rightX=Math.cos(yaw)*shoulder,rightZ=-Math.sin(yaw)*shoulder;
@@ -1378,6 +1389,7 @@ function save(force=false) {
 function restore(s) {
   try {
     if(!s || !Number.isFinite(s.x) || !Number.isFinite(s.z) || basinRadius(s.x,s.z)>=worldLimit)return false;
+    groundSmoother.reset();
     position.set(s.x,groundY(s.x,s.z),s.z);
     positionRecovery.reset(s.lastSafe);
     if(Number.isFinite(s.y)&&isSupportedPosition(s.x,s.z,s.y))position.y=s.y;
@@ -1406,6 +1418,7 @@ function restore(s) {
   } catch {return false;}
 }
 function resetJourney() {
+  groundSmoother.reset();
   lootedCaches.clear();
   position.set(-1,groundY(-1,23),23);positionRecovery.reset(position);yaw=-.22;facingTarget=yaw+Math.PI;player.rotation.y=facingTarget;pitch=.1;health=mana=100;
   dayPhase=.25;wasNight=false;respawnTimer=0;lastRegion=null;eliteTimer=2;

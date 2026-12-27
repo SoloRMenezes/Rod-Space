@@ -235,7 +235,6 @@ export async function makeWorld(scene) {
   // Furnish the village with the same supplied KayKit props.
   for(const [key,x,z,h,r] of [
     ['crate',-9,11,.9,.3],['barrel',-9,12.4,1.1,.2],
-    ['bench',-1,12,.8,1.1],['pot',-1,16,.7,.4],
     ['crate',11,-.5,.9,1.4],['barrel',12,-1.5,1.1,.1],
     ['pot',6,10.5,.7,1],['bookcase',-14,-7,2,1.1]
   ])place(key,x,z,h,r);

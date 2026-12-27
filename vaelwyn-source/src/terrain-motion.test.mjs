@@ -46,3 +46,22 @@ test('reused movement output matches the previous sweep on varied surfaces',()=>
   assert.deepEqual(state,expected);
  }
 });
+import {createGroundSmoother} from './terrain-motion.js';
+test('straight movement avoids redundant collision queries',()=>{
+ let queries=0;
+ const result=moveAcrossSurfaces({x:0,z:0,y:0,grounded:true},.2,0,
+  ()=>{queries++;return true;},()=>0,()=>-Infinity);
+ assert.equal(queries,2);assert.ok(Math.abs(result.x-.2)<1e-8);
+});
+test('visual step smoothing is frame-rate independent and resets on jumps',()=>{
+ const run=dt=>{
+  const smooth=createGroundSmoother();smooth.update(0,true,dt);
+  let y;for(let t=0;t<.1-1e-8;t+=dt)y=smooth.update(.4,true,dt);
+  return y;
+ };
+ assert.ok(Math.abs(run(1/60)-run(1/30))<1e-8);
+ const smooth=createGroundSmoother();smooth.update(0,true,0);
+ assert.ok(smooth.update(.4,true,1/60)<.4);
+ assert.equal(smooth.update(2,false,1/60),2);
+ smooth.reset();assert.equal(smooth.update(0,true,1/60),0);
+});

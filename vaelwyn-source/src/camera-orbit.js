@@ -36,3 +36,17 @@ export function cameraShowsCharacter(camera,feet,firstPerson=false){
  const relativeY=camera.y-feet.y;
  return !(horizontal<1.45&&relativeY>-.2&&relativeY<3.25);
 }
+
+// Preserve the camera's player-relative position while smoothing orbit changes.
+export function createCameraFollow(){
+  let previous=null;
+  return {
+    reset(){previous=null;},
+    update(camera,x,y,z){
+      if(previous){
+        camera.x+=x-previous.x;camera.y+=y-previous.y;camera.z+=z-previous.z;
+      } else previous={};
+      previous.x=x;previous.y=y;previous.z=z;
+    }
+  };
+}
