@@ -2,12 +2,12 @@ import * as THREE from 'three';
 
 // Terrain does not cast shadows. Cull whole spatial groups before Three
 // traverses their individual batches, using bounds of every mesh in the group.
-export function groupTerrain(parent,meshes){
+export function groupTerrain(parent,meshes,chunkSize=192){
  const chunks=new Map();
  for(const mesh of meshes){
   if(!mesh.boundingSphere)mesh.computeBoundingSphere();
   const {center}=mesh.boundingSphere;
-  const key=Math.floor(center.x/192)+','+Math.floor(center.z/192);
+  const key=Math.floor(center.x/chunkSize)+','+Math.floor(center.z/chunkSize);
   if(!chunks.has(key)){
    const group=new THREE.Group(),bounds=new THREE.Sphere().makeEmpty();
    parent.add(group);chunks.set(key,{group,bounds});

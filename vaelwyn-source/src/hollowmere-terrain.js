@@ -126,6 +126,7 @@ export async function addOuterTerrain(parent,roadCells) {
   const top=await loader.load('Hill_Top_E_Center');
   const topParts=top.parts.map(part=>({...part,geometry:plateauQuad(part.geometry)}));
   const group=new THREE.Group();parent.add(group);
+  const topMeshes=[];
   const matrix=new THREE.Matrix4(),partMatrix=new THREE.Matrix4();
   const edge=HOLLOWMERE_GRID/2;
   const stride=side+2,levels=new Uint8Array(stride*stride);
@@ -161,14 +162,16 @@ export async function addOuterTerrain(parent,roadCells) {
         matrix.setPosition((x+w/2)*CELL,level*GROUND,(z+d/2)*CELL);
         partMatrix.multiplyMatrices(matrix,part.matrix);mesh.setMatrixAt(i,partMatrix);
       });
-      mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);
+      mesh.receiveShadow=true;mesh.computeBoundingSphere();topMeshes.push(mesh);
     }
   }
+  // Skip entire regions of flat ground before Three traverses their batches.
+  const topChunks=groupTerrain(group,topMeshes,96);
   const has=(x,y,z)=>y>=0&&Math.round(y/2)<outerLevel(x/2.1,z/2.1);
   const hills=await renderAutoTerrain(records,name=>loader.load(name),{
     paintSurface:paint,nativeJoins:true,omitBuried:true,hasCell:has
   });
   const hillGroup=new THREE.Group();hillGroup.scale.setScalar(1/2.1);
   const chunks=groupTerrain(hillGroup,hills);group.add(hillGroup);
-  return chunks;
+  return [...topChunks,...chunks];
 }
