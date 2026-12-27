@@ -1,3 +1,4 @@
+import {createMiniMapCache,MINI_RADIUS,MINI_SCALE} from './mini-map-cache.js';
 import {frontierVillage,frontierCamps} from './frontier-world.js';
 import {layoutMapLabels} from './map-labels.js';
 import {createMapExploration} from './map-exploration.js';
@@ -7,7 +8,6 @@ import {hollowmereLake} from './hollowmere-terrain.js';
 import {worldLimit,regions} from './encounters.js';
 import {goblinCamp} from './goblin-camp.js';
 
-import {headingPoint} from './map-projection.js';
 import {preventSafariPinch} from './pinch-zoom.js';
 const extent=worldLimit+35;
 const landmarks=[
@@ -32,6 +32,7 @@ export function createWorldMap() {
   document.body.append(dialog);
   const canvas=dialog.querySelector('canvas'),gc=canvas.getContext('2d');
   let base=null,centerX=0,centerZ=0,zoom=2.6,latest=null,selected=null;
+  const miniCache=createMiniMapCache(),miniMarkers=miniCache.markers;
   const exploration=createMapExploration({extent,storage:localStorage});
   const fog=document.createElement('canvas');fog.width=fog.height=exploration.grid;
   const fogCtx=fog.getContext('2d');
@@ -87,12 +88,15 @@ export function createWorldMap() {
     c.fill();c.stroke();c.restore();
   }
   function drawMini(player,hostiles) {
+    if(!miniCache.update(player,hostiles,selected))return;
+    const r=MINI_RADIUS,scale=MINI_SCALE;
     build();
-    const r=90,scale=90/130;
     ctx.clearRect(0,0,180,180);ctx.save();ctx.translate(r,r);ctx.rotate(player.yaw);
     ctx.scale(scale,scale);ctx.translate(-player.x,-player.z);
     ctx.drawImage(base,-extent,-extent,extent*2,extent*2);ctx.restore();
-    const project=(x,z)=>{const [a,b]=headingPoint(x-player.x,z-player.z,player.yaw);return [r+a*scale,r+b*scale];};
+    const cos=Math.cos(player.yaw),sin=Math.sin(player.yaw);
+    const project=(x,z)=>{const dx=x-player.x,dz=z-player.z;return [
+      r+(cos*dx-sin*dz)*scale,r+(sin*dx+cos*dz)*scale];};
     ctx.save();ctx.beginPath();ctx.arc(r,r,r-2,0,Math.PI*2);ctx.clip();
     for(const l of landmarks){if(!visible(l))continue;const [x,y]=project(l.x,l.z);mark(ctx,x,y,l.kind,3);}
     if(selected){
@@ -102,8 +106,12 @@ export function createWorldMap() {
       else {const k=(r-9)/d;ctx.arc(r+dx*k,r+dy*k,4,0,Math.PI*2);}
       ctx.stroke();
     }
-    for(const h of hostiles){const [x,y]=project(h.root.position.x,h.root.position.z);
-      ctx.fillStyle='#ae4738';ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill();}
+    ctx.fillStyle='#ae4738';
+    for(let i=0;i<miniMarkers.length;i+=2){
+      const dx=miniMarkers[i]-player.x,dz=miniMarkers[i+1]-player.z;
+      const x=r+(cos*dx-sin*dz)*scale,y=r+(sin*dx+cos*dz)*scale;
+      ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill();
+    }
     ctx.restore();
     const nx=Math.sin(player.yaw),ny=-Math.cos(player.yaw);
     ctx.font='bold 14px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -212,7 +220,8 @@ export function createWorldMap() {
   dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close();});
   dialog.addEventListener('close',()=>pointers.clear());
   new ResizeObserver(drawLarge).observe(canvas);
-  return {draw(player,hostiles){latest=player;if(exploration.touch(player.x,player.z)){paintFog();drawLarge();}drawMini(player,hostiles);},
+  return {draw(player,hostiles){latest=player;if(exploration.touch(player.x,player.z)){miniCache.invalidate();paintFog();drawLarge();}drawMini(player,hostiles);},
+    invalidate(){miniCache.invalidate();},
     get open(){return dialog.open;},
     show(){if(dialog.open||!latest)return;centerX=latest.x;centerZ=latest.z;zoom=2.6;dialog.showModal();drawLarge();},
     close(){if(dialog.open)dialog.close();},dialog};
