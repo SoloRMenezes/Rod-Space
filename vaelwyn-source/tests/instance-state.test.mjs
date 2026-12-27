@@ -124,7 +124,7 @@ test('Room 6 seals every entrance during the Bone King fight and reopens on defe
  for(let seed=0;seed<150;seed++){
   const l=generateFloor(String(seed),1,3,'normal',15);
   const room=l.rooms.find(r=>r.presetId==='numbered-room-6');assert.ok(room);
-  const boss=l.enemies.find(e=>e.encounter===room.id&&e.miniBoss);assert.equal(boss.model,'boneWarrior');
+  const boss=l.enemies.find(e=>e.encounter===room.id&&e.miniBoss);assert.equal(boss.model,'skeletonGolem');
   const doors=l.arenaDoors.filter(d=>d.room===room.id);
   assert.equal(doors.length,l.edges.filter(e=>e.includes(room.id)).length);assert.ok(doors.length);
   const f={hp:{},chests:{}};

@@ -12,6 +12,7 @@ export const bossKits={
  dracula:[charge(7,1.3,.8),bolts(2,.25,.9),sweep(3.8,1.35)],
  gulk:[sweep(4.5,1.3),slam(3.4,.95)],
  alpha:[charge(8,1.15,.85),sweep(3.5,1.15,.7)],
+ boneMage:[bolts(3,.45,1.15),slam(3.5,1.3)],
  skeletonGolem:[slam(5.2,1.2),sweep(6,1.2,1),charge(9,2,1.15)],
  goblinChief:[sweep(4.5,1.3),slam(3.4,.95)],
  skeletonWarrior:[sweep(4.7,1.2),charge(6,1.5)],

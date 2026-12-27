@@ -294,13 +294,12 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
     angle:p.angle,gold:p.model==='kit_chest_gold',mimic:false,loot});
   }
  }
- const guardianType=version>=25?
-  ['skeletonGolem','ice','demon','dracula','alpha','goblinChief'][hash(seed+':'+floor+':guardian')%6]:'skeletonGolem';
- const guardianNames={skeletonGolem:'Vault Keeper',ice:'Rime Warden',demon:'Cinder Sovereign',dracula:'Crimson Regent',alpha:'Dread Alpha',goblinChief:'Goblin Warlord'};
+ const guardianType=version>=25&&hash(seed+':'+floor+':guardian')%2?'boneMage':'skeletonGolem';
+ const guardianNames={skeletonGolem:'Skeleton Golem',boneMage:'Skeleton Necromancer'};
  enemies.push({id:'guardian',model:guardianType,
   x:bossRoom.x,z:bossRoom.z-(version>=13?.6:1.1),hp:Math.round((version>=13?(final?1100:850):version>=4?(final?1100:650):(final?420:250))*hpScale),
   damage:Math.round((version>=4?(final?30:23):(final?20:15))*hpScale),
-  height:version>=25?({skeletonGolem:7.2,ice:5.8,demon:3.8,dracula:2.5,alpha:3.5,goblinChief:4.4}[guardianType]):version>=13?5.1:version>=4?(final?5.1:3.8):(final?2.1:3.2),speed:2.35,boss:true,label:version>=25?guardianNames[guardianType]:final?'Vault Keeper':'Skeleton Golem'});
+  height:version>=25?({skeletonGolem:7.2,boneMage:3.8}[guardianType]):version>=13?5.1:version>=4?(final?5.1:3.8):(final?2.1:3.2),speed:2.35,boss:true,label:version>=25?guardianNames[guardianType]:final?'Vault Keeper':'Skeleton Golem'});
  if(version>=6){
   const eligible=chests.filter(c=>!c.mimic&&['stone','herb'].includes(c.loot.id));
   for(const c of eligible)if(hash(seed+':'+floor+':'+c.id+':pick')%100<30)c.loot={id:'lockpick',count:1};
@@ -339,6 +338,15 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
   roomLibrary,selectRoomPreset,id=>rng(hash(seed+':'+floor+':'+id+':supplies'))):[];
  // Apply the visual size to existing saves as well as newly generated rooms.
  for(const enemy of enemies){
+  // Dungeon bosses use the same two identities in authored rooms and generated floors.
+  if(enemy.miniBoss){
+   const necromancer=enemy.role==='mage'||enemy.model==='boneMage'||enemy.model==='boneMageRed';
+   enemy.model=necromancer?'boneMage':'skeletonGolem';
+   enemy.label=necromancer?'Skeleton Necromancer':'Skeleton Golem';
+   if(necromancer){enemy.role='mage';enemy.height=3.8;}
+   else enemy.height=SKELETON_GOLEM_HEIGHT;
+  }
+  if(enemy.id==='guardian'&&enemy.model==='boneMage')enemy.role='mage';
   if(enemy.model==='skeletonGolem')enemy.height=SKELETON_GOLEM_HEIGHT;
   else if(enemy.miniBoss)enemy.height=Math.max(enemy.height||0,MINIBOSS_HEIGHT);
  }

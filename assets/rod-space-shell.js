@@ -209,7 +209,7 @@
   function shelf(title, icon, list, emptyText) {
     const items = list.map(project => `
       <article class="rs-shelf-game" title="${project.name}" data-project-id="${project.id}"><a class="rs-shelf-launch" href="${gameUrl(project)}" data-launch-id="${project.id}">
-        <span class="rs-shelf-art-wrap">${project.cardImage ? `<picture><source type="image/webp" srcset="${project.cardImage.replace(/\.jpg(?=\?|$)/, ".webp")}"><img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy" decoding="async"></picture>` : `<span class="rs-shelf-icon" aria-hidden="true">${project.icon}</span>`}</span>
+        <span class="rs-shelf-art-wrap">${project.cardImage ? `<img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy" decoding="async">` : `<span class="rs-shelf-icon" aria-hidden="true">${project.icon}</span>`}</span>
         <span class="rs-shelf-card-body"><span class="rs-shelf-title"><span class="rs-shelf-name">${project.name}</span><span class="rs-shelf-type">${project.pill || "Game"}</span></span>${window.offlineCardHTML?.(project.id) || ""}</span>
       </a>${libraryActions(project, false)}</article>`).join("");
     return `<section class="rs-shelf">
@@ -436,7 +436,7 @@
     const existing = grid.querySelector(`[data-project-id="${id}"]`);
     if (pinned && !existing && project) {
       grid.querySelector(".rs-shelf-empty")?.remove();
-      grid.insertAdjacentHTML("beforeend", `<article class="rs-shelf-game" title="${project.name}" data-project-id="${id}"><a class="rs-shelf-launch" href="${gameUrl(project)}" data-launch-id="${id}"><span class="rs-shelf-art-wrap">${project.cardImage ? `<picture><source type="image/webp" srcset="${project.cardImage.replace(/\.jpg(?=\?|$)/, ".webp")}"><img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy" decoding="async"></picture>` : `<span class="rs-shelf-icon">${project.icon}</span>`}</span><span class="rs-shelf-card-body"><span class="rs-shelf-name">${project.name}</span><span class="rs-shelf-type">${project.pill || "Game"}</span></span></a>${libraryActions(project)}</article>`);
+      grid.insertAdjacentHTML("beforeend", `<article class="rs-shelf-game" title="${project.name}" data-project-id="${id}"><a class="rs-shelf-launch" href="${gameUrl(project)}" data-launch-id="${id}"><span class="rs-shelf-art-wrap">${project.cardImage ? `<img class="rs-shelf-art" src="${project.cardImage}" alt="" loading="lazy" decoding="async">` : `<span class="rs-shelf-icon">${project.icon}</span>`}</span><span class="rs-shelf-card-body"><span class="rs-shelf-name">${project.name}</span><span class="rs-shelf-type">${project.pill || "Game"}</span></span></a>${libraryActions(project)}</article>`);
     } else if (!pinned && existing) existing.remove();
     if (!grid.querySelector("[data-project-id]")) grid.innerHTML = '<p class="rs-shelf-empty">Pin games to keep them here.</p>';
     if (views.library.dataset.tab === "pinned") renderLibrary("pinned");
