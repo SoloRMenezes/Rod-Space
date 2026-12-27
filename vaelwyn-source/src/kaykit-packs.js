@@ -3,6 +3,7 @@ const base=import.meta.env.BASE_URL+'packs/';
 const adventurers='kaykit-adventurers/';
 const dungeon='kaykit-dungeon/';
 const adventurerIds=new Set(['Mage','Rogue','Rogue_Hooded','Knight','Barbarian','Ranger']);
+export function isAdventurerOutfit(id){return adventurerIds.has(id);}
 export function outfitPath(id) {
   return adventurerIds.has(id)?base+adventurers+'Characters/gltf/'+id+'.glb':
     import.meta.env.BASE_URL+'assets/characters/'+id+'.glb';

@@ -32,7 +32,7 @@ import {clampCameraPitch,orbitOffset,shoulderOffset,cameraShowsCharacter} from '
 import { ensureCharacterSkin } from './character-library.js';
 import { goblinCamp, campCaches, createCampEffects } from './goblin-camp.js';
 import { loadGoblinAssets } from './goblin-model.js';
-import { outfitPath, animationPath, headPath } from './kaykit-packs.js';
+import { outfitPath, isAdventurerOutfit, animationPath, headPath } from './kaykit-packs.js';
 import { gameplayClip, animationPlayback } from './animation-options.js';
 import * as THREE from 'three';
 import { createSky } from './sky.js';
@@ -2151,7 +2151,7 @@ async function init() {
           animationAsset(assetRoot+'animations/kaykit/Rig_Large_'+name+'.glb')))
       ]),
       Promise.all([
-        ...outfits.map(({id})=>loader.loadAsync(outfitPath(id))),
+        ...outfits.map(({id})=>isAdventurerOutfit(id)?loadModel(id):loader.loadAsync(outfitPath(id))),
         yieldToBrowser().then(()=>makeWorld(scene))
       ])
     ]);
