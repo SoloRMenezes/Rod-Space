@@ -46,7 +46,7 @@ export function height(x,z) {
 export const roadRoutes=[
   [[0,0],[0,-30],[-2,-60],[0,-85],[0,-130],[-15,-220],[12,-350],[-25,-520],[0,-705]],
   [[0,0],[0,30],[2,60],[0,85],[0,130],[14,220],[-18,350],[22,520],[0,700]],
-  [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],...frontierRoad,[305,-14],[350,8],[520,-20],[730,-5]],
+  [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],...frontierRoad,[600,-32],[665,-12],[730,-5]],
   [[0,0],[-28,-2],[-55,2],[-84,-5],[-130,-5],[-210,14],[-350,-12],[-520,10],[-730,-5]]
 ];
 const roadCurves=[...roadRoutes,...frontierSpurs].map(points=>new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z))));
@@ -324,16 +324,18 @@ export async function makeWorld(scene) {
   // Roadside waymarkers and the Brackenford square.
   for(const [key,x,z,size,a] of [
     ['torch',109,-13,[.8,2,.8],0],['torch',129,-26,[.8,2,.8],0],
-    ['torch',163,-43,[.8,2,.8],0],['torch',184,-35,[.8,2,.8],0],
-    ['torch',226,-49,[.8,2,.8],0],['torch',249,-36,[.8,2,.8],0],
-    ['table',205,-40,[2,1,1.3],0],['bench',208,-40,[2,.8,1],1.57],
-    ['crate',202,-47,[1,1,1],.2],['barrel',214,-51,[1,1.4,1],0],
+    ['torch',185,-19,[.8,2,.8],0],['torch',248,10,[.8,2,.8],0],
+    ['torch',337,-42,[.8,2,.8],0],['torch',420,10,[.8,2,.8],0],
+    ['torch',495,-61,[.8,2,.8],0],['torch',535,-80,[.8,2,.8],0],
+    ['table',510,-72,[2,1,1.3],0],['bench',513,-72,[2,.8,1],1.57],
+    ['crate',507,-79,[1,1,1],.2],['barrel',519,-83,[1,1.4,1],0],
     ['lookout',133,-48,[3,3.5,2],.5],['rail',132,-46,[4,1.8,.7],.5]
   ])placeCamp(key,x,z,size,a);
   // Small readable signs mark the fork and the village approach.
   const signWood=standard(0x71442b);
   for(const [x,z,text,angle] of [
-    [106,-12,'Brackenford',.2],[182,-34,'Brackenford',-.4],[241,-36,'Cinderwatch',.3]
+    [106,-12,'Brackenford',.2],[276,0,'Cinderwatch',-.4],
+    [337,-42,'Brackenford',.3],[450,-5,'Brackenford',.3]
   ]){
     const sign=new THREE.Group();sign.position.set(x,surfaceHeight(x,z),z);sign.rotation.y=angle;group.add(sign);
     const post=mesh(new THREE.BoxGeometry(.17,2.1,.17),signWood,sign);post.position.y=1.05;post.castShadow=true;

@@ -1,3 +1,4 @@
+import {frontierBankLevel} from './frontier-world.js';
 // The outer world uses the same grid and two-unit layers as Hollowmere.
 export const CELL=3/2.1;
 export const GROUND=2/2.1;
@@ -21,7 +22,7 @@ export function outerLevel(x,z){
   const variation=.78*valueNoise(x/200+2.7,z/200-1.4)+
     .22*valueNoise(x/105-4.1,z/105+8.3);
   const elevation=variation*blend;
-  return 1+Number(elevation>=.38)+Number(elevation>=.56)+Number(elevation>=.74);
+  return Math.min(frontierBankLevel(x,z),1+Number(elevation>=.38)+Number(elevation>=.56)+Number(elevation>=.74));
 }
 export function outerHeight(x,z){
   const ix=Math.floor(x/CELL),iz=Math.floor(z/CELL);
