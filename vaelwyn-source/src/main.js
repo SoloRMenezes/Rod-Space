@@ -7,6 +7,7 @@ import {campPatrolOffsets} from './goblin-camp.js';
 import {loadAnimationAsset} from './compressed-animation.js';
 document.documentElement.style.setProperty('--mist-image','url("'+new URL(import.meta.env.BASE_URL+'effects/mist.svg',document.baseURI).href+'")');
 import {createShadowSchedule} from './shadow-schedule.js';
+import {createAdaptiveResolution} from './adaptive-resolution.js';
 import {redGolemAppearance} from './skeleton-golem.js';
 import {makeSummoningCircle} from './summoning-circle.js';
 import {MINING_PRESET,miningEntered} from './dungeon-mining-chamber.js';
@@ -96,7 +97,9 @@ scene.background=dayHorizon.clone();
 scene.fog=new THREE.FogExp2(dayHorizon.clone(),.0026);
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.08,2200);
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const basePixelRatio=Math.min(devicePixelRatio,1.5);
+renderer.setPixelRatio(basePixelRatio);
+const adaptiveResolution=createAdaptiveResolution(renderer,basePixelRatio);
 renderer.setSize(innerWidth,innerHeight,false);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
@@ -2229,7 +2232,11 @@ function frame() {
   // skips dungeon sections hidden behind solid walls.
   activeInstance?.view.updateVisibility?.(camera);
   if(renderer.shadowMap.enabled&&shadowDue(now,focus,activeInstance))renderer.shadowMap.needsUpdate=true;
+  const adaptiveActive=playing&&!paused&&!entry&&!inventory.open&&!grimoire.open&&!admin.open&&!worldMap.open&&!document.hidden;
+  adaptiveResolution.update(realDt,adaptiveActive);
+  adaptiveResolution.begin(adaptiveActive);
   renderer.render(scene,camera);
+  adaptiveResolution.end();
 }
 function collectAnimationClips(animationAssets) {
   const clips=[],seen=new Set();
