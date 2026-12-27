@@ -15,6 +15,7 @@ test('Hollowmere road forks at Brackenford into two distinct roads',()=>{
  }
  assert(brackenfordBranches[0][1][1]<junction[1]);
  assert(brackenfordBranches[1][1][1]>junction[1]);
+ assert(brackenfordBranches[1][4][1]-brackenfordBranches[0][4][1]>300);
 });
 test('Brackenford houses clear both streets and each other',()=>{
  const streets=[frontierRoad,...frontierSpurs].flatMap(sample);

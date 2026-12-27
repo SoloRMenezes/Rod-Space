@@ -6,11 +6,11 @@ export const frontierRoad=[[85,-5],[108,-8],[135,-28],[160,-35],[185,-14],
  [420,15],[450,0],[477,-37],[510,-75],[553,-58],[600,-32],[665,-12],
  [730,-5],[770,-48],[800,-75]];
 export const brackenfordBranches=[
- [[800,-75],[820,-105],[845,-140],[885,-170],[935,-195],[1000,-220],
-  [1100,-250],[1230,-290],[1370,-350],[1510,-395],[1670,-445],
-  [1820,-520],[1980,-575],[2150,-625],[2330,-680]],
- [[800,-75],[824,-50],[855,-27],[895,-12],[950,-5],[1030,-7],
-  [1140,-25],[1260,-55],[1400,-35],[1550,15],[1710,65],
+ [[800,-75],[820,-110],[850,-155],[895,-205],[950,-245],[1015,-275],
+  [1100,-310],[1230,-345],[1370,-390],[1510,-435],[1670,-475],
+  [1820,-530],[1980,-575],[2150,-625],[2330,-680]],
+ [[800,-75],[825,-40],[855,5],[900,48],[955,78],[1025,105],
+  [1140,115],[1260,100],[1400,65],[1550,45],[1710,65],
   [1870,85],[2030,50],[2190,-5],[2330,55]]
 ];
 export const frontierSpurs=[
@@ -32,24 +32,36 @@ function streetFacing(x,z){
 }
 // The first seven plots retain their existing door IDs.
 export const frontierHomes=[
- ['market',800,-113,5.2,3.2],['homeA',785,-105,5.6,3.1],
- ['homeB',825,-143,6,3.2],['homeA',810,-38,5.5,3.1],
- ['homeB',850,-73,6,3.2],['homeA',865,-96,5.5,3.1],
- ['church',867,-132,9,4.5],
- ['homeB',792,-145,6,3.2],['homeA',809,-170,5.5,3.1],
- ['homeB',842,-191,6,3.2],['homeA',875,-209,5.5,3.1],
- ['homeB',905,-222,6,3.2],['homeA',941,-235,5.5,3.1],
- ['homeA',890,-150,5.5,3.1],['homeB',916,-164,6,3.2],
- ['homeA',947,-171,5.5,3.1],['homeB',972,-185,6,3.2],
- ['homeB',837,-7,6,3.2],['homeA',868,13,5.5,3.1],
- ['homeB',906,19,6,3.2],['homeA',945,25,5.5,3.1],
- ['homeB',980,25,6,3.2],['homeA',895,-48,5.5,3.1],
- ['homeB',930,-52,6,3.2],['homeA',970,-47,5.5,3.1]
+ ["market",804,-116,5.2,3.2],
+ ["homeA",791,-103,5.6,3.1],
+ ["homeB",822,-145,6,3.2],
+ ["homeA",808,-35,5.5,3.1],
+ ["homeB",840,-58,6,3.2],
+ ["homeA",846,-110,5.5,3.1],
+ ["church",864,-137,9,4.5],
+ ["homeB",833,-98,6,3.2],
+ ["homeA",845,-40,5.5,3.1],
+ ["homeB",851,-127,6,3.2],
+ ["homeA",873,0,5.5,3.1],
+ ["homeB",880,-165,6,3.2],
+ ["homeA",895,22,5.5,3.1],
+ ["homeA",902,-189,5.5,3.1],
+ ["homeB",934,49,6,3.2],
+ ["homeA",940,-219,5.5,3.1],
+ ["homeB",825,-69,6,3.2],
+ ["homeB",813,-131,6,3.2],
+ ["homeA",854,-25,5.5,3.1],
+ ["homeB",870,-153,6,3.2],
+ ["homeA",884,11,5.5,3.1],
+ ["homeB",891,-177,6,3.2],
+ ["homeA",907,32,5.5,3.1],
+ ["homeB",927,-209,6,3.2],
+ ["homeA",948,56,5.5,3.1]
 ].map(([key,x,z,height,radius])=>({key,x,z,height,radius,rotation:streetFacing(x,z)}));
 export const frontierNpcs=[
  {id:'bracken-warden',model:'Ranger',name:'Tamsin',role:'Warden',at:[790,-83],to:[790,-86],facing:1,
   lines:['Welcome to Brackenford. The eastern road forks here.','The lanterns mark the safe road through the bracken.']},
- {id:'bracken-merchant',model:'Hoarder',name:'Orin',role:'Trader',at:[808,-98],to:[810,-98],facing:0,
+ {id:'bracken-merchant',model:'Hoarder',name:'Orin',role:'Trader',at:[803,-100],to:[804,-101],facing:0,
   lines:['I trade lockpicks for stone and timber.','The road brings goods from Hollowmere every morning.']},
  {id:'bracken-scribe',model:'Lorekeeper',name:'Vela',role:'Scribe',at:[839,-87],to:[839,-85],facing:2,
   lines:['The ruins beyond the ridge predate this village.','Three sealed halls lie along the old road.']}
