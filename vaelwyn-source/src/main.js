@@ -446,7 +446,7 @@ const healthBarGeometry=new THREE.PlaneGeometry(1,1);
 const healthBarBack=new THREE.MeshBasicMaterial({color:0x302b2b,side:THREE.DoubleSide});
 const healthBarFill=new THREE.MeshBasicMaterial({color:0xd77963,side:THREE.DoubleSide});
 const tmp=new THREE.Vector3(), target=new THREE.Vector3(), dir=new THREE.Vector3();
-const occlusionPosition=new THREE.Vector3();
+const occlusionPosition=new THREE.Vector3(),worldOrigin=new THREE.Vector3();
 const rand=(()=>{let s=14281;return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};})();
 let toastTimer;
 function setLabel(el,key) { el.dataset.i18n=key;el.textContent=t(key); }
@@ -2013,13 +2013,14 @@ function syncMouseMode() {
     nativeMouseMessage({type:'active',active,required:mode==='required'});
   }
 }
-let saveTimer=0;
+let saveTimer=0,nextCellUpdate=0,nextHudUpdate=0,nextMapUpdate=0;
 const fpsCounter=createFpsCounter($('fps-counter'));
 document.addEventListener('visibilitychange',()=>fpsCounter.reset());
 function frame() {
-  fpsCounter.tick(performance.now());
+  const now=performance.now();
+  fpsCounter.tick(now);
   syncMouseMode();
-  updateCellStatus();
+  if(now>=nextCellUpdate){nextCellUpdate=now+100;updateCellStatus();}
   if(paused&&!pauseCharacterBusy){const disabled=switchLocked()||slots.length<2;$('pause-character-prev').disabled=disabled;$('pause-character-next').disabled=disabled;}
   requestAnimationFrame(frame);
   if(!ready)return;
@@ -2051,6 +2052,9 @@ function frame() {
       if(gameSafe(position.x,position.z))health=Math.min(maxPlayerHealth(),health+dt*8);
       if(health<=0){deathTime=0;castHeldKey=null;keys.clear();dashEffects.clear();}
     }
+    // HUD and minimap do not need to be repainted at the simulation rate.
+    if(now>=nextHudUpdate){
+    nextHudUpdate=now+100;
     $('health-value').textContent=Math.ceil(health);$('health-fill').style.width=health/maxPlayerHealth()*100+'%';
     $('mana-value').textContent=Math.floor(mana);$('mana-fill').style.width=mana+'%';
     for(const button of spellButtons) {
@@ -2060,8 +2064,9 @@ function frame() {
       button.disabled=mana<spellCosts[name] || (name==='heal' && health>=maxPlayerHealth());
       button.classList.toggle('active',(name==='barrier' && barrierTime>0)||(name==='lantern' && lanternTime>0));
     }
+    }
     saveTimer+=dt;
-    drawMap();
+    if(now>=nextMapUpdate){nextMapUpdate=now+83;drawMap();}
     if(saveTimer>4){save();saveTimer=0;}
   }
   // Keep the idle pose moving while the fog reveals the character.
@@ -2074,7 +2079,7 @@ function frame() {
   if(world&&!activeInstance)world.updateOcclusion(occlusionPosition.set(position.x,groundY(position.x,position.z),position.z),playing && !firstPerson,camera.position);
   if(!activeInstance)campEffects?.(clock.elapsedTime,position);
   sky.position.copy(camera.position);
-  const focus=playing?position:new THREE.Vector3(0,0,0);
+  const focus=playing?position:worldOrigin;
   // Keep the ground-level far plane tight while allowing aerial views across the world.
   const far=activeInstance?125:admin.fog?THREE.MathUtils.lerp(720,2200,THREE.MathUtils.smoothstep(camera.position.y,65,250)):2200;
   if(Math.abs(camera.far-far)>20){camera.far=far;camera.updateProjectionMatrix();}

@@ -16,27 +16,23 @@ test('UI effects stay silent at zero and use the selected volume',()=>{
   assert.ok(peak>0);
 });
 
-test('music volume scales both tracks independently of crossfade',()=>{
-  const tracks=[];
-  globalThis.Audio=class {constructor(){this.paused=true;tracks.push(this);} play(){this.paused=false;return Promise.resolve();} pause(){this.paused=true;}};
-  globalThis.document={hidden:false};
-  const music=createGameMusic();music.setVolume(.5);music.unlock();
-  for(let i=0;i<20;i++)music.update(.1,true,false);
-  assert.equal(tracks[0].volume,.16);assert.equal(tracks[1].volume,0);
-  music.setVolume(0);music.update(.1,true,true);
-  assert.equal(tracks[0].volume,0);assert.equal(tracks[1].volume,0);
-  delete globalThis.Audio;delete globalThis.document;
-});
-
-test('music keeps playing while the game session is open and fades on return to menu',()=>{
-  const tracks=[];
-  globalThis.Audio=class {constructor(){this.paused=true;tracks.push(this);} play(){this.paused=false;return Promise.resolve();} pause(){this.paused=true;}};
-  const music=createGameMusic();music.unlock();
-  for(let i=0;i<20;i++)music.update(.1,true,false);
-  assert.ok(tracks.every(t=>!t.paused));
-  for(let i=0;i<20;i++)music.update(.1,true,true);
-  assert.ok(tracks.every(t=>!t.paused));
-  for(let i=0;i<20;i++)music.update(.1,false,false);
-  assert.ok(tracks.every(t=>t.paused));
-  delete globalThis.Audio;
+test('decoded music gain respects volume and crossfades',async()=>{
+  const gains=[];
+  const oldContext=globalThis.AudioContext,oldFetch=globalThis.fetch;
+  globalThis.AudioContext=class {
+    currentTime=0;state='running';destination={};
+    decodeAudioData(){return Promise.resolve({duration:20});}
+    createBufferSource(){return {connect(){},disconnect(){},start(){},stop(){}};}
+    createGain(){const gain={value:0};gains.push(gain);return {gain,connect(){},disconnect(){}};}
+  };
+  globalThis.fetch=async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(1)});
+  try {
+    const music=createGameMusic();await music.preload();music.setVolume(.5);music.unlock();
+    for(let i=0;i<20;i++)music.update(.1,true,false);
+    assert.equal(gains[0].value,.16);assert.equal(gains[1].value,0);
+    for(let i=0;i<20;i++)music.update(.1,true,true);
+    assert.ok(gains[1].value>0);
+    music.setVolume(0);music.update(.1,true,true);
+    assert.equal(gains[0].value,0);assert.equal(gains[1].value,0);
+  } finally {globalThis.AudioContext=oldContext;globalThis.fetch=oldFetch;}
 });

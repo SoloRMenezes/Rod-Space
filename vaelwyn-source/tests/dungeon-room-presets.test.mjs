@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {instanceModelSource} from '../src/dungeon-kit.js';
 import {selectRoomPreset,applyRoomSizes} from '../src/dungeon-room-layout.js';
 const lib=JSON.parse(readFileSync(new URL('../src/dungeon-room-presets.json',import.meta.url)));
 test('room presets use available models and keep central routes clear',()=>{
@@ -17,8 +18,10 @@ test('room presets use available models and keep central routes clear',()=>{
    assert.ok(Math.abs(v.x)>2||Math.abs(v.z)>2,'Keep central area clear');
   }
  }
- for(const v of Object.values(lib.catalog))
-  assert.ok(existsSync(new URL('../public/packs/kaykit-dungeon-remastered/Models/gltf/'+v.file,import.meta.url)),v.file);
+ for(const name of Object.keys(lib.catalog)){
+  const source=instanceModelSource(name,true,lib.catalog);
+  assert.ok(existsSync(new URL('../public/packs/'+source.pack+'/Models/gltf/'+source.file,import.meta.url)),source.file);
+ }
 });
 test('selection respects room kind and preserves special rooms',()=>{
  for(const kind of ['combat','empty','treasure']){
