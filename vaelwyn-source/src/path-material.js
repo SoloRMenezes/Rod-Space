@@ -1,9 +1,9 @@
 // Splatmap channels: R dirt occupancy, G cardinal grass-edge bits,
 // B diagonal grass-corner bits. Nearest sampling preserves the voxel layout;
 // the fragment shader feathers the *actual* neighboring grass boundaries.
-export function pathSplat(side,indexes){
-  const paths=new Set(indexes),pixels=new Uint8Array(side*side*4);
-  const has=(x,z)=>x>=0&&z>=0&&x<side&&z<side&&paths.has(z*side+x);
+export function pathSplat(side,indexes,rows=side){
+  const paths=new Set(indexes),pixels=new Uint8Array(side*rows*4);
+  const has=(x,z)=>x>=0&&z>=0&&x<side&&z<rows&&paths.has(z*side+x);
   for(const i of paths){
     const x=i%side,z=Math.floor(i/side);
     if(!has(x,z))continue;
@@ -84,7 +84,8 @@ export const pathShaderGLSL=/* glsl */`
 `;
 
 // Both terrain grids share the same world-space material and blending.
-export function bindPathMaterial(shader,mask,side,cellSize,positionName){
+export function bindPathMaterial(shader,mask,side,cellSize,positionName,bounds=null){
+  const width=bounds?.width??side,rows=bounds?.rows??side,offsetX=bounds?.offsetX??side/2,offsetZ=bounds?.offsetZ??side/2;
   shader.uniforms.pathSplatmap={value:mask};
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
     varying vec3 ${positionName};
@@ -98,8 +99,8 @@ export function bindPathMaterial(shader,mask,side,cellSize,positionName){
         diffuseColor.rgb=binbunColor(${positionName});
         float snow=smoothstep(${52/2.1},${58/2.1},${positionName}.y);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.83,.91),snow);
-        vec2 pathCell=dirtWorld/${cellSize.toFixed(9)}+vec2(${(side/2).toFixed(1)});
-        vec4 splat=texture2D(pathSplatmap,pathCell/${side.toFixed(1)});
+        vec2 pathCell=dirtWorld/${cellSize.toFixed(9)}+vec2(${offsetX.toFixed(1)},${offsetZ.toFixed(1)});
+        vec4 splat=texture2D(pathSplatmap,pathCell/vec2(${width.toFixed(1)},${rows.toFixed(1)}));
         if(splat.r>.5&&snow<.999){
           float coverage=pathCoverage(splat,pathCell,dirtWorld,dirtPixel)*(1.0-snow);
           if(coverage>.001){

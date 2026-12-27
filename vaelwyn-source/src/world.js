@@ -1,3 +1,4 @@
+import {inEasternLand,inWorld} from './world-bounds.js';
 import {createCollisionIndex} from './collision-index.js';
 import {mobileDevice} from './device-quality.js';
 import {frontierRoad,frontierSpurs,frontierHomes,nearFrontierVillage,nearFrontierCamp} from './frontier-world.js';
@@ -46,7 +47,7 @@ export function height(x,z) {
 export const roadRoutes=[
   [[0,0],[0,-30],[-2,-60],[0,-85],[0,-130],[-15,-220],[12,-350],[-25,-520],[0,-705]],
   [[0,0],[0,30],[2,60],[0,85],[0,130],[14,220],[-18,350],[22,520],[0,700]],
-  [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],...frontierRoad,[600,-32],[665,-12],[730,-5]],
+  [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],...frontierRoad],
   [[0,0],[-28,-2],[-55,2],[-84,-5],[-130,-5],[-210,14],[-350,-12],[-520,10],[-730,-5]]
 ];
 const roadCurves=[...roadRoutes,...frontierSpurs].map(points=>new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z))));
@@ -104,6 +105,10 @@ export async function makeWorld(scene) {
   const water=mesh(new THREE.CircleGeometry(1,64),standard(0x4297ac,{roughness:.27,metalness:.08}),group);
   water.rotation.x=-Math.PI/2; water.scale.set(hollowmereLake.rx*1.35,hollowmereLake.rz*1.25,1);
   water.position.set(hollowmereLake.x,1.4/2.1,hollowmereLake.z); water.receiveShadow=true;
+
+  // Sea around the eastern peninsula, below its walkable shoreline.
+  const sea=mesh(new THREE.PlaneGeometry(560,640),standard(0x4297ac,{roughness:.27,metalness:.08}),group);
+  sea.rotation.x=-Math.PI/2;sea.position.set(1080,1.4/2.1,-55);
 
   const loader=new GLTFLoader();
   const names={
@@ -274,6 +279,18 @@ export async function makeWorld(scene) {
     if(rand()<.24)place(rand()<.5?'bushA':'rock',x+2,z+2,.7+rand()*1.5,rand()*6.28);
    }
   }
+  // The new eastern peninsula has its own woodland, clearings and road verge.
+  for(let gx=765;gx<1240;gx+=12){
+   if(performance.now()-lastYield>12){await yieldToBrowser();lastYield=performance.now();}
+   for(let gz=-310;gz<210;gz+=12){
+    const x=gx+(rand()-.5)*8,z=gz+(rand()-.5)*8;
+    if(!inEasternLand(x,z,-12)||height(x,z)>12||nearRoad(x,z,10))continue;
+    if(noise(x*.015,z*.015)<-.35||rand()<.18)continue;
+    const keys=['treeA','treeB','treeC','treeD','treeE','treeF'];
+    place(keys[Math.floor(rand()*keys.length)],x,z,8+rand()*9,rand()*Math.PI*2);
+    if(rand()<.24)place(rand()<.5?'bushA':'rock',x+2,z+2,.7+rand()*1.5,rand()*6.28);
+   }
+  }
   // Surround the camp with trees while leaving its clearing open.
   for(const [radius,count] of [[31,22],[38,27],[45,31]]) {
     for(let i=0;i<count;i++) {
@@ -293,6 +310,11 @@ export async function makeWorld(scene) {
     if(!isSafe(sx,sz) && r<730 && height(sx,sz)<12 && lakeRadius(sx,sz)>1.2 && !campClear(sx,sz) && !nearRoad(sx,sz,8))
       forestSites.push({x:sx,z:sz});
    }
+  }
+  for(let x=780;x<1220;x+=14)for(let z=-250;z<170;z+=14){
+    const sx=x+(rand()-.5)*3,sz=z+(rand()-.5)*3;
+    if(inEasternLand(sx,sz,-18)&&!isSafe(sx,sz)&&height(sx,sz)<12&&!nearRoad(sx,sz,8))
+      forestSites.push({x:sx,z:sz});
   }
   for(let i=0;i<45;i++) {
     const x=(rand()-.5)*155,z=35-rand()*145;
@@ -326,16 +348,20 @@ export async function makeWorld(scene) {
     ['torch',109,-13,[.8,2,.8],0],['torch',129,-26,[.8,2,.8],0],
     ['torch',185,-19,[.8,2,.8],0],['torch',248,10,[.8,2,.8],0],
     ['torch',337,-42,[.8,2,.8],0],['torch',420,10,[.8,2,.8],0],
-    ['torch',495,-61,[.8,2,.8],0],['torch',535,-80,[.8,2,.8],0],
-    ['table',510,-72,[2,1,1.3],0],['bench',513,-72,[2,.8,1],1.57],
-    ['crate',507,-79,[1,1,1],.2],['barrel',519,-83,[1,1.4,1],0],
+    ['torch',495,-61,[.8,2,.8],0],['torch',600,-37,[.8,2,.8],0],
+    ['torch',730,-10,[.8,2,.8],0],['torch',845,-82,[.8,2,.8],0],
+    ['torch',955,-69,[.8,2,.8],0],['torch',1050,-55,[.8,2,.8],0],
+    ['torch',1135,-110,[.8,2,.8],0],['torch',1210,-80,[.8,2,.8],0],
+    ['table',1190,-72,[2,1,1.3],0],['bench',1193,-72,[2,.8,1],1.57],
+    ['crate',1187,-79,[1,1,1],.2],['barrel',1199,-83,[1,1.4,1],0],
     ['lookout',133,-48,[3,3.5,2],.5],['rail',132,-46,[4,1.8,.7],.5]
   ])placeCamp(key,x,z,size,a);
   // Small readable signs mark the fork and the village approach.
   const signWood=standard(0x71442b);
   for(const [x,z,text,angle] of [
     [106,-12,'Brackenford',.2],[276,0,'Cinderwatch',-.4],
-    [337,-42,'Brackenford',.3],[450,-5,'Brackenford',.3]
+    [337,-42,'Brackenford',.3],[730,-10,'Brackenford',.3],
+    [1005,-40,'Brackenford',.3],[1160,-90,'Brackenford',.3]
   ]){
     const sign=new THREE.Group();sign.position.set(x,surfaceHeight(x,z),z);sign.rotation.y=angle;group.add(sign);
     const post=mesh(new THREE.BoxGeometry(.17,2.1,.17),signWood,sign);post.position.y=1.05;post.castShadow=true;
@@ -413,7 +439,7 @@ export async function makeWorld(scene) {
   }
   const grass=createGrass(group,{mobile:mobileDevice,surfaceHeight,canGrow:(x,z,y)=>{
     const r=basinRadius(x,z);
-    return r<735 && lakeRadius(x,z)>1.08 && y<9 && !campClear(x,z) &&
+    return inWorld(x,z) && lakeRadius(x,z)>1.08 && y<9 && !campClear(x,z) &&
       !grassNearPath(x,z) && isClearAt(x,z);
   }});
   await grass.ready;

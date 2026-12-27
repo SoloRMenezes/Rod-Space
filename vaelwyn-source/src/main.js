@@ -1,3 +1,4 @@
+import {inWorld} from './world-bounds.js';
 import {animationStep} from './actor-animation-budget.js';
 import {mobileDevice,renderPixelRatio} from './device-quality.js';
 import {tradeOffers,sellOffer} from './village-trade.js';
@@ -78,7 +79,7 @@ import { spellCosts,spells,spellCooldowns } from './spell-catalog.js';
 import {defaultSpellLoadout,normalizeSpellLoadout,equipSpell,equippedSpellKeys,spellSlotKeys} from './spell-loadout.js';
 import { createCustomizer } from './customizer.js';
 import { composeAppearance, outfits } from './appearance.js';
-import { worldLimit, regionAt, regions, commonModels } from './encounters.js';
+import { regionAt, regions, commonModels } from './encounters.js';
 
 const $=id=>document.getElementById(id);
 const loadingScreen=createLoadingScreen();
@@ -966,7 +967,7 @@ function groundY(x,z) {
 }
 function canMove(x,z) {
   if(activeInstance)return activeInstance.view.walkable(x,z);
-  return basinRadius(x,z)<worldLimit && world.isClearAt(x,z);
+  return inWorld(x,z) && world.isClearAt(x,z);
 }
 function dropItem(stack,x=position.x-Math.sin(yaw)*1.5,z=position.z-Math.cos(yaw)*1.5,armed=false) {
   if(!itemInfo(stack.id) || !Number.isFinite(x) || !Number.isFinite(z))return;
@@ -1057,7 +1058,7 @@ const playerMotionState={x:0,z:0,y:0,grounded:false};
 const groundSmoother=createGroundSmoother();
 const noObjectSurface=()=>-Infinity;
 function clearPlayerAtHeight(x,z,y){
-  return activeInstance?canMove(x,z):basinRadius(x,z)<worldLimit&&world.isClearAtHeight(x,z,y);
+  return activeInstance?canMove(x,z):inWorld(x,z)&&world.isClearAtHeight(x,z,y);
 }
 function updatePlayer(dt) {
   let forward=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
@@ -1080,8 +1081,8 @@ function updatePlayer(dt) {
   const oldX=position.x,oldZ=position.z,oldY=position.y;
   if(activeInstance)admin.flight=false;
   if(admin.flight) {
-    if(basinRadius(position.x+dx,position.z)<worldLimit)position.x+=dx;
-    if(basinRadius(position.x,position.z+dz)<worldLimit)position.z+=dz;
+    if(inWorld(position.x+dx,position.z))position.x+=dx;
+    if(inWorld(position.x,position.z+dz))position.z+=dz;
     const ground=groundY(position.x,position.z),rise=flightVertical(keys);
     position.y=Math.max(ground,Math.min(500,position.y+rise*speed*dt));
     jumpY=position.y-ground;vertical=0;grounded=false;
@@ -1347,7 +1348,7 @@ function castSpell(name) {
     const direction=getBlinkTravelDirection();
     {
       const landing=findBlinkLanding(position,direction,blinkDistance,{
-        groundAt:(x,z)=>basinRadius(x,z)<worldLimit||activeInstance?groundY(x,z):NaN,
+        groundAt:(x,z)=>inWorld(x,z)||activeInstance?groundY(x,z):NaN,
         surfaceAt:(x,z,ceiling)=>activeInstance?-Infinity:world.objectSurfaceAt(x,z,ceiling),
         clearAt:(x,z,y)=>activeInstance?y>=0&&y+1.8<=(activeInstance.entrance.kind==='dungeon'?DUNGEON_WALL_HEIGHT:3.15)&&activeInstance.view.walkable(x,z):world.isClearAtHeight(x,z,y)
       });
@@ -1416,7 +1417,7 @@ function save(force=false) {
 }
 function restore(s) {
   try {
-    if(!s || !Number.isFinite(s.x) || !Number.isFinite(s.z) || basinRadius(s.x,s.z)>=worldLimit)return false;
+    if(!s || !Number.isFinite(s.x) || !Number.isFinite(s.z) || !inWorld(s.x,s.z))return false;
     groundSmoother.reset();
     position.set(s.x,groundY(s.x,s.z),s.z);
     positionRecovery.reset(s.lastSafe);
@@ -1439,7 +1440,7 @@ function restore(s) {
       if(campCaches.some(c=>c.id===id))lootedCaches.add(id);
     if(Array.isArray(s.drops))for(const d of s.drops) {
       if(d?.stack && itemInfo(d.stack.id) && Number.isInteger(d.stack.count) && d.stack.count>0 &&
-        d.stack.count<=(itemInfo(d.stack.id).stack||1) && Number.isFinite(d.x) && Number.isFinite(d.z) && basinRadius(d.x,d.z)<worldLimit)
+        d.stack.count<=(itemInfo(d.stack.id).stack||1) && Number.isFinite(d.x) && Number.isFinite(d.z) && inWorld(d.x,d.z))
         dropItem(d.stack,d.x,d.z,true);
     }
     return true;
@@ -1797,7 +1798,7 @@ function runAdmin(command) {
       for(let i=0;i<100 && count<c.count;i++) {
         const angle=i*2.39996-yaw,dist=4+Math.sqrt(i)*1.2;
         const x=position.x+Math.sin(angle)*dist,z=position.z-Math.cos(angle)*dist;
-        if(basinRadius(x,z)<worldLimit && spawnHostile(x,z,elite?.model||c.entity,stats,eliteEntry?.region||regionAt(x,z)||'goblins',true))count++;
+        if(inWorld(x,z) && spawnHostile(x,z,elite?.model||c.entity,stats,eliteEntry?.region||regionAt(x,z)||'goblins',true))count++;
       }
       $('admin-status').textContent='Spawned '+count+' '+c.entity+'.';refreshAdmin();return true;
     }

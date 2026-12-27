@@ -1,29 +1,31 @@
 // Fixed landmarks beyond the Hollowmere ward. IDs are persistent save keys.
-export const frontierVillage={id:'brackenford',name:'Brackenford',x:510,z:-75,radius:29};
-// The eastern road crosses several stretches of wilderness before reaching Brackenford.
+export const frontierVillage={id:'brackenford',name:'Brackenford',x:1190,z:-75,radius:29};
+// The road crosses the original wilderness and the eastern peninsula.
 export const frontierRoad=[[85,-5],[108,-8],[135,-28],[160,-35],[185,-14],
  [216,9],[248,15],[275,4],[305,-24],[337,-37],[365,-28],[390,3],
- [420,15],[450,0],[477,-37],[495,-66],[510,-75],[535,-75],[553,-58]];
+ [420,15],[450,0],[477,-37],[510,-75],[553,-58],[600,-32],[665,-12],
+ [730,-5],[790,-36],[845,-77],[900,-92],[955,-64],[1005,-35],
+ [1050,-50],[1090,-90],[1135,-105],[1170,-85],[1190,-75],[1208,-75]];
 export const frontierSpurs=[
  [[275,4],[282,-16],[274,-39],[280,-65]],
  [[-300,0],[-325,18],[-354,44],[-355,72],[-335,92]],
  [[-18,350],[13,360],[43,380],[69,396],[90,387]]
 ];
 export const frontierHomes=[
- {key:'market',x:510,z:-84,height:5.2,radius:3.2,rotation:0},
- {key:'homeA',x:497,z:-81,height:5.6,radius:3.1,rotation:Math.PI/2},
- {key:'homeB',x:496,z:-70,height:6,radius:3.2,rotation:Math.PI/2},
- {key:'homeA',x:505,z:-66,height:5.5,radius:3.1,rotation:Math.PI},
- {key:'homeB',x:516,z:-66,height:6,radius:3.2,rotation:Math.PI},
- {key:'homeA',x:524,z:-74,height:5.5,radius:3.1,rotation:-Math.PI/2},
- {key:'church',x:524,z:-86,height:9,radius:4.5,rotation:-Math.PI/2}
+ {key:'market',x:1190,z:-84,height:5.2,radius:3.2,rotation:0},
+ {key:'homeA',x:1177,z:-81,height:5.6,radius:3.1,rotation:Math.PI/2},
+ {key:'homeB',x:1176,z:-70,height:6,radius:3.2,rotation:Math.PI/2},
+ {key:'homeA',x:1185,z:-66,height:5.5,radius:3.1,rotation:Math.PI},
+ {key:'homeB',x:1196,z:-66,height:6,radius:3.2,rotation:Math.PI},
+ {key:'homeA',x:1204,z:-74,height:5.5,radius:3.1,rotation:-Math.PI/2},
+ {key:'church',x:1204,z:-86,height:9,radius:4.5,rotation:-Math.PI/2}
 ];
 export const frontierNpcs=[
- {id:'bracken-warden',model:'Ranger',name:'Tamsin',role:'Warden',at:[504,-75],to:[504,-78],facing:1,
-  lines:['Welcome to Brackenford. Cinderwatch lies back along the eastern road.','The lanterns mark the safe road through the bracken.']},
- {id:'bracken-merchant',model:'Hoarder',name:'Orin',role:'Trader',at:[510,-79],to:[512,-79],facing:0,
+ {id:'bracken-warden',model:'Ranger',name:'Tamsin',role:'Warden',at:[1184,-75],to:[1184,-78],facing:1,
+  lines:['Welcome to Brackenford, at the end of the eastern road.','The lanterns mark the safe road through the bracken.']},
+ {id:'bracken-merchant',model:'Hoarder',name:'Orin',role:'Trader',at:[1190,-79],to:[1192,-79],facing:0,
   lines:['I trade lockpicks for stone and timber.','The road brings goods from Hollowmere every morning.']},
- {id:'bracken-scribe',model:'Lorekeeper',name:'Vela',role:'Scribe',at:[519,-80],to:[519,-78],facing:2,
+ {id:'bracken-scribe',model:'Lorekeeper',name:'Vela',role:'Scribe',at:[1199,-80],to:[1199,-78],facing:2,
   lines:['The ruins beyond the ridge predate this village.','Three sealed halls lie along the old road.']}
 ];
 // Cut a walkable corridor into the terraces, with gradual banks beside it.
@@ -37,8 +39,8 @@ for(const route of [frontierRoad,frontierSpurs[0]])for(let i=1;i<route.length;i+
  }
 }
 export function frontierBankLevel(x,z){
- if(x<20||x>620||z< -150||z>80)return 4;
- let distance=Math.max(0,Math.hypot(x-510,z+75)-36);
+ if(x<20||x>1270||z< -180||z>90)return 4;
+ let distance=Math.max(0,Math.hypot(x-frontierVillage.x,z-frontierVillage.z)-36);
  const segments=roadCells.get(Math.floor(x/cellSize)+','+Math.floor(z/cellSize));
  if(segments)for(const [a,b] of segments){
   const dx=b[0]-a[0],dz=b[1]-a[1];

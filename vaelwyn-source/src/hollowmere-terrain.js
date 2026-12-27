@@ -1,3 +1,4 @@
+import {EAST_GRID_MAX,inEasternLand} from './world-bounds.js';
 import {groupTerrain} from './terrain-culling.js';
 import {plateauQuad,mergePlateauTiles} from './terrain-plateau.js';
 import {joinTerrainPaths,localPathIndexes} from './terrain-join.js';
@@ -98,13 +99,13 @@ class GLTFLoaderCache {
 
 // Render the outer ground and hills with the same kit pieces as the village.
 export async function addOuterTerrain(parent,roadCells) {
-  const loader=new GLTFLoaderCache(),half=560,side=half*2;
+  const loader=new GLTFLoaderCache(),half=560,side=half*2,maxX=EAST_GRID_MAX,width=half+maxX;
   const indexes=[];
   for(const key of roadCells){
     const [x,z]=key.split(',').map(Number);
-    if(x>=-half&&x<half&&z>=-half&&z<half)indexes.push((z+half)*side+x+half);
+    if(x>=-half&&x<maxX&&z>=-half&&z<half)indexes.push((z+half)*width+x+half);
   }
-  const mask=new THREE.DataTexture(pathSplat(side,indexes),side,side,THREE.RGBAFormat);
+  const mask=new THREE.DataTexture(pathSplat(width,indexes,side),width,side,THREE.RGBAFormat);
   mask.magFilter=mask.minFilter=THREE.NearestFilter;mask.needsUpdate=true;
   const materials=new Map();
   function paint(source){
@@ -119,7 +120,7 @@ export async function addOuterTerrain(parent,roadCells) {
             op=instanceMatrix*op;
           #endif
           vOuterPosition=(modelMatrix*op).xyz;`);
-      bindPathMaterial(shader,mask,side,CELL,'vOuterPosition');
+      bindPathMaterial(shader,mask,side,CELL,'vOuterPosition',{width,rows:side,offsetX:half,offsetZ:half});
     };
     m.customProgramCacheKey=()=> 'outer-path-dirt-v2';materials.set(source,m);return m;
   }
@@ -129,11 +130,13 @@ export async function addOuterTerrain(parent,roadCells) {
   const topMeshes=[];
   const matrix=new THREE.Matrix4(),partMatrix=new THREE.Matrix4();
   const edge=HOLLOWMERE_GRID/2;
-  const stride=side+2,levels=new Uint8Array(stride*stride);
+  const stride=width+2,levels=new Uint8Array(stride*(side+2));
   const index=(x,z)=>(z+half+1)*stride+x+half+1;
-  for(let z=-half-1;z<=half;z++)for(let x=-half-1;x<=half;x++)
-    levels[index(x,z)]=outerLevel((x+.5)*CELL,(z+.5)*CELL);
-  const levelAt=(x,z)=>levels[index(x,z)]||1;
+  for(let z=-half-1;z<=half;z++)for(let x=-half-1;x<=maxX;x++){
+    const wx=(x+.5)*CELL,wz=(z+.5)*CELL;
+    levels[index(x,z)]=x<half||inEasternLand(wx,wz)?outerLevel(wx,wz):0;
+  }
+  const levelAt=(x,z)=>x< -half-1||x>maxX||z< -half-1||z>half?0:levels[index(x,z)]??0;
   const records=[];
   const lowerNeighbor=(x,z)=>{
     let min=levelAt(x,z);
@@ -141,11 +144,12 @@ export async function addOuterTerrain(parent,roadCells) {
       if(dx||dz)min=Math.min(min,levelAt(x+dx,z+dz));
     return min;
   };
-  for(let cz=-half;cz<half;cz+=40)for(let cx=-half;cx<half;cx+=40){
+  for(let cz=-half;cz<half;cz+=40)for(let cx=-half;cx<maxX;cx+=40){
     const coords=[];
-    for(let z=cz;z<Math.min(cz+40,half);z++)for(let x=cx;x<Math.min(cx+40,half);x++){
+    for(let z=cz;z<Math.min(cz+40,half);z++)for(let x=cx;x<Math.min(cx+40,maxX);x++){
       if(x>=-edge&&x<edge&&z>=-edge&&z<edge)continue;
-      const level=levelAt(x,z),neighbor=level>1?lowerNeighbor(x,z):level;
+      const level=levelAt(x,z);if(!level)continue;
+      const neighbor=lowerNeighbor(x,z);
       if(neighbor<level){
         // The lower tile closes the small gaps under the curved cliff foot.
         coords.push([x,z,neighbor]);
@@ -167,7 +171,7 @@ export async function addOuterTerrain(parent,roadCells) {
   }
   // Skip entire regions of flat ground before Three traverses their batches.
   const topChunks=groupTerrain(group,topMeshes,96);
-  const has=(x,y,z)=>y>=0&&Math.round(y/2)<outerLevel(x/2.1,z/2.1);
+  const has=(x,y,z)=>y>=0&&(x/2.1<half*CELL||inEasternLand(x/2.1,z/2.1))&&Math.round(y/2)<outerLevel(x/2.1,z/2.1);
   const hills=await renderAutoTerrain(records,name=>loader.load(name),{
     paintSurface:paint,nativeJoins:true,omitBuried:true,hasCell:has
   });

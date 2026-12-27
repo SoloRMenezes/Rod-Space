@@ -1,3 +1,4 @@
+import {inWorld} from '../src/world-bounds.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'vite';
@@ -15,7 +16,7 @@ test('roads reach the outer world in every direction',()=>{
   for(const route of roadRoutes.slice(0,4)) {
     const [x,z]=route.at(-1);
     assert.ok(basinRadius(x,z)>690);
-    assert.ok(basinRadius(x,z)<worldLimit);
+    assert.ok(inWorld(x,z));
   }
   assert.ok(roadRoutes[0].at(-1)[1]<0 && roadRoutes[1].at(-1)[1]>0);
   assert.ok(roadRoutes[2].at(-1)[0]>0 && roadRoutes[3].at(-1)[0]<0);

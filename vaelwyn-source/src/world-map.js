@@ -1,3 +1,4 @@
+import {MAP_EXTENT,inWorld} from './world-bounds.js';
 import {createMiniMapCache,MINI_RADIUS,MINI_SCALE} from './mini-map-cache.js';
 import {frontierVillage,frontierCamps} from './frontier-world.js';
 import {layoutMapLabels} from './map-labels.js';
@@ -5,11 +6,11 @@ import {createMapExploration} from './map-exploration.js';
 import {WORLD_ENTRANCES,isPublicEntrance} from './world-entrances.js';
 import {height,lakeRadius,roadRoutes} from './world.js';
 import {hollowmereLake} from './hollowmere-terrain.js';
-import {worldLimit,regions} from './encounters.js';
+import {regions} from './encounters.js';
 import {goblinCamp} from './goblin-camp.js';
 
 import {preventSafariPinch} from './pinch-zoom.js';
-const extent=worldLimit+35;
+const extent=MAP_EXTENT;
 const landmarks=[
   {id:'hollowmere',x:0,z:-5,name:'Hollowmere',kind:'village'},
   {...frontierVillage,kind:'village'},...frontierCamps.map(c=>({...c,kind:'camp'})),
@@ -33,7 +34,7 @@ export function createWorldMap() {
   const canvas=dialog.querySelector('canvas'),gc=canvas.getContext('2d');
   let base=null,centerX=0,centerZ=0,zoom=2.6,latest=null,selected=null;
   const miniCache=createMiniMapCache(),miniMarkers=miniCache.markers;
-  const exploration=createMapExploration({extent,storage:localStorage});
+  const exploration=createMapExploration({extent,grid:160,storage:localStorage,key:'vaelwyn-mini-map-explored-v2',previousExtent:775});
   const fog=document.createElement('canvas');fog.width=fog.height=exploration.grid;
   const fogCtx=fog.getContext('2d');
   function paintFog(){
@@ -58,7 +59,7 @@ export function createWorldMap() {
     for(let y=0;y<size;y+=2)for(let x=0;x<size;x+=2) {
       const wx=(x+1)/scale-extent,wz=(y+1)/scale-extent,h=height(wx,wz);
       const shade=Math.max(.65,Math.min(1.12,.91+(h-height(wx+2,wz))*.07+h*.006));
-      const rgb=lakeRadius(wx,wz)<1.02?[63,119,140]:h>23?[205,218,211]:h>12?[139,144,126]:h>5?[113,139,89]:[130,158,97];
+      const rgb=!inWorld(wx,wz)?[63,100,119]:lakeRadius(wx,wz)<1.02?[63,119,140]:h>23?[205,218,211]:h>12?[139,144,126]:h>5?[113,139,89]:[130,158,97];
       c.fillStyle='rgb('+rgb.map(v=>Math.round(v*shade)).join(',')+')';
       c.fillRect(x,y,2,2);
     }
