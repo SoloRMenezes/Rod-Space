@@ -70,6 +70,8 @@
 
     </div>
 
+    <button id="chase-toggle" class="hidden pointer-events-auto absolute top-24 right-4 bg-neutral-950/85 border border-white/20 rounded-lg px-3 py-2 text-xs font-bold text-white" aria-pressed="false">COP CHASE OFF · P</button>
+    <div id="chase-hud" role="status" class="hidden absolute top-36 right-4 text-amber-300 bg-neutral-950/80 rounded-lg px-3 py-2 text-xs font-bold"></div>
     <div id="circuit-hud" class="hidden absolute top-36 left-4 md:left-6 bg-neutral-950/75 border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs">
       <div class="text-cyan-300 font-bold">ATOMIC CIRCUIT</div>
       <div id="circuit-time">0:00.000</div><div id="circuit-progress">LAP 1 · 0/8</div>
@@ -139,10 +141,11 @@
         <div class="flex flex-col gap-3 w-full">
           <label for="change-map" class="block text-xs text-neutral-300 mb-1">DRIVING DISTRICT</label>
           <select id="change-map" class="w-full py-3 rounded-xl border border-white/20 text-sm font-bold bg-neutral-900 text-white">
-            <option value="bayside">Bayside</option><option value="tokyo">Tokyo</option>
+            <option value="tokyo">Tokyo · Shuto District</option><option value="bayside">Bayside</option>
             <option value="builder">Garden City</option><option value="kaykit">KayKit City</option>
             <option value="circuit">Atomic Circuit · Race Track</option><option value="training">Blank Slate</option>
           </select>
+          <label class="flex items-center gap-3 text-sm text-white"><input id="chase-mode" type="checkbox" class="accent-cyan-400"> Cop Chase · Tokyo</label>
           <div id="map-status" role="status" class="text-xs text-neutral-400 mt-1"></div>
           <a href="./tokyo-city-credits.md" target="_blank" rel="noopener" class="text-xs text-neutral-400 underline">District credits</a>
           <button id="btn-start" class="w-full py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-black text-lg uppercase tracking-wider shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2 italic">
@@ -340,7 +343,7 @@
   </div>
 
   <!-- Sound/Synthesizer Engine & Physics Simulation Script -->
-  <script type="module" src="./3d_drift_racer.js?v=20261226-culling"></script>
+  <script type="module" src="./3d_drift_racer.js?v=20261227-district"></script>
   <script src="rod-space-app-menu.js"></script>
 <script defer src="rod-space-playtime.js" data-game="3d-drift"></script>
 </body>

@@ -2,6 +2,8 @@ import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 import { FINISHES, configureSurface, setSurfaceFinish, markRoofPanels, setGlassFinish } from './tokyo-car-finishes.js?v=20261219-paintfix';
 import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCar } from './tokyo-cosmo-cars.js?v=20261219-paintfix';
+import { TOKYO_BOUNDS, ROAD_PATHS, TOKYO_PARCELS, TOKYO_PICKUPS, TOKYO_GATES, parcelClear, roadDistance } from './tokyo-district.js?v=20261227-district';
+import { createChase } from './tokyo-chase.js?v=20261227-district';
 import { createVisibility, sectorKey } from './tokyo-visibility.js?v=20261226-culling';
 import { createBaysideWorld } from './tokyo-bayside.js';
 import { cityNames, getCityWorld } from './tokyo-city-districts.js?v=20261220-wide';
@@ -423,7 +425,7 @@ async function loadRx7Template(){
     const storageKey = 'tokyo-drifter-records';
 
     state.brightness = 100;
-    state.selectedMap = "bayside";
+    state.selectedMap = "tokyo";
     function loadRecords() {
       try {
         const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
@@ -610,13 +612,11 @@ async function loadRx7Template(){
 
     // --- Circular Tokyo neighbourhood: dense centre, houses at the rim. ---
     const worldRadius = 468, boundaryRadius = 464, outerRoadRadius = 447;
-    const gridRoadHalfWidth = 8.2, sidewalkWidth = 3.2, trackWidth = gridRoadHalfWidth * 2;
-    const cityLimit = outerRoadRadius;
-    const streetCenters = Array.from({ length: 15 }, (_, i) => (i - 7) * 60);
+    const trackWidth = 24;
     const roadSurfaceY = 0.365, vehicleScale = 1.65;
     const drivingDistanceScale = 2;
     const nitroDrainRate = 29, nitroRechargeRate = 8.5, nitroReadyThreshold = 45;
-    const nitroBottleRespawnMs = 120000, nitroPickupRadius = 4.5;
+    const nitroBottleRespawnMs = 120000, nitroPickupRadius = 10;
     const solidColliders = [];
     const visibility = createVisibility();
     const citySummary = { buildings: [], parks: [], shrines: [], boundaryRadius, outerRoadRadius, roadWidth: trackWidth };
@@ -655,35 +655,36 @@ async function loadRx7Template(){
       const mesh = new THREE.Mesh(new THREE.RingGeometry(inner, outer, 192), mat); mesh.rotation.x = -Math.PI / 2; mesh.position.y = y; scene.add(mesh); return mesh;
     }
     if (typeof ground !== 'undefined') { ground.material.map = null; ground.material.color.setHex(0x1d3026); }
-    // One continuous paved surface: roads are painted as a union, so junctions
-    // cannot leave overlapping kerbs or strips across the carriageway.
-    const surfaceCanvas = document.createElement('canvas'); surfaceCanvas.width = surfaceCanvas.height = 4096;
-    const surface = surfaceCanvas.getContext('2d'), surfaceScale = 4096 / (worldRadius * 2);
-    surface.fillStyle = '#596069'; surface.fillRect(0, 0, 4096, 4096);
-    surface.strokeStyle = '#505760'; surface.lineWidth = 1;
-    for (let n = 0; n < 4096; n += 16) { surface.beginPath(); surface.moveTo(n, 0); surface.lineTo(n, 4096); surface.moveTo(0, n); surface.lineTo(4096, n); surface.stroke(); }
-    surface.translate(2048, 2048); surface.scale(surfaceScale, surfaceScale);
-    surface.strokeStyle = '#171e28'; surface.lineWidth = trackWidth; surface.lineCap = 'butt';
-    streetCenters.forEach(center => {
-      const extent = Math.sqrt(outerRoadRadius ** 2 - center ** 2);
-      surface.beginPath(); surface.moveTo(-extent, center); surface.lineTo(extent, center); surface.moveTo(center, -extent); surface.lineTo(center, extent); surface.stroke();
-    });
-    for (const radius of [outerRoadRadius, 45]) { surface.beginPath(); surface.arc(0, 0, radius, 0, Math.PI * 2); surface.lineWidth = radius === 45 ? 14 : trackWidth; surface.stroke(); }
-    surface.strokeStyle = '#c5ad65'; surface.lineWidth = 0.15;
-    streetCenters.forEach(center => {
-      const extent = Math.sqrt((outerRoadRadius - 12) ** 2 - center ** 2);
-      for (let along = -Math.floor(extent / 10) * 10; along < extent; along += 10) {
-        if (Math.hypot(along, center) < 57 || streetCenters.some(v => Math.abs(along - v) < 9)) continue;
-        surface.beginPath(); surface.moveTo(along, center); surface.lineTo(along + 3.5, center); surface.moveTo(center, along); surface.lineTo(center, along + 3.5); surface.stroke();
-      }
-    });
-    for (let i = 0; i < 280; i++) {
-      const a = i / 280 * Math.PI * 2, x = Math.cos(a) * outerRoadRadius, z = Math.sin(a) * outerRoadRadius;
-      if (streetCenters.some(v => Math.abs(x - v) < 9 || Math.abs(z - v) < 9)) continue;
-      surface.beginPath(); surface.arc(0, 0, outerRoadRadius, a, a + 0.008); surface.stroke();
+    // One fixed surface uses the same authored paths as parcels and pursuit navigation.
+    const surfaceCanvas=document.createElement('canvas');
+    surfaceCanvas.width=4096;surfaceCanvas.height=3368;
+    const surface=surfaceCanvas.getContext('2d');
+    surface.fillStyle='#565e68';surface.fillRect(0,0,surfaceCanvas.width,surfaceCanvas.height);
+    surface.translate(surfaceCanvas.width/2,surfaceCanvas.height/2);
+    surface.scale(surfaceCanvas.width/(2*TOKYO_BOUNDS.x),surfaceCanvas.height/(2*TOKYO_BOUNDS.z));
+    // Subtle paving distinguishes plazas from asphalt at driving height.
+    surface.beginPath();
+    for(let z=-740,row=0;z<740;z+=8,row++){
+      surface.moveTo(-900,z);surface.lineTo(900,z);
+      for(let x=-900+(row%2)*8;x<900;x+=16){surface.moveTo(x,z);surface.lineTo(x,z+8);}
     }
-    const surfaceMap = new THREE.CanvasTexture(surfaceCanvas); surfaceMap.colorSpace = THREE.SRGBColorSpace; surfaceMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    disk(worldRadius, roadSurfaceY, new THREE.MeshStandardMaterial({ map: surfaceMap, roughness: 0.94 }));
+    surface.strokeStyle='#4c555f';surface.lineWidth=.25;surface.stroke();
+    function paintRoad(path,width,color,dash=[]) {
+      surface.beginPath();surface.moveTo(...path.samples[0]);
+      for(const p of path.samples.slice(1))surface.lineTo(...p);
+      surface.lineWidth=width;surface.lineCap='round';surface.lineJoin='round';
+      surface.strokeStyle=color;surface.setLineDash(dash);surface.stroke();
+    }
+    for(const r of ROAD_PATHS)paintRoad(r,r.width+3,'#82878a');
+    for(const r of ROAD_PATHS)paintRoad(r,r.width,'#171e28');
+    for(const r of ROAD_PATHS)if(r.width>=18)paintRoad(r,.5,'#c4b378',[4,7]);
+    surface.setLineDash([]);
+    const surfaceMap=new THREE.CanvasTexture(surfaceCanvas);
+    surfaceMap.colorSpace=THREE.SRGBColorSpace;
+    surfaceMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    const cityGround=new THREE.Mesh(new THREE.PlaneGeometry(TOKYO_BOUNDS.x*2,TOKYO_BOUNDS.z*2),
+      new THREE.MeshStandardMaterial({map:surfaceMap,roughness:.94}));
+    cityGround.rotation.x=-Math.PI/2;cityGround.position.y=roadSurfaceY;scene.add(cityGround);
     // A raised island physically closes the old drive-through tower route.
     disk(52, roadSurfaceY + 0.05, palette.asphalt);
     staticCylinder(38, 38, 0.85, 0, 0.425, 0, palette.stone, 96);
@@ -804,7 +805,7 @@ async function loadRx7Template(){
     const blossomGeometry = new THREE.IcosahedronGeometry(1, 1);
     function cherryTree(x, z, size = 1, baseY = 0) {
       staticCylinder(0.24 * size, 0.42 * size, 4.7 * size, x, baseY + 2.35 * size, z, palette.bark);
-      if (Math.hypot(x, z) < boundaryRadius) registerCircleCollider(x, z, 0.42 * size);
+      registerCircleCollider(x, z, 0.42 * size);
       for (let i = 0; i < 3; i++) {
         const canopy = new THREE.Mesh(blossomGeometry, petals[i]);
         canopy.position.set(x + (i - 1) * 1.5 * size, baseY + (5.1 + (i === 1 ? 0.7 : 0)) * size, z + (i % 2 ? 1 : -0.6) * size);
@@ -874,109 +875,43 @@ async function loadRx7Template(){
         }
       }
     }
-    citySummary.parkingLots = [];
-    const parkingSites = [{ x: 150, z: 150, cars: 0 }, { x: -150, z: 210, cars: 5 }, { x: 210, z: -150, cars: 12 }];
-    function parkingLot(site) {
-      const { x, z, cars } = site;
-      staticBox(44, 0.03, 44, x, roadSurfaceY + 0.02, z, palette.asphalt);
-      const parkedPaint = [palette.red, palette.white, palette.stone, palette.dark];
-      for (let row = 0; row < 2; row++) for (let bay = 0; bay < 6; bay++) {
-        const bx = x - 17.5 + bay * 7, bz = z + (row ? 13 : -13);
-        staticBox(0.13, 0.02, 9, bx - 3.4, roadSurfaceY + 0.055, bz, palette.white);
-        staticBox(6.8, 0.02, 0.13, bx, roadSurfaceY + 0.055, bz + (row ? 4.5 : -4.5), palette.white);
-        if ((bay * 5 + row * 7) % 12 >= cars) continue;
-        const body = staticBox(3.3, 1.1, 6.4, bx, 1.1, bz, parkedPaint[bay % 4]); registerMeshBoxCollider(body);
-        staticBox(2.8, 1, 3.2, bx, 2, bz, palette.dark);
-        for (const side of [-1, 1]) for (const end of [-1, 1]) staticBox(0.4, 1, 1.1, bx + side * 1.65, 0.85, bz + end * 2, palette.dark);
+    citySummary.parkingLots=[];
+    const facadeStyles=Array.from({length:5},(_,i)=>facadeMaterial(i,i===0,false));
+    // Parcels are hand placed. Clearance checks keep every facade off the road.
+    for(const [x,z,w,d,h,style] of TOKYO_PARCELS) {
+      if(!parcelClear(x,z,w,d) || Math.hypot(x,z)<110)continue;
+      const building=staticBox(w,h,d,x,roadSurfaceY+h/2,z,facadeStyles[style]);
+      registerMeshBoxCollider(building);visibility.addBlocker(x,roadSurfaceY,z,w,h,d);
+      citySummary.buildings.push({x,z,w,d,h});
+      staticBox(w+.5,.7,d+.5,x,roadSurfaceY+h+.35,z,palette.dark);
+      staticBox(5,2.4,6,x+2,roadSurfaceY+h+1.6,z-2,palette.stone);
+      const sign=streetSign(shopSigns[style%shopSigns.length],shopSignColors[style%shopSignColors.length]);
+      sign.position.set(x,roadSurfaceY+4.7,z+d/2+.12);scene.add(sign);
+      staticBox(7,3,.12,x,roadSurfaceY+1.5,z+d/2+.08,palette.dark);
+    }
+    for(const [x,z] of [[-700,155],[-330,-155],[190,-480],[700,-480],[-300,530],[200,510]]) {
+      if(!parcelClear(x,z,38,38,8) || citySummary.buildings.some(b=>Math.abs(b.x-x)<b.w/2+21&&Math.abs(b.z-z)<b.d/2+21))continue;
+      const base=staticBox(38,.3,38,x,roadSurfaceY+.15,z,palette.grass);
+      registerMeshBoxCollider(base);citySummary.parks.push({x,z});
+      for(const dx of [-11,11])for(const dz of [-11,11])cherryTree(x+dx,z+dz,.9,roadSurfaceY);
+    }
+    // Perimeter walls are also the physical boundary.
+    for(const [x,z,w,d] of [[-895,0,6,1480],[895,0,6,1480],[0,-735,1790,6],[0,735,1790,6]]) {
+      const wall=staticBox(w,1.8,d,x,roadSurfaceY+.9,z,palette.stone);registerMeshBoxCollider(wall);
+      staticBox(w,.18,d,x,roadSurfaceY+1.9,z,palette.yellow);
+    }
+    staticCylinder(52,52,.4,0,roadSurfaceY+.2,0,palette.grass,64);
+    registerCircleCollider(0,0,52);
+    staticCylinder(18,18,.5,-420,roadSurfaceY+.25,0,palette.grass,48);
+    registerCircleCollider(-420,0,18);
+    // Closed ends have visible bollards at the end of the lane.
+    for(const r of ROAD_PATHS.filter(r=>r.name.includes('cul-de-sac'))) {
+      const end=r.samples.at(-1),prev=r.samples.at(-2),dx=end[0]-prev[0],dz=end[1]-prev[1],len=Math.hypot(dx,dz)||1;
+      for(const side of [-1,0,1]){
+        const x=end[0]-dz/len*side*3,z=end[1]+dx/len*side*3;
+        staticCylinder(.25,.32,1.2,x,roadSurfaceY+.6,z,palette.yellow);
+        registerCircleCollider(x,z,.32);
       }
-      const sign = streetSign('P', '#67e8f9'); sign.scale.setScalar(0.6); sign.position.set(x + 20, 3, z - 22); scene.add(sign);
-      citySummary.parkingLots.push(site);
-    }
-    const blockRanges = [];
-    for (let i = 0; i < streetCenters.length - 1; i++) blockRanges.push({ center: streetCenters[i] + 30 });
-    blockRanges.forEach((xr, ix) => blockRanges.forEach((zr, iz) => {
-      const blockRadius = Math.hypot(xr.center, zr.center);
-      const parkingSite = parkingSites.find(p => p.x === xr.center && p.z === zr.center);
-      if (parkingSite) { parkingLot(parkingSite); return; }
-      if (blockRadius + 30 < 415 && blockRadius > 88 && (ix * 7 + iz * 11) % 23 === 0) { park(xr.center, zr.center, (ix + iz) % 2 === 0); return; }
-      for (const dx of [-11, 11]) for (const dz of [-11, 11]) {
-        const x = xr.center + dx, z = zr.center + dz, radius = Math.hypot(x, z);
-        const rural = radius > 345 || (radius > 255 && cityRandom() < (radius - 255) / 90);
-        const w = rural ? 13 + cityRandom() * 3 : 17 + cityRandom() * 2;
-        const d = rural ? 13 + cityRandom() * 3 : 17 + cityRandom() * 2;
-        if (radius + Math.hypot(w, d) / 2 > outerRoadRadius - gridRoadHalfWidth - 3 || radius < 55 + Math.hypot(w, d) / 2) continue;
-        const h = rural ? 6 + cityRandom() * 6 : radius > 250 ? 18 + cityRandom() * 32 : cityRandom() < 0.18 ? 18 + cityRandom() * 14 : 85 + cityRandom() * 78;
-        const mat = facadeMaterial(Math.floor(cityRandom() * 5), h > 55, rural);
-        const lowerHeight = h > 55 ? h * 0.72 : h;
-        const building = staticBox(w, lowerHeight, d, x, roadSurfaceY + lowerHeight / 2, z, mat); registerMeshBoxCollider(building);
-        visibility.addBlocker(x,roadSurfaceY,z,w,lowerHeight,d);
-        citySummary.buildings.push({ x, z, w, d, h, rural });
-        if (h > 55) staticBox(w * 0.76, h - lowerHeight, d * 0.76, x, roadSurfaceY + lowerHeight + (h - lowerHeight) / 2, z, mat);
-        if (rural) {
-          const roof = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 4), palette.dark);
-          roof.scale.set(w * 0.78, 3.5, d * 0.78); roof.rotation.y = Math.PI / 4; roof.position.set(x, h + 1.7 + roadSurfaceY, z); scene.add(roof);
-          if (cityRandom() < 0.2) cherryTree(x + w / 2 + 1.4, z, 0.6);
-        } else {
-          const sc = h > 55 ? 0.76 : 1;
-          staticBox(w * sc + 0.3, 0.5, d * sc + 0.3, x, h + 0.6, z, palette.dark);
-          staticBox(3, 2, 4, x + 2, h + 1.5, z - 2, palette.stone);
-        }
-        const roadX = streetCenters.reduce((a, v) => Math.abs(v - x) < Math.abs(a - x) ? v : a);
-        const roadZ = streetCenters.reduce((a, v) => Math.abs(v - z) < Math.abs(a - z) ? v : a);
-        const facesX = Math.abs(roadX - x) < Math.abs(roadZ - z), direction = Math.sign(facesX ? roadX - x : roadZ - z);
-        const front = new THREE.Group(); front.position.set(x + (facesX ? direction * (w / 2 + 0.1) : 0), 0, z + (facesX ? 0 : direction * (d / 2 + 0.1))); front.rotation.y = facesX ? direction * Math.PI / 2 : direction > 0 ? 0 : Math.PI; scene.add(front);
-        staticBox(rural ? 1.8 : 8, rural ? 2.8 : 3.3, 0.08, 0, 1.9, 0, palette.dark, front);
-        if (!rural) {
-          const sign = streetSign(shopSigns[Math.floor(cityRandom() * shopSigns.length)], shopSignColors[Math.floor(cityRandom() * shopSignColors.length)]); sign.position.set(0, 5.1, 0.12); front.add(sign);
-          staticBox(10, 0.18, 1, 0, 3.6, 0.5, palette.dark, front);
-          if (h > 55 && cityRandom() > 0.65) { const blade = streetSign('ホテル', '#f472b6', true); blade.position.set(w * 0.35, 12, 0.3); front.add(blade); }
-        }
-      }
-    }));
-    // Small detached homes occupy the curved parcels left beyond the grid lots.
-    for (let i = 0; i < 180; i++) {
-      const a = i / 180 * Math.PI * 2, r = 428, x = Math.cos(a) * r, z = Math.sin(a) * r, w = 9, d = 9, h = 7;
-      if (streetCenters.some(c => Math.abs(x - c) < 12 || Math.abs(z - c) < 12) || citySummary.buildings.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + 2 && Math.abs(b.z - z) < (b.d + d) / 2 + 2)) continue;
-      const house = staticBox(w, h, d, x, roadSurfaceY + h / 2, z, facadeMaterial(i % 5, false, true)); registerMeshBoxCollider(house);
-      visibility.addBlocker(x,roadSurfaceY,z,w,h,d);
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 4), palette.dark); roof.scale.set(7, 3, 7); roof.rotation.y = Math.PI / 4; roof.position.set(x, h + 1.5 + roadSurfaceY, z); scene.add(roof);
-      staticBox(1.7, 2.6, 0.15, x, 1.8, z + d / 2, palette.dark);
-      citySummary.buildings.push({ x, z, w, d, h, rural: true });
-    }
-    // Sakura scenery outside a continuous physical boundary; never a traversable forest.
-    ring(boundaryRadius, boundaryRadius + 1.0, 1.0, palette.stone);
-    solidColliders.push({ type: 'boundary', radius: boundaryRadius });
-    for (let i = 0; i < 240; i++) {
-      const a = i / 240 * Math.PI * 2, x = Math.cos(a) * (boundaryRadius + 0.5), z = Math.sin(a) * (boundaryRadius + 0.5);
-      staticBox(0.28, 2, 0.28, x, 1, z, palette.dark);
-      const rail = staticBox(12.3, 0.18, 0.18, x, 1.6, z, palette.dark); rail.rotation.y = -a - Math.PI / 2;
-      if (i % 20 === 0) { const sign = streetSign('立入禁止', '#facc15'); sign.scale.setScalar(0.6); sign.position.set(x, 2.5, z); sign.rotation.y = Math.atan2(-x, -z); scene.add(sign); }
-    }
-    for (let i = 0; i < 340; i++) {
-      const angle = i / 340 * Math.PI * 2 + cityRandom() * 0.04, radius = worldRadius + 9 + cityRandom() * 90;
-      cherryTree(Math.cos(angle) * radius, Math.sin(angle) * radius, 1.2 + cityRandom() * 1.5);
-    }
-    for (let i = 0; i < 4; i++) {
-      const a = Math.PI / 4 + i * Math.PI / 2, gateRadius = 482;
-      const x = Math.cos(a) * gateRadius, z = Math.sin(a) * gateRadius;
-      const hillRadius = 54, hillCentre = 511;
-      const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), palette.grass); hill.scale.set(hillRadius, 13, hillRadius); hill.position.set(Math.cos(a) * hillCentre, -6, Math.sin(a) * hillCentre); scene.add(hill);
-      const hillHeight = r => Math.max(0, 13 * Math.sqrt(Math.max(0, 1 - ((r - hillCentre) / hillRadius) ** 2)) - 6);
-      // A continuous stone approach starts at the outer pavement, passes behind
-      // the no-entry rail and climbs through the torii into the sakura grove.
-      const pathVertices = [];
-      for (let step = 0; step < 24; step++) {
-        const r0 = 453 + step * 2.8, r1 = r0 + 2.8;
-        const point = (r, side) => { const bend = r > 482 ? Math.sin((r - 482) / 38 * Math.PI) * 5 : 0; return [Math.cos(a) * r - Math.sin(a) * (bend + side * 2.4), Math.max(roadSurfaceY, hillHeight(r)) + 0.09, Math.sin(a) * r + Math.cos(a) * (bend + side * 2.4)]; };
-        const l0 = point(r0, -1), r0p = point(r0, 1), l1 = point(r1, -1), r1p = point(r1, 1);
-        pathVertices.push(...l0, ...l1, ...r0p, ...r0p, ...l1, ...r1p);
-      }
-      const pathGeometry = new THREE.BufferGeometry(); pathGeometry.setAttribute('position', new THREE.Float32BufferAttribute(pathVertices, 3)); pathGeometry.computeVertexNormals(); scene.add(new THREE.Mesh(pathGeometry, new THREE.MeshStandardMaterial({ color: 0x777871, roughness: 1, side: THREE.DoubleSide })));
-      const gate = new THREE.Group(); gate.position.set(x, hillHeight(gateRadius), z); gate.rotation.y = Math.atan2(-x, -z); scene.add(gate);
-      for (const side of [-1, 1]) { staticCylinder(0.45, 0.65, 10, side * 5, 5, 0, palette.red, 10, gate); staticCylinder(0.7, 0.8, 1.5, side * 5, 0.75, 0, palette.stone, 10, gate); }
-      staticBox(14, 0.9, 1.5, 0, 10, 0, palette.dark, gate); staticBox(12, 0.65, 0.9, 0, 8, 0, palette.red, gate); staticBox(0.65, 2, 0.7, 0, 9, 0, palette.red, gate);
-      citySummary.shrines.push({ x, z, angle: a, accessible: false });
-      for (const side of [-1, 1]) cherryTree(x + side * 13, z + 5, 2.4, 2);
     }
     // Tokyo Tower: island visitor building, red lower lattice, alternating upper bands.
     const towerGroup = new THREE.Group(); scene.add(towerGroup);
@@ -1033,21 +968,23 @@ async function loadRx7Template(){
     glowGradient.addColorStop(0, 'rgba(255,211,139,0.12)'); glowGradient.addColorStop(1, 'rgba(255,211,139,0)'); glowContext.fillStyle = glowGradient; glowContext.fillRect(0, 0, 64, 64);
     const lampPoolMaterial = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(lampGlowCanvas), transparent: true, depthWrite: false });
     const lampPoolGeometry = new THREE.PlaneGeometry(8, 8);
-    function addStreetLamp(x, z, faceX, faceZ) {
-      if (Math.hypot(x, z) > outerRoadRadius - 10 || Math.hypot(x, z) < 55) return;
-      staticCylinder(0.10, 0.15, 7.3, x, 3.65, z, palette.dark);
-      const arm = staticBox(0.15, 0.15, 1.2, x + faceX * 0.6, 7.2, z + faceZ * 0.6, palette.dark); arm.rotation.y = Math.atan2(faceX, faceZ);
-      const lamp = new THREE.Mesh(blossomGeometry, palette.warm); lamp.scale.setScalar(0.22); lamp.position.set(x + faceX * 1.2, 7.1, z + faceZ * 1.2); scene.add(lamp);
-      staticCylinder(0.22, 0.28, 0.5, x, 0.25, z, palette.stone);
-      const pool = new THREE.Mesh(lampPoolGeometry, lampPoolMaterial); pool.rotation.x = -Math.PI / 2; pool.position.set(x + faceX * 2, roadSurfaceY + 0.012, z + faceZ * 2); scene.add(pool);
-      registerCircleCollider(x, z, 0.28);
+    function addStreetLamp(x,z,faceX,faceZ) {
+      staticCylinder(.10,.15,7.3,x,3.65,z,palette.dark);
+      const arm=staticBox(.15,.15,1.2,x+faceX*.6,7.2,z+faceZ*.6,palette.dark);
+      arm.rotation.y=Math.atan2(faceX,faceZ);
+      const lamp=new THREE.Mesh(blossomGeometry,palette.warm);
+      lamp.scale.setScalar(.22);lamp.position.set(x+faceX*1.2,7.1,z+faceZ*1.2);scene.add(lamp);
+      staticCylinder(.22,.28,.5,x,.25,z,palette.stone);
+      const pool=new THREE.Mesh(lampPoolGeometry,lampPoolMaterial);
+      pool.rotation.x=-Math.PI/2;pool.position.set(x+faceX*2,roadSurfaceY+.012,z+faceZ*2);scene.add(pool);
+      registerCircleCollider(x,z,.28);
     }
-    streetCenters.forEach(center => {
-      for (let along = -390; along <= 390; along += 60) {
-        addStreetLamp(along, center + gridRoadHalfWidth + 1.4, 0, -1);
-        addStreetLamp(center - gridRoadHalfWidth - 1.4, along, 1, 0);
-      }
-    });
+    for(const r of ROAD_PATHS)for(let i=8;i<r.samples.length-2;i+=9){
+      const p=r.samples[i],next=r.samples[i+1],dx=next[0]-p[0],dz=next[1]-p[1],len=Math.hypot(dx,dz)||1;
+      const nx=-dz/len,nz=dx/len,offset=r.width/2+1.3;
+      const x=p[0]+nx*offset,z=p[1]+nz*offset;
+      if(roadDistance(x,z)>.8)addStreetLamp(x,z,-nx,-nz);
+    }
     // One draw per repeated material/shape, including lamps, houses and sakura.
     function batchStaticWorld() {
       scene.updateMatrixWorld(true);
@@ -1254,8 +1191,10 @@ async function loadRx7Template(){
     const collectibles = [];
     const pickupRingGeometry = new THREE.RingGeometry(nitroPickupRadius - 0.10, nitroPickupRadius, 48);
     pickupRingGeometry.rotateX(-Math.PI / 2);
+    const beaconGeometry=new THREE.CylinderGeometry(.35,1.8,12,16,1,true);
+    const beaconMaterial=new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.10,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
     const collectMats = {
-      boost: new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.45, metalness: 0.15, roughness: 0.22 }),
+      boost: new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 1.15, metalness: 0.15, roughness: 0.22 }),
       cap: new THREE.MeshStandardMaterial({ color: 0xe0f2fe, emissive: 0x93c5fd, emissiveIntensity: 0.28, roughness: 0.28 })
     };
     const bottleTrimMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.78, roughness: 0.28 });
@@ -1322,21 +1261,12 @@ async function loadRx7Template(){
       label.position.set(0, 0.385, 0.226);
       bottle.add(label);
 
-      bottle.scale.setScalar(1.4);
+      bottle.scale.setScalar(4.5);
       return bottle;
     }
 
     // Sparse city refills leave room to drive between pickups.
-    const bottleSpots = [];
-    for (let attempt = 0; attempt < 1600 && bottleSpots.length < 32; attempt++) {
-      const angle = cityRandom() * Math.PI * 2;
-      let x, z;
-      if (cityRandom() < 0.2) { x = Math.cos(angle) * outerRoadRadius; z = Math.sin(angle) * outerRoadRadius; }
-      else { const center = streetCenters[Math.floor(cityRandom() * streetCenters.length)]; const extent = Math.sqrt((outerRoadRadius - 14) ** 2 - center ** 2); const along = (cityRandom() * 2 - 1) * extent; if (cityRandom() < 0.5) { x = center; z = along; } else { x = along; z = center; } }
-      if (!Number.isFinite(x + z) || Math.hypot(x, z) < 65 || bottleSpots.some(p => Math.hypot(p.x - x, p.z - z) < 85)) continue;
-      bottleSpots.push({ x, z, rotation: angle });
-    }
-    bottleSpots.forEach(spot => { spot.map = 'tokyo'; });
+    const bottleSpots=TOKYO_PICKUPS.map(([x,z],i)=>({x,z,rotation:i*.7,map:'tokyo'}));
     const practiceBottleSpots = [];
     for (let x = -392; x <= 392; x += 56) for (let z = -392; z <= 392; z += 56) {
       if (Math.hypot(x,z) > 414) continue;
@@ -1347,7 +1277,7 @@ async function loadRx7Template(){
       practiceBottleSpots.push({x:Math.cos(a)*439,z:Math.sin(a)*439,rotation:a,map:'training'});
     }
     function keepSpacedBottleSpots(spots) {
-      const minSpacingSquared = 140 * 140;
+      const minSpacingSquared = 90 * 90;
       const accepted = [];
       for (const spot of spots) {
         const tooClose = accepted.some(other => other.map === spot.map &&
@@ -1360,7 +1290,7 @@ async function loadRx7Template(){
     let bottleId = 0;
     function addBottle(spot) {
       const mesh = createNitroBottle();
-      mesh.position.set(spot.x, 1.05, spot.z);
+      mesh.position.set(spot.x, roadSurfaceY+.3, spot.z);
       mesh.rotation.y = spot.rotation;
       scene.add(mesh);
 
@@ -1369,13 +1299,14 @@ async function loadRx7Template(){
       }));
       ring.position.set(spot.x, roadSurfaceY + 0.02, spot.z);
       scene.add(ring);
+      const beacon=new THREE.Mesh(beaconGeometry,beaconMaterial);beacon.position.y=6;ring.add(beacon);
       mesh.visible = ring.visible = spot.map === state.selectedMap;
       collectibles.push({
         id: `c_${bottleId++}`,
         type: 'boost',
         map: spot.map,
         mesh,
-        ring,
+        ring, beacon,
         phase: spot.rotation,
         respawnRemaining: 0,
         collected: false
@@ -2180,12 +2111,14 @@ async function loadRx7Template(){
 
     function resetCarToStart() {
       resetCircuitRun();
+      tokyoGate=0;tokyoLap=1;
+      if(state.isGameRunning)chase.setEnabled(chaseSelected&&state.selectedMap==='tokyo');
       const spawn=cityWorlds.get(state.selectedMap)?.spawn;
-      const p = spawn ? new THREE.Vector3(spawn.x,0,spawn.z) : state.selectedMap === "training" ? new THREE.Vector3() : state.selectedMap === "bayside" ? new THREE.Vector3(0,0,-580) : trackCurve.getPointAt(0);
+      const p = state.selectedMap === "tokyo" ? new THREE.Vector3(0,0,-185) : spawn ? new THREE.Vector3(spawn.x,0,spawn.z) : state.selectedMap === "training" ? new THREE.Vector3() : state.selectedMap === "bayside" ? new THREE.Vector3(0,0,-580) : trackCurve.getPointAt(0);
       const tang = trackCurve.getTangentAt(0).normalize();
       carGroup.position.copy(p);
       carGroup.position.y = roadSurfaceY + 0.04 * vehicleScale;
-      carGroup.rotation.set(0, spawn ? spawn.yaw : state.selectedMap === "bayside" ? 0 : Math.atan2(tang.x, tang.z), 0);
+      carGroup.rotation.set(0, spawn ? spawn.yaw : ["bayside","tokyo"].includes(state.selectedMap) ? 0 : Math.atan2(tang.x, tang.z), 0);
       velocity.set(0, 0, 0);
       state.currentSpeed = 0;
       if (state.isGameRunning) {
@@ -2195,6 +2128,93 @@ async function loadRx7Template(){
       }
     }
 
+    // Fixed district checkpoints and pursuit vehicles.
+    let tokyoGate=0, tokyoLap=1, chaseSelected=false;
+    const gateGroup=new THREE.Group();scene.add(gateGroup);
+    const gateGeometry=new THREE.RingGeometry(10,10.5,48);gateGeometry.rotateX(-Math.PI/2);
+    const gateMaterial=new THREE.MeshBasicMaterial({color:0xfbbf24,transparent:true,opacity:.65,depthWrite:false});
+    TOKYO_GATES.forEach(([x,z])=>{
+      const ring=new THREE.Mesh(gateGeometry,gateMaterial);
+      ring.position.set(x,roadSurfaceY+.08,z);gateGroup.add(ring);
+    });
+    function updateTokyoGate(){
+      const [x,z]=TOKYO_GATES[tokyoGate];
+      if(Math.hypot(carGroup.position.x-x,carGroup.position.z-z)<12){
+        tokyoGate=(tokyoGate+1)%TOKYO_GATES.length;
+        if(!tokyoGate)tokyoLap++;
+        showNotification('TOKYO CHECKPOINT '+tokyoGate+'/'+TOKYO_GATES.length);
+      }
+      gateGroup.children.forEach((g,i)=>g.visible=i===tokyoGate);
+    }
+    const policeBox=new THREE.BoxGeometry(1,1,1);
+    const policeWheel=new THREE.CylinderGeometry(.55,.55,.36,12);policeWheel.rotateZ(Math.PI/2);
+    const policeDark=new THREE.MeshStandardMaterial({color:0x16202c,roughness:.65});
+    const policeWhite=new THREE.MeshStandardMaterial({color:0xd9e1e7,roughness:.45});
+    function spawnPolice(role,x,z,yaw){
+      const group=new THREE.Group();
+      const box=(w,h,d,x,y,z,mat)=>{
+        const m=new THREE.Mesh(policeBox,mat);m.scale.set(w,h,d);m.position.set(x,y,z);group.add(m);return m;
+      };
+      box(2.8,.65,6,0,.8,0,policeDark);
+      box(2.74,.65,4.2,0,1.24,-.2,policeWhite);
+      box(2.35,.8,2.4,0,1.88,-.25,policeDark);
+      box(2.4,.15,2.45,0,2.3,-.25,policeWhite);
+      for(const wx of [-1.4,1.4])for(const wz of [-1.9,1.9]){
+        const m=new THREE.Mesh(policeWheel,policeDark);m.position.set(wx,.57,wz);group.add(m);
+      }
+      const red=new THREE.MeshStandardMaterial({color:0xff243b,emissive:0xff1230,emissiveIntensity:2});
+      const blue=new THREE.MeshStandardMaterial({color:0x397dff,emissive:0x145fff,emissiveIntensity:2});
+      box(.9,.26,.46,-.5,2.52,-.25,red);box(.9,.26,.46,.5,2.52,-.25,blue);
+      group.userData.lights=[red,blue];scene.add(group);return group;
+    }
+    let sirenAudio=null;
+    function updateSiren(distance,elapsed){
+      if(!audio.ctx||!audio.masterGain)return;
+      if(!sirenAudio && elapsed>0){
+        const osc=audio.ctx.createOscillator(),gain=audio.ctx.createGain();
+        osc.type='triangle';gain.gain.value=0;osc.connect(gain);gain.connect(audio.masterGain);osc.start();
+        sirenAudio={osc,gain};
+      }
+      if(!sirenAudio)return;
+      const t=audio.ctx.currentTime;
+      sirenAudio.osc.frequency.setTargetAtTime(740+220*Math.sin(elapsed*5),t,.035);
+      sirenAudio.gain.gain.setTargetAtTime(elapsed>0?Math.max(0,1-distance/150)*.035:0,t,.08);
+    }
+    const chase=createChase({
+      canDrive:(x,z,yaw)=>!findCarCollision(x,z,yaw),carOverlap:colliderOverlapsCar,
+      spawnCar:spawnPolice,removeCar:g=>{scene.remove(g);g.userData.lights.forEach(m=>m.dispose());},
+      moveCar:(g,x,z,yaw,t,role)=>{
+        g.position.set(x,roadSurfaceY+.04,z);g.rotation.y=yaw;
+        const flash=Math.sin(t*16+role*2)>0;
+        g.userData.lights[0].emissiveIntensity=flash?3:.18;
+        g.userData.lights[1].emissiveIntensity=flash ? .18 : 3;
+      },siren:updateSiren
+    });
+    function findDrivingCollision(x,z,yaw){
+      return findCarCollision(x,z,yaw) || (state.selectedMap==='tokyo' ? chase.collision(x,z,yaw) : null);
+    }
+    const chaseToggle=document.getElementById('chase-toggle');
+    const chaseOption=document.getElementById('chase-mode');
+    function syncChaseUI(){
+      chaseOption.checked=chaseSelected;
+      chaseToggle.classList.toggle('hidden',state.selectedMap!=='tokyo');
+      chaseToggle.setAttribute('aria-pressed',String(chaseSelected));
+      chaseToggle.textContent='COP CHASE '+(chaseSelected?'ON':'OFF')+' · P';
+      document.getElementById('chase-hud').classList.toggle('hidden',!chaseSelected||state.selectedMap!=='tokyo');
+    }
+    chaseOption.onchange=()=>{
+      chaseSelected=chaseOption.checked;
+      if(chaseSelected&&state.selectedMap!=='tokyo'){
+        document.getElementById('change-map').value='tokyo';
+        document.getElementById('change-map').dispatchEvent(new Event('change'));
+      }
+      syncChaseUI();
+    };
+    chaseToggle.onclick=()=>{
+      if(state.selectedMap!=='tokyo')return;
+      chaseSelected=!chaseSelected;chase.setEnabled(chaseSelected);syncChaseUI();
+      showNotification(chaseSelected?'COP CHASE STARTED':'COP CHASE OFF');
+    };
     // --- Dynamic Physics Engine & Particles ---
     const velocity = new THREE.Vector3();
     const heading = new THREE.Vector3();
@@ -2294,6 +2314,12 @@ async function loadRx7Template(){
     function updateHUD(now, force = false) {
       if (!force && now - hudCache.lastUpdate < 66) return;
       hudCache.lastUpdate = now;
+      if(chaseSelected&&state.selectedMap==='tokyo'){
+        const c=chase.state;
+        document.getElementById('chase-hud').textContent=c.status==='pursuit'?
+          'WANTED '+ '★'.repeat(Math.ceil(c.heat))+(c.bust>0?' · BUST '+Math.round(c.bust/3*100)+'%':''):
+          c.status.toUpperCase();
+      }
       if(state.selectedMap==='circuit'){
         const ms=Math.floor(circuitRun.elapsed*1000);
         document.getElementById('circuit-time').textContent=
@@ -2614,6 +2640,7 @@ async function loadRx7Template(){
     // Home back click
     document.getElementById('home-btn').onclick = () => {
       state.isGameRunning = false;
+      chase.setEnabled(false);
       document.getElementById('mobile-centre').style.visibility = 'hidden';
       document.getElementById('pause-overlay').classList.add('hidden');
       motionRequestId++;
@@ -2697,6 +2724,7 @@ async function loadRx7Template(){
       if (code === 'KeyD' || code === 'ArrowRight') state.keys.KeyD = true;
       if (code === 'Space') state.keys.Space = true;
       if (code === 'ShiftLeft' || code === 'ShiftRight') state.keys.ShiftLeft = true;
+      if (code === 'KeyP' && !e.repeat && state.selectedMap==='tokyo') chaseToggle.click();
       if (code === 'KeyR' && !e.repeat) resetRunPosition();
       if (code === 'KeyC' && !e.repeat) document.getElementById('cam-btn').click();
       if (code === 'KeyM' && !e.repeat) document.getElementById('mute-btn').click();
@@ -2728,6 +2756,7 @@ async function loadRx7Template(){
       clearInputs();
       document.getElementById('pause-overlay').classList.toggle('hidden', !state.isPaused);
       if (state.isPaused) {
+        chase.silence();
         audio.setDrifting(false);
         audio.stopEngine();
         saveRecords();
@@ -2945,11 +2974,13 @@ async function loadRx7Template(){
 
       // Keyboard or Touch mappings combined
       const handbrake = isMobileDevice && tiltState.handbrake;
-      const isFwd = !handbrake && (state.keys.KeyW || (touchState.up && tiltState.valid));
-      const isBwd = state.keys.KeyS || (touchState.down && tiltState.valid);
+      const busted=chase.state.status==='busted';
+      if(busted){state.currentSpeed=0;velocity.set(0,0,0);}
+      const isFwd = !busted && !handbrake && (state.keys.KeyW || (touchState.up && tiltState.valid));
+      const isBwd = !busted && (state.keys.KeyS || (touchState.down && tiltState.valid));
       const isL = state.keys.KeyA;
       const isR = state.keys.KeyD;
-      const wantsTurbo = state.keys.Space || touchState.nitro;
+      const wantsTurbo = !busted && (state.keys.Space || touchState.nitro);
       if (state.infiniteNitro) { state.turboAmount = 100; state.turboLocked = false; }
       if (state.turboLocked && state.turboAmount >= nitroReadyThreshold) state.turboLocked = false;
       const isTurbo = !handbrake && !isBwd && wantsTurbo && !state.turboLocked && state.turboAmount > 0 && (isFwd || state.currentSpeed > 0.05);
@@ -3062,7 +3093,7 @@ async function loadRx7Template(){
         if (findCarCollision(carGroup.position.x, carGroup.position.z, carGroup.rotation.y)) carGroup.rotation.y = previousYaw;
         const motion = slideWallMotion(carGroup.position.x, carGroup.position.z,
           velocity.x, velocity.z, frameScale * drivingDistanceScale, carGroup.rotation.y,
-          findCarCollision, contactNormal);
+          findDrivingCollision, contactNormal);
         nextPos.set(motion.x, carGroup.position.y, motion.z);
         if (motion.crash) {
           triggerCrashReset();
@@ -3081,7 +3112,7 @@ async function loadRx7Template(){
             const targetYaw=Math.atan2(velocity.x*direction,velocity.z*direction);
             const delta=Math.atan2(Math.sin(targetYaw-carGroup.rotation.y),Math.cos(targetYaw-carGroup.rotation.y));
             const candidateYaw=carGroup.rotation.y+delta*smooth(.28);
-            if(!findCarCollision(motion.x,motion.z,candidateYaw)) carGroup.rotation.y=candidateYaw;
+            if(!findDrivingCollision(motion.x,motion.z,candidateYaw)) carGroup.rotation.y=candidateYaw;
           }
           contactActive = true;
           lastContactTime = runTime;
@@ -3110,6 +3141,16 @@ async function loadRx7Template(){
         carGroup.rotation.x=THREE.MathUtils.lerp(carGroup.rotation.x,terrainPitch,smooth(0.28));
         carGroup.rotation.z=THREE.MathUtils.lerp(carGroup.rotation.z,terrainRoll+driftLean,smooth(0.28));
 
+        if(state.selectedMap==='tokyo'){
+          updateTokyoGate();
+          const event=chase.update(dt,{x:carGroup.position.x,z:carGroup.position.z,yaw:carGroup.rotation.y,
+            speed:state.currentSpeed,drifting:isDrifting,hit:!!motion.hit});
+          if(event==='busted'){state.currentSpeed=0;velocity.set(0,0,0);showNotification('BUSTED · RESETTING');}
+          if(event==='restart'){resetCarToStart();chase.setEnabled(true);showNotification('CHASE RESET');}
+          if(event==='escaped')showNotification('POLICE ESCAPED');
+          if(event==='pursuit')showNotification('COP CHASE STARTED');
+        }
+
         // Style zones reward committing to a drift through marked neon strips.
         styleZones.forEach(zone => {
           zone.cooldown = Math.max(0, zone.cooldown - dt);
@@ -3121,18 +3162,18 @@ async function loadRx7Template(){
           if (col.map !== state.selectedMap) return;
           const inView = Math.hypot(carGroup.position.x-col.mesh.position.x,carGroup.position.z-col.mesh.position.z) < (isMobileDevice ? 170 : 230);
           col.mesh.visible = inView && !col.collected;
-          col.ring.visible = inView;
+          col.ring.visible = inView; col.beacon.visible=!col.collected;
           if (col.collected) {
             col.respawnRemaining = Math.max(0, col.respawnRemaining - dt);
             const respawnSeconds=(col.map==='training'?30000:nitroBottleRespawnMs)/1000;
             col.ring.material.opacity = 0.05 + 0.15 * (1 - col.respawnRemaining / respawnSeconds);
             if (col.respawnRemaining > 0) return;
             col.collected = false;
-            col.mesh.visible = inView;
+            col.mesh.visible = inView; col.beacon.visible=true;
           }
           if (!inView) return;
           col.mesh.rotation.y += dt * 1.15;
-          col.mesh.position.y = 1.05 + Math.sin(runTime * 2.4 + col.phase) * 0.3;
+          col.mesh.position.y = roadSurfaceY+.3 + Math.sin(runTime * 2.4 + col.phase) * .35;
           col.ring.material.opacity = 0.28 + Math.sin(runTime * 2.4 + col.phase) * 0.08;
           const dx = carGroup.position.x - col.mesh.position.x;
           const dz = carGroup.position.z - col.mesh.position.z;
@@ -3292,13 +3333,15 @@ async function loadRx7Template(){
     const miniBase = document.createElement('canvas'); miniBase.width = miniBase.height = 320;
     const baseMap = miniBase.getContext('2d');
     baseMap.fillStyle = '#0a101b'; baseMap.fillRect(0, 0, 320, 320);
-    baseMap.save(); baseMap.translate(160, 160); baseMap.scale(0.31, 0.31);
-    baseMap.drawImage(surfaceCanvas, -worldRadius, -worldRadius, worldRadius * 2, worldRadius * 2);
-    baseMap.fillStyle = '#b8c2cc';
-    citySummary.buildings.forEach(b => baseMap.fillRect(b.x - b.w / 2, b.z - b.d / 2, b.w, b.d));
-    baseMap.fillStyle = '#446d52'; citySummary.parks.forEach(p => baseMap.fillRect(p.x - 21, p.z - 21, 42, 42));
-    baseMap.fillStyle = '#111923'; citySummary.parkingLots.forEach(p => baseMap.fillRect(p.x - 22, p.z - 22, 44, 44));
-    baseMap.fillStyle = '#f08062'; baseMap.beginPath(); baseMap.arc(0, 0, 16, 0, Math.PI * 2); baseMap.fill(); baseMap.restore();
+    const tokyoMapScale=160/TOKYO_BOUNDS.x;
+    baseMap.save();baseMap.translate(160,160);baseMap.scale(tokyoMapScale,tokyoMapScale);
+    baseMap.drawImage(surfaceCanvas,-TOKYO_BOUNDS.x,-TOKYO_BOUNDS.z,TOKYO_BOUNDS.x*2,TOKYO_BOUNDS.z*2);
+    baseMap.fillStyle='#b8c2cc';
+    citySummary.buildings.forEach(b=>baseMap.fillRect(b.x-b.w/2,b.z-b.d/2,b.w,b.d));
+    baseMap.fillStyle='#446d52';
+    citySummary.parks.forEach(p=>baseMap.fillRect(p.x-19,p.z-19,38,38));
+    baseMap.beginPath();baseMap.arc(0,0,52,0,Math.PI*2);baseMap.fill();
+    baseMap.beginPath();baseMap.arc(-420,0,18,0,Math.PI*2);baseMap.fill();baseMap.restore();
     const bayMini=document.createElement('canvas');bayMini.width=bayMini.height=320;
     const bm=bayMini.getContext('2d');bm.fillStyle='#264b62';bm.fillRect(0,0,320,320);bm.drawImage(bayside.surfaceCanvas,0,0,320,320);
     bm.save();bm.translate(160,160);bm.scale(320/1520,320/1520);bm.fillStyle='#cad2d5';bayside.buildings.forEach(b=>bm.fillRect(b.x-b.w/2,b.z-b.d/2,b.w,b.d));bm.restore();
@@ -3308,7 +3351,7 @@ async function loadRx7Template(){
       const district=cityWorlds.get(state.selectedMap);
       lastMinimapFrame = now; mini.clearRect(0, 0, 320, 320); if (district) mini.drawImage(district.mini,0,0); else if (state.selectedMap === "bayside") mini.drawImage(bayMini,0,0); else if (state.selectedMap === "tokyo") mini.drawImage(miniBase, 0, 0); else { mini.fillStyle = "#ddd9cd"; mini.fillRect(0, 0, 320, 320); mini.beginPath(); mini.arc(160, 160, 439 * 0.31, 0, Math.PI * 2); mini.strokeStyle = "#35383a"; mini.lineWidth = 22 * 0.31; mini.stroke(); }
       mini.fillStyle = '#ffffff'; mini.font = 'bold 22px sans-serif'; mini.textAlign = 'center'; mini.fillText('N', 160, 23);
-      const mapScale=district ? 160/district.radius : state.selectedMap === "bayside" ? 320/1520 : .31;
+      const mapScale=district ? 160/district.radius : state.selectedMap === "bayside" ? 320/1520 : state.selectedMap === "tokyo" ? tokyoMapScale : .31;
       mini.save(); mini.translate(160 + carGroup.position.x * mapScale, 160 + carGroup.position.z * mapScale); mini.rotate(-carGroup.rotation.y);
       mini.beginPath(); mini.moveTo(0, 10); mini.lineTo(-7, -7); mini.lineTo(0, -3); mini.lineTo(7, -7); mini.closePath(); mini.fillStyle = '#67e8f9'; mini.strokeStyle = '#000'; mini.lineWidth = 2; mini.fill(); mini.stroke(); mini.restore();
     }
@@ -3317,6 +3360,9 @@ async function loadRx7Template(){
       const city=state.selectedMap==='tokyo',training=state.selectedMap==='training';
       document.getElementById('circuit-hud').classList.toggle('hidden',state.selectedMap!=='circuit');
       tokyoMeshes.forEach(mesh=>{mesh.visible=city});
+      gateGroup.visible=city;
+      if(!city){chaseSelected=false;chase.setEnabled(false);}
+      syncChaseUI();
       trainingGround.visible=trainingEdge.visible=practiceScenery.visible=training;
       bayside.group.visible=state.selectedMap==='bayside';
       for(const [id,world] of cityWorlds) world.group.visible=state.selectedMap===id;

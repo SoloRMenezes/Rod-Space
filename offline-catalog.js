@@ -14999,13 +14999,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 23895,
-        "sha256": "7373187d50848ea8ddf236daa908d713e1f85a7a6f00f547a5a8ce4a208cc58c"
+        "bytes": 24458,
+        "sha256": "6d440a0b9ac23dd6765dc03ab5b2b0db7b6bd6d9604dd62cb6c3a630526523a4"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 172327,
-        "sha256": "adb0012ae42f10729467b0b3f5ebca85a166ebfc6decb3fdcdedacaab68a587f"
+        "bytes": 170954,
+        "sha256": "aa126c7593d0453d590d6af2931cf7fb0bd048dc3a28762b60d8454224b9d84b"
       },
       {
         "path": "assets/atomic-circuit/curve.glb",
@@ -15363,6 +15363,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "4b15306b6011e16c478fa780ad2b35aa5eaa45242c266f99e2e828bfffc04f7a"
       },
       {
+        "path": "tokyo-chase.js",
+        "bytes": 6678,
+        "sha256": "422ade4358767852e420a2301550699107b85f8456198cf507a2a63bf8daf3d3"
+      },
+      {
         "path": "tokyo-city-credits.md",
         "bytes": 437,
         "sha256": "11b29ade1ff744fc8f0cfafcb1470484116cd7c0cca8fc202216e491b551d9af"
@@ -15378,6 +15383,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "a12e4db33c44616d76f9e4535b152c5608f1eddcb00cf8f69bea2a61e21eee30"
       },
       {
+        "path": "tokyo-district.js",
+        "bytes": 6356,
+        "sha256": "c534a98cc317e54f58c76593de38b9f27487648f4be9c993045ec61b30ce4563"
+      },
+      {
         "path": "tokyo-driving.js",
         "bytes": 4763,
         "sha256": "a7cdb32b5660640fbc3858b30468eb2b8d0777d13715111ed70390ad069b2ae4"
@@ -15388,8 +15398,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "282ba535c8c248c13a6f62376eabe5aa362fa59210d51bf99f9e73746708e35c"
       }
     ],
-    "bytes": 48288043,
-    "version": "200e6bf34f6250aa"
+    "bytes": 48300267,
+    "version": "cb22f928b5c6a071"
   },
   "web_weavers": {
     "name": "Web Weavers",
