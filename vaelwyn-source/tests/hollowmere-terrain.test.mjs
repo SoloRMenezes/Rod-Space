@@ -24,7 +24,7 @@ test('native terrain kit files ship with the game',()=>{
 test('saved village transforms and resident routes leave building footprints clear',async()=>{
   const {hollowmereHomes}=await import('../src/hollowmere-village.js');
   const {fitVillageRoutes}=await import('../src/village-npcs.js');
-  assert.equal(hollowmereHomes.length,18);
+  assert.equal(hollowmereHomes.length,19);
   const routes=fitVillageRoutes();
   assert.equal(routes.length,15);
   for(const {at,to} of routes)for(let i=0;i<=10;i++) {

@@ -22,6 +22,10 @@ Object.assign(dungeonWeapons,{
 for(const [id,item] of Object.entries(treasuryGear)){
  if(item.damage)dungeonWeapons[id]=item;
 }
+// Keep item damage in a narrow band. Higher damage trades off against recovery.
+for(const item of Object.values(dungeonWeapons)){
+  item.damage=Math.max(20,Math.min(35,Math.round(20+(item.damage-26)*.75)));
+}
 const loader=new GLTFLoader(),models=new Map(),thumbs=new Map();
 // Four free tool exports reference a missing second image. Reuse their
 // embedded atlas instead of letting GLTFLoader abort the entire boot.

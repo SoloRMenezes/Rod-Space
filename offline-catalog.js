@@ -16345,6 +16345,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "2903aad79a3871e69814ff61fff820f33d23e9f5e18cc1d1298fe36c4d20cffb"
       },
       {
+        "path": "vaelwyn-mini/assets/appearance-yhNevXjK.js",
+        "bytes": 632281,
+        "sha256": "86d94052c9d937d127f557540c794c51e5fd8da96a05ef1605d45bc6eba3e104"
+      },
+      {
         "path": "vaelwyn-mini/assets/characters/Adventurers-2-LICENSE.txt",
         "bytes": 1491,
         "sha256": "d6b021d573c91e31d6f4effdd634f8adf4950148740ea2667977a959750ab11d"
@@ -16675,6 +16680,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "519c8a00db2fa1d45f58e6f5ce7232aa75546d1b37900559be252681cc1f4ac8"
       },
       {
+        "path": "vaelwyn-mini/assets/game-BpDnNmbJ.js",
+        "bytes": 655367,
+        "sha256": "819f0d2e2013fda0b237f40583a2d344007414d9f90c8521094cbfa4095eb6d8"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-BsMWDBxa.css",
         "bytes": 73715,
         "sha256": "3335eb173be4e49b68f62c73040f98b20cd0ce216e36639344477e5e3e72199f"
@@ -16878,6 +16888,11 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/game-DuJ9LwWb.js",
         "bytes": 314667,
         "sha256": "626f2c3841eb5d8ab0959428e06a6e12a01fc15c6b0f3c137f27c0d1d54fab32"
+      },
+      {
+        "path": "vaelwyn-mini/assets/game-Dx38immJ.css",
+        "bytes": 75923,
+        "sha256": "e1aad5bb7d6dcb2bd641fb9c9343f02c48517aadf2aadd9925a9573db25b8da6"
       },
       {
         "path": "vaelwyn-mini/assets/game-E0huu29A.js",
@@ -18111,8 +18126,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "vaelwyn-mini/index.html",
-        "bytes": 19962,
-        "sha256": "f9e871f9993e2f2fbbdca99b8bf28f658a56b51927054b26a1db9e4e7545621a"
+        "bytes": 20082,
+        "sha256": "7a82073910093bec3956a2807d0a4220e086099977b51f767e81026bc926d655"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/README.md",
@@ -25105,7 +25120,7 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 186864839,
-    "version": "fed8bbbd0ac8a3de"
+    "bytes": 188228530,
+    "version": "8c53e22b9439886d"
   }
 };

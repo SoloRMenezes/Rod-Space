@@ -13,7 +13,8 @@ const doors={
  church:{center:[0,.0175],height:1.645,door:[0,.16,.56],exit:[0,.73]},
  mill:{center:[.004986,.029321],height:1.3792,door:[0,.16,.415],exit:[0,.54]}
 };
-const names={tavern:'Hollowmere Tavern',market:'Hollowmere Market',church:'Hollowmere Chapel',mill:'Hollowmere Mill'};
+doors.forge=doors.homeB;
+const names={forge:'Hollowmere Smithy',tavern:'Hollowmere Tavern',market:'Hollowmere Market',church:'Hollowmere Chapel',mill:'Hollowmere Mill'};
 const round=n=>Math.round(n*10000)/10000;
 function houseEntrance(h,i,frontier=false){
  const d=doors[h.key],scale=h.height/d.height,c=Math.cos(h.rotation),s=Math.sin(h.rotation),base=hollowmereHeight(h.x,h.z);

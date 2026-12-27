@@ -1169,3 +1169,14 @@ button.map-wrap{padding:0;pointer-events:auto;cursor:pointer;z-index:3;display:b
 #bow-charge{position:absolute;left:50%;top:calc(50% + 24px);transform:translateX(-50%);width:112px;text-align:center;font-size:11px;color:#ffe4a5;letter-spacing:.08em}
 #bow-charge i{display:block;height:5px;margin-top:5px;border:1px solid #e6cc91;border-radius:4px;background:linear-gradient(to right,#e9bd67 var(--charge,0%),#24342b var(--charge,0%))}
 #bow-charge.full{color:#fff3c9;filter:drop-shadow(0 0 5px #f6b950)}
+
+/* The hotbar is usable with mouse, touch and number keys. */
+#hud #hotbar{pointer-events:auto}
+#inventory .relic-space .item-slot{width:var(--inv-slot);height:var(--inv-slot)}
+#inventory #inventory-hotbar{grid-template-columns:repeat(5,var(--inv-slot))}
+
+#villager-trade:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+#trade-offer{max-width:100%;padding:7px;background:#20372d;color:#f5efdc;border:1px solid #a68e60;border-radius:4px}
+#trade-status{font-size:12px}
+
+.relic-placeholder{color:#b6a87999;font-size:1.6em}

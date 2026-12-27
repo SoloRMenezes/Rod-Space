@@ -1,5 +1,6 @@
 import {animationStep} from './actor-animation-budget.js';
-import {weaponProfile,createWeaponAction,attackDuration,weaponHits,bowCharge} from './weapon-combat.js';
+import {tradeOffers,sellOffer} from './village-trade.js';
+import {weaponProfile,createWeaponAction,attackDuration,weaponHits,bowCharge,rangedCooldown} from './weapon-combat.js';
 import {fitSupportHand} from './weapon-grip.js';
 import {createWeaponVfx} from './weapon-vfx.js';
 import {bossKitFor,bossAttackAt,bossHits,makeBossWarning,clearBossWarning} from './boss-attacks.js';
@@ -541,8 +542,9 @@ function talkToVillager() {
   talkingNpc=npc;keys.clear();touchControls.reset();releaseMouse();
   $('villager-name').textContent=npc.def.name;
   $('villager-role').textContent=npc.def.role;
-  $('villager-trade').hidden=!['merchant','trader','bracken-merchant'].includes(npc.def.id);
-  $('villager-trade').textContent='Trade 4 stone + 3 timber for a lockpick';
+  $('villager-trade').hidden=!tradeOffers(npc.def.id).length;
+  $('trade-status').textContent='';
+  renderTradeOffers();
   villagerText=nextVillagerLine(npc);
   villagerShown=0;$('villager-line').textContent='';
   $('villager-close').classList.remove('ready');
@@ -568,16 +570,25 @@ function advanceVillager(){
   if(villagerShown<villagerText.length)finishVillagerText();
   else $('villager-dialog').close();
 }
-$('villager-trade').onclick=()=>{
- if(!talkingNpc||!['merchant','trader','bracken-merchant'].includes(talkingNpc.def.id))return;
- const traded=inventory.tradeLockpick();
- $('villager-trade').textContent=traded?'Lockpick received. Trade again':'Need 4 stone, 3 timber and inventory space.';
- toast(traded?'Traded for a lockpick.':'Need 4 stone, 3 timber and inventory space.');
- save(true);
+let currentOffers=[];
+function renderTradeOffers(){
+ const select=$('trade-offer'),previous=select.value;
+ const offers=tradeOffers(talkingNpc?.def.id);
+ const ids=new Set([...inventory.state.hot,...inventory.state.bag].filter(Boolean).map(s=>s.id));
+ for(const id of ids){const sale=sellOffer(id);if(sale&&talkingNpc?.def.id==='smith')offers.push(sale);}
+ currentOffers=offers;
+ select.replaceChildren(...offers.map((offer,i)=>new Option(offer.label,String(i))));
+ if(offers[Number(previous)])select.value=previous;
+}
+$('trade-confirm').onclick=()=>{
+ const offer=currentOffers[Number($('trade-offer').value)];if(!offer)return;
+ const ok=inventory.exchange(offer.cost,offer.reward);
+ $('trade-status').textContent=ok?'Trade complete.':'Not enough items or inventory space.';
+ if(ok){renderTradeOffers();save(true);}
 };
 $('villager-close').onclick=advanceVillager;
 $('villager-dialog').addEventListener('keydown',e=>{
-  if(e.target===$('villager-trade')&&e.code!=='KeyE')return;
+  if(e.target.closest('#villager-trade')&&e.code!=='KeyE')return;
   if(['Space','Enter','KeyE'].includes(e.code)){
     e.preventDefault();e.stopPropagation();if(!e.repeat)advanceVillager();
   }
@@ -951,11 +962,11 @@ function dropItem(stack,x=position.x-Math.sin(yaw)*1.5,z=position.z-Math.cos(yaw
 }
 function applyEquipment(root) {
   if(!root)return;
-  const model=inventory.state.selected===-1?dungeonWeapons[inventory.state.combat?.id]?.model||'':'';
+  const model=currentWeapon()?.model||'';
   if(root===playerActor?.root && weaponPoseId!==model){cancelWeaponAction();weaponPoseId=model;}
   setHeldModel(root,model);
   const shield=treasuryGear[inventory.state.gear.offhand?.id];
-  const twoHand=!!weaponProfile(dungeonWeapons[inventory.state.combat?.id]).twoHand;
+  const twoHand=!!weaponProfile(currentWeapon()).twoHand;
   setHeldModel(root,root===playerActor?.root&&!twoHand&&shield?.kind==='shield'?shield.model:'','offhand');
   root.traverse(o=>{
     if(o.userData.cosmeticHidden){o.visible=false;return;}
@@ -1843,12 +1854,7 @@ document.addEventListener('keydown',e=>{
   const spell=equippedSpellKeys(equippedSpells)[e.code];
   if(spell && castSpell(spell))castHeldKey=e.code;
   if(e.code==='KeyF')setZoom(firstPerson?lastThirdZoom:0);
-  if(/^Digit[1-9]$/.test(e.code)) {
-    const digit=Number(e.code.slice(5));
-    if(digit===1 && selectedSpell)selectSpell(selectedSpell);
-    inventory.select(digit===1?-1:digit-2);
-    if(digit===1)attackTarget();
-  }
+  if(/^Digit[1-5]$/.test(e.code))activateHotbar(Number(e.code.slice(5))-1);
 });
 function triggerDash() {
   if(!playing || paused || inventory.open || grimoire.open || admin.open || admin.flight || deathTime!==null || dashCooldown>0)return;
@@ -1934,8 +1940,8 @@ function interactWorld() {
   if(!interactCell()&&!talkToVillager())searchCampCache();
 }
 $('cell-prompt').addEventListener('click',()=>interactWorld());
-function currentWeapon(){return dungeonWeapons[inventory.state.combat?.id];}
-function aimWeapon(center=false){
+function currentWeapon(){return dungeonWeapons[inventory.state.hot[inventory.state.selected]?.id];}
+function aimWeapon(center=true){
   camera.updateMatrixWorld();
   aimRay.setFromCamera(center||mouseLocked||touchControls.aimLocked?new THREE.Vector2(0,0):cursorAim,camera);
   const d=aimRay.ray.direction;
@@ -1955,7 +1961,7 @@ function updateBowHud(){
   }
 }
 function beginBow(pointer){
-  if(!canWorldAction()||selectedSpell||inventory.state.selected!==-1||currentWeapon()?.attack!=='bow'||
+  if(!canWorldAction()||selectedSpell||currentWeapon()?.attack!=='bow'||
     attackCooldown>0||dashTime>0||bowHold||weaponAction.current)return false;
   bowHold={pointer,start:performance.now(),yaw:aimWeapon().yaw};bowRelease=0;
   if(playerActor)playerActor.name=null;
@@ -1966,9 +1972,9 @@ function releaseBow(pointer,cancel=false){
   const charge=bowCharge((performance.now()-bowHold.start)/1000);
   bowHold=null;updateBowHud();
   if(cancel||!canWorldAction()||currentWeapon()?.attack!=='bow')return true;
-  const weapon=currentWeapon(),aim=aimWeapon(typeof pointer==='number'&&touchControls.enabled);
+  const weapon=currentWeapon(),aim=aimWeapon();
   spellEffects.weaponShot('bow',position,aim.direction,weapon.damage,charge);
-  attackCooldown=.55;bowRelease=.38;
+  attackCooldown=rangedCooldown(weapon.damage);bowRelease=.38;
   return true;
 }
 function resolveWeaponImpact(a){
@@ -1999,7 +2005,7 @@ function resolveWeaponImpact(a){
   return hits.length>0;
 }
 function attackTarget() {
-  if(!canWorldAction()||inventory.state.selected!==-1||attackCooldown>0||bowHold||dashTime>0)return;
+  if(!canWorldAction()||attackCooldown>0||bowHold||dashTime>0)return;
   const weapon=currentWeapon(),profile=weaponProfile(weapon),aim=aimWeapon();
   if(weapon?.attack==='bow'){
     // Keyboard and hotbar activation use a quick draw. Pointer input holds to charge.
@@ -2007,7 +2013,7 @@ function attackTarget() {
     return;
   }
   if(weapon?.attack==='staff'){
-    attackCooldown=.85;attackTime=.38;
+    attackCooldown=rangedCooldown(weapon.damage);attackTime=.38;
     spellEffects.weaponShot('staff',position,aim.direction,weapon.damage);return;
   }
   const old=weaponAction.current;
@@ -2364,14 +2370,23 @@ const touchControls=createTouchControls(action=>{
   if(action==='pause')pause();
 },settings.touchLayout);
 $('setting-touch-layout').addEventListener('change',()=>touchControls.setLayout(settings.touchLayout));
+function activateHotbar(index){
+  if(!canWorldAction()||index<0||index>=5)return;
+  if(selectedSpell)selectSpell(selectedSpell);
+  if(inventory.state.selected!==index){cancelWeaponAction();inventory.select(index);}
+  const stack=inventory.state.hot[index];
+  if(stack?.id==='herb'){
+    if(health>=maxPlayerHealth()){toast('Health is already full.');return;}
+    health=Math.min(maxPlayerHealth(),health+20);
+    if(--stack.count===0)inventory.set('hot:'+index,null);
+    inventory.changed();spellBurst(position,0x8fffa8);return;
+  }
+  if(stack&&!dungeonWeapons[stack.id]){toast('This item has no direct use.');return;}
+  attackTarget();
+}
 document.getElementById('hotbar').addEventListener('click',e=>{
-  if(!touchControls.enabled)return;
-  const button=e.target.closest('.item-slot');
-  if(!button)return;
-  const index=[...button.parentElement.children].indexOf(button);
-  if(index===0 && selectedSpell)selectSpell(selectedSpell);
-  if(index>=0)inventory.select(index-1);
-  if(index===0)attackTarget();
+  const button=e.target.closest('.item-slot');if(!button)return;
+  activateHotbar([...button.parentElement.children].indexOf(button));
 });
 frame();
 // Let the loading screen paint before world construction starts.

@@ -4,7 +4,7 @@ import {hollowmereHomes} from './hollowmere-village.js';
 
 // Short routes stay outside the village buildings and their entrances.
 export const villagers=[
-  {id:'smith',model:'Engineer',name:'Bram',role:'Blacksmith',at:[-13,1],to:[-13,3],facing:1.2,
+  {id:'smith',model:'Engineer',name:'Bram',role:'Blacksmith',at:[-29,-4.5],to:[-27,-4.5],facing:1.2,
     lines:['Good steel takes patience. How goes your journey?',
       'The forge is warm today. A fine day to work the bellows.',
       'Keep your gear dry out there. Safe travels, friend.']},

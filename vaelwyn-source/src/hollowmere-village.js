@@ -93,3 +93,6 @@ hollowmereHomes.push(...[
   ['homeA',-5.714,29.286,5.7,1.5708],
   ['homeB',15.714,25.714,5.9,2.3562]
 ].map(([key,x,z,height,rotation])=>({key,x,z,height,rotation,radius:3.12})));
+
+// Bram's smithy faces the road, clear of the existing houses.
+hollowmereHomes.push({key:'forge',x:-31,z:-8,height:6.4,rotation:.5790742693677305,radius:3.4});

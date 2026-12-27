@@ -106,7 +106,7 @@ export async function makeWorld(scene) {
 
   const loader=new GLTFLoader();
   const names={
-    homeA:'building_home_A_yellow', homeB:'building_home_B_yellow',
+    homeA:'building_home_A_yellow', homeB:'building_home_B_yellow', forge:'building_home_B_yellow',
     tavern:'building_tavern_yellow', market:'building_market_yellow',
     mill:'building_windmill_yellow', well:'building_well_yellow',
     church:'building_church_yellow'
@@ -195,6 +195,14 @@ export async function makeWorld(scene) {
   }
   const campClear=(x,z)=>Math.hypot(x-goblinCamp.x,z-goblinCamp.z)<goblinCamp.radius;
   hollowmereHomes.forEach(h=>place(h.key,h.x,h.z,h.height,h.rotation));
+  const anvilAsset=await loader.loadAsync(import.meta.env.BASE_URL+'assets/kaykit-rpg-tools/anvil.glb');
+  const anvil=anvilAsset.scene,anvilBounds=new THREE.Box3().setFromObject(anvil);
+  const anvilSize=anvilBounds.getSize(new THREE.Vector3()),anvilCenter=anvilBounds.getCenter(new THREE.Vector3());
+  const anvilRoot=new THREE.Group(),anvilModel=anvil.clone(true);
+  anvilModel.position.set(-anvilCenter.x,-anvilBounds.min.y,-anvilCenter.z);
+  anvilRoot.add(anvilModel);anvilRoot.scale.setScalar(1.05/Math.max(anvilSize.y,.01));
+  anvilRoot.position.set(-27.8,surfaceHeight(-27.8,-10.1),-10.1);group.add(anvilRoot);
+
   frontierHomes.forEach(h=>place(h.key,h.x,h.z,h.height,h.rotation));
   // The existing KayKit knight becomes the village's stone memorial.
   const knight=await loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Knight.glb');

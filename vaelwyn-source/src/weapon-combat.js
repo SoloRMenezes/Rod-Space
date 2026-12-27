@@ -16,7 +16,7 @@ const profiles={
  bow:{kind:'bow',size:1.7,twoHand:true},staff:{kind:'staff',size:1.9,twoHand:true},
  wand:{kind:'wand',size:.7},shield:{kind:'shield',size:1}
 };
-export function weaponProfile(weapon){
+function baseWeaponProfile(weapon){
  let kind=weapon?.kind||weapon?.model?.split('_')[0]||'unarmed';
  if(kind==='fist')kind='fistweapon';
  if(weapon?.model==='sword_C')kind='katana';
@@ -27,6 +27,17 @@ export function weaponProfile(weapon){
   combo:[cut(two+'Chop',.42,.15,.52,2.8,.85,1.3,.55,.09,.11),cut(two+'Slice',.36,.16,.46,2.9,1.3,1.1,.45,.08,.1)]};
  return base;
 }
+const profileCache=new WeakMap();
+export function weaponProfile(weapon){
+ if(!weapon)return profiles.unarmed;
+ if(profileCache.has(weapon))return profileCache.get(weapon);
+ const base=baseWeaponProfile(weapon);
+ const result=base.combo?{...base,combo:base.combo.map(a=>({...a,
+  recovery:Math.max(.1,a.recovery+((weapon.damage??27)-27)*.025)
+ }))}:base;
+ profileCache.set(weapon,result);return result;
+}
+export const rangedCooldown=damage=>.55+Math.max(0,damage-20)*.025;
 export const attackDuration=a=>a.wind+a.active+a.recovery;
 export const bowCharge=seconds=>Math.max(0,Math.min(1,seconds/1.15));
 export function arrowStats(charge,damage){

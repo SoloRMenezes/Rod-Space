@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#172d28" />
   <title>Vaelwyn Mini</title>
-  <script type="module" crossorigin src="./assets/game-Cof8TT_f.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/appearance-RP7dWaJU.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-0vETjkub.css">
+  <script type="module" crossorigin src="./assets/game-BpDnNmbJ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/appearance-yhNevXjK.js">
+  <link rel="stylesheet" crossorigin href="./assets/game-Dx38immJ.css">
 </head>
 <body>
   <section id="asset-loading" aria-label="Game loading">
@@ -95,7 +95,11 @@
     </div>
     <dialog id="villager-dialog" aria-labelledby="villager-name">
       <div class="villager-nameplate"><h2 id="villager-name"></h2><small id="villager-role"></small></div>
-      <button id="villager-trade" type="button" hidden>Trade 4 stone + 3 timber for a lockpick</button>
+      <div id="villager-trade" hidden>
+        <select id="trade-offer" aria-label="Trade offer"></select>
+        <button id="trade-confirm" type="button">Trade</button>
+        <span id="trade-status" role="status"></span>
+      </div>
       <button id="villager-close" type="button" aria-label="Continue dialogue"><span id="villager-line"></span><span class="villager-next" aria-hidden="true">▾</span></button>
     </dialog>
     <section id="inventory" hidden aria-label="Inventory" data-i18n-aria="Inventory" role="dialog" aria-modal="true">
@@ -116,7 +120,7 @@
           <div class="storage-panel">
             <div class="inventory-tools">
               <div class="crafting" role="img" aria-label="Crafting slots"><div class="craft-grid"><i></i><i></i><i></i><i></i></div></div>
-              <div class="relic-space" role="img" aria-label="Relic slots"><i>◇</i><i>◇</i></div>
+              <div id="relic-slots" class="relic-space" aria-label="Relic slots"></div>
               <button id="close-inventory" type="button" aria-label="Close inventory" title="Close inventory">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
               </button>

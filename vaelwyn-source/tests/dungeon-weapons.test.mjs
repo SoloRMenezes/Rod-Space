@@ -10,7 +10,7 @@ test('dungeon weapons use real KayKit models and have increasing endgame power',
  for(const id of weaponIds){
   const w=dungeonWeapons[id];
   assert.ok(existsSync(new URL('../public/assets/kaykit-gear/'+w.model+'.gltf',import.meta.url)));
-  assert.equal(itemInfo(id).slot,'combat');assert.ok(w.damage>20);
+  assert.equal(itemInfo(id).slot,'combat');assert.ok(w.damage>=20&&w.damage<=35);
  }
  assert.equal(dungeonWeapons.vaultBlade.damage,Math.max(...weaponIds.map(id=>dungeonWeapons[id].damage)));
 });
@@ -28,8 +28,8 @@ test('treasure rooms offer weapons and never boots',()=>{
  }
  assert.ok(count>0);
 });
-test('main hand accepts weapons and rejects boots',()=>{
+test('hotbar accepts both equipment and materials',()=>{
  const inv=Object.create(Inventory.prototype);
- assert.equal(inv.accepts('combat:0',{id:'vaultBlade',count:1}),true);
- assert.equal(inv.accepts('combat:0',{id:'scoutBoots',count:1}),false);
+ for(const id of ['vaultBlade','scoutBoots','stone'])
+  assert.equal(inv.accepts('hot:0',{id,count:1}),true);
 });
