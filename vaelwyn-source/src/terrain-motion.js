@@ -39,6 +39,13 @@ export function moveAcrossSurfaces({x,z,y,grounded},dx,dz,canMove,ground,objects
     if(snap){y=surface;}
     else if(surface<y-.02)supported=false;
   }
-  for(let i=0;i<count;i++){tryMove(x+sx,z);tryMove(x,z+sz);}
+  // A stationary actor still needs one support check after a floor changes.
+  // Repeating the same query cannot change the result.
+  if(dx===0&&dz===0){
+    const oldY=y,oldSupport=supported;
+    tryMove(x,z);
+    if(y!==oldY||supported!==oldSupport)tryMove(x,z);
+  }
+  else for(let i=0;i<count;i++){tryMove(x+sx,z);tryMove(x,z+sz);}
   return {x,z,y,grounded:supported};
 }
