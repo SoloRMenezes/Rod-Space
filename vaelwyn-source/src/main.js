@@ -1012,6 +1012,11 @@ function updateDrops() {
     }
   }
 }
+const playerMotionState={x:0,z:0,y:0,grounded:false};
+const noObjectSurface=()=>-Infinity;
+function clearPlayerAtHeight(x,z,y){
+  return activeInstance?canMove(x,z):basinRadius(x,z)<worldLimit&&world.isClearAtHeight(x,z,y);
+}
 function updatePlayer(dt) {
   let forward=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
   let side=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);
@@ -1042,14 +1047,15 @@ function updatePlayer(dt) {
     else if(oldY!==position.y)positionRecovery.remember(position);
   } else {
     if(keys.has('Space') && grounded) {vertical=6.2;grounded=false;}
-    const clearAtHeight=(x,z,y)=>activeInstance?canMove(x,z):basinRadius(x,z)<worldLimit&&world.isClearAtHeight(x,z,y);
-    const next=moveAcrossSurfaces({x:position.x,z:position.z,y:position.y,grounded},
-      dx,dz,clearAtHeight,groundY,activeInstance?()=>-Infinity:world.objectSurfaceAt);
+    playerMotionState.x=position.x;playerMotionState.z=position.z;
+    playerMotionState.y=position.y;playerMotionState.grounded=grounded;
+    const next=moveAcrossSurfaces(playerMotionState,dx,dz,clearPlayerAtHeight,groundY,
+      activeInstance?noObjectSurface:world.objectSurfaceAt,playerMotionState);
     position.x=next.x;position.z=next.z;position.y=next.y;grounded=next.grounded;
     const ground=groundY(position.x,position.z);
     const floor=Math.max(ground,activeInstance?-Infinity:world.objectSurfaceAt(position.x,position.z,position.y+.025));
     let fall=updateVertical({y:position.y,velocity:vertical,grounded},floor,dt);
-    if(fall.y>position.y&&!clearAtHeight(position.x,position.z,fall.y))
+    if(fall.y>position.y&&!clearPlayerAtHeight(position.x,position.z,fall.y))
       fall={y:position.y,velocity:0,grounded:false};
     position.y=fall.y;vertical=fall.velocity;grounded=fall.grounded;
     jumpY=Math.max(0,position.y-ground);

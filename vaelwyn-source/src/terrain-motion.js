@@ -23,29 +23,32 @@ export function updateVertical({y,velocity,grounded},floor,dt) {
 
 // Building stairs use discrete model risers; terrain retains its original cliff limit.
 export const OBJECT_STEP_HEIGHT=.45;
-export function moveAcrossSurfaces({x,z,y,grounded},dx,dz,canMove,ground,objects){
-  const count=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.10)),sx=dx/count,sz=dz/count;
-  let supported=grounded;
-  function tryMove(nx,nz){
-    const terrain=ground(nx,nz);
-    if(terrain>y+(supported?WALK_STEP_HEIGHT:.02)+1e-6)return;
-    const object=objects(nx,nz,y+(supported?OBJECT_STEP_HEIGHT:.02));
-    const surface=Math.max(terrain,object);
-    const stepDown=object>=terrain?OBJECT_STEP_HEIGHT:WALK_STEP_HEIGHT;
-    const snap=supported&&surface>=y-stepDown;
-    const feet=snap?surface:Math.max(y,surface);
-    if(!canMove(nx,nz,feet))return;
-    x=nx;z=nz;
-    if(snap){y=surface;}
-    else if(surface<y-.02)supported=false;
+export function moveAcrossSurfaces(state,dx,dz,canMove,ground,objects,out){
+  let {x,z,y,grounded:supported}=state;
+  const stationary=dx===0&&dz===0;
+  const count=stationary?1:Math.max(1,Math.ceil(Math.hypot(dx,dz)/.10)),sx=dx/count,sz=dz/count;
+  for(let i=0;i<count;i++){
+    for(let axis=0;axis<2;axis++){
+      const nx=axis===0?x+sx:x,nz=axis===0?z:z+sz;
+      const oldY=y,oldSupport=supported,attempts=stationary?2:1;
+      for(let attempt=0;attempt<attempts;attempt++){
+        const terrain=ground(nx,nz);
+        if(terrain>y+(supported?WALK_STEP_HEIGHT:.02)+1e-6)break;
+        const object=objects(nx,nz,y+(supported?OBJECT_STEP_HEIGHT:.02));
+        const surface=Math.max(terrain,object);
+        const stepDown=object>=terrain?OBJECT_STEP_HEIGHT:WALK_STEP_HEIGHT;
+        const snap=supported&&surface>=y-stepDown;
+        const feet=snap?surface:Math.max(y,surface);
+        if(!canMove(nx,nz,feet))break;
+        x=nx;z=nz;
+        if(snap)y=surface;
+        else if(surface<y-.02)supported=false;
+        if(y===oldY&&supported===oldSupport)break;
+      }
+      // The stationary Y/support change was already checked twice.
+      if(stationary)break;
+    }
   }
-  // A stationary actor still needs one support check after a floor changes.
-  // Repeating the same query cannot change the result.
-  if(dx===0&&dz===0){
-    const oldY=y,oldSupport=supported;
-    tryMove(x,z);
-    if(y!==oldY||supported!==oldSupport)tryMove(x,z);
-  }
-  else for(let i=0;i<count;i++){tryMove(x+sx,z);tryMove(x,z+sz);}
+  if(out){out.x=x;out.z=z;out.y=y;out.grounded=supported;return out;}
   return {x,z,y,grounded:supported};
 }

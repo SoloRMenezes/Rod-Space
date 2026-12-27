@@ -15,3 +15,34 @@ test('moving actors retain axis-separated collision checks',()=>{
  const result=moveAcrossSurfaces({x:0,z:0,y:0,grounded:true},.2,.2,(x,z)=>x<.15,()=>0,()=>-Infinity);
  assert.ok(result.x<.15);assert.ok(Math.abs(result.z-.2)<1e-8);
 });
+test('reused movement output matches the previous sweep on varied surfaces',()=>{
+ function reference({x,z,y,grounded},dx,dz,canMove,ground,objects){
+  const count=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.10)),sx=dx/count,sz=dz/count;
+  let supported=grounded;
+  function move(nx,nz){
+   const terrain=ground(nx,nz);
+   if(terrain>y+(supported?.22:.02)+1e-6)return;
+   const object=objects(nx,nz,y+(supported?.45:.02)),surface=Math.max(terrain,object);
+   const stepDown=object>=terrain?.45:.22,snap=supported&&surface>=y-stepDown;
+   const feet=snap?surface:Math.max(y,surface);
+   if(!canMove(nx,nz,feet))return;
+   x=nx;z=nz;
+   if(snap)y=surface;
+   else if(surface<y-.02)supported=false;
+  }
+  for(let i=0;i<count;i++){move(x+sx,z);move(x,z+sz);}
+  return {x,z,y,grounded:supported};
+ }
+ const ground=(x,z)=>Math.floor(x*2+Math.sin(z))* .08;
+ const objects=(x,z,ceiling)=>Math.sin(x*3+z)>.7&&ceiling>=.2?.2:-Infinity;
+ const clear=(x,z,y)=>x*x+z*z<5&&y<1;
+ let seed=73;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<10000;i++){
+  const state={x:random()*4-2,z:random()*4-2,y:random()*.5,grounded:random()>.5};
+  const dx=i%3?random()*.7-.35:0,dz=i%3?random()*.7-.35:0;
+  const expected=reference(state,dx,dz,clear,ground,objects);
+  assert.equal(moveAcrossSurfaces(state,dx,dz,clear,ground,objects,state),state);
+  assert.deepEqual(state,expected);
+ }
+});
