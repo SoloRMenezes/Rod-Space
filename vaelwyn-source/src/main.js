@@ -2143,7 +2143,7 @@ async function init() {
       ]),
       Promise.all([
         ...outfits.map(({id})=>loader.loadAsync(outfitPath(id))),
-        makeWorld(scene)
+        yieldToBrowser().then(()=>makeWorld(scene))
       ])
     ]);
     const [animationAssets,headAssets,legacyJack,legacyWitch,goblins,skeletonGolem,skeletonWarrior,skeletonVariants,largeAnimationAssets]=extras;

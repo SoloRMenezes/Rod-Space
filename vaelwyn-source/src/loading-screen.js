@@ -8,17 +8,21 @@ export function createLoadingScreen() {
   const status=document.getElementById('asset-loading-status');
   const retry=document.getElementById('asset-loading-retry');
   const game=document.getElementById('game'),menu=document.getElementById('menu');
-  let started=0,finished=0,pending=0,active=true;
+  let started=0,finished=0,pending=0,active=true,paint=0;
   const errors=[],waiters=[];
   const manager=DefaultLoadingManager;
   const start=manager.itemStart,end=manager.itemEnd,error=manager.itemError;
   const imageLoad=ImageLoader.prototype.load;
   Cache.enabled=true;
   function update(){
+    if(paint)return;
+    paint=requestAnimationFrame(()=>{
+    paint=0;if(!active)return;
     label.textContent=finished+' / '+started;
     progress.setAttribute('aria-valuemax',String(Math.max(1,started)));
     progress.setAttribute('aria-valuenow',String(finished));
     bar.style.width=(started?finished/started*100:0)+'%';
+    });
   }
   manager.itemStart=function(url){
     if(active){started++;pending++;update();}
@@ -44,7 +48,7 @@ export function createLoadingScreen() {
     },onProgress,onError);
   };
   function detach(){
-    active=false;manager.itemStart=start;manager.itemEnd=end;manager.itemError=error;
+    active=false;if(paint)cancelAnimationFrame(paint);manager.itemStart=start;manager.itemEnd=end;manager.itemError=error;
     ImageLoader.prototype.load=imageLoad;
   }
   retry.addEventListener('click',()=>location.reload());

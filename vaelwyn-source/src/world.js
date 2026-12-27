@@ -1,3 +1,4 @@
+import {yieldToBrowser} from './boot-assets.js';
 import {WORLD_ENTRANCES} from './world-entrances.js';
 import {joinTerrainPaths} from './terrain-join.js';
 import hollowmereData from './hollowmere-world-data.js';
@@ -231,7 +232,10 @@ export async function makeWorld(scene) {
     !(Math.abs(x)<28 && z>-28 && z<31);
   // Jittered spacing keeps the woodland dense without overlapping trunks.
   const forestSites=[];
-  for(let gx=-205;gx<=205;gx+=5.5) for(let gz=-210;gz<=200;gz+=5.5) {
+  let lastYield=performance.now();
+  for(let gx=-205;gx<=205;gx+=5.5) {
+   if(performance.now()-lastYield>12){await yieldToBrowser();lastYield=performance.now();}
+   for(let gz=-210;gz<=200;gz+=5.5) {
     const x=gx+(rand()-.5)*3.1,z=gz+(rand()-.5)*3.1;
     const r=basinRadius(x,z);
     const density=noise(x*.034,z*.034);
@@ -243,15 +247,19 @@ export async function makeWorld(scene) {
     const key=treeKeys[Math.floor(rand()*treeKeys.length)];
     place(key,x,z,8+rand()*7,rand()*Math.PI*2);
     
+   }
   }
   // Wider-spaced woodland and clearings beyond the original ridge.
-  for(let gx=-750;gx<=750;gx+=12)for(let gz=-755;gz<=745;gz+=12) {
+  for(let gx=-750;gx<=750;gx+=12) {
+   if(performance.now()-lastYield>12){await yieldToBrowser();lastYield=performance.now();}
+   for(let gz=-755;gz<=745;gz+=12) {
     const x=gx+(rand()-.5)*8,z=gz+(rand()-.5)*8,r=basinRadius(x,z);
     if(r<201 || r>730 || height(x,z)>12 || campClear(x,z) || nearRoad(x,z,10))continue;
     if(noise(x*.015,z*.015)<-.35 || rand()<.18)continue;
     const keys=['treeA','treeB','treeC','treeD','treeE','treeF'];
     place(keys[Math.floor(rand()*keys.length)],x,z,8+rand()*9,rand()*Math.PI*2);
     if(rand()<.24)place(rand()<.5?'bushA':'rock',x+2,z+2,.7+rand()*1.5,rand()*6.28);
+   }
   }
   // Surround the camp with trees while leaving its clearing open.
   for(const [radius,count] of [[31,22],[38,27],[45,31]]) {
@@ -265,10 +273,13 @@ export async function makeWorld(scene) {
     }
   }
   // Encounter sites sit in clearings between trunks throughout the outer forest.
-  for(let x=-750;x<=750;x+=14)for(let z=-755;z<=745;z+=14) {
+  for(let x=-750;x<=750;x+=14) {
+   if(performance.now()-lastYield>12){await yieldToBrowser();lastYield=performance.now();}
+   for(let z=-755;z<=745;z+=14) {
     const sx=x+(rand()-.5)*3,sz=z+(rand()-.5)*3,r=basinRadius(sx,sz);
     if(!isSafe(sx,sz) && r<730 && height(sx,sz)<12 && lakeRadius(sx,sz)>1.2 && !campClear(sx,sz) && !nearRoad(sx,sz,8))
       forestSites.push({x:sx,z:sz});
+   }
   }
   for(let i=0;i<45;i++) {
     const x=(rand()-.5)*155,z=35-rand()*145;
