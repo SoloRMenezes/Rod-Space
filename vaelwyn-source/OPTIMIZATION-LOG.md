@@ -12,8 +12,12 @@ Chrome headless, Metal, fresh profile, local asset server. Frame times are RAF a
 | 5 | Refresh shadow maps at 30 Hz, invalidate on scene changes | 2.34s / 16.99ms / 59 | 8e899fb | Animation transfer size |
 | 6 | Serve lossless gzip animation copies with original fallback | 2.60s / 17.94ms / 56 | Release containing this log | Remaining asset duplication |
 
+| 10 | Async terrain planning, reverted after slower boot | 2.91–3.01s / 18.32–21.84ms / 46–55 | Reverted, not published | Terrain planning |
+
 Pass 6 reduced measured transfer from 41.12 MB to 34.18 MB. With Chrome set to 50 Mbps and 30ms latency, menu time changed from 7.82s to 7.24s. Local unthrottled boot was slower than pass 5 in this run.
 | 7 | Share identical outfit and character models | 2.71s / 17.49ms / 57 | Release containing this row | Remaining render calls |
 | 8 | Cache equipment stats until gear changes | 2.38s / 17.32ms / 58 | Release containing this row | Remaining boot parsing and draw calls |
 | 9 | Yield during terrain batch construction | 2.12s / 16.99ms / 59 | Release containing this row | Longest terrain planning task |
 Pass 9 boot long tasks totaled 1.51s versus 1.69s in the preceding comparison; longest task 684ms versus 713ms.
+
+Pass 10 was reverted. Pass 9 repeat runs reached the menu in 2.14–2.52s, compared with 2.91–3.01s for pass 10.
