@@ -1,4 +1,5 @@
 import {createCollisionIndex} from './collision-index.js';
+import {mobileDevice} from './device-quality.js';
 import {frontierRoad,frontierSpurs,frontierHomes,nearFrontierVillage,nearFrontierCamp} from './frontier-world.js';
 import {freezeStaticTransforms} from './static-scene.js';
 import {yieldToBrowser} from './boot-assets.js';
@@ -351,9 +352,11 @@ export async function makeWorld(scene) {
     const instances=new THREE.InstancedMesh(batch.geometry,batch.material,batch.matrices.length);
     batch.matrices.forEach((m,i)=>instances.setMatrixAt(i,m));
     instances.castShadow=true; instances.receiveShadow=true; group.add(instances);
-    occlusion.register(instances,batch.matrices);
+    if(!mobileDevice)occlusion.register(instances,batch.matrices);
     if(treeGeometries.has(batch.geometry)) {
-      if(!simplified.has(batch.geometry))simplified.set(batch.geometry,[6,3].map(n=>simplifyTreeGeometry(batch.geometry,n)));
+      if(!simplified.has(batch.geometry))simplified.set(batch.geometry,(mobileDevice?[6]:[6,3]).map(n=>simplifyTreeGeometry(batch.geometry,n)));
+      // Avoid retaining two extra instance buffers per tree batch on phones.
+      if(mobileDevice){instances.geometry=simplified.get(batch.geometry)[0];instances.castShadow=false;continue;}
       const levels=simplified.get(batch.geometry).map(geometry=>{
         const mesh=new THREE.InstancedMesh(geometry,batch.material,batch.matrices.length);
         batch.matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));
@@ -406,7 +409,7 @@ export async function makeWorld(scene) {
     for(const c of nearbyColliders(x,z))if(c.type==='building')floor=Math.max(floor,buildingSurfaceAt(c,x,z,ceiling));
     return floor;
   }
-  const grass=createGrass(group,{surfaceHeight,canGrow:(x,z,y)=>{
+  const grass=createGrass(group,{mobile:mobileDevice,surfaceHeight,canGrow:(x,z,y)=>{
     const r=basinRadius(x,z);
     return r<735 && lakeRadius(x,z)>1.08 && y<9 && !campClear(x,z) &&
       !grassNearPath(x,z) && isClearAt(x,z);

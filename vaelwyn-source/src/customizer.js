@@ -5,6 +5,7 @@ import { characterIcon } from './character-icons.js';
 import { animationSlots, animationChoices, gameplayClip } from './animation-options.js';
 import * as THREE from 'three';
 import { t } from './locale.js';
+import {mobileDevice,renderPixelRatio} from './device-quality.js';
 
 import { classes, selectedSkin } from './appearance.js';
 import { faceForType,faces,hairs,facialHairs,eyebrows,skinColours,orcColours,hairColours,outfitColours,boneColours,eyeColours,bodyTypes,withAppearanceDefaults } from './character-options.js';
@@ -152,7 +153,7 @@ export function createCustomizer({makeActor,onApply}) {
     if(thumbnails.has(key))return thumbnails.get(key);
     if(!scene)return null;
     if(!thumbnailRenderer) {
-      thumbnailRenderer=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+      thumbnailRenderer=mobileDevice?renderer:new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
       thumbnailRenderer.setSize(256,256,false);
       thumbnailRenderer.outputColorSpace=THREE.SRGBColorSpace;
       thumbnailCamera=camera.clone();
@@ -521,8 +522,8 @@ export function createCustomizer({makeActor,onApply}) {
     },
     init(loaded) {
       assets=loaded;
-      renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
-      renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+      renderer=new THREE.WebGLRenderer({alpha:true,antialias:!mobileDevice});
+      renderer.setPixelRatio(renderPixelRatio(devicePixelRatio,mobileDevice));
       renderer.outputColorSpace=THREE.SRGBColorSpace;
       renderer.domElement.setAttribute('aria-hidden','true');
       scene=new THREE.Scene();camera=new THREE.OrthographicCamera(-1.3,1.3,1.3,-1.3,.1,30);

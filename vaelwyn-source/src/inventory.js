@@ -4,6 +4,7 @@ import {treasuryGear} from './treasury-gear.js';
 import { dungeonWeapons, weaponThumbnail } from './dungeon-weapons.js';
 import { gearCatalog } from './gear-catalog.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
+import {mobileDevice} from './device-quality.js';
 
 const items={
   hood:{name:'Woven Hood',slot:'head',armor:1},
@@ -30,15 +31,30 @@ const labels={head:'Head',chest:'Chest',legs:'Legs',feet:'Feet',offhand:'Off han
 const icons={};
 
 function icon(id) {
-  if(treasuryGear[id])return icons[id]||'';
-  if(dungeonWeapons[id])return icons[id]||'';
+  if(!mobileDevice && (treasuryGear[id]||dungeonWeapons[id]))return icons[id]||'';
   if(icons[id])return icons[id];
   const c=document.createElement('canvas');c.width=c.height=20;
   const g=c.getContext('2d');
   const rect=(color,x,y,w,h)=>{g.fillStyle=color;g.fillRect(x,y,w,h);};
   const shape=(color,points)=>{g.fillStyle=color;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();};
   const dark='#342d38',edge='#493955',mid='#70578f',lit='#a18ac3',gold='#e2b96a';
-  if(id==='hood') {
+  if(mobileDevice && (treasuryGear[id]||dungeonWeapons[id])) {
+    const gear=treasuryGear[id]||dungeonWeapons[id];
+    const kind=gear.kind||gear.model?.split('_')[0]||'sword';
+    if(kind==='bow'){
+      shape('#a7784e',[[3,18],[6,16],[13,9],[15,3],[17,2],[16,10],[9,17]]);
+      shape('#d5c6a2',[[3,18],[16,3],[5,18]]);
+    }else if(['hammer','axe','halberd','mace'].includes(kind)){
+      shape('#80543a',[[2,17],[12,7],[15,9],[5,19]]);
+      shape('#82949d',[[9,5],[14,2],[19,7],[16,12],[12,10]]);
+      rect('#b3c1c5',12,4,4,2);
+    }else{
+      shape('#80543a',[[2,17],[7,12],[10,14],[5,19]]);
+      shape('#82949d',[[6,12],[16,2],[19,1],[18,6],[9,15]]);
+      shape('#c4d2d3',[[8,12],[17,3],[12,10]]);
+      shape('#e2b96a',[[4,11],[11,15],[10,17],[3,13]]);
+    }
+  } else if(id==='hood') {
     shape(dark,[[3,13],[6,9],[9,2],[13,3],[15,9],[17,12],[19,14],[16,16],[3,16],[1,14]]);
     shape(mid,[[5,12],[9,4],[12,4],[14,10],[16,13]]);rect(lit,9,5,3,5);rect(gold,6,11,9,2);
     rect(edge,3,14,14,2);
@@ -309,7 +325,7 @@ export class Inventory {
     if(hud&&s&&key==='hot:'+this.state.selected)button.classList.add('selected');
     if(s) {
       const img=document.createElement('img');
-      if(dungeonWeapons[s.id]||treasuryGear[s.id]){
+      if(!mobileDevice && (dungeonWeapons[s.id]||treasuryGear[s.id])){
         img.className='weapon-preview';
         if(icons[s.id])img.src=icons[s.id];
         else {img.hidden=true;weaponThumbnail(s.id).then(url=>{icons[s.id]=url;img.src=url;img.hidden=false;}).catch(e=>console.warn('Weapon preview failed',e));}

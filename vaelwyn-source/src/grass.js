@@ -4,7 +4,7 @@ import {CELL} from './outer-terrain.js';
 
 // The demo uses one camera-facing 0.4 m quad per blade and 10,000
 // surface placements over 20 × 20 m. Placements come from Binbun's main.tscn.
-export function createGrass(parent,{surfaceHeight,canGrow}){
+export function createGrass(parent,{surfaceHeight,canGrow,mobile=false}){
   const base=import.meta.env?.BASE_URL??'./';
   const atlas=new THREE.TextureLoader().load(base+'packs/godot-grass/textures/grass_basic_atlas.png');
   const material=new THREE.MeshLambertMaterial({color:0xffffff,alphaMap:atlas,alphaTest:.1,side:THREE.DoubleSide});
@@ -46,7 +46,8 @@ export function createGrass(parent,{surfaceHeight,canGrow}){
   const normals=geometry.getAttribute('normal');
   for(let i=0;i<normals.count;i++)normals.setXYZ(i,0,1,0);
   const group=new THREE.Group();parent.add(group);
-  const chunks=new Map(),size=20,limits=[10000,2500,625];
+  const chunks=new Map(),size=20,limits=mobile?[625,256,64]:[10000,2500,625];
+  const radius=mobile?45:76,reach=mobile?3:4;
   let placements=null,disposed=false,lastCheck=-Infinity;
   const ready=new THREE.FileLoader().setResponseType('arraybuffer')
     .loadAsync(base+'packs/godot-grass/demo-placements.bin')
@@ -104,9 +105,9 @@ export function createGrass(parent,{surfaceHeight,canGrow}){
     if(!placements || !camera || time-lastCheck<.12)return;
     lastCheck=time;
     const cx=Math.floor(camera.x/size),cz=Math.floor(camera.z/size),wanted=[];
-    for(let x=cx-4;x<=cx+4;x++)for(let z=cz-4;z<=cz+4;z++){
+    for(let x=cx-reach;x<=cx+reach;x++)for(let z=cz-reach;z<=cz+reach;z++){
       const distance=Math.hypot((x+.5)*size-camera.x,(z+.5)*size-camera.z);
-      if(distance>=76)continue;
+      if(distance>=radius)continue;
       const key=x+','+z,detail=tier(distance),chunk=chunks.get(key);
       if(!chunk || chunk.processed<limits[detail])wanted.push({x,z,distance,detail});
     }
@@ -114,9 +115,9 @@ export function createGrass(parent,{surfaceHeight,canGrow}){
     for(const {x,z,detail} of wanted.slice(0,2))ensureChunk(x,z,detail);
     for(const [key,chunk] of chunks){
       const distance=Math.hypot((chunk.cx+.5)*size-camera.x,(chunk.cz+.5)*size-camera.z);
-      if(distance>95){group.remove(chunk.mesh);chunk.mesh.dispose();chunks.delete(key);continue;}
+      if(distance>radius+19){group.remove(chunk.mesh);chunk.mesh.dispose();chunks.delete(key);continue;}
       const detail=tier(distance);
-      chunk.mesh.visible=distance<76;
+      chunk.mesh.visible=distance<radius;
       if(chunk.processed>=limits[detail]){
         // A larger cached prefix may contain rejected placements. Store its
         // accepted counts when upgrading so lower detail can reuse the mesh.

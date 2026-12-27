@@ -1,4 +1,5 @@
 import {animationStep} from './actor-animation-budget.js';
+import {mobileDevice,renderPixelRatio} from './device-quality.js';
 import {tradeOffers,sellOffer} from './village-trade.js';
 import {weaponProfile,createWeaponAction,attackDuration,weaponHits,bowCharge,rangedCooldown} from './weapon-combat.js';
 import {fitSupportHand} from './weapon-grip.js';
@@ -98,12 +99,39 @@ const dayGround=new THREE.Color(0xb6a481),nightGround=new THREE.Color(0x555e7d);
 scene.background=dayHorizon.clone();
 scene.fog=new THREE.FogExp2(dayHorizon.clone(),.0026);
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.08,2200);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-const basePixelRatio=Math.min(devicePixelRatio,1.5);
+let renderer;
+try {
+  renderer=new THREE.WebGLRenderer({antialias:!mobileDevice,powerPreference:'default'});
+} catch(error) {
+  const status=document.getElementById('asset-loading-status');
+  if(status)status.textContent='WebGL could not start. Close other tabs and retry.';
+  const retry=document.getElementById('asset-loading-retry');
+  if(retry){retry.hidden=false;retry.onclick=()=>location.reload();}
+  throw error;
+}
+let graphicsLost=false,graphicsNotice;
+renderer.domElement.addEventListener('webglcontextlost',event=>{
+  event.preventDefault();graphicsLost=true;
+  try {save(true);} catch(error){console.warn('Could not save after graphics loss',error);}
+  if(!graphicsNotice){
+    graphicsNotice=document.createElement('section');graphicsNotice.className='graphics-notice';
+    const text=document.createElement('p');text.textContent='Graphics paused. Waiting for the browser to recover.';
+    const retry=document.createElement('button');retry.type='button';retry.textContent='Reload game';
+    retry.onclick=()=>location.reload();graphicsNotice.append(text,retry);document.body.append(graphicsNotice);
+  }
+  graphicsNotice.hidden=false;
+});
+renderer.domElement.addEventListener('webglcontextrestored',()=>{
+  graphicsLost=false;
+  renderer.setPixelRatio(Math.min(basePixelRatio,.65));
+  renderer.shadowMap.enabled=false;renderer.shadowMap.needsUpdate=true;
+  if(graphicsNotice)graphicsNotice.hidden=true;
+});
+const basePixelRatio=renderPixelRatio(devicePixelRatio,mobileDevice);
 renderer.setPixelRatio(basePixelRatio);
 const adaptiveResolution=createAdaptiveResolution(renderer,basePixelRatio);
 renderer.setSize(innerWidth,innerHeight,false);
-renderer.shadowMap.enabled=true;
+renderer.shadowMap.enabled=settings.shadows;
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 const shadowDue=createShadowSchedule();
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -115,7 +143,7 @@ const ambient=new THREE.HemisphereLight(0xd7edff,0xb6a481,2.1);
 scene.add(ambient);
 const sun=new THREE.DirectionalLight(0xffe6bc,2.7);
 sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);
+sun.shadow.mapSize.set(mobileDevice?512:2048,mobileDevice?512:2048);
 Object.assign(sun.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:1,far:170});
 sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias=.045;
 scene.add(sun,sun.target);
@@ -1578,11 +1606,19 @@ bindSettings(()=>{
 function openInventory() {
   if(!playing || paused || inventory.open || !playerActor)return;
   touchControls.reset();
-  keys.clear();releaseMouse();$('hud').hidden=true;inventory.show(playerActor);
+  keys.clear();releaseMouse();$('hud').hidden=true;inventory.show(mobileDevice?null:playerActor);
+  if(mobileDevice) {
+    customizer.thumbnail(customizer.appearance).then(url=>{
+      if(!url||!inventory.open)return;
+      const img=document.createElement('img');img.className='mobile-inventory-portrait';
+      img.alt='Character';img.src=url;$('skin-preview').replaceChildren(img);
+    }).catch(error=>console.warn('Character portrait unavailable',error));
+  }
   applyEquipment(inventory.preview?.model);
 }
 function closeInventory() {
   if(!inventory.open)return;
+  if(mobileDevice)$('skin-preview').replaceChildren();
   inventory.hide();keys.clear();
   if(playing && !paused)$('hud').hidden=false;
   if(firstPerson)requestMouse();
@@ -2194,7 +2230,7 @@ function frame() {
   if(now>=nextCellUpdate){nextCellUpdate=now+100;updateCellStatus();}
   if(paused&&!pauseCharacterBusy){const disabled=switchLocked()||slots.length<2;$('pause-character-prev').disabled=disabled;$('pause-character-next').disabled=disabled;}
   requestAnimationFrame(frame);
-  if(!ready)return;
+  if(!ready||graphicsLost)return;
   const realDt=clock.getDelta(),dt=Math.min(realDt,.05);
   gameMusic.update(dt,playing,
     hostiles.some(h=>h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<22));
@@ -2298,10 +2334,10 @@ async function init() {
     const sprites=['campfire-flame','fireball-blast','frost-shatter','healing-aura',
       'arcane-portal-ring','plasma-nova','smoke-bomb-puff','impact-hitstop-burst'];
     const extraAssets=Promise.all([
-      preloadInstanceModels(),
-      loadInBatches([...Object.keys(treasuryGear),...Object.keys(dungeonWeapons)],id=>loadWeapon(id),6),
+      mobileDevice?Promise.resolve():preloadInstanceModels(),
+      mobileDevice?Promise.resolve():loadInBatches([...Object.keys(treasuryGear),...Object.keys(dungeonWeapons)],id=>loadWeapon(id),6),
       Promise.all(sprites.map(name=>textureLoader.loadAsync(import.meta.env.BASE_URL+'game-assets/vfx/'+name+'.png'))),
-      gameMusic.preload()
+      mobileDevice?Promise.resolve():gameMusic.preload()
     ]);
     extraAssets.catch(()=>{});
     // Start independent downloads before the synchronous terrain construction.

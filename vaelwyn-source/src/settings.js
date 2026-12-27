@@ -1,6 +1,7 @@
 import { languages, setLocale, translatePage } from './locale.js';
+import {mobileDevice} from './device-quality.js';
 
-export const defaults={brightness:115,music:100,sfx:0,sensitivity:100,fov:60,shadows:true,invert:false,leftShoulder:false,touchLayout:'joystick',language:'en'};
+export const defaults={brightness:115,music:100,sfx:0,sensitivity:100,fov:60,shadows:!mobileDevice,invert:false,leftShoulder:false,touchLayout:'joystick',language:'en'};
 const storageKey='vaelwyn-mini-settings-v1';
 function load() {
   try {
@@ -11,13 +12,13 @@ function load() {
       sfx:Number.isFinite(saved.sfx)?Math.max(0,Math.min(100,saved.sfx)):defaults.sfx,
       sensitivity:Number.isFinite(saved.sensitivity)?Math.max(25,Math.min(250,saved.sensitivity)):defaults.sensitivity,
       fov:Number.isFinite(saved.fov)?Math.max(50,Math.min(100,saved.fov)):defaults.fov,
-      shadows:typeof saved.shadows==='boolean'?saved.shadows:defaults.shadows,
+      shadows:typeof saved.shadows==='boolean'?saved.shadows:mobileDevice?false:defaults.shadows,
       invert:typeof saved.invert==='boolean'?saved.invert:defaults.invert,
       leftShoulder:typeof saved.leftShoulder==='boolean'?saved.leftShoulder:defaults.leftShoulder,
       touchLayout:saved.touchLayout==='arrows'?'arrows':'joystick',
       language:languages.includes(saved.language)?saved.language:defaults.language
     };
-  } catch {return {...defaults};}
+  } catch {return {...defaults,shadows:mobileDevice?false:defaults.shadows};}
 }
 export const settings=load();
 setLocale(settings.language);

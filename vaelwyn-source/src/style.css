@@ -971,6 +971,10 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 #inventory #armor-slots{grid-column:1;grid-row:1/3;align-self:center;gap:4px}
 #inventory .preview-column{grid-column:2;grid-row:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center}
 #inventory #skin-preview{width:100%;height:auto;min-height:0;flex:1;background:transparent;border:0;max-width:none}
+#skin-preview .mobile-inventory-portrait{width:100%;height:100%;object-fit:contain;display:block}
+.graphics-notice{position:fixed;inset:0;z-index:10001;background:#14251e;color:#f5efdc;display:grid;align-content:center;justify-items:center;gap:12px;padding:24px;text-align:center}
+.graphics-notice[hidden]{display:none}
+.graphics-notice button{padding:10px 18px;border:1px solid #a68e60;background:#304739;color:#f5efdc;border-radius:4px}
 #inventory .equipment-view > .gear-column:last-child{
   grid-column:2;grid-row:2;flex-direction:row;gap:4px;justify-content:center;
 }

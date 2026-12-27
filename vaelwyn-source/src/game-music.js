@@ -1,8 +1,47 @@
-export function createGameMusic(){
+import {mobileDevice} from './device-quality.js';
+
+// Stream the two tracks on mobile to avoid retaining decoded stereo buffers.
+function createStreamedMusic(){
   const base=(import.meta.env?.BASE_URL??'./')+'game-assets/audio/';
-  let context=null,buffers=null,voices=null,volume=1,unlocked=false;
+  let tracks=null,playing=false,wasPlaying=false,unlocked=false,volume=1,level=0,mix=0,idle=0;
+  function start(){
+    if(!tracks){
+      tracks=['explore','combat'].map(name=>{
+        const audio=new Audio(base+name+'.ogg');
+        audio.loop=true;audio.preload='none';audio.volume=0;
+        audio.setAttribute('playsinline','');
+        return audio;
+      });
+    }
+    for(const audio of tracks)if(audio.paused)audio.play().catch(()=>{});
+  }
+  function unlock(){unlocked=true;idle=0;start();}
+  function update(dt,active,combat){
+    playing=active;
+    if(!unlocked||!tracks)return;
+    idle=playing?0:idle+dt;
+    if(idle>2){for(const audio of tracks)if(!audio.paused)audio.pause();return;}
+    if(playing&&!wasPlaying)start();
+    wasPlaying=playing;
+    level+=Math.max(-dt*1.5,Math.min(dt*1.5,(playing?1:0)-level));
+    mix+=Math.max(-dt,Math.min(dt,(combat?1:0)-mix));
+    tracks[0].volume=.32*volume*level*(1-mix);
+    tracks[1].volume=.32*volume*level*mix;
+  }
+  return {preload:async()=>{},unlock,update,setVolume(value){volume=Math.max(0,Math.min(1,value));}};
+}
+
+export function createGameMusic(){
+  if(mobileDevice)return createStreamedMusic();
+  const base=(import.meta.env?.BASE_URL??'./')+'game-assets/audio/';
+  let context=null,buffers=null,voices=null,volume=1,unlocked=false,loading=null;
   let level=0,combatMix=0,mixTime=0,playing=false,offset=0,startedAt=0;
-  async function preload(){
+  function preload(){
+    if(loading)return loading;
+    loading=load().catch(error=>{loading=null;throw error;});
+    return loading;
+  }
+  async function load(){
     const AudioContextClass=globalThis.AudioContext||globalThis.webkitAudioContext;
     if(!AudioContextClass)throw Error('Web Audio is unavailable');
     context=new AudioContextClass();
@@ -30,6 +69,8 @@ export function createGameMusic(){
   }
   function unlock(){
     unlocked=true;
+    // On phones create and decode audio only after a user gesture.
+    if(!context)preload().then(()=>{if(playing)start();}).catch(error=>console.warn('Music unavailable',error));
     if(context?.state==='suspended')context.resume().catch(()=>{});
     if(playing)start();
   }
