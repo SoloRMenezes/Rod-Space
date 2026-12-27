@@ -75,6 +75,8 @@ document.addEventListener('click',e=>{if(e.isTrusted && e.target.closest('button
 document.addEventListener('pointerdown',gameMusic.unlock,{capture:true});
 document.addEventListener('keydown',gameMusic.unlock,{capture:true});
 const scene=new THREE.Scene();
+// The scene origin is fixed. Children retain their own transform updates.
+scene.updateMatrix();scene.matrixAutoUpdate=false;
 const dayHorizon=new THREE.Color(0xc3deea),nightHorizon=new THREE.Color(0x263957);
 const warmLight=new THREE.Color(0xffc187),dayLight=new THREE.Color(0xffe6bc),moonLight=new THREE.Color(0x99b9ff);
 const dayAmbient=new THREE.Color(0xd7edff),nightAmbient=new THREE.Color(0x9eb7e8);

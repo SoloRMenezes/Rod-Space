@@ -1,3 +1,4 @@
+import {freezeStaticTransforms} from './static-scene.js';
 import {yieldToBrowser} from './boot-assets.js';
 import {WORLD_ENTRANCES} from './world-entrances.js';
 import {joinTerrainPaths} from './terrain-join.js';
@@ -378,6 +379,7 @@ export async function makeWorld(scene) {
       !grassNearPath(x,z) && isClearAt(x,z);
   }});
   await grass.ready;
+  freezeStaticTransforms(group);
   let lodTimer=0;
   function updateLods(camera,dt) {
     updateTerrainCulling(hollowmereChunks,camera);
