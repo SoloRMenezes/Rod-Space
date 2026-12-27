@@ -1,3 +1,4 @@
+import {frontierSpurs} from './frontier-world.js';
 import {MAP_EXTENT,inWorld} from './world-bounds.js';
 import {createMiniMapCache,MINI_RADIUS,MINI_SCALE} from './mini-map-cache.js';
 import {frontierVillage,frontierCamps} from './frontier-world.js';
@@ -66,7 +67,7 @@ export function createWorldMap() {
       c.fillRect(x,y,2,2);
     }
     c.strokeStyle='#c2ab7b';c.lineWidth=1.2;
-    for(const route of roadRoutes) {
+    for(const route of [...roadRoutes,...frontierSpurs]) {
       c.beginPath();route.forEach(([x,z],i)=>i?c.lineTo(px(x),px(z)):c.moveTo(px(x),px(z)));c.stroke();
     }
     c.strokeStyle='#b9e8d0';c.lineWidth=1;c.beginPath();

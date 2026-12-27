@@ -355,9 +355,9 @@ export async function makeWorld(scene) {
     ['torch',495,-61,[.8,2,.8],0],['torch',600,-37,[.8,2,.8],0],
     ['torch',730,-10,[.8,2,.8],0],['torch',845,-82,[.8,2,.8],0],
     ['torch',955,-69,[.8,2,.8],0],['torch',1050,-55,[.8,2,.8],0],
-    ['torch',770,-53,[.8,2,.8],0],['torch',830,-80,[.8,2,.8],0],
-    ['table',800,-72,[2,1,1.3],0],['bench',803,-72,[2,.8,1],1.57],
-    ['crate',797,-79,[1,1,1],.2],['barrel',809,-83,[1,1.4,1],0],
+    ['torch',762,-59,[.8,2,.8],0],['torch',830,-80,[.8,2,.8],0],
+    ['table',827,-78,[2,1,1.3],0],['bench',830,-78,[2,.8,1],1.57],
+    ['crate',809,-115,[1,1,1],.2],['barrel',811,-117,[1,1.4,1],0],
     ['lookout',133,-48,[3,3.5,2],.5],['rail',132,-46,[4,1.8,.7],.5]
   ])placeCamp(key,x,z,size,a);
   // Small readable signs mark the fork and the village approach.
@@ -365,7 +365,8 @@ export async function makeWorld(scene) {
   for(const [x,z,text,angle] of [
     [106,-12,'Brackenford',.2],[276,0,'Cinderwatch',-.4],
     [337,-42,'Brackenford',.3],[730,-10,'Brackenford',.3],
-    [750,-22,'Brackenford',.3],[850,-18,'Hollowmere',.3]
+    [750,-22,'Brackenford',.3],[804,-91,'Road Junction',.3],
+    [842,-112,'North Road',.3],[853,-43,'South Road',.3]
   ]){
     const sign=new THREE.Group();sign.position.set(x,surfaceHeight(x,z),z);sign.rotation.y=angle;group.add(sign);
     const post=mesh(new THREE.BoxGeometry(.17,2.1,.17),signWood,sign);post.position.y=1.05;post.castShadow=true;
