@@ -87,9 +87,11 @@ export const pathShaderGLSL=/* glsl */`
 export function bindPathMaterial(shader,mask,side,cellSize,positionName,bounds=null){
   const width=bounds?.width??side,rows=bounds?.rows??side,offsetX=bounds?.offsetX??side/2,offsetZ=bounds?.offsetZ??side/2;
   shader.uniforms.pathSplatmap={value:mask};
+  if(bounds?.eastMask)shader.uniforms.eastPathSplatmap={value:bounds.eastMask};
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
     varying vec3 ${positionName};
     uniform sampler2D pathSplatmap;
+    ${bounds?.eastMask?"uniform sampler2D eastPathSplatmap;":""}
     ${pathShaderGLSL}`)
     .replace('#include <map_fragment>',`#include <map_fragment>
       vec2 dirtWorld=${positionName}.xz;
@@ -100,7 +102,9 @@ export function bindPathMaterial(shader,mask,side,cellSize,positionName,bounds=n
         float snow=smoothstep(${52/2.1},${58/2.1},${positionName}.y);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.83,.91),snow);
         vec2 pathCell=dirtWorld/${cellSize.toFixed(9)}+vec2(${offsetX.toFixed(1)},${offsetZ.toFixed(1)});
-        vec4 splat=texture2D(pathSplatmap,pathCell/vec2(${width.toFixed(1)},${rows.toFixed(1)}));
+        vec4 splat=${bounds?.eastMask
+          ? `(pathCell.x>=${side.toFixed(1)} ? texture2D(eastPathSplatmap,(pathCell-vec2(${side.toFixed(1)},0.0))/${side.toFixed(1)}) : texture2D(pathSplatmap,pathCell/${side.toFixed(1)}))`
+          : `texture2D(pathSplatmap,pathCell/vec2(${width.toFixed(1)},${rows.toFixed(1)}))`};
         if(splat.r>.5&&snow<.999){
           float coverage=pathCoverage(splat,pathCell,dirtWorld,dirtPixel)*(1.0-snow);
           if(coverage>.001){

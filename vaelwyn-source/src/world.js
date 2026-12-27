@@ -1,4 +1,4 @@
-import {inEasternLand,inWorld} from './world-bounds.js';
+import {inWorld} from './world-bounds.js';
 import {createCollisionIndex} from './collision-index.js';
 import {mobileDevice} from './device-quality.js';
 import {frontierRoad,frontierSpurs,frontierHomes,nearFrontierVillage,nearFrontierCamp} from './frontier-world.js';
@@ -105,10 +105,6 @@ export async function makeWorld(scene) {
   const water=mesh(new THREE.CircleGeometry(1,64),standard(0x4297ac,{roughness:.27,metalness:.08}),group);
   water.rotation.x=-Math.PI/2; water.scale.set(hollowmereLake.rx*1.35,hollowmereLake.rz*1.25,1);
   water.position.set(hollowmereLake.x,1.4/2.1,hollowmereLake.z); water.receiveShadow=true;
-
-  // Sea around the eastern peninsula, below its walkable shoreline.
-  const sea=mesh(new THREE.PlaneGeometry(560,640),standard(0x4297ac,{roughness:.27,metalness:.08}),group);
-  sea.rotation.x=-Math.PI/2;sea.position.set(1080,1.4/2.1,-55);
 
   const loader=new GLTFLoader();
   const names={
@@ -279,17 +275,25 @@ export async function makeWorld(scene) {
     if(rand()<.24)place(rand()<.5?'bushA':'rock',x+2,z+2,.7+rand()*1.5,rand()*6.28);
    }
   }
-  // The new eastern peninsula has its own woodland, clearings and road verge.
-  for(let gx=765;gx<1240;gx+=12){
+  // Woodland across the second square, with clearings along the road.
+  for(let gx=765;gx<2390;gx+=20){
    if(performance.now()-lastYield>12){await yieldToBrowser();lastYield=performance.now();}
-   for(let gz=-310;gz<210;gz+=12){
+   for(let gz=-790;gz<790;gz+=20){
     const x=gx+(rand()-.5)*8,z=gz+(rand()-.5)*8;
-    if(!inEasternLand(x,z,-12)||height(x,z)>12||nearRoad(x,z,10))continue;
+    if(!inWorld(x,z)||height(x,z)>12||nearRoad(x,z,10))continue;
     if(noise(x*.015,z*.015)<-.35||rand()<.18)continue;
     const keys=['treeA','treeB','treeC','treeD','treeE','treeF'];
     place(keys[Math.floor(rand()*keys.length)],x,z,8+rand()*9,rand()*Math.PI*2);
     if(rand()<.24)place(rand()<.5?'bushA':'rock',x+2,z+2,.7+rand()*1.5,rand()*6.28);
    }
+  }
+  // Fill the original square's corners beyond the old circular boundary.
+  for(let gx=-790;gx<760;gx+=22)for(let gz=-790;gz<790;gz+=22){
+    const x=gx+(rand()-.5)*8,z=gz+(rand()-.5)*8;
+    if(basinRadius(x,z)<740||!inWorld(x,z)||height(x,z)>12||nearRoad(x,z,10))continue;
+    if(noise(x*.015,z*.015)<-.35||rand()<.18)continue;
+    const keys=['treeA','treeB','treeC','treeD','treeE','treeF'];
+    place(keys[Math.floor(rand()*keys.length)],x,z,8+rand()*9,rand()*Math.PI*2);
   }
   // Surround the camp with trees while leaving its clearing open.
   for(const [radius,count] of [[31,22],[38,27],[45,31]]) {
@@ -311,9 +315,9 @@ export async function makeWorld(scene) {
       forestSites.push({x:sx,z:sz});
    }
   }
-  for(let x=780;x<1220;x+=14)for(let z=-250;z<170;z+=14){
+  for(let x=780;x<2390;x+=22)for(let z=-790;z<790;z+=22){
     const sx=x+(rand()-.5)*3,sz=z+(rand()-.5)*3;
-    if(inEasternLand(sx,sz,-18)&&!isSafe(sx,sz)&&height(sx,sz)<12&&!nearRoad(sx,sz,8))
+    if(inWorld(sx,sz)&&!isSafe(sx,sz)&&height(sx,sz)<12&&!nearRoad(sx,sz,8))
       forestSites.push({x:sx,z:sz});
   }
   for(let i=0;i<45;i++) {
@@ -351,9 +355,9 @@ export async function makeWorld(scene) {
     ['torch',495,-61,[.8,2,.8],0],['torch',600,-37,[.8,2,.8],0],
     ['torch',730,-10,[.8,2,.8],0],['torch',845,-82,[.8,2,.8],0],
     ['torch',955,-69,[.8,2,.8],0],['torch',1050,-55,[.8,2,.8],0],
-    ['torch',1135,-110,[.8,2,.8],0],['torch',1210,-80,[.8,2,.8],0],
-    ['table',1190,-72,[2,1,1.3],0],['bench',1193,-72,[2,.8,1],1.57],
-    ['crate',1187,-79,[1,1,1],.2],['barrel',1199,-83,[1,1.4,1],0],
+    ['torch',770,-53,[.8,2,.8],0],['torch',830,-80,[.8,2,.8],0],
+    ['table',800,-72,[2,1,1.3],0],['bench',803,-72,[2,.8,1],1.57],
+    ['crate',797,-79,[1,1,1],.2],['barrel',809,-83,[1,1.4,1],0],
     ['lookout',133,-48,[3,3.5,2],.5],['rail',132,-46,[4,1.8,.7],.5]
   ])placeCamp(key,x,z,size,a);
   // Small readable signs mark the fork and the village approach.
@@ -361,7 +365,7 @@ export async function makeWorld(scene) {
   for(const [x,z,text,angle] of [
     [106,-12,'Brackenford',.2],[276,0,'Cinderwatch',-.4],
     [337,-42,'Brackenford',.3],[730,-10,'Brackenford',.3],
-    [1005,-40,'Brackenford',.3],[1160,-90,'Brackenford',.3]
+    [750,-22,'Brackenford',.3],[850,-18,'Hollowmere',.3]
   ]){
     const sign=new THREE.Group();sign.position.set(x,surfaceHeight(x,z),z);sign.rotation.y=angle;group.add(sign);
     const post=mesh(new THREE.BoxGeometry(.17,2.1,.17),signWood,sign);post.position.y=1.05;post.castShadow=true;

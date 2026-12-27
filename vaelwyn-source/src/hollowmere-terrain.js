@@ -1,4 +1,4 @@
-import {EAST_GRID_MAX,inEasternLand} from './world-bounds.js';
+import {EAST_GRID_MAX} from './world-bounds.js';
 import {groupTerrain} from './terrain-culling.js';
 import {plateauQuad,mergePlateauTiles} from './terrain-plateau.js';
 import {joinTerrainPaths,localPathIndexes} from './terrain-join.js';
@@ -100,13 +100,24 @@ class GLTFLoaderCache {
 // Render the outer ground and hills with the same kit pieces as the village.
 export async function addOuterTerrain(parent,roadCells) {
   const loader=new GLTFLoaderCache(),half=560,side=half*2,maxX=EAST_GRID_MAX,width=half+maxX;
+  // Compute shared edges across the join before splitting the two GPU textures.
   const indexes=[];
   for(const key of roadCells){
     const [x,z]=key.split(',').map(Number);
-    if(x>=-half&&x<maxX&&z>=-half&&z<half)indexes.push((z+half)*width+x+half);
+    if(z>=-half&&z<half&&x>=-half&&x<maxX)indexes.push((z+half)*width+x+half);
   }
-  const mask=new THREE.DataTexture(pathSplat(width,indexes,side),width,side,THREE.RGBAFormat);
-  mask.magFilter=mask.minFilter=THREE.NearestFilter;mask.needsUpdate=true;
+  const pixels=pathSplat(width,indexes,side);
+  const westPixels=new Uint8Array(side*side*4),eastPixels=new Uint8Array(side*side*4);
+  for(let z=0;z<side;z++){
+    const row=z*width*4,split=row+side*4;
+    westPixels.set(pixels.subarray(row,split),z*side*4);
+    eastPixels.set(pixels.subarray(split,split+side*4),z*side*4);
+  }
+  const makeMask=data=>{
+    const texture=new THREE.DataTexture(data,side,side,THREE.RGBAFormat);
+    texture.magFilter=texture.minFilter=THREE.NearestFilter;texture.needsUpdate=true;return texture;
+  };
+  const mask=makeMask(westPixels),eastMask=makeMask(eastPixels);
   const materials=new Map();
   function paint(source){
     if(materials.has(source))return materials.get(source);
@@ -120,7 +131,7 @@ export async function addOuterTerrain(parent,roadCells) {
             op=instanceMatrix*op;
           #endif
           vOuterPosition=(modelMatrix*op).xyz;`);
-      bindPathMaterial(shader,mask,side,CELL,'vOuterPosition',{width,rows:side,offsetX:half,offsetZ:half});
+      bindPathMaterial(shader,mask,side,CELL,'vOuterPosition',{eastMask});
     };
     m.customProgramCacheKey=()=> 'outer-path-dirt-v2';materials.set(source,m);return m;
   }
@@ -134,7 +145,7 @@ export async function addOuterTerrain(parent,roadCells) {
   const index=(x,z)=>(z+half+1)*stride+x+half+1;
   for(let z=-half-1;z<=half;z++)for(let x=-half-1;x<=maxX;x++){
     const wx=(x+.5)*CELL,wz=(z+.5)*CELL;
-    levels[index(x,z)]=x<half||inEasternLand(wx,wz)?outerLevel(wx,wz):0;
+    levels[index(x,z)]=x< -half||x>=maxX||z< -half||z>=half?0:outerLevel(wx,wz);
   }
   const levelAt=(x,z)=>x< -half-1||x>maxX||z< -half-1||z>half?0:levels[index(x,z)]??0;
   const records=[];
@@ -171,7 +182,7 @@ export async function addOuterTerrain(parent,roadCells) {
   }
   // Skip entire regions of flat ground before Three traverses their batches.
   const topChunks=groupTerrain(group,topMeshes,96);
-  const has=(x,y,z)=>y>=0&&(x/2.1<half*CELL||inEasternLand(x/2.1,z/2.1))&&Math.round(y/2)<outerLevel(x/2.1,z/2.1);
+  const has=(x,y,z)=>y>=0&&x/2.1>=-half*CELL&&x/2.1<maxX*CELL&&z/2.1>=-half*CELL&&z/2.1<half*CELL&&Math.round(y/2)<outerLevel(x/2.1,z/2.1);
   const hills=await renderAutoTerrain(records,name=>loader.load(name),{
     paintSurface:paint,nativeJoins:true,omitBuried:true,hasCell:has
   });

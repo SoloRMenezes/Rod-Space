@@ -1,5 +1,5 @@
 // RoV-style exploration squares. The finite Mini map uses smaller cells.
-export function createMapExploration({extent,grid=96,storage,key='vaelwyn-mini-map-explored-v1',previousExtent=null}){
+export function createMapExploration({extent,grid=96,storage,key='vaelwyn-mini-map-explored-v1',previousExtent=null,previousGrid=96,previousKey='vaelwyn-mini-map-explored-v1'}){
   const cells=new Set(),cell=extent*2/grid;
   const valid=(x,z)=>x>=0&&z>=0&&x<grid&&z<grid;
   try{
@@ -9,10 +9,13 @@ export function createMapExploration({extent,grid=96,storage,key='vaelwyn-mini-m
   // Preserve explored areas when the world map grows.
   if(previousExtent && !storage?.getItem(key)){
     try{
-      const old=JSON.parse(storage?.getItem('vaelwyn-mini-map-explored-v1')||'[]');
-      for(const n of old)if(Number.isInteger(n)&&n>=0&&n<96*96){
-        const x=(n%96+.5)*previousExtent*2/96-previousExtent;
-        const z=(Math.floor(n/96)+.5)*previousExtent*2/96-previousExtent;
+      let old=JSON.parse(storage?.getItem(previousKey)||'[]'),oldExtent=previousExtent,oldGrid=previousGrid;
+      if(!old.length&&previousKey!=='vaelwyn-mini-map-explored-v1'){
+        old=JSON.parse(storage?.getItem('vaelwyn-mini-map-explored-v1')||'[]');oldExtent=775;oldGrid=96;
+      }
+      for(const n of old)if(Number.isInteger(n)&&n>=0&&n<oldGrid*oldGrid){
+        const x=(n%oldGrid+.5)*oldExtent*2/oldGrid-oldExtent;
+        const z=(Math.floor(n/oldGrid)+.5)*oldExtent*2/oldGrid-oldExtent;
         const a=Math.floor((x+extent)/cell),b=Math.floor((z+extent)/cell);
         if(valid(a,b))cells.add(b*grid+a);
       }

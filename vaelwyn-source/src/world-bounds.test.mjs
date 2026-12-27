@@ -1,15 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {inWorld,inEasternLand,EAST_EDGE,MAP_EXTENT} from './world-bounds.js';
+import {inWorld,inEasternLand,EAST_EDGE,MAP_EXTENT,SQUARE_HALF} from './world-bounds.js';
 import {frontierVillage,frontierHomes,frontierRoad} from './frontier-world.js';
 import {outerLevel} from './outer-terrain.js';
 import {pathSplat} from './path-material.js';
 import {createMapExploration} from './map-exploration.js';
 
-test('Brackenford sits at the tip of a playable eastern land extension',()=>{
- assert(inWorld(0,0));assert(inWorld(1000,-35));assert(inWorld(1190,-75));
- assert(EAST_EDGE-frontierVillage.x<=60);
- assert(!inWorld(EAST_EDGE+1,-55));assert(!inEasternLand(1000,400));
+test('two equal land squares meet at Brackenford',()=>{
+ assert(inWorld(0,0));assert(inWorld(1000,700));assert(inWorld(2300,-700));
+ assert.equal(frontierVillage.x,SQUARE_HALF);
+ assert.equal(EAST_EDGE-SQUARE_HALF,2*SQUARE_HALF);
+ assert(inWorld(-799,799));assert(!inWorld(2401,0));assert(!inWorld(1000,801));
  for(const h of frontierHomes)assert(inWorld(h.x,h.z));
  for(const [x,z] of frontierRoad){assert(inWorld(x,z));assert.equal(outerLevel(x,z),1);}
 });

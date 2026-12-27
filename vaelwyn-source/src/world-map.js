@@ -34,7 +34,7 @@ export function createWorldMap() {
   const canvas=dialog.querySelector('canvas'),gc=canvas.getContext('2d');
   let base=null,centerX=0,centerZ=0,zoom=2.6,latest=null,selected=null;
   const miniCache=createMiniMapCache(),miniMarkers=miniCache.markers;
-  const exploration=createMapExploration({extent,grid:160,storage:localStorage,key:'vaelwyn-mini-map-explored-v2',previousExtent:775});
+  const exploration=createMapExploration({extent,grid:256,storage:localStorage,key:'vaelwyn-mini-map-explored-v3',previousExtent:1300,previousGrid:160,previousKey:'vaelwyn-mini-map-explored-v2'});
   const fog=document.createElement('canvas');fog.width=fog.height=exploration.grid;
   const fogCtx=fog.getContext('2d');
   function paintFog(){
@@ -57,9 +57,11 @@ export function createWorldMap() {
     base=document.createElement('canvas');base.width=base.height=size;
     const c=base.getContext('2d'),scale=size/(extent*2),px=x=>(x+extent)*scale;
     for(let y=0;y<size;y+=2)for(let x=0;x<size;x+=2) {
-      const wx=(x+1)/scale-extent,wz=(y+1)/scale-extent,h=height(wx,wz);
+      const wx=(x+1)/scale-extent,wz=(y+1)/scale-extent;
+      if(!inWorld(wx,wz)){c.fillStyle='#29382d';c.fillRect(x,y,2,2);continue;}
+      const h=height(wx,wz);
       const shade=Math.max(.65,Math.min(1.12,.91+(h-height(wx+2,wz))*.07+h*.006));
-      const rgb=!inWorld(wx,wz)?[63,100,119]:lakeRadius(wx,wz)<1.02?[63,119,140]:h>23?[205,218,211]:h>12?[139,144,126]:h>5?[113,139,89]:[130,158,97];
+      const rgb=lakeRadius(wx,wz)<1.02?[63,119,140]:h>23?[205,218,211]:h>12?[139,144,126]:h>5?[113,139,89]:[130,158,97];
       c.fillStyle='rgb('+rgb.map(v=>Math.round(v*shade)).join(',')+')';
       c.fillRect(x,y,2,2);
     }
