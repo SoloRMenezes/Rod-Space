@@ -14,7 +14,7 @@ import {UPPER_PRESET,upperChamberEntered} from './dungeon-upper-chamber.js';
 import {DUNGEON_WALL_HEIGHT,DUNGEON_FOG_COLOR,DUNGEON_FOG_DENSITY} from './dungeon-atmosphere.js';
 import {jailPursuitTarget} from './dungeon-jail.js';
 import {findBlinkLanding} from './blink-landing.js';
-import {hostileRadius} from './hostile-collision.js';
+import {hostileRadius,separationDistance} from './hostile-collision.js';
 import {connectShard} from './shard.js';
 import {peerAppearance} from './peer-appearance.js';
 import {canUseEntrance,WORLD_ENTRANCES,entranceById,isPublicEntrance} from './world-entrances.js';
@@ -843,8 +843,9 @@ function updateHostiles(dt) {
     for(const other of hostiles) {
       if(other===h)continue;
       const dx=p.x-other.root.position.x,dz=p.z-other.root.position.z;
-      const d=Math.hypot(dx,dz),spacing=(h.hitRadius||.7)+(other.hitRadius||.7)+.12;
-      if(d>=spacing)continue;
+      const spacing=(h.hitRadius||.7)+(other.hitRadius||.7)+.12;
+      const d=separationDistance(dx,dz,spacing);
+      if(d<0)continue;
       const ux=d>.001?dx/d:Math.cos(h.phase),uz=d>.001?dz/d:Math.sin(h.phase);
       const step=Math.min((spacing-d)*.5,dt*2);
       if(canStep(p.x+ux*step,p.z))p.x+=ux*step;
