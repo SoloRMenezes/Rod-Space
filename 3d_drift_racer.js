@@ -2,6 +2,7 @@ import * as THREE from './assets/vendor/three.module.min.js';
 import { GLTFLoader } from './assets/vendor/GLTFLoader-module.js';
 import { FINISHES, configureSurface, setSurfaceFinish, markRoofPanels, setGlassFinish } from './tokyo-car-finishes.js?v=20261219-paintfix';
 import { COSMO_CARS, loadCosmoCars, cloneCosmoCar, paintCosmoCar, disposeCosmoCar } from './tokyo-cosmo-cars.js?v=20261219-paintfix';
+import { createVisibility, sectorKey } from './tokyo-visibility.js?v=20261226-culling';
 import { createBaysideWorld } from './tokyo-bayside.js';
 import { cityNames, getCityWorld } from './tokyo-city-districts.js?v=20261220-wide';
 import { crossedCircuitGate } from './atomic-circuit-layout.js?v=20261220-wide';
@@ -500,6 +501,7 @@ async function loadRx7Template(){
       lastUpdate: 0
     };
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.info.autoReset=false;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileDevice ? 1.05 : 1.3));
     renderer.shadowMap.enabled = false;
 
@@ -616,6 +618,7 @@ async function loadRx7Template(){
     const nitroDrainRate = 29, nitroRechargeRate = 8.5, nitroReadyThreshold = 45;
     const nitroBottleRespawnMs = 120000, nitroPickupRadius = 4.5;
     const solidColliders = [];
+    const visibility = createVisibility();
     const citySummary = { buildings: [], parks: [], shrines: [], boundaryRadius, outerRoadRadius, roadWidth: trackWidth };
     scene.userData.city = citySummary;
     let citySeed = 9347;
@@ -906,6 +909,7 @@ async function loadRx7Template(){
         const mat = facadeMaterial(Math.floor(cityRandom() * 5), h > 55, rural);
         const lowerHeight = h > 55 ? h * 0.72 : h;
         const building = staticBox(w, lowerHeight, d, x, roadSurfaceY + lowerHeight / 2, z, mat); registerMeshBoxCollider(building);
+        visibility.addBlocker(x,roadSurfaceY,z,w,lowerHeight,d);
         citySummary.buildings.push({ x, z, w, d, h, rural });
         if (h > 55) staticBox(w * 0.76, h - lowerHeight, d * 0.76, x, roadSurfaceY + lowerHeight + (h - lowerHeight) / 2, z, mat);
         if (rural) {
@@ -934,6 +938,7 @@ async function loadRx7Template(){
       const a = i / 180 * Math.PI * 2, r = 428, x = Math.cos(a) * r, z = Math.sin(a) * r, w = 9, d = 9, h = 7;
       if (streetCenters.some(c => Math.abs(x - c) < 12 || Math.abs(z - c) < 12) || citySummary.buildings.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + 2 && Math.abs(b.z - z) < (b.d + d) / 2 + 2)) continue;
       const house = staticBox(w, h, d, x, roadSurfaceY + h / 2, z, facadeMaterial(i % 5, false, true)); registerMeshBoxCollider(house);
+      visibility.addBlocker(x,roadSurfaceY,z,w,h,d);
       const roof = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 4), palette.dark); roof.scale.set(7, 3, 7); roof.rotation.y = Math.PI / 4; roof.position.set(x, h + 1.5 + roadSurfaceY, z); scene.add(roof);
       staticBox(1.7, 2.6, 0.15, x, 1.8, z + d / 2, palette.dark);
       citySummary.buildings.push({ x, z, w, d, h, rural: true });
@@ -1050,8 +1055,12 @@ async function loadRx7Template(){
       scene.traverse(mesh => {
         if (!mesh.isMesh || mesh.isInstancedMesh || Array.isArray(mesh.material) || !mesh.geometry.parameters) return;
         const isBox = mesh.geometry.type === 'BoxGeometry';
-        const key = mesh.material.uuid + ':' + (isBox ? 'box' : mesh.geometry.type + JSON.stringify(mesh.geometry.parameters));
-        if (!batches.has(key)) batches.set(key, { geometry: isBox ? boxGeometry : mesh.geometry, material: mesh.material, matrices: [] });
+        const p = mesh.geometry.parameters;
+        if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
+        const size=mesh.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(new THREE.Vector3().setFromMatrixScale(mesh.matrixWorld));
+        const detail=Math.max(size.x,size.y,size.z)<3;
+        const key = sectorKey(mesh.matrixWorld.elements[12],mesh.matrixWorld.elements[14])+':'+detail+':'+mesh.material.uuid + ':' + (isBox ? 'box' : mesh.geometry.type + JSON.stringify(p));
+        if (!batches.has(key)) batches.set(key, { geometry: isBox ? boxGeometry : mesh.geometry, material: mesh.material, matrices: [], detail });
         const matrix = mesh.matrixWorld.clone();
         if (isBox) { const p = mesh.geometry.parameters; matrix.multiply(new THREE.Matrix4().makeScale(p.width, p.height, p.depth)); }
         batches.get(key).matrices.push(matrix); remove.push(mesh);
@@ -1059,7 +1068,7 @@ async function loadRx7Template(){
       remove.forEach(mesh => mesh.removeFromParent());
       batches.forEach(batch => {
         const instances = new THREE.InstancedMesh(batch.geometry, batch.material, batch.matrices.length);
-        batch.matrices.forEach((matrix, i) => instances.setMatrixAt(i, matrix)); instances.instanceMatrix.needsUpdate = true; instances.computeBoundingSphere(); scene.add(instances);
+        batch.matrices.forEach((matrix, i) => instances.setMatrixAt(i, matrix)); instances.instanceMatrix.needsUpdate = true; instances.computeBoundingSphere(); instances.computeBoundingBox(); scene.add(instances); visibility.register(instances,'tokyo',batch.detail);
       });
       citySummary.staticDrawBatches = batches.size;
     }
@@ -1140,6 +1149,11 @@ async function loadRx7Template(){
       }
     }
     scene.add(bayside.group);
+    visibility.registerWorld(bayside.group,'bayside');
+    for(const b of bayside.buildings){
+      visibility.addBlocker(b.x,roadSurfaceY,b.z,b.w,10,b.d,'bayside');
+      visibility.addBlocker(b.x,roadSurfaceY+10,b.z,b.w*.86,b.h,b.d*.85,'bayside');
+    }
     scene.userData.bayside = {radius:bayside.radius, roadWidth:bayside.roadWidth, buildings:bayside.buildings.length};
 
     // Query nearby geometry rather than scanning the entire city each frame.
@@ -2897,13 +2911,23 @@ async function loadRx7Template(){
     // Loop order: read input, update physics, resolve collisions, update
     // effects/HUD, then move the camera and render.
 
+    const visibilityOverlay=document.getElementById('visibility-debug');
+    let debugVisible=false,debugNext=0;
+    function toggleVisibilityDebug(){
+      debugVisible=!debugVisible;visibilityOverlay.hidden=!debugVisible;debugNext=0;
+    }
+    window.addEventListener('keydown',e=>{
+      if(e.code==='F3'&&!e.repeat){e.preventDefault();toggleVisibilityDebug();}
+    });
+    document.getElementById('visibility-toggle').addEventListener('click',toggleVisibilityDebug);
     let runTime = 0;
     let lastTime = performance.now();
 
     function loop(now) {
       requestAnimationFrame(loop);
 
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const frameMs=Math.max(0,now-lastTime);
+      const dt = Math.min(0.05, frameMs / 1000);
       lastTime = now;
       if (isMobileDevice && state.isGameRunning && !state.isPaused) {
         const size = getViewportSize();
@@ -3251,7 +3275,17 @@ async function loadRx7Template(){
 
       drawMinimap(now);
       renderGaragePreview();
-      renderNitroBloom(renderer, scene, camera, carGroup, state.isGameRunning && exhaustFlames.some(flame => flame.visible));
+      const visibilityStats=visibility.update(camera,state.selectedMap,state.currentSpeed,now/1000);
+      renderer.info.reset();
+      const renderMain=()=>renderNitroBloom(renderer, scene, camera, carGroup, state.isGameRunning && exhaustFlames.some(flame => flame.visible));
+      if(renderer.shadowMap.enabled)visibility.withFullScene(state.selectedMap,renderMain);
+      else renderMain();
+      if(debugVisible && now>=debugNext){
+        debugNext=now+250;
+        visibilityOverlay.textContent='Draw calls '+renderer.info.render.calls+' · Static batches '+visibilityStats.batches+
+          '\nVisible '+visibilityStats.visible+' · Culled '+visibilityStats.culled+' (static instances)'+
+          '\nFrame '+frameMs.toFixed(1)+' ms';
+      }
     }
 
     const minimap = document.getElementById('minimap'), mini = minimap.getContext('2d');
@@ -3307,7 +3341,7 @@ async function loadRx7Template(){
           const ctx=miniCanvas.getContext('2d');ctx.drawImage(world.canvas,0,0,320,320);
           ctx.translate(160,160);ctx.scale(160/world.radius,160/world.radius);ctx.fillStyle='#c2c9c4';
           for(const c of world.colliders)if(c.type==='box')ctx.fillRect(c.minX,c.minZ,c.maxX-c.minX,c.maxZ-c.minZ);
-          world.mini=miniCanvas;scene.add(world.group);cityWorlds.set(id,world);
+          world.mini=miniCanvas;scene.add(world.group);visibility.registerWorld(world.group,id);cityWorlds.set(id,world);
           const bottles=world.bottles || Array.from({length:7},(_,i)=>({x:0,z:-270+i*90,rotation:0,map:id}));
           bottles.forEach(addBottle);
         } catch(e) {

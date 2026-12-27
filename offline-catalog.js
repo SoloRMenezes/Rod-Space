@@ -14999,13 +14999,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "3d_drift_racer.html",
-        "bytes": 23183,
-        "sha256": "679802730a917c1e951aed4cfd6b7bb0b01a4eb701c6a7dd8f0193625bcbe249"
+        "bytes": 23895,
+        "sha256": "7373187d50848ea8ddf236daa908d713e1f85a7a6f00f547a5a8ce4a208cc58c"
       },
       {
         "path": "3d_drift_racer.js",
-        "bytes": 170142,
-        "sha256": "cbd7ad2e7f437a967c584fe0186fd412f7993076ee8608d950696e86c0b9c014"
+        "bytes": 172327,
+        "sha256": "adb0012ae42f10729467b0b3f5ebca85a166ebfc6decb3fdcdedacaab68a587f"
       },
       {
         "path": "assets/atomic-circuit/curve.glb",
@@ -15381,10 +15381,15 @@ self.OFFLINE_CATALOG = {
         "path": "tokyo-driving.js",
         "bytes": 4763,
         "sha256": "a7cdb32b5660640fbc3858b30468eb2b8d0777d13715111ed70390ad069b2ae4"
+      },
+      {
+        "path": "tokyo-visibility.js",
+        "bytes": 7572,
+        "sha256": "282ba535c8c248c13a6f62376eabe5aa362fa59210d51bf99f9e73746708e35c"
       }
     ],
-    "bytes": 48277574,
-    "version": "dc6afd7ac7a38a6e"
+    "bytes": 48288043,
+    "version": "200e6bf34f6250aa"
   },
   "web_weavers": {
     "name": "Web Weavers",
