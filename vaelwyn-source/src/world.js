@@ -1,3 +1,4 @@
+import {createCollisionIndex} from './collision-index.js';
 import {frontierRoad,frontierSpurs,frontierHomes,nearFrontierVillage,nearFrontierCamp} from './frontier-world.js';
 import {freezeStaticTransforms} from './static-scene.js';
 import {yieldToBrowser} from './boot-assets.js';
@@ -373,29 +374,25 @@ export async function makeWorld(scene) {
   }
   flowers.count=count; group.add(flowers);
 
-  const collisionCells=new Map(),cellSize=8;
+  const collisionCells=createCollisionIndex();
   for(const c of collisions) {
     // Index every occupied cell, including wide and rotated building footprints.
     const minX=c.type==='building'?c.volumeBounds.minX:c.x-c.r, maxX=c.type==='building'?c.volumeBounds.maxX:c.x+c.r;
     const minZ=c.type==='building'?c.volumeBounds.minZ:c.z-c.r, maxZ=c.type==='building'?c.volumeBounds.maxZ:c.z+c.r;
-    for(let i=Math.floor((minX-.28)/cellSize);i<=Math.floor((maxX+.28)/cellSize);i++)
-      for(let j=Math.floor((minZ-.28)/cellSize);j<=Math.floor((maxZ+.28)/cellSize);j++){
-        const key=i+','+j;
-        if(!collisionCells.has(key))collisionCells.set(key,[]);
-        collisionCells.get(key).push(c);
-      }
+    collisionCells.add(c,minX,maxX,minZ,maxZ);
   }
+  const nearbyColliders=collisionCells.at;
   function isClearAt(x,z) {
-    const cell=collisionCells.get(Math.floor(x/cellSize)+','+Math.floor(z/cellSize));
-    if(!cell)return true;
-    return !cell.some(c=>c.type==='building'?buildingBlocks(c,x,z,.28):(x-c.x)**2+(z-c.z)**2<(c.r+.28)**2);
-  }
-  function nearbyColliders(x,z){
-    return collisionCells.get(Math.floor(x/cellSize)+','+Math.floor(z/cellSize))||[];
+    for(const c of nearbyColliders(x,z)){
+      if(c.type==='building'?buildingBlocks(c,x,z,.28):(x-c.x)**2+(z-c.z)**2<(c.r+.28)**2)return false;
+    }
+    return true;
   }
   function isClearAtHeight(x,z,feet){
-    return !nearbyColliders(x,z).some(c=>c.type==='building'?buildingBodyBlocks(c,x,z,feet):
-      (x-c.x)**2+(z-c.z)**2<(c.r+.28)**2);
+    for(const c of nearbyColliders(x,z)){
+      if(c.type==='building'?buildingBodyBlocks(c,x,z,feet):(x-c.x)**2+(z-c.z)**2<(c.r+.28)**2)return false;
+    }
+    return true;
   }
   function objectSurfaceAt(x,z,ceiling){
     let floor=-Infinity;
