@@ -1,3 +1,4 @@
+import {yieldToBrowser} from './boot-assets.js';
 import * as THREE from 'three';
 const ASSETS={
   topCenter:'Hill_Top_E_Center',topSide:'Hill_Top_B_Side',
@@ -267,7 +268,11 @@ let plateauPromise;
 const tuckedTopPromises=new Map();
 // Batch the kit meshes by spatial chunk.
 export async function renderAutoTerrain(records,loadModel,{paintSurface,surfaceStyle,omitBuried=false,hasCell,allowCorner,nativeJoins=false}={}) {
+  await yieldToBrowser();
   const plan=terrainPlan(records,hasCell), batches=new Map();
+  let lastYield=performance.now(),processed=0;
+  await yieldToBrowser();
+  lastYield=performance.now();
   function add(name,index,x,y,z,rotation,sx=1,sy=1,sz=1,style=null) {
     const id=[name,style,Math.floor(x/128),Math.floor(z/128)].join('|');
     if(!batches.has(id))batches.set(id,{name,style,entries:[]});
@@ -282,6 +287,7 @@ export async function renderAutoTerrain(records,loadModel,{paintSurface,surfaceS
   }
   const occupied=omitBuried ? new Set(plan.map(p=>key(p.x,p.y,p.z))) : null;
   for(const p of plan) {
+    if(++processed%256===0 && performance.now()-lastYield>12){await yieldToBrowser();lastYield=performance.now();}
     const {x,y,z,index,type,rotation,missing,surface,walls}=p;
     // Fully enclosed cells cannot be seen from any side.
     if(omitBuried && type==='Center' && !surface && (hasCell?hasCell(x,y-2,z):occupied.has(key(x,y-2,z))))continue;
@@ -329,6 +335,7 @@ export async function renderAutoTerrain(records,loadModel,{paintSurface,surfaceS
     } else if(name==='plateau') {
       parts=await (plateauPromise??=loadModel('Hill_Top_B_Side').then(m=>flatTopParts(m.parts)));
     } else parts=(await loadModel(name)).parts;
+    if(performance.now()-lastYield>12){await yieldToBrowser();lastYield=performance.now();}
     for(const part of parts) {
       const material=paintSurface && style ? paintSurface(part.material,style==='grass'?undefined:style) : part.material;
       const mesh=new THREE.InstancedMesh(part.geometry,material,entries.length);
