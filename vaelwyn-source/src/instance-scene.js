@@ -1,3 +1,4 @@
+import {loadInBatches} from './boot-assets.js';
 import {makeSummoningCircle} from './summoning-circle.js';
 import {TREASURY_PRESET} from './dungeon-treasury.js';
 import {flatTreasure} from './treasury-display.js';
@@ -36,14 +37,21 @@ export function loadInstanceModel(name,remastered=false){
  const source=instanceModelSource(name,remastered,roomLibrary.catalog);
  const key=source.pack+'/'+source.file;
  const path=import.meta.env.BASE_URL+'packs/'+source.pack+'/Models/gltf/'+source.file;
- if(!cache.has(key))cache.set(key,loader.loadAsync(path).then(g=>{
+ if(!cache.has(key))cache.set(key,loader.loadAsync(path).catch(error=>{throw Error("Instance asset "+path,{cause:error});}).then(g=>{
   if(/^(layout_(stone|wood)|piece_floor_|floorRocks$|floorWood$|tileBrickA_large$|floorDecoration_wood$)/.test(name))showFloorUndersides(g.scene);
   const box=new THREE.Box3().setFromObject(g.scene),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
   return {scene:g.scene,size,center,minY:box.min.y,openDoor:source.file==='reference_door_open.glb'};
  }).catch(error=>{cache.delete(key);throw error;}));
  return cache.get(key);
 }
-export function preloadInstanceModels(){return Promise.all(models.map(n=>loadInstanceModel(n)));}
+export function preloadInstanceModels(){
+ const names=new Set([...models,...dungeonModels,'kit_key','kit_chest_gold',
+   ...roomLibrary.presets.filter(p=>p.enabled).flatMap(p=>p.props.map(v=>v.model))]);
+ const jobs=[...names].map(name=>[name,true]);
+ // Houses and world entrances also use the original pack.
+ for(const name of models)jobs.push([name,false]);
+ return loadInBatches(jobs,([name,remastered])=>loadInstanceModel(name,remastered));
+}
 function fit(asset,x,y,z,w,h,d,angle=0){
  const root=new THREE.Group(),obj=clone(asset.scene),s=asset.size;
  if(asset.openDoor){

@@ -51,7 +51,7 @@ export function createGrass(parent,{surfaceHeight,canGrow}){
   const ready=new THREE.FileLoader().setResponseType('arraybuffer')
     .loadAsync(base+'packs/godot-grass/demo-placements.bin')
     .then(data=>{if(!disposed)placements=new Float32Array(data);})
-    .catch(error=>console.error(error));
+    .catch(error=>{throw error;});
   function tier(distance){return distance<32?0:distance<50?1:2;}
   function ensureChunk(cx,cz,detail){
     const key=cx+','+cz,limit=limits[detail];

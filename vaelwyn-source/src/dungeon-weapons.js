@@ -23,11 +23,22 @@ for(const [id,item] of Object.entries(treasuryGear)){
  if(item.damage)dungeonWeapons[id]=item;
 }
 const loader=new GLTFLoader(),models=new Map(),thumbs=new Map();
+// Four free tool exports reference a missing second image. Reuse their
+// embedded atlas instead of letting GLTFLoader abort the entire boot.
+loader.register(parser=>({
+  name:'vaelwyn-tool-atlas-repair',
+  beforeRoot(){
+    const {images=[],textures=[]}=parser.json;
+    if(images.length)for(const texture of textures)
+      if(texture.source!==undefined&&!images[texture.source])texture.source=0;
+    return Promise.resolve();
+  }
+}));
 export function loadWeapon(id){
   const w=dungeonWeapons[id]||treasuryGear[id];if(!w)return Promise.reject(Error('Unknown weapon'));
   if(!models.has(w.model)){
     const url=import.meta.env.BASE_URL+(w.tool?'assets/kaykit-rpg-tools/'+w.model+'.glb':'assets/kaykit-gear/'+w.model+'.gltf');
-    models.set(w.model,loader.loadAsync(url).then(g=>g.scene).catch(e=>{models.delete(w.model);throw e;}));
+    models.set(w.model,loader.loadAsync(url).catch(error=>{throw Error("Weapon asset "+url,{cause:error});}).then(g=>g.scene).catch(e=>{models.delete(w.model);throw e;}));
   }
   return models.get(w.model);
 }

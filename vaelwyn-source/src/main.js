@@ -10,7 +10,8 @@ import {connectShard} from './shard.js';
 import {peerAppearance} from './peer-appearance.js';
 import {canUseEntrance,WORLD_ENTRANCES,entranceById,isPublicEntrance} from './world-entrances.js';
 import {newWorldState,readWorldState,applyInstanceAction,dungeonLayout,floorState,enemyHP,chestState,mimicEnemy,remainingTime,floorComplete,dungeonStairs,dungeonGroundHeight,dungeonKeyId,stairActivated} from './instance-state.js';
-import {createInteriorScene,makeMimic,addDungeonEntrances} from './instance-scene.js';
+import {createInteriorScene,makeMimic,addDungeonEntrances,preloadInstanceModels} from './instance-scene.js';
+import {loadInBatches,yieldToBrowser} from './boot-assets.js';
 import {createLoadingScreen} from './loading-screen.js';
 import {createFpsCounter} from './fps-counter.js';
 import {moveAcrossSurfaces,updateVertical} from './terrain-motion.js';
@@ -2109,6 +2110,18 @@ async function init() {
     const animationSets=['General','MovementBasic','MovementAdvanced','CombatMelee','CombatRanged','Simulation','Special','Tools'];
     const headFiles=['mageHeadA.glb','rogueHeadA.glb','knightHeadA.glb','barbarianHeadA.glb','skull.glb'];
     const assetRoot=import.meta.env.BASE_URL+'assets/';
+    // Load the assets used by spells, music, equipment and dungeon traversal
+    // before enabling the menu. Limit parsing pressure on the main thread.
+    const textureLoader=new THREE.TextureLoader();
+    const sprites=['campfire-flame','fireball-blast','frost-shatter','healing-aura',
+      'arcane-portal-ring','plasma-nova','smoke-bomb-puff','impact-hitstop-burst'];
+    const extraAssets=Promise.all([
+      preloadInstanceModels(),
+      loadInBatches([...Object.keys(treasuryGear),...Object.keys(dungeonWeapons)],id=>loadWeapon(id),6),
+      Promise.all(sprites.map(name=>textureLoader.loadAsync(import.meta.env.BASE_URL+'game-assets/vfx/'+name+'.png'))),
+      gameMusic.preload()
+    ]);
+    extraAssets.catch(()=>{});
     // Start independent downloads before the synchronous terrain construction.
     const [extras,result]=await Promise.all([
       Promise.all([
@@ -2172,8 +2185,9 @@ async function init() {
     let memorialAppearance=slots[0]?.appearance;
     try{memorialAppearance=JSON.parse(localStorage.getItem('vaelwyn-memorial-appearance'))||memorialAppearance;}catch{}
     if(memorialAppearance)await updateMemorial(memorialAppearance);
+    await extraAssets;
+    await loadingScreen.complete();
     ready=true;$('play').disabled=false;setLabel($('play'),'Play');
-    loadingScreen.complete();
   } catch(error) {
     console.error(error);loadingScreen.fail();setLabel($('play'),'Could not load the valley. Reload to retry.');
   }
