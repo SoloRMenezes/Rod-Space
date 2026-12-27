@@ -1,3 +1,4 @@
+import {createShadowSchedule} from './shadow-schedule.js';
 import {redGolemAppearance} from './skeleton-golem.js';
 import {makeSummoningCircle} from './summoning-circle.js';
 import {MINING_PRESET,miningEntered} from './dungeon-mining-chamber.js';
@@ -88,6 +89,8 @@ const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(innerWidth,innerHeight,false);
 renderer.shadowMap.enabled=true;
+renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+const shadowDue=createShadowSchedule();
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -1443,6 +1446,7 @@ bindSettings(()=>{
   renderer.toneMappingExposure=brightnessExposure(settings.brightness);
   camera.fov=settings.fov;camera.updateProjectionMatrix();
   renderer.shadowMap.enabled=settings.shadows;
+  if(settings.shadows)renderer.shadowMap.needsUpdate=true;
   if(shadowsEnabled!==settings.shadows) {
     shadowsEnabled=settings.shadows;
     scene.traverse(o=>{if(o.material)for(const m of (Array.isArray(o.material)?o.material:[o.material]))m.needsUpdate=true;});
@@ -2091,6 +2095,7 @@ function frame() {
   // Three.js frustum-culls each spatial batch. Portal visibility additionally
   // skips dungeon sections hidden behind solid walls.
   activeInstance?.view.updateVisibility?.(camera);
+  if(renderer.shadowMap.enabled&&shadowDue(now,focus,activeInstance))renderer.shadowMap.needsUpdate=true;
   renderer.render(scene,camera);
 }
 function collectAnimationClips(animationAssets) {
