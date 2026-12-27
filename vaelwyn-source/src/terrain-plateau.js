@@ -22,3 +22,20 @@ export function plateauQuad(source) {
  geometry.computeBoundingSphere();
  return geometry;
 }
+
+// Combine adjacent, equal-height tiles within one terrain chunk. World-space
+// shading still supplies the path and grass detail on the resulting rectangles.
+export function mergePlateauTiles(tiles) {
+ const remaining=new Map(tiles.map(([x,z,level])=>[x+','+z,level])),rectangles=[];
+ for(const [x,z,level] of tiles){
+  if(remaining.get(x+','+z)!==level)continue;
+  let w=1,d=1;
+  while(remaining.get((x+w)+','+z)===level)w++;
+  rows:for(;;d++){
+   for(let i=0;i<w;i++)if(remaining.get((x+i)+','+(z+d))!==level)break rows;
+  }
+  for(let j=0;j<d;j++)for(let i=0;i<w;i++)remaining.delete((x+i)+','+(z+j));
+  rectangles.push([x,z,level,w,d]);
+ }
+ return rectangles;
+}

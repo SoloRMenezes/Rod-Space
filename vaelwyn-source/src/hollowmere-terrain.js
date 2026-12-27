@@ -1,5 +1,5 @@
 import {groupTerrain} from './terrain-culling.js';
-import {plateauQuad} from './terrain-plateau.js';
+import {plateauQuad,mergePlateauTiles} from './terrain-plateau.js';
 import {joinTerrainPaths,localPathIndexes} from './terrain-join.js';
 import * as THREE from 'three';
 import {memorialPathCells} from './hollowmere-memorial.js';
@@ -153,11 +153,12 @@ export async function addOuterTerrain(parent,roadCells) {
           records.push({name:TERRAIN_CELL,x:(x+.5)*3,y:l*2,z:(z+.5)*3,rotation:0});
       } else coords.push([x,z,level]);
     }
+    const rectangles=mergePlateauTiles(coords);
     for(const part of topParts){
-      const mesh=new THREE.InstancedMesh(part.geometry,paint(part.material),coords.length);
-      coords.forEach(([x,z,level],i)=>{
-        matrix.makeScale(1/2.1,1/2.1,1/2.1);
-        matrix.setPosition((x+.5)*CELL,level*GROUND,(z+.5)*CELL);
+      const mesh=new THREE.InstancedMesh(part.geometry,paint(part.material),rectangles.length);
+      rectangles.forEach(([x,z,level,w,d],i)=>{
+        matrix.makeScale(w/2.1,1/2.1,d/2.1);
+        matrix.setPosition((x+w/2)*CELL,level*GROUND,(z+d/2)*CELL);
         partMatrix.multiplyMatrices(matrix,part.matrix);mesh.setMatrixAt(i,partMatrix);
       });
       mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);
