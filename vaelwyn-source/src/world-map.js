@@ -1,3 +1,4 @@
+import {frontierVillage,frontierCamps} from './frontier-world.js';
 import {layoutMapLabels} from './map-labels.js';
 import {createMapExploration} from './map-exploration.js';
 import {WORLD_ENTRANCES,isPublicEntrance} from './world-entrances.js';
@@ -11,6 +12,7 @@ import {preventSafariPinch} from './pinch-zoom.js';
 const extent=worldLimit+35;
 const landmarks=[
   {id:'hollowmere',x:0,z:-5,name:'Hollowmere',kind:'village'},
+  {...frontierVillage,kind:'village'},...frontierCamps.map(c=>({...c,kind:'camp'})),
   {x:hollowmereLake.x,z:hollowmereLake.z,name:'Lake',kind:'water'},
   {x:goblinCamp.x,z:goblinCamp.z,name:'Goblin Camp',kind:'camp'},
   ...WORLD_ENTRANCES.filter(e=>e.kind==='dungeon'&&isPublicEntrance(e)).map(e=>({...e.entry,id:e.id,name:e.name,kind:'dungeon'})),

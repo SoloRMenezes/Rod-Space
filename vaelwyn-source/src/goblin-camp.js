@@ -1,10 +1,12 @@
+import {frontierCamps} from './frontier-world.js';
 import * as THREE from 'three';
 
 export const goblinCamp={x:-225,z:75,radius:28};
 export const campCaches=[
   {id:'supplies',x:goblinCamp.x-7,z:goblinCamp.z-4,loot:{id:'herb',count:6}},
   {id:'salvage',x:goblinCamp.x+9,z:goblinCamp.z+2,loot:{id:'stone',count:10}},
-  {id:'stash',x:goblinCamp.x-5,z:goblinCamp.z+11,loot:{id:'scoutBoots',count:1}}
+  {id:'stash',x:goblinCamp.x-5,z:goblinCamp.z+11,loot:{id:'scoutBoots',count:1}},
+  ...frontierCamps.map(c=>({id:c.id,x:c.x,z:c.z+5,loot:c.loot}))
 ];
 
 // Every solid camp prop is placed from the KayKit Dungeon pack.
@@ -82,3 +84,31 @@ export function createCampEffects(parent,ground) {
     }
   };
 }
+
+// Different fortifications use the same instanced prop library as the original camp.
+export function buildFrontierCamps(place,collide){
+ for(const c of frontierCamps){
+  const rail=(dx,dz,a)=>{place('rail',c.x+dx,c.z+dz,[4.25,1.9,.7],a);collide(c.x+dx,c.z+dz,1.5);};
+  if(c.layout==='ring'){
+   for(let i=0;i<20;i++){const a=i*Math.PI/10;if(i===5||i===6)continue;rail(15*Math.cos(a),13*Math.sin(a),-a-Math.PI/2);}
+  }else if(c.layout==='fork'){
+   for(const side of [-1,1])for(let i=0;i<5;i++)rail(side*(5+i*2.7),-11+i*3.1,side*.8);
+  }else if(c.layout==='line'){
+   for(let i=-4;i<=4;i++)rail(i*3.5,-11,0);
+  }else{
+   for(let i=0;i<11;i++){const a=Math.PI+i*Math.PI/10;rail(16*Math.cos(a),13*Math.sin(a),-a-Math.PI/2);}
+  }
+  const tents=c.layout==='line'?[[-9,-4],[0,-4],[9,-4]]:c.layout==='fork'?[[-9,0],[9,0]]:[[-8,-5],[8,-5],[-8,6]];
+  for(const [dx,dz] of tents){
+   place('shelter',c.x+dx,c.z+dz,[4.2,3.2,4.2],.3);
+   place('roof',c.x+dx,c.z+dz,[4.7,.18,4.7],.3,3.25,.12);
+   collide(c.x+dx,c.z+dz,2.1);
+  }
+  for(const [key,dx,dz,size] of [
+   ['torch',0,-8,[1,2.2,1]],['crate',-4,2,[1.2,1.2,1.2]],
+   ['barrel',5,4,[1,1.4,1]],['chest',0,5,[1.5,.9,1.15]]
+  ])place(key,c.x+dx,c.z+dz,size,0);
+  collide(c.x,c.z+5,.55);
+ }
+}
+export const campPatrolOffsets=[[-11,0],[-7,-8],[0,-5],[8,0],[10,8],[-4,10],[3,12],[-12,8]];

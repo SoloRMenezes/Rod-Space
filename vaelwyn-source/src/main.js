@@ -1,3 +1,6 @@
+import {bossKitFor,bossAttackAt,bossHits,makeBossWarning,clearBossWarning} from './boss-attacks.js';
+import {frontierCamps,nearFrontierVillage} from './frontier-world.js';
+import {campPatrolOffsets} from './goblin-camp.js';
 import {loadAnimationAsset} from './compressed-animation.js';
 document.documentElement.style.setProperty('--mist-image','url("'+new URL(import.meta.env.BASE_URL+'effects/mist.svg',document.baseURI).href+'")');
 import {createShadowSchedule} from './shadow-schedule.js';
@@ -234,7 +237,7 @@ function sceneInstanceEnemies(){
  for(const h of [...hostiles])if(h.instanceEnemy&&!desired.some(e=>e.id===h.instanceEnemy&&enemyHP(f,e)>0)){dissolve(h,0x9fffe8);hostiles.splice(hostiles.indexOf(h),1);}
  for(const e of desired){const hp=enemyHP(f,e);if(hp<=0)continue;let h=hostiles.find(h=>h.instanceEnemy===e.id);if(!h){
   const stats={...e,id:e.boss?e.id:undefined,asset:encounterAssets[e.model],actor:e.model==='mimic'&&mimicTemplate?{root:mimicTemplate.clone(true),animation:{stopAllAction(){},update(){}},clips:{}}:null};
-  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.instanceBoss=!!e.miniBoss;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;h.encounterLevel=e.level??0;h.role=e.role;
+  if(spawnHostile(e.x,e.z,e.model,stats,'goblins',true)){h=hostiles.at(-1);h.instanceEnemy=e.id;h.instanceBoss=!!e.miniBoss;h.bossModel=e.model;h.adminSpawn=false;h.alert=0;h.jailExit=e.jailExit;h.encounter=e.encounter;h.encounterLevel=e.level??0;h.role=e.role;
    if(e.model==='skeletonGolem')redGolemAppearance(h.actor.root);
    if(e.role){
     h.combatRoom=a.layout.rooms.find(r=>r.id===e.encounter);
@@ -278,7 +281,7 @@ async function loadCell(entrance,floor=1,restorePosition=null){
  if(layout&&!mimicTemplate)mimicTemplate=await makeMimic();
  if(!restorePosition)stashCellDrops();
  if(!activeInstance){storedOverworld=hostiles.splice(0);for(const h of storedOverworld){h.root.visible=false;h.bar.visible=false;}}
- else{for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;activeInstance.view.dispose();}
+ else{for(const h of hostiles){clearBossWarning(h);scene.remove(h.root,h.bar);};hostiles.length=0;activeInstance.view.dispose();}
  activeInstance={entrance,floor,generation:d?.generation||0,layout,view,stairs:layout?dungeonStairs(layout):[]};scene.add(view.group);setOverworldVisible(false);
  const spawn=layout?dungeonStairs(layout)[0].spawn:entrance.interiorSpawn;
  position.set(spawn.x,groundY(spawn.x,spawn.z),spawn.z);yaw=spawn.yaw;
@@ -292,7 +295,7 @@ function leaveCell(){const a=activeInstance;if(!a)return;
    Promise.resolve(instanceMutation('resetArena',{roomId:r.id})).catch(()=>{});
   }
  }
- stashCellDrops();for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;a.view.dispose();activeInstance=null;setOverworldVisible(true);
+ stashCellDrops();for(const h of hostiles){clearBossWarning(h);scene.remove(h.root,h.bar);};hostiles.length=0;a.view.dispose();activeInstance=null;setOverworldVisible(true);
  hostiles.push(...storedOverworld);storedOverworld=[];for(const h of hostiles)h.root.visible=true;
  const {x,z,yaw:angle}=a.entrance.exit;position.set(x,groundY(x,z),z);yaw=angle;resetCellMotion();
  const safe=positionRecovery.recover(position);if(safe)position.set(safe.x,safe.y,safe.z);
@@ -428,8 +431,8 @@ function updatePeers(dt){if(!shard)return;const now=performance.now(),a=activeIn
  }}
 
 function onShardWorld(next){if(!shard)return;localWorld=next;if(activeInstance?.layout){const d=next.dungeons[activeInstance.entrance.id];if(!d||d.clearedAt||d.generation!==activeInstance.generation){if(!entry&&!cellBusy)finishDungeon();}else sceneInstanceEnemies();}}
-async function setShard(create){if(activeInstance)throw Error('Return outdoors before joining a shard.');if(shard)throw Error('Leave your current shard first.');save(true);const c=await connectShard($('shard-code').value,create,onShardWorld,p=>shardPeers=p,e=>toast(e.message));soloSnapshot={world:localWorld,checkpoint,cellDrops};shard=c;localWorld=c.world;cellDrops={};checkpoint=null;for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;swapDrops();position.set(-1,groundY(-1,23),23);resetCellMotion();$('shard-code').value=c.code;$('shard-info').textContent='Connected. Share the invite code with up to 3 friends.';presenceAt=0;}
-async function leaveShard(){if(!shard)return;if(activeInstance)leaveCell();const c=shard;await c.close();shard=null;shardPeers=[];for(const v of peerActors.values())scene.remove(v.root);peerActors.clear();for(const h of hostiles)scene.remove(h.root,h.bar);hostiles.length=0;localWorld=soloSnapshot.world;checkpoint=soloSnapshot.checkpoint;cellDrops=soloSnapshot.cellDrops;soloSnapshot=null;position.set(checkpoint?.x??-1,groundY(checkpoint?.x??-1,checkpoint?.z??23),checkpoint?.z??23);resetCellMotion();swapDrops();save(true);$('shard-info').textContent='Solo world';}
+async function setShard(create){if(activeInstance)throw Error('Return outdoors before joining a shard.');if(shard)throw Error('Leave your current shard first.');save(true);const c=await connectShard($('shard-code').value,create,onShardWorld,p=>shardPeers=p,e=>toast(e.message));soloSnapshot={world:localWorld,checkpoint,cellDrops};shard=c;localWorld=c.world;cellDrops={};checkpoint=null;for(const h of hostiles){clearBossWarning(h);scene.remove(h.root,h.bar);};hostiles.length=0;swapDrops();position.set(-1,groundY(-1,23),23);resetCellMotion();$('shard-code').value=c.code;$('shard-info').textContent='Connected. Share the invite code with up to 3 friends.';presenceAt=0;}
+async function leaveShard(){if(!shard)return;if(activeInstance)leaveCell();const c=shard;await c.close();shard=null;shardPeers=[];for(const v of peerActors.values())scene.remove(v.root);peerActors.clear();for(const h of hostiles){clearBossWarning(h);scene.remove(h.root,h.bar);};hostiles.length=0;localWorld=soloSnapshot.world;checkpoint=soloSnapshot.checkpoint;cellDrops=soloSnapshot.cellDrops;soloSnapshot=null;position.set(checkpoint?.x??-1,groundY(checkpoint?.x??-1,checkpoint?.z??23),checkpoint?.z??23);resetCellMotion();swapDrops();save(true);$('shard-info').textContent='Solo world';}
 function updateCellStatus(){
  const info=$('cell-status'),prompt=$('cell-prompt');info.hidden=!activeInstance;prompt.hidden=true;
  if(activeInstance){
@@ -529,7 +532,7 @@ function talkToVillager() {
   talkingNpc=npc;keys.clear();touchControls.reset();releaseMouse();
   $('villager-name').textContent=npc.def.name;
   $('villager-role').textContent=npc.def.role;
-  $('villager-trade').hidden=!['merchant','trader'].includes(npc.def.id);
+  $('villager-trade').hidden=!['merchant','trader','bracken-merchant'].includes(npc.def.id);
   $('villager-trade').textContent='Trade 4 stone + 3 timber for a lockpick';
   villagerText=nextVillagerLine(npc);
   villagerShown=0;$('villager-line').textContent='';
@@ -557,7 +560,7 @@ function advanceVillager(){
   else $('villager-dialog').close();
 }
 $('villager-trade').onclick=()=>{
- if(!talkingNpc||!['merchant','trader'].includes(talkingNpc.def.id))return;
+ if(!talkingNpc||!['merchant','trader','bracken-merchant'].includes(talkingNpc.def.id))return;
  const traded=inventory.tradeLockpick();
  $('villager-trade').textContent=traded?'Lockpick received. Trade again':'Need 4 stone, 3 timber and inventory space.';
  toast(traded?'Traded for a lockpick.':'Need 4 stone, 3 timber and inventory space.');
@@ -611,6 +614,7 @@ function spawnHostile(x,z,model,elite=null,region=regionAt(x,z),adminSpawn=false
   return true;
 }
 function removeHostile(h,killed=false) {
+  clearBossWarning(h);
   if(h.campSlot!==undefined)campRespawns.set(h.campSlot,encounterTime+120);
   if(killed && h.elite)eliteCooldowns.set(h.elite,encounterTime+1200);
 }
@@ -634,11 +638,19 @@ function spawnPack(region) {
 }
 function spawnCampGoblins() {
   const {x,z}=goblinCamp;
-  if(Math.hypot(position.x-x,position.z-z)>75)return;
-  for(const [slot,[dx,dz]] of [[-15,0],[-10,1],[0,-9],[2,8],[13,0],[0,15]].entries()) {
+  if(Math.hypot(position.x-x,position.z-z)<=75)for(const [slot,[dx,dz]] of [[-15,0],[-10,1],[0,-9],[2,8],[13,0],[0,15]].entries()) {
     if(hostiles.length>=32)break;
     if(hostiles.some(h=>h.campSlot===slot) || (campRespawns.get(slot)||0)>encounterTime)continue;
     if(spawnHostile(x+dx,z+dz,'goblin',null,'goblins'))hostiles.at(-1).campSlot=slot;
+  }
+  for(const c of frontierCamps){
+    if(Math.hypot(position.x-c.x,position.z-c.z)>70)continue;
+    for(let i=0;i<c.patrols&&hostiles.length<32;i++){
+      const slot=c.id+':'+i,[dx,dz]=campPatrolOffsets[i];
+      if(hostiles.some(h=>h.campSlot===slot)||(campRespawns.get(slot)||0)>encounterTime)continue;
+      const model=i===1?'boneRogue':'goblin';
+      if(spawnHostile(c.x+dx,c.z+dz,model,null,regionAt(c.x+dx,c.z+dz)))hostiles.at(-1).campSlot=slot;
+    }
   }
 }
 function spawnElites() {
@@ -663,6 +675,7 @@ function spawnElites() {
   }
 }
 function dissolve(h,color=0x9ce9d5) {
+  clearBossWarning(h);
   const p=h.root.position.clone();
   scene.remove(h.root,h.bar);
   h.actor.animation.stopAllAction();
@@ -708,28 +721,41 @@ function updateHostiles(dt) {
       h.alert=Math.max(0,h.alert-dt);
     }
     let moving=false;
-    if(h.instanceEnemy==='guardian'||h.instanceBoss){
+    const bossKit=bossKitFor(h);
+    if(bossKit){
       h.stun=0;
       h.bossTimer=(h.bossTimer||0)+dt;
-      if(distance<5.2&&!h.bossWindup&&h.bossTimer>=3.2){
-       h.bossWindup=1.05;h.bossTimer=0;
-       if(!h.bossRing){
-        const ring=new THREE.Mesh(new THREE.RingGeometry(4.5,4.7,48),
-         new THREE.MeshBasicMaterial({color:0xff7048,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}));
-        ring.rotation.x=-Math.PI/2;ring.position.y=.045;h.root.add(ring);h.bossRing=ring;
+      if(sameLevel&&!playerSafe&&h.alert>0&&!h.bossWindup&&h.bossTimer>=2.8&&distance<11){
+       const attack=bossAttackAt(bossKit,h.bossIndex||0,h.health/h.maxHealth);
+       const range=attack.radius||attack.length||(attack.kind==='bolts'?12:0);
+       if(distance<=range+1){
+        h.attack=attack;h.bossWindup=attack.wind;h.bossTimer=0;
+        h.attackYaw=Math.atan2(position.x-p.x,position.z-p.z);
+        h.root.rotation.y=h.attackYaw;
+        h.bossWarning=makeBossWarning(attack);h.root.add(h.bossWarning);
+        h.bossIndex=(h.bossIndex||0)+1;
        }
       }
-      if(h.bossRing)h.bossRing.visible=!!h.bossWindup;
       if(h.bossWindup){
        h.bossWindup-=dt;
+       if(h.bossWarning)h.bossWarning.material.opacity=.25+.22*(1-Math.max(0,h.bossWindup)/h.attack.wind);
        if(h.bossWindup<=0){
-        h.bossWindup=0;h.stun=0;
-        if(distance<4.7&&damageCooldown<=0){
+        h.bossWindup=0;const attack=h.attack;
+        clearBossWarning(h);
+        if(attack.kind==='lane')h.lunge={time:.35,yaw:h.attackYaw,speed:attack.length*.65/.35};
+        if(attack.kind==='bolts'&&sameLevel&&!playerSafe){
+         const yaw=h.attackYaw;
+         for(let n=0;n<attack.count;n++){
+          const a=yaw+(attack.count===1?0:(n/(attack.count-1)*2-1)*attack.spread);
+          const target=new THREE.Vector3(p.x+Math.sin(a)*10,p.y,p.z+Math.cos(a)*10);
+          hostileShots.fire('mage',p,target,h.damage*.65);
+         }
+        }else if(sameLevel&&!playerSafe&&bossHits(attack,position.x-p.x,position.z-p.z,h.attackYaw)&&damageCooldown<=0){
          if(barrierTime>0){barrierTime=0;spellBurst(position,0x93d9ff);}
          else health=Math.max(0,health-Math.max(1,(h.damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));
          damageCooldown=.85;lastCombat=performance.now();
         }
-        spellBurst(h.root.position,0xff7048);
+        if(attack.kind!=='bolts')spellBurst(h.root.position,0xff7048);
        }
       }
     }
@@ -765,11 +791,22 @@ function updateHostiles(dt) {
        if(h.retreatPoint){h.retreatBlocked=moving?0:(h.retreatBlocked||0)+dt;if(h.retreatBlocked>1.2)h.retreatPoint=null;}
        h.root.rotation.y=Math.atan2(position.x-p.x,position.z-p.z);
       }
+    } else if(h.lunge) {
+      const t=Math.min(dt,h.lunge.time),step=t*h.lunge.speed;
+      const dx=Math.sin(h.lunge.yaw),dz=Math.cos(h.lunge.yaw);
+      // Sweep in short steps so a charge cannot cross walls.
+      const count=Math.max(1,Math.ceil(step/.25));
+      for(let j=0;j<count;j++){
+       const x=p.x+dx*step/count,z=p.z+dz*step/count;
+       if(!canStep(x,z)){h.lunge.time=0;break;}
+       p.x=x;p.z=z;moving=true;
+      }
+      h.lunge.time-=dt;if(h.lunge.time<=0)h.lunge=null;
     } else if(h.bossWindup) {
       // Hold position while the ground attack is telegraphed.
     } else if(h.stun>0 && h.instanceEnemy!=='guardian'&&!h.instanceBoss) {
       h.stun=Math.max(0,h.stun-dt);
-    } else if(h.alert>0 && distance>(playerSafe ? .05 : (h.instanceEnemy==='guardian'||h.instanceBoss)?1.5+(h.hitRadius||.7)*.4:1.5)) {
+    } else if(h.alert>0 && distance>(playerSafe ? .05 : bossKit?2.1:1.5)) {
       if(h.coverExit&&Math.hypot(p.x-h.coverExit.x,p.z-h.coverExit.z)<.65)h.coverExit=null;
       const target=h.coverExit||jailPursuitTarget(h.jailExit,p,position);
       const targetDistance=Math.hypot(target.x-p.x,target.z-p.z);
@@ -825,7 +862,7 @@ function updateHostiles(dt) {
     const fraction=h.health/h.maxHealth,half=h.elite?.94:.47;
     h.fill.scale.x=half*2*fraction;
     h.fill.position.x=-half+half*fraction;
-    if(!ranged&&!gameSafe(position.x,position.z) && sameLevel && distance<1.6 && !(h.stun>0) && damageCooldown<=0) {
+    if(!bossKit&&!ranged&&!gameSafe(position.x,position.z) && sameLevel && distance<1.6 && !(h.stun>0) && damageCooldown<=0) {
       if(barrierTime>0) {
         barrierTime=0;spellBurst(position,0x93d9ff);toast('Barrier absorbed the hit.');
       } else health=Math.max(0,health-Math.max(1,(h.damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));
@@ -847,7 +884,7 @@ function updateHostiles(dt) {
   const region=regionAt(position.x,position.z);
   if(region!==lastRegion) {
     lastRegion=region;
-    if(region)toast(regions[region].label);
+    if(region)toast(nearFrontierVillage(position.x,position.z)?'Brackenford':regions[region].label);
     respawnTimer=10;
   }
   respawnTimer+=dt;
@@ -1014,8 +1051,11 @@ function updatePlayer(dt) {
 
   if(activeInstance)return;
   const safe=gameSafe(position.x,position.z);
+  const atBrackenford=nearFrontierVillage(position.x,position.z);
+  if(atBrackenford&&!updatePlayer.atBrackenford)toast('Brackenford');
+  updatePlayer.atBrackenford=atBrackenford;
   if(safe!==updatePlayer.lastSafe){
-    if(updatePlayer.lastSafe!==undefined) toast(safe?'Entered the Hollowmere ward.':'Left the Hollowmere ward.');
+    if(updatePlayer.lastSafe!==undefined) toast(nearFrontierVillage(position.x,position.z)?'Entered Brackenford.':safe?'Entered the Hollowmere ward.':'Left the ward.');
     updatePlayer.lastSafe=safe;
   }
 }

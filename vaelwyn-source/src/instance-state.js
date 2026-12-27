@@ -29,9 +29,9 @@ export function readWorldState(value,fallback){
 // Connected room maze from randomized traversal + occasional extra loops.
 // 3x3 rooms separated by two tile corridors; all tiles are snapped to TILE.
 export function generateFloor(seed,floor,total,difficulty,version=7){
- const modern=version>=3,wide=version>=2,spacing=wide?9:5,extent=wide?2:1,limit=wide?5:3;
+ const modern=version>=3,wide=version>=2,spacing=wide?9:5,extent=wide?2:1,limit=version>=25?7:wide?5:3;
  const random=rng(hash(seed+':'+floor)),rooms=[{id:'room-0',gx:0,gz:0,x:0,z:0}],used=new Set(['0,0']),edges=[];
- const dirs=[[1,0],[-1,0],[0,1],[0,-1]],count=(difficulty==='easy'?(wide?8:5):difficulty==='normal'?(wide?11:7):(wide?15:9)) + Math.min(floor-1,modern?5:2)+(version>=17?1:0)+(version>=18?1:0)+(version>=19?1:0)+(version>=20?1:0)+(version>=21?1:0)+(version>=22?1:0)+(version>=23?1:0)+(version>=24?1:0);
+ const dirs=[[1,0],[-1,0],[0,1],[0,-1]],count=(difficulty==='easy'?(wide?8:5):difficulty==='normal'?(wide?11:7):(wide?15:9)) + Math.min(floor-1,modern?5:2)+(version>=17?1:0)+(version>=18?1:0)+(version>=19?1:0)+(version>=20?1:0)+(version>=21?1:0)+(version>=22?1:0)+(version>=23?1:0)+(version>=24?1:0)+(version>=25?3+Math.min(floor,3):0);
  const [spineX,spineZ]=dirs[hash(seed+':spine')%dirs.length];
  while(rooms.length<count){
   const frontier=[];for(const r of rooms)for(const [dx,dz] of dirs){
@@ -149,7 +149,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  const outpost=version>=24?chooseOutpostRoom(rooms,edges,bossRoom,id=>hash(seed+':'+floor+':outpost:'+id)):null;
  if(version>=13)bossRoom.presetId='numbered-room-2';
  if(version>=7)applyRoomSizes(rooms,tiles,roomLibrary,TILE);
- const hpScale=(difficulty==='easy'?1:difficulty==='normal'?1.25:1.6)+(floor-1)*.12;
+ const hpScale=((difficulty==='easy'?1:difficulty==='normal'?1.25:1.6)+(floor-1)*.12)*(version>=25?1.12:1);
  for(const r of rooms.slice(1)){
   if(r===treasury){
    chests.push(...treasuryChests(r,roomLibrary.presets.find(p=>p.id===TREASURY_PRESET),
@@ -230,7 +230,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
    continue;
   }
   if(r!==bossRoom&&(!wide||r.kind==='combat')){
-   for(let i=0;i<2+(random()<.25?1:0);i++){
+   for(let i=0;i<2+(random()<.25?1:0)+(version>=25&&floor>=2?1:0);i++){
     const model=(version>=4?['skeleton','boneRogue','boneMage']:['skeleton','boneRogue','boneMage','goblin'])[Math.floor(random()*(version>=4?3:4))];
     // Goblin scouts occasionally occupy a skeleton room.
     const scout=version>=4&&i===0&&hash(seed+':'+floor+':'+r.id+':scout')%8===0;
@@ -294,10 +294,13 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
     angle:p.angle,gold:p.model==='kit_chest_gold',mimic:false,loot});
   }
  }
- enemies.push({id:'guardian',model:'skeletonGolem',
+ const guardianType=version>=25?
+  ['skeletonGolem','ice','demon','dracula','alpha','goblinChief'][hash(seed+':'+floor+':guardian')%6]:'skeletonGolem';
+ const guardianNames={skeletonGolem:'Vault Keeper',ice:'Rime Warden',demon:'Cinder Sovereign',dracula:'Crimson Regent',alpha:'Dread Alpha',goblinChief:'Goblin Warlord'};
+ enemies.push({id:'guardian',model:guardianType,
   x:bossRoom.x,z:bossRoom.z-(version>=13?.6:1.1),hp:Math.round((version>=13?(final?1100:850):version>=4?(final?1100:650):(final?420:250))*hpScale),
   damage:Math.round((version>=4?(final?30:23):(final?20:15))*hpScale),
-  height:version>=13?5.1:version>=4?(final?5.1:3.8):(final?2.1:3.2),speed:2.35,boss:true,label:final?'Vault Keeper':'Skeleton Golem'});
+  height:version>=25?({skeletonGolem:7.2,ice:5.8,demon:3.8,dracula:2.5,alpha:3.5,goblinChief:4.4}[guardianType]):version>=13?5.1:version>=4?(final?5.1:3.8):(final?2.1:3.2),speed:2.35,boss:true,label:version>=25?guardianNames[guardianType]:final?'Vault Keeper':'Skeleton Golem'});
  if(version>=6){
   const eligible=chests.filter(c=>!c.mimic&&['stone','herb'].includes(c.loot.id));
   for(const c of eligible)if(hash(seed+':'+floor+':'+c.id+':pick')%100<30)c.loot={id:'lockpick',count:1};
@@ -306,7 +309,7 @@ export function generateFloor(seed,floor,total,difficulty,version=7){
  if(wide)for(const r of rooms.slice(1)){
   if(r===jail||r===treasure?.room||r===upper||r===mining||r===retinue||r===barracks||r===archive||r===supply||r===shrine||r===treasury||r===reliquary||r===outpost)continue;
   const roll=rng(hash(seed+':'+floor+':'+r.id+':hidden-traps'));
-  const count=Math.floor(roll()*4),placed=[];
+  const count=Math.floor(roll()*(version>=25?5:4)),placed=[];
   for(let i=0;i<80&&placed.length<count;i++){
    const spread=(r.size||5)*TILE-4.2;
    const x=r.x+(roll()-.5)*spread,z=r.z+(roll()-.5)*spread;
@@ -351,7 +354,7 @@ export function floorComplete(layout,f){
  return layout.enemies.filter(e=>e.boss||e.encounter&&f.encounters?.[e.encounter]).every(e=>enemyHP(f,e)<=0);
 }
 export function remainingTime(d,now=Date.now()){return Math.max(0,(d?.cooldownUntil||0)-now);}
-function newDungeon(world,e,generation){return {generation,layoutVersion:24,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
+function newDungeon(world,e,generation){return {generation,layoutVersion:25,seed:String(hash(world.seed+':'+e.id+':'+generation)),unlocked:1,floors:{},cooldownUntil:0,clearedAt:0};}
 export function applyInstanceAction(world,action,actor,now=Date.now()){
  const e=entranceById(action.entranceId);if(!e)throw Error('Unknown entrance.');
  if(e.kind==='house'){

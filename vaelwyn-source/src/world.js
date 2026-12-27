@@ -1,3 +1,4 @@
+import {frontierRoad,frontierSpurs,frontierHomes,nearFrontierVillage,nearFrontierCamp} from './frontier-world.js';
 import {freezeStaticTransforms} from './static-scene.js';
 import {yieldToBrowser} from './boot-assets.js';
 import {WORLD_ENTRANCES} from './world-entrances.js';
@@ -8,7 +9,7 @@ import {trunkFootprint,treeCollisionAt} from './tree-collision.js';
 import {buildingCollider,buildingBlocks,buildingBodyBlocks,buildingSurfaceAt} from './building-collision.js';
 import {createGrass} from './grass.js';
 import {CELL,makeRoadCells,touchesPathCell} from './outer-terrain.js';
-import { buildGoblinCamp, goblinCamp, campModels } from './goblin-camp.js';
+import { buildGoblinCamp, buildFrontierCamps, goblinCamp, campModels } from './goblin-camp.js';
 import { dungeonPropPath } from './kaykit-packs.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -34,7 +35,7 @@ export function ridgeRadius(x,z) {
   const angle=Math.atan2(z+5,x/1.05);
   return 77+3*Math.sin(angle*5)+2*Math.cos(angle*9);
 }
-export const isSafe = (x,z) => basinRadius(x,z)<ridgeRadius(x,z)+13;
+export const isSafe = (x,z) => basinRadius(x,z)<ridgeRadius(x,z)+13 || nearFrontierVillage(x,z);
 // The saved block terrain is the source of truth for rendering and movement.
 export function height(x,z) {
   return hollowmereHeight(x,z);
@@ -43,10 +44,10 @@ export function height(x,z) {
 export const roadRoutes=[
   [[0,0],[0,-30],[-2,-60],[0,-85],[0,-130],[-15,-220],[12,-350],[-25,-520],[0,-705]],
   [[0,0],[0,30],[2,60],[0,85],[0,130],[14,220],[-18,350],[22,520],[0,700]],
-  [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],[130,-5],[220,-18],[350,8],[520,-20],[730,-5]],
+  [[0,0],[13,-24],[35,-34],[56,-21],[68,-5],...frontierRoad,[305,-14],[350,8],[520,-20],[730,-5]],
   [[0,0],[-28,-2],[-55,2],[-84,-5],[-130,-5],[-210,14],[-350,-12],[-520,10],[-730,-5]]
 ];
-const roadCurves=roadRoutes.map(points=>new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z))));
+const roadCurves=[...roadRoutes,...frontierSpurs].map(points=>new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z))));
 const roadSamples=roadCurves.map(c=>c.getPoints(Math.ceil(c.getLength()/1.5)));
 const roadCellSize=12, roadCells=new Map(), sampleCells=new Map();
 for(const samples of roadSamples)for(const p of samples) {
@@ -166,6 +167,7 @@ export async function makeWorld(scene) {
   const up=new THREE.Vector3(0,1,0),rotation=new THREE.Quaternion(),placement=new THREE.Matrix4();
   const dungeonSites=WORLD_ENTRANCES.filter(e=>e.kind==='dungeon'&&e.public);
   function place(key,x,z,h,angle=0,collide=0,resourceId=null) {
+    if((trunks[key]||key.startsWith('bush')||key.startsWith('rock'))&&(nearFrontierVillage(x,z,h*.5)||nearFrontierCamp(x,z,h*.5)))return;
     if((trunks[key]||key.startsWith('bush')||key.startsWith('rock'))&&
       dungeonSites.some(e=>Math.hypot(x-e.entry.x,z-e.entry.z)<7))return;
     if((trunks[key]||key.startsWith('bush')||key.startsWith('rock')) && nearMemorialPath(x,z,2.4))return;
@@ -192,6 +194,7 @@ export async function makeWorld(scene) {
   }
   const campClear=(x,z)=>Math.hypot(x-goblinCamp.x,z-goblinCamp.z)<goblinCamp.radius;
   hollowmereHomes.forEach(h=>place(h.key,h.x,h.z,h.height,h.rotation));
+  frontierHomes.forEach(h=>place(h.key,h.x,h.z,h.height,h.rotation));
   // The existing KayKit knight becomes the village's stone memorial.
   const knight=await loader.loadAsync(import.meta.env.BASE_URL+'packs/kaykit-characters/Knight.glb');
   const monument=new THREE.Group(),stone=standard(0x89928d),baseY=surfaceHeight(memorial.x,memorial.z);
@@ -308,6 +311,32 @@ export async function makeWorld(scene) {
       emit(part.geometry,part.material,new THREE.Matrix4().multiplyMatrices(transform,part.matrix));
   }
   buildGoblinCamp(placeCamp,(x,z,r)=>collisions.push({x,z,r}),surfaceHeight);
+  buildFrontierCamps(placeCamp,(x,z,r)=>collisions.push({x,z,r}));
+  // Roadside waymarkers and the Brackenford square.
+  for(const [key,x,z,size,a] of [
+    ['torch',109,-13,[.8,2,.8],0],['torch',129,-26,[.8,2,.8],0],
+    ['torch',163,-43,[.8,2,.8],0],['torch',184,-35,[.8,2,.8],0],
+    ['torch',226,-49,[.8,2,.8],0],['torch',249,-36,[.8,2,.8],0],
+    ['table',205,-40,[2,1,1.3],0],['bench',208,-40,[2,.8,1],1.57],
+    ['crate',202,-47,[1,1,1],.2],['barrel',214,-51,[1,1.4,1],0],
+    ['lookout',133,-48,[3,3.5,2],.5],['rail',132,-46,[4,1.8,.7],.5]
+  ])placeCamp(key,x,z,size,a);
+  // Small readable signs mark the fork and the village approach.
+  const signWood=standard(0x71442b);
+  for(const [x,z,text,angle] of [
+    [106,-12,'Brackenford',.2],[182,-34,'Brackenford',-.4],[241,-36,'Cinderwatch',.3]
+  ]){
+    const sign=new THREE.Group();sign.position.set(x,surfaceHeight(x,z),z);sign.rotation.y=angle;group.add(sign);
+    const post=mesh(new THREE.BoxGeometry(.17,2.1,.17),signWood,sign);post.position.y=1.05;post.castShadow=true;
+    const board=mesh(new THREE.BoxGeometry(1.9,.55,.16),signWood,sign);board.position.y=1.75;board.castShadow=true;
+    const canvas=document.createElement('canvas');canvas.width=256;canvas.height=72;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#71442b';ctx.fillRect(0,0,256,72);
+    ctx.fillStyle='#f1d49b';ctx.font='bold 30px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,128,36,246);
+    const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
+    const face=mesh(new THREE.PlaneGeometry(1.8,.5),new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide}),sign);
+    face.position.set(0,1.75,.085);collisions.push({x,z,r:.25});
+  }
+
   const occlusion=createCameraOcclusion(group);
   const treeLods=[],simplified=new Map();
   for(const batch of batches.values()) {

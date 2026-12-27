@@ -1,3 +1,4 @@
+import {frontierNpcs,frontierHomes} from './frontier-world.js';
 import { Sphere, Vector3 } from 'three';
 import {hollowmereHomes} from './hollowmere-village.js';
 
@@ -111,10 +112,11 @@ export function fitVillageRoutes(definitions=villagers,homes=hollowmereHomes) {
   });
 }
 export async function createVillageNpcs({scene,loadModel,makeCharacter,makeCustomCharacter,ground}) {
-  const models=[...new Set(villagers.map(v=>v.model))];
+  const all=[...fitVillageRoutes(villagers),...fitVillageRoutes(frontierNpcs,frontierHomes)];
+  const models=[...new Set(all.map(v=>v.model))];
   const loaded=await Promise.all(models.map(async model=>[model,await loadModel(model)]));
   const assets=Object.fromEntries(loaded);
-  return Promise.all(fitVillageRoutes(villagers).map(async def=>{
+  return Promise.all(all.map(async def=>{
     const actor=def.appearance&&makeCustomCharacter?await makeCustomCharacter(def.appearance):makeCharacter(assets[def.model],1.8);
     const root=actor.root;
     root.position.set(def.at[0],ground(...def.at),def.at[1]);root.rotation.y=def.facing;

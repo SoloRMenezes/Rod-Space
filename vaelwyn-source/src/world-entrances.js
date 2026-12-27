@@ -1,3 +1,4 @@
+import {frontierHomes,frontierDungeons} from './frontier-world.js';
 import {TAVERN_SPAWN} from './hollowmere-tavern.js';
 import {hollowmereHomes} from './hollowmere-village.js';
 import {hollowmereHeight} from './hollowmere-terrain.js';
@@ -14,14 +15,14 @@ const doors={
 };
 const names={tavern:'Hollowmere Tavern',market:'Hollowmere Market',church:'Hollowmere Chapel',mill:'Hollowmere Mill'};
 const round=n=>Math.round(n*10000)/10000;
-function houseEntrance(h,i){
+function houseEntrance(h,i,frontier=false){
  const d=doors[h.key],scale=h.height/d.height,c=Math.cos(h.rotation),s=Math.sin(h.rotation),base=hollowmereHeight(h.x,h.z);
  const coord=(x,z)=>{x=(x-d.center[0])*scale;z=(z-d.center[1])*scale;return {x:round(h.x+c*x+s*z),z:round(h.z-s*x+c*z)}};
  const entry={...coord(d.door[0],d.door[2]),y:round(base+d.door[1]*scale)};
  const outside=coord(...d.exit),exit={...outside,y:hollowmereHeight(outside.x,outside.z),yaw:h.rotation+Math.PI};
- return {id:'hollowmere-door-'+String(i+1).padStart(2,'0'),interiorId:'hollowmere-'+h.key+'-'+String(i+1).padStart(2,'0'),
-  kind:'house',name:names[h.key]||'Hollowmere House '+String(i+1).padStart(2,'0'),
-  entry,exit,doorYaw:h.rotation,reach:h.key==='market'?2.4:2,claimable:h.key.startsWith('home'),style:h.key,
+ return {id:(frontier?'brackenford':'hollowmere')+'-door-'+String(i+1).padStart(2,'0'),interiorId:(frontier?'brackenford':'hollowmere')+'-'+h.key+'-'+String(i+1).padStart(2,'0'),
+  kind:'house',name:frontier?'Brackenford '+({market:'Market',church:'Chapel'}[h.key]||'House '+(i+1)):(names[h.key]||'Hollowmere House '+String(i+1).padStart(2,'0')),
+  entry,exit,doorYaw:h.rotation,reach:frontier?Math.max(2,Math.hypot(exit.x-entry.x,exit.z-entry.z)+.2):(h.key==='market'?2.4:2),claimable:h.key.startsWith('home'),style:h.key,
   interiorSpawn:h.key==='tavern'?{...TAVERN_SPAWN}:{x:0,y:0,z:2.5,yaw:0}};
 }
 function dungeon(id,name,type,x,z,yaw,difficulty,floors,cooldownMinutes){
@@ -35,6 +36,8 @@ function dungeon(id,name,type,x,z,yaw,difficulty,floors,cooldownMinutes){
 // safe outdoor return point; interiorSpawn is in the isolated cell's coordinates.
 export const WORLD_ENTRANCES=[
  ...hollowmereHomes.flatMap((h,i)=>doors[h.key]?[houseEntrance(h,i)]:[]),
+ ...frontierHomes.map((h,i)=>houseEntrance(h,i,true)),
+ ...frontierDungeons.map(d=>dungeon(d.id,d.name,d.type,d.x,d.z,d.yaw,d.difficulty,d.floors,d.cooldownMinutes)),
  dungeon('crypt-of-embers','Crypt of Embers','stairs',110,-560,Math.PI,'easy',2,30),
  dungeon('mossdeep-cavern','Mossdeep Cavern','cave',-560,-100,0,'normal',3,90),
  dungeon('veilgate-vault','Veilgate Vault','portal',560,100,0,'hard',4,240),
