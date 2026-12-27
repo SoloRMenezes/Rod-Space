@@ -1,3 +1,4 @@
+import {animationStep} from './actor-animation-budget.js';
 import {weaponProfile,createWeaponAction,attackDuration,weaponHits,bowCharge} from './weapon-combat.js';
 import {fitSupportHand} from './weapon-grip.js';
 import {createWeaponVfx} from './weapon-vfx.js';
@@ -877,10 +878,13 @@ function updateHostiles(dt) {
       } else health=Math.max(0,health-Math.max(1,(h.damage-inventory.stats().armor)*(spellEffects.inside('ward',position)?.5:1)));
       lastCombat=performance.now();damageCooldown=.85;
     }
-    if(!h.instanceEnemy?.startsWith('mimic-'))animateActor(h.actor,h.bossWindup?'Melee_2H_Attack_Spin':
+    if(!h.instanceEnemy?.startsWith('mimic-')) {
+      const animationDt=animationStep(h,dt,distance>45&&!h.alert&&!h.bossWindup&&!(h.shotWindup>0)&&!(h.shotRelease>0));
+      if(animationDt)animateActor(h.actor,h.bossWindup?'Melee_2H_Attack_Spin':
       ranged&&h.shotWindup>0?(h.role==='mage'?'Ranged_Magic_Raise':'Ranged_Bow_Draw'):
       ranged&&h.shotRelease>0?(h.role==='mage'?'Ranged_Magic_Shoot':'Ranged_Bow_Release'):
-      moving?'Walking_A':'Idle',dt);
+      moving?'Walking_A':'Idle',animationDt);
+    }
   }
   for(let i=effects.length-1;i>=0;i--){
     const e=effects[i];e.life-=dt*1.3;
