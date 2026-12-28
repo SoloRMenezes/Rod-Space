@@ -430,7 +430,7 @@ let botReleaseAt=Infinity;
 let invulnerableUntil=0;
 let respawnSpawns=[];
 const MOBILE_RENDERER=window.matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700;
-let netRole='solo',roomSession=null,localPeerId=null,lastNetSend=0,roomsWatching=false,joiningLAN=false,homeSpectating=false,publicHostTimer=0;
+let netRole='solo',roomSession=null,localPeerId=null,lastNetSend=0,roomsWatching=false,joiningLAN=false,homeSpectating=false,publicHostTimer=0,wsClient=null,wsLastPing=0;
 const lobbyPlayers=new Map();
 const skipVotes=new Set();let skipVoteSent=false,skipVoteCount=0,skipVoteRequired=1;
 const remotePlayers=new Map();
@@ -471,12 +471,14 @@ function ensureRemotePlayer(id,name='Player'){
     remote={id,name,x:0,y:0,floorY:0,dir:0,alive:true,mesh,usesAvatar:Boolean(avatar)};remotePlayers.set(id,remote);return remote;
 }
 function applyPlayerPacket(id,data,name){
-    const remote=ensureRemotePlayer(id,name),moved=Math.hypot((data.x||0)-(remote.x||0),(data.y||0)-(remote.y||0));Object.assign(remote,{x:data.x,y:data.y,floorY:data.floorY||0,dir:data.dir||0,alive:data.alive!==false,moving:moved>.008,animPhase:(remote.animPhase||0)+moved*8});
-    remote.mesh.visible=remote.alive;remote.mesh.position.set(remote.x*2+1,remote.floorY+(remote.usesAvatar?0:1),remote.y*2+1);remote.mesh.rotation.y=remote.dir+(remote.usesAvatar?Math.PI:0);
+    const remote=ensureRemotePlayer(id,name),moved=Math.hypot((data.x||0)-(remote.goalX??remote.x??0),(data.y||0)-(remote.goalY??remote.y??0));Object.assign(remote,{goalX:data.x,goalY:data.y,goalFloorY:data.floorY||0,goalDir:data.dir||0,alive:data.alive!==false,moving:moved>.008,animPhase:(remote.animPhase||0)+moved*8});
+    if(remote.goalX===undefined){remote.mesh.position.set(data.x*2+1,(data.floorY||0)+(remote.usesAvatar?0:1),data.y*2+1);remote.mesh.rotation.y=(data.dir||0)+(remote.usesAvatar?Math.PI:0)}
+    remote.mesh.visible=remote.alive;
 }
 function networkTick(now){
     if(netRole==='solo'||!roomSession||now-lastNetSend<80)return;lastNetSend=now;
     const state={x:player.x,y:player.y,floorY:player.floorY,dir:player.dir,alive:!isGameOver&&!homeSpectating&&!mapBallot.active};
+    if(wsClient){wsClient.sendState(state);if(now-wsLastPing>3000){wsLastPing=now;wsClient.ping()}return}
     if(netRole==='host'){
         checkSkipVote();roomSession.lan.broadcast('world',{players:[{id:'host',name:document.getElementById('player-name').value||'Host',...state},...Array.from(remotePlayers.values()).map(p=>({id:p.id,name:p.name,x:p.x,y:p.y,floorY:p.floorY,dir:p.dir,alive:p.alive}))],bots:bots.map(bot=>({x:bot.mesh.position.x,z:bot.mesh.position.z,vx:bot.vx,vz:bot.vz,targetId:bot.targetId,floorY:bot.floorY})),releaseIn:Math.max(0,botReleaseAt-now),roundIn:Math.max(0,roundEndsAt-now),skipVotes:skipVoteCount,skipRequired:skipVoteRequired});
     }else roomSession.client.send('player',state);
@@ -494,7 +496,7 @@ function wireGuestRoom(session){
         skipVoteCount=world.skipVotes||0;skipVoteRequired=world.skipRequired||1;updateSkipButton();
         world.players.filter(p=>p.id!=='host').forEach(p=>{if(p.id!==localPeerId)applyPlayerPacket(p.id,p,p.name)});
         const host=world.players.find(p=>p.id==='host');if(host)applyPlayerPacket('host',host,host.name);
-        world.bots.forEach((state,i)=>{const bot=bots[i];if(!bot)return;bot.mesh.position.x=state.x;bot.mesh.position.z=state.z;bot.backing.position.x=state.x;bot.backing.position.z=state.z;bot.vx=state.vx;bot.vz=state.vz;bot.targetId=state.targetId;bot.floorY=state.floorY||0;bot.mesh.position.y=BOT_CENTER_Y+bot.floorY;bot.backing.position.y=BOT_CENTER_Y+bot.floorY;if(bot.label)bot.label.position.y=.55+bot.floorY;});
+        world.bots.forEach((state,i)=>{const bot=bots[i];if(!bot)return;bot.mesh.position.x=state.x*2+1;bot.mesh.position.z=state.y*2+1;bot.backing.position.x=bot.mesh.position.x;bot.backing.position.z=bot.mesh.position.z;bot.vx=0;bot.vz=0;bot.targetId=state.targetId;bot.floorY=state.floorY||0;bot.mesh.position.y=BOT_CENTER_Y+bot.floorY;bot.backing.position.y=BOT_CENTER_Y+bot.floorY;if(bot.label)bot.label.position.y=.55+bot.floorY;});
     });
     session.client.on('message',({data})=>{if(data.type==='death'&&data.payload.id===localPeerId)showGameOverOverlay();});
     session.client.on('close',()=>{
@@ -1314,6 +1316,7 @@ for (let b = 0; b < botSpawns.length; b++) {
             }
             if(best){player.x=best[0];player.y=best[1]}
             player.floorY=SPAWN_FLOOR_Y;player.z=0;player.zVel=0;player.isJumping=false;
+            if(wsClient)wsClient.respawn({x:player.x,y:player.y,floorY:player.floorY,dir:player.dir,alive:true});
             invulnerableUntil=performance.now()+5000;
             hideGameOverOverlay();
             if(netRole==='guest'&&roomSession)roomSession.client.send('player',{x:player.x,y:player.y,floorY:SPAWN_FLOOR_Y,dir:player.dir,alive:true});
@@ -1643,6 +1646,14 @@ for (let b = 0; b < botSpawns.length; b++) {
         // --- Render Loop ---
         function render() {
             if (isGameOver) return;
+            if(wsClient)for(const remote of remotePlayers.values()){
+                const f=.24;
+                remote.mesh.position.x+=(remote.goalX*2+1-remote.mesh.position.x)*f;
+                remote.mesh.position.y+=(remote.goalFloorY+(remote.usesAvatar?0:1)-remote.mesh.position.y)*f;
+                remote.mesh.position.z+=(remote.goalY*2+1-remote.mesh.position.z)*f;
+                remote.mesh.rotation.y+=(remote.goalDir+(remote.usesAvatar?Math.PI:0)-remote.mesh.rotation.y)*f;
+                remote.x=remote.goalX;remote.y=remote.goalY;remote.floorY=remote.goalFloorY;remote.dir=remote.goalDir;
+            }
             if (renderer && scene && camera) {
                 renderer.render(scene, camera);
             }
@@ -1701,13 +1712,28 @@ for (let b = 0; b < botSpawns.length; b++) {
 
         function lobbyStatus(message){document.getElementById('lobby-status').textContent=message||'';}
         function playerName(){return document.getElementById('player-name').value.trim();}
-        async function openHostRoom(button){if(!playerName()){lobbyStatus('Enter a username, or sign in to use your Rod Space account name.');document.getElementById('player-name').focus();return}try{button.disabled=true;lobbyStatus(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'Opening the public room…':'Opening LAN lobby…');roomSession=await PartyRooms.createHost({game:activeRoomKey(),name:playerName(),metadata:{map:MAP_ID},roomId:sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'nicos-nextbots-public-v1':'',onStatus:lobbyStatus});sessionStorage.setItem('nicos-session-role','host');netRole='host';wireHostRoom(roomSession);enterWaitingRoom();
+        function openPublicSocket(){
+            if(!globalThis.NicoWebSocketClient){import('./nico-multiplayer-client.mjs').then(module=>{globalThis.NicoWebSocketClient=module.NicoWebSocketClient;openPublicSocket()}).catch(()=>lobbyStatus('Could not load the multiplayer client.'));return}
+            if(!playerName()){lobbyStatus('Enter a username, or sign in to use your Rod Space account name.');document.getElementById('player-name').focus();return}
+            lobbyStatus('Connecting to the public game server…');
+            wsClient=new NicoWebSocketClient({url:'https://rod-space-cape-fighter.rodspace.workers.dev/api/multiplayer',room:`public-${MAP_ID}`,map:MAP_ID,name:playerName(),botCount:bots.length,
+                onJoined:()=>{roomSession={client:wsClient};netRole='guest';localPeerId=wsClient.id;sessionStorage.setItem('nicos-session-role','guest');enterWaitingRoom();startGame()},
+                onSnapshot:world=>{botReleaseAt=performance.now()+world.releaseIn;roundEndsAt=performance.now()+world.roundIn;skipVoteCount=world.skipVotes;skipVoteRequired=world.skipRequired;updateSkipButton();const self=world.players.find(p=>p.id===localPeerId);if(self){const predicted=wsClient.predictionFor(self);player.x=predicted?.x??self.x;player.y=predicted?.y??self.y;player.floorY=self.floorY;player.dir=self.dir;if(!self.alive&&!isGameOver)showGameOverOverlay()}
+                    world.players.filter(p=>p.id!==localPeerId).forEach(p=>applyPlayerPacket(p.id,p,p.name));
+                    world.bots.forEach((s,i)=>{const bot=bots[i];if(!bot)return;bot.mesh.position.set(s.x*2+1,BOT_CENTER_Y+s.floorY,s.y*2+1);bot.backing.position.copy(bot.mesh.position);if(bot.label)bot.label.position.set(bot.mesh.position.x,.55+s.floorY,bot.mesh.position.z)});
+                    for(let i=world.bots.length;i<bots.length;i++)bots[i].mesh.visible=false;
+                },
+                onClose:()=>{wsClient=null;roomSession=null;netRole='solo';localPeerId=null;lobbyStatus('Connection interrupted. Return to the menu to reconnect.')}
+            }).connect();
+            roomSession={client:wsClient};netRole='guest';
+        }
+        async function openHostRoom(button){if(sessionStorage.getItem('nicos-multiplayer-mode')==='public'){openPublicSocket();return}if(!playerName()){lobbyStatus('Enter a username, or sign in to use your Rod Space account name.');document.getElementById('player-name').focus();return}try{button.disabled=true;lobbyStatus('Opening LAN lobby…');roomSession=await PartyRooms.createHost({game:LAN_GAME_KEY,name:playerName(),metadata:{map:MAP_ID},onStatus:lobbyStatus});sessionStorage.setItem('nicos-session-role','host');netRole='host';wireHostRoom(roomSession);enterWaitingRoom();
                 if(sessionStorage.getItem('nicos-auto-start')==='1'||sessionStorage.getItem('nicos-session-playing')==='1'){
                     sessionStorage.removeItem('nicos-auto-start');
                     roomSession.lan.broadcast('start',{});
                     startGame();
                 }
-            }catch(error){lobbyStatus(error.message);button.disabled=false;if(sessionStorage.getItem('nicos-multiplayer-mode')==='public'&&/already active/i.test(error.message)){sessionStorage.setItem('nicos-public-match','1');setTimeout(setupRooms,250)}}}
+            }catch(error){lobbyStatus(error.message);button.disabled=false}}
         function showMenuPanel(id){
             document.querySelectorAll('.menu-panel').forEach(panel=>panel.classList.toggle('active',panel.id===id));
             document.getElementById('waiting-panel').style.display=id==='waiting-panel'?'block':'none';
@@ -1820,9 +1846,7 @@ for (let b = 0; b < botSpawns.length; b++) {
                 if(pendingRandomGame==='solo'){sessionStorage.removeItem('nicos-multiplayer-mode');netRole='solo';startGame()}
                 else if(pendingRandomGame==='public'){
                     sessionStorage.setItem('nicos-multiplayer-mode','public');
-                    sessionStorage.setItem('nicos-public-match','1');
-                    showMenuPanel('menu-multi');
-                    if(globalThis.PartyRooms)setupRooms();else addEventListener('partyroomsready',setupRooms,{once:true});
+                    showMenuPanel('menu-multi');openPublicSocket();
                 }
                 else if(pendingRandomGame==='guest'){
                     showMenuPanel(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'menu-multi':'menu-lan');
@@ -1836,6 +1860,8 @@ for (let b = 0; b < botSpawns.length; b++) {
                 showMenuPanel(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'menu-multi':'menu-lan');
                 const reconnect=()=>openHostRoom(document.getElementById('lan-host'));
                 if(globalThis.PartyRooms)reconnect();else addEventListener('partyroomsready',reconnect,{once:true});
+            }else if(sessionStorage.getItem('nicos-session-role')==='guest'&&sessionStorage.getItem('nicos-multiplayer-mode')==='public'){
+                showMenuPanel('menu-multi');openPublicSocket();
             }else if(sessionStorage.getItem('nicos-session-role')==='guest'){
                 showMenuPanel(sessionStorage.getItem('nicos-multiplayer-mode')==='public'?'menu-multi':'menu-lan');
                 if(globalThis.PartyRooms)setupRooms();else addEventListener('partyroomsready',setupRooms,{once:true});

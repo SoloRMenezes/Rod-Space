@@ -2,6 +2,7 @@ import { Arena, DT, applyControl, fillBots } from '../public/sim.mjs';
 import { WIRE_VERSION, prepareSnapshot } from '../public/wire.mjs';
 import { RoundClock, advanceRound, joinAllowed, ModeMatch } from '../public/round-state.mjs';
 import { MODES, modeById, botFill, humanCapacity, isTeamMode, pickTeam, fieldSize } from '../public/modes.mjs';
+import { NicoRoomState, NICO_TICK_MS } from './nico-room.mjs';
 
 const FIXED_ORIGINS = new Set([
   'https://solormenezes.github.io',
@@ -196,30 +197,49 @@ export class MultiplayerRooms {
   constructor(ctx) {
     this.ctx = ctx;
     this.rooms = new Map();
-    this.sockets = new Map();
+    this.timer = null;
+  }
+  startTimer() { if (!this.timer) this.timer = setInterval(() => this.step(), NICO_TICK_MS); }
+  step() {
+    for (const room of this.rooms.values()) {
+      room.state.step();
+      const snapshot = JSON.stringify(room.state.snapshot());
+      for (const [id, socket] of room.clients) {
+        if (socket.readyState !== WebSocket.OPEN) continue;
+        try { socket.send(snapshot); } catch { room.state.leave(id); room.clients.delete(id); }
+      }
+      if (!room.clients.size) this.rooms.delete(room.key);
+    }
+    if (!this.rooms.size && this.timer) { clearInterval(this.timer); this.timer = null; }
   }
   async fetch(request) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
     if (!allowedOrigin(origin)) return new Response('Origin not allowed', { status: 403 });
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return new Response('WebSocket required', { status: 426 });
-    const game = url.searchParams.get('game'), room = url.searchParams.get('room');
-    if (!['nicos-nextbots', 'vaelwyn-mini'].includes(game) || !room || room.length > 64) return new Response('Invalid room', { status: 400 });
+    const game = url.searchParams.get('game'), roomId = url.searchParams.get('room');
+    if (game !== 'nicos-nextbots' || !roomId || roomId.length > 64) return new Response('Invalid room', { status: 400 });
     const pair = new WebSocketPair(), client = pair[0], socket = pair[1];
     socket.accept();
-    const key = `${game}:${room}`;
-    if (!this.sockets.has(key)) this.sockets.set(key, new Set());
-    const peers = this.sockets.get(key);
-    peers.add(socket);
-    socket.send(JSON.stringify({ type: 'connected', game, room, serverTime: Date.now() }));
+    const key = `${game}:${roomId}`;
+    const botCount = Number(url.searchParams.get('bots'));
+    if (!this.rooms.has(key)) this.rooms.set(key, { key, state: new NicoRoomState({ map: url.searchParams.get('map'), botCount }), clients: new Map() });
+    const room = this.rooms.get(key);
+    let playerId = '';
     socket.addEventListener('message', event => {
       let packet;
       try { packet = JSON.parse(event.data); } catch { socket.close(4001, 'invalid packet'); return; }
-      if (packet?.type === 'ping' && Number.isSafeInteger(packet.clientTime)) {
-        socket.send(JSON.stringify({ type: 'pong', clientTime: packet.clientTime, serverTime: Date.now() }));
+      if (!playerId) {
+        if (packet?.type !== 'join' || typeof packet.name !== 'string' || packet.name.length > 24) { socket.close(4002, 'join required'); return; }
+        try { playerId = crypto.randomUUID(); room.state.join(playerId, packet.name); room.clients.set(playerId, socket); this.startTimer(); socket.send(JSON.stringify({ type: 'joined', id: playerId, serverTime: Date.now(), map: room.state.map })); }
+        catch { socket.close(4003, 'room full'); }
+        return;
       }
+      if (packet?.type === 'ping' && Number.isSafeInteger(packet.clientTime)) { socket.send(JSON.stringify({ type: 'pong', clientTime: packet.clientTime, serverTime: Date.now() })); return; }
+      if (packet?.type === 'action' && packet.action === 'skip-vote') { room.state.voteSkip(playerId); return; }
+      if (packet?.type === 'input' && !room.state.input(playerId, packet)) socket.send(JSON.stringify({ type: 'rejected', seq: packet.seq }));
     });
-    const remove = () => { peers.delete(socket); if (!peers.size) this.sockets.delete(key); };
+    const remove = () => { if (!playerId) return; room.state.leave(playerId); room.clients.delete(playerId); if (!room.clients.size) this.rooms.delete(key); };
     socket.addEventListener('close', remove);
     socket.addEventListener('error', remove);
     return new Response(null, { status: 101, webSocket: client });

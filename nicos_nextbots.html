@@ -59,6 +59,10 @@
     <script src="./assets/vendor/GLTFLoader-r128.js"></script>
     <script src="./party-lan.js"></script>
     <script type="module" src="./party-rooms.js"></script>
+    <script type="module">
+      import {NicoWebSocketClient} from './nico-multiplayer-client.mjs';
+      globalThis.NicoWebSocketClient=NicoWebSocketClient;
+    </script>
     <script src="./nicos_nextbots.js"></script>
 <script src="./mobile-landscape-resize.js"></script>
   <script src="rod-space-app-menu.js"></script>
