@@ -1718,6 +1718,8 @@ for (let b = 0; b < botSpawns.length; b++) {
             lobbyStatus('Connecting to the public game server…');
             wsClient=new NicoWebSocketClient({url:'https://rod-space-cape-fighter.rodspace.workers.dev/api/multiplayer',room:`public-${MAP_ID}`,map:MAP_ID,name:playerName(),botCount:bots.length,
                 onJoined:()=>{roomSession={client:wsClient};netRole='guest';localPeerId=wsClient.id;sessionStorage.setItem('nicos-session-role','guest');enterWaitingRoom();startGame()},
+                onReconnected:()=>{localPeerId=wsClient.id;lobbyStatus('Reconnected to the public game server.')},
+                onReconnecting:({attempt})=>lobbyStatus(`Connection interrupted. Reconnecting… (${attempt})`),
                 onSnapshot:world=>{botReleaseAt=performance.now()+world.releaseIn;roundEndsAt=performance.now()+world.roundIn;skipVoteCount=world.skipVotes;skipVoteRequired=world.skipRequired;updateSkipButton();const self=world.players.find(p=>p.id===localPeerId);if(self){const predicted=wsClient.predictionFor(self);player.x=predicted?.x??self.x;player.y=predicted?.y??self.y;player.floorY=self.floorY;player.dir=self.dir;if(!self.alive&&!isGameOver)showGameOverOverlay()}
                     world.players.filter(p=>p.id!==localPeerId).forEach(p=>applyPlayerPacket(p.id,p,p.name));
                     world.bots.forEach((s,i)=>{const bot=bots[i];if(!bot)return;bot.mesh.position.set(s.x*2+1,BOT_CENTER_Y+s.floorY,s.y*2+1);bot.backing.position.copy(bot.mesh.position);if(bot.label)bot.label.position.set(bot.mesh.position.x,.55+s.floorY,bot.mesh.position.z)});

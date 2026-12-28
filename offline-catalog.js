@@ -1034,6 +1034,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "4667385d41849606965c1b19296d4d93bb6e6ee58628a613b402851ae15e0cbf"
       },
       {
+        "path": "vaelwyn-mini/assets/game-c2s24gMC.js",
+        "bytes": 666631,
+        "sha256": "22b0630edc7e19156f97b74cb6cf198ff4425aaf68bd394b793f2aa9f2999932"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-eTY-wLuM.js",
         "bytes": 372860,
         "sha256": "c53bf6477d8a719a7a5677c9ed2bef46614568fe3697ed8ae2cc8b487e3ff0b7"
@@ -2136,7 +2141,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 20332,
-        "sha256": "39c949203d094adee3a7aec3b9a24be2640dc1cfafe8a97ee7d50937eaf70d7a"
+        "sha256": "f43fc47a3262f99c883495ecb05228f426b4c68124080c725049df2d4e6335fa"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/demo-placements.bin",
@@ -5207,15 +5212,10 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/packs/kaykit-dungeon/sha256-manifest.json",
         "bytes": 94361,
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
-      },
-      {
-        "path": "vaelwyn-mini/ui-mockup.html",
-        "bytes": 3893,
-        "sha256": "0db8ab2a6e4403a103741c7051003ee24cf29cb8ab6e630b0250443d319aeb92"
       }
     ],
-    "bytes": 167069611,
-    "version": "11c12737939511f5"
+    "bytes": 167732349,
+    "version": "99de005c35765bd9"
   },
   "small-magic": {
     "name": "Small Magic",
@@ -13343,8 +13343,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/.test/nico-multiplayer.test.mjs",
-        "bytes": 3318,
-        "sha256": "64da54b90f3f44c5a8d8150c5c9373dab2567226cc645eb16e9e723d7292090e"
+        "bytes": 8864,
+        "sha256": "8ffbae72e9b4a4527a6caedc50b3ab9222c7e9ec6ec0b857e3fd597d2ff8e8ec"
       },
       {
         "path": "cape-fighter/.test/open-flight.test.mjs",
@@ -13383,8 +13383,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/cloudflare/nico-room.mjs",
-        "bytes": 5466,
-        "sha256": "9a788c0b62cd76326b30d3b4a9d6d053bbf9188d3601010ea7d495efb186d29a"
+        "bytes": 6816,
+        "sha256": "c0308092ab3b05205af33c468c954fcb81109a66b0eabfd832c02568366f4bad"
       },
       {
         "path": "cape-fighter/cloudflare/vaelwyn-room.mjs",
@@ -13393,8 +13393,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "cape-fighter/cloudflare/worker.mjs",
-        "bytes": 18290,
-        "sha256": "c867d32b6d5de54a258835c896b989f19fbfb70cf4a6c1f912307ddafba0cd19"
+        "bytes": 20148,
+        "sha256": "e8b4e07d108375633b06f60f74c33506431aa869639c8b711c0d3e18cd8084d5"
       },
       {
         "path": "cape-fighter/node_modules/.cache/wrangler/wrangler-account.json",
@@ -19312,6 +19312,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "2b600f4e8553b1bab48f6b67b923692b4e0d211b80860f631e3bb403e1e74a28"
       },
       {
+        "path": "network-clock.mjs",
+        "bytes": 961,
+        "sha256": "f68db05358fbb602dd26120bc529fbe437ff63286c43816bd4ee143c6cc47ba3"
+      },
+      {
         "path": "nextup/app.js",
         "bytes": 58437,
         "sha256": "05d54aa64b645525f0bd28bff0dad313c681bef886bc634648499d14b9072733"
@@ -19333,8 +19338,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nico-multiplayer-client.mjs",
-        "bytes": 3116,
-        "sha256": "6ed25a398d958c36bb67c2869ce339979b1024f3b109368372e5be267f384fe6"
+        "bytes": 6078,
+        "sha256": "281c774bdca8b9ac6ce4f4ee0fb54102f509878becc1b3e0cdfcf266ff93c440"
       },
       {
         "path": "nicos_nextbots.css",
@@ -19348,13 +19353,13 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nicos_nextbots.js",
-        "bytes": 145523,
-        "sha256": "db60e3a97b60afcc04b6d8d4700aa3e5cffef585b3983d90eb12a39d2df81d5a"
+        "bytes": 145751,
+        "sha256": "d9146d377921743c134ffd91cd843b10a18c784a5de631c4e6dc9c665f65331d"
       },
       {
         "path": "offline-catalog.js",
-        "bytes": 948923,
-        "sha256": "3d24d126b366e5d23d45d1f89cd9eb64589787c13d9f95d3f9182d113ee09807"
+        "bytes": 1386044,
+        "sha256": "44da8d21b0402e3ec5b6af015717bac50f7fc1bffd3e114274b4a2f9c98a22ae"
       },
       {
         "path": "offline.js",
@@ -19719,7 +19724,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "sw.js",
         "bytes": 9977,
-        "sha256": "4eca5ec6ddcc534d926681993aa9d3e2d31c417f29c3d84c8dde4198162dfd89"
+        "sha256": "989b17697b1185878fdc03bcde21799cecd3229c84a1a036e550acd4692ca9df"
       },
       {
         "path": "tennis/art/avatar-motions.outfit.stream.webp",
@@ -22237,6 +22242,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "4667385d41849606965c1b19296d4d93bb6e6ee58628a613b402851ae15e0cbf"
       },
       {
+        "path": "vaelwyn-mini/assets/game-c2s24gMC.js",
+        "bytes": 666631,
+        "sha256": "22b0630edc7e19156f97b74cb6cf198ff4425aaf68bd394b793f2aa9f2999932"
+      },
+      {
         "path": "vaelwyn-mini/assets/game-eTY-wLuM.js",
         "bytes": 372860,
         "sha256": "c53bf6477d8a719a7a5677c9ed2bef46614568fe3697ed8ae2cc8b487e3ff0b7"
@@ -23339,7 +23349,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 20332,
-        "sha256": "39c949203d094adee3a7aec3b9a24be2640dc1cfafe8a97ee7d50937eaf70d7a"
+        "sha256": "f43fc47a3262f99c883495ecb05228f426b4c68124080c725049df2d4e6335fa"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/demo-placements.bin",
@@ -26412,11 +26422,6 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       },
       {
-        "path": "vaelwyn-mini/ui-mockup.html",
-        "bytes": 3893,
-        "sha256": "0db8ab2a6e4403a103741c7051003ee24cf29cb8ab6e630b0250443d319aeb92"
-      },
-      {
         "path": "vaelwyn-source/src/binbun-material.js",
         "bytes": 1273,
         "sha256": "6de8451418ac314da9da11a33e58658e03f376f460ea2aba63b1585e75cbebf5"
@@ -26632,8 +26637,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "365d09ba65bd68c6b9dbce2c571579db76153ad93735312cfb63b014ef1dd7d5"
       }
     ],
-    "bytes": 831748993,
-    "version": "4c103ac7e75271be"
+    "bytes": 832861757,
+    "version": "d7545fd67293708c"
   },
   "would-you-rather": {
     "name": "Would You Rather",
@@ -33183,9 +33188,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "5e4e316144808ebe21daeb5c31f864615ea497297b7c1c53db82e77cbdf4bf07"
       },
       {
-        "path": "vaelwyn-mini/assets/game-PTO8w05L.js",
-        "bytes": 664518,
-        "sha256": "cea5c00949d87e1a23d7fe6d0e4c6e8ef8a8d237bdc6a1b6dc7fc19c4a9829d6"
+        "path": "vaelwyn-mini/assets/game-c2s24gMC.js",
+        "bytes": 666631,
+        "sha256": "22b0630edc7e19156f97b74cb6cf198ff4425aaf68bd394b793f2aa9f2999932"
       },
       {
         "path": "vaelwyn-mini/assets/medieval/building_church_yellow.bin",
@@ -33355,7 +33360,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 20332,
-        "sha256": "39c949203d094adee3a7aec3b9a24be2640dc1cfafe8a97ee7d50937eaf70d7a"
+        "sha256": "f43fc47a3262f99c883495ecb05228f426b4c68124080c725049df2d4e6335fa"
       },
       {
         "path": "web_weavers.css",
@@ -33383,8 +33388,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "a6fe7c8ca9c4e4cdb73573c208bb66052ecc2f924dab4a0351d4aa3a62b9738c"
       }
     ],
-    "bytes": 184685035,
-    "version": "cf6de2bfd50c9638"
+    "bytes": 184687148,
+    "version": "d774cd623e0a7649"
   },
   "pac-man-3d": {
     "name": "Pac-Man 3D",
@@ -33604,9 +33609,14 @@ self.OFFLINE_CATALOG = {
         "sha256": "7a9f051a6797298970d417706e2dfe0d53daf9c58f6baee6aa648b3f7b7d39da"
       },
       {
+        "path": "network-clock.mjs",
+        "bytes": 961,
+        "sha256": "f68db05358fbb602dd26120bc529fbe437ff63286c43816bd4ee143c6cc47ba3"
+      },
+      {
         "path": "nico-multiplayer-client.mjs",
-        "bytes": 3116,
-        "sha256": "6ed25a398d958c36bb67c2869ce339979b1024f3b109368372e5be267f384fe6"
+        "bytes": 6078,
+        "sha256": "281c774bdca8b9ac6ce4f4ee0fb54102f509878becc1b3e0cdfcf266ff93c440"
       },
       {
         "path": "nicos_nextbots.css",
@@ -33620,8 +33630,8 @@ self.OFFLINE_CATALOG = {
       },
       {
         "path": "nicos_nextbots.js",
-        "bytes": 145523,
-        "sha256": "db60e3a97b60afcc04b6d8d4700aa3e5cffef585b3983d90eb12a39d2df81d5a"
+        "bytes": 145751,
+        "sha256": "d9146d377921743c134ffd91cd843b10a18c784a5de631c4e6dc9c665f65331d"
       },
       {
         "path": "party-lan.js",
@@ -33644,8 +33654,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "38f053ec9eca5a4799b485c636f7c31b8db5bdd8a28ca6081631918d06e7b6b4"
       }
     ],
-    "bytes": 5934107,
-    "version": "954a2a98cdc13d96"
+    "bytes": 5938258,
+    "version": "6dc90cb347e35918"
   },
   "backrooms": {
     "name": "The Backrooms",
@@ -36333,9 +36343,9 @@ self.OFFLINE_CATALOG = {
         "sha256": "5e4e316144808ebe21daeb5c31f864615ea497297b7c1c53db82e77cbdf4bf07"
       },
       {
-        "path": "vaelwyn-mini/assets/game-PTO8w05L.js",
-        "bytes": 664518,
-        "sha256": "cea5c00949d87e1a23d7fe6d0e4c6e8ef8a8d237bdc6a1b6dc7fc19c4a9829d6"
+        "path": "vaelwyn-mini/assets/game-c2s24gMC.js",
+        "bytes": 666631,
+        "sha256": "22b0630edc7e19156f97b74cb6cf198ff4425aaf68bd394b793f2aa9f2999932"
       },
       {
         "path": "vaelwyn-mini/assets/medieval/building_church_yellow.bin",
@@ -36505,7 +36515,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 20332,
-        "sha256": "39c949203d094adee3a7aec3b9a24be2640dc1cfafe8a97ee7d50937eaf70d7a"
+        "sha256": "f43fc47a3262f99c883495ecb05228f426b4c68124080c725049df2d4e6335fa"
       },
       {
         "path": "web_weavers.css",
@@ -36533,8 +36543,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "a6fe7c8ca9c4e4cdb73573c208bb66052ecc2f924dab4a0351d4aa3a62b9738c"
       }
     ],
-    "bytes": 184685035,
-    "version": "b79150046d05299d"
+    "bytes": 184687148,
+    "version": "c977558f1b6999df"
   },
   "slot-machine": {
     "name": "Slot Machine",

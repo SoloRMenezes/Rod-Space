@@ -200,6 +200,7 @@ export class MultiplayerRooms {
     this.rooms = new Map();
     this.vaelwynRooms = new Map();
     this.vaelwynLocks = new Map();
+    this.publicRoomSequence = 0;
     this.timer = null;
   }
   startTimer() { if (!this.timer) this.timer = setInterval(() => this.step(), NICO_TICK_MS); }
@@ -210,11 +211,28 @@ export class MultiplayerRooms {
       const snapshot = JSON.stringify(room.state.snapshot());
       for (const [id, socket] of room.clients) {
         if (socket.readyState !== WebSocket.OPEN) continue;
-        try { socket.send(snapshot); } catch { room.state.leave(id); room.clients.delete(id); }
+        try { socket.send(snapshot); } catch { room.state.disconnect(id); room.clients.delete(id); }
       }
-      if (!room.clients.size) this.rooms.delete(room.key);
+      if (!room.clients.size && !room.state.pendingSessions.size) this.rooms.delete(room.key);
     }
-    if (![...this.rooms.values()].some(room => room.state instanceof NicoRoomState) && this.timer) { clearInterval(this.timer); this.timer = null; }
+    if (![...this.rooms.values()].some(room => room.state instanceof NicoRoomState && (room.clients.size || room.state.pendingSessions.size)) && this.timer) { clearInterval(this.timer); this.timer = null; }
+  }
+  getNicoRoom(roomId, map, botCount) {
+    const publicMatch = roomId.startsWith('public-');
+    if (publicMatch) {
+      const candidates = [...this.rooms.values()]
+        .filter(room => room.publicMatch === roomId && room.state.map === map && room.state.players.size < 8)
+        .sort((a, b) => a.state.players.size - b.state.players.size);
+      if (candidates.length) return candidates[0];
+    }
+    const key = publicMatch ? `nicos-nextbots:${roomId}:${++this.publicRoomSequence}` : `nicos-nextbots:${roomId}`;
+    const room = { key, publicMatch: publicMatch ? roomId : null, state: new NicoRoomState({ map, botCount }), clients: new Map() };
+    this.rooms.set(key, room);
+    return room;
+  }
+  findNicoResumeRoom(resumeToken) {
+    if (typeof resumeToken !== 'string') return null;
+    return [...this.rooms.values()].find(room => room.state instanceof NicoRoomState && room.state.pendingSessions.has(resumeToken)) || null;
   }
   async fetch(request) {
     const url = new URL(request.url);
@@ -227,17 +245,27 @@ export class MultiplayerRooms {
     if (game !== 'nicos-nextbots' || !roomId || roomId.length > 64) return new Response('Invalid room', { status: 400 });
     const pair = new WebSocketPair(), client = pair[0], socket = pair[1];
     socket.accept();
-    const key = `${game}:${roomId}`;
+    const requestedMap = url.searchParams.get('map') || 'garage';
     const botCount = Number(url.searchParams.get('bots'));
-    if (!this.rooms.has(key)) this.rooms.set(key, { key, state: new NicoRoomState({ map: url.searchParams.get('map'), botCount }), clients: new Map() });
-    const room = this.rooms.get(key);
+    let room = this.getNicoRoom(roomId, requestedMap, botCount);
     let playerId = '';
     socket.addEventListener('message', event => {
       let packet;
       try { packet = JSON.parse(event.data); } catch { socket.close(4001, 'invalid packet'); return; }
       if (!playerId) {
         if (packet?.type !== 'join' || typeof packet.name !== 'string' || packet.name.length > 24) { socket.close(4002, 'join required'); return; }
-        try { playerId = crypto.randomUUID(); room.state.join(playerId, packet.name); room.clients.set(playerId, socket); this.startTimer(); socket.send(JSON.stringify({ type: 'joined', id: playerId, serverTime: Date.now(), map: room.state.map })); }
+        try {
+          room = this.findNicoResumeRoom(packet.resumeToken) || room;
+          if (!packet.resumeToken && roomId.startsWith('public-') && room.state.players.size >= 8) {
+            room = this.getNicoRoom(roomId, requestedMap, botCount);
+          }
+          const joined = room.state.join(crypto.randomUUID(), packet.name, packet.resumeToken);
+          playerId = joined.player.id;
+          const previousSocket = room.clients.get(playerId);
+          if (previousSocket && previousSocket !== socket) previousSocket.close(4005, 'session resumed elsewhere');
+          room.clients.set(playerId, socket); this.startTimer();
+          socket.send(JSON.stringify({ type: 'joined', id: playerId, resumeToken: joined.resumeToken, resumed: joined.resumed, serverTime: Date.now(), clientTime: packet.clientTime, room: room.key, map: room.state.map }));
+        }
         catch { socket.close(4003, 'room full'); }
         return;
       }
@@ -245,7 +273,11 @@ export class MultiplayerRooms {
       if (packet?.type === 'action' && packet.action === 'skip-vote') { room.state.voteSkip(playerId); return; }
       if (packet?.type === 'input' && !room.state.input(playerId, packet)) socket.send(JSON.stringify({ type: 'rejected', seq: packet.seq }));
     });
-    const remove = () => { if (!playerId) return; room.state.leave(playerId); room.clients.delete(playerId); if (!room.clients.size) this.rooms.delete(key); };
+    const remove = () => {
+      if (!playerId || room.clients.get(playerId) !== socket) return;
+      room.state.disconnect(playerId);
+      room.clients.delete(playerId);
+    };
     socket.addEventListener('close', remove);
     socket.addEventListener('error', remove);
     return new Response(null, { status: 101, webSocket: client });
@@ -253,7 +285,7 @@ export class MultiplayerRooms {
   async fetchVaelwyn(request) {
     const pair = new WebSocketPair(), client = pair[0], socket = pair[1];
     socket.accept();
-    let uid = '', code = '', group;
+    let uid = '', code = '', group, explicitLeave = false;
     socket.addEventListener('message', async event => {
       let packet;
       try { packet = JSON.parse(event.data); } catch { socket.close(4001, 'invalid packet'); return; }
@@ -279,12 +311,13 @@ export class MultiplayerRooms {
             if (previousSocket && previousSocket !== socket) previousSocket.close(4005, 'session replaced');
             group.clients.set(uid, socket);
             await this.ctx.storage.put(key, state.snapshot());
-            socket.send(JSON.stringify({ type: 'joined', uid, code, members, snapshot: state.snapshot(), serverTime: Date.now() }));
+            socket.send(JSON.stringify({ type: 'joined', uid, code, members, snapshot: state.snapshot(), serverTime: Date.now(), clientTime: packet.clientTime }));
           });
         } catch (error) { socket.send(JSON.stringify({ type: 'error', message: error.message })); socket.close(4003, 'join failed'); }
         return;
       }
       if (!group || !group.state.members.includes(uid)) { socket.close(4004, 'not a shard member'); return; }
+      if (packet?.type === 'leave') { explicitLeave = true; socket.close(1000, 'left shard'); return; }
       if (packet?.type === 'ping' && Number.isSafeInteger(packet.clientTime)) { socket.send(JSON.stringify({ type: 'pong', clientTime: packet.clientTime, serverTime: Date.now() })); return; }
       if (packet?.type === 'presence') {
         try { await this.serializeVaelwyn(code, async () => { group.state.presence(uid, packet.presence); await this.ctx.storage.put(`vaelwyn:${code}`, group.state.snapshot()); this.broadcastVaelwyn(group); }); }
@@ -306,7 +339,9 @@ export class MultiplayerRooms {
       if (!uid || !group) return;
       await this.serializeVaelwyn(code, async () => {
         if (group.clients.get(uid) !== socket) return;
-        group.state.leave(uid); group.clients.delete(uid);
+        group.clients.delete(uid);
+        if (explicitLeave) group.state.leave(uid);
+        else group.state.peers.delete(uid);
         await this.ctx.storage.put(`vaelwyn:${code}`, group.state.snapshot());
         this.broadcastVaelwyn(group);
         if (!group.clients.size) this.rooms.delete(group.key);
