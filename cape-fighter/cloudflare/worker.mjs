@@ -11,7 +11,7 @@ const FIXED_ORIGINS = new Set([
   'http://127.0.0.1:47321', 'http://localhost:47321',
   'http://127.0.0.1:3000', 'http://localhost:3000',
 ]);
-const BUILD = 'cloudflare-2026-12-07-match-rules';
+const BUILD = 'cloudflare-2026-12-28-websocket-multiplayer';
 const ROUND_MS = Number(20 * 60 * 1000);
 const JOIN_MS = Number(60 * 1000);
 
