@@ -190,8 +190,49 @@ export class CapeAirspaceHub {
   }
 }
 
+// Shared room transport scaffold for additional Rod Space games. Game-specific
+// simulation and validation are added in later stages.
+export class MultiplayerRooms {
+  constructor(ctx) {
+    this.ctx = ctx;
+    this.rooms = new Map();
+    this.sockets = new Map();
+  }
+  async fetch(request) {
+    const url = new URL(request.url);
+    const origin = request.headers.get('Origin') || '';
+    if (!allowedOrigin(origin)) return new Response('Origin not allowed', { status: 403 });
+    if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return new Response('WebSocket required', { status: 426 });
+    const game = url.searchParams.get('game'), room = url.searchParams.get('room');
+    if (!['nicos-nextbots', 'vaelwyn-mini'].includes(game) || !room || room.length > 64) return new Response('Invalid room', { status: 400 });
+    const pair = new WebSocketPair(), client = pair[0], socket = pair[1];
+    socket.accept();
+    const key = `${game}:${room}`;
+    if (!this.sockets.has(key)) this.sockets.set(key, new Set());
+    const peers = this.sockets.get(key);
+    peers.add(socket);
+    socket.send(JSON.stringify({ type: 'connected', game, room, serverTime: Date.now() }));
+    socket.addEventListener('message', event => {
+      let packet;
+      try { packet = JSON.parse(event.data); } catch { socket.close(4001, 'invalid packet'); return; }
+      if (packet?.type === 'ping' && Number.isSafeInteger(packet.clientTime)) {
+        socket.send(JSON.stringify({ type: 'pong', clientTime: packet.clientTime, serverTime: Date.now() }));
+      }
+    });
+    const remove = () => { peers.delete(socket); if (!peers.size) this.sockets.delete(key); };
+    socket.addEventListener('close', remove);
+    socket.addEventListener('error', remove);
+    return new Response(null, { status: 101, webSocket: client });
+  }
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/multiplayer' && request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
+      const id = env.MULTIPLAYER_ROOMS.idFromName('global');
+      return env.MULTIPLAYER_ROOMS.get(id).fetch(request);
+    }
     const id = env.GAME_HUB.idFromName('global');
     return env.GAME_HUB.get(id).fetch(request);
   },

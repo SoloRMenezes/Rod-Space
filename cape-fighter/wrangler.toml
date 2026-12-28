@@ -7,6 +7,14 @@ workers_dev = true
 name = "GAME_HUB"
 class_name = "CapeAirspaceHub"
 
+[[durable_objects.bindings]]
+name = "MULTIPLAYER_ROOMS"
+class_name = "MultiplayerRooms"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["CapeAirspaceHub"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["MultiplayerRooms"]
