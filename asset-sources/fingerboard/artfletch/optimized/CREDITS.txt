@@ -1,0 +1,1 @@
+Optimized derivatives of artfletch skatepark models, CC BY 4.0. Geometry and file sizes modified for game performance. Original sources and attribution are in ../CREDITS.txt.
