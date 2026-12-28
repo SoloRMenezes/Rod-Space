@@ -1,0 +1,7 @@
+Skatepark models by artfletch (https://sketchfab.com/artfletch).
+Licensed CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Original unmodified source files:
+clissold_park_skatepark.glb https://sketchfab.com/3d-models/0cce242de64544068ddb928191b58033
+gravesend_skatepark.glb https://sketchfab.com/3d-models/8e08798913314def8e77707d3e3472e1
+dartford_central_park_skatepark.glb https://sketchfab.com/3d-models/903237a677944001b0250fe9ff3ad492
+finsbury_park_skatepark.glb https://sketchfab.com/3d-models/ecb0bc49f490428180ffe177328e3238
