@@ -444,10 +444,10 @@ function collectPartySupply(){
   if(!result.already&&result.loot){inventory.add(result.loot);toast('Class weapon collected.');save(true);}
  }).catch(err=>toast(err.message)).finally(()=>cellBusy=false);
 }
-function peersHere(){const a=activeInstance;return shardPeers.filter(p=>Date.now()-(p.seenAt?.toMillis?.()||0)<12000&&p.cell===(a?.entrance.id||'')&&p.floor===(a?.floor||0)&&p.generation===(a?.generation||0));}
+function peersHere(){const a=activeInstance;return shardPeers.filter(p=>Date.now()-(typeof p.seenAt==='number'?p.seenAt:p.seenAt?.toMillis?.()||0)<12000&&p.cell===(a?.entrance.id||'')&&p.floor===(a?.floor||0)&&p.generation===(a?.generation||0));}
 function inCombat(){return performance.now()-lastCombat<10000||hostiles.some(h=>h.alert>0&&Math.hypot(h.root.position.x-position.x,h.root.position.z-position.z)<12);}
 function switchLocked(){return !!shard&&peersHere().some(p=>p.combat||inCombat());}
-function updatePeers(dt){if(!shard)return;const now=performance.now(),a=activeInstance;if(now-presenceAt>1500){presenceAt=now;shard.presence({name:instanceActor().name.slice(0,80),x:position.x,y:position.y,z:position.z,yaw:player.rotation.y,cell:a?.entrance.id||'',floor:a?.floor||0,generation:a?.generation||0,combat:inCombat()}).catch(()=>{});}
+function updatePeers(dt){if(!shard)return;const now=performance.now(),a=activeInstance;if(now-presenceAt>100){presenceAt=now;shard.presence({name:instanceActor().name.slice(0,80),x:position.x,y:position.y,z:position.z,yaw:player.rotation.y,cell:a?.entrance.id||'',floor:a?.floor||0,generation:a?.generation||0,combat:inCombat()});}
  const peers=peersHere();for(const [uid,v] of peerActors)if(!peers.some(p=>p.uid===uid)){scene.remove(v.root);peerActors.delete(uid);}
  for(const p of peers){
   let v=peerActors.get(p.uid);

@@ -3,6 +3,7 @@ import { WIRE_VERSION, prepareSnapshot } from '../public/wire.mjs';
 import { RoundClock, advanceRound, joinAllowed, ModeMatch } from '../public/round-state.mjs';
 import { MODES, modeById, botFill, humanCapacity, isTeamMode, pickTeam, fieldSize } from '../public/modes.mjs';
 import { NicoRoomState, NICO_TICK_MS } from './nico-room.mjs';
+import { VaelwynRoomState, verifyFirebaseToken } from './vaelwyn-room.mjs';
 
 const FIXED_ORIGINS = new Set([
   'https://solormenezes.github.io',
@@ -197,11 +198,14 @@ export class MultiplayerRooms {
   constructor(ctx) {
     this.ctx = ctx;
     this.rooms = new Map();
+    this.vaelwynRooms = new Map();
+    this.vaelwynLocks = new Map();
     this.timer = null;
   }
   startTimer() { if (!this.timer) this.timer = setInterval(() => this.step(), NICO_TICK_MS); }
   step() {
     for (const room of this.rooms.values()) {
+      if (!(room.state instanceof NicoRoomState)) continue;
       room.state.step();
       const snapshot = JSON.stringify(room.state.snapshot());
       for (const [id, socket] of room.clients) {
@@ -210,14 +214,16 @@ export class MultiplayerRooms {
       }
       if (!room.clients.size) this.rooms.delete(room.key);
     }
-    if (!this.rooms.size && this.timer) { clearInterval(this.timer); this.timer = null; }
+    if (![...this.rooms.values()].some(room => room.state instanceof NicoRoomState) && this.timer) { clearInterval(this.timer); this.timer = null; }
   }
   async fetch(request) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
     if (!allowedOrigin(origin)) return new Response('Origin not allowed', { status: 403 });
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return new Response('WebSocket required', { status: 426 });
-    const game = url.searchParams.get('game'), roomId = url.searchParams.get('room');
+    const game = url.searchParams.get('game');
+    if (game === 'vaelwyn-mini') return this.fetchVaelwyn(request);
+    const roomId = url.searchParams.get('room');
     if (game !== 'nicos-nextbots' || !roomId || roomId.length > 64) return new Response('Invalid room', { status: 400 });
     const pair = new WebSocketPair(), client = pair[0], socket = pair[1];
     socket.accept();
@@ -244,12 +250,92 @@ export class MultiplayerRooms {
     socket.addEventListener('error', remove);
     return new Response(null, { status: 101, webSocket: client });
   }
+  async fetchVaelwyn(request) {
+    const pair = new WebSocketPair(), client = pair[0], socket = pair[1];
+    socket.accept();
+    let uid = '', code = '', group;
+    socket.addEventListener('message', async event => {
+      let packet;
+      try { packet = JSON.parse(event.data); } catch { socket.close(4001, 'invalid packet'); return; }
+      if (!uid) {
+        const identity = typeof packet?.token === 'string' ? await verifyFirebaseToken(packet.token) : null;
+        if (packet?.type !== 'join' || !identity || typeof packet.code !== 'string' || !/^[A-F0-9]{16}$/.test(packet.code)
+          || typeof packet.name !== 'string' || packet.name.length > 80) { socket.close(4002, 'invalid account or shard'); return; }
+        try {
+          code = packet.code; uid = identity.uid;
+          await this.serializeVaelwyn(code, async () => {
+            let state = this.vaelwynRooms.get(code);
+            if (!state) {
+              const saved = await this.ctx.storage.get(`vaelwyn:${code}`);
+              state = saved ? new VaelwynRoomState(saved) : packet.create
+                ? await VaelwynRoomState.create({ code, uid, name: packet.name })
+                : await VaelwynRoomState.joinExisting({ code, uid, token: packet.token });
+              this.vaelwynRooms.set(code, state);
+            }
+            const members = state.join(uid), key = `vaelwyn:${code}`;
+            if (!this.rooms.has(key)) this.rooms.set(key, { key, state, clients: new Map() });
+            group = this.rooms.get(key);
+            const previousSocket = group.clients.get(uid);
+            if (previousSocket && previousSocket !== socket) previousSocket.close(4005, 'session replaced');
+            group.clients.set(uid, socket);
+            await this.ctx.storage.put(key, state.snapshot());
+            socket.send(JSON.stringify({ type: 'joined', uid, code, members, snapshot: state.snapshot(), serverTime: Date.now() }));
+          });
+        } catch (error) { socket.send(JSON.stringify({ type: 'error', message: error.message })); socket.close(4003, 'join failed'); }
+        return;
+      }
+      if (!group || !group.state.members.includes(uid)) { socket.close(4004, 'not a shard member'); return; }
+      if (packet?.type === 'ping' && Number.isSafeInteger(packet.clientTime)) { socket.send(JSON.stringify({ type: 'pong', clientTime: packet.clientTime, serverTime: Date.now() })); return; }
+      if (packet?.type === 'presence') {
+        try { await this.serializeVaelwyn(code, async () => { group.state.presence(uid, packet.presence); await this.ctx.storage.put(`vaelwyn:${code}`, group.state.snapshot()); this.broadcastVaelwyn(group); }); }
+        catch (error) { socket.send(JSON.stringify({ type: 'error', message: error.message })); }
+        return;
+      }
+      if (packet?.type === 'act') {
+        try {
+          await this.serializeVaelwyn(code, async () => {
+            const result = group.state.act(uid, packet.action, packet.name, packet.classId, packet.requestId);
+            await this.ctx.storage.put(`vaelwyn:${code}`, group.state.snapshot());
+            socket.send(JSON.stringify({ type: 'actionResult', requestId: packet.requestId, result, revision: group.state.revision }));
+            this.broadcastVaelwyn(group);
+          });
+        } catch (error) { socket.send(JSON.stringify({ type: 'actionError', requestId: packet.requestId, message: error.message })); }
+      }
+    });
+    const remove = async () => {
+      if (!uid || !group) return;
+      await this.serializeVaelwyn(code, async () => {
+        if (group.clients.get(uid) !== socket) return;
+        group.state.leave(uid); group.clients.delete(uid);
+        await this.ctx.storage.put(`vaelwyn:${code}`, group.state.snapshot());
+        this.broadcastVaelwyn(group);
+        if (!group.clients.size) this.rooms.delete(group.key);
+      });
+    };
+    socket.addEventListener('close', remove);
+    socket.addEventListener('error', remove);
+    return new Response(null, { status: 101, webSocket: client });
+  }
+  broadcastVaelwyn(group) {
+    const message = JSON.stringify({ type: 'world', ...group.state.snapshot(), serverTime: Date.now() });
+    for (const socket of group.clients.values()) if (socket.readyState === WebSocket.OPEN) { try { socket.send(message); } catch {} }
+  }
+  async serializeVaelwyn(code, task) {
+    const previous = this.vaelwynLocks.get(code) || Promise.resolve();
+    let release;
+    const current = new Promise(resolve => { release = resolve; });
+    const queued = previous.then(() => current);
+    this.vaelwynLocks.set(code, queued);
+    await previous.catch(() => {});
+    try { return await task(); }
+    finally { release(); if (this.vaelwynLocks.get(code) === queued) this.vaelwynLocks.delete(code); }
+  }
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/multiplayer' && request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
+    if (url.pathname === '/api/multiplayer' && (request.headers.get('Upgrade')?.toLowerCase() === 'websocket' || url.searchParams.get('game') === 'vaelwyn-mini')) {
       const id = env.MULTIPLAYER_ROOMS.idFromName('global');
       return env.MULTIPLAYER_ROOMS.get(id).fetch(request);
     }
