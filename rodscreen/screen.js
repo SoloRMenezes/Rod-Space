@@ -20,7 +20,7 @@
   const icon = name => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||"")+'</svg>';
   document.querySelectorAll("[data-icon]").forEach(el => {el.innerHTML=icon(el.dataset.icon);});
   const genres = ["Action","Adventure","Animation","Comedy","Crime","Documentary","Drama","Fantasy","Horror","Mystery","Romance","Science Fiction","Thriller"];
-  const state = {page:"home", catalog:[], hero:0, bookmarks:new Set(), progress:{}, uid:null, filter:"All", genre:"All", query:"", showRows:true, decade:"Every decade", homeFilter:"For You", searchResults:[], auth:null, backend:null, detail:null};
+  const state = {page:"home", catalog:[], hero:0, bookmarks:new Set(), progress:{}, uid:null, filter:"All", genre:"All", query:"", showRows:true, decade:"Every decade", homeFilter:"For You", searchResults:[], searchStatus:"idle", auth:null, backend:null, detail:null};
   const key = item => item.type+":"+item.moviedb_id;
   const title = item => item.name || "Untitled";
   const art = item => /^https:\/\//.test(item.background||"") ? item.background : (/^https:\/\//.test(item.poster||"") ? item.poster : "");
@@ -67,7 +67,7 @@
     const fresh=results.flatMap(r=>r.status==="fulfilled" ? r.value.metas||[] : []);
     if(fresh.length) {
       state.catalog=unique([...state.catalog.slice(0,4),...fresh,...state.catalog]);
-      if(state.page==="home" && !$("modal").open && window.scrollY<120)render();
+      if(state.page==="home" && !$("modal").open && $("main").scrollTop<120)render();
     }
     if(!state.catalog.length) $("main").innerHTML='<div class="inner-page"><h1>Catalog unavailable</h1><p class="status">Check your connection and reload.</p></div>';
   }
@@ -129,8 +129,9 @@
     }
     const filters=state.page==="discover" ? '<div class="page-filters">'+["All","Movies","TV Shows"].map(f=>'<button class="chip '+(state.filter===f?"active":"")+'" data-filter="'+esc(f)+'">'+esc(f)+'</button>').join("")+'</div><div class="page-filters">'+["All",...genres].map(g=>'<button class="chip '+(state.genre===g?"active":"")+'" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'</div>' : "";
     return '<section class="inner-page"><h1 class="page-title">'+heading+'</h1>'+
-      (state.page==="search"?'<input id="query" class="field" placeholder="Search movies and TV shows" value="'+esc(state.query)+'" autocomplete="off">':"")+filters+
-      '<div class="grid-cards">'+list.map(card).join("")+'</div>'+(!list.length?'<p class="empty">'+(state.page==="bookmarks"?"No bookmarks yet.":"No titles found.")+'</p>':"")+'</section>';
+      (state.page==="search"?'<label class="search-label" for="query">Search movies and TV shows</label><input id="query" class="field" placeholder="Search movies and TV shows" value="'+esc(state.query)+'" autocomplete="off">':"")+filters+
+      (state.page==="search" && state.searchStatus==="loading"?'<p class="status" role="status">Searching…</p>':state.page==="search" && state.searchStatus==="error"?'<p class="status" role="status">Online search unavailable. Check your connection and try again.</p>':state.page==="search" && state.searchStatus==="partial"?'<p class="status" role="status">Some online results could not be loaded. Try again to see more.</p>':"")+
+      '<div class="grid-cards">'+list.map(card).join("")+'</div>'+(!list.length && !(state.page==="search" && ["loading","error","partial"].includes(state.searchStatus))?'<p class="empty">'+(state.page==="bookmarks"?"No bookmarks yet.":"No titles found.")+'</p>':"")+'</section>';
   }
   let searchTimer=0, searchRevision=0;
   async function searchCatalog(query, revision) {
@@ -139,23 +140,41 @@
       const previews=results.flatMap(r=>r.status==="fulfilled" ? r.value.metas||[] : []).slice(0,20);
       const full=await Promise.allSettled(previews.map(x=>getJSON(api+"/meta/"+x.type+"/"+encodeURIComponent(x.imdb_id||x.id)+".json")));
       if(revision!==searchRevision || state.page!=="search")return;
+      const failed=results.some(r=>r.status==="rejected") || full.some(r=>r.status==="rejected");
+      const unavailable=results.every(r=>r.status==="rejected") || (previews.length>0 && full.every(r=>r.status==="rejected"));
+      state.searchStatus=unavailable?"error":failed?"partial":"done";
       state.searchResults=unique(full.filter(r=>r.status==="fulfilled").map(r=>r.value.meta));
       state.catalog=unique([...state.catalog,...state.searchResults]);
-      const input=$("query"), pos=input?.selectionStart;
-      render();if(pos!==undefined){$("query")?.focus();$("query")?.setSelectionRange(pos,pos);}
-    } catch {}
+      const input=$("query"), focused=document.activeElement, pos=input?.selectionStart;
+      const detail=focused?.dataset?.detail, saved=focused?.dataset?.save;
+      render();
+      if(focused===input && pos!==undefined){$("query")?.focus();$("query")?.setSelectionRange(pos,pos);}
+      else if(detail || saved){
+        const selector=detail?"[data-detail]":"[data-save]";
+        [...document.querySelectorAll(selector)].find(el=>detail?el.dataset.detail===detail:el.dataset.save===saved)?.focus();
+      }
+    } catch {
+      if(revision!==searchRevision || state.page!=="search")return;
+      state.searchStatus="error";
+      render();
+    }
   }
   function render() {
     if(!state.uid)return;
     $("main").innerHTML=state.page==="home"?renderHome():renderGrid();
     observeArtwork();
-    document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===state.page));
+    document.querySelectorAll("[data-page]").forEach(b=>{
+      const active=b.dataset.page===state.page;
+      b.classList.toggle("active",active);
+      if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+    });
     if(state.page==="search") {
       const input=$("query");
       input?.addEventListener("input",()=>{
         state.query=input.value;
         state.searchResults=[];clearTimeout(searchTimer);const revision=++searchRevision;
-        if(state.query.trim().length>=2)searchTimer=setTimeout(()=>searchCatalog(state.query.trim(),revision),350);
+        state.searchStatus=state.query.trim().length>=2?"loading":"idle";
+        if(state.searchStatus==="loading")searchTimer=setTimeout(()=>searchCatalog(state.query.trim(),revision),350);
         const pos=input.selectionStart;
         render();
         $("query")?.focus();
@@ -165,16 +184,24 @@
   }
   function navigate(page) {
     state.page=page;
+    clearTimeout(searchTimer);
+    const revision=++searchRevision;
+    if(page==="search" && state.query.trim().length>=2){
+      state.searchStatus="loading";
+      searchTimer=setTimeout(()=>searchCatalog(state.query.trim(),revision),350);
+    }
     if(page!=="discover")state.genre="All";
     closeModal();
     render();
-    window.scrollTo({top:0,behavior:"instant"});
+    $("main").scrollTo({top:0,behavior:"instant"});
     if(page==="search")$("query")?.focus();
   }
   function openModal(html) {
     stopPlayback();
     $("modal").classList.remove("theater","detail-overlay");
     $("modal-body").innerHTML=html;
+    const heading=$("modal-body").querySelector("h2");
+    $("modal").setAttribute("aria-label",heading?.textContent || "RodScreen");
     if(!$("modal").open)$("modal").showModal();
   }
   function closeModal() {
@@ -196,9 +223,11 @@
     openModal('<div class="detail-hero" style="'+esc(bg(art(item)))+'"><button class="modal-close" data-close aria-label="Close">×</button><div class="detail-hero-content">'+logo+
       '<div class="meta"><span class="rating">★ '+esc(item.imdbRating||"—")+'</span><span>•</span><span>'+esc((item.year||"").slice(0,4))+'</span><span>•</span><span>'+esc(typeLabel(item))+'</span></div>'+
       '<div class="detail-genres">'+(item.genre||[]).slice(0,4).map(g=>'<span>'+esc(g)+'</span>').join("")+'</div><p>'+esc(item.description||"")+'</p><div id="detail-actions" class="actions"></div></div></div>'+
-      '<div class="detail-lower"><nav class="detail-tabs" aria-label="Title information">'+["Overview","Cast","More like this","Details"].map((t,i)=>'<button data-info-tab="'+i+'" class="'+(i===0?"selected":"")+'">'+t+'</button>').join("")+'</nav>'+
+      '<div class="detail-lower"><nav class="detail-tabs" aria-label="Title information">'+["Overview","Cast","More like this","Details"].map((t,i)=>'<button data-info-tab="'+i+'" class="'+(i===0?"selected":"")+'" aria-pressed="'+(i===0)+'">'+t+'</button>').join("")+'</nav>'+
       '<div id="episodes"></div><div id="detail-extra" hidden></div></div>');
     $("modal").classList.add("detail-overlay");
+    $("modal").setAttribute("aria-label",title(item)+" details");
+    if(item.type==="movie")$("episodes").innerHTML='<p class="status">'+esc(item.description||"No synopsis available.")+'</p>';
     const actions=$("detail-actions");
     actions.innerHTML='<button class="primary" id="start-play">'+icon("play")+' Play</button><button class="secondary" data-save="'+esc(id)+'">'+icon("bookmark")+(state.bookmarks.has(id)?" Bookmarked":" Bookmark")+'</button>';
     if(item.type==="movie") {
@@ -254,6 +283,7 @@
       '<button class="theater-round" data-fullscreen aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button></div></div>'+
       '<div class="fullscreen-notice" role="status" hidden></div>'+
       '<div class="theater-hint" hidden><span>Video blank? Finish any verification in Videasy.</span><button data-retry-player>Reload</button><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open Videasy ↗</a><button data-dismiss-hint aria-label="Dismiss help">×</button></div></div>');
+    $("modal").setAttribute("aria-label",title(item)+" player");
     const frame=document.querySelector(".theater-stage iframe");
     const cover=document.querySelector(".theater-loading");
     frame.addEventListener("load",()=>cover?.remove(),{once:true});
@@ -304,7 +334,11 @@
   async function infoTab(index) {
     const id=state.detail, item=find(id), extra=$("detail-extra");
     if(!item || !extra)return;
-    document.querySelectorAll("[data-info-tab]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.infoTab)===index));
+    document.querySelectorAll("[data-info-tab]").forEach(b=>{
+      const selected=Number(b.dataset.infoTab)===index;
+      b.classList.toggle("selected",selected);
+      b.setAttribute("aria-pressed",String(selected));
+    });
     $("episodes").hidden=index!==0;
     extra.hidden=index===0;
     if(index===0)return;
@@ -368,7 +402,11 @@
     else if(d.close!==undefined)closeModal();
     else if(d.detail)details(d.detail);
     else if(d.play)details(d.play,true);
-    else if(d.hero!==undefined){state.hero=Number(d.hero);refreshHero();}
+    else if(d.hero!==undefined){
+      const focused=document.activeElement===b;
+      state.hero=Number(d.hero);refreshHero();
+      if(focused)document.querySelector(".hero [data-play]")?.focus();
+    }
     else if(d.genre){state.genre=d.genre;navigate("discover");state.genre=d.genre;render();}
     else if(d.moreGenres!==undefined)openModal(modalHead("Browse by genre")+'<div class="modal-content page-filters" style="flex-wrap:wrap">'+genres.map(g=>'<button class="chip" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'</div>');
     else if(d.decade){state.decade=d.decade;render();}
@@ -382,10 +420,10 @@
       else if($("modal").open && state.detail)details(state.detail);
     }
     else if(b.id==="search-open")navigate("search");
-    else if(b.id==="random" && state.catalog.length)details(key(state.catalog[Math.floor(Math.random()*state.catalog.length)]));
-    else if(b.id==="layout")openModal(modalHead("Home layout")+'<div class="modal-content"><label class="setting-row">Show catalog rows <input id="rows-toggle" type="checkbox" '+(state.showRows?"checked":"")+'></label></div>');
+    else if((b.id==="random" || b.id==="settings-random") && state.catalog.length)details(key(state.catalog[Math.floor(Math.random()*state.catalog.length)]));
+    else if(b.id==="layout" || b.id==="settings-layout")openModal(modalHead("Home layout")+'<div class="modal-content"><label class="setting-row">Show catalog rows <input id="rows-toggle" type="checkbox" '+(state.showRows?"checked":"")+'></label></div>');
     else if(b.id==="notifications")openModal(modalHead("New releases")+'<div class="modal-content">'+state.catalog.filter(x=>Number((x.year||"").slice(0,4))>=new Date().getFullYear()).slice(0,8).map(x=>'<p><button class="secondary" data-detail="'+esc(key(x))+'">'+esc(title(x))+'</button></p>').join("")+'</div>');
-    else if(b.id==="settings")openModal(modalHead("RodScreen settings")+'<div class="modal-content"><p>Your access is linked to your Rod Space account.</p><div class="actions"><button class="secondary" id="settings-signout">Sign out</button><a class="secondary" href="../">Rod Space</a></div></div>');
+    else if(b.id==="settings")openModal(modalHead("RodScreen settings")+'<div class="modal-content"><p>Your access is linked to your Rod Space account.</p><div class="actions"><button class="secondary mobile-setting" id="settings-random">Surprise me</button><button class="secondary mobile-setting" id="settings-layout">Home layout</button><button class="secondary" id="settings-signout">Sign out</button><a class="secondary" href="../">Rod Space</a></div></div>');
     else if(b.id==="settings-signout")state.backend.authSdk.signOut(state.backend.auth).then(closeModal);
   });
   document.addEventListener("change",event=>{
@@ -394,7 +432,7 @@
   document.addEventListener("keydown",event=>{
     if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="k"&&state.uid){event.preventDefault();navigate("search");}
   });
-  $("modal").addEventListener("close",()=>{stopPlayback();$("modal").classList.remove("theater","detail-overlay");$("modal-body").replaceChildren();state.detail=null;});
+  $("modal").addEventListener("close",()=>{if($("modal").open)return;stopPlayback();$("modal").classList.remove("theater","detail-overlay");$("modal-body").replaceChildren();state.detail=null;});
   $("signin").onclick=async()=>{
     try {
       if(!state.backend)throw Error();
@@ -427,15 +465,20 @@
       try{state.showRows=localStorage.getItem("rod-screen:rows")!=="false";}catch{}
       $("gate").hidden=true;$("app").hidden=false;
       if(!state.catalogLoaded){state.catalogLoaded=true;loadCatalog();}else render();
-    }catch {
-      $("gate-status").textContent="This Rod Space account does not have RodScreen access.";
-      $("account").textContent="Switch account";$("account").onclick=()=>state.backend?.authSdk.signOut(state.backend.auth);
+    }catch(error) {
+      if(error?.code==="permission-denied"){
+        $("gate-status").textContent="This Rod Space account does not have RodScreen access.";
+        $("account").textContent="Switch account";$("account").onclick=()=>state.backend?.authSdk.signOut(state.backend.auth);
+      }else{
+        $("gate-status").textContent="Could not check access. Check your connection and try again.";
+        $("account").textContent="Retry";$("account").onclick=()=>onAccount({user,ready:true});
+      }
     }
   }
   setInterval(()=>{
     const hero=document.querySelector(".hero");
     if(state.uid && state.page==="home" && !$("modal").open && document.visibilityState==="visible" &&
-      hero && hero.getBoundingClientRect().bottom>0 && !matchMedia("(prefers-reduced-motion: reduce)").matches && state.catalog.length>=3){
+      hero && !hero.contains(document.activeElement) && hero.getBoundingClientRect().bottom>0 && !matchMedia("(prefers-reduced-motion: reduce)").matches && state.catalog.length>=3){
       state.hero=(state.hero+1)%3;refreshHero();
     }
   },15000);

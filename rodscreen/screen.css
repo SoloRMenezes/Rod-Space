@@ -2,3 +2,24 @@
 @media(max-width:700px){:root{--pad:16px}.topbar{height:50px;top:8px;gap:8px;padding:5px 7px}.brand strong{display:none}.brand-mark{width:32px;height:32px}.search-bar{height:36px;padding:0 9px;font-size:12px}.search-bar kbd,.top-actions #layout,.top-actions #random{display:none}.icon-btn{width:32px;height:32px}.hero{min-height:520px;padding-top:90px}.hero-content{width:100%;padding-bottom:70px}.hero-next{display:none}.hero:before{background:linear-gradient(0deg,#101117 0%,#101117db 18%,#10111755 65%,#10111733 100%)}.title-logo{height:72px;max-width:240px}.hero-desc{font-size:15px}.dock{bottom:8px;width:calc(100% - 20px);justify-content:space-around}.dock button{flex-direction:column;gap:2px;font-size:10px;padding:6px 8px}.row-head{gap:7px;flex-wrap:wrap}.row-head h2{font-size:19px}.row-controls{display:none}.card-wrap,.card{flex-basis:165px}.grid-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-title{font-size:13px}.inner-page{padding-top:78px}.modal-content{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .row-head .filters{display:flex;gap:4px;overflow:auto;scrollbar-width:none;background:#ffffff0b;border:1px solid #ffffff12;padding:3px;border-radius:22px;min-width:0}.row-head .filters .chip{border:0;background:transparent;color:#aaaebb;padding:5px 10px}.row-head .filters .chip.active{background:#ffffff20;color:#fff}.particle{opacity:.17}.row-head h2{flex:none}
+
+/* Keep navigation outside the scrolling content. */
+#app:not([hidden]){height:100dvh;display:flex;flex-direction:column}
+#main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.dock{position:relative;bottom:auto;left:auto;transform:none;align-self:center;flex:none;margin:6px auto calc(8px + env(safe-area-inset-bottom))}
+.rows{padding-bottom:32px}
+.inner-page{padding-bottom:32px}
+.search-label{display:block;font-weight:600;margin-bottom:8px}
+.mobile-setting{display:none}
+@media (hover:none){.save-btn{opacity:1}}
+@media(max-width:700px){
+ .dock{bottom:auto;width:calc(100% - 20px)}
+ .dock button{min-height:44px;min-width:44px}
+ .mobile-setting{display:inline-flex}
+ .icon-btn{width:44px;height:44px;flex:none}
+ .topbar{height:54px}
+ .save-btn{width:44px;height:44px}
+ .chip{min-height:44px}
+ .modal-close{min-width:44px;min-height:44px}
+ .field{font-size:16px}
+}
