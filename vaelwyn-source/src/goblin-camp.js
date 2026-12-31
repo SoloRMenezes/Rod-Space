@@ -17,49 +17,19 @@ export const campModels={
   bench:'bench', torch:'torch', chest:'chest_common'
 };
 
-export function buildGoblinCamp(place,collide,ground) {
-  const {x:cx,z:cz}=goblinCamp;
-  for(let i=0;i<32;i++) {
-    const a=i/32*Math.PI*2,x=cx+Math.cos(a)*22,z=cz+Math.sin(a)*19;
-    if(z<cz && Math.abs(x-cx)<4.5)continue;
-    place('rail',x,z,[4.25,1.9,.7],-a-Math.PI/2);
-    for(const offset of [-.25,.25]) {
-      const b=a+offset*Math.PI*2/32,px=cx+Math.cos(b)*22,pz=cz+Math.sin(b)*19;
-      place('roof',px,pz,[.22,.13,2.15],-b-Math.PI/2,1.04,0,Math.PI/2);
-    }
-    collide(x,z,1.5);
-  }
-  for(const [dx,dz,angle] of [[-8,-5,.2],[7,-6,-.3],[-6,8,1.8],[8,8,-.7]]) {
-    const x=cx+dx,z=cz+dz;
-    place('shelter',x,z,[4.2,3.2,4.2],angle);
-    place('roof',x,z,[4.7,.18,4.7],angle,3.25,.12);
-    const cos=Math.cos(angle),sin=Math.sin(angle);
-    const panel=(lx,lz,turn)=>{
-      const px=x+cos*lx+sin*lz,pz=z-sin*lx+cos*lz;
-      place('roof',px,pz,[3.8,.12,2.65],angle+turn,1.32,0,Math.PI/2);
-    };
-    panel(0,-1.85,0);
-    panel(-1.85,0,Math.PI/2);
-    panel(1.85,0,Math.PI/2);
-    collide(x,z,2.2);
-  }
-  place('lookout',cx+15,cz-11,[4.2,4.8,2.3],.3);
-  collide(cx+15,cz-11,1.8);
-  place('torch',cx,cz,[1.1,2.2,1.1],0);
-  collide(cx,cz,.8);
+function placeSupplies(place,collide,c,caches){
   for(const [key,dx,dz,size,angle] of [
-    ['bench',-3,0,[2,.8,1],1.5],['bench',3,0,[2,.8,1],-1.5],
-    ['table',-13,1,[2.8,1.1,1.6],.3],['table',12,3,[2.8,1.1,1.6],1],
-    ['table',-1,13,[2.8,1.1,1.6],0],['barrel',-11,-3,[1,1.4,1],0],
-    ['barrel',10,-4,[1,1.4,1],0],['crate',-12,-6,[1.2,1.2,1.2],.4],
-    ['crate',11,8,[1.2,1.2,1.2],1],['sack',-9,6,[1,1.1,1],0],
-    ['sack',12,7,[1,1.1,1],1],['torch',-4,-17,[.7,1.5,.7],0],
-    ['torch',4,-17,[.7,1.5,.7],0]
-  ])place(key,cx+dx,cz+dz,size,angle);
-  for(const [i,c] of campCaches.entries()) {
-    place('chest',c.x,c.z,[1.5,.9,1.15],[.2,-.7,1.5][i]);
-    collide(c.x,c.z,.55);
+    ['table',-4,2,[2.8,1.1,1.6],.3],['bench',-4,4,[2,.8,1],.3],
+    ['barrel',5,1,[1,1.4,1],0],['crate',6,3,[1.2,1.2,1.2],.4],
+    ['sack',-5,0,[1,1.1,1],0]
+  ])place(key,c.x+dx,c.z+dz,size,angle);
+  for(const cache of caches){
+    place('chest',cache.x,cache.z,[1.5,.9,1.15],.2);
+    collide(cache.x,cache.z,.55);
   }
+}
+export function buildGoblinCamp(place,collide){
+  placeSupplies(place,collide,goblinCamp,campCaches.slice(0,3));
 }
 
 export function createCampEffects(parent,ground) {
@@ -85,30 +55,8 @@ export function createCampEffects(parent,ground) {
   };
 }
 
-// Different fortifications use the same instanced prop library as the original camp.
 export function buildFrontierCamps(place,collide){
- for(const c of frontierCamps){
-  const rail=(dx,dz,a)=>{place('rail',c.x+dx,c.z+dz,[4.25,1.9,.7],a);collide(c.x+dx,c.z+dz,1.5);};
-  if(c.layout==='ring'){
-   for(let i=0;i<20;i++){const a=i*Math.PI/10;if(i===5||i===6)continue;rail(15*Math.cos(a),13*Math.sin(a),-a-Math.PI/2);}
-  }else if(c.layout==='fork'){
-   for(const side of [-1,1])for(let i=0;i<5;i++)rail(side*(5+i*2.7),-11+i*3.1,side*.8);
-  }else if(c.layout==='line'){
-   for(let i=-4;i<=4;i++)rail(i*3.5,-11,0);
-  }else{
-   for(let i=0;i<11;i++){const a=Math.PI+i*Math.PI/10;rail(16*Math.cos(a),13*Math.sin(a),-a-Math.PI/2);}
-  }
-  const tents=c.layout==='line'?[[-9,-4],[0,-4],[9,-4]]:c.layout==='fork'?[[-9,0],[9,0]]:[[-8,-5],[8,-5],[-8,6]];
-  for(const [dx,dz] of tents){
-   place('shelter',c.x+dx,c.z+dz,[4.2,3.2,4.2],.3);
-   place('roof',c.x+dx,c.z+dz,[4.7,.18,4.7],.3,3.25,.12);
-   collide(c.x+dx,c.z+dz,2.1);
-  }
-  for(const [key,dx,dz,size] of [
-   ['torch',0,-8,[1,2.2,1]],['crate',-4,2,[1.2,1.2,1.2]],
-   ['barrel',5,4,[1,1.4,1]],['chest',0,5,[1.5,.9,1.15]]
-  ])place(key,c.x+dx,c.z+dz,size,0);
-  collide(c.x,c.z+5,.55);
- }
+  for(const c of frontierCamps)
+    placeSupplies(place,collide,c,campCaches.filter(cache=>cache.id===c.id));
 }
 export const campPatrolOffsets=[[-11,0],[-7,-8],[0,-5],[8,0],[10,8],[-4,10],[3,12],[-12,8]];

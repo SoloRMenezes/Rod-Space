@@ -12,6 +12,7 @@ import {trunkFootprint,treeCollisionAt} from './tree-collision.js';
 import {buildingCollider,buildingBlocks,buildingBodyBlocks,buildingSurfaceAt} from './building-collision.js';
 import {createGrass} from './grass.js';
 import {CELL,makeRoadCells,touchesPathCell} from './outer-terrain.js';
+import {buildCampStructures,campSites} from './camp-structures.js';
 import { buildGoblinCamp, buildFrontierCamps, goblinCamp, campModels } from './goblin-camp.js';
 import { dungeonPropPath } from './kaykit-packs.js';
 import * as THREE from 'three';
@@ -196,13 +197,33 @@ export async function makeWorld(scene) {
       if(collider)collisions.push(collider);
     } else if(collide)collisions.push({x,z,r:collide});
   }
-  const campClear=(x,z)=>Math.hypot(x-goblinCamp.x,z-goblinCamp.z)<goblinCamp.radius;
+  const campClear=(x,z)=>campSites.some(c=>Math.hypot(x-c.x,z-c.z)<(c.radius||28));
   hollowmereHomes.forEach(h=>{
     if(h.key==='well'){
       addVillageFountain(group,h.x,surfaceHeight(h.x,h.z),h.z);
       collisions.push({x:h.x,z:h.z,r:2.05});
     } else place(h.key,h.x,h.z,h.height,h.rotation);
   });
+  // Short stone thresholds join each village doorway to the road edge.
+  const paving=new THREE.BoxGeometry(1,1,1),pavingStone=standard(0x918675);
+  for(const h of hollowmereHomes){
+    if(h.key==='well')continue;
+    const dx=Math.sin(h.rotation),dz=Math.cos(h.rotation);
+    let end=0;
+    for(let d=h.radius*.76;d<=7.5;d+=.12){
+      const x=h.x+dx*d,z=h.z+dz*d;
+      if(pathCell(Math.floor(x/CELL),Math.floor(z/CELL))){end=d+.3;break;}
+    }
+    if(!end)continue;
+    for(let d=h.radius*.76;d<end;d+=.48){
+      const x=h.x+dx*d,z=h.z+dz*d;
+      const m=new THREE.Matrix4().compose(
+        new THREE.Vector3(x,surfaceHeight(x,z)+.035,z),
+        new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),h.rotation),
+        new THREE.Vector3(1.35,.07,.45));
+      emit(paving,pavingStone,m);
+    }
+  }
   const anvilAsset=await loader.loadAsync(import.meta.env.BASE_URL+'assets/kaykit-rpg-tools/anvil.glb');
   const anvil=anvilAsset.scene,anvilBounds=new THREE.Box3().setFromObject(anvil);
   const anvilSize=anvilBounds.getSize(new THREE.Vector3()),anvilCenter=anvilBounds.getCenter(new THREE.Vector3());
@@ -351,6 +372,7 @@ export async function makeWorld(scene) {
     for(const part of parts[name])
       emit(part.geometry,part.material,new THREE.Matrix4().multiplyMatrices(transform,part.matrix));
   }
+  buildCampStructures(emit,surfaceHeight,(x,z,r)=>collisions.push({x,z,r}));
   buildGoblinCamp(placeCamp,(x,z,r)=>collisions.push({x,z,r}),surfaceHeight);
   buildFrontierCamps(placeCamp,(x,z,r)=>collisions.push({x,z,r}));
   // Roadside waymarkers and the Brackenford square.
@@ -364,27 +386,7 @@ export async function makeWorld(scene) {
     ['torch',762,-59,[.8,2,.8],0],['torch',830,-80,[.8,2,.8],0],
     ['table',827,-78,[2,1,1.3],0],['bench',830,-78,[2,.8,1],1.57],
     ['crate',810,-115,[1,1,1],.2],['barrel',811,-117,[1,1.4,1],0],
-    ['lookout',133,-48,[3,3.5,2],.5],['rail',132,-46,[4,1.8,.7],.5]
   ])placeCamp(key,x,z,size,a);
-  // Small readable signs mark the fork and the village approach.
-  const signWood=standard(0x71442b);
-  for(const [x,z,text,angle] of [
-    [106,-12,'Brackenford',.2],[276,0,'Cinderwatch',-.4],
-    [337,-42,'Brackenford',.3],[730,-10,'Brackenford',.3],
-    [750,-22,'Brackenford',.3],[799,-93,'Road Junction',.3],
-    [841,-113,'North Road',.3],[853,-43,'South Road',.3]
-  ]){
-    const sign=new THREE.Group();sign.position.set(x,surfaceHeight(x,z),z);sign.rotation.y=angle;group.add(sign);
-    const post=mesh(new THREE.BoxGeometry(.17,2.1,.17),signWood,sign);post.position.y=1.05;post.castShadow=true;
-    const board=mesh(new THREE.BoxGeometry(1.9,.55,.16),signWood,sign);board.position.y=1.75;board.castShadow=true;
-    const canvas=document.createElement('canvas');canvas.width=256;canvas.height=72;
-    const ctx=canvas.getContext('2d');ctx.fillStyle='#71442b';ctx.fillRect(0,0,256,72);
-    ctx.fillStyle='#f1d49b';ctx.font='bold 30px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,128,36,246);
-    const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
-    const face=mesh(new THREE.PlaneGeometry(1.8,.5),new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide}),sign);
-    face.position.set(0,1.75,.085);collisions.push({x,z,r:.25});
-  }
-
   const occlusion=createCameraOcclusion(group);
   const treeLods=[],simplified=new Map();
   for(const batch of batches.values()) {

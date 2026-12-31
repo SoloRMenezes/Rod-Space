@@ -274,6 +274,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "2788f6ca5f7886d24c47962adccdb5411546166cf7f195f60ec6e5e8b1f233fa"
       },
       {
+        "path": "vaelwyn-mini/assets/appearance-BbtGkxnD.js",
+        "bytes": 641259,
+        "sha256": "3af483626202cfc3608dd46962acaff71dc2a580bdb4c946b96689f73f7accda"
+      },
+      {
         "path": "vaelwyn-mini/assets/appearance-Brd4Pfmc.js",
         "bytes": 630236,
         "sha256": "8a79a72ca6b6b0d08d5d42fdaf6061fabce280c8c5bdd904fd1e1aed54186a94"
@@ -717,6 +722,11 @@ self.OFFLINE_CATALOG = {
         "path": "vaelwyn-mini/assets/game-C3hj_HNL.js",
         "bytes": 314488,
         "sha256": "f188e02cd8601c749981ab7f5d720d955514ddc75973e9c23d0079a957b8cd0c"
+      },
+      {
+        "path": "vaelwyn-mini/assets/game-C4MGDfgg.js",
+        "bytes": 668304,
+        "sha256": "f539402c4f7e39b0d4db096404b9b0bd3598d812cd551a13a067e38928b2c34d"
       },
       {
         "path": "vaelwyn-mini/assets/game-C6oCvdFc.js",
@@ -1874,6 +1884,11 @@ self.OFFLINE_CATALOG = {
         "sha256": "a9eaf2038ad6170615954207eb6167e6844205f9f1dc680fa1e9dbb2ed5f385e"
       },
       {
+        "path": "vaelwyn-mini/assets/studio-DjW7xkC8.js",
+        "bytes": 5728,
+        "sha256": "8fe66497cb6901af1bbaf057ef9c53542b399e16d46ce84ed609ea48fa7867b3"
+      },
+      {
         "path": "vaelwyn-mini/assets/studio-Dx5esm7k.js",
         "bytes": 5726,
         "sha256": "d5c67d19d89debc7fcfdd13dfb2da8818d8cda103901b717a5a42423f94b7342"
@@ -2156,7 +2171,7 @@ self.OFFLINE_CATALOG = {
       {
         "path": "vaelwyn-mini/index.html",
         "bytes": 20332,
-        "sha256": "dc43480b03e8368dfccf960059468b16bdd0d760938c5b45ff4ed39c223ea2d1"
+        "sha256": "26199075255be795e022e7d020dfdf0d8cefbc9d6f9604a9dabd4aeed844359d"
       },
       {
         "path": "vaelwyn-mini/packs/godot-grass/demo-placements.bin",
@@ -5229,8 +5244,8 @@ self.OFFLINE_CATALOG = {
         "sha256": "0a8d95ba9016422c4ef2a063c88ac7a85cacc809849d68b1482488482035811c"
       }
     ],
-    "bytes": 169046024,
-    "version": "7252afe839815b0f"
+    "bytes": 170361315,
+    "version": "7a22c2a89a2718d3"
   },
   "small-magic": {
     "name": "Small Magic",

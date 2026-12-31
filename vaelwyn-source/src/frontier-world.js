@@ -85,6 +85,7 @@ export function frontierBankLevel(x,z){
 }
 export const frontierLowland=(x,z)=>frontierBankLevel(x,z)===1;
 export const frontierCamps=[
+ {id:'eastwood-hollow',name:'Eastwood Hollow',x:175,z:120,layout:'ring',patrols:7,loot:{id:'stone',count:14}},
  {id:'bracken-roadside',name:'Briarwatch Camp',x:230,z:-100,layout:'ring',patrols:5,loot:{id:'herb',count:8}},
  {id:'western-hollow',name:'Splitroot Camp',x:-310,z:53,layout:'fork',patrols:7,loot:{id:'stone',count:16}},
  {id:'northern-approach',name:'Ashen Lookout',x:50,z:-365,layout:'line',patrols:6,loot:{id:'lockpick',count:2}},

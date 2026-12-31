@@ -6,7 +6,7 @@ import {bossKits,bossKitFor,bossAttackAt,bossHits} from './boss-attacks.js';
 import {generateFloor,applyInstanceAction,newWorldState} from './instance-state.js';
 
 test('frontier landmarks have unique persistent entrances and caches fit the village',()=>{
- assert.equal(frontierCamps.length,4);assert.equal(frontierDungeons.length,3);
+ assert.equal(frontierCamps.length,5);assert.equal(frontierDungeons.length,3);
  assert(frontierRoad.some(([x,z])=>x===frontierVillage.x&&z===frontierVillage.z));
  const ids=WORLD_ENTRANCES.map(e=>e.id);assert.equal(new Set(ids).size,ids.length);
  for(const d of frontierDungeons)assert(WORLD_ENTRANCES.some(e=>e.id===d.id&&e.public));
