@@ -24,7 +24,7 @@ test('native terrain kit files ship with the game',()=>{
 test('saved village transforms and resident routes leave building footprints clear',async()=>{
   const {hollowmereHomes}=await import('../src/hollowmere-village.js');
   const {fitVillageRoutes}=await import('../src/village-npcs.js');
-  assert.equal(hollowmereHomes.length,19);
+  assert.equal(hollowmereHomes.length,22);
   const routes=fitVillageRoutes();
   assert.equal(routes.length,15);
   for(const {at,to} of routes)for(let i=0;i<=10;i++) {
@@ -37,7 +37,7 @@ test('new homes occupy clear, level ground away from paths and the lake',async()
   const {hollowmereHomes}=await import('../src/hollowmere-village.js');
   const {hollowmereHeight,hollowmerePathCell,hollowmereLake}=await import('../src/hollowmere-terrain.js');
   const {touchesPathCell}=await import('../src/outer-terrain.js');
-  for(const home of hollowmereHomes.slice(10)){
+  for(const home of hollowmereHomes.filter(h=>h.key.startsWith('home'))){
     assert.equal(touchesPathCell(home.x,home.z,home.radius,hollowmerePathCell),false);
     assert.ok(Math.hypot((home.x-hollowmereLake.x)/hollowmereLake.rx,
       (home.z-hollowmereLake.z)/hollowmereLake.rz)>1.3);
@@ -56,7 +56,7 @@ test('residential entrances face a nearby road edge',async()=>{
   const {CELL}=await import('../src/outer-terrain.js');
   const n=data.heights.length;
   const roadCenters=data.paths.map(i=>[(i%n+.5-n/2)*CELL,(Math.floor(i/n)+.5-n/2)*CELL]);
-  for(const home of hollowmereHomes.slice(10)){
+  for(const home of hollowmereHomes.filter(h=>h.key.startsWith('home'))){
     let closest=Infinity,bestDot=-1;
     for(const [x,z] of roadCenters){
       const dx=Math.max(x-CELL/2,Math.min(home.x,x+CELL/2))-home.x;

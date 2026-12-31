@@ -1,7 +1,7 @@
 import {frontierCamps} from './frontier-world.js';
 import * as THREE from 'three';
 
-export const goblinCamp={x:-225,z:75,radius:28};
+export const goblinCamp={x:-285,z:135,radius:28};
 export const campCaches=[
   {id:'supplies',x:goblinCamp.x-7,z:goblinCamp.z-4,loot:{id:'herb',count:6}},
   {id:'salvage',x:goblinCamp.x+9,z:goblinCamp.z+2,loot:{id:'stone',count:10}},

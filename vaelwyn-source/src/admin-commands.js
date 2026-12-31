@@ -8,7 +8,7 @@ export function parseAdminCommand(input) {
   };
   switch(name?.toLowerCase()) {
     case 'unstuck': case 'fog': case 'fly': case 'freeze': case 'clear': case 'heal': return {name:name.toLowerCase()};
-    case 'speed': return {name:'speed',value:number(args[0],4,100)};
+    case 'speed': return {name:'speed',value:number(args[0],4,500)};
     case 'time': {
       const presets={day:12,sunset:18,night:0, sunrise:6};
       const value=Object.hasOwn(presets,args[0]?.toLowerCase())?presets[args[0].toLowerCase()]:number(args[0],0,24);

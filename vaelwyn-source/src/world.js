@@ -20,6 +20,7 @@ import { createCameraOcclusion } from './camera-occlusion.js';
 import {memorial,nearMemorialPath,memorialPathCells} from './hollowmere-memorial.js';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {hollowmereHomes} from './hollowmere-village.js';
+import {addVillageFountain} from './hollowmere-fountain.js';
 import {addHollowmereTerrain,addOuterTerrain,hollowmerePathCell,hollowmereHeight,hollowmereLake,inHollowmere} from './hollowmere-terrain.js';
 import {updateTerrainCulling} from './terrain-culling.js';
 
@@ -196,7 +197,12 @@ export async function makeWorld(scene) {
     } else if(collide)collisions.push({x,z,r:collide});
   }
   const campClear=(x,z)=>Math.hypot(x-goblinCamp.x,z-goblinCamp.z)<goblinCamp.radius;
-  hollowmereHomes.forEach(h=>place(h.key,h.x,h.z,h.height,h.rotation));
+  hollowmereHomes.forEach(h=>{
+    if(h.key==='well'){
+      addVillageFountain(group,h.x,surfaceHeight(h.x,h.z),h.z);
+      collisions.push({x:h.x,z:h.z,r:2.05});
+    } else place(h.key,h.x,h.z,h.height,h.rotation);
+  });
   const anvilAsset=await loader.loadAsync(import.meta.env.BASE_URL+'assets/kaykit-rpg-tools/anvil.glb');
   const anvil=anvilAsset.scene,anvilBounds=new THREE.Box3().setFromObject(anvil);
   const anvilSize=anvilBounds.getSize(new THREE.Vector3()),anvilCenter=anvilBounds.getCenter(new THREE.Vector3());

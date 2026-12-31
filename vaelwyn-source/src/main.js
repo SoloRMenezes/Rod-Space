@@ -1084,7 +1084,7 @@ function updatePlayer(dt) {
     if(inWorld(position.x+dx,position.z))position.x+=dx;
     if(inWorld(position.x,position.z+dz))position.z+=dz;
     const ground=groundY(position.x,position.z),rise=flightVertical(keys);
-    position.y=Math.max(ground,Math.min(500,position.y+rise*speed*dt));
+    position.y=Math.max(ground,position.y+rise*speed*dt);
     jumpY=position.y-ground;vertical=0;grounded=false;
     if(oldX!==position.x || oldZ!==position.z)positionRecovery.track({x:oldX,y:oldY,z:oldZ},position);
     else if(oldY!==position.y)positionRecovery.remember(position);
@@ -2296,9 +2296,10 @@ function frame() {
   sky.position.copy(camera.position);
   const focus=playing?position:worldOrigin;
   // Keep the ground-level far plane tight while allowing aerial views across the world.
-  const far=activeInstance?125:admin.fog?THREE.MathUtils.lerp(720,2200,THREE.MathUtils.smoothstep(camera.position.y,65,250)):2200;
+  const altitudeRange=Math.ceil(Math.max(0,camera.position.y-500)/500)*500;
+  const far=activeInstance?125:Math.max(altitudeRange+2200,admin.fog?THREE.MathUtils.lerp(720,2200,THREE.MathUtils.smoothstep(camera.position.y,65,250)):2200);
   if(Math.abs(camera.far-far)>20){camera.far=far;camera.updateProjectionMatrix();}
-  scene.fog.density=activeInstance?(activeInstance.entrance.kind==='dungeon'?DUNGEON_FOG_DENSITY:.009):admin.fog?THREE.MathUtils.lerp(.0026,.00055,THREE.MathUtils.smoothstep(camera.position.y,65,250)):0;
+  scene.fog.density=activeInstance?(activeInstance.entrance.kind==='dungeon'?DUNGEON_FOG_DENSITY:.009):admin.fog?THREE.MathUtils.lerp(.0026,.00055,THREE.MathUtils.smoothstep(camera.position.y,65,250))*2200/(2200+altitudeRange):0;
   if(!activeInstance){updateSky(focus);world?.updateGrass(clock.elapsedTime,camera.position);}
   activeInstance?.view.updateLighting?.(position,clock.elapsedTime);
   // Three.js frustum-culls each spatial batch. Portal visibility additionally

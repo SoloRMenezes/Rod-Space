@@ -13,12 +13,8 @@ export const brackenfordBranches=[
   [1140,115],[1260,100],[1400,65],[1550,45],[1710,65],
   [1870,85],[2030,50],[2190,-5],[2330,55]]
 ];
-export const frontierSpurs=[
- [[275,4],[282,-16],[274,-39],[280,-65]],
- [[-300,0],[-325,18],[-354,44],[-355,72],[-335,92]],
- [[-18,350],[13,360],[43,380],[69,396],[90,387]],
- ...brackenfordBranches
-];
+// Only public village roads are rendered. Camps and dungeon entrances are reached off-road.
+export const frontierSpurs=[...brackenfordBranches];
 // Face each frontage toward the nearest street.
 function streetFacing(x,z){
  let distance=Infinity,angle=0;
@@ -68,7 +64,7 @@ export const frontierNpcs=[
 ];
 // Cut a walkable corridor into the terraces, with gradual banks beside it.
 const roadCells=new Map(),cellSize=32,bankReach=60;
-for(const route of [frontierRoad,frontierSpurs[0],...brackenfordBranches])for(let i=1;i<route.length;i++){
+for(const route of [frontierRoad,...brackenfordBranches])for(let i=1;i<route.length;i++){
  const a=route[i-1],b=route[i];
  for(let x=Math.floor((Math.min(a[0],b[0])-bankReach)/cellSize);x<=Math.floor((Math.max(a[0],b[0])+bankReach)/cellSize);x++)
  for(let z=Math.floor((Math.min(a[1],b[1])-bankReach)/cellSize);z<=Math.floor((Math.max(a[1],b[1])+bankReach)/cellSize);z++){
@@ -89,7 +85,7 @@ export function frontierBankLevel(x,z){
 }
 export const frontierLowland=(x,z)=>frontierBankLevel(x,z)===1;
 export const frontierCamps=[
- {id:'bracken-roadside',name:'Briarwatch Camp',x:143,z:-64,layout:'ring',patrols:5,loot:{id:'herb',count:8}},
+ {id:'bracken-roadside',name:'Briarwatch Camp',x:230,z:-100,layout:'ring',patrols:5,loot:{id:'herb',count:8}},
  {id:'western-hollow',name:'Splitroot Camp',x:-310,z:53,layout:'fork',patrols:7,loot:{id:'stone',count:16}},
  {id:'northern-approach',name:'Ashen Lookout',x:50,z:-365,layout:'line',patrols:6,loot:{id:'lockpick',count:2}},
  {id:'southern-approach',name:'Rooksmoke Camp',x:-65,z:355,layout:'crescent',patrols:8,loot:{id:'scoutBoots',count:1}}
