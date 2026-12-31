@@ -404,7 +404,7 @@
     }
   }
 
-  let syncRunning=false, pendingSave=null, cloudReady=false, syncConflict=false, conflictRemote=null, cloudValue;
+  let syncRunning=false, pendingSave=null, cloudReady=false, syncConflict=false, conflictRemote=null, conflictValue, cloudValue;
 
   function showSyncStatus(message) {
     $("sync-message").textContent=message;
@@ -425,30 +425,36 @@
     }
     syncRunning=true;
     try{
-      if(!cloudReady){
-        const cloud=await dbSdk.getDocFromServer(dbSdk.doc(db,"cinemaUsers",uid));
-        if(state.uid!==uid)return;
-        const remote=cloud.exists()?JSON.parse(cloud.data().value):null;
-        const remoteValue=remote===null?null:JSON.stringify(remote);
-        if(remoteValue!==null && remoteValue!==cloudValue && remoteValue!==pending.value){
-          syncConflict=true;conflictRemote=remote;
-          showSyncStatus("Cloud and device saves differ. Choose which to keep.");
-          return;
+      const ref=dbSdk.doc(db,"cinemaUsers",uid), expected=cloudValue;
+      await dbSdk.runTransaction(db,async transaction=>{
+        const cloud=await transaction.get(ref);
+        if(state.uid!==uid)throw Error("Account changed");
+        const remoteValue=cloud.exists()?cloud.data().value:null;
+        if(remoteValue!==expected && remoteValue!==pending.value && !(expected===undefined && remoteValue===null)){
+          const conflict=Error("Cloud save changed");
+          conflict.cloudValue=remoteValue;
+          throw conflict;
         }
-        cloudValue=remoteValue;
-        cloudReady=true;
-      }
-      await dbSdk.setDoc(dbSdk.doc(db,"cinemaUsers",uid),{value:pending.value,updatedAt:dbSdk.serverTimestamp()});
+        transaction.set(ref,{value:pending.value,updatedAt:dbSdk.serverTimestamp()});
+      });
+      cloudReady=true;
       if(state.uid===uid)cloudValue=pending.value;
       if(state.uid===uid && pendingSave===pending){
         pendingSave=null;
         try{localStorage.setItem("rod-screen:"+uid,pending.value);}catch{}
         showSyncStatus("");
       }
-    }catch{
+    }catch(error){
       if(state.uid===uid){
         cloudReady=false;
-        showSyncStatus(pending.localSaved?"Saved on this device. Cloud sync failed; try again.":"Changes could not be saved or synced. Keep this page open and retry.");
+        if(Object.prototype.hasOwnProperty.call(error,"cloudValue")){
+          try{
+            conflictValue=error.cloudValue;
+            conflictRemote=conflictValue===null?{bookmarks:[],progress:{},items:[]}:JSON.parse(conflictValue);
+            syncConflict=true;
+            showSyncStatus("Cloud and device saves differ. Choose which to keep.");
+          }catch{showSyncStatus("Cloud save could not be read. Your device save is unchanged.");}
+        }else showSyncStatus(pending.localSaved?"Saved on this device. Cloud sync failed; try again.":"Changes could not be saved or synced. Keep this page open and retry.");
       }
       return;
     }finally{
@@ -539,13 +545,13 @@
     else if(b.id==="notifications")openModal(modalHead("New releases")+'<div class="modal-content">'+state.catalog.filter(x=>Number((x.year||"").slice(0,4))>=new Date().getFullYear()).slice(0,8).map(x=>'<p><button class="secondary" data-detail="'+esc(key(x))+'">'+esc(title(x))+'</button></p>').join("")+'</div>');
     else if(b.id==="settings")openModal(modalHead("RodScreen settings")+'<div class="modal-content"><p>Your access is linked to your Rod Space account.</p><div class="actions"><button class="secondary mobile-setting" id="settings-random">Surprise me</button><button class="secondary mobile-setting" id="settings-layout">Home layout</button><button class="secondary" id="settings-signout">Sign out</button><a class="secondary" href="../">Rod Space</a></div></div>');
     else if(b.id==="sync-use-local"){
-      syncConflict=false;conflictRemote=null;cloudReady=true;
+      cloudValue=conflictValue;syncConflict=false;conflictRemote=null;conflictValue=undefined;cloudReady=true;
       closeModal();syncSave();
     }
     else if(b.id==="sync-use-cloud" && conflictRemote){
       const remote=conflictRemote, uid=state.uid;
-      cloudValue=JSON.stringify(remote);cloudReady=true;
-      clearTimeout(persist.timer);pendingSave=null;syncConflict=false;conflictRemote=null;
+      cloudValue=conflictValue;cloudReady=true;
+      clearTimeout(persist.timer);pendingSave=null;syncConflict=false;conflictRemote=null;conflictValue=undefined;
       state.catalog=unique([...(Array.isArray(remote.items)?remote.items:[]),...state.catalog]);
       state.bookmarks=new Set(Array.isArray(remote.bookmarks)?remote.bookmarks:[]);
       state.progress=remote.progress && typeof remote.progress==="object"?remote.progress:{};
@@ -571,7 +577,7 @@
   function openAccount(){ location.href="../#rodscreen-signin"; }
   $("account").onclick=openAccount;
   async function onAccount({user,ready}) {
-    clearTimeout(persist.timer);pendingSave=null;cloudReady=false;syncConflict=false;conflictRemote=null;cloudValue=undefined;
+    clearTimeout(persist.timer);pendingSave=null;cloudReady=false;syncConflict=false;conflictRemote=null;conflictValue=undefined;cloudValue=undefined;
     state.uid=null;state.bookmarks=new Set();state.progress={};state.catalog=[];state.catalogLoaded=false;state.searchResults=[];
     showSyncStatus("");
     $("app").hidden=true;$("gate").hidden=false;
@@ -592,10 +598,10 @@
         if(backend.auth.currentUser?.uid!==uid)return;
         if(cloud.exists()){
           const remote=JSON.parse(cloud.data().value);
-          cloudValue=JSON.stringify(remote);
+          cloudValue=cloud.data().value;
           if(saved?.syncPending){
             const {syncPending,...local}=saved;
-            if(JSON.stringify(remote)!==JSON.stringify(local)){syncConflict=true;conflictRemote=remote;}
+            if(JSON.stringify(remote)!==JSON.stringify(local)){syncConflict=true;conflictRemote=remote;conflictValue=cloudValue;}
           }else saved=remote;
         }else cloudValue=null;
         cloudReady=true;
