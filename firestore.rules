@@ -128,6 +128,35 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // RodScreen access is checked by Firestore on every private data request.
+    // The initial owner is identified by a verified email digest. Additional
+    // members are provisioned by an administrator in cinemaMembers/{uid}.
+    function cinemaAllowed() {
+      return request.auth != null && (
+        exists(/databases/$(database)/documents/cinemaMembers/$(request.auth.uid))
+        || (request.auth.token.email is string
+          && request.auth.token.email_verified == true
+          && hashing.sha256(request.auth.token.email.lower()).toHexString().lower() == '46470580c7c538817693bdecbe87fdf4376f31f147eba4b7c480439ce07b0826')
+      );
+    }
+
+    match /cinemaMembers/{userId} {
+      allow read, write: if false;
+    }
+    match /cinemaAccess/{documentId} {
+      allow get: if documentId == 'gate' && cinemaAllowed();
+      allow list, write: if false;
+    }
+    match /cinemaUsers/{userId} {
+      allow read: if cinemaAllowed() && request.auth.uid == userId;
+      allow create, update: if cinemaAllowed() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['value', 'updatedAt'])
+        && request.resource.data.value is string
+        && request.resource.data.value.size() <= 180000
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
     // Private profiles never contain an email address and are readable only by their owner.
     match /profiles/{userId} {
       allow read: if isOwner(userId);

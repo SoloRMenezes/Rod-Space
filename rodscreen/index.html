@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#11131b"><title>RodScreen · Rod Space</title><link rel="stylesheet" href="screen.css"></head>
+<body>
+<div id="gate" class="gate"><div class="gate-card"><div class="brand-mark">▶</div><h1>RodScreen</h1><p>Sign in with an approved Rod Space account to continue.</p><button id="signin" class="primary">Sign in with Google</button><button id="account" class="secondary">Rod Space account</button><p id="gate-status" role="status">Connecting to Rod Space…</p><a href="../">← Back to Rod Space</a></div></div>
+<div id="app" hidden>
+<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">▶</span><strong>RodScreen</strong></a><button class="search-bar" id="search-open"><span data-icon="search"></span><span>What do you want to watch?</span><kbd>⌘ K</kbd></button><div class="top-actions"><button class="icon-btn" id="random" title="Surprise me" aria-label="Surprise me" data-icon="dice"></button><button class="icon-btn" id="layout" title="Edit home layout" aria-label="Edit home layout" data-icon="grid"></button><button class="icon-btn" id="settings" title="Settings" aria-label="Settings" data-icon="menu"></button></div></header>
+<main id="main"></main>
+<nav class="dock" aria-label="Main navigation"><button data-page="home"><span data-icon="home"></span><span>Home</span></button><button data-page="discover"><span data-icon="compass"></span><span>Discover</span></button><button data-page="search"><span data-icon="search"></span><span>Search</span></button><button data-page="bookmarks"><span data-icon="bookmark"></span><span>Bookmarks</span></button><button data-page="tv"><span data-icon="tv"></span><span>TV</span></button></nav>
+</div>
+<dialog id="modal"><div id="modal-body"></div></dialog>
+<script type="module" src="screen.js"></script>
+</body></html>
