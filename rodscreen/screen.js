@@ -26,7 +26,11 @@
   const art = item => /^https:\/\//.test(item.background||"") ? item.background : (/^https:\/\//.test(item.poster||"") ? item.poster : "");
   const bg = url => url ? 'background-image:url('+JSON.stringify(url)+')' : "";
   const typeLabel = item => item.type==="series" ? "TV show" : "Movie";
-  const unique = items => [...new Map(items.filter(x=>x && x.moviedb_id && ["movie","series"].includes(x.type)).map(x=>[key(x),x])).values()];
+  const unique = items => {
+    const found=new Map();
+    for(const item of items)if(item && item.moviedb_id && ["movie","series"].includes(item.type) && !found.has(key(item)))found.set(key(item),item);
+    return [...found.values()];
+  };
   const api = "https://v3-cinemeta.strem.io";
   async function getJSON(url) {
     const response = await fetch(url);
@@ -67,13 +71,14 @@
     const fresh=results.flatMap(r=>r.status==="fulfilled" ? r.value.metas||[] : []);
     if(fresh.length) {
       state.catalog=unique([...state.catalog.slice(0,4),...fresh,...state.catalog]);
-      if(state.page==="home" && !$("modal").open && $("main").scrollTop<120)render();
+      if(state.page==="home" && !$("modal").open && !$("main").contains(document.activeElement) && $("main").scrollTop<120)render();
     }
     if(!state.catalog.length) $("main").innerHTML='<div class="inner-page"><h1>Catalog unavailable</h1><p class="status">Check your connection and reload.</p></div>';
   }
   function card(item) {
     const id=key(item), saved=state.bookmarks.has(id);
-    return '<div class="card-wrap"><button class="card" data-detail="'+esc(id)+'"><span class="card-art">'+(art(item)?'<img class="card-image" data-art-src="'+esc(art(item))+'" alt="" decoding="async">':"")+'</span><span class="card-title">'+esc(title(item))+'</span><span class="card-meta">'+esc(typeLabel(item))+' · '+esc((item.year||"").slice(0,4))+(item.imdbRating?' · ★ '+esc(item.imdbRating):"")+'</span></button><button class="save-btn '+(saved?"saved":"")+'" data-save="'+esc(id)+'" aria-label="'+(saved?"Remove bookmark":"Bookmark")+'">'+icon("bookmark")+'</button></div>';
+    const version=JSON.stringify([title(item),item.type,item.year,item.imdbRating,art(item),saved]);
+    return '<div class="card-wrap" data-card-key="'+esc(id)+'" data-card-version="'+esc(version)+'"><button class="card" data-detail="'+esc(id)+'"><span class="card-art">'+(art(item)?'<img class="card-image" data-art-src="'+esc(art(item))+'" alt="" decoding="async">':"")+'</span><span class="card-title">'+esc(title(item))+'</span><span class="card-meta">'+esc(typeLabel(item))+' · '+esc((item.year||"").slice(0,4))+(item.imdbRating?' · ★ '+esc(item.imdbRating):"")+'</span></button><button class="save-btn '+(saved?"saved":"")+'" data-save="'+esc(id)+'" aria-label="'+(saved?"Remove bookmark":"Bookmark")+'">'+icon("bookmark")+'</button></div>';
   }
   function row(name,items,index,tools="") {
     if(!items.length && !tools)return "";
@@ -122,41 +127,77 @@
     let heading={discover:"Discover",search:"Search",bookmarks:"Bookmarks",tv:"TV Shows"}[state.page];
     if(state.page==="bookmarks")list=list.filter(x=>state.bookmarks.has(key(x)));
     if(state.page==="tv")list=list.filter(x=>x.type==="series");
-    if(state.page==="search" && state.query) list=unique([...state.searchResults,...list.filter(x=>(title(x)+" "+(x.genre||[]).join(" ")).toLowerCase().includes(state.query.toLowerCase()))]);
+    if(state.page==="search" && !state.query.trim())list=[];
+    if(state.page==="search" && state.query.trim()) list=unique([...state.searchResults,...list.filter(x=>(title(x)+" "+(x.genre||[]).join(" ")).toLowerCase().includes(state.query.toLowerCase()))]);
     if(state.page==="discover") {
       if(state.filter!=="All")list=list.filter(x=>x.type===(state.filter==="Movies"?"movie":"series"));
       if(state.genre!=="All")list=list.filter(x=>x.genre?.includes(state.genre));
     }
     const filters=state.page==="discover" ? '<div class="page-filters">'+["All","Movies","TV Shows"].map(f=>'<button class="chip '+(state.filter===f?"active":"")+'" data-filter="'+esc(f)+'">'+esc(f)+'</button>').join("")+'</div><div class="page-filters">'+["All",...genres].map(g=>'<button class="chip '+(state.genre===g?"active":"")+'" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'</div>' : "";
+    const status=state.page==="search" && state.searchStatus==="loading"?'<p class="status" role="status">Searching…</p>':state.page==="search" && state.searchStatus==="error"?'<p class="status" role="status">Online search unavailable. Check your connection and try again.</p>':state.page==="search" && state.searchStatus==="partial"?'<p class="status" role="status">Some online results could not be loaded. Try again to see more.</p>':"";
+    const empty=!list.length && !(state.page==="search" && ["loading","error","partial"].includes(state.searchStatus))?'<p class="empty">'+(state.page==="bookmarks"?"No bookmarks yet.":state.page==="search" && !state.query.trim()?"Start typing to search movies and TV shows.":"No titles found.")+'</p>':"";
     return '<section class="inner-page"><h1 class="page-title">'+heading+'</h1>'+
       (state.page==="search"?'<label class="search-label" for="query">Search movies and TV shows</label><input id="query" class="field" placeholder="Search movies and TV shows" value="'+esc(state.query)+'" autocomplete="off">':"")+filters+
-      (state.page==="search" && state.searchStatus==="loading"?'<p class="status" role="status">Searching…</p>':state.page==="search" && state.searchStatus==="error"?'<p class="status" role="status">Online search unavailable. Check your connection and try again.</p>':state.page==="search" && state.searchStatus==="partial"?'<p class="status" role="status">Some online results could not be loaded. Try again to see more.</p>':"")+
-      '<div class="grid-cards">'+list.map(card).join("")+'</div>'+(!list.length && !(state.page==="search" && ["loading","error","partial"].includes(state.searchStatus))?'<p class="empty">'+(state.page==="bookmarks"?"No bookmarks yet.":"No titles found.")+'</p>':"")+'</section>';
+      '<div class="search-feedback">'+status+empty+'</div><div class="grid-cards">'+list.map(card).join("")+'</div></section>';
+  }
+  function refreshSearch() {
+    if(state.page!=="search" || !$("query"))return;
+    const template=document.createElement("template");
+    template.innerHTML=renderGrid();
+    const grid=$("main").querySelector(".grid-cards"), fresh=template.content.querySelector(".grid-cards");
+    const existing=new Map([...grid.children].map(card=>[card.dataset.cardKey,card]));
+    const desired=[...fresh.children].map(card=>{
+      const old=existing.get(card.dataset.cardKey);
+      return old && old.dataset.cardVersion===card.dataset.cardVersion?old:card;
+    });
+    const focused=document.activeElement, focusedKey=focused?.closest?.("[data-card-key]")?.dataset.cardKey;
+    const focusSave=focused?.hasAttribute?.("data-save");
+    desired.forEach((card,index)=>{if(grid.children[index]!==card)grid.insertBefore(card,grid.children[index]||null);});
+    while(grid.children.length>desired.length)grid.lastElementChild.remove();
+    $("main").querySelector(".search-feedback").innerHTML=template.content.querySelector(".search-feedback").innerHTML;
+    if(focusedKey && document.activeElement!==focused){
+      const card=[...grid.children].find(el=>el.dataset.cardKey===focusedKey);
+      card?.querySelector(focusSave?"[data-save]":"[data-detail]")?.focus();
+    }
+    observeArtwork();
   }
   let searchTimer=0, searchRevision=0;
   async function searchCatalog(query, revision) {
+    const current=()=>revision===searchRevision && state.page==="search";
+    const update=()=>{
+      if(!current())return;
+      refreshSearch();
+    };
     try {
       const results=await Promise.allSettled(["movie","series"].map(t=>getJSON(api+"/catalog/"+t+"/top/search="+encodeURIComponent(query)+".json")));
+      if(!current())return;
       const previews=results.flatMap(r=>r.status==="fulfilled" ? r.value.metas||[] : []).slice(0,20);
-      const full=await Promise.allSettled(previews.map(x=>getJSON(api+"/meta/"+x.type+"/"+encodeURIComponent(x.imdb_id||x.id)+".json")));
-      if(revision!==searchRevision || state.page!=="search")return;
-      const failed=results.some(r=>r.status==="rejected") || full.some(r=>r.status==="rejected");
-      const unavailable=results.every(r=>r.status==="rejected") || (previews.length>0 && full.every(r=>r.status==="rejected"));
-      state.searchStatus=unavailable?"error":failed?"partial":"done";
-      state.searchResults=unique(full.filter(r=>r.status==="fulfilled").map(r=>r.value.meta));
-      state.catalog=unique([...state.catalog,...state.searchResults]);
-      const input=$("query"), focused=document.activeElement, pos=input?.selectionStart;
-      const detail=focused?.dataset?.detail, saved=focused?.dataset?.save;
-      render();
-      if(focused===input && pos!==undefined){$("query")?.focus();$("query")?.setSelectionRange(pos,pos);}
-      else if(detail || saved){
-        const selector=detail?"[data-detail]":"[data-save]";
-        [...document.querySelectorAll(selector)].find(el=>detail?el.dataset.detail===detail:el.dataset.save===saved)?.focus();
-      }
-    } catch {
-      if(revision!==searchRevision || state.page!=="search")return;
-      state.searchStatus="error";
-      render();
+      let failures=results.filter(r=>r.status==="rejected").length, completed=0, successes=0;
+      await Promise.all(previews.map(async preview=>{
+        try{
+          const response=await getJSON(api+"/meta/"+preview.type+"/"+encodeURIComponent(preview.imdb_id||preview.id)+".json");
+          if(!current())return;
+          const item=response.meta;
+          if(item?.moviedb_id){
+            const index=state.catalog.findIndex(x=>key(x)===key(item));
+            if(index<0)state.catalog.push(item);
+            else state.catalog[index]={...state.catalog[index],...item};
+            state.searchResults=unique([...state.searchResults,index<0?item:state.catalog[index]]);
+            successes++;
+          }else failures++;
+        }catch{failures++;}
+        if(!current())return;
+        completed++;
+        if(completed===previews.length){
+          state.searchStatus=failures?(successes || results.some(r=>r.status==="fulfilled") && !previews.length?"partial":"error"):"done";
+        }
+        update();
+      }));
+      if(!current())return;
+      if(!previews.length){state.searchStatus=failures?(results.every(r=>r.status==="rejected")?"error":"partial"):"done";update();}
+    }catch{
+      if(!current())return;
+      state.searchStatus="error";update();
     }
   }
   function render() {
@@ -175,10 +216,7 @@
         state.searchResults=[];clearTimeout(searchTimer);const revision=++searchRevision;
         state.searchStatus=state.query.trim().length>=2?"loading":"idle";
         if(state.searchStatus==="loading")searchTimer=setTimeout(()=>searchCatalog(state.query.trim(),revision),350);
-        const pos=input.selectionStart;
-        render();
-        $("query")?.focus();
-        $("query")?.setSelectionRange(pos,pos);
+        refreshSearch();
       });
     }
   }
@@ -237,9 +275,10 @@
     }
     $("start-play").disabled=true;
     $("episodes").innerHTML='<p class="status">Loading episodes…</p>';
+    const episodePanel=$("episodes");
     try {
       const data=await getJSON(api+"/meta/series/"+encodeURIComponent(item.imdb_id||item.id)+".json");
-      if(state.detail!==id || !$("episodes"))return;
+      if(state.detail!==id || $("episodes")!==episodePanel)return;
       const videos=(data.meta?.videos||[]).filter(v=>Number(v.season)>0 && Number(v.episode)>0);
       if(!videos.length)throw Error("No episodes");
       const seasons=[...new Set(videos.map(v=>Number(v.season)))].sort((a,b)=>a-b);
@@ -256,8 +295,8 @@
       $("start-play").onclick=()=>player(item,Number($("season").value),Number($("episode").value));
       if(play)$("start-play").click();
     } catch {
-      if(state.detail!==id || !$("episodes"))return;
-      $("episodes").innerHTML='<div class="episode-controls"><label>Season <select id="season">'+Array.from({length:30},(_,i)=>'<option>'+(i+1)+'</option>').join("")+'</select></label><label>Episode <select id="episode">'+Array.from({length:50},(_,i)=>'<option>'+(i+1)+'</option>').join("")+'</select></label></div><p class="status">Episode list unavailable. Select a season and episode.</p>';
+      if(state.detail!==id || $("episodes")!==episodePanel)return;
+      $("episodes").innerHTML='<div class="episode-controls"><label>Season <input id="season" type="number" min="1" max="999" value="1"></label><label>Episode <input id="episode" type="number" min="1" max="9999" value="1"></label></div><p class="status">Episode list unavailable. Enter a season and episode.</p>';
       $("start-play").disabled=false;
       $("start-play").onclick=()=>player(item,Number($("season").value),Number($("episode").value));
       if(play)$("start-play").click();
@@ -271,6 +310,11 @@
     helpRequested=false;
   }
   function player(item,season=1,episode=1) {
+    if(!/^\d+$/.test(String(item.moviedb_id)) || !Number.isInteger(season) || season<1 || season>999 || !Number.isInteger(episode) || episode<1 || episode>9999){
+      const panel=$("episodes");
+      if(panel)panel.insertAdjacentHTML("beforeend",'<p class="status" role="alert">Enter a valid season and episode number.</p>');
+      return;
+    }
     const id=key(item), saved=state.progress[id];
     const start=saved && (item.type==="movie" || (saved.season===season && saved.episode===episode)) ? Math.floor(saved.timestamp||0):0;
     const url="https://player.videasy.org/"+(item.type==="movie"?"movie/"+item.moviedb_id:"tv/"+item.moviedb_id+"/"+season+"/"+episode)+"?"+new URLSearchParams({progress:String(start),color:"AAB8FF",overlay:"true",nextEpisode:"true",episodeSelector:"true",autoplayNextEpisode:"true"});
@@ -282,7 +326,7 @@
       '<div class="theater-tools"><button class="theater-round" data-player-help aria-label="Player help" title="Player help">'+icon("info")+'</button><button class="theater-round" data-save="'+esc(id)+'" aria-label="Toggle bookmark" aria-pressed="'+state.bookmarks.has(id)+'">'+icon("bookmark")+'</button>'+
       '<button class="theater-round" data-fullscreen aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button></div></div>'+
       '<div class="fullscreen-notice" role="status" hidden></div>'+
-      '<div class="theater-hint" hidden><span>Video blank? Finish any verification in Videasy.</span><button data-retry-player>Reload</button><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open Videasy ↗</a><button data-dismiss-hint aria-label="Dismiss help">×</button></div></div>');
+      '<div class="theater-hint" hidden><span>The video can take time to load. If it stays blank, reload or open Videasy.</span><button data-retry-player>Reload</button><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open Videasy ↗</a><button data-dismiss-hint aria-label="Dismiss help">×</button></div></div>');
     $("modal").setAttribute("aria-label",title(item)+" player");
     const frame=document.querySelector(".theater-stage iframe");
     const cover=document.querySelector(".theater-loading");
@@ -292,7 +336,6 @@
     playbackTimer=setTimeout(()=>{
       if(!activePlayback)return;
       cover?.remove();
-      document.querySelector(".theater-hint")?.removeAttribute("hidden");
     },8000);
   }
   function fullscreenElement() {
@@ -361,24 +404,87 @@
     }
   }
 
+  let syncRunning=false, pendingSave=null, cloudReady=false, syncConflict=false, conflictRemote=null, cloudValue;
+
+  function showSyncStatus(message) {
+    $("sync-message").textContent=message;
+    $("sync-status").hidden=!message;
+    $("sync-retry").textContent=syncConflict?"Review":"Retry sync";
+  }
+  async function syncSave() {
+    if(syncRunning || !state.backend || !state.uid || syncConflict)return;
+    const uid=state.uid, {db,dbSdk}=state.backend;
+    if(!pendingSave){
+      if(!cloudReady)onAccount({user:state.backend.auth.currentUser,ready:true});
+      return;
+    }
+    const pending=pendingSave;
+    if(new TextEncoder().encode(pending.value).length>180000){
+      showSyncStatus(pending.localSaved?"Saved on this device. Your library is too large to sync.":"Changes could not be saved on this device and exceed the cloud limit.");
+      return;
+    }
+    syncRunning=true;
+    try{
+      if(!cloudReady){
+        const cloud=await dbSdk.getDocFromServer(dbSdk.doc(db,"cinemaUsers",uid));
+        if(state.uid!==uid)return;
+        const remote=cloud.exists()?JSON.parse(cloud.data().value):null;
+        const remoteValue=remote===null?null:JSON.stringify(remote);
+        if(remoteValue!==null && remoteValue!==cloudValue && remoteValue!==pending.value){
+          syncConflict=true;conflictRemote=remote;
+          showSyncStatus("Cloud and device saves differ. Choose which to keep.");
+          return;
+        }
+        cloudValue=remoteValue;
+        cloudReady=true;
+      }
+      await dbSdk.setDoc(dbSdk.doc(db,"cinemaUsers",uid),{value:pending.value,updatedAt:dbSdk.serverTimestamp()});
+      if(state.uid===uid)cloudValue=pending.value;
+      if(state.uid===uid && pendingSave===pending){
+        pendingSave=null;
+        try{localStorage.setItem("rod-screen:"+uid,pending.value);}catch{}
+        showSyncStatus("");
+      }
+    }catch{
+      if(state.uid===uid){
+        cloudReady=false;
+        showSyncStatus(pending.localSaved?"Saved on this device. Cloud sync failed; try again.":"Changes could not be saved or synced. Keep this page open and retry.");
+      }
+      return;
+    }finally{
+      syncRunning=false;
+      if(pendingSave && pendingSave!==pending)setTimeout(syncSave,0);
+    }
+  }
   function persist() {
     if(!state.uid)return;
     const uid=state.uid;
-    const payload={bookmarks:[...state.bookmarks],progress:state.progress,items:state.catalog.filter(x=>state.bookmarks.has(key(x))||state.progress[key(x)])};
-    try{localStorage.setItem("rod-screen:"+state.uid,JSON.stringify(payload));}catch{}
+    const payload={bookmarks:[...state.bookmarks],progress:state.progress,items:state.catalog.filter(x=>state.bookmarks.has(key(x))||state.progress[key(x)]),savedAt:Date.now()};
+    const value=JSON.stringify(payload);
+    pendingSave={value,localSaved:false};
+    try{
+      localStorage.setItem("rod-screen:"+uid,JSON.stringify({...payload,syncPending:true}));
+      pendingSave.localSaved=true;
+    }catch{showSyncStatus("This device could not save your changes. Cloud sync will be attempted.");}
     clearTimeout(persist.timer);
-    persist.timer=setTimeout(async()=>{
-      if(state.uid!==uid || !state.backend)return;
-      const {db,dbSdk}=state.backend;
-      try{await dbSdk.setDoc(dbSdk.doc(db,"cinemaUsers",uid),{value:JSON.stringify(payload).slice(0,180000),updatedAt:dbSdk.serverTimestamp()});}catch{}
-    },500);
+    persist.timer=setTimeout(syncSave,500);
   }
+  window.addEventListener("online",()=>syncSave());
+  $("sync-retry").addEventListener("click",()=>{
+    if(!syncConflict){syncSave();return;}
+    openModal(modalHead("Choose a save")+'<div class="modal-content"><p>Your device and cloud have different saved bookmarks and watch progress. Choose the version to keep.</p><div class="actions"><button id="sync-use-local" class="secondary">Keep device save</button><button id="sync-use-cloud" class="secondary">Use cloud save</button></div></div>');
+  });
   window.addEventListener("message",event=>{
-    if(event.origin!=="https://player.videasy.org" || !state.uid || !state.detail || typeof event.data!=="string")return;
+    if(event.origin!=="https://player.videasy.org" || !state.uid || !state.detail || !activePlayback)return;
     if(event.source!==document.querySelector(".theater-stage iframe")?.contentWindow)return;
     try {
-      const p=JSON.parse(event.data), item=find(state.detail);
-      if(!item || String(p.id)!==String(item.moviedb_id) || !Number.isFinite(p.timestamp) || !Number.isFinite(p.progress))return;
+      const p=typeof event.data==="string"?JSON.parse(event.data):event.data, item=find(state.detail);
+      if(!p || typeof p!=="object" || !item || String(p.id)!==String(item.moviedb_id) ||
+        (p.type && p.type!==(item.type==="series"?"tv":"movie")) ||
+        !Number.isFinite(p.timestamp) || p.timestamp<0 || p.timestamp>604800 ||
+        !Number.isFinite(p.progress) || p.progress<0 || p.progress>100)return;
+      if(item.type==="series" && (!Number.isInteger(Number(p.season)) || Number(p.season)<1 || Number(p.season)>999 ||
+        !Number.isInteger(Number(p.episode)) || Number(p.episode)<1 || Number(p.episode)>9999))return;
       clearTimeout(playbackTimer);
       if(!helpRequested)document.querySelector(".theater-hint")?.setAttribute("hidden","");
       state.progress[key(item)]={timestamp:Math.max(0,p.timestamp),progress:Math.min(100,Math.max(0,p.progress)),season:Number(p.season)||1,episode:Number(p.episode)||1};
@@ -415,15 +521,37 @@
     else if(d.scroll){const [i,dir]=d.scroll.split(":").map(Number),rail=$("rail-"+i);rail?.scrollBy({left:dir*rail.clientWidth*.8,behavior:"smooth"});}
     else if(d.save){
       state.bookmarks.has(d.save)?state.bookmarks.delete(d.save):state.bookmarks.add(d.save);
-      persist();render();
-      if($("modal").classList.contains("theater"))b.setAttribute("aria-pressed",String(state.bookmarks.has(d.save)));
-      else if($("modal").open && state.detail)details(state.detail);
+      persist();
+      const saved=state.bookmarks.has(d.save);
+      document.querySelectorAll("[data-save]").forEach(button=>{
+        if(button.dataset.save!==d.save)return;
+        if(button.classList.contains("save-btn")){
+          button.classList.toggle("saved",saved);
+          button.setAttribute("aria-label",saved?"Remove bookmark":"Bookmark");
+        }else if(button.hasAttribute("aria-pressed"))button.setAttribute("aria-pressed",String(saved));
+        else button.innerHTML=icon("bookmark")+(saved?" Bookmarked":" Bookmark");
+      });
+      if(state.page==="bookmarks")render();
     }
     else if(b.id==="search-open")navigate("search");
     else if((b.id==="random" || b.id==="settings-random") && state.catalog.length)details(key(state.catalog[Math.floor(Math.random()*state.catalog.length)]));
     else if(b.id==="layout" || b.id==="settings-layout")openModal(modalHead("Home layout")+'<div class="modal-content"><label class="setting-row">Show catalog rows <input id="rows-toggle" type="checkbox" '+(state.showRows?"checked":"")+'></label></div>');
     else if(b.id==="notifications")openModal(modalHead("New releases")+'<div class="modal-content">'+state.catalog.filter(x=>Number((x.year||"").slice(0,4))>=new Date().getFullYear()).slice(0,8).map(x=>'<p><button class="secondary" data-detail="'+esc(key(x))+'">'+esc(title(x))+'</button></p>').join("")+'</div>');
     else if(b.id==="settings")openModal(modalHead("RodScreen settings")+'<div class="modal-content"><p>Your access is linked to your Rod Space account.</p><div class="actions"><button class="secondary mobile-setting" id="settings-random">Surprise me</button><button class="secondary mobile-setting" id="settings-layout">Home layout</button><button class="secondary" id="settings-signout">Sign out</button><a class="secondary" href="../">Rod Space</a></div></div>');
+    else if(b.id==="sync-use-local"){
+      syncConflict=false;conflictRemote=null;cloudReady=true;
+      closeModal();syncSave();
+    }
+    else if(b.id==="sync-use-cloud" && conflictRemote){
+      const remote=conflictRemote, uid=state.uid;
+      cloudValue=JSON.stringify(remote);cloudReady=true;
+      clearTimeout(persist.timer);pendingSave=null;syncConflict=false;conflictRemote=null;
+      state.catalog=unique([...(Array.isArray(remote.items)?remote.items:[]),...state.catalog]);
+      state.bookmarks=new Set(Array.isArray(remote.bookmarks)?remote.bookmarks:[]);
+      state.progress=remote.progress && typeof remote.progress==="object"?remote.progress:{};
+      try{localStorage.setItem("rod-screen:"+uid,JSON.stringify(remote));}catch{}
+      closeModal();showSyncStatus("");render();
+    }
     else if(b.id==="settings-signout")state.backend.authSdk.signOut(state.backend.auth).then(closeModal);
   });
   document.addEventListener("change",event=>{
@@ -443,7 +571,9 @@
   function openAccount(){ location.href="../#rodscreen-signin"; }
   $("account").onclick=openAccount;
   async function onAccount({user,ready}) {
+    clearTimeout(persist.timer);pendingSave=null;cloudReady=false;syncConflict=false;conflictRemote=null;cloudValue=undefined;
     state.uid=null;state.bookmarks=new Set();state.progress={};state.catalog=[];state.catalogLoaded=false;state.searchResults=[];
+    showSyncStatus("");
     $("app").hidden=true;$("gate").hidden=false;
     closeModal();
     if(!ready){$("gate-status").textContent="Connecting to Rod Space…";return;}
@@ -455,15 +585,34 @@
       const uid=user.uid;
       if(backend.auth.currentUser?.uid!==uid)return;
       state.uid=uid;
-      let saved=null;
+      let saved=null, cloudFailed=false;
       try{saved=JSON.parse(localStorage.getItem("rod-screen:"+uid)||"null");}catch{}
-      try{const cloud=await dbSdk.getDoc(dbSdk.doc(db,"cinemaUsers",uid));if(cloud.exists())saved=JSON.parse(cloud.data().value);}catch{}
+      try{
+        const cloud=await dbSdk.getDocFromServer(dbSdk.doc(db,"cinemaUsers",uid));
+        if(backend.auth.currentUser?.uid!==uid)return;
+        if(cloud.exists()){
+          const remote=JSON.parse(cloud.data().value);
+          cloudValue=JSON.stringify(remote);
+          if(saved?.syncPending){
+            const {syncPending,...local}=saved;
+            if(JSON.stringify(remote)!==JSON.stringify(local)){syncConflict=true;conflictRemote=remote;}
+          }else saved=remote;
+        }else cloudValue=null;
+        cloudReady=true;
+      }catch{cloudFailed=true;}
       if(backend.auth.currentUser?.uid!==uid)return;
+      if(saved?.syncPending){
+        const {syncPending,...payload}=saved;
+        pendingSave={value:JSON.stringify(payload),localSaved:true};
+      }
       state.catalog=unique([...state.catalog,...(Array.isArray(saved?.items)?saved.items:[])]);
       state.bookmarks=new Set(Array.isArray(saved?.bookmarks)?saved.bookmarks:[]);
       state.progress=saved?.progress && typeof saved.progress==="object"?saved.progress:{};
       try{state.showRows=localStorage.getItem("rod-screen:rows")!=="false";}catch{}
       $("gate").hidden=true;$("app").hidden=false;
+      if(cloudFailed)showSyncStatus("Cloud saves are unavailable. Showing data saved on this device.");
+      else if(syncConflict)showSyncStatus("Cloud and device saves differ. Choose which to keep.");
+      else if(pendingSave)syncSave();
       if(!state.catalogLoaded){state.catalogLoaded=true;loadCatalog();}else render();
     }catch(error) {
       if(error?.code==="permission-denied"){

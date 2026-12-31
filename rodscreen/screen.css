@@ -23,3 +23,9 @@
  .modal-close{min-width:44px;min-height:44px}
  .field{font-size:16px}
 }
+
+.sync-status{position:fixed;z-index:11;top:78px;right:var(--pad);max-width:min(420px,calc(100vw - 32px));padding:10px 12px;background:#282c37;border:1px solid #9fa9c8;border-radius:10px;color:#fff;font-size:14px}
+.sync-status button{background:transparent;color:#cdd5ff;text-decoration:underline;padding:4px 8px}
+@media(max-width:700px){.sync-status{top:68px;left:16px;right:16px}}
+.episode-controls input{width:6em;background:#292c39;color:white;border:1px solid #ffffff28;border-radius:9px;padding:8px;font:inherit}
+@media(max-width:700px){.episode-controls input{font-size:16px}}
