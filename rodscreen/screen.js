@@ -139,10 +139,14 @@
     if(page==="search")$("query")?.focus();
   }
   function openModal(html) {
+    stopPlayback();
+    $("modal").classList.remove("theater","detail-overlay");
     $("modal-body").innerHTML=html;
     if(!$("modal").open)$("modal").showModal();
   }
   function closeModal() {
+    stopPlayback();
+    $("modal").classList.remove("theater","detail-overlay");
     if($("modal").open)$("modal").close();
     $("modal-body").replaceChildren();
     state.detail=null;
@@ -155,7 +159,13 @@
     const item=find(id);
     if(!item)return;
     state.detail=id;
-    openModal('<div class="modal-art" style="'+esc(bg(art(item)))+'"><button class="modal-close" data-close aria-label="Close">×</button></div><div class="modal-content"><h2>'+esc(title(item))+'</h2><div class="meta">'+esc(typeLabel(item))+' · '+esc(item.year)+' · ★ '+esc(item.imdbRating||"—")+'</div><p>'+esc(item.description||"")+'</p><div id="detail-actions" class="actions"></div><div id="episodes"></div></div>');
+    const logo=item.logo && /^https:\/\//.test(item.logo) ? '<img class="detail-logo" src="'+esc(item.logo)+'" alt="'+esc(title(item))+'">' : '<h2>'+esc(title(item))+'</h2>';
+    openModal('<div class="detail-hero" style="'+esc(bg(art(item)))+'"><button class="modal-close" data-close aria-label="Close">×</button><div class="detail-hero-content">'+logo+
+      '<div class="meta"><span class="rating">★ '+esc(item.imdbRating||"—")+'</span><span>•</span><span>'+esc((item.year||"").slice(0,4))+'</span><span>•</span><span>'+esc(typeLabel(item))+'</span></div>'+
+      '<div class="detail-genres">'+(item.genre||[]).slice(0,4).map(g=>'<span>'+esc(g)+'</span>').join("")+'</div><p>'+esc(item.description||"")+'</p><div id="detail-actions" class="actions"></div></div></div>'+
+      '<div class="detail-lower"><nav class="detail-tabs" aria-label="Title information">'+["Overview","Cast","More like this","Details"].map((t,i)=>'<button data-info-tab="'+i+'" class="'+(i===0?"selected":"")+'">'+t+'</button>').join("")+'</nav>'+
+      '<div id="episodes"></div><div id="detail-extra" hidden></div></div>');
+    $("modal").classList.add("detail-overlay");
     const actions=$("detail-actions");
     actions.innerHTML='<button class="primary" id="start-play">'+icon("play")+' Play</button><button class="secondary" data-save="'+esc(id)+'">'+icon("bookmark")+(state.bookmarks.has(id)?" Bookmarked":" Bookmark")+'</button>';
     if(item.type==="movie") {
@@ -191,13 +201,54 @@
       if(play)$("start-play").click();
     }
   }
+  let activePlayback=null, playbackTimer=0;
+  function stopPlayback() {
+    clearTimeout(playbackTimer);
+    activePlayback=null;
+  }
   function player(item,season=1,episode=1) {
     const id=key(item), saved=state.progress[id];
     const start=saved && (item.type==="movie" || (saved.season===season && saved.episode===episode)) ? Math.floor(saved.timestamp||0):0;
     const url="https://player.videasy.org/"+(item.type==="movie"?"movie/"+item.moviedb_id:"tv/"+item.moviedb_id+"/"+season+"/"+episode)+"?"+new URLSearchParams({progress:String(start),color:"AAB8FF",overlay:"true",episodeSelector:"true",autoplayNextEpisode:"true"});
+    stopPlayback();
     state.detail=id;
-    openModal(modalHead(title(item))+'<div class="player"><iframe src="'+esc(url)+'" title="Videasy player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="modal-content"><button class="secondary" data-detail="'+esc(id)+'">Back to details</button></div>');
+    openModal('<div class="theater-stage" style="'+esc(bg(art(item)))+'"><iframe src="'+esc(url)+'" title="Videasy player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'+
+      '<div class="theater-loading" role="status" style="'+esc(bg(art(item)))+'"><div class="loading-center"><span class="loading-spinner"></span><strong>Opening '+esc(title(item))+'</strong><span>Connecting to Videasy</span></div></div>'+
+      '<div class="theater-top"><button class="theater-round" data-detail="'+esc(id)+'" aria-label="Back to details">'+icon("left")+'</button><div class="theater-name"><strong>'+esc(title(item))+'</strong><span>'+esc(item.type==="series"?"Season "+season+" · Episode "+episode:"Movie")+'</span></div>'+
+      '<div class="theater-tools"><button class="theater-round" data-save="'+esc(id)+'" aria-label="Toggle bookmark" aria-pressed="'+state.bookmarks.has(id)+'">'+icon("bookmark")+'</button>'+
+      '<button class="theater-round" data-fullscreen aria-label="Toggle fullscreen">⛶</button><button class="theater-round" data-close aria-label="Close player">×</button></div></div>'+
+      '<div class="theater-hint" hidden><span>Still loading?</span><button data-retry-player>Reload</button><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open Videasy ↗</a><button data-dismiss-hint aria-label="Dismiss help">×</button></div></div>');
+    const frame=document.querySelector(".theater-stage iframe");
+    frame.addEventListener("load",()=>document.querySelector(".theater-loading")?.remove(),{once:true});
+    activePlayback={item,season,episode};
+    $("modal").classList.add("theater");
+    playbackTimer=setTimeout(()=>{if(activePlayback)document.querySelector(".theater-hint")?.removeAttribute("hidden");},18000);
   }
+  async function infoTab(index) {
+    const id=state.detail, item=find(id), extra=$("detail-extra");
+    if(!item || !extra)return;
+    document.querySelectorAll("[data-info-tab]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.infoTab)===index));
+    $("episodes").hidden=index!==0;
+    extra.hidden=index===0;
+    if(index===0)return;
+    if(index===2){
+      const matches=state.catalog.filter(x=>key(x)!==id && x.type===item.type && (x.genre||[]).some(g=>(item.genre||[]).includes(g))).slice(0,12);
+      extra.innerHTML=matches.length?'<div class="grid-cards">'+matches.map(card).join("")+'</div>':'<p class="status">No similar titles available.</p>';
+      return;
+    }
+    extra.innerHTML='<p class="status">Loading title information…</p>';
+    let meta=item;
+    try{const response=await getJSON(api+"/meta/"+item.type+"/"+encodeURIComponent(item.imdb_id||item.id)+".json");meta={...item,...response.meta};}catch{}
+    if(state.detail!==id || $("detail-extra")!==extra || extra.hidden || !document.querySelector('[data-info-tab="'+index+'"]')?.classList.contains("selected"))return;
+    if(index===1){
+      const cast=Array.isArray(meta.cast)?meta.cast:[];
+      extra.innerHTML=cast.length?'<div class="cast-list">'+cast.map(c=>'<span>'+esc(c)+'</span>').join("")+'</div>':'<p class="status">Cast information unavailable.</p>';
+    }else{
+      const fields=[["Type",typeLabel(item)],["Year",meta.year],["Runtime",meta.runtime],["Genres",(meta.genre||[]).join(", ")],["Director",Array.isArray(meta.director)?meta.director.join(", "):meta.director],["IMDb rating",meta.imdbRating]];
+      extra.innerHTML='<dl class="title-facts">'+fields.filter(f=>f[1]).map(f=>'<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>').join("")+'</dl>';
+    }
+  }
+
   function persist() {
     if(!state.uid)return;
     const uid=state.uid;
@@ -212,10 +263,12 @@
   }
   window.addEventListener("message",event=>{
     if(event.origin!=="https://player.videasy.org" || !state.uid || !state.detail || typeof event.data!=="string")return;
-    if(event.source!==document.querySelector(".player iframe")?.contentWindow)return;
+    if(event.source!==document.querySelector(".theater-stage iframe")?.contentWindow)return;
     try {
       const p=JSON.parse(event.data), item=find(state.detail);
       if(!item || String(p.id)!==String(item.moviedb_id) || !Number.isFinite(p.timestamp) || !Number.isFinite(p.progress))return;
+      clearTimeout(playbackTimer);
+      document.querySelector(".theater-hint")?.setAttribute("hidden","");
       state.progress[key(item)]={timestamp:Math.max(0,p.timestamp),progress:Math.min(100,Math.max(0,p.progress)),season:Number(p.season)||1,episode:Number(p.episode)||1};
       persist();
     }catch{}
@@ -226,6 +279,13 @@
     const d=b.dataset;
     if(b.matches("a.brand")){event.preventDefault();navigate("home");}
     else if(d.page)navigate(d.page);
+    else if(d.infoTab!==undefined)infoTab(Number(d.infoTab));
+    else if(d.retryPlayer!==undefined && activePlayback){const p=activePlayback;player(p.item,p.season,p.episode);}
+    else if(d.dismissHint!==undefined)document.querySelector(".theater-hint")?.setAttribute("hidden","");
+    else if(d.fullscreen!==undefined){
+      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+      else $("modal").requestFullscreen?.().catch(()=>{});
+    }
     else if(d.close!==undefined)closeModal();
     else if(d.detail)details(d.detail);
     else if(d.play)details(d.play,true);
@@ -239,7 +299,8 @@
     else if(d.save){
       state.bookmarks.has(d.save)?state.bookmarks.delete(d.save):state.bookmarks.add(d.save);
       persist();render();
-      if($("modal").open && state.detail)details(state.detail);
+      if($("modal").classList.contains("theater"))b.setAttribute("aria-pressed",String(state.bookmarks.has(d.save)));
+      else if($("modal").open && state.detail)details(state.detail);
     }
     else if(b.id==="search-open")navigate("search");
     else if(b.id==="random" && state.catalog.length)details(key(state.catalog[Math.floor(Math.random()*state.catalog.length)]));
@@ -254,7 +315,7 @@
   document.addEventListener("keydown",event=>{
     if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="k"&&state.uid){event.preventDefault();navigate("search");}
   });
-  $("modal").addEventListener("close",()=>{$("modal-body").replaceChildren();state.detail=null;});
+  $("modal").addEventListener("close",()=>{stopPlayback();$("modal").classList.remove("theater","detail-overlay");$("modal-body").replaceChildren();state.detail=null;});
   $("signin").onclick=async()=>{
     try {
       if(!state.backend)throw Error();

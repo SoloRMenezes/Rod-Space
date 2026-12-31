@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111525"/><stop offset=".55" stop-color="#30264b"/><stop offset="1" stop-color="#10121f"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#a79aff" stop-opacity=".75"/><stop offset="1" stop-color="#6553cc" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rim" x2="1" y2="1"><stop stop-color="#e2dcff"/><stop offset=".45" stop-color="#a49bff"/><stop offset="1" stop-color="#6258d0"/></linearGradient>
+ <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#bdb4ff" stroke-opacity=".08"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h960v540H0z"/><path fill="url(#grid)" d="M0 0h960v540H0z"/>
+<ellipse cx="695" cy="248" rx="310" ry="260" fill="url(#glow)"/>
+<g fill="none" stroke="#b9acff" stroke-opacity=".22"><rect x="453" y="46" width="445" height="300" rx="30" transform="rotate(-8 675 196)"/><rect x="466" y="61" width="445" height="300" rx="30" transform="rotate(-8 688 211)"/><path d="M0 455h960M0 475h960M0 500h960M0 530h960"/></g>
+<rect x="545" y="115" width="254" height="254" rx="67" fill="#171629" stroke="url(#rim)" stroke-width="4" transform="rotate(-8 672 242)"/>
+<path d="M638 180q-9-5-9 7v111q0 12 10 5l91-55q9-6 0-12z" fill="url(#rim)"/>
+<text x="54" y="280" font-family="-apple-system,Segoe UI,sans-serif" font-size="75" font-weight="800" letter-spacing="-5" fill="#fff">RodScreen</text>
+<text x="58" y="326" font-family="-apple-system,Segoe UI,sans-serif" font-size="21" font-weight="600" letter-spacing="3" fill="#c6bcff">MOVIES &amp; TV</text>
+</svg>
