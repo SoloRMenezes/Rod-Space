@@ -201,29 +201,73 @@
       if(play)$("start-play").click();
     }
   }
-  let activePlayback=null, playbackTimer=0;
+  let activePlayback=null, playbackTimer=0, fullscreenNoticeTimer=0, helpRequested=false;
   function stopPlayback() {
     clearTimeout(playbackTimer);
+    clearTimeout(fullscreenNoticeTimer);
     activePlayback=null;
+    helpRequested=false;
   }
   function player(item,season=1,episode=1) {
     const id=key(item), saved=state.progress[id];
     const start=saved && (item.type==="movie" || (saved.season===season && saved.episode===episode)) ? Math.floor(saved.timestamp||0):0;
-    const url="https://player.videasy.org/"+(item.type==="movie"?"movie/"+item.moviedb_id:"tv/"+item.moviedb_id+"/"+season+"/"+episode)+"?"+new URLSearchParams({progress:String(start),color:"AAB8FF",overlay:"true",episodeSelector:"true",autoplayNextEpisode:"true"});
+    const url="https://player.videasy.org/"+(item.type==="movie"?"movie/"+item.moviedb_id:"tv/"+item.moviedb_id+"/"+season+"/"+episode)+"?"+new URLSearchParams({progress:String(start),color:"AAB8FF",overlay:"true",nextEpisode:"true",episodeSelector:"true",autoplayNextEpisode:"true"});
     stopPlayback();
     state.detail=id;
     openModal('<div class="theater-stage" style="'+esc(bg(art(item)))+'"><iframe src="'+esc(url)+'" title="Videasy player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'+
       '<div class="theater-loading" role="status" style="'+esc(bg(art(item)))+'"><div class="loading-center"><span class="loading-spinner"></span><strong>Opening '+esc(title(item))+'</strong><span>Connecting to Videasy</span></div></div>'+
       '<div class="theater-top"><button class="theater-round" data-detail="'+esc(id)+'" aria-label="Back to details">'+icon("left")+'</button><div class="theater-name"><strong>'+esc(title(item))+'</strong><span>'+esc(item.type==="series"?"Season "+season+" · Episode "+episode:"Movie")+'</span></div>'+
-      '<div class="theater-tools"><button class="theater-round" data-save="'+esc(id)+'" aria-label="Toggle bookmark" aria-pressed="'+state.bookmarks.has(id)+'">'+icon("bookmark")+'</button>'+
-      '<button class="theater-round" data-fullscreen aria-label="Toggle fullscreen">⛶</button><button class="theater-round" data-close aria-label="Close player">×</button></div></div>'+
-      '<div class="theater-hint" hidden><span>Still loading?</span><button data-retry-player>Reload</button><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open Videasy ↗</a><button data-dismiss-hint aria-label="Dismiss help">×</button></div></div>');
+      '<div class="theater-tools"><button class="theater-round" data-player-help aria-label="Player help" title="Player help">'+icon("info")+'</button><button class="theater-round" data-save="'+esc(id)+'" aria-label="Toggle bookmark" aria-pressed="'+state.bookmarks.has(id)+'">'+icon("bookmark")+'</button>'+
+      '<button class="theater-round" data-fullscreen aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button></div></div>'+
+      '<div class="fullscreen-notice" role="status" hidden></div>'+
+      '<div class="theater-hint" hidden><span>Video blank? Finish any verification in Videasy.</span><button data-retry-player>Reload</button><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open Videasy ↗</a><button data-dismiss-hint aria-label="Dismiss help">×</button></div></div>');
     const frame=document.querySelector(".theater-stage iframe");
-    frame.addEventListener("load",()=>document.querySelector(".theater-loading")?.remove(),{once:true});
+    const cover=document.querySelector(".theater-loading");
+    frame.addEventListener("load",()=>cover?.remove(),{once:true});
     activePlayback={item,season,episode};
     $("modal").classList.add("theater");
-    playbackTimer=setTimeout(()=>{if(activePlayback)document.querySelector(".theater-hint")?.removeAttribute("hidden");},18000);
+    playbackTimer=setTimeout(()=>{
+      if(!activePlayback)return;
+      cover?.remove();
+      document.querySelector(".theater-hint")?.removeAttribute("hidden");
+    },8000);
   }
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement;
+  }
+  function fullscreenNotice() {
+    const notice=document.querySelector(".fullscreen-notice");
+    if(!notice)return;
+    notice.textContent="Fullscreen is unavailable in this browser. Try opening RodScreen in Chrome or Safari.";
+    notice.hidden=false;
+    clearTimeout(fullscreenNoticeTimer);
+    fullscreenNoticeTimer=setTimeout(()=>{notice.hidden=true;},6000);
+  }
+  function togglePlayerFullscreen() {
+    const stage=document.querySelector(".theater-stage");
+    if(!stage)return;
+    try {
+      if(fullscreenElement()){
+        const exit=document.exitFullscreen || document.webkitExitFullscreen;
+        if(!exit){fullscreenNotice();return;}
+        const result=exit.call(document);
+        result?.catch(fullscreenNotice);
+      }else{
+        const enter=stage.requestFullscreen || stage.webkitRequestFullscreen;
+        if(!enter){fullscreenNotice();return;}
+        const result=enter.call(stage);
+        result?.catch(fullscreenNotice);
+      }
+    }catch{fullscreenNotice();}
+  }
+  function syncFullscreenButton() {
+    const button=document.querySelector("[data-fullscreen]");
+    if(!button)return;
+    const label=fullscreenElement()?"Exit fullscreen":"Enter fullscreen";
+    button.setAttribute("aria-label",label);button.title=label;
+  }
+  document.addEventListener("fullscreenchange",syncFullscreenButton);
+  document.addEventListener("webkitfullscreenchange",syncFullscreenButton);
   async function infoTab(index) {
     const id=state.detail, item=find(id), extra=$("detail-extra");
     if(!item || !extra)return;
@@ -268,7 +312,7 @@
       const p=JSON.parse(event.data), item=find(state.detail);
       if(!item || String(p.id)!==String(item.moviedb_id) || !Number.isFinite(p.timestamp) || !Number.isFinite(p.progress))return;
       clearTimeout(playbackTimer);
-      document.querySelector(".theater-hint")?.setAttribute("hidden","");
+      if(!helpRequested)document.querySelector(".theater-hint")?.setAttribute("hidden","");
       state.progress[key(item)]={timestamp:Math.max(0,p.timestamp),progress:Math.min(100,Math.max(0,p.progress)),season:Number(p.season)||1,episode:Number(p.episode)||1};
       persist();
     }catch{}
@@ -281,11 +325,12 @@
     else if(d.page)navigate(d.page);
     else if(d.infoTab!==undefined)infoTab(Number(d.infoTab));
     else if(d.retryPlayer!==undefined && activePlayback){const p=activePlayback;player(p.item,p.season,p.episode);}
-    else if(d.dismissHint!==undefined)document.querySelector(".theater-hint")?.setAttribute("hidden","");
-    else if(d.fullscreen!==undefined){
-      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-      else $("modal").requestFullscreen?.().catch(()=>{});
+    else if(d.playerHelp!==undefined){
+      const hint=document.querySelector(".theater-hint");
+      if(hint){helpRequested=hint.hidden;hint.hidden=!helpRequested;}
     }
+    else if(d.dismissHint!==undefined){helpRequested=false;document.querySelector(".theater-hint")?.setAttribute("hidden","");}
+    else if(d.fullscreen!==undefined)togglePlayerFullscreen();
     else if(d.close!==undefined)closeModal();
     else if(d.detail)details(d.detail);
     else if(d.play)details(d.play,true);
