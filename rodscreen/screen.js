@@ -10,6 +10,7 @@
     tv:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 2 4 4 4-4"/>',
     dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1" stroke-width="3"/>',
     grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 20a3 3 0 0 0 6 0"/>',
     menu:'<path d="M3 7h18M3 12h18M3 17h18"/>',
     play:'<path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/>',
     info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
@@ -19,7 +20,7 @@
   const icon = name => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||"")+'</svg>';
   document.querySelectorAll("[data-icon]").forEach(el => {el.innerHTML=icon(el.dataset.icon);});
   const genres = ["Action","Adventure","Animation","Comedy","Crime","Documentary","Drama","Fantasy","Horror","Mystery","Romance","Science Fiction","Thriller"];
-  const state = {page:"home", catalog:[], hero:0, bookmarks:new Set(), progress:{}, uid:null, filter:"All", genre:"All", query:"", showRows:true, searchResults:[], auth:null, backend:null, detail:null};
+  const state = {page:"home", catalog:[], hero:0, bookmarks:new Set(), progress:{}, uid:null, filter:"All", genre:"All", query:"", showRows:true, decade:"Every decade", homeFilter:"For You", searchResults:[], auth:null, backend:null, detail:null};
   const key = item => item.type+":"+item.moviedb_id;
   const title = item => item.name || "Untitled";
   const art = item => /^https:\/\//.test(item.background||"") ? item.background : (/^https:\/\//.test(item.poster||"") ? item.poster : "");
@@ -50,9 +51,9 @@
     const id=key(item), saved=state.bookmarks.has(id);
     return '<div class="card-wrap"><button class="card" data-detail="'+esc(id)+'"><span class="card-art" style="'+esc(bg(art(item)))+'"></span><span class="card-title">'+esc(title(item))+'</span><span class="card-meta">'+esc(typeLabel(item))+' · '+esc((item.year||"").slice(0,4))+(item.imdbRating?' · ★ '+esc(item.imdbRating):"")+'</span></button><button class="save-btn '+(saved?"saved":"")+'" data-save="'+esc(id)+'" aria-label="'+(saved?"Remove bookmark":"Bookmark")+'">'+icon("bookmark")+'</button></div>';
   }
-  function row(name,items,index) {
-    if(!items.length)return "";
-    return '<section class="row"><div class="row-head"><h2>'+esc(name)+'</h2><div class="row-controls"><button data-scroll="'+index+':-1" aria-label="Scroll left">'+icon("left")+'</button><button data-scroll="'+index+':1" aria-label="Scroll right">'+icon("right")+'</button></div></div><div class="rail" id="rail-'+index+'">'+items.map(card).join("")+'</div></section>';
+  function row(name,items,index,tools="") {
+    if(!items.length && !tools)return "";
+    return '<section class="row"><div class="row-head"><h2>'+esc(name)+'</h2>'+tools+'<div class="row-controls"><button data-scroll="'+index+':-1" aria-label="Scroll left">'+icon("left")+'</button><button data-scroll="'+index+':1" aria-label="Scroll right">'+icon("right")+'</button></div></div><div class="rail" id="rail-'+index+'">'+items.map(card).join("")+'</div></section>';
   }
   function renderHome() {
     const all=state.catalog;
@@ -60,19 +61,29 @@
     const featured=all.slice(0,3), item=featured[state.hero%featured.length];
     const logo=item.logo && /^https:\/\//.test(item.logo) ? '<img class="title-logo" src="'+esc(item.logo)+'" alt="'+esc(title(item))+'">' : "";
     const continueItems=all.filter(x=>state.progress[key(x)] && state.progress[key(x)].progress<95);
+    const holiday=all.filter(x=>/christmas|grinch|home alone|klaus|holiday|polar express|jingle|santa|nutcracker/i.test(title(x))).filter(x=>{
+      if(state.decade==="Every decade")return true;
+      const year=Number((x.year||"").slice(0,4)), decade=parseInt(state.decade,10);
+      return state.decade==="Before 1950"?year<1950:year>=decade&&year<decade+10;
+    });
+    const bets=all.filter(x=>Number(x.imdbRating)>=8).filter(x=>state.homeFilter==="Movies"?x.type==="movie":state.homeFilter==="TV Shows"?x.type==="series":true);
+    const decadeTools='<div class="filters">'+["Every decade","2020s","2010s","2000s","1990s","1980s","1970s","1960s","1950s","Before 1950"].map(d=>'<button class="chip '+(state.decade===d?"active":"")+'" data-decade="'+esc(d)+'">'+esc(d)+'</button>').join("")+'</div>';
+    const betTools='<div class="filters">'+["For You","Movies","TV Shows"].map(f=>'<button class="chip '+(state.homeFilter===f?"active":"")+'" data-home-filter="'+esc(f)+'">'+esc(f)+'</button>').join("")+'</div>';
     const rows=[
+      ["Christmas",holiday,decadeTools],
+      ["Sure Bets",bets,betTools],
       ["Continue Watching",continueItems],
       ["Trending Movies",all.filter(x=>x.type==="movie")],
       ["Popular TV Shows",all.filter(x=>x.type==="series")],
       ["Action",all.filter(x=>x.genre?.includes("Action"))],
       ["Science Fiction",all.filter(x=>x.genre?.includes("Science Fiction"))]
     ];
-    return '<section class="hero"><div class="hero-bg" style="'+esc(bg(art(item)))+'"></div><div class="hero-content">'+(logo||'<h1>'+esc(title(item))+'</h1>')+
+    return '<section class="hero"><div class="hero-bg" style="'+esc(bg(art(item)))+'"></div><div class="particle" aria-hidden="true"></div><div class="hero-content">'+(logo||'<h1>'+esc(title(item))+'</h1>')+
       '<div class="meta"><span class="rating">★ '+esc(item.imdbRating||"—")+'</span><span>•</span><span>'+esc((item.year||"").slice(0,4))+'</span><span>•</span><span>'+esc(typeLabel(item))+'</span></div>'+
       '<p class="hero-desc">'+esc(item.description||"")+'</p><div class="actions"><button class="primary" data-play="'+esc(key(item))+'">'+icon("play")+' Play Now</button><button class="secondary" data-detail="'+esc(key(item))+'">'+icon("info")+' More Info</button></div></div>'+
       '<div class="hero-next">'+featured.map((x,i)=>i===state.hero?"":'<button class="next-tile '+(i===state.hero?"active":"")+'" data-hero="'+i+'" style="'+esc(bg(art(x)))+'"><span>'+esc(title(x))+'</span></button>').join("")+'</div>'+
       '<div class="genres">'+genres.slice(0,7).map(g=>'<button class="chip" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'<button class="chip" data-more-genres>+ More</button></div></section>'+
-      '<div class="rows">'+(state.showRows?rows.map((r,i)=>row(r[0],r[1],i)).join(""):"")+'</div>';
+      '<div class="rows">'+(state.showRows?rows.map((r,i)=>row(r[0],r[1],i,r[2])).join(""):"")+'</div>';
   }
   function renderGrid() {
     let list=state.catalog;
@@ -221,6 +232,8 @@
     else if(d.hero!==undefined){state.hero=Number(d.hero);render();}
     else if(d.genre){state.genre=d.genre;navigate("discover");state.genre=d.genre;render();}
     else if(d.moreGenres!==undefined)openModal(modalHead("Browse by genre")+'<div class="modal-content page-filters" style="flex-wrap:wrap">'+genres.map(g=>'<button class="chip" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'</div>');
+    else if(d.decade){state.decade=d.decade;render();}
+    else if(d.homeFilter){state.homeFilter=d.homeFilter;render();}
     else if(d.filter){state.filter=d.filter;render();}
     else if(d.scroll){const [i,dir]=d.scroll.split(":").map(Number),rail=$("rail-"+i);rail?.scrollBy({left:dir*rail.clientWidth*.8,behavior:"smooth"});}
     else if(d.save){
@@ -231,6 +244,7 @@
     else if(b.id==="search-open")navigate("search");
     else if(b.id==="random" && state.catalog.length)details(key(state.catalog[Math.floor(Math.random()*state.catalog.length)]));
     else if(b.id==="layout")openModal(modalHead("Home layout")+'<div class="modal-content"><label class="setting-row">Show catalog rows <input id="rows-toggle" type="checkbox" '+(state.showRows?"checked":"")+'></label></div>');
+    else if(b.id==="notifications")openModal(modalHead("New releases")+'<div class="modal-content">'+state.catalog.filter(x=>Number((x.year||"").slice(0,4))>=new Date().getFullYear()).slice(0,8).map(x=>'<p><button class="secondary" data-detail="'+esc(key(x))+'">'+esc(title(x))+'</button></p>').join("")+'</div>');
     else if(b.id==="settings")openModal(modalHead("RodScreen settings")+'<div class="modal-content"><p>Your access is linked to your Rod Space account.</p><div class="actions"><button class="secondary" id="settings-signout">Sign out</button><a class="secondary" href="../">Rod Space</a></div></div>');
     else if(b.id==="settings-signout")state.backend.authSdk.signOut(state.backend.auth).then(closeModal);
   });
