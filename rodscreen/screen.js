@@ -33,9 +33,33 @@
     if (!response.ok) throw Error("Catalog unavailable");
     return response.json();
   }
+  // Fetch the public seed while the account service connects.
+  const catalogSeed=getJSON("./catalog.json").catch(()=>[]);
+  let artworkObserver=null;
+  function loadArtwork(img) {
+    if(img.hasAttribute("src") || !img.dataset.artSrc)return;
+    img.onload=()=>{
+      const reveal=()=>img.classList.add("ready");
+      if(img.decode)img.decode().then(reveal,reveal);
+      else reveal();
+    };
+    img.onerror=()=>img.classList.add("failed");
+    img.src=img.dataset.artSrc;
+  }
+  function observeArtwork() {
+    artworkObserver?.disconnect();
+    const images=document.querySelectorAll("img[data-art-src]:not([src])");
+    if(!("IntersectionObserver" in window)){images.forEach(loadArtwork);return;}
+    if(!artworkObserver)artworkObserver=new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting){
+        artworkObserver.unobserve(entry.target);loadArtwork(entry.target);
+      }
+    },{rootMargin:"300px 240px"});
+    images.forEach(img=>artworkObserver.observe(img));
+  }
   async function loadCatalog() {
     try {
-      const seed = await getJSON("./catalog.json");
+      const seed = await catalogSeed;
       state.catalog=unique([...seed,...state.catalog]);
       render();
     } catch {}
@@ -43,19 +67,19 @@
     const fresh=results.flatMap(r=>r.status==="fulfilled" ? r.value.metas||[] : []);
     if(fresh.length) {
       state.catalog=unique([...state.catalog.slice(0,4),...fresh,...state.catalog]);
-      render();
+      if(state.page==="home" && !$("modal").open && window.scrollY<120)render();
     }
     if(!state.catalog.length) $("main").innerHTML='<div class="inner-page"><h1>Catalog unavailable</h1><p class="status">Check your connection and reload.</p></div>';
   }
   function card(item) {
     const id=key(item), saved=state.bookmarks.has(id);
-    return '<div class="card-wrap"><button class="card" data-detail="'+esc(id)+'"><span class="card-art" style="'+esc(bg(art(item)))+'"></span><span class="card-title">'+esc(title(item))+'</span><span class="card-meta">'+esc(typeLabel(item))+' · '+esc((item.year||"").slice(0,4))+(item.imdbRating?' · ★ '+esc(item.imdbRating):"")+'</span></button><button class="save-btn '+(saved?"saved":"")+'" data-save="'+esc(id)+'" aria-label="'+(saved?"Remove bookmark":"Bookmark")+'">'+icon("bookmark")+'</button></div>';
+    return '<div class="card-wrap"><button class="card" data-detail="'+esc(id)+'"><span class="card-art">'+(art(item)?'<img class="card-image" data-art-src="'+esc(art(item))+'" alt="" decoding="async">':"")+'</span><span class="card-title">'+esc(title(item))+'</span><span class="card-meta">'+esc(typeLabel(item))+' · '+esc((item.year||"").slice(0,4))+(item.imdbRating?' · ★ '+esc(item.imdbRating):"")+'</span></button><button class="save-btn '+(saved?"saved":"")+'" data-save="'+esc(id)+'" aria-label="'+(saved?"Remove bookmark":"Bookmark")+'">'+icon("bookmark")+'</button></div>';
   }
   function row(name,items,index,tools="") {
     if(!items.length && !tools)return "";
     return '<section class="row"><div class="row-head"><h2>'+esc(name)+'</h2>'+tools+'<div class="row-controls"><button data-scroll="'+index+':-1" aria-label="Scroll left">'+icon("left")+'</button><button data-scroll="'+index+':1" aria-label="Scroll right">'+icon("right")+'</button></div></div><div class="rail" id="rail-'+index+'">'+items.map(card).join("")+'</div></section>';
   }
-  function renderHome() {
+  function renderHome(heroOnly=false) {
     const all=state.catalog;
     if(!all.length)return '<div class="inner-page"><p class="status">Loading catalog…</p></div>';
     const featured=all.slice(0,3), item=featured[state.hero%featured.length];
@@ -78,12 +102,20 @@
       ["Action",all.filter(x=>x.genre?.includes("Action"))],
       ["Science Fiction",all.filter(x=>x.genre?.includes("Science Fiction"))]
     ];
-    return '<section class="hero"><div class="hero-bg" style="'+esc(bg(art(item)))+'"></div><div class="particle" aria-hidden="true"></div><div class="hero-content">'+(logo||'<h1>'+esc(title(item))+'</h1>')+
+    const hero='<section class="hero"><div class="hero-bg" style="'+esc(bg(art(item)))+'"></div><div class="particle" aria-hidden="true"></div><div class="hero-content">'+(logo||'<h1>'+esc(title(item))+'</h1>')+
       '<div class="meta"><span class="rating">★ '+esc(item.imdbRating||"—")+'</span><span>•</span><span>'+esc((item.year||"").slice(0,4))+'</span><span>•</span><span>'+esc(typeLabel(item))+'</span></div>'+
       '<p class="hero-desc">'+esc(item.description||"")+'</p><div class="actions"><button class="primary" data-play="'+esc(key(item))+'">'+icon("play")+' Play Now</button><button class="secondary" data-detail="'+esc(key(item))+'">'+icon("info")+' More Info</button></div></div>'+
       '<div class="hero-next">'+featured.map((x,i)=>i===state.hero?"":'<button class="next-tile '+(i===state.hero?"active":"")+'" data-hero="'+i+'" style="'+esc(bg(art(x)))+'"><span>'+esc(title(x))+'</span></button>').join("")+'</div>'+
-      '<div class="genres">'+genres.slice(0,7).map(g=>'<button class="chip" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'<button class="chip" data-more-genres>+ More</button></div></section>'+
+      '<div class="genres">'+genres.slice(0,7).map(g=>'<button class="chip" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'<button class="chip" data-more-genres>+ More</button></div></section>';
+    return heroOnly?hero:hero+
       '<div class="rows">'+(state.showRows?rows.map((r,i)=>row(r[0],r[1],i,r[2])).join(""):"")+'</div>';
+  }
+  function refreshHero() {
+    const current=document.querySelector(".hero");
+    if(!current)return;
+    const template=document.createElement("template");
+    template.innerHTML=renderHome(true);
+    if(template.content.firstElementChild)current.replaceWith(template.content.firstElementChild);
   }
   function renderGrid() {
     let list=state.catalog;
@@ -116,6 +148,7 @@
   function render() {
     if(!state.uid)return;
     $("main").innerHTML=state.page==="home"?renderHome():renderGrid();
+    observeArtwork();
     document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===state.page));
     if(state.page==="search") {
       const input=$("query");
@@ -278,6 +311,7 @@
     if(index===2){
       const matches=state.catalog.filter(x=>key(x)!==id && x.type===item.type && (x.genre||[]).some(g=>(item.genre||[]).includes(g))).slice(0,12);
       extra.innerHTML=matches.length?'<div class="grid-cards">'+matches.map(card).join("")+'</div>':'<p class="status">No similar titles available.</p>';
+      observeArtwork();
       return;
     }
     extra.innerHTML='<p class="status">Loading title information…</p>';
@@ -334,7 +368,7 @@
     else if(d.close!==undefined)closeModal();
     else if(d.detail)details(d.detail);
     else if(d.play)details(d.play,true);
-    else if(d.hero!==undefined){state.hero=Number(d.hero);render();}
+    else if(d.hero!==undefined){state.hero=Number(d.hero);refreshHero();}
     else if(d.genre){state.genre=d.genre;navigate("discover");state.genre=d.genre;render();}
     else if(d.moreGenres!==undefined)openModal(modalHead("Browse by genre")+'<div class="modal-content page-filters" style="flex-wrap:wrap">'+genres.map(g=>'<button class="chip" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'</div>');
     else if(d.decade){state.decade=d.decade;render();}
@@ -398,7 +432,13 @@
       $("account").textContent="Switch account";$("account").onclick=()=>state.backend?.authSdk.signOut(state.backend.auth);
     }
   }
-  setInterval(()=>{if(state.uid && state.page==="home" && !$("modal").open && !matchMedia("(prefers-reduced-motion: reduce)").matches && state.catalog.length>=3){state.hero=(state.hero+1)%3;render();}},15000);
+  setInterval(()=>{
+    const hero=document.querySelector(".hero");
+    if(state.uid && state.page==="home" && !$("modal").open && document.visibilityState==="visible" &&
+      hero && hero.getBoundingClientRect().bottom>0 && !matchMedia("(prefers-reduced-motion: reduce)").matches && state.catalog.length>=3){
+      state.hero=(state.hero+1)%3;refreshHero();
+    }
+  },15000);
   async function connect(){
     try {
       const [appSdk,authSdk,dbSdk]=await Promise.all([
