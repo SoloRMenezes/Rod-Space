@@ -247,14 +247,27 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost'
     const next=template.content.querySelector(".rows");if(!next)return;
     const oldRows=[...current.querySelectorAll(".row")];
     [...next.querySelectorAll(".row")].forEach((row,i)=>{
-      const old=oldRows[i];if(!old)return;
-      const cards=new Map([...old.querySelectorAll("[data-card-key]")].map(c=>[c.dataset.cardKey,c]));
-      for(const c of row.querySelectorAll("[data-card-key]")){
-        const previous=cards.get(c.dataset.cardKey);
-        if(previous && previous.dataset.cardVersion===c.dataset.cardVersion)c.replaceWith(previous);
-      }
+      const rail=oldRows[i]?.querySelector(".rail"),fresh=row.querySelector(".rail");
+      if(!rail||!fresh)return;
+      const cards=new Map([...rail.querySelectorAll("[data-card-key]")].map(c=>[c.dataset.cardKey,c]));
+      const more=rail.querySelector(".view-more");
+      const desired=[...fresh.querySelectorAll("[data-card-key]")].map(c=>{
+        const old=cards.get(c.dataset.cardKey);if(!old)return c;
+        if(old.dataset.cardVersion!==c.dataset.cardVersion){
+          old.dataset.cardVersion=c.dataset.cardVersion;
+          for(const selector of [".card-title",".card-meta"]){
+            const target=old.querySelector(selector),source=c.querySelector(selector);
+            if(target&&source)target.textContent=source.textContent;
+          }
+          old.querySelector(".card")?.setAttribute("aria-label",c.querySelector(".card").getAttribute("aria-label"));
+        }
+        return old;
+      });
+      if(more)desired.push(more);
+      desired.forEach((node,index)=>{if(rail.children[index]!==node)rail.insertBefore(node,rail.children[index]||null);});
+      const keep=new Set(desired);for(const node of [...rail.children])if(!keep.has(node))node.remove();
     });
-    current.replaceWith(next);observeArtwork();
+    observeArtwork();
   }
   function refreshHero() {
     const current=document.querySelector(".hero");
