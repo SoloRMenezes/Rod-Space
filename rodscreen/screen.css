@@ -137,3 +137,4 @@ body{font-family:var(--cf-font-family);font-size:var(--cf-body-size);line-height
 .poster-placeholder{background:#242933;align-content:center;gap:8px}
 .poster-placeholder>span{display:none;font-size:12px;color:#aab2c0}
 .card-art:has(.card-image.failed) .poster-placeholder>span,.card-art:not(:has(.card-image)) .poster-placeholder>span{display:block}
+.topbar .icon-btn{width:44px;height:44px;flex:none}
