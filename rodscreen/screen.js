@@ -508,7 +508,7 @@ import { createRouter } from "./router.js";
     $( "modal" ).setAttribute("aria-label",title(item)+" player");
     const stage=document.querySelector(".theater-stage");
     const session=activePlayback;
-    import("./player.js?v=2").then(({attachPlayer})=>{
+    import("./player.js?v=3").then(({attachPlayer})=>{
       if(activePlayback!==session || !stage.isConnected)return;
       disposePlayer=attachPlayer(stage,{tmdbId:Number(item.moviedb_id),mediaType:item.type==="series"?"tv":"movie",season,episode},{
         start,onProgress:progress=>{

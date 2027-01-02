@@ -85,7 +85,7 @@ export function attachPlayer(stage,ctx,{start=0,onProgress=()=>{},onStatus=()=>{
     if(!providers.some(p=>p.id===id))return;
     generation++;clear();manual=true;failed.delete(id);
     const p=providers.find(p=>p.id===id);
-    selected=id;mount(p,generation);show(id);
+    selected=id;rememberProvider(id);mount(p,generation);show(id);
     say('Press play in the '+id+' player if needed.');
     // Manual selections remain available even when a provider sends no events.
   }
@@ -100,7 +100,7 @@ export function attachPlayer(stage,ctx,{start=0,onProgress=()=>{},onStatus=()=>{
     timer=setTimeout(()=>{
       if(disposed||g!==generation)return;
       for(const p of group)failed.add(p.id);
-      race(candidates,index+group.length,g);
+      noServers();
     },6000);
   }
   function onMessage(e){
