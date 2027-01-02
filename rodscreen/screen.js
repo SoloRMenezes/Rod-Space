@@ -1,3 +1,4 @@
+import { OPEN_ACCESS } from "./config.js";
 (function screenApp() {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -202,7 +203,8 @@
   }
   function render() {
     if(!state.uid)return;
-    $("main").innerHTML=state.page==="home"?renderHome():renderGrid();
+    $("main").innerHTML=(state.page==="home"?renderHome():renderGrid())+
+      (OPEN_ACCESS?'<footer class="test-mode-footer"><span>TEST MODE — OPEN</span></footer>':"");
     observeArtwork();
     document.querySelectorAll("[data-page]").forEach(b=>{
       const active=b.dataset.page===state.page;
@@ -467,6 +469,11 @@
     const uid=state.uid;
     const payload={bookmarks:[...state.bookmarks],progress:state.progress,items:state.catalog.filter(x=>state.bookmarks.has(key(x))||state.progress[key(x)]),savedAt:Date.now()};
     const value=JSON.stringify(payload);
+    if(OPEN_ACCESS){
+      try{localStorage.setItem("rod-screen:"+uid,value);showSyncStatus("");}
+      catch{showSyncStatus("This device could not save your changes.");}
+      return;
+    }
     pendingSave={value,localSaved:false};
     try{
       localStorage.setItem("rod-screen:"+uid,JSON.stringify({...payload,syncPending:true}));
@@ -658,5 +665,19 @@
       authSdk.onAuthStateChanged(auth,user=>onAccount({user:user&&!user.isAnonymous?user:null,ready:true}));
     } catch { $("gate-status").textContent="Account service unavailable. Please reload."; }
   }
-  connect();
+  function bootOpenAccess() {
+    state.uid="open-test";
+    let saved=null;
+    try{saved=JSON.parse(localStorage.getItem("rod-screen:open-test")||"null");}catch{}
+    state.catalog=unique(Array.isArray(saved?.items)?saved.items:[]);
+    state.bookmarks=new Set(Array.isArray(saved?.bookmarks)?saved.bookmarks:[]);
+    state.progress=saved?.progress && typeof saved.progress==="object"?saved.progress:{};
+    try{state.showRows=localStorage.getItem("rod-screen:rows")!=="false";}catch{}
+    $("gate").hidden=true;
+    $("app").hidden=false;
+    state.catalogLoaded=true;
+    loadCatalog();
+  }
+  if(OPEN_ACCESS)bootOpenAccess();
+  else connect();
 })();
