@@ -1,4 +1,4 @@
-const CACHE='rodscreen-shell-20270102-4';
+const CACHE='rodscreen-shell-20270102-5';
 const base=new URL('./',self.registration.scope);
 const files=['./','index.html','config.js','screen.js','router.js','player.js','providers.js',
  'screen.css','theater.css','tokens.css','fonts.css','vendor/lato/lato-400-latin.woff2',

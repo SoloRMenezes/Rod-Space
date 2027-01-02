@@ -140,10 +140,12 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost'
           if(!info)return;
           for(const field of ["voteCount","imdbRating","ratingSource","certification","releaseDate","releaseStatus","poster","background"])
             if(info[field]!==undefined)item[field]=info[field];
-          if(state.page==="home" && !$("modal").open && !document.querySelector(".hero")?.contains(document.activeElement))refreshHero();
+          if(state.page==="home" && state.catalog[state.hero%3]===item){
+            const meta=document.querySelector(".hero-meta");if(meta)meta.textContent=heroMeta(item);
+          }
         }).catch(()=>{});
       }
-      if(state.page==="home" && !$("modal").open && !$("main").contains(document.activeElement) && $("main").scrollTop<120)render();
+      if(state.page==="home" && !$("modal").open && !$("main").contains(document.activeElement) && $("main").scrollTop<120)refreshHomeRows();
     }
     if(!state.catalog.length) $("main").innerHTML='<div class="inner-page"><h1>Catalog unavailable</h1><p class="status">Check your connection and reload.</p></div>';
   }
@@ -238,6 +240,21 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost'
       '</section>';
     return heroOnly?hero:hero+
       '<div class="rows"><section class="row genre-row"><div class="row-head"><h2>Genres</h2><div class="genres">'+genres.slice(0,7).map(g=>'<button class="chip" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'<button class="chip" data-more-genres>+ More</button></div></div></section>'+(state.showRows?rows.map((r,i)=>row(r[0],r[1],i,r[2])).join(""):"")+'</div>';
+  }
+  function refreshHomeRows(){
+    const current=document.querySelector("#main .rows");if(!current)return;
+    const template=document.createElement("template");template.innerHTML=renderHome();
+    const next=template.content.querySelector(".rows");if(!next)return;
+    const oldRows=[...current.querySelectorAll(".row")];
+    [...next.querySelectorAll(".row")].forEach((row,i)=>{
+      const old=oldRows[i];if(!old)return;
+      const cards=new Map([...old.querySelectorAll("[data-card-key]")].map(c=>[c.dataset.cardKey,c]));
+      for(const c of row.querySelectorAll("[data-card-key]")){
+        const previous=cards.get(c.dataset.cardKey);
+        if(previous && previous.dataset.cardVersion===c.dataset.cardVersion)c.replaceWith(previous);
+      }
+    });
+    current.replaceWith(next);observeArtwork();
   }
   function refreshHero() {
     const current=document.querySelector(".hero");
