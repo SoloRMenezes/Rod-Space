@@ -1,0 +1,16 @@
+name = "rod-space-rodscreen"
+main = "worker/index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./rodscreen"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+FIREBASE_PROJECT_ID = "rod-space-rooms-2026"
+
+[[kv_namespaces]]
+binding = "RODSCREEN_ACCESS"
+id = "f40cdf9b83654457a6445be979ebeda9"

@@ -1,0 +1,49 @@
+/* Catflix live Chromium computed styles, 1440 × 900.
+   Refreshed in /private/tmp/rodscreen-build-01/catflix-styles.json.
+   Evidence: computed.json, extra.json, gradients.json; styles.cjs, extra.cjs, gradients.cjs.
+   These are measurements from / unless marked /tv. Apply selectively to RodScreen. */
+:root {
+  /* .poster */
+  --cf-poster-radius: 14px;
+  /* .bottom-tabs and .tab */
+  --cf-nav-radius: 999px;
+  --cf-nav-padding: 6px;
+  --cf-nav-item-padding: 12px 14px;
+  --cf-nav-item-height: 45px;
+  --cf-nav-border: 1px solid rgba(255,255,255,.1);
+  --cf-nav-active-text: rgb(255,255,255);
+  --cf-nav-inactive-text: rgba(255,255,255,.56);
+  --cf-nav-font-size: 14px;
+  --cf-nav-font-weight: 600;
+  /* Every decade button */
+  --cf-chip-radius: 999px;
+  --cf-chip-padding: 6.1488px 16.3968px;
+  --cf-chip-bg-active: rgba(255,255,255,.12);
+  --cf-chip-font-size: 14.3472px;
+  --cf-chip-font-weight: 500;
+  /* Play Now and More Info */
+  --cf-pill-radius: 999px;
+  --cf-play-padding: 0px 28.6944px;
+  --cf-info-padding: 0px 24.5952px;
+  --cf-play-bg: rgb(255,255,255);
+  --cf-info-bg: rgba(255,255,255,.12);
+  --cf-pill-font-size: 15px;
+  --cf-pill-font-weight: 600;
+  --cf-pill-height: 49.1875px;
+  /* First row h2 */
+  --cf-heading-size: 20.496px;
+  --cf-heading-weight: 600;
+  --cf-heading-line-height: 28.6944px;
+  /* .hero-scrim */
+  --cf-hero-scrim: linear-gradient(90deg, rgba(0,0,0,.84) 0%, rgba(0,0,0,.52) 34%, rgba(0,0,0,.12) 62%, rgba(0,0,0,0) 78%), linear-gradient(rgba(0,0,0,.62) 0%, rgba(0,0,0,0) 24%);
+  --cf-font-family: Lato, sans-serif;
+  --cf-body-size: 16.8034px;
+  --cf-body-line-height: 25.2052px;
+  /* /tv .tab */
+  --cf-tv-tab-padding: 10.296px 22.464px;
+  --cf-tv-tab-size: 18.72px;
+  --cf-tv-tab-active-bg: rgba(255,255,255,.14);
+}
+/* Bottom gradient stops and responsive values remain UNVERIFIED. The sampled
+   .hero-scrim has the two gradients above. Do not infer bottom stops from it. */
+

@@ -64,3 +64,13 @@
  .theater-round{width:44px;height:44px;flex:none}
  .detail-tabs button{min-height:44px}
 }
+
+.theater-stage:before{pointer-events:none}
+.theater-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#08090d}
+.theater-stage video[hidden],.server-menu[hidden],.player-status[hidden]{display:none}
+.theater-server,.server-menu button{border:1px solid #ffffff35;background:#151722;color:white;border-radius:12px;padding:10px 14px;min-height:44px}
+.server-menu{position:absolute;z-index:4;right:clamp(14px,3vw,42px);top:72px;background:#171923;padding:14px;border:1px solid #ffffff35;border-radius:14px;min-width:190px}
+.server-menu [data-server-list]{display:grid;gap:5px;margin-top:8px}
+.server-menu button{text-align:left}
+.server-menu button[aria-pressed=true]{border-color:#aab8ff}
+.player-status{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background:#171923eb;color:white;padding:12px 18px;border-radius:12px;text-align:center;pointer-events:none}

@@ -1,4 +1,5 @@
 import { OPEN_ACCESS } from "./config.js";
+import { createRouter } from "./router.js";
 (function screenApp() {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -33,13 +34,32 @@ import { OPEN_ACCESS } from "./config.js";
     return [...found.values()];
   };
   const api = "https://v3-cinemeta.strem.io";
+  // The Worker and local server expose the same API. The Worker always requires sign-in.
+  const workerMode=location.hostname.endsWith(".workers.dev");
+  const openAccess=OPEN_ACCESS && !workerMode;
+  const localTMDB=workerMode || (["localhost","127.0.0.1"].includes(location.hostname) && location.protocol==="http:");
+  const tmdbType = type => type==="series"?"tv":"movie";
+  const tmdbURL = (action,type,id="") => "/api/tmdb/"+action+"/"+tmdbType(type)+(id?"/"+id:"");
+  const titleRequests=new Map();
+  function titleInfo(item) {
+    const id=key(item),hit=titleRequests.get(id);
+    if(hit && Date.now()-hit.at<600000)return hit.promise;
+    const promise=(localTMDB?getJSON(tmdbURL("detail",item.type,item.moviedb_id)):
+      getJSON(api+"/meta/"+item.type+"/"+encodeURIComponent(item.imdb_id||item.id)+".json").then(r=>r.meta))
+      .catch(error=>{titleRequests.delete(id);throw error;});
+    titleRequests.set(id,{promise,at:Date.now()});return promise;
+  }
   async function getJSON(url) {
     const response = await fetch(url);
     if (!response.ok) throw Error("Catalog unavailable");
     return response.json();
   }
   // Fetch the public seed while the account service connects.
-  const catalogSeed=getJSON("./catalog.json").catch(()=>[]);
+  const catalogSeed=getJSON("./catalog-initial.json").catch(()=>[]);
+  const afterPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if("requestIdleCallback" in window)requestIdleCallback(resolve,{timeout:1500});
+    else setTimeout(resolve,0);
+  })));
   let artworkObserver=null;
   function loadArtwork(img) {
     if(img.hasAttribute("src") || !img.dataset.artSrc)return;
@@ -48,7 +68,8 @@ import { OPEN_ACCESS } from "./config.js";
       if(img.decode)img.decode().then(reveal,reveal);
       else reveal();
     };
-    img.onerror=()=>img.classList.add("failed");
+    img.onerror=()=>{img.classList.add("failed");img.removeAttribute("src");img.removeAttribute("data-art-src");};
+    queueCardMetadata(img);
     img.src=img.dataset.artSrc;
   }
   function observeArtwork() {
@@ -62,34 +83,104 @@ import { OPEN_ACCESS } from "./config.js";
     },{rootMargin:"300px 240px"});
     images.forEach(img=>artworkObserver.observe(img));
   }
+  // Font CSS is deliberately loaded after the first paint.
+  afterPaint().then(()=>{
+    const link=document.createElement("link");
+    link.rel="stylesheet";link.href=new URL("./fonts.css",import.meta.url).href;
+    document.head.append(link);
+  });
   async function loadCatalog() {
     try {
       const seed = await catalogSeed;
       state.catalog=unique([...seed,...state.catalog]);
       render();
     } catch {}
-    const results=await Promise.allSettled(["movie","series"].map(type=>getJSON(api+"/catalog/"+type+"/top.json")));
-    const fresh=results.flatMap(r=>r.status==="fulfilled" ? r.value.metas||[] : []);
+    await afterPaint();
+    const [full,...results]=await Promise.allSettled([getJSON("./catalog.json"),
+      ...["movie","series"].map(type=>getJSON(localTMDB
+      ? tmdbURL("popular",type) : api+"/catalog/"+type+"/top.json"))]);
+    if(full.status==="fulfilled")state.catalog=unique([...state.catalog.slice(0,4),...full.value,...state.catalog]);
+    const fresh=results.flatMap(r=>r.status==="fulfilled" ? (r.value.results||r.value.metas||[]) : []);
     if(fresh.length) {
       state.catalog=unique([...state.catalog.slice(0,4),...fresh,...state.catalog]);
+      if(localTMDB)for(const item of state.catalog.slice(0,3).filter(x=>!Number.isFinite(x.voteCount))){
+        titleInfo(item).then(info=>{
+          if(!info)return;
+          for(const field of ["voteCount","imdbRating","ratingSource","certification","releaseDate","releaseStatus","poster","background"])
+            if(info[field]!==undefined)item[field]=info[field];
+          if(state.page==="home" && !$("modal").open && !document.querySelector(".hero")?.contains(document.activeElement))refreshHero();
+        }).catch(()=>{});
+      }
       if(state.page==="home" && !$("modal").open && !$("main").contains(document.activeElement) && $("main").scrollTop<120)render();
     }
     if(!state.catalog.length) $("main").innerHTML='<div class="inner-page"><h1>Catalog unavailable</h1><p class="status">Check your connection and reload.</p></div>';
   }
+  const rowNames=["Christmas","Sure Bets","Continue Watching","Trending Movies","Popular TV Shows","Action","Science Fiction"];
+  const rowSlug=name=>name.toLowerCase().replace(/ /g,"-");
+  function releaseYear(item) {
+    const year=String(item.year||"").slice(0,4);
+    return year && ((item.releaseDate && item.releaseDate>new Date().toISOString().slice(0,10)) ||
+      Number(year)>new Date().getFullYear() || ["Rumored","In Production","Planned","Post Production"].includes(item.releaseStatus))?year:"";
+  }
+  function cardMeta(item){
+    const future=releaseYear(item);
+    if(future)return typeLabel(item)+" · Releasing in "+future;
+    return [typeLabel(item),item.certification,String(item.year||"").slice(0,4),item.imdbRating].filter(Boolean).join(" · ");
+  }
+  const metadataCache=new Map(), metadataPending=[];
+  let metadataActive=0;
+  function queueCardMetadata(img){
+    const wrap=img.closest("[data-card-key]");
+    if(!localTMDB || !wrap)return;
+    const id=wrap.dataset.cardKey,item=find(id);
+    if(!item || metadataCache.has(id))return;
+    metadataCache.set(id,true);metadataPending.push({id,item});
+    if("requestIdleCallback" in window)requestIdleCallback(pumpMetadata,{timeout:2500});
+    else setTimeout(pumpMetadata,0);
+  }
+  function pumpMetadata(){
+    while(metadataActive<2 && metadataPending.length){
+      const {id,item}=metadataPending.shift();metadataActive++;
+      titleInfo(item).then(info=>{
+        if(!info)return;
+        for(const field of ["certification","releaseDate","releaseStatus","voteCount","poster","background"])
+          if(info[field]!==undefined)item[field]=info[field];
+        document.querySelectorAll("[data-card-key]").forEach(w=>{
+          if(w.dataset.cardKey===id){
+            const meta=w.querySelector(".card-meta");if(meta)meta.textContent=cardMeta(item);
+            w.classList.toggle("unreleased",!!releaseYear(item));
+            const image=w.querySelector(".card-image");
+            if(image && info.poster && image.dataset.artSrc!==info.poster){
+              image.classList.remove("failed","ready");image.dataset.artSrc=info.poster;
+              image.removeAttribute("src");loadArtwork(image);
+            }
+          }
+        });
+      }).catch(()=>metadataCache.delete(id)).finally(()=>{metadataActive--;pumpMetadata();});
+    }
+  }
+  function heroMeta(item){
+    const rating=item.imdbRating ? item.imdbRating+(Number.isFinite(item.voteCount)?" ("+item.voteCount.toLocaleString("en-US")+")":"") : "";
+    return [rating,String(item.year||"").slice(0,4)].filter(Boolean).map(esc).join(" • ");
+  }
   function card(item) {
-    const id=key(item), saved=state.bookmarks.has(id);
-    const version=JSON.stringify([title(item),item.type,item.year,item.imdbRating,art(item),saved]);
-    return '<div class="card-wrap" data-card-key="'+esc(id)+'" data-card-version="'+esc(version)+'"><button class="card" data-detail="'+esc(id)+'"><span class="card-art">'+(art(item)?'<img class="card-image" data-art-src="'+esc(art(item))+'" alt="" decoding="async">':"")+'</span><span class="card-title">'+esc(title(item))+'</span><span class="card-meta">'+esc(typeLabel(item))+' · '+esc((item.year||"").slice(0,4))+(item.imdbRating?' · ★ '+esc(item.imdbRating):"")+'</span></button><button class="save-btn '+(saved?"saved":"")+'" data-save="'+esc(id)+'" aria-label="'+(saved?"Remove bookmark":"Bookmark")+'">'+icon("bookmark")+'</button></div>';
+    const id=key(item),saved=state.bookmarks.has(id);
+    const version=JSON.stringify([title(item),cardMeta(item),art(item),saved]);
+    return '<div class="card-wrap'+(releaseYear(item)?' unreleased':'')+'" data-card-key="'+esc(id)+'" data-card-version="'+esc(version)+'"><button class="card" aria-label="'+esc(title(item)+", "+cardMeta(item))+'" data-detail="'+esc(id)+'"><span class="card-art"><span class="poster-placeholder" aria-hidden="true">'+icon("play")+'</span>'+(art(item)?'<img class="card-image" data-art-src="'+esc(art(item))+'" alt="" loading="lazy" decoding="async" fetchpriority="low">':"")+'</span><span class="card-title">'+esc(title(item))+'</span><span class="card-meta">'+esc(cardMeta(item))+'</span></button><button class="save-btn '+(saved?"saved":"")+'" data-save="'+esc(id)+'" aria-label="'+(saved?"Remove bookmark":"Bookmark")+'">'+icon("bookmark")+'</button></div>';
   }
   function row(name,items,index,tools="") {
-    if(!items.length && !tools)return "";
-    return '<section class="row"><div class="row-head"><h2>'+esc(name)+'</h2>'+tools+'<div class="row-controls"><button data-scroll="'+index+':-1" aria-label="Scroll left">'+icon("left")+'</button><button data-scroll="'+index+':1" aria-label="Scroll right">'+icon("right")+'</button></div></div><div class="rail" id="rail-'+index+'">'+items.map(card).join("")+'</div></section>';
+    const slug=rowSlug(name);
+    return '<section class="row" aria-label="'+esc(name)+'"><div class="row-head"><h2>'+esc(name)+'</h2>'+tools+
+      '<div class="row-controls"><button data-scroll="'+index+':-1" aria-label="Scroll left">'+icon("left")+'</button><button data-scroll="'+index+':1" aria-label="Scroll right">'+icon("right")+'</button></div></div>'+
+      (items.length?'':'<p class="row-empty">No titles in this row yet.</p>')+
+      '<div class="rail" id="rail-'+index+'">'+items.slice(0,12).map(card).join("")+
+      '<button class="view-more" data-row="'+slug+'"><span>'+icon("right")+'</span>View more</button></div></section>';
   }
   function renderHome(heroOnly=false) {
     const all=state.catalog;
     if(!all.length)return '<div class="inner-page"><p class="status">Loading catalog…</p></div>';
     const featured=all.slice(0,3), item=featured[state.hero%featured.length];
-    const logo=item.logo && /^https:\/\//.test(item.logo) ? '<img class="title-logo" src="'+esc(item.logo)+'" alt="'+esc(title(item))+'">' : "";
+    const logo=item.logo && /^https:\/\//.test(item.logo) ? '<img class="title-logo" src="'+esc(item.logo)+'" fetchpriority="low" decoding="async" alt="'+esc(title(item))+'">' : "";
     const continueItems=all.filter(x=>state.progress[key(x)] && state.progress[key(x)].progress<95);
     const holiday=all.filter(x=>/christmas|grinch|home alone|klaus|holiday|polar express|jingle|santa|nutcracker/i.test(title(x))).filter(x=>{
       if(state.decade==="Every decade")return true;
@@ -108,20 +199,20 @@ import { OPEN_ACCESS } from "./config.js";
       ["Action",all.filter(x=>x.genre?.includes("Action"))],
       ["Science Fiction",all.filter(x=>x.genre?.includes("Science Fiction"))]
     ];
-    const hero='<section class="hero"><div class="hero-bg" style="'+esc(bg(art(item)))+'"></div><div class="particle" aria-hidden="true"></div><div class="hero-content">'+(logo||'<h1>'+esc(title(item))+'</h1>')+
-      '<div class="meta"><span class="rating">★ '+esc(item.imdbRating||"—")+'</span><span>•</span><span>'+esc((item.year||"").slice(0,4))+'</span><span>•</span><span>'+esc(typeLabel(item))+'</span></div>'+
+    const hero='<section class="hero"><div class="hero-bg"><img class="hero-image" src="'+esc(art(item))+'" alt="" fetchpriority="high" decoding="async"></div><div class="particle" aria-hidden="true"></div><div class="hero-content">'+(logo||'<h1>'+esc(title(item))+'</h1>')+
+      '<div class="meta hero-meta">'+heroMeta(item)+'</div>'+
       '<p class="hero-desc">'+esc(item.description||"")+'</p><div class="actions"><button class="primary" data-play="'+esc(key(item))+'">'+icon("play")+' Play Now</button><button class="secondary" data-detail="'+esc(key(item))+'">'+icon("info")+' More Info</button></div></div>'+
-      '<div class="hero-next">'+featured.map((x,i)=>i===state.hero?"":'<button class="next-tile '+(i===state.hero?"active":"")+'" data-hero="'+i+'" style="'+esc(bg(art(x)))+'"><span>'+esc(title(x))+'</span></button>').join("")+'</div>'+
-      '<div class="genres">'+genres.slice(0,7).map(g=>'<button class="chip" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'<button class="chip" data-more-genres>+ More</button></div></section>';
+      '<div class="hero-next">'+featured.map((x,i)=>i===state.hero?"":'<button class="next-tile '+(i===state.hero?"active":"")+'" data-hero="'+i+'"><img class="next-image" data-art-src="'+esc(art(x))+'" alt="" loading="lazy" decoding="async" fetchpriority="low"><span>'+esc(title(x))+'</span></button>').join("")+'</div>'+
+      '</section>';
     return heroOnly?hero:hero+
-      '<div class="rows">'+(state.showRows?rows.map((r,i)=>row(r[0],r[1],i,r[2])).join(""):"")+'</div>';
+      '<div class="rows"><section class="row genre-row"><div class="row-head"><h2>Genres</h2><div class="genres">'+genres.slice(0,7).map(g=>'<button class="chip" data-genre="'+esc(g)+'">'+esc(g)+'</button>').join("")+'<button class="chip" data-more-genres>+ More</button></div></div></section>'+(state.showRows?rows.map((r,i)=>row(r[0],r[1],i,r[2])).join(""):"")+'</div>';
   }
   function refreshHero() {
     const current=document.querySelector(".hero");
     if(!current)return;
     const template=document.createElement("template");
     template.innerHTML=renderHome(true);
-    if(template.content.firstElementChild)current.replaceWith(template.content.firstElementChild);
+    if(template.content.firstElementChild){current.replaceWith(template.content.firstElementChild);observeArtwork();}
   }
   function renderGrid() {
     let list=state.catalog;
@@ -131,6 +222,17 @@ import { OPEN_ACCESS } from "./config.js";
     if(state.page==="search" && !state.query.trim())list=[];
     if(state.page==="search" && state.query.trim()) list=unique([...state.searchResults,...list.filter(x=>(title(x)+" "+(x.genre||[]).join(" ")).toLowerCase().includes(state.query.toLowerCase()))]);
     if(state.page==="discover") {
+      if(state.row){
+        const name=rowNames.find(n=>rowSlug(n)===state.row);
+        if(name==="Christmas")list=list.filter(x=>/christmas|grinch|home alone|klaus|holiday|polar express|jingle|santa|nutcracker/i.test(title(x)));
+        else if(name==="Sure Bets")list=list.filter(x=>Number(x.imdbRating)>=8);
+        else if(name==="Continue Watching")list=list.filter(x=>state.progress[key(x)] && state.progress[key(x)].progress<95);
+        else if(name==="Trending Movies")list=list.filter(x=>x.type==="movie");
+        else if(name==="Popular TV Shows")list=list.filter(x=>x.type==="series");
+        else if(name)list=list.filter(x=>x.genre?.includes(name));
+        if(!list.length){list=state.catalog;heading="Discover";}
+        else if(name)heading=name;
+      }
       if(state.filter!=="All")list=list.filter(x=>x.type===(state.filter==="Movies"?"movie":"series"));
       if(state.genre!=="All")list=list.filter(x=>x.genre?.includes(state.genre));
     }
@@ -170,6 +272,15 @@ import { OPEN_ACCESS } from "./config.js";
       refreshSearch();
     };
     try {
+      if(localTMDB) {
+        const results=await Promise.allSettled(["movie","series"].map(t=>getJSON(tmdbURL("search",t)+"?"+new URLSearchParams({query}))));
+        if(!current())return;
+        const found=results.flatMap(r=>r.status==="fulfilled"?r.value.results||[]:[]);
+        state.catalog=unique([...state.catalog,...found]);
+        state.searchResults=unique(found);
+        state.searchStatus=found.length?"ready":results.every(r=>r.status==="rejected")?"error":"empty";
+        update();return;
+      }
       const results=await Promise.allSettled(["movie","series"].map(t=>getJSON(api+"/catalog/"+t+"/top/search="+encodeURIComponent(query)+".json")));
       if(!current())return;
       const previews=results.flatMap(r=>r.status==="fulfilled" ? r.value.metas||[] : []).slice(0,20);
@@ -204,7 +315,8 @@ import { OPEN_ACCESS } from "./config.js";
   function render() {
     if(!state.uid)return;
     $("main").innerHTML=(state.page==="home"?renderHome():renderGrid())+
-      (OPEN_ACCESS?'<footer class="test-mode-footer"><span>TEST MODE — OPEN</span></footer>':"");
+      '<footer class="site-footer"><button data-page="discover">View All Movie Lists</button><strong>RodScreen</strong><p>Discover movies and TV shows.</p><small>RodScreen provides title information. Availability depends on your selected provider.</small>'+
+      (openAccess?'<div class="test-mode-footer"><span>TEST MODE — OPEN</span></div>':"")+'</footer>';
     observeArtwork();
     document.querySelectorAll("[data-page]").forEach(b=>{
       const active=b.dataset.page===state.page;
@@ -216,13 +328,80 @@ import { OPEN_ACCESS } from "./config.js";
       input?.addEventListener("input",()=>{
         state.query=input.value;
         state.searchResults=[];clearTimeout(searchTimer);const revision=++searchRevision;
+        router.updateSearch(state.query);
         state.searchStatus=state.query.trim().length>=2?"loading":"idle";
         if(state.searchStatus==="loading")searchTimer=setTimeout(()=>searchCatalog(state.query.trim(),revision),350);
         refreshSearch();
       });
     }
   }
-  function navigate(page) {
+  const routeType=item=>item.type==="series"?"tv":"movie";
+  let router, routeRevision=0;
+  function navigate(page) { router.go({page}); }
+  function details(id,play=false) {
+    const item=find(id);if(!item)return;
+    const saved=state.progress[id];
+    if(play){player(item,item.type==="series"?Number(saved?.season)||1:1,item.type==="series"?Number(saved?.episode)||1:1);return;}
+    const current=router.current();
+    const from=history.state?.from;
+    if(current?.page==="watch" && current.id===Number(item.moviedb_id) && from?.startsWith("#/detail/"+item.moviedb_id+"?")){
+      history.back();return;
+    }
+    router.go({page:"detail",id:Number(item.moviedb_id),type:routeType(item)},{replace:current?.page==="watch"});
+  }
+  function player(item,season=1,episode=1) {
+    if(!Number.isInteger(season)||season<1||season>999||!Number.isInteger(episode)||episode<1||episode>9999)return;
+    router.go({page:"watch",id:Number(item.moviedb_id),type:routeType(item),season,episode});
+  }
+  async function applyRoute(route,revision) {
+    if(!state.uid)return;
+    routeRevision=revision;
+    if(["home","discover","search","bookmarks","tv"].includes(route.page)){
+      state.row=route.page==="discover"?route.row||null:null;
+      if(state.row){state.filter="All";state.genre="All";}
+      if(route.page==="search" && route.query!==undefined)state.query=route.query;
+      renderPage(route.page);return;
+    }
+    // Keep the underlying page usable while a deep-linked title is fetched.
+    if(!state.catalog.length){
+      state.page="home";render();
+    }
+    closeModal();
+    openModal('<div class="modal-content" role="status">Loading title…</div>');
+    $("modal").classList.add(route.page==="watch"?"theater":"detail-overlay");
+    let item=route.type?find((route.type==="tv"?"series":"movie")+":"+route.id):
+      state.catalog.find(x=>Number(x.moviedb_id)===route.id);
+    if(!item && localTMDB){
+      const types=route.type?[route.type]:["movie","tv"];
+      for(const type of types){
+        try{
+          const data=await getJSON("/api/tmdb/detail/"+type+"/"+route.id);
+          item=data;break;
+        }catch{}
+      }
+    }
+    if(revision!==routeRevision || !state.uid)return;
+    if(!item){
+      openModal('<div class="modal-content"><h2>Title unavailable</h2><p>This title could not be loaded.</p><button class="secondary" data-route-home>Go home</button></div>');
+      return;
+    }
+    state.catalog=unique([...state.catalog,item]);
+    if(route.page==="detail")renderDetails(key(item));
+    else renderPlayer(item,route.season,route.episode);
+  }
+  function leaveRoute() {
+    const route=router.current();
+    if(route?.page==="detail" || route?.page==="watch"){
+      if(history.state?.rodScreen && history.state?.from){history.back();return;}
+      if(route.page==="watch"){
+        router.go({page:"detail",id:route.id,type:route.type},{replace:true});return;
+      }
+      router.go({page:"home"},{replace:true});return;
+    }
+    closeModal();
+  }
+  router=createRouter(applyRoute);
+  function renderPage(page) {
     state.page=page;
     clearTimeout(searchTimer);
     const revision=++searchRevision;
@@ -237,12 +416,15 @@ import { OPEN_ACCESS } from "./config.js";
     if(page==="search")$("query")?.focus();
   }
   function openModal(html) {
+    const modal=$("modal"),wasOpen=modal.open;
     stopPlayback();
     $("modal").classList.remove("theater","detail-overlay");
     $("modal-body").innerHTML=html;
     const heading=$("modal-body").querySelector("h2");
     $("modal").setAttribute("aria-label",heading?.textContent || "RodScreen");
-    if(!$("modal").open)$("modal").showModal();
+    if(!modal.open)modal.showModal();
+    else if(wasOpen && !modal.contains(document.activeElement))
+      (modal.querySelector("button:not([disabled]),a[href],input:not([disabled])")||modal).focus();
   }
   function closeModal() {
     stopPlayback();
@@ -255,7 +437,7 @@ import { OPEN_ACCESS } from "./config.js";
     return '<div class="modal-head"><h2>'+esc(name)+'</h2><button class="modal-close" data-close aria-label="Close">×</button></div>';
   }
   function find(id) { return state.catalog.find(x=>key(x)===id); }
-  async function details(id,play=false) {
+  async function renderDetails(id,play=false) {
     const item=find(id);
     if(!item)return;
     state.detail=id;
@@ -279,7 +461,12 @@ import { OPEN_ACCESS } from "./config.js";
     $("episodes").innerHTML='<p class="status">Loading episodes…</p>';
     const episodePanel=$("episodes");
     try {
-      const data=await getJSON(api+"/meta/series/"+encodeURIComponent(item.imdb_id||item.id)+".json");
+      let data;
+      if(localTMDB) {
+        const info=await titleInfo(item);
+        const seasons=await Promise.all((info.seasons||[]).map(n=>getJSON(tmdbURL("season","series",item.moviedb_id)+"/"+n)));
+        data={meta:{videos:seasons.flatMap(s=>s.videos||[])}};
+      } else data=await getJSON(api+"/meta/series/"+encodeURIComponent(item.imdb_id||item.id)+".json");
       if(state.detail!==id || $("episodes")!==episodePanel)return;
       const videos=(data.meta?.videos||[]).filter(v=>Number(v.season)>0 && Number(v.episode)>0);
       if(!videos.length)throw Error("No episodes");
@@ -304,41 +491,43 @@ import { OPEN_ACCESS } from "./config.js";
       if(play)$("start-play").click();
     }
   }
-  let activePlayback=null, playbackTimer=0, fullscreenNoticeTimer=0, helpRequested=false;
+  let activePlayback=null, playbackTimer=0, fullscreenNoticeTimer=0, helpRequested=false, disposePlayer=null;
   function stopPlayback() {
     clearTimeout(playbackTimer);
     clearTimeout(fullscreenNoticeTimer);
+    disposePlayer?.();disposePlayer=null;
     activePlayback=null;
     helpRequested=false;
   }
-  function player(item,season=1,episode=1) {
+  function renderPlayer(item,season=1,episode=1) {
     if(!/^\d+$/.test(String(item.moviedb_id)) || !Number.isInteger(season) || season<1 || season>999 || !Number.isInteger(episode) || episode<1 || episode>9999){
-      const panel=$("episodes");
-      if(panel)panel.insertAdjacentHTML("beforeend",'<p class="status" role="alert">Enter a valid season and episode number.</p>');
+      $( "episodes" )?.insertAdjacentHTML("beforeend",'<p class="status" role="alert">Enter a valid season and episode number.</p>');
       return;
     }
     const id=key(item), saved=state.progress[id];
     const start=saved && (item.type==="movie" || (saved.season===season && saved.episode===episode)) ? Math.floor(saved.timestamp||0):0;
-    const url="https://player.videasy.org/"+(item.type==="movie"?"movie/"+item.moviedb_id:"tv/"+item.moviedb_id+"/"+season+"/"+episode)+"?"+new URLSearchParams({progress:String(start),color:"AAB8FF",overlay:"true",nextEpisode:"true",episodeSelector:"true",autoplayNextEpisode:"true"});
-    stopPlayback();
-    state.detail=id;
-    openModal('<div class="theater-stage" style="'+esc(bg(art(item)))+'"><iframe src="'+esc(url)+'" title="Videasy player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'+
-      '<div class="theater-loading" role="status" style="'+esc(bg(art(item)))+'"><div class="loading-center"><span class="loading-spinner"></span><strong>Opening '+esc(title(item))+'</strong><span>Connecting to Videasy</span></div></div>'+
+    openModal('<div class="theater-stage" data-media><video controls playsinline hidden></video>'+
+      '<div class="player-status" data-player-status role="status">Finding a server…</div>'+
       '<div class="theater-top"><button class="theater-round" data-detail="'+esc(id)+'" aria-label="Back to details">'+icon("left")+'</button><div class="theater-name"><strong>'+esc(title(item))+'</strong><span>'+esc(item.type==="series"?"Season "+season+" · Episode "+episode:"Movie")+'</span></div>'+
-      '<div class="theater-tools"><button class="theater-round" data-player-help aria-label="Player help" title="Player help">'+icon("info")+'</button><button class="theater-round" data-save="'+esc(id)+'" aria-label="Toggle bookmark" aria-pressed="'+state.bookmarks.has(id)+'">'+icon("bookmark")+'</button>'+
+      '<div class="theater-tools"><button class="theater-server" data-server-toggle>Server ▾</button><button class="theater-round" data-save="'+esc(id)+'" aria-label="Toggle bookmark" aria-pressed="'+state.bookmarks.has(id)+'">'+icon("bookmark")+'</button>'+
       '<button class="theater-round" data-fullscreen aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button></div></div>'+
-      '<div class="fullscreen-notice" role="status" hidden></div>'+
-      '<div class="theater-hint" hidden><span>The video can take time to load. If it stays blank, reload or open Videasy.</span><button data-retry-player>Reload</button><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open Videasy ↗</a><button data-dismiss-hint aria-label="Dismiss help">×</button></div></div>');
-    $("modal").setAttribute("aria-label",title(item)+" player");
-    const frame=document.querySelector(".theater-stage iframe");
-    const cover=document.querySelector(".theater-loading");
-    frame.addEventListener("load",()=>cover?.remove(),{once:true});
-    activePlayback={item,season,episode};
-    $("modal").classList.add("theater");
-    playbackTimer=setTimeout(()=>{
-      if(!activePlayback)return;
-      cover?.remove();
-    },8000);
+      '<div class="server-menu" data-server-menu hidden><strong>Server</strong><div data-server-list></div></div></div>');
+    state.detail=id;activePlayback={item,season,episode};
+    $( "modal" ).classList.add("theater");
+    $( "modal" ).setAttribute("aria-label",title(item)+" player");
+    const stage=document.querySelector(".theater-stage");
+    const session=activePlayback;
+    import("./player.js").then(({attachPlayer})=>{
+      if(activePlayback!==session || !stage.isConnected)return;
+      disposePlayer=attachPlayer(stage,{tmdbId:Number(item.moviedb_id),mediaType:item.type==="series"?"tv":"movie",season,episode},{
+        start,onProgress:progress=>{
+          if(activePlayback!==session || !state.uid)return;
+          state.progress[id]={...progress,season,episode};persist();
+        }
+      });
+    }).catch(()=>{
+      if(activePlayback===session)stage.querySelector("[data-player-status]").textContent="Player could not load. Return to details and retry.";
+    });
   }
   function fullscreenElement() {
     return document.fullscreenElement || document.webkitFullscreenElement;
@@ -395,13 +584,13 @@ import { OPEN_ACCESS } from "./config.js";
     }
     extra.innerHTML='<p class="status">Loading title information…</p>';
     let meta=item;
-    try{const response=await getJSON(api+"/meta/"+item.type+"/"+encodeURIComponent(item.imdb_id||item.id)+".json");meta={...item,...response.meta};}catch{}
+    try{meta={...item,...await titleInfo(item)};}catch{}
     if(state.detail!==id || $("detail-extra")!==extra || extra.hidden || !document.querySelector('[data-info-tab="'+index+'"]')?.classList.contains("selected"))return;
     if(index===1){
       const cast=Array.isArray(meta.cast)?meta.cast:[];
       extra.innerHTML=cast.length?'<div class="cast-list">'+cast.map(c=>'<span>'+esc(c)+'</span>').join("")+'</div>':'<p class="status">Cast information unavailable.</p>';
     }else{
-      const fields=[["Type",typeLabel(item)],["Year",meta.year],["Runtime",meta.runtime],["Genres",(meta.genre||[]).join(", ")],["Director",Array.isArray(meta.director)?meta.director.join(", "):meta.director],["IMDb rating",meta.imdbRating]];
+      const fields=[["Type",typeLabel(item)],["Year",meta.year],["Runtime",meta.runtime],["Genres",(meta.genre||[]).join(", ")],["Director",Array.isArray(meta.director)?meta.director.join(", "):meta.director],[meta.ratingSource?meta.ratingSource+" rating":"IMDb rating",meta.imdbRating]];
       extra.innerHTML='<dl class="title-facts">'+fields.filter(f=>f[1]).map(f=>'<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>').join("")+'</dl>';
     }
   }
@@ -469,7 +658,7 @@ import { OPEN_ACCESS } from "./config.js";
     const uid=state.uid;
     const payload={bookmarks:[...state.bookmarks],progress:state.progress,items:state.catalog.filter(x=>state.bookmarks.has(key(x))||state.progress[key(x)]),savedAt:Date.now()};
     const value=JSON.stringify(payload);
-    if(OPEN_ACCESS){
+    if(openAccess){
       try{localStorage.setItem("rod-screen:"+uid,value);showSyncStatus("");}
       catch{showSyncStatus("This device could not save your changes.");}
       return;
@@ -509,6 +698,7 @@ import { OPEN_ACCESS } from "./config.js";
     if(!b)return;
     const d=b.dataset;
     if(b.matches("a.brand")){event.preventDefault();navigate("home");}
+    else if(d.row)router.go({page:"discover",row:d.row});
     else if(d.page)navigate(d.page);
     else if(d.infoTab!==undefined)infoTab(Number(d.infoTab));
     else if(d.retryPlayer!==undefined && activePlayback){const p=activePlayback;player(p.item,p.season,p.episode);}
@@ -518,7 +708,8 @@ import { OPEN_ACCESS } from "./config.js";
     }
     else if(d.dismissHint!==undefined){helpRequested=false;document.querySelector(".theater-hint")?.setAttribute("hidden","");}
     else if(d.fullscreen!==undefined)togglePlayerFullscreen();
-    else if(d.close!==undefined)closeModal();
+    else if(d.close!==undefined)leaveRoute();
+    else if(d.routeHome!==undefined)router.go({page:"home"},{replace:true});
     else if(d.detail)details(d.detail);
     else if(d.play)details(d.play,true);
     else if(d.hero!==undefined){
@@ -565,13 +756,41 @@ import { OPEN_ACCESS } from "./config.js";
       try{localStorage.setItem("rod-screen:"+uid,JSON.stringify(remote));}catch{}
       closeModal();showSyncStatus("");render();
     }
-    else if(b.id==="settings-signout")state.backend.authSdk.signOut(state.backend.auth).then(closeModal);
+    else if(b.id==="settings-signout"){
+      if(workerMode)awaitSessionLogout();
+      else if(state.backend)state.backend.authSdk.signOut(state.backend.auth).then(closeModal);
+      else closeModal();
+    }
   });
   document.addEventListener("change",event=>{
     if(event.target.id==="rows-toggle"){state.showRows=event.target.checked;try{localStorage.setItem("rod-screen:rows",String(state.showRows));}catch{}render();}
   });
+  document.addEventListener("error",event=>{
+    const img=event.target;
+    if(!(img instanceof HTMLImageElement) || !img.matches(".title-logo,.detail-logo"))return;
+    const heading=document.createElement(img.matches(".title-logo")?"h1":"h2");
+    heading.textContent=img.alt;img.replaceWith(heading);
+  },true);
+  async function awaitSessionLogout(){
+    try{await fetch("/api/session",{method:"DELETE"});}catch{}
+    if(state.backend)await state.backend.authSdk.signOut(state.backend.auth);
+    closeModal();
+  }
   document.addEventListener("keydown",event=>{
+    const modal=$("modal");
+    if(event.key==="Tab" && modal.open){
+      const focusable=[...modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),video[controls],iframe,[tabindex]:not([tabindex="-1"])')]
+        .filter(el=>el.getClientRects().length && !el.closest("[hidden]"));
+      if(!focusable.length){event.preventDefault();modal.focus();return;}
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey && (document.activeElement===first || !modal.contains(document.activeElement))){event.preventDefault();last.focus();}
+      else if(!event.shiftKey && (document.activeElement===last || !modal.contains(document.activeElement))){event.preventDefault();first.focus();}
+    }
     if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="k"&&state.uid){event.preventDefault();navigate("search");}
+  });
+  $("modal").addEventListener("cancel",event=>{
+    const route=router.current();
+    if(route && ["detail","watch"].includes(route.page)){event.preventDefault();leaveRoute();}
   });
   $("modal").addEventListener("close",()=>{if($("modal").open)return;stopPlayback();$("modal").classList.remove("theater","detail-overlay");$("modal-body").replaceChildren();state.detail=null;});
   $("signin").onclick=async()=>{
@@ -590,10 +809,20 @@ import { OPEN_ACCESS } from "./config.js";
     $("app").hidden=true;$("gate").hidden=false;
     closeModal();
     if(!ready){$("gate-status").textContent="Connecting to Rod Space…";return;}
-    if(!user){$("account").textContent="Rod Space account";$("account").onclick=openAccount;$("gate-status").textContent="Use the account you already use on Rod Space.";return;}
+    if(!user){
+      $("account").textContent=workerMode?"Use another Google account":"Rod Space account";
+      $("account").onclick=workerMode?()=>$("signin").click():openAccount;
+      $("gate-status").textContent=workerMode?"Sign in with an approved account to continue.":"Use the account you already use on Rod Space.";
+      return;
+    }
     try {
       const backend=state.backend;
       const {db,dbSdk}=backend;
+      if(workerMode){
+        const token=await user.getIdToken();
+        const response=await fetch("/api/session",{method:"POST",headers:{Authorization:"Bearer "+token}});
+        if(!response.ok)throw {code:response.status===403?"permission-denied":"worker-unavailable"};
+      }
       await dbSdk.getDocFromServer(dbSdk.doc(db,"cinemaAccess","gate"));
       const uid=user.uid;
       if(backend.auth.currentUser?.uid!==uid)return;
@@ -627,6 +856,7 @@ import { OPEN_ACCESS } from "./config.js";
       else if(syncConflict)showSyncStatus("Cloud and device saves differ. Choose which to keep.");
       else if(pendingSave)syncSave();
       if(!state.catalogLoaded){state.catalogLoaded=true;loadCatalog();}else render();
+      router.start();
     }catch(error) {
       if(error?.code==="permission-denied"){
         $("gate-status").textContent="This Rod Space account does not have RodScreen access.";
@@ -677,7 +907,8 @@ import { OPEN_ACCESS } from "./config.js";
     $("app").hidden=false;
     state.catalogLoaded=true;
     loadCatalog();
+    router.start();
   }
-  if(OPEN_ACCESS)bootOpenAccess();
-  else connect();
+  if(openAccess)bootOpenAccess();
+  else {$("gate").hidden=false;connect();}
 })();

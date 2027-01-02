@@ -1,6 +1,7 @@
 'use strict';
 // Local RodScreen server. Run with node server.cjs.
 const http = require('node:http');
+const {handleTMDB}=require('./tmdb.cjs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -16,7 +17,7 @@ const TTL = 600000, MAX_SEGMENT = 12 * 1024 * 1024, CACHE_LIMIT = 32 * 1024 * 10
 let segmentBytes=0;
 const headers = { 'User-Agent': 'Mozilla/5.0', Referer: origin + '/', Origin: origin };
 const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
-  '.css':'text/css; charset=utf-8', '.json':'application/json' };
+  '.css':'text/css; charset=utf-8', '.json':'application/json', '.woff2':'font/woff2' };
 
 function send(res, status, body, type='application/json') {
   res.writeHead(status, {'Content-Type':type, 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'});
@@ -155,6 +156,24 @@ function createServer() {
     try{
       const u=new URL(req.url,'http://127.0.0.1');
       if(req.method!=='GET')return send(res,405,{error:'method_not_allowed'});
+      if(u.pathname==='/api/iframe-probe'){
+        const provider=u.searchParams.get('provider');
+        const origins={vidlink:'https://vidlink.pro',vidfast:'https://player.vidfast.vc',
+          '111movies':'https://111movies.com',videasy:'https://player.videasy.org'};
+        if(!Object.hasOwn(origins,provider))return send(res,400,{error:'unknown_provider'});
+        let ctx;try{ctx=context(u.searchParams);}catch{return send(res,400,{error:'invalid_context'});}
+        const suffix=ctx.mediaType==='movie'?'movie/'+ctx.tmdbId:'tv/'+ctx.tmdbId+'/'+ctx.season+'/'+ctx.episode;
+        try{
+          const target=await publicURL(origins[provider]+'/'+suffix);
+          const response=await fetch(target,{method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(3500)});
+          const available=response.ok && !response.headers.get('x-frame-options')?.toLowerCase().includes('deny');
+          return send(res,200,{available,upstreamStatus:response.status});
+        }catch{return send(res,200,{available:false});}
+      }
+      if(u.pathname.startsWith('/api/tmdb/')){
+        try{const result=await handleTMDB(u);return send(res,result.status,result.body);}
+        catch(e){return send(res,e.message==='tmdb_not_configured'?503:502,{error:'tmdb_unavailable'});}
+      }
       if(u.pathname==='/api/resolve'){
         const provider=u.searchParams.get('provider') || 'vixsrc';
         try{return send(res,200,await resolve(context(u.searchParams),provider));}

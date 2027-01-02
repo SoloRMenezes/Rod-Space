@@ -32,3 +32,76 @@
 
 .test-mode-footer{padding:18px var(--pad) 24px;color:var(--muted);font-size:11px;letter-spacing:.06em}
 .test-mode-footer span{display:inline-block;border:1px solid #ffffff26;border-radius:20px;padding:4px 9px}
+
+/* Section 4. Values come from the named Catflix tokens in tokens.css. */
+:root{--pad:clamp(16px,2.85vw,56px);--poster-width:clamp(128px,12.4vw,210px)}
+body{font-family:var(--cf-font-family);font-size:var(--cf-body-size);line-height:var(--cf-body-line-height)}
+#app:not([hidden]){display:block;height:100dvh}
+#main{height:100%;overflow:auto}
+.topbar{left:50%;right:auto;transform:translateX(-50%);width:min(1180px,calc(100% - 2 * var(--pad)));background:rgba(38,42,55,.88);border:var(--cf-nav-border);border-radius:var(--cf-nav-radius)}
+.hero{min-height:clamp(470px,74.75vh,800px);padding-bottom:30px}
+.hero:before{background:var(--cf-hero-scrim),linear-gradient(0deg,var(--bg) 0%,transparent 28%)}
+.hero-content{padding-bottom:65px}
+.hero-meta{font-weight:600;color:#fff}
+.hero .primary,.hero .secondary{border:0;border-radius:var(--cf-pill-radius);height:var(--cf-pill-height);font-size:var(--cf-pill-font-size);font-weight:var(--cf-pill-font-weight);gap:8.1984px}
+.hero .primary{background:var(--cf-play-bg);color:#000;padding:var(--cf-play-padding)}
+.hero .secondary{background:var(--cf-info-bg);color:#fff;padding:var(--cf-info-padding)}
+.row-head h2{font-size:var(--cf-heading-size);font-weight:var(--cf-heading-weight);line-height:var(--cf-heading-line-height);letter-spacing:-.025em}
+.row-head{flex-wrap:nowrap;gap:12px}
+.row-head .genres,.row-head .filters{display:flex;align-items:center;gap:4px;overflow:auto;scrollbar-width:none;min-width:0}
+.row-head .genres{margin:0}
+.chip,.row-head .chip{border:0;border-radius:var(--cf-chip-radius);padding:var(--cf-chip-padding);font-size:var(--cf-chip-font-size);font-weight:var(--cf-chip-font-weight);background:var(--cf-chip-bg-active);color:#fff}
+.row-head .filters{border:var(--cf-nav-border);border-radius:var(--cf-chip-radius);padding:3px}
+.row-head .filters .chip{background:transparent;padding:var(--cf-chip-padding)}
+.row-head .filters .chip.active{background:var(--cf-chip-bg-active)}
+.rail{gap:16px;align-items:stretch}
+.card-wrap{flex:0 0 var(--poster-width);min-width:0}
+.card{display:block;width:100%;border-radius:0;overflow:visible}
+.card-art{position:relative;display:block;width:100%;aspect-ratio:2 / 3;border-radius:var(--cf-poster-radius);background:rgba(255,255,255,.05);overflow:hidden}
+.poster-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff55}
+.card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-image.failed{display:none}
+.card:hover .card-art,.card:focus-visible .card-art{filter:brightness(1.15)}
+.card-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;font-weight:600;font-size:15px;line-height:1.35;margin:7px 0 0}
+.card-meta{font-size:13px;line-height:1.4;margin:2px 0 0;color:rgba(255,255,255,.65)}
+.view-more{flex:0 0 var(--poster-width);min-height:100px;display:grid;align-content:center;justify-items:center;gap:8px;align-self:stretch;border:var(--cf-nav-border);border-radius:var(--cf-poster-radius);background:rgba(255,255,255,.05);font-weight:600}
+.view-more span{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--cf-nav-radius);background:var(--cf-chip-bg-active)}
+.row-empty{margin:0 0 8px;color:var(--muted);font-size:14px}
+.genre-row .row-head{margin-bottom:20px}
+.dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:var(--cf-nav-padding);gap:4px;border:var(--cf-nav-border);border-radius:var(--cf-nav-radius);background:rgba(32,38,46,.94);max-width:calc(100% - 16px)}
+.dock button{height:var(--cf-nav-item-height);padding:var(--cf-nav-item-padding);border-radius:var(--cf-nav-radius);font-size:var(--cf-nav-font-size);font-weight:var(--cf-nav-font-weight);color:var(--cf-nav-inactive-text)}
+.dock button.active{color:var(--cf-nav-active-text);background:var(--cf-chip-bg-active)}
+.site-footer{padding:32px var(--pad) calc(92px + env(safe-area-inset-bottom));display:grid;justify-items:start;gap:7px;color:var(--muted);font-size:14px}
+.site-footer button{background:transparent;color:#fff;text-decoration:underline;padding:4px 0}
+.site-footer strong{font-size:22px;color:#fff}
+.site-footer p,.site-footer .test-mode-footer{margin:0;padding:0}
+.rows,.inner-page{padding-bottom:20px}
+@media(max-width:700px){
+ .topbar{width:calc(100% - 16px)}
+ .hero{min-height:500px;padding-bottom:22px}
+ .hero-content{padding-bottom:35px}
+ .row-head{flex-wrap:wrap}
+ .row-head .filters,.row-head .genres{max-width:100%}
+ .dock{width:calc(100% - 16px);justify-content:space-around}
+ .dock button{height:auto;min-height:44px;padding:4px 8px;gap:1px;font-size:11px}
+ .chip,.row-head .chip{min-height:44px}
+ .grid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Keep genre chips beside their heading. Remove the old decorative dot grid. */
+.row-head .genres{position:static;left:auto;right:auto;bottom:auto}
+.particle{display:none}
+/* Unreleased cards use the poster radius and chip background tokens. */
+.unreleased .card-art{outline:var(--cf-nav-border);outline-offset:-1px}
+.unreleased .card-meta{color:#fff}
+/* Only the featured backdrop is requested at high priority. */
+.hero-image,.next-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-image{object-position:center 35%}
+.next-tile>span{position:relative;z-index:1}
+.next-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000b);pointer-events:none}
+/* Offscreen shelves do not need layout or painting during startup. */
+.rows .row:not(.genre-row){content-visibility:auto;contain-intrinsic-size:auto 350px}
+/* Keyboard focus remains visible over artwork and at narrow widths. */
+.search-bar{min-width:44px;min-height:44px}
+.search-bar span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:700px){.topbar .search-bar{height:44px}}
