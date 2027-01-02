@@ -26,8 +26,9 @@ import { createRouter } from "./router.js";
   const key = item => item.type+":"+item.moviedb_id;
   const title = item => item.name || "Untitled";
   const art = item => /^https:\/\//.test(item.background||"") ? item.background : (/^https:\/\//.test(item.poster||"") ? item.poster : "");
+  const posterArt = item => /^https:\/\//.test(item.poster||"") ? item.poster : "";
   const bg = url => url ? 'background-image:url('+JSON.stringify(url)+')' : "";
-  const typeLabel = item => item.type==="series" ? "TV show" : "Movie";
+  const typeLabel = item => item.type==="series" ? "Series" : "Movie";
   const unique = items => {
     const found=new Map();
     for(const item of items)if(item && item.moviedb_id && ["movie","series"].includes(item.type) && !found.has(key(item)))found.set(key(item),item);
@@ -165,8 +166,8 @@ import { createRouter } from "./router.js";
   }
   function card(item) {
     const id=key(item),saved=state.bookmarks.has(id);
-    const version=JSON.stringify([title(item),cardMeta(item),art(item),saved]);
-    return '<div class="card-wrap'+(releaseYear(item)?' unreleased':'')+'" data-card-key="'+esc(id)+'" data-card-version="'+esc(version)+'"><button class="card" aria-label="'+esc(title(item)+", "+cardMeta(item))+'" data-detail="'+esc(id)+'"><span class="card-art"><span class="poster-placeholder" aria-hidden="true">'+icon("play")+'</span>'+(art(item)?'<img class="card-image" data-art-src="'+esc(art(item))+'" alt="" loading="lazy" decoding="async" fetchpriority="low">':"")+'</span><span class="card-title">'+esc(title(item))+'</span><span class="card-meta">'+esc(cardMeta(item))+'</span></button><button class="save-btn '+(saved?"saved":"")+'" data-save="'+esc(id)+'" aria-label="'+(saved?"Remove bookmark":"Bookmark")+'">'+icon("bookmark")+'</button></div>';
+    const version=JSON.stringify([title(item),cardMeta(item),posterArt(item),saved]);
+    return '<div class="card-wrap'+(releaseYear(item)?' unreleased':'')+'" data-card-key="'+esc(id)+'" data-card-version="'+esc(version)+'"><button class="card" aria-label="'+esc(title(item)+", "+cardMeta(item))+'" data-detail="'+esc(id)+'"><span class="card-art"><span class="poster-placeholder" aria-hidden="true">'+icon("play")+'<span>Poster unavailable</span>'+'</span>'+(posterArt(item)?'<img class="card-image" data-art-src="'+esc(posterArt(item))+'" alt="" loading="lazy" decoding="async" fetchpriority="low">':"")+'</span><span class="card-title">'+esc(title(item))+'</span><span class="card-meta">'+esc(cardMeta(item))+'</span></button><button class="save-btn '+(saved?"saved":"")+'" data-save="'+esc(id)+'" aria-label="'+(saved?"Remove bookmark":"Bookmark")+'">'+icon("bookmark")+'</button></div>';
   }
   function row(name,items,index,tools="") {
     const slug=rowSlug(name);
@@ -240,7 +241,7 @@ import { createRouter } from "./router.js";
     const status=state.page==="search" && state.searchStatus==="loading"?'<p class="status" role="status">Searching…</p>':state.page==="search" && state.searchStatus==="error"?'<p class="status" role="status">Online search unavailable. Check your connection and try again.</p>':state.page==="search" && state.searchStatus==="partial"?'<p class="status" role="status">Some online results could not be loaded. Try again to see more.</p>':"";
     const empty=!list.length && !(state.page==="search" && ["loading","error","partial"].includes(state.searchStatus))?'<p class="empty">'+(state.page==="bookmarks"?"No bookmarks yet.":state.page==="search" && !state.query.trim()?"Start typing to search movies and TV shows.":"No titles found.")+'</p>':"";
     return '<section class="inner-page"><h1 class="page-title">'+heading+'</h1>'+
-      (state.page==="search"?'<label class="search-label" for="query">Search movies and TV shows</label><input id="query" class="field" placeholder="Search movies and TV shows" value="'+esc(state.query)+'" autocomplete="off">':"")+filters+
+      filters+
       '<div class="search-feedback">'+status+empty+'</div><div class="grid-cards">'+list.map(card).join("")+'</div></section>';
   }
   function refreshSearch() {
@@ -323,17 +324,7 @@ import { createRouter } from "./router.js";
       b.classList.toggle("active",active);
       if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
     });
-    if(state.page==="search") {
-      const input=$("query");
-      input?.addEventListener("input",()=>{
-        state.query=input.value;
-        state.searchResults=[];clearTimeout(searchTimer);const revision=++searchRevision;
-        router.updateSearch(state.query);
-        state.searchStatus=state.query.trim().length>=2?"loading":"idle";
-        if(state.searchStatus==="loading")searchTimer=setTimeout(()=>searchCatalog(state.query.trim(),revision),350);
-        refreshSearch();
-      });
-    }
+    if(document.activeElement!==$("query"))$("query").value=state.page==="search"?state.query:"";
   }
   const routeType=item=>item.type==="series"?"tv":"movie";
   let router, routeRevision=0;
@@ -443,7 +434,7 @@ import { createRouter } from "./router.js";
     state.detail=id;
     const logo=item.logo && /^https:\/\//.test(item.logo) ? '<img class="detail-logo" src="'+esc(item.logo)+'" alt="'+esc(title(item))+'">' : '<h2>'+esc(title(item))+'</h2>';
     openModal('<div class="detail-hero" style="'+esc(bg(art(item)))+'"><button class="modal-close" data-close aria-label="Close">×</button><div class="detail-hero-content">'+logo+
-      '<div class="meta"><span class="rating">★ '+esc(item.imdbRating||"—")+'</span><span>•</span><span>'+esc((item.year||"").slice(0,4))+'</span><span>•</span><span>'+esc(typeLabel(item))+'</span></div>'+
+      '<div class="meta"><span class="rating">'+esc(item.imdbRating||"—")+'</span><span>•</span><span>'+esc((item.year||"").slice(0,4))+'</span><span>•</span><span>'+esc(typeLabel(item))+'</span></div>'+
       '<div class="detail-genres">'+(item.genre||[]).slice(0,4).map(g=>'<span>'+esc(g)+'</span>').join("")+'</div><p>'+esc(item.description||"")+'</p><div id="detail-actions" class="actions"></div></div></div>'+
       '<div class="detail-lower"><nav class="detail-tabs" aria-label="Title information">'+["Overview","Cast","More like this","Details"].map((t,i)=>'<button data-info-tab="'+i+'" class="'+(i===0?"selected":"")+'" aria-pressed="'+(i===0)+'">'+t+'</button>').join("")+'</nav>'+
       '<div id="episodes"></div><div id="detail-extra" hidden></div></div>');
@@ -517,7 +508,7 @@ import { createRouter } from "./router.js";
     $( "modal" ).setAttribute("aria-label",title(item)+" player");
     const stage=document.querySelector(".theater-stage");
     const session=activePlayback;
-    import("./player.js").then(({attachPlayer})=>{
+    import("./player.js?v=2").then(({attachPlayer})=>{
       if(activePlayback!==session || !stage.isConnected)return;
       disposePlayer=attachPlayer(stage,{tmdbId:Number(item.moviedb_id),mediaType:item.type==="series"?"tv":"movie",season,episode},{
         start,onProgress:progress=>{
@@ -676,23 +667,23 @@ import { createRouter } from "./router.js";
     if(!syncConflict){syncSave();return;}
     openModal(modalHead("Choose a save")+'<div class="modal-content"><p>Your device and cloud have different saved bookmarks and watch progress. Choose the version to keep.</p><div class="actions"><button id="sync-use-local" class="secondary">Keep device save</button><button id="sync-use-cloud" class="secondary">Use cloud save</button></div></div>');
   });
-  window.addEventListener("message",event=>{
-    if(event.origin!=="https://player.videasy.org" || !state.uid || !state.detail || !activePlayback)return;
-    if(event.source!==document.querySelector(".theater-stage iframe")?.contentWindow)return;
-    try {
-      const p=typeof event.data==="string"?JSON.parse(event.data):event.data, item=find(state.detail);
-      if(!p || typeof p!=="object" || !item || String(p.id)!==String(item.moviedb_id) ||
-        (p.type && p.type!==(item.type==="series"?"tv":"movie")) ||
-        !Number.isFinite(p.timestamp) || p.timestamp<0 || p.timestamp>604800 ||
-        !Number.isFinite(p.progress) || p.progress<0 || p.progress>100)return;
-      if(item.type==="series" && (!Number.isInteger(Number(p.season)) || Number(p.season)<1 || Number(p.season)>999 ||
-        !Number.isInteger(Number(p.episode)) || Number(p.episode)<1 || Number(p.episode)>9999))return;
-      clearTimeout(playbackTimer);
-      if(!helpRequested)document.querySelector(".theater-hint")?.setAttribute("hidden","");
-      state.progress[key(item)]={timestamp:Math.max(0,p.timestamp),progress:Math.min(100,Math.max(0,p.progress)),season:Number(p.season)||1,episode:Number(p.episode)||1};
-      persist();
-    }catch{}
+
+  $("query").addEventListener("input",()=>{
+    const query=$("query").value.slice(0,200);
+    state.query=query;
+    if(state.page!=="search"){
+      router.go({page:"search",query});
+      return;
+    }
+    state.searchResults=[];clearTimeout(searchTimer);const revision=++searchRevision;
+    router.updateSearch(query);
+    state.searchStatus=query.trim().length>=2?"loading":"idle";
+    if(state.searchStatus==="loading")searchTimer=setTimeout(()=>searchCatalog(query.trim(),revision),350);
+    refreshSearch();
   });
+  document.addEventListener("keydown",e=>{if(e.key==="Tab")document.documentElement.classList.add("keyboard-nav");},true);
+  document.addEventListener("pointerdown",()=>document.documentElement.classList.remove("keyboard-nav"),true);
+  $("main").addEventListener("scroll",()=>$("app").classList.toggle("scrolled",$("main").scrollTop>8),{passive:true});
   document.addEventListener("click",event=>{
     const b=event.target.closest("button,a.brand");
     if(!b)return;
@@ -737,7 +728,6 @@ import { createRouter } from "./router.js";
       });
       if(state.page==="bookmarks")render();
     }
-    else if(b.id==="search-open")navigate("search");
     else if((b.id==="random" || b.id==="settings-random") && state.catalog.length)details(key(state.catalog[Math.floor(Math.random()*state.catalog.length)]));
     else if(b.id==="layout" || b.id==="settings-layout")openModal(modalHead("Home layout")+'<div class="modal-content"><label class="setting-row">Show catalog rows <input id="rows-toggle" type="checkbox" '+(state.showRows?"checked":"")+'></label></div>');
     else if(b.id==="notifications")openModal(modalHead("New releases")+'<div class="modal-content">'+state.catalog.filter(x=>Number((x.year||"").slice(0,4))>=new Date().getFullYear()).slice(0,8).map(x=>'<p><button class="secondary" data-detail="'+esc(key(x))+'">'+esc(title(x))+'</button></p>').join("")+'</div>');
@@ -786,7 +776,7 @@ import { createRouter } from "./router.js";
       if(event.shiftKey && (document.activeElement===first || !modal.contains(document.activeElement))){event.preventDefault();last.focus();}
       else if(!event.shiftKey && (document.activeElement===last || !modal.contains(document.activeElement))){event.preventDefault();first.focus();}
     }
-    if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="k"&&state.uid){event.preventDefault();navigate("search");}
+    if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="k"&&state.uid){event.preventDefault();navigate("search");$("query").focus();}
   });
   $("modal").addEventListener("cancel",event=>{
     const route=router.current();
