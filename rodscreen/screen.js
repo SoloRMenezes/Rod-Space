@@ -1,5 +1,8 @@
 import { OPEN_ACCESS } from "./config.js";
 import { createRouter } from "./router.js";
+if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname))){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});
+}
 (function screenApp() {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -26,6 +29,31 @@ import { createRouter } from "./router.js";
   const key = item => item.type+":"+item.moviedb_id;
   const title = item => item.name || "Untitled";
   const art = item => /^https:\/\//.test(item.background||"") ? item.background : (/^https:\/\//.test(item.poster||"") ? item.poster : "");
+  function backdropURL(item){
+    const raw=art(item);if(!raw)return "";
+    // These WebP files are cached outputs of the same 1280px, q74 resizer.
+    const cached=[
+      ['fAccm71iLrz8MTZ5ite2hgWV7I4','dune'],
+      ['8sNiAPPYU14PUepFNeSNGUTiHW','interstellar'],
+      ['24Ov8wnusgnzXwjV1eDm0Lzo5da','dune2'],
+      ['bFrAd2tAgmuS81EOSrNobqZ0eks','matrix']
+    ].find(([key])=>raw.includes(key));
+    if(cached)return new URL('./artwork/'+cached[1]+'.webp',import.meta.url).href;
+    if(!navigator.onLine)return "";
+    try{
+      const url=new URL(raw);
+      if(url.hostname==='wsrv.nl'){
+        url.searchParams.set('w','1280');url.searchParams.set('output','webp');url.searchParams.set('q','74');return url.href;
+      }
+      return 'https://wsrv.nl/?'+new URLSearchParams({url:raw,w:'1280',output:'webp',q:'74'});
+    }catch{return '';}
+  }
+  function preloadBackdrop(item){
+    const href=backdropURL(item);if(!href)return;
+    let link=document.querySelector('link[data-detail-preload]');
+    if(!link){link=document.createElement('link');link.rel='preload';link.as='image';link.dataset.detailPreload='';document.head.append(link);}
+    link.fetchPriority='high';link.href=href;
+  }
   const posterArt = item => /^https:\/\//.test(item.poster||"") ? item.poster : "";
   const bg = url => url ? 'background-image:url('+JSON.stringify(url)+')' : "";
   const typeLabel = item => item.type==="series" ? "Series" : "Movie";
@@ -64,6 +92,9 @@ import { createRouter } from "./router.js";
   let artworkObserver=null;
   function loadArtwork(img) {
     if(img.hasAttribute("src") || !img.dataset.artSrc)return;
+    if(!navigator.onLine && /^https?:/.test(img.dataset.artSrc)){
+      img.classList.add("failed");img.removeAttribute("data-art-src");return;
+    }
     img.onload=()=>{
       const reveal=()=>img.classList.add("ready");
       if(img.decode)img.decode().then(reveal,reveal);
@@ -98,7 +129,7 @@ import { createRouter } from "./router.js";
     } catch {}
     await afterPaint();
     const [full,...results]=await Promise.allSettled([getJSON("./catalog.json"),
-      ...["movie","series"].map(type=>getJSON(localTMDB
+      ...(navigator.onLine?["movie","series"]:[]).map(type=>getJSON(localTMDB
       ? tmdbURL("popular",type) : api+"/catalog/"+type+"/top.json"))]);
     if(full.status==="fulfilled")state.catalog=unique([...state.catalog.slice(0,4),...full.value,...state.catalog]);
     const fresh=results.flatMap(r=>r.status==="fulfilled" ? (r.value.results||r.value.metas||[]) : []);
@@ -181,7 +212,7 @@ import { createRouter } from "./router.js";
     const all=state.catalog;
     if(!all.length)return '<div class="inner-page"><p class="status">Loading catalog…</p></div>';
     const featured=all.slice(0,3), item=featured[state.hero%featured.length];
-    const logo=item.logo && /^https:\/\//.test(item.logo) ? '<img class="title-logo" src="'+esc(item.logo)+'" fetchpriority="low" decoding="async" alt="'+esc(title(item))+'">' : "";
+    const logo=navigator.onLine && item.logo && /^https:\/\//.test(item.logo) ? '<img class="title-logo" src="'+esc(item.logo)+'" fetchpriority="low" decoding="async" alt="'+esc(title(item))+'">' : "";
     const continueItems=all.filter(x=>state.progress[key(x)] && state.progress[key(x)].progress<95);
     const holiday=all.filter(x=>/christmas|grinch|home alone|klaus|holiday|polar express|jingle|santa|nutcracker/i.test(title(x))).filter(x=>{
       if(state.decade==="Every decade")return true;
@@ -200,7 +231,7 @@ import { createRouter } from "./router.js";
       ["Action",all.filter(x=>x.genre?.includes("Action"))],
       ["Science Fiction",all.filter(x=>x.genre?.includes("Science Fiction"))]
     ];
-    const hero='<section class="hero"><div class="hero-bg"><img class="hero-image" src="'+esc(art(item))+'" alt="" fetchpriority="high" decoding="async"></div><div class="particle" aria-hidden="true"></div><div class="hero-content">'+(logo||'<h1>'+esc(title(item))+'</h1>')+
+    const hero='<section class="hero"><div class="hero-bg"><img class="hero-image" src="'+esc(backdropURL(item))+'" alt="" fetchpriority="high" decoding="async"></div><div class="particle" aria-hidden="true"></div><div class="hero-content">'+(logo||'<h1>'+esc(title(item))+'</h1>')+
       '<div class="meta hero-meta">'+heroMeta(item)+'</div>'+
       '<p class="hero-desc">'+esc(item.description||"")+'</p><div class="actions"><button class="primary" data-play="'+esc(key(item))+'">'+icon("play")+' Play Now</button><button class="secondary" data-detail="'+esc(key(item))+'">'+icon("info")+' More Info</button></div></div>'+
       '<div class="hero-next">'+featured.map((x,i)=>i===state.hero?"":'<button class="next-tile '+(i===state.hero?"active":"")+'" data-hero="'+i+'"><img class="next-image" data-art-src="'+esc(art(x))+'" alt="" loading="lazy" decoding="async" fetchpriority="low"><span>'+esc(title(x))+'</span></button>').join("")+'</div>'+
@@ -314,7 +345,7 @@ import { createRouter } from "./router.js";
     }
   }
   function render() {
-    if(!state.uid)return;
+    if(!state.uid || state.page==="detail" || state.page==="watch")return;
     $("main").innerHTML=(state.page==="home"?renderHome():renderGrid())+
       '<footer class="site-footer"><button data-page="discover">View All Movie Lists</button><strong>RodScreen</strong><p>Discover movies and TV shows.</p><small>RodScreen provides title information. Availability depends on your selected provider.</small>'+
       (openAccess?'<div class="test-mode-footer"><span>TEST MODE — OPEN</span></div>':"")+'</footer>';
@@ -354,8 +385,8 @@ import { createRouter } from "./router.js";
       renderPage(route.page);return;
     }
     // Keep the underlying page usable while a deep-linked title is fetched.
-    if(!state.catalog.length){
-      state.page="home";render();
+    if(!$( "main" ).childElementCount){
+      state.page=route.page;
     }
     closeModal();
     openModal('<div class="modal-content" role="status">Loading title…</div>');
@@ -372,6 +403,10 @@ import { createRouter } from "./router.js";
       }
     }
     if(revision!==routeRevision || !state.uid)return;
+    if(!item && route.page==="watch"){
+      const unavailable={moviedb_id:route.id,type:route.type==="tv"?"series":"movie",name:"Title unavailable",invalid:true};
+      renderPlayer(unavailable,route.season,route.episode);return;
+    }
     if(!item){
       openModal('<div class="modal-content"><h2>Title unavailable</h2><p>This title could not be loaded.</p><button class="secondary" data-route-home>Go home</button></div>');
       return;
@@ -432,8 +467,9 @@ import { createRouter } from "./router.js";
     const item=find(id);
     if(!item)return;
     state.detail=id;
-    const logo=item.logo && /^https:\/\//.test(item.logo) ? '<img class="detail-logo" src="'+esc(item.logo)+'" alt="'+esc(title(item))+'">' : '<h2>'+esc(title(item))+'</h2>';
-    openModal('<div class="detail-hero" style="'+esc(bg(art(item)))+'"><button class="modal-close" data-close aria-label="Close">×</button><div class="detail-hero-content">'+logo+
+    const logo=navigator.onLine && item.logo && /^https:\/\//.test(item.logo) ? '<img class="detail-logo" src="'+esc(item.logo)+'" alt="'+esc(title(item))+'">' : '<h2>'+esc(title(item))+'</h2>';
+    preloadBackdrop(item);
+    openModal('<div class="detail-hero"><img class="detail-backdrop" src="'+esc(backdropURL(item))+'" alt="" fetchpriority="high" decoding="async"><button class="modal-close" data-close aria-label="Close">×</button><div class="detail-hero-content">'+logo+
       '<div class="meta"><span class="rating">'+esc(item.imdbRating||"—")+'</span><span>•</span><span>'+esc((item.year||"").slice(0,4))+'</span><span>•</span><span>'+esc(typeLabel(item))+'</span></div>'+
       '<div class="detail-genres">'+(item.genre||[]).slice(0,4).map(g=>'<span>'+esc(g)+'</span>').join("")+'</div><p>'+esc(item.description||"")+'</p><div id="detail-actions" class="actions"></div></div></div>'+
       '<div class="detail-lower"><nav class="detail-tabs" aria-label="Title information">'+["Overview","Cast","More like this","Details"].map((t,i)=>'<button data-info-tab="'+i+'" class="'+(i===0?"selected":"")+'" aria-pressed="'+(i===0)+'">'+t+'</button>').join("")+'</nav>'+
@@ -508,9 +544,9 @@ import { createRouter } from "./router.js";
     $( "modal" ).setAttribute("aria-label",title(item)+" player");
     const stage=document.querySelector(".theater-stage");
     const session=activePlayback;
-    import("./player.js?v=3").then(({attachPlayer})=>{
+    import("./player.js?v=5").then(({attachPlayer})=>{
       if(activePlayback!==session || !stage.isConnected)return;
-      disposePlayer=attachPlayer(stage,{tmdbId:Number(item.moviedb_id),mediaType:item.type==="series"?"tv":"movie",season,episode},{
+      disposePlayer=attachPlayer(stage,{tmdbId:Number(item.moviedb_id),mediaType:item.type==="series"?"tv":"movie",season,episode,invalid:!!item.invalid},{
         start,onProgress:progress=>{
           if(activePlayback!==session || !state.uid)return;
           state.progress[id]={...progress,season,episode};persist();
@@ -757,6 +793,9 @@ import { createRouter } from "./router.js";
   });
   document.addEventListener("error",event=>{
     const img=event.target;
+    if(img instanceof HTMLImageElement && img.matches(".card-image")){
+      img.classList.add("failed");img.removeAttribute("src");img.removeAttribute("data-art-src");return;
+    }
     if(!(img instanceof HTMLImageElement) || !img.matches(".title-logo,.detail-logo"))return;
     const heading=document.createElement(img.matches(".title-logo")?"h1":"h2");
     heading.textContent=img.alt;img.replaceWith(heading);
@@ -900,5 +939,5 @@ import { createRouter } from "./router.js";
     router.start();
   }
   if(openAccess)bootOpenAccess();
-  else {$("gate").hidden=false;connect();}
+  else {$("gate").hidden=false;if(navigator.onLine)connect();else $("gate-status").textContent="Offline. Connect to verify your account.";}
 })();

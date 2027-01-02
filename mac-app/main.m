@@ -52,21 +52,21 @@ static void RSHandleClient(int client){
     }
 }
 static void startServer(void){
-    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{
+    [NSThread detachNewThreadWithBlock:^{ @autoreleasepool {
         int server=socket(AF_INET,SOCK_STREAM,0),yes=1;
         setsockopt(server,SOL_SOCKET,SO_REUSEADDR,&yes,sizeof(yes));
         struct sockaddr_in addr={.sin_family=AF_INET,.sin_port=htons(47321),.sin_addr.s_addr=htonl(INADDR_LOOPBACK)};
         if(bind(server,(struct sockaddr*)&addr,sizeof(addr))<0 || listen(server,32)<0){close(server);return;}
         for(;;){
             int client=accept(server,NULL,NULL);if(client<0)continue;
-            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{RSHandleClient(client);});
+            [NSThread detachNewThreadWithBlock:^{RSHandleClient(client);}];
         }
-    });
+    }}];
 }
 static void trackpad(const char*json){NSString*payload=[NSString stringWithUTF8String:json];dispatch_async(dispatch_get_main_queue(),^{NSString*script=[NSString stringWithFormat:@"window.__rodSpaceNativeTrackpad?.update(%@);window.__rodSpaceNativeScale?.update(%@);",payload,payload];[browser evaluateJavaScript:script completionHandler:nil];});}
 @interface AppDelegate:NSObject<NSApplicationDelegate,WKScriptMessageHandler,WKUIDelegate>@property NSWindow*window;@property NSWindow*authWindow;@property WKWebView*authPopup;@property(nonatomic) BOOL nativeMouseCaptured;@property id mouseMoveMonitor;@property dispatch_source_t mouseFlushTimer;@property(nonatomic) CGFloat pendingMouseDeltaX;@property(nonatomic) CGFloat pendingMouseDeltaY;@end
 @implementation AppDelegate
--(void)applicationDidFinishLaunching:(NSNotification*)note{siteRoot=[NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:@"rod-space"];startServer();WKWebViewConfiguration*config=[WKWebViewConfiguration new];[config.userContentController addUserScript:[[WKUserScript alloc]initWithSource:appBootstrap injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:NO]];[config.userContentController addScriptMessageHandler:self name:@"rodSpaceControls"];browser=[[WKWebView alloc]initWithFrame:NSZeroRect configuration:config];browser.UIDelegate=self;self.window=[[NSWindow alloc]initWithContentRect:NSMakeRect(0,0,1280,800) styleMask:NSWindowStyleMaskTitled|NSWindowStyleMaskClosable|NSWindowStyleMaskMiniaturizable|NSWindowStyleMaskResizable backing:NSBackingStoreBuffered defer:NO];self.window.title=@"Rod Space";self.window.contentView=browser;[self.window center];[self.window makeKeyAndOrderFront:nil];[browser loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"http://127.0.0.1:47321/index.html"]]];RSStartTrackpad(trackpad);[NSApp activateIgnoringOtherApps:YES];}
+-(void)applicationDidFinishLaunching:(NSNotification*)note{siteRoot=[NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:@"rod-space"];startServer();WKWebViewConfiguration*config=[WKWebViewConfiguration new];config.mediaTypesRequiringUserActionForPlayback=WKAudiovisualMediaTypeNone;if(@available(macOS 12.3,*))config.preferences.elementFullscreenEnabled=YES;[config.userContentController addUserScript:[[WKUserScript alloc]initWithSource:appBootstrap injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:NO]];[config.userContentController addScriptMessageHandler:self name:@"rodSpaceControls"];browser=[[WKWebView alloc]initWithFrame:NSZeroRect configuration:config];browser.UIDelegate=self;self.window=[[NSWindow alloc]initWithContentRect:NSMakeRect(0,0,1280,800) styleMask:NSWindowStyleMaskTitled|NSWindowStyleMaskClosable|NSWindowStyleMaskMiniaturizable|NSWindowStyleMaskResizable backing:NSBackingStoreBuffered defer:NO];self.window.title=@"Rod Space";self.window.contentView=browser;[self.window center];[self.window makeKeyAndOrderFront:nil];[browser loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"http://127.0.0.1:47321/index.html"]]];RSStartTrackpad(trackpad);[NSApp activateIgnoringOtherApps:YES];}
 // Firebase signInWithPopup opens a target=_blank window. WKWebView blocks that
 // by default unless its UI delegate supplies a second web view.
 -(WKWebView*)webView:(WKWebView*)webView createWebViewWithConfiguration:(WKWebViewConfiguration*)configuration forNavigationAction:(WKNavigationAction*)navigationAction windowFeatures:(WKWindowFeatures*)windowFeatures{
